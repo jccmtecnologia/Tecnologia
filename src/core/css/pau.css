@@ -1,0 +1,73 @@
+/* ===== Simulacro PAU y modo profesorado ===== */
+.pau-facts{margin:8px 0 14px;padding-left:20px}.pau-facts li{margin:4px 0}
+.pau-start{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.pau-code label{margin:0 0 5px}.pau-code div{display:flex;gap:8px}
+.pau-code input,.pau-form input,.pau-form select,.pau-slot select,.pau-inl select{background:#0b1626;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;min-width:0}
+.pau-code input{width:12em;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.pau-code p{margin:6px 0 0;min-height:1.2em;font-size:14px}
+.pau-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(var(--sink),.92);border:1px solid rgba(var(--hi),.18);box-shadow:0 8px 22px #0005}
+.pau-sp{flex:1}
+.pau-time{font-size:20px;font-variant-numeric:tabular-nums}.pau-time b{font-size:24px}
+.pau-bar.warn .pau-time b{color:var(--orange)}.pau-bar.over .pau-time b{color:var(--red)}
+.pau-total{font-size:18px}.pau-total b{font-size:24px;color:var(--green)}
+.pau-note{font-size:14px;margin:0 0 12px}
+.pau-ex{margin:0 0 14px}
+.pau-exh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.pau-exh h3{margin:0}
+.pts{color:var(--orange);font-weight:700;font-size:14px;white-space:nowrap}
+.pau-opts{display:inline-flex;gap:0;margin:10px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pau-opts button{border:0;background:var(--panel2);color:var(--ink);padding:9px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.pau-opts button[aria-checked="true"]{background:var(--act)}
+.pau-opts button+button{border-left:1px solid var(--line)}
+.pau-enun ol{padding-left:22px}.pau-enun li{margin:5px 0}
+.pau-enun svg,.pau-sol svg{display:block;width:100%;height:auto;max-width:640px;margin:10px auto;border-radius:12px;background:rgba(var(--sink),.5);border:1px solid rgba(var(--hi),.14)}
+.lt :is(.pau-enun,.pau-sol) svg{background:#0f1b2e}
+.pau-enun figure,.pau-sol figure{margin:0}.pau-enun figcaption{font-size:13px;color:var(--muted);text-align:center}
+.pau-endrow{text-align:center;margin:6px 0 18px}
+.pau-chosen{margin:6px 0}
+.pau-ex details{margin:8px 0}.pau-ex summary{cursor:pointer;color:var(--cyan);font-weight:650}
+.pau-ex h4{margin:12px 0 4px;color:var(--orange);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.pau-rub{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.pau-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(var(--hi),.14)}
+.pau-q{flex:1 1 300px}
+.pau-mk{display:flex;flex-wrap:wrap;gap:6px}
+.pau-mk button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:7px 10px;cursor:pointer;font-weight:650;font-size:14px}
+.pau-mk button[aria-pressed="true"]{background:var(--act);border-color:var(--act-line);outline:2px solid var(--act-line);outline-offset:1px}
+.pau-sub{text-align:right;margin-top:8px}.pau-sub b{color:var(--green);font-size:18px}
+.pau-links{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:10px}.pau-links details{flex:1 1 320px;margin:0}
+.pau-units{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pau-units output{font-size:24px;font-weight:800;min-width:2ch;text-align:center}
+.pau-final{text-align:center;margin:14px 0}
+.pau-final .score small{font-size:20px}
+table.pau-hist{width:100%;border-collapse:collapse;font-size:14px}
+.pau-hist th,.pau-hist td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.lnk{background:none;border:0;padding:0;color:var(--cyan);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.pau-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+.pau-form label,.pau-slot{display:flex;flex-direction:column;gap:4px;margin:8px 0 0}
+.pau-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 14px;margin-top:6px}
+.pau-slot span{font-weight:700;color:var(--ink)}
+.pau-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.pau-inl{display:flex;align-items:center;gap:8px;margin:0}
+.pau-chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink);font-size:15px}
+.pau-chk input{width:18px;height:18px;accent-color:var(--cyan)}
+.pau-codebox{padding:10px 12px;border-radius:10px;background:rgba(var(--sink),.4);border:1px solid rgba(var(--hi),.14)}
+.pau-codebox b{font-size:20px;letter-spacing:.08em}
+.pau-pick{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.pau-pick summary{cursor:pointer;font-weight:700}
+.pau-pick fieldset{border:0;margin:6px 0;padding:0}.pau-pick legend{color:var(--cyan);font-weight:700;font-size:14px;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+/* ---------- impresión del examen y de las hojas ---------- */
+#prRoot .pau-print{break-after:page}
+#prRoot .pau-print:last-child{break-after:auto}
+#prRoot .pau-h1{font-size:20pt;margin:2pt 0 8pt}
+#prRoot table.pau-hd{margin:6pt 0 8pt;font-size:9.5pt}
+#prRoot .pau-hd td{height:17pt;border:.75pt solid #9fb0c2}
+#prRoot .pau-hd td:nth-child(odd){width:22%;font-weight:700;color:#0b3a5e!important;background:#eef3f8!important}
+#prRoot .pau-ins{font-size:9pt;padding:6pt 9pt;border:1pt solid #c4d2e0;border-radius:6pt;background:#f6f9fc;margin-bottom:6pt}
+#prRoot .pau-pex{margin-top:10pt}
+#prRoot .pau-pex h2{font-size:13pt}
+#prRoot .pau-popt,#prRoot .pau-sheetp{break-inside:avoid;margin:4pt 0 8pt}
+#prRoot .pau-popt h3{margin:6pt 0 2pt}
+#prRoot .pau-psol{margin-top:10pt;break-inside:avoid-page}
+#prRoot .pau-psol h2{font-size:12pt}
+#prRoot .pau-rubt td:nth-child(n+2),#prRoot .pau-rubt th:nth-child(n+2){width:12%;text-align:center}
+#prRoot.ink svg{background:transparent!important;filter:invert(1) hue-rotate(180deg)}

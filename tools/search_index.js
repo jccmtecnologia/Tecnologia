@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+/* Índice del buscador del portal: apartados de teoría y problemas de todos los laboratorios de una asignatura.
+   Uso: node tools/search_index.js src/<asignatura> → JSON por la salida estándar.
+   Cada entrada guarda el título, un extracto y las palabras distintas del texto (sin tildes, en minúsculas),
+   para buscar sin conexión sin cargar los laboratorios. */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const CORE = path.join(__dirname, '..', 'src', 'core');
+const sdir = path.resolve(process.argv[2]);
+const subj = JSON.parse(fs.readFileSync(path.join(sdir, 'asignatura.json'), 'utf8'));
+const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'figs.js', 'theory.js', 'banco.js'];
+const STOP = new Set('a al algo como con cual cuando de del desde donde el ella en entre es esa ese eso esta este esto hay la las lo los mas mismo muy no o para pero por que se sea si sin sobre son su sus tambien tiene un una uno unos y ya'.split(' '));
+const plain = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const words = s => [...new Set(norm(s).split(/[^a-z0-9ñ]+/).filter(w => w.length > 1 && !STOP.has(w)))].join(' ');
+const out = [];
+for (const item of subj.labs) {
+  const ldir = path.join(sdir, item.id);
+  if (!fs.existsSync(path.join(ldir, 'lab.json'))) continue;
+  const meta = JSON.parse(fs.readFileSync(path.join(ldir, 'lab.json'), 'utf8'));
+  const stub = {querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, createElement: () => ({style: {}, getContext: () => null})};
+  const ctx = {LAB: {}, PLAT: {cfg: {}}, document: stub, console, setTimeout() {}, addEventListener() {}};
+  ctx.window = ctx; vm.createContext(ctx);
+  let code = fs.readFileSync(path.join(CORE, 'js', 'svg.js'), 'utf8') + '\n';
+  for (const f of LIBS) if (fs.existsSync(path.join(ldir, f))) code += fs.readFileSync(path.join(ldir, f), 'utf8') + '\n;\n';
+  vm.runInContext(code, ctx, {filename: item.id});
+  const id = x => x, h = {eq: id, tip: id, warn: id, ev: id, det: (t, b) => t + ' ' + b, fig: (s, c) => c,
+    tbl: (hd, rows) => hd.join(' ') + ' ' + rows.map(r => r.join(' ')).join(' ')};
+  const T = ctx.LAB.theory(h);
+  for (const s of T.SEC) {
+    if (s.id === 'banco') continue;
+    let html = ''; try { html = typeof s.html === 'function' ? s.html() : (s.html || ''); } catch (e) { html = ''; }
+    const txt = plain(html);
+    out.push({l: item.id, ty: 't', id: s.id, t: s.t, k: s.k || '', x: txt.slice(0, 150), w: words(s.t + ' ' + (s.k || '') + ' ' + txt)});
+  }
+  for (const g of ctx.LAB.banco.groups) for (const p of g.p) {
+    let html = ''; try { html = typeof p.html === 'function' ? p.html() : p.html; } catch (e) { html = ''; }
+    const enun = plain(html.split('<h4>Solución</h4>')[0].replace(/<summary>[\s\S]*?<\/summary>/, '')).replace(/^Enunciado\.\s*/, '');
+    out.push({l: item.id, ty: 'p', id: p.id, t: p.t, k: g.n, x: enun.slice(0, 150), w: words(p.t + ' ' + g.n + ' ' + plain(html))});
+  }
+  out.labs = out.labs || {};
+  out.labs[item.id] = {short: meta.short, icon: meta.icon};
+}
+process.stdout.write(JSON.stringify({labs: out.labs, docs: out.slice()}));

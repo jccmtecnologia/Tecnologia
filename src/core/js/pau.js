@@ -1,0 +1,190 @@
+/* ===== Simulacro PAU completo y modo profesorado =====
+   Datos: window.PAU_DATA (bancos de problemas de los laboratorios, extraídos por tools/pau_data.js)
+          window.PAU_CFG  (estructura del examen de la asignatura: ejercicios, opciones, criterios; en asignatura.json → "pau")
+   Un examen es una lista de índices, uno por hueco (1a, 1b, 2a, 2b, 3a, 3b, 4), dentro de la lista de problemas de cada hueco.
+   El código del examen (p. ej. K7P2-QX9A) guarda esos índices y una letra de control: el mismo código abre siempre el
+   mismo examen, en el simulacro del alumnado y en el modo profesorado. Para que los códigos antiguos sigan valiendo,
+   los problemas nuevos se añaden al final de cada lista. */
+(function(){
+'use strict';
+const D=window.PAU_DATA,C=window.PAU_CFG;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:0});
+const pts=n=>fmt(n,2)+(Math.abs(n-1)<1e-9?' punto':' puntos');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const KEY=C.subject+'.pau.';
+const store={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(_){return d}},
+ set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(KEY+k)}catch(_){}}};
+
+/* ---------- problemas y huecos del examen ---------- */
+const P={};Object.values(D.labs).forEach(l=>l.groups.forEach(g=>g.p.forEach(p=>{P[l.id+':'+p.id]=Object.assign({lab:l.id},p)})));
+const expand=(lab,refs)=>{const out=[];refs.forEach(r=>{const L=D.labs[lab];const g=L.groups.find(x=>x.k===r);
+ if(g)g.p.forEach(p=>out.push(lab+':'+p.id));else if(P[lab+':'+r])out.push(lab+':'+r);else console.warn('PAU: no existe',lab,r)});
+ return out.filter((x,i)=>out.indexOf(x)===i)};
+const EX=C.exercises.map(e=>Object.assign({},e,{lab:D.labs[e.lab],opts:e.comp?[{k:'',pool:expand(e.lab,e.comp)}]:[{k:'a',pool:expand(e.lab,e.a)},{k:'b',pool:expand(e.lab,e.b)}]}));
+const SLOTS=[];EX.forEach((e,i)=>e.opts.forEach(o=>SLOTS.push({ex:i,k:o.k,pool:o.pool})));
+const MAX=EX.reduce((a,e)=>a+e.pts,0);
+
+/* ---------- código del examen ---------- */
+const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const check=idx=>AB[idx.reduce((a,v,i)=>a+(v+1)*(i+3),7)%32];
+function encode(idx){const s=idx.map(v=>AB[v]).join('')+check(idx);return s.replace(/(.{4})(?=.)/g,'$1-')}
+function decode(code){const s=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(s.length!==SLOTS.length+1)return null;const idx=[...s.slice(0,-1)].map(ch=>AB.indexOf(ch));
+ if(idx.some((v,i)=>v<0||v>=SLOTS[i].pool.length))return null;return check(idx)===s.slice(-1)?idx:null}
+const rnd=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(_){return Math.random()}};
+function draw(avoid){const idx=SLOTS.map(s=>{const free=s.pool.map((_,i)=>i).filter(i=>!(avoid&&avoid.has(s.pool[i])));const L=free.length?free:s.pool.map((_,i)=>i);return L[Math.floor(rnd()*L.length)]});return idx}
+const exam=idx=>EX.map((e,i)=>({e,opts:e.opts.map(o=>{const si=SLOTS.findIndex(s=>s.ex===i&&s.k===o.k);return {k:o.k,p:P[SLOTS[si].pool[idx[si]]]}})}));
+
+/* ---------- penalización por unidades (global en el examen) ---------- */
+const penalty=n=>{for(const [lim,v] of C.units)if(lim==null||n<=lim)return v;return 0};
+const unitsText=C.unitsText;
+
+/* ---------- piezas de HTML ---------- */
+const optName=k=>k?'Opción '+k:'Ejercicio competencial';
+function enunHtml(p){return `<div class="pau-enun">${p.enun}</div>`}
+function exHead(x,n){const e=x.e;return `<div class="pau-exh"><h3>Ejercicio ${n} · ${esc(e.name)}</h3><span class="pts">${pts(e.pts)}</span></div>`}
+const labLink=(lab,txt)=>C.labBase?`<a class="btn" href="${C.labBase}${lab}/#pau">${txt}</a>`:'';
+
+/* =====================================================================
+   SIMULACRO DEL ALUMNADO
+   ===================================================================== */
+let S=store.get('cur',null),tick=null;
+const save=()=>store.set('cur',S);
+function startExam(idx){S={code:encode(idx),idx,t0:Date.now(),ch:EX.map(e=>e.comp?'':'a'),phase:'run',marks:EX.map(()=>({})),units:0};save();renderSim();scrollTo({top:0,behavior:'smooth'})}
+function left(){return C.minutes*60-Math.floor((Date.now()-S.t0)/1000)}
+function clock(){const el=$('pauClock');if(!el||!S||S.phase!=='run')return;const s=left(),a=Math.abs(s);
+ el.textContent=(s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
+ el.parentElement.classList.toggle('warn',s<=600&&s>0);el.parentElement.classList.toggle('over',s<=0);
+ el.parentElement.setAttribute('aria-label',s>0?'Quedan '+Math.ceil(s/60)+' minutos':'Tiempo agotado')}
+function score(){let sum=0;const per=exam(S.idx).map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];let t=0;o.p.parts.forEach(pt=>{const m=S.marks[i][pt.l];if(m!=null)t+=pt.p*m});sum+=t;return t});
+ const pen=penalty(S.units||0);return {per,pen,tot:Math.max(0,sum-pen),done:exam(S.idx).every((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];return o.p.parts.every(pt=>S.marks[i][pt.l]!=null)})}}
+
+function renderSim(){
+ const app=$('simApp');if(!app)return;clearInterval(tick);
+ if(!S){
+  const hist=store.get('hist',[]);
+  app.innerHTML=`<div class="card"><h3>Simulacro completo de la PAU</h3>${C.intro}
+   <ul class="pau-facts"><li><b>${EX.length} ejercicios</b> de ${pts(EX[0].pts)}; en ${EX.map((e,i)=>e.comp?0:i+1).filter(Boolean).join(', ').replace(/, (\d+)$/,' y $1')} eliges la opción a o la b.</li><li><b>${C.minutes} minutos</b> con cuenta atrás. Resuelve en papel, como en el examen.</li><li>Al entregar ves las soluciones y te corriges <b>por apartados</b> con los criterios de la UCLM, incluida la penalización por unidades.</li></ul>
+   <div class="pau-start"><button class="btn primary" id="pauGo">▶ Empezar un simulacro nuevo</button>
+   <form id="pauCodeF" class="pau-code"><label for="pauCode">¿Te han dado un código de examen?</label><div><input id="pauCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: K7P2-QX9A" maxlength="14"><button class="btn" type="submit">Abrir</button></div><p class="muted" id="pauCodeMsg" role="status"></p></form></div></div>`+histHtml(hist);
+  return}
+ const X=exam(S.idx);
+ if(S.phase==='run'){
+  app.innerHTML=`<div class="pau-bar" role="timer"><span class="pau-time">⏱ <b id="pauClock">--:--</b></span><span class="muted">Código <b>${S.code}</b></span><span class="pau-sp"></span><button class="btn" id="pauQuit" type="button">Abandonar</button><button class="btn primary" id="pauEnd" type="button">Entregar y corregir</button></div>
+  <p class="muted pau-note">Responde en papel. En los ejercicios con opciones, la que dejes marcada al entregar es la que se corrige. Si sales de la página, el simulacro sigue guardado en este dispositivo.</p>`+
+  X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];
+   return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}`+(x.e.comp?`<p class="muted">${esc(x.e.note||'Ejercicio obligatorio, sin opciones.')}</p>`:
+   `<div class="pau-opts" role="radiogroup" aria-label="Opción del ejercicio ${i+1}">${x.opts.map(q=>`<button type="button" role="radio" aria-checked="${q.k===o.k}" data-ch="${q.k}">${optName(q.k)}</button>`).join('')}</div>`)+
+   `${enunHtml(o.p)}</section>`}).join('')+
+  `<div class="pau-endrow"><button class="btn primary" id="pauEnd2" type="button">Entregar y corregir</button></div>`;
+  clock();tick=setInterval(clock,1000);return}
+ /* fase de corrección */
+ const sc=score();
+ app.innerHTML=`<div class="pau-bar"><span>Código <b>${S.code}</b></span><span class="pau-sp"></span><span class="pau-total">Nota: <b id="pauTot">${fmt(sc.tot)}</b> / ${fmt(MAX)}</span></div>
+ <div class="card"><h3>Corrígete con la rúbrica</h3><p>Compara tu hoja con la solución y marca cada apartado. <b>Completo</b>: planteamiento, desarrollo y resultado correctos. <b>A medias</b>: buen planteamiento con errores de cálculo o razonamiento incompleto. Un resultado erróneo que solo arrastra un error de un apartado anterior cuenta como bueno si el planteamiento es correcto.</p></div>`+
+ X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const other=x.opts.find(q=>q!==o);
+  return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}<p class="pau-chosen">${x.e.comp?'':optName(o.k)+' · '}<b>${esc(o.p.t)}</b> <span class="muted">(${esc(x.e.lab.short)} · problema ${o.p.id})</span></p>
+  <details><summary>Ver el enunciado</summary>${enunHtml(o.p)}</details><h4>Solución</h4><div class="pau-sol">${o.p.sol}</div>
+  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${o.p.parts.map(pt=>{const m=S.marks[i][pt.l];
+   return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span><span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-mk="${i}|${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')}
+  <div class="pau-sub">Ejercicio ${i+1}: <b>${fmt(sc.per[i])}</b> / ${fmt(x.e.pts)}</div></div>
+  <div class="pau-links">${other?`<details><summary>Ver también la ${optName(other.k).toLowerCase()}</summary><p><b>${esc(other.p.t)}</b></p>${enunHtml(other.p)}<h4>Solución</h4><div class="pau-sol">${other.p.sol}</div></details>`:''}${labLink(x.e.lab.id,'🎲 Practicar este ejercicio con datos aleatorios')}</div></section>`}).join('')+
+ `<section class="card"><h3>Unidades</h3><p>Cuenta los resultados de todo el examen con la unidad mal o sin unidad. La penalización es global: ${unitsText}.</p>
+  <div class="pau-units"><button class="btn" type="button" data-u="-1" aria-label="Un error menos">−</button><output id="pauU" aria-live="polite">${S.units||0}</output><button class="btn" type="button" data-u="1" aria-label="Un error más">+</button><span>Penalización: <b id="pauPen">${sc.pen?'−'+fmt(sc.pen):'0'}</b></span></div></section>
+ <div class="card pau-final"><div class="score" id="pauScore">${fmt(sc.tot)}<small> / ${fmt(MAX)}</small></div><p id="pauDone" class="muted">${sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}</p>
+  <button class="btn primary" id="pauSave" type="button"${sc.done?'':' disabled'}>💾 Guardar la nota y terminar</button> <button class="btn" id="pauNew" type="button">Empezar otro simulacro</button></div>`}
+
+function histHtml(h){if(!h.length)return '';const best=Math.max(...h.map(x=>x.n));
+ return `<div class="card" style="margin-top:14px"><h3>Tus simulacros</h3><p class="muted">Mejor nota: <b>${fmt(best)}</b> / ${fmt(MAX)} · ${h.length} ${h.length===1?'simulacro':'simulacros'} en este dispositivo.</p>
+ <table class="pau-hist"><thead><tr><th>Fecha</th><th>Código</th>${EX.map((_,i)=>`<th>Ej. ${i+1}</th>`).join('')}<th>Unidades</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td><button class="lnk" type="button" data-redo="${x.c}" title="Repetir este examen">${x.c}</button></td>${x.e.map(v=>`<td>${fmt(v)}</td>`).join('')}<td>${x.u?'−'+fmt(x.u):'0'}</td><td><b>${fmt(x.n)}</b></td></tr>`).join('')}</tbody></table></div>`}
+
+function refreshScore(){const sc=score();$('pauTot').textContent=fmt(sc.tot);$('pauScore').firstChild.nodeValue=fmt(sc.tot);
+ document.querySelectorAll('#simApp .pau-ex').forEach((el,i)=>{const s=el.querySelector('.pau-sub b');if(s)s.textContent=fmt(sc.per[i])});
+ $('pauPen').textContent=sc.pen?'−'+fmt(sc.pen):'0';$('pauU').textContent=S.units||0;$('pauSave').disabled=!sc.done;$('pauDone').textContent=sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}
+
+document.addEventListener('click',e=>{
+ const app=$('simApp');if(!app||!app.contains(e.target))return;const t=e.target;
+ if(t.closest('#pauGo'))return startExam(draw());
+ const redo=t.closest('[data-redo]');if(redo){const idx=decode(redo.dataset.redo);if(idx)startExam(idx);return}
+ const ch=t.closest('[data-ch]');if(ch&&S){const i=+ch.closest('[data-ex]').dataset.ex;S.ch[i]=ch.dataset.ch;save();
+  const sec=ch.closest('.pau-ex');sec.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-checked',b===ch));
+  const o=exam(S.idx)[i].opts.find(o=>o.k===S.ch[i]);sec.querySelector('.pau-enun').outerHTML=enunHtml(o.p);return}
+ if(t.closest('#pauEnd,#pauEnd2')){if(!confirm('¿Entregar el simulacro? Después verás las soluciones.'))return;S.phase='fix';S.t1=Date.now();save();renderSim();scrollTo({top:0,behavior:'smooth'});return}
+ if(t.closest('#pauQuit')){if(!confirm('¿Abandonar el simulacro? No se guardará ninguna nota.'))return;S=null;store.del('cur');return renderSim()}
+ const mk=t.closest('[data-mk]');if(mk){const [i,l,v]=mk.dataset.mk.split('|');S.marks[+i][l]=+v;save();
+  mk.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===mk));return refreshScore()}
+ const u=t.closest('[data-u]');if(u){S.units=Math.max(0,Math.min(20,(S.units||0)+ +u.dataset.u));save();return refreshScore()}
+ if(t.closest('#pauSave')){const sc=score();const h=store.get('hist',[]);h.push({d:new Date().toISOString(),c:S.code,e:sc.per.map(v=>Math.round(v*100)/100),u:sc.pen,n:Math.round(sc.tot*100)/100});
+  store.set('hist',h.slice(-40));S=null;store.del('cur');renderSim();scrollTo({top:0,behavior:'smooth'});return}
+ if(t.closest('#pauNew')){if(!confirm('¿Empezar otro simulacro? La corrección actual no se guardará.'))return;S=null;store.del('cur');return renderSim()}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='pauCodeF')return;e.preventDefault();const idx=decode($('pauCode').value);
+ if(!idx){$('pauCodeMsg').textContent='Ese código no es válido. Revisa las letras y los números.';return}startExam(idx)});
+
+/* =====================================================================
+   MODO PROFESORADO: examen imprimible con solucionario y hojas de problemas
+   ===================================================================== */
+let T={idx:draw(),ver:1,sol:true,ink:true,centro:'',grupo:'',fecha:'',titulo:C.title};
+function slotSel(si){const s=SLOTS[si],e=EX[s.ex];
+ return `<label class="pau-slot"><span>Ejercicio ${s.ex+1}${s.k?' · opción '+s.k:''}</span><select data-slot="${si}">${s.pool.map((pid,i)=>{const p=P[pid];return `<option value="${i}"${i===T.idx[si]?' selected':''}>${p.id} · ${esc(p.t)} (${esc(p.gn.replace(/^Simulación \d+ · /,''))})</option>`}).join('')}</select></label>`}
+function renderProf(){
+ const app=$('profApp');if(!app)return;
+ app.innerHTML=`<div class="card"><h3>Examen tipo PAU</h3><p>Elige un problema para cada hueco o sortéalos. Se imprime con la portada de instrucciones y, si quieres, con el solucionario y la rúbrica por apartados.</p>
+  <div class="pau-form"><label>Título<input id="tTit" value="${esc(T.titulo)}"></label><label>Centro<input id="tCen" value="${esc(T.centro)}" placeholder="IES …"></label><label>Grupo<input id="tGru" value="${esc(T.grupo)}" placeholder="2.º Bachillerato A"></label><label>Fecha<input id="tFec" type="date" value="${esc(T.fecha)}"></label></div>
+  <div class="pau-slots">${SLOTS.map((_,si)=>slotSel(si)).join('')}</div>
+  <div class="pau-tools"><button class="btn" type="button" id="tDraw">🎲 Sortear de nuevo</button>
+   <label class="pau-inl">Versiones<select id="tVer">${[1,2,3,4].map(n=>`<option${n===T.ver?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="pau-chk"><input type="checkbox" id="tSol"${T.sol?' checked':''}> Solucionario con rúbrica</label>
+   <label class="pau-chk"><input type="checkbox" id="tInk"${T.ink?' checked':''}> Figuras en blanco (ahorra tinta)</label></div>
+  <p class="pau-codebox">Código de este examen: <b id="tCode">${encode(T.idx)}</b><br><span class="muted">El alumnado puede abrirlo en la pestaña Simulacro con este código y corregirse con la rúbrica. Con varias versiones, cada una lleva su propio código.</span></p>
+  <button class="btn primary" type="button" id="tPrint">🖨 Imprimir o guardar en PDF</button></div>
+ <div class="card" style="margin-top:14px"><h3>Hoja de problemas</h3><p>Marca los problemas que quieras de cualquier laboratorio para una hoja de ejercicios, un repaso o un examen de tema.</p>
+  <div class="pau-form"><label>Título<input id="hTit" value="Hoja de problemas · ${esc(C.subjectName)}"></label><label>Soluciones<select id="hSol"><option value="end">Al final de la hoja</option><option value="in">Debajo de cada problema</option><option value="no">Sin soluciones</option></select></label></div>
+  ${Object.values(D.labs).map(l=>`<details class="pau-pick"><summary>${l.icon||''} ${esc(l.short)} <span class="muted" data-cnt="${l.id}"></span></summary><p><button class="lnk" type="button" data-all="${l.id}">Marcar todos</button> · <button class="lnk" type="button" data-none="${l.id}">Ninguno</button></p>${l.groups.map(g=>`<fieldset><legend>${esc(g.n)}</legend>${g.p.map(p=>`<label class="pau-chk"><input type="checkbox" data-hp="${l.id}:${p.id}"> ${p.id} · ${esc(p.t)}</label>`).join('')}</fieldset>`).join('')}</details>`).join('')}
+  <p class="muted" id="hMsg" role="status">Ningún problema marcado.</p><button class="btn primary" type="button" id="hPrint" disabled>🖨 Imprimir la hoja</button></div>`}
+function syncCode(){$('tCode').textContent=encode(T.idx)}
+function hCount(){const n=document.querySelectorAll('#profApp [data-hp]:checked').length;$('hMsg').textContent=n?n+(n===1?' problema marcado.':' problemas marcados.'):'Ningún problema marcado.';$('hPrint').disabled=!n;
+ Object.keys(D.labs).forEach(id=>{const k=document.querySelectorAll(`#profApp [data-hp^="${id}:"]:checked`).length;const el=document.querySelector(`#profApp [data-cnt="${id}"]`);if(el)el.textContent=k?'· '+k+' marcados':''})}
+document.addEventListener('change',e=>{const app=$('profApp');if(!app||!app.contains(e.target))return;const t=e.target;
+ if(t.dataset.slot!=null){T.idx[+t.dataset.slot]=+t.value;return syncCode()}
+ if(t.id==='tVer')T.ver=+t.value;if(t.id==='tSol')T.sol=t.checked;if(t.id==='tInk')T.ink=t.checked;
+ if(t.dataset.hp!=null)hCount()});
+document.addEventListener('input',e=>{const m={tTit:'titulo',tCen:'centro',tGru:'grupo',tFec:'fecha'}[e.target.id];if(m)T[m]=e.target.value});
+document.addEventListener('click',e=>{const app=$('profApp');if(!app||!app.contains(e.target))return;const t=e.target;
+ if(t.closest('#tDraw')){T.idx=draw();renderProf();return}
+ const all=t.closest('[data-all]'),none=t.closest('[data-none]');if(all||none){const id=(all||none).dataset[all?'all':'none'];document.querySelectorAll(`#profApp [data-hp^="${id}:"]`).forEach(c=>c.checked=!!all);return hCount()}
+ if(t.closest('#tPrint'))return printExam();
+ if(t.closest('#hPrint'))return printSheet()});
+
+/* ---------- impresión ---------- */
+function printNow(html,ink){let r=$('prRoot');if(!r){r=document.createElement('div');r.id='prRoot';document.body.appendChild(r)}
+ r.className=ink?'ink':'';r.innerHTML=html;document.body.classList.add('pr-printing');
+ const done=()=>{document.body.classList.remove('pr-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+ setTimeout(()=>{window.print();if(!('onafterprint' in window))setTimeout(done,500)},60)}
+const fecha=f=>f?new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'';
+function examPages(idx,v,nv){const X=exam(idx),code=encode(idx);
+ const head=`<div class="pau-ph"><div class="pr-kicker">${esc(C.subjectName)} · ${esc(C.region)}</div><h1 class="pau-h1">${esc(T.titulo)}${nv>1?' · versión '+'ABCD'[v]:''}</h1>
+  <table class="pau-hd"><tr><td>Nombre y apellidos</td><td colspan="3"></td></tr><tr><td>Centro</td><td>${esc(T.centro)}</td><td>Grupo</td><td>${esc(T.grupo)}</td></tr><tr><td>Fecha</td><td>${esc(fecha(T.fecha))}</td><td>Código</td><td><b>${code}</b></td></tr></table>
+  <div class="pau-ins"><b>Instrucciones.</b> ${C.instructions} Unidades: ${unitsText}.</div></div>`;
+ const body=X.map((x,i)=>`<div class="pau-pex"><h2>Ejercicio ${i+1} · ${esc(x.e.name)} <span class="pts">(${pts(x.e.pts)})</span></h2>${x.e.comp?'':`<p class="muted">Elige una opción, a o b.</p>`}${x.opts.map(o=>`<div class="pau-popt">${o.k?`<h3>${optName(o.k)}</h3>`:''}${o.p.enun}</div>`).join('')}</div>`).join('');
+ const sol=!T.sol?'':`<div class="pau-solh"><div class="pr-kicker">Solucionario · uso del profesorado</div><h1 class="pau-h1">${esc(T.titulo)}${nv>1?' · versión '+'ABCD'[v]:''}</h1><p>Código <b>${code}</b>. Las soluciones son de elaboración propia a partir de los bancos de la plataforma. Rúbrica: cada apartado completo, a medias (mitad) o mal; los resultados encadenados se dan por buenos si el planteamiento es correcto. Unidades: ${unitsText}.</p></div>`+
+  X.map((x,i)=>x.opts.map(o=>`<div class="pau-psol"><h2>Ejercicio ${i+1}${o.k?' · '+optName(o.k).toLowerCase():''} · ${esc(o.p.t)}</h2><p class="muted">${esc(x.e.lab.short)} · problema ${o.p.id} · resultados clave: ${o.p.res}</p>${o.p.sol}
+   <table class="pau-rubt"><thead><tr><th>Apartado</th><th>Puntos</th><th>Completo</th><th>A medias</th><th>Nota</th></tr></thead><tbody>${o.p.parts.map(pt=>`<tr><td>${pt.l}) ${pt.q}</td><td>${fmt(pt.p)}</td><td>${fmt(pt.p)}</td><td>${fmt(pt.p/2,3)}</td><td></td></tr>`).join('')}</tbody></table></div>`).join('')).join('');
+ return `<section class="pau-print">${head}${body}</section>`+(sol?`<section class="pau-print">${sol}</section>`:'')}
+function printExam(){const vers=[T.idx.slice()];const used=new Set(T.idx.map((v,i)=>SLOTS[i].pool[v]));
+ for(let v=1;v<T.ver;v++){const idx=draw(used);idx.forEach((x,i)=>used.add(SLOTS[i].pool[x]));vers.push(idx)}
+ printNow(vers.map((idx,v)=>examPages(idx,v,vers.length)).join(''),T.ink)}
+function printSheet(){const ids=[...document.querySelectorAll('#profApp [data-hp]:checked')].map(c=>c.dataset.hp),mode=$('hSol').value,tit=$('hTit').value;
+ const items=ids.map((id,n)=>{const p=P[id];return `<div class="pau-pex pau-sheetp"><h2>${n+1}. ${esc(p.t)} <span class="pts">(${pts(2.5)})</span></h2><p class="muted">${esc(D.labs[p.lab].short)} · problema ${p.id}</p>${p.enun}${mode==='in'?`<h4>Solución</h4>${p.sol}`:''}</div>`}).join('');
+ const sols=mode==='end'?`<section class="pau-print"><div class="pau-solh"><div class="pr-kicker">Soluciones</div><h1 class="pau-h1">${esc(tit)}</h1></div>${ids.map((id,n)=>{const p=P[id];return `<div class="pau-psol"><h2>${n+1}. ${esc(p.t)}</h2>${p.sol}</div>`}).join('')}</section>`:'';
+ printNow(`<section class="pau-print"><div class="pau-ph"><div class="pr-kicker">${esc(C.subjectName)} · ${esc(C.region)}</div><h1 class="pau-h1">${esc(tit)}</h1><table class="pau-hd"><tr><td>Nombre y apellidos</td><td colspan="3"></td></tr></table></div>${items}</section>${sols}`,T.ink)}
+
+/* ---------- criterios ---------- */
+function renderCrit(){const el=$('critApp');if(!el)return;
+ el.innerHTML=`<div class="card"><h3>Estructura del examen</h3><table class="pau-hist"><thead><tr><th>Ejercicio</th><th>Contenido</th><th>Puntos</th><th>Opciones</th><th>Problemas en el banco</th></tr></thead><tbody>${EX.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${fmt(e.pts)}</td><td>${e.comp?'Competencial, sin opciones':'a o b'}</td><td>${e.opts.map(o=>(o.k?o.k+': ':'')+o.pool.length).join(' · ')}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Criterios de corrección</h3><ul>${C.criteria.map(c=>`<li>${c}</li>`).join('')}</ul><p class="muted">${C.source}</p></div>`}
+
+window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX};
+renderSim();renderProf();renderCrit();
+})();

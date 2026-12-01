@@ -21,3 +21,11 @@
 .pt-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
 .pt-blocks div{font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--hi),.04)}
 .pt-blocks b{color:var(--cyan);margin-right:6px}
+.pt-card.pt-pau{grid-column:1/-1;border-color:var(--orange);box-shadow:0 0 0 1px rgba(255,180,94,.35) inset}
+.srch{margin:14px 0 6px}.srch label{color:var(--ink);font-weight:700;font-size:15px;margin:0 0 6px}
+.srch input{width:100%;background:#0b1626;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.srch input:focus-visible,.srch-list a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.srch-list{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:8px}
+.srch-list a{display:block;padding:10px 12px;border-radius:12px;background:rgba(var(--sink),.38);border:1px solid rgba(var(--hi),.14);color:var(--ink);text-decoration:none}
+.srch-list a:hover{background:rgba(var(--hi),.08)}
+.srch-list b{display:block;margin:2px 0}.srch-k{font-size:12.5px;color:var(--orange);font-weight:700}.srch-x{display:block;font-size:13.5px;color:var(--muted)}

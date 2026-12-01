@@ -26,6 +26,7 @@ PLATFORM = json.loads(rd(SRC, 'platform.json'))
 SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css', 'st-rough.css')  # paletas y estilos (⚙)
 CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN)
 CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css') + SKIN)
+CSS_PAU = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN + ('pau.css',))
 FONTS = {'Short Stack': 'short-stack.woff2', 'Neucha': 'neucha.woff2', 'Patrick Hand SC': 'patrick-hand-sc.woff2', 'Patrick Hand': 'patrick-hand.woff2', 'Kalam': 'kalam.woff2', 'Kalam:700': 'kalam-700.woff2'}
 def fonts_css(mode, up):
     """Letras manuscritas de los estilos claros (OFL, en src/core/fonts). En la PWA son archivos aparte que solo se descargan
@@ -74,7 +75,7 @@ GEAR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
         'l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>')
 THEME = (f'<button class="setbtn" id="setBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="setPanel" '
          f'title="Configuración: paleta y estilo" aria-label="Configuración: paleta de colores y estilo visual">{GEAR}</button>\n'
-         '<div class="setpanel" id="setPanel" role="dialog" hidden></div>\n')
+         f'<div class="setpanel" id="setPanel" role="dialog" hidden data-keys="{",".join([s + "." for s in PLATFORM["subjects"]] + ["plat.", "mt_"])}"></div>\n')
 
 def build_lab(subj, lab_dir, mode):
     """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
@@ -106,7 +107,7 @@ def build_lab(subj, lab_dir, mode):
         L('banco.js') + '\n' + core('banco.js') + core('svg.js') + L('figs.js') + '\n' + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
-        core('settings.js') + core('sketchy.js'),
+        core('settings.js') + core('backup.js') + core('sketchy.js'),
         core('pwa.js'),
     ]
     for b in blocks:
@@ -114,7 +115,50 @@ def build_lab(subj, lab_dir, mode):
     page += '</body></html>\n'
     return m, page
 
-# ------------------------------------------------------------------ estadísticas para el portal
+# ------------------------------------------------------------------ simulacro PAU y modo profesorado (uno por asignatura)
+def pau_data(sdir):
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'pau_data.js'), sdir], capture_output=True, text=True)
+    if r.returncode: sys.exit('pau_data.js falló:\n' + r.stderr)
+    return r.stdout
+
+def build_pau(subj, sdir, data, mode):
+    """Simulacro PAU completo (alumnado) y exámenes y hojas imprimibles (profesorado), con los bancos de los laboratorios."""
+    P = subj['pau']
+    up = '../../'
+    base = '../' if mode == 'pwa' else (PLATFORM['url'] + subj['id'] + '/' if PLATFORM.get('url') else None)
+    cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
+    title = f'Simulacro PAU · {subj["name"]}'
+    page = head(f'{title} · {PLATFORM["name"]}', f'Simulacro completo de la PAU de {subj["name"]} con corrección por rúbrica, y exámenes y hojas de problemas imprimibles para el profesorado.', mode, up, 'Simulacro PAU')
+    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + '</style>\n</head>\n' + body_open('', mode, up) + '<header>\n'
+    if mode == 'pwa':
+        page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
+    page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
+             'corrección por apartados y, para el profesorado, exámenes y hojas de problemas imprimibles con solucionario.</p>\n'
+             + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
+             '<button class="active" data-tab="sim">📝 Simulacro</button>\n<button data-tab="prof">🧑‍🏫 Profesorado</button>\n<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
+             '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
+             '<section class="panel" id="prof"><h2>Modo profesorado</h2><p>Genera exámenes tipo PAU y hojas de problemas listos para imprimir o guardar en PDF, con su solucionario.</p><div id="profApp"></div></section>\n'
+             '<section class="panel" id="crit"><h2>Estructura y criterios</h2><div id="critApp"></div></section>\n'
+             f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}</footer>\n')
+    pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
+    blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
+              'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\n' + core('pau.js'),
+              core('settings.js') + core('backup.js') + core('sketchy.js'), core('pwa.js')]
+    for b in blocks:
+        page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
+    return page + '</body></html>\n'
+
+PAU_CARD = ('<article class="pt-card pt-pau"><h3><span class="pt-ic">📝</span>Simulacro PAU completo</h3><div class="pt-chips"><span class="pt-chip ok">Nuevo</span>'
+            '<span class="pt-chip">4 ejercicios · 90 minutos</span></div><p>El examen entero con la estructura del modelo de la UCLM: eliges opción, resuelves en papel '
+            'con cuenta atrás y te corriges por apartados con los criterios oficiales. El profesorado puede imprimir exámenes y hojas de problemas con solucionario.</p>'
+            '<div class="pt-act"><a class="btn primary" href="pau/">Hacer un simulacro</a><a class="btn" href="pau/#prof">🧑‍🏫 Profesorado</a></div></article>')
+
+# ------------------------------------------------------------------ índice del buscador y estadísticas para el portal
+def search_index(sdir):
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'search_index.js'), sdir], capture_output=True, text=True)
+    if r.returncode: sys.exit('search_index.js falló:\n' + r.stderr)
+    return r.stdout
+
 def stats(lab_dir):
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'stats.js'), lab_dir], capture_output=True, text=True)
     if r.returncode: sys.exit('stats.js falló:\n' + r.stderr)
@@ -143,11 +187,11 @@ PORTAL_JS = r"""
 })();
 """
 
-def portal_page(title, desc, up, h1, lead, body, crumb=''):
+def portal_page(title, desc, up, h1, lead, body, crumb='', extra=''):
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
             + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
             '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js') + '</script>\n</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + '</script>\n' + extra + '</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -194,8 +238,20 @@ def main():
                 print(f'  {sid}/{m["id"]}: {len(page)//1024} KB · {st}')
             else:
                 cards.append(lab_card(subj, item, None, {}))
+        if subj.get('pau'):
+            data = pau_data(sdir)
+            wr(os.path.join(DIST, sid, 'pau', 'index.html'), build_pau(subj, sdir, data, 'pwa'))
+            fn = f'{subj["id"].upper()}_simulacro_PAU_un_archivo.html'
+            wr(os.path.join(OUT, fn), build_pau(subj, sdir, data, 'single')); singles.append(fn)
+            cards.insert(0, PAU_CARD)
+            shortcuts.insert(0, {'name': 'Simulacro PAU', 'url': f'./{sid}/pau/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+            print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
-        body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>'
+        idx = search_index(sdir)
+        srch = ('<form class="srch" role="search" onsubmit="return false"><label for="srchIn">🔎 Buscar en la teoría y los problemas de todos los laboratorios</label>'
+                '<input id="srchIn" type="search" autocomplete="off" placeholder="Ej.: Carnot, válvula 5/2, Brinell, rango de K…"></form><div id="srchOut" aria-live="polite"></div>')
+        extra = '<script>\nwindow.SEARCH_INDEX=' + idx.replace('</', '<\\/') + ';\n' + core('search.js') + '</script>\n'
+        body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>' + srch +
                 '<div class="rough-only rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
@@ -203,7 +259,7 @@ def main():
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
-                       f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n'))
+                       f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra))
         subjects.append((subj, avail))
         shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
