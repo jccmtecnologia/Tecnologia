@@ -1,0 +1,30 @@
+{
+ "id": "tei2",
+ "name": "Tecnología e Ingeniería II",
+ "course": "2.º Bachillerato",
+ "region": "Castilla-La Mancha",
+ "icon": "⚙️",
+ "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022) y orientados a la EvAU de la UCLM.",
+ "blocks": {
+  "A": "Proyectos de investigación y desarrollo",
+  "B": "Materiales y fabricación",
+  "C": "Sistemas mecánicos",
+  "D": "Sistemas eléctricos y electrónicos",
+  "E": "Sistemas informáticos emergentes",
+  "F": "Sistemas automáticos",
+  "G": "Tecnología sostenible"
+ },
+ "labs": [
+  {"id": "maquinas-termicas", "block": "C"},
+  {"id": "neumatica", "block": "C", "icon": "💨", "title": "Neumática e hidráulica", "card": "Principios físicos, aire comprimido, cilindros, válvulas, circuitos característicos e hidráulica.", "status": "en preparación", "criterio": "4.3"},
+  {"id": "automaticos", "block": "F", "icon": "🎛️", "title": "Sistemas automáticos", "card": "Álgebra de bloques, simplificación, función de transferencia y estabilidad.", "status": "próximamente"},
+  {"id": "materiales", "block": "B", "icon": "🧪", "title": "Materiales y ensayos", "card": "Estructura interna, ensayos de tracción, dureza y resiliencia, tratamientos y fabricación.", "status": "próximamente"},
+  {"id": "alterna", "block": "D", "icon": "⚡", "title": "Corriente alterna", "card": "Circuitos RLC, fasores, impedancia y triángulo de potencias.", "status": "próximamente"},
+  {"id": "digital-combinacional", "block": "D", "icon": "🔢", "title": "Electrónica digital combinacional", "card": "Puertas lógicas, tablas de verdad y mapas de Karnaugh.", "status": "próximamente"},
+  {"id": "digital-secuencial", "block": "D", "icon": "⏱️", "title": "Electrónica digital secuencial", "card": "Biestables, contadores y registros con cronogramas.", "status": "próximamente"},
+  {"id": "estructuras", "block": "C", "icon": "🏗️", "title": "Estructuras", "card": "Tipos de cargas, estabilidad y cálculos básicos.", "status": "próximamente"},
+  {"id": "informaticos", "block": "E", "icon": "🤖", "title": "Sistemas informáticos emergentes", "card": "Inteligencia artificial, big data, bases de datos distribuidas y ciberseguridad.", "status": "próximamente"},
+  {"id": "sostenible", "block": "G", "icon": "🌱", "title": "Tecnología sostenible", "card": "Impacto social y ambiental, informes de evaluación y valoración ecosocial.", "status": "próximamente"},
+  {"id": "proyectos", "block": "A", "icon": "📋", "title": "Proyectos de investigación y desarrollo", "card": "Gestión de proyectos, metodologías Agile y documentación técnica.", "status": "próximamente"}
+ ]
+}

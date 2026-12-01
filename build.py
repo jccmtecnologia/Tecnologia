@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Build de la plataforma de laboratorios.
+
+src/core/                 núcleo común (CSS, motores JS, iconos)
+src/<asignatura>/         asignatura.json + una carpeta por laboratorio (lab.json, panels.html, datos y simulaciones)
+
+Genera:
+dist/                     PWA única: portal raíz, portal de asignatura, una página por laboratorio, manifest y sw.js
+out/                      zip de la PWA y un HTML de un solo archivo por laboratorio (sin conexión, sin instalar)
+"""
+import json, os, re, shutil, subprocess, hashlib, base64, html, zipfile, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
+CORE = os.path.join(SRC, 'core')
+
+def rd(*p):
+    with open(os.path.join(*p), encoding='utf-8') as f: return f.read()
+def wr(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f: f.write(s)
+def js(o): return json.dumps(o, ensure_ascii=False)
+esc = lambda s: html.escape(s, quote=True)
+
+PLATFORM = json.loads(rd(SRC, 'platform.json'))
+CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css'))
+CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css'))
+core = lambda f: rd(CORE, 'js', f)
+
+# ------------------------------------------------------------------ páginas de laboratorio
+def head(title, desc, mode, up, apple_title):
+    if mode == 'pwa':
+        links = (f'<link rel="manifest" href="{up}manifest.webmanifest">\n'
+                 f'<link rel="icon" type="image/png" sizes="192x192" href="{up}icons/icon-192.png">\n'
+                 f'<link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png">\n')
+    else:
+        b64 = lambda f: base64.b64encode(open(os.path.join(CORE, 'icons', f), 'rb').read()).decode()
+        links = (f'<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,{b64("icon-192.png")}">\n'
+                 f'<link rel="apple-touch-icon" href="data:image/png;base64,{b64("apple-touch-icon.png")}">\n')
+    return ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<meta name="theme-color" content="#0b1220">\n'
+            f'<meta name="description" content="{esc(desc)}">\n{links}'
+            '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+            f'<meta name="apple-mobile-web-app-title" content="{esc(apple_title)}">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+            f'<title>{esc(title)}</title>\n')
+
+INSTALL = ('<div style="margin-top:14px"><button class="btn primary" id="installBtn" hidden>⬇ Instalar aplicación</button>'
+           '<p class="muted" id="iosHint" hidden style="margin:8px 0 0;font-size:14px">En iPhone/iPad: pulsa <b>Compartir</b> y luego '
+           '<b>Añadir a pantalla de inicio</b> para instalarla.</p></div>\n')
+THEME = '<div class="themebtn"><button class="btn" id="themeBtn" type="button" aria-pressed="true">✨ Tema cristal: activado</button></div>\n'
+
+def build_lab(subj, lab_dir, mode):
+    """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
+    m = json.loads(rd(lab_dir, 'lab.json'))
+    up = '../../'
+    page = head(m['docTitle'], m['description'], mode, up, m['short'])
+    page += '<style>\n' + CSS_LAB + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n<body class="glass">\n<header>\n'
+    if mode == 'pwa':
+        page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
+    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
+    page += ''.join(f'<button{" class=\"active\"" if i == 0 else ""} data-tab="{t["id"]}">{t["label"]}</button>\n' for i, t in enumerate(m['tabs']))
+    page += '</nav>\n\n'
+    secs = re.split(r'(?=<section class="panel)', rd(lab_dir, 'panels.html'))
+    secs = [s for s in secs if s.strip()]
+    tp, rp = m['teoriaPanel'], m['retosPanel']
+    teoria = f'<section class="panel" id="teoria">\n<h2>{tp["h2"]}</h2>\n<p>{tp["p"]}</p>\n<div id="teoriaApp"></div>\n</section>\n\n'
+    retos = f'<section class="panel" id="retos">\n<h2>{rp["h2"]}</h2>\n<p>{rp["p"]}</p>\n<div id="retosApp"></div>\n</section>\n'
+    page += secs[0] + teoria + ''.join(secs[1:]) + retos
+    page += f'</main>\n<footer>{m["footer"]}</footer>\n'
+    cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode,
+           'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None,
+           'portal': '../' if mode == 'pwa' else None}
+    meta = {k: m[k] for k in ('id', 'subject', 'title', 'short', 'block', 'legacy') if k in m}
+    L = lambda f: rd(lab_dir, f)
+    blocks = [
+        'window.PLAT={cfg:' + js(cfg) + '};\n' + core('plat.js') + 'LAB.meta=' + js(meta) + ';\n' + core('nav.js'),
+        *[L(f) for f in m['scripts']],
+        L('banco.js') + '\n' + core('banco.js') + core('svg.js') + L('figs.js') + '\n' + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
+        L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
+        L('help.js') + core('help.js'),
+        core('theme.js'),
+        core('pwa.js'),
+    ]
+    for b in blocks:
+        page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
+    page += '</body></html>\n'
+    return m, page
+
+# ------------------------------------------------------------------ estadísticas para el portal
+def stats(lab_dir):
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'stats.js'), lab_dir], capture_output=True, text=True)
+    if r.returncode: sys.exit('stats.js falló:\n' + r.stderr)
+    return json.loads(r.stdout)
+
+# ------------------------------------------------------------------ portales
+PORTAL_JS = r"""
+(function(){
+ const rd=k=>{try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(_){return null}};
+ const leg=(l,k)=>l.legacy&&l.legacy[k]?rd(l.legacy[k]):null;
+ document.querySelectorAll('[data-prog]').forEach(el=>{
+  const l=JSON.parse(el.dataset.prog),ns=l.subject+'.'+l.id+'.';
+  const th=rd(ns+'theory')||leg(l,'theory')||{},best=rd(ns+'best')||leg(l,'best')||{};
+  const nd=Object.values(th).filter(Boolean).length,sc=Object.values(best);
+  const avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
+  el.innerHTML=`<div class="pt-bar"><i style="width:${Math.round(nd/l.sections*100)}%"></i></div>
+  <div>Teoría: <b>${nd}</b> de ${l.sections} apartados · Tests hechos: <b>${sc.length}</b>${avg!=null?' · media <b>'+avg.toLocaleString('es-ES',{maximumFractionDigits:1})+'</b>/10':''}</div>`;
+ });
+ const b=document.getElementById('themeBtn');if(b){let g=true;try{g=(localStorage.getItem('plat.theme')||localStorage.getItem('mt_theme')||'glass')!=='classic'}catch(_){}
+  const ap=()=>{document.body.classList.toggle('glass',g);b.textContent=g?'✨ Tema cristal: activado':'◐ Tema clásico: activado';b.setAttribute('aria-pressed',g);try{localStorage.setItem('plat.theme',g?'glass':'classic')}catch(_){}};
+  b.addEventListener('click',()=>{g=!g;ap()});ap()}
+ const ib=document.getElementById('installBtn');let dip=null;
+ if(ib){addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;ib.hidden=false});ib.addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(_){}dip=null;ib.hidden=true})}
+ const sw=document.body.dataset.sw;if(sw&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register(sw,{scope:document.body.dataset.scope}).catch(()=>{}));
+})();
+"""
+
+def portal_page(title, desc, up, h1, lead, body, crumb=''):
+    return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + CSS_PORTAL + '</style>\n</head>\n'
+            f'<body class="glass" data-sw="{up}sw.js" data-scope="{up}">\n<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
+            '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.</footer>\n<script>' + PORTAL_JS + '</script>\n</body></html>\n')
+
+def lab_card(subj, item, m, st):
+    blk = item.get('block', '')
+    if m:  # disponible
+        prog = {'subject': subj['id'], 'id': m['id'], 'sections': st.get('sections', 1), 'legacy': m.get('legacy', {})}
+        chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
+                 f'<span class="pt-chip">Criterio {m.get("criterio", "")}</span>')
+        facts = (f'{st.get("sections", 0)} apartados de teoría · {st.get("questions", 0)} preguntas · {st.get("challenges", 0)} retos · '
+                 f'{st.get("problems", 0)} problemas tipo EvAU')
+        return (f'<article class="pt-card"><h3><span class="pt-ic">{m["icon"]}</span>{esc(m["short"])}</h3><div class="pt-chips">{chips}</div>'
+                f'<p>{esc(m["card"])}</p><p class="muted" style="font-size:13px">{facts}</p>'
+                f'<div class="pt-prog" data-prog=\'{esc(js(prog))}\'></div>'
+                f'<div class="pt-act"><a class="btn primary" href="{m["id"]}/">Abrir</a><a class="btn" href="{m["id"]}/#teoria">📖 Teoría</a>'
+                f'<a class="btn" href="{m["id"]}/#retos">📝 Retos y test</a></div></article>')
+    st_ = item.get('status', 'próximamente')
+    chips = (f'<span class="pt-chip {"prep" if st_ == "en preparación" else ""}">{esc(st_.capitalize())}</span>'
+             f'<span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
+    return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item["title"])}</h3>'
+            f'<div class="pt-chips">{chips}</div><p>{esc(item.get("card", ""))}</p></article>')
+
+# ------------------------------------------------------------------ build
+def main():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    os.makedirs(OUT, exist_ok=True)
+    shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
+    subjects, shortcuts, singles = [], [], []
+    for sid in PLATFORM['subjects']:
+        sdir = os.path.join(SRC, sid)
+        subj = json.loads(rd(sdir, 'asignatura.json'))
+        cards, avail = [], 0
+        for item in subj['labs']:
+            ldir = os.path.join(sdir, item['id'])
+            if os.path.exists(os.path.join(ldir, 'lab.json')):
+                m, page = build_lab(subj, ldir, 'pwa')
+                wr(os.path.join(DIST, sid, m['id'], 'index.html'), page)
+                _, single = build_lab(subj, ldir, 'single')
+                fn = f'{subj["id"].upper()}_{m["id"]}_un_archivo.html'
+                wr(os.path.join(OUT, fn), single); singles.append(fn)
+                st = stats(ldir); avail += 1
+                cards.append(lab_card(subj, item, m, st))
+                shortcuts.append({'name': m['short'], 'url': f'./{sid}/{m["id"]}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+                print(f'  {sid}/{m["id"]}: {len(page)//1024} KB · {st}')
+            else:
+                cards.append(lab_card(subj, item, None, {}))
+        blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
+        body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>'
+                f'<div class="pt-grid">{"".join(cards)}</div>'
+                f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
+                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo.</p></div></section>\n')
+        wr(os.path.join(DIST, sid, 'index.html'),
+           portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
+                       f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
+                       f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n'))
+        subjects.append((subj, avail))
+        shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+    cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
+                    f'<div class="pt-chips"><span class="pt-chip">{esc(s["course"])}</span><span class="pt-chip ok">{n} {"laboratorio" if n==1 else "laboratorios"}</span></div>'
+                    f'<p>{esc(s["intro"])}</p><div class="pt-act"><a class="btn primary" href="{s["id"]}/">Entrar</a></div></article>' for s, n in subjects)
+    wr(os.path.join(DIST, 'index.html'),
+       portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
+                   f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n'))
+    manifest = {'name': PLATFORM['name'], 'short_name': PLATFORM['short'], 'description': PLATFORM['description'], 'lang': 'es',
+                'start_url': './', 'scope': './', 'id': './', 'display': 'standalone', 'orientation': 'any',
+                'background_color': '#0b1220', 'theme_color': '#0b1220', 'categories': ['education'],
+                'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+                          {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+                          {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+                'shortcuts': shortcuts[:4]}
+    wr(os.path.join(DIST, 'manifest.webmanifest'), json.dumps(manifest, ensure_ascii=False, indent=1))
+    files = sorted(os.path.relpath(os.path.join(d, f), DIST).replace(os.sep, '/') for d, _, fs in os.walk(DIST) for f in fs)
+    h = hashlib.sha256(b''.join(open(os.path.join(DIST, f), 'rb').read() for f in files)).hexdigest()[:10]
+    assets = ['./'] + ['./' + (f[:-len('index.html')] if f.endswith('index.html') else f) for f in files]
+    wr(os.path.join(DIST, 'sw.js'), rd(CORE, 'sw.template.js').replace('__VERSION__', 'lab-tecnologia-' + h).replace('__ASSETS__', js(sorted(set(assets)))))
+    wr(os.path.join(DIST, 'LEEME.txt'), rd(CORE, 'LEEME.txt').replace('__NAME__', PLATFORM['name']).replace('__VERSION__', h))
+    zp = os.path.join(OUT, 'Plataforma_Laboratorios_PWA.zip')
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
+        for d, _, fs in os.walk(DIST):
+            for f in fs: z.write(os.path.join(d, f), os.path.relpath(os.path.join(d, f), DIST))
+    print('dist/ ·', len(files) + 2, 'archivos · versión', h, '·', os.path.basename(zp), os.path.getsize(zp) // 1024, 'KB ·', ', '.join(singles))
+
+if __name__ == '__main__':
+    main()

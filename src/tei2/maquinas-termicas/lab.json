@@ -1,0 +1,73 @@
+{
+ "subject": "tei2",
+ "id": "maquinas-termicas",
+ "icon": "🔥",
+ "title": "Laboratorio de Máquinas Térmicas",
+ "short": "Máquinas Térmicas",
+ "block": "C.2",
+ "card": "Termodinámica, ciclos p–V y T–s, Carnot, frigoríficos, bombas de calor y motores de cuatro tiempos.",
+ "saberes": "C · Máquinas térmicas: máquina frigorífica, bomba de calor y motores térmicos. Cálculos básicos, simulación y aplicaciones.",
+ "criterio": "4.2",
+ "docTitle": "Laboratorio de Máquinas Térmicas · 2.º Bachillerato",
+ "description": "Laboratorio interactivo de máquinas térmicas: ciclos P-V y T-S, motores, frigoríficos y bombas de calor. Tecnología e Ingeniería II.",
+ "h1": "🔥 Laboratorio de Máquinas Térmicas",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Aprende desde cero, modifica variables, observa balances de energía y comprueba tus resultados. Aplicación autónoma: no necesita servidor ni conexión a Internet. Incluye diagramas P-V y T-S interactivos.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Máquinas térmicas<br>Uso educativo. Modelos ideales simplificados: no sustituyen el análisis de un equipo real.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría C.2"
+  },
+  {
+   "id": "motor",
+   "label": "Motor térmico"
+  },
+  {
+   "id": "ciclos",
+   "label": "Ciclos P-V / T-S"
+  },
+  {
+   "id": "carnot",
+   "label": "Carnot"
+  },
+  {
+   "id": "frio",
+   "label": "Frigorífico / bomba"
+  },
+  {
+   "id": "cuatro",
+   "label": "Motor 4 tiempos"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Módulo C.2 Máquinas térmicas",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos de C.2, criterios de la EvAU, esquemas, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos de cálculo</b> con datos aleatorios. Cierra con la <b>prueba general</b>."
+ },
+ "legacy": {
+  "best": "mt_best",
+  "theory": "mt_theory",
+  "saberes": "mt_saberes"
+ },
+ "status": "disponible",
+ "scripts": [
+  "sims_basicas.js",
+  "sims_ciclos.js",
+  "sims_diagramas.js"
+ ]
+}

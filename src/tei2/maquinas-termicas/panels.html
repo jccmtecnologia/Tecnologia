@@ -1,0 +1,225 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La idea que conecta todo el tema es sencilla: las máquinas térmicas intercambian energía mediante calor y trabajo. Lo importante es identificar <b>qué energía entra, cuál sale y cuál es el objetivo de la máquina</b>.</p>
+<div class="grid">
+<div class="card"><h3>🔥 Motor térmico</h3><p>Recibe calor, produce trabajo y cede el calor que no puede transformar.</p><div class="formula">W = Qcaliente − Qfrío</div></div>
+<div class="card"><h3>❄️ Máquina frigorífica</h3><p>Consume trabajo para extraer calor de un recinto frío.</p><div class="formula">COPF = Qfrío / W</div></div>
+<div class="card"><h3>🏠 Bomba de calor</h3><p>Consume trabajo para entregar calor a un recinto caliente.</p><div class="formula">COPBC = Qcaliente / W</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>El calor es energía que se transfiere por diferencia de temperatura.</li><li>El trabajo también es una forma de transferir energía.</li><li>En un ciclo completo, el sistema vuelve a su estado inicial: ΔU = 0.</li></ol>
+<p class="warning">Convención: Q positivo si entra calor al sistema; W positivo si el sistema realiza trabajo. En los balances de máquinas usaremos magnitudes positivas para los flujos indicados.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con símbolo, unidad y significado. En la simulación 2, toca también las tarjetas de resultados.</li>
+<li><b>Teoría C.2</b>: recorrido teórico adaptado a Castilla-La Mancha, con la ficha de la EvAU, esquemas, problemas resueltos y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos de cálculo con datos aleatorios y una prueba general. Incluye un <b>Simulacro EvAU</b> con ejercicios en formato opción a / opción b.</li></ul></div>
+</section>
+
+<section class="panel" id="motor">
+<h2>Simulación 1 · Motor térmico</h2>
+<p>Modifica el calor que recibe el motor y el que expulsa al foco frío. El simulador calcula el trabajo útil y el rendimiento.</p>
+<div class="grid">
+<div class="card">
+<label for="qin">Calor recibido Qcaliente: <b id="qinV">1000</b> kJ</label><input id="qin" type="range" min="100" max="3000" step="50" value="1000">
+<label for="qout">Calor cedido Qfrío: <b id="qoutV">650</b> kJ</label><input id="qout" type="range" min="0" max="2900" step="25" value="650">
+<div class="formula">W = Qcaliente − Qfrío</div>
+<p>Trabajo útil</p><div class="kpi" id="work">350 kJ</div>
+<p>Rendimiento</p><div class="kpi" id="eta">35,0 %</div>
+<p id="motorMsg" class="good">Balance válido: el motor produce trabajo.</p>
+</div>
+<div class="card">
+<h3>Diagrama de energía</h3>
+<canvas id="motorChart" width="560" height="310"></canvas>
+<p class="muted">Las barras muestran la proporción del calor recibido que se convierte en trabajo y la que se rechaza.</p>
+</div>
+</div>
+<div class="card"><h3>Prueba a pensar</h3><p>¿Qué ocurre si reduces el calor rechazado manteniendo el calor recibido?</p><p class="muted">Observa si aumenta el trabajo y el rendimiento. En una máquina real no se puede reducir a cero: el segundo principio impone límites.</p></div>
+</section>
+
+
+<section class="panel" id="ciclos">
+<h2>Simulación 2 · Ciclos termodinámicos P-V y T-S</h2>
+<p>Elige un ciclo, cambia sus parámetros y observa cómo se mueve el gas dentro del cilindro mientras el punto rojo recorre a la vez los diagramas P-V y T-S. Los estados se calculan con las ecuaciones del gas ideal (aire estándar): son modelos ideales, no un diseño de motor real.</p>
+
+<div class="kgrid" id="kgrid"></div>
+
+<div class="lab">
+ <div class="card">
+  <div class="vhead"><b>Cilindro y cinemática</b><span class="muted" style="font-size:12px">Color del gas = temperatura</span></div>
+  <div class="stage">
+   <canvas id="engCanvas" aria-label="Cilindro con pistón, biela y cigüeñal animado"></canvas>
+   <div class="hud">
+    <div class="hudbadge" id="hudPhase">—</div>
+   </div>
+  </div>
+  <div class="readout">
+   <div><small>Presión P</small><b id="hudP">—</b></div>
+   <div><small>Volumen V</small><b id="hudV">—</b></div>
+   <div><small>Temperatura T</small><b id="hudT">—</b></div>
+   <div><small>Entropía S</small><b id="hudS">—</b></div>
+  </div>
+  <div class="step" id="cycleStep" style="margin-top:10px">—</div>
+  <div class="playbar">
+   <button class="btn primary" id="cyclePlay">Ⅱ Pausar</button>
+   <button class="btn" id="cycleNext">Paso →</button>
+   <button class="btn" id="cycleReset" title="Volver al estado 1">↺</button>
+   <div class="seg" id="cycleSpeed"><button data-s="0.25">0,25×</button><button data-s="0.5">0,5×</button><button data-s="1" class="active">1×</button><button data-s="2">2×</button></div>
+  </div>
+  <div class="playbar"><label class="chk" style="flex:1 1 100%"><span>Posición en el ciclo</span><input type="range" class="scrub" id="cycleScrub" min="0" max="1000" value="0" aria-label="Posición en el ciclo"></label></div>
+ </div>
+
+ <div class="card">
+  <div class="vhead"><b>Diagramas de estado en vivo</b>
+   <div class="seg" id="diagTabs"><button data-t="both" class="active">P-V + T-S</button><button data-t="pv">Solo P-V</button><button data-t="ts">Solo T-S</button></div>
+  </div>
+  <div class="cw" id="wrapPV"><canvas id="pvCanvas" aria-label="Diagrama presión volumen"></canvas></div>
+  <div class="cw" id="wrapTS"><canvas id="tsCanvas" aria-label="Diagrama temperatura entropía"></canvas></div>
+  <div class="legend" id="cycleLegend"></div>
+  <p class="muted" id="diagCaption" style="font-size:13px;margin:8px 0 0">—</p>
+ </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+ <h3>Parámetros de operación y propiedades del gas</h3>
+ <div class="ctrlgrid">
+  <div><label for="cycleType">Ciclo termodinámico</label>
+   <select id="cycleType"><option value="otto">Otto (calor a volumen constante)</option><option value="diesel">Diésel (calor a presión constante)</option><option value="carnot">Carnot (dos isotermas y dos adiabáticas)</option><option value="trans">Transformaciones aisladas</option></select></div>
+  <div><label for="gasSel">Gas de trabajo</label>
+   <select id="gasSel"><option value="1.4">Aire (γ = 1,40)</option><option value="1.67">Monoatómico: He, Ar (γ = 1,67)</option><option value="1.29">Dióxido de carbono (γ = 1,29)</option><option value="custom">Personalizado</option></select></div>
+  <div><label for="gamma">Coeficiente adiabático γ = Cp/Cv: <b id="gammaV">1,40</b></label><input id="gamma" type="range" min="1.1" max="1.67" step="0.01" value="1.4"></div>
+  <div id="grpR"><label for="compression">Relación de compresión r = Vmáx/Vmín: <b id="compressionV">9,5</b></label><input id="compression" type="range" min="4" max="22" step="0.5" value="9.5"></div>
+  <div id="grpQ"><label for="heatQ">Calor aportado Qcaliente: <b id="heatV">1400</b> J</label><input id="heatQ" type="range" min="400" max="3000" step="50" value="1400"></div>
+  <div id="grpRc" style="display:none"><label for="cutoff">Relación de corte rc = V3/V2: <b id="cutoffV">2,0</b></label><input id="cutoff" type="range" min="1.2" max="3.5" step="0.1" value="2"></div>
+  <div id="grpTH" style="display:none"><label for="carnotTH">Foco caliente TH: <b id="thV">1200</b> K</label><input id="carnotTH" type="range" min="600" max="1800" step="50" value="1200"></div>
+  <div id="grpTC" style="display:none"><label for="carnotTC">Foco frío TC: <b id="tcV2">300</b> K</label><input id="carnotTC" type="range" min="250" max="450" step="10" value="300"></div>
+  <div id="grpRe" style="display:none"><label for="carnotRe">Expansión isoterma V2/V1: <b id="reV">2,5</b></label><input id="carnotRe" type="range" min="1.5" max="5" step="0.1" value="2.5"></div>
+  <div id="grpTT" style="display:none"><label for="transType">Transformación</label>
+   <select id="transType"><option value="isothermal">Isoterma (T = cte)</option><option value="adiabatic">Adiabática (Q = 0)</option><option value="isochoric">Isócora (V = cte)</option><option value="isobaric">Isobara (p = cte)</option></select></div>
+  <div id="grpTR" style="display:none"><label for="transRatio"><span id="trLabel">Razón de compresión V_A/V_B</span>: <b id="trV">2,5</b></label><input id="transRatio" type="range" min="1.2" max="6" step="0.1" value="2.5"></div>
+ </div>
+ <div class="playbar" style="margin-top:12px">
+  <label class="chk"><input type="checkbox" id="chkParticles" checked> Gas cinético (partículas)</label>
+  <label class="chk"><input type="checkbox" id="chkShade"> Sombrear calor / trabajo</label>
+  <label class="chk"><input type="checkbox" id="chkLog"> Escala log-log en P-V</label>
+ </div>
+ <div class="formula" id="cycleFormula" style="margin-top:12px">—</div>
+ <p class="muted" id="cycleExplanation">—</p>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Cómo interpretar las transformaciones</h3><div class="grid">
+<div><b style="color:var(--cyan)">Isócora</b><p>Volumen constante. En P-V es una línea vertical y no hay trabajo.</p></div>
+<div><b style="color:var(--orange)">Isobárica</b><p>Presión constante. En P-V es una línea horizontal: W = p·ΔV.</p></div>
+<div><b style="color:var(--green)">Adiabática / isentrópica ideal</b><p>Q = 0. En T-S reversible es una línea vertical (S constante).</p></div>
+<div><b style="color:var(--blue)">Isotérmica</b><p>Temperatura constante. En T-S es una línea horizontal: Q = T·ΔS.</p></div>
+</div></div>
+</section>
+
+<section class="panel" id="carnot">
+<h2>Simulación 3 · Límite de Carnot</h2>
+<p>Un motor ideal reversible trabaja entre un foco caliente y otro frío. La temperatura debe expresarse en kelvin.</p>
+<div class="grid">
+<div class="card">
+<label for="tc">Foco caliente Tc: <b id="tcV">600</b> K</label><input id="tc" type="range" min="310" max="1200" value="600">
+<label for="tf">Foco frío Tf: <b id="tfV">300</b> K</label><input id="tf" type="range" min="100" max="1000" value="300">
+<div class="formula">ηCarnot = 1 − Tf / Tc</div>
+<div class="kpi" id="carnotEta">50,0 %</div>
+<p id="carnotMsg" class="muted">Límite ideal máximo.</p>
+</div>
+<div class="card"><h3>Interpreta el resultado</h3>
+<ul><li>Si aumenta Tc y Tf permanece igual, el límite aumenta.</li><li>Si aumenta Tf y Tc permanece igual, el límite disminuye.</li><li>Si Tc = Tf, no hay diferencia de temperatura y no se obtiene trabajo neto.</li></ul>
+<p class="warning">No introduzcas grados Celsius en esta fórmula. Convierte: K = °C + 273,15.</p>
+</div>
+</div>
+</section>
+
+<section class="panel" id="frio">
+<h2>Simulación 4 · Frigorífico y bomba de calor</h2>
+<p>El mismo ciclo puede valorarse desde dos objetivos: retirar calor del foco frío o entregar calor al foco caliente.</p>
+<div class="grid">
+<div class="card">
+<label for="qf">Calor extraído del foco frío Qfrío: <b id="qfV">600</b> kJ</label><input id="qf" type="range" min="100" max="2000" step="50" value="600">
+<label for="wf">Trabajo consumido W: <b id="wfV">200</b> kJ</label><input id="wf" type="range" min="50" max="1000" step="25" value="200">
+<div class="formula">Qcaliente = Qfrío + W</div>
+<div class="kpi" id="qc">800 kJ</div>
+</div>
+<div class="card">
+<h3>Coeficientes de operación</h3>
+<p>COP frigorífico = Qfrío / W</p><div class="kpi" id="copf">3,00</div>
+<p>COP bomba de calor = Qcaliente / W</p><div class="kpi" id="copb">4,00</div>
+<div class="formula">COPBC = COPF + 1</div>
+</div>
+</div>
+<div class="flow"><div class="node">Foco frío<br><small>Qfrío sale</small></div><div class="arrow">→</div><div class="node">Máquina<br><small>consume W</small></div><div class="arrow">→</div><div class="node">Foco caliente<br><small>Qcaliente llega</small></div></div>
+<p class="muted">Un COP mayor que 1 no significa que se cree energía: el equipo transporta calor y además consume trabajo.</p>
+</section>
+
+<section class="panel" id="cuatro">
+<h2>Simulación 5 · Motor alternativo de cuatro tiempos</h2>
+<p>El cigüeñal gira a velocidad constante y el pistón sube y baja según la geometría real de biela-manivela. Observa las válvulas, la chispa (Otto) o la inyección (Diésel) y cómo se dibuja el diagrama indicador P-V durante 720° de giro.</p>
+<div class="lab">
+ <div class="card">
+  <div class="vhead"><b>Motor de cuatro tiempos</b>
+   <select id="fsType" style="width:auto"><option value="otto">Otto (gasolina)</option><option value="diesel">Diésel (gasóleo)</option></select></div>
+  <div class="stage">
+   <canvas id="engCanvas4" aria-label="Motor de cuatro tiempos animado"></canvas>
+   <div class="hud">
+    <div class="hudbadge" id="hudPhase4">—</div>
+   </div>
+  </div>
+  <div class="readout">
+   <div><small>Ángulo θ</small><b id="hudA4">—</b></div>
+   <div><small>Presión P</small><b id="hudP4">—</b></div>
+   <div><small>Volumen V</small><b id="hudV4">—</b></div>
+   <div><small>Temperatura T</small><b id="hudT4">—</b></div>
+  </div>
+  <canvas id="angBar" style="height:58px;margin-top:8px" aria-label="Posición del cigüeñal en 720 grados"></canvas>
+  <div class="playbar">
+   <button class="btn primary" id="fsPlay">Ⅱ Pausar</button>
+   <button class="btn" id="fsNext" title="Avanzar 30° de cigüeñal">+30°</button>
+   <button class="btn" id="fsReset" title="Volver al inicio de la admisión">↺</button>
+   <div class="seg" id="fsSpeed"><button data-s="0.25">0,25×</button><button data-s="0.5">0,5×</button><button data-s="1" class="active">1×</button><button data-s="2">2×</button></div>
+  </div>
+  <div class="playbar"><label class="chk"><input type="checkbox" id="fsParticles" checked> Gas cinético</label>
+   <label class="chk" style="flex:1 1 220px"><span>Relación de compresión: <b id="fsRV">9,5</b></span><input type="range" class="scrub" id="fsR" min="6" max="20" step="0.5" value="9.5"></label></div>
+ </div>
+ <div class="card">
+  <div class="vhead"><b>Diagrama indicador P-V</b></div>
+  <div class="cw" style="height:300px"><canvas id="pvCanvas4" aria-label="Diagrama indicador presión volumen"></canvas></div>
+  <div id="phaseList">
+   <div class="step active">1. Admisión — baja el pistón, válvula de admisión abierta, entra carga fresca.</div>
+   <div class="step">2. Compresión — válvulas cerradas, sube el pistón: aumentan P y T.</div>
+   <div class="step">3. Combustión y expansión — la presión empuja el pistón: única carrera que da trabajo.</div>
+   <div class="step">4. Escape — válvula de escape abierta, el pistón expulsa los gases.</div>
+  </div>
+  <p class="warning">Un ciclo completo ocupa dos vueltas del cigüeñal (720°) y solo una carrera de expansión. En el modelo ideal, admisión y escape se dibujan a presión constante P ≈ P₁ (misma línea).</p>
+ </div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Introduce datos y calcula cilindrada, relación de compresión, potencia o conversión de temperatura.</p>
+<div class="grid">
+<div class="card"><h3>Cilindrada</h3>
+<label>Diámetro D (mm)</label><input id="diam" type="number" value="80" min="1">
+<label>Carrera L (mm)</label><input id="stroke" type="number" value="90" min="1">
+<label>Número de cilindros</label><input id="cyl" type="number" value="4" min="1">
+<button class="btn primary" id="calcDisp">Calcular cilindrada</button><p class="kpi" id="dispOut">1 810,6 cm³</p>
+<div class="formula">Vu = (π · D² / 4) · L</div></div>
+<div class="card"><h3>Relación de compresión</h3>
+<label>Volumen desplazado Vu (cm³)</label><input id="vu" type="number" value="450">
+<label>Volumen de cámara Vc (cm³)</label><input id="vc" type="number" value="50">
+<button class="btn primary" id="calcComp">Calcular relación</button><p class="kpi" id="compOut">10,0 : 1</p>
+<div class="formula">r = (Vu + Vc) / Vc</div></div>
+<div class="card"><h3>Potencia de giro</h3>
+<label>Par M (N·m)</label><input id="torque" type="number" value="120">
+<label>Velocidad n (rpm)</label><input id="rpm" type="number" value="2500">
+<button class="btn primary" id="calcPower">Calcular potencia</button><p class="kpi" id="powerOut">31,4 kW</p>
+<div class="formula">P = M · ω ; ω = 2πn/60</div></div>
+<div class="card"><h3>Temperatura</h3>
+<label>Temperatura (°C)</label><input id="celsius" type="number" value="20">
+<button class="btn primary" id="calcTemp">Convertir a kelvin</button><p class="kpi" id="tempOut">293,15 K</p>
+<div class="formula">T(K) = t(°C) + 273,15</div></div>
+</div>
+</section>

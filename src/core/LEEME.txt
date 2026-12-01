@@ -1,0 +1,18 @@
+__NAME__ · PWA (versión __VERSION__)
+
+Contenido
+- index.html ............ portal de la plataforma (asignaturas)
+- tei2/index.html ....... portal de Tecnología e Ingeniería II (laboratorios y progreso)
+- tei2/<laboratorio>/ ... cada laboratorio
+- manifest.webmanifest, sw.js e icons/ ... instalación y modo sin conexión
+
+Publicación (necesita HTTPS; en local sirve http://localhost)
+1. Sube TODA la carpeta, tal cual, a un hosting estático (GitHub Pages, Cloudflare Pages, Netlify...).
+2. Abre la URL en Chrome/Edge ("Instalar aplicación") o en Safari de iPhone (Compartir > Añadir a pantalla de inicio).
+3. Tras la primera visita funciona sin conexión. Las versiones nuevas se descargan solas.
+
+Sin servidor
+Cada laboratorio se entrega también como un HTML de un solo archivo: se abre con doble clic,
+se puede subir a EducamosCLM o copiar en un USB. No es instalable ni enlaza con el portal.
+
+El progreso del alumnado (teoría estudiada, notas de los tests) se guarda en el propio dispositivo.
