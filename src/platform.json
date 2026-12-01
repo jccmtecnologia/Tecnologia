@@ -5,5 +5,10 @@
  "subjects": [
   "tei2"
  ],
- "hosting": "GitHub Pages (repositorio pendiente de que el profesor lo facilite)"
+ "hosting": "GitHub Pages (repositorio pendiente de que el profesor lo facilite)",
+ "license": {
+  "name": "CC BY-NC-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+  "holder": "Labs de Tecnología CLM (jccmtecnologia)"
+ }
 }

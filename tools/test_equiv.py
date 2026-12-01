@@ -1,7 +1,7 @@
 """Compara la página generada con la v9 original: paneles, teoría (20 apartados), ayudas, bancos, retos y PDF."""
-import subprocess,time,json,sys
+import subprocess,time,json,sys,os
 from playwright.sync_api import sync_playwright
-A=subprocess.Popen(['python3','-m','http.server','8780','-d','/home/claude/work/plataforma/dist'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+A=subprocess.Popen(['python3','-m','http.server','8780','-d',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'dist')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 B=subprocess.Popen(['python3','-m','http.server','8781','-d','/home/claude/work/glass/pwa9'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(1.2)
 GRAB=r"""async()=>{

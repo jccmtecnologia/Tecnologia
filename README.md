@@ -9,7 +9,19 @@ Un solo código fuente genera:
 python3 build.py              # genera dist/ y out/
 python3 tools/test_equiv.py   # compara Máquinas térmicas con la v9 original (fase 0)
 python3 tools/test_func.py    # portal, simulacro, tests, PDF, sin conexión, un solo archivo
+python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teoría, retos, simulacro y PDF
 ```
+
+## Laboratorios publicados
+
+| Asignatura | Laboratorio | Contenido |
+| --- | --- | --- |
+| Tecnología e Ingeniería II | Máquinas térmicas | 6 simulaciones, 20 apartados de teoría, 102 preguntas, 37 retos, 18 problemas |
+| Tecnología e Ingeniería II | Neumática e hidráulica (fase 1) | Principios físicos, cilindros, válvulas y calculadora; 17 apartados, 60 preguntas, 13 retos, 12 problemas |
+
+## Licencia
+
+Material con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es): se puede copiar y adaptar citando la autoría, sin uso comercial y compartiendo con la misma licencia. Ver `LICENSE`.
 
 Requisitos: Python 3 y Node (solo para contar apartados y preguntas en el portal). Las pruebas usan Playwright con Chrome.
 
@@ -40,7 +52,7 @@ src/
       theory.js                 LAB.theory(h) → {GRP, SABERES, SEC}
       banco.js                  LAB.banco = {intro, groups}
       print.js                  LAB.print(h) → {RES, cover, …}
-tools/                          generador del banco, estadísticas, pruebas
+tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
 ```
 
 ## Cómo añadir un laboratorio

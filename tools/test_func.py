@@ -1,7 +1,7 @@
 """Pruebas funcionales de la plataforma generada."""
 import subprocess,time,sys,os
 from playwright.sync_api import sync_playwright
-D='/home/claude/work/plataforma'
+import os;D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S=subprocess.Popen(['python3','-m','http.server','8782','-d',f'{D}/dist'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 fails=[];ok=lambda c,m:(print(('✔ ' if c else '✘ ')+m),None if c else fails.append(m))
 try:
@@ -15,11 +15,11 @@ try:
   ok(pg.locator('.pt-card').count()==1,'portal raíz: 1 asignatura')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
-  ok(pg.locator('.pt-card:not(.off)').count()==1,'1 laboratorio disponible')
-  prog=pg.locator('[data-prog]').inner_text();print('   progreso:',prog.replace('\n',' '))
+  ok(pg.locator('.pt-card:not(.off)').count()==2,'2 laboratorios disponibles')
+  prog=pg.locator('[data-prog]').first.inner_text();print('   progreso:',prog.replace('\n',' '))
   ok('3' in prog and '20' in prog and '8,8' in prog,'el portal lee el progreso antiguo (3/20, media 8,8)')
   pg.screenshot(path=f'{D}/shots/portal_tei2.png',full_page=True)
-  pg.click('.pt-card:not(.off) >> text=Abrir');pg.wait_for_timeout(1200)
+  pg.click('.pt-card:not(.off) >> nth=0 >> text=Abrir');pg.wait_for_timeout(1200)
   ok('maquinas-termicas' in pg.url,'abre el laboratorio')
   ok(pg.evaluate("localStorage.getItem('tei2.maquinas-termicas.best')")is not None,'migración: clave nueva tei2.maquinas-termicas.best creada')
   pg.screenshot(path=f'{D}/shots/lab_inicio.png')

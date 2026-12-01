@@ -26,6 +26,9 @@ PLATFORM = json.loads(rd(SRC, 'platform.json'))
 CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css'))
 CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css'))
 core = lambda f: rd(CORE, 'js', f)
+LIC = PLATFORM.get('license', {})
+LICENSE_HTML = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license" style="color:inherit">{LIC["name"]}</a>: '
+                'puedes copiar y adaptar el material citando la autoría, sin uso comercial y compartiendo con la misma licencia.') if LIC else ''
 
 # ------------------------------------------------------------------ páginas de laboratorio
 def head(title, desc, mode, up, apple_title):
@@ -68,7 +71,7 @@ def build_lab(subj, lab_dir, mode):
     teoria = f'<section class="panel" id="teoria">\n<h2>{tp["h2"]}</h2>\n<p>{tp["p"]}</p>\n<div id="teoriaApp"></div>\n</section>\n\n'
     retos = f'<section class="panel" id="retos">\n<h2>{rp["h2"]}</h2>\n<p>{rp["p"]}</p>\n<div id="retosApp"></div>\n</section>\n'
     page += secs[0] + teoria + ''.join(secs[1:]) + retos
-    page += f'</main>\n<footer>{m["footer"]}</footer>\n'
+    page += f'</main>\n<footer>{m["footer"]}<br>{LICENSE_HTML}</footer>\n'
     cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode,
            'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None,
            'portal': '../' if mode == 'pwa' else None}
@@ -120,7 +123,7 @@ def portal_page(title, desc, up, h1, lead, body, crumb=''):
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + CSS_PORTAL + '</style>\n</head>\n'
             f'<body class="glass" data-sw="{up}sw.js" data-scope="{up}">\n<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
             '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.</footer>\n<script>' + PORTAL_JS + '</script>\n</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + '</script>\n</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')

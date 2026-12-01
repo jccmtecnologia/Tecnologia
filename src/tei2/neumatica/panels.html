@@ -1,0 +1,142 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La neumática usa <b>aire comprimido</b> para producir movimiento y fuerza; la hidráulica hace lo mismo con <b>aceite</b>. En los dos casos la clave es la misma: una <b>presión</b> que actúa sobre una <b>superficie</b> genera una <b>fuerza</b>, y unas <b>válvulas</b> deciden hacia dónde va el fluido.</p>
+<div class="grid">
+<div class="card"><h3>🧪 Principios físicos</h3><p>Pascal: la presión se transmite igual en todo el fluido. Boyle: al comprimir el aire, su volumen baja.</p><div class="formula">p = F / A · p₁·V₁ = p₂·V₂</div></div>
+<div class="card"><h3>↔️ Cilindros</h3><p>Convierten la presión del aire en una fuerza lineal. Consumen aire en cada ciclo.</p><div class="formula">F = p · A · consumo = A·L·(p+1)/1</div></div>
+<div class="card"><h3>🔀 Válvulas</h3><p>Abren, cierran y dirigen el aire. Se nombran por sus vías, posiciones, accionamiento y retorno.</p><div class="formula">3/2 NC · pulsador · retorno por muelle</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La <b>presión</b> es fuerza por unidad de superficie: 1 bar = 10⁵ Pa = 10 N/cm².</li><li>Los manómetros miden <b>presión relativa</b> (por encima de la atmosférica). Para la ley de Boyle hace falta la <b>absoluta</b>: p<sub>abs</sub> = p<sub>rel</sub> + p<sub>atm</sub>.</li><li>El aire se mide en <b>condiciones normales</b> (a presión atmosférica): es el aire que aspira el compresor.</li></ol>
+<p class="warning">Convención del laboratorio: <b>1 bar = 1 atm</b> (p<sub>atm</sub> = 1 bar), como en los modelos de examen de la UCLM. El valor real es 1,013 bar; la diferencia es menor del 2 %.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con símbolo, unidad y significado.</li>
+<li><b>Teoría C.3</b>: recorrido teórico adaptado a Castilla-La Mancha, con la ficha de la EvAU, simbología, problemas resueltos y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos de cálculo con datos aleatorios, un <b>Simulacro EvAU</b> del ejercicio de neumática y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="principios">
+<h2>Simulación 1 · Principios físicos</h2>
+<p>Dos leyes explican casi todo lo que verás en neumática e hidráulica: el <b>principio de Pascal</b> (prensa hidráulica) y la <b>ley de Boyle-Mariotte</b> (compresión del aire).</p>
+<h3 style="margin-top:6px">A · Principio de Pascal: la prensa hidráulica</h3>
+<div class="lab">
+<div class="card">
+<label for="pF1">Fuerza en el émbolo pequeño F₁: <b id="pF1V">200</b> N</label><input id="pF1" type="range" min="20" max="1000" step="10" value="200">
+<label for="pD1">Diámetro del émbolo pequeño D₁: <b id="pD1V">20</b> mm</label><input id="pD1" type="range" min="10" max="60" step="1" value="20">
+<label for="pD2">Diámetro del émbolo grande D₂: <b id="pD2V">100</b> mm</label><input id="pD2" type="range" min="40" max="300" step="5" value="100">
+<label for="pX1">Recorrido del émbolo pequeño x₁: <b id="pX1V">10</b> cm</label><input id="pX1" type="range" min="1" max="20" step="1" value="10">
+<div class="playbar"><button class="btn primary" id="pPlay" type="button">▶ Empujar el émbolo</button></div>
+<div class="formula">p = F₁/A₁ = F₂/A₂ · x₁·A₁ = x₂·A₂</div>
+<p id="pMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="pStage"></div>
+<div class="kgrid" id="pK"></div></div>
+</div>
+<h3 style="margin-top:18px">B · Ley de Boyle-Mariotte: comprimir aire</h3>
+<div class="lab">
+<div class="card">
+<label for="bV1">Aire aspirado en condiciones normales V₁: <b id="bV1V">10</b> L</label><input id="bV1" type="range" min="1" max="50" step="1" value="10">
+<label for="bP2">Presión de trabajo (relativa) p₂: <b id="bP2V">6</b> bar</label><input id="bP2" type="range" min="0" max="10" step="0.5" value="6">
+<div class="formula">p₁·V₁ = p₂·V₂ (presiones absolutas, T constante)<br>p<sub>abs</sub> = p<sub>rel</sub> + 1 bar</div>
+<p id="bMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="bStage"></div>
+<div class="kgrid" id="bK"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Prueba a pensar</h3><p>En la prensa, ¿qué ganas y qué pierdes al hacer el émbolo grande el doble de ancho? En el aire comprimido, ¿por qué una presión relativa de 6 bar reduce el volumen 7 veces y no 6?</p><p class="muted">Mira el trabajo de los dos émbolos y la presión absoluta en las tarjetas de resultados.</p></div>
+</section>
+
+<section class="panel" id="cilindros">
+<h2>Simulación 2 · Cilindros neumáticos</h2>
+<p>Elige un cilindro de <b>simple</b> o de <b>doble efecto</b>, cambia sus medidas y la presión, y observa la fuerza que da y el aire que consume. Es el cálculo de la opción b del ejercicio de neumática de la EvAU.</p>
+<div class="lab">
+<div class="card">
+<label>Tipo de cilindro</label>
+<div class="seg" id="cTipo" role="group" aria-label="Tipo de cilindro"><button type="button" data-v="se" class="active">Simple efecto</button><button type="button" data-v="de">Doble efecto</button></div>
+<label for="cD">Diámetro del émbolo D: <b id="cDV">50</b> mm</label><input id="cD" type="range" min="10" max="200" step="1" value="50">
+<label for="cd">Diámetro del vástago d: <b id="cdV">20</b> mm</label><input id="cd" type="range" min="4" max="80" step="1" value="20">
+<label for="cL">Carrera L: <b id="cLV">250</b> mm</label><input id="cL" type="range" min="10" max="1000" step="10" value="250">
+<label for="cP">Presión de trabajo p: <b id="cPV">6</b> bar</label><input id="cP" type="range" min="1" max="10" step="0.5" value="6">
+<label for="cN">Ciclos por minuto n: <b id="cNV">12</b></label><input id="cN" type="range" min="1" max="60" step="1" value="12">
+<label for="cR">Pérdidas por rozamiento: <b id="cRV">12</b> % de la fuerza teórica</label><input id="cR" type="range" min="0" max="25" step="1" value="12">
+<label for="cM">Fuerza del muelle: <b id="cMV">6</b> % de la fuerza teórica</label><input id="cM" type="range" min="0" max="20" step="1" value="6">
+</div>
+<div><div class="svgstage" id="cStage"></div>
+<div class="playbar"><button class="btn primary" id="cPlay" type="button">▶ Ciclo automático</button><button class="btn" id="cStep" type="button">Avanzar / retroceder</button><span class="muted" id="cState">Vástago recogido</span></div>
+<div class="kgrid" id="cK"></div></div>
+</div>
+<div class="card" id="cStepsCard" style="margin-top:14px"><h3>Desarrollo con tus datos</h3><div id="cSteps"></div></div>
+</section>
+
+<section class="panel" id="valvulas">
+<h2>Simulación 3 · Válvulas distribuidoras</h2>
+<p>Elige una válvula, su accionamiento y su retorno. Acciónala y observa cómo se desplaza el símbolo, qué vías se comunican y qué hace el cilindro. Es lo que te piden al <b>nombrar los elementos</b> de un esquema en la opción a del ejercicio de neumática.</p>
+<div class="lab">
+<div class="card">
+<label for="vTipo">Vías / posiciones</label><select id="vTipo"><option value="2/2NC">2/2 normalmente cerrada</option><option value="3/2NC" selected>3/2 normalmente cerrada</option><option value="3/2NA">3/2 normalmente abierta</option><option value="4/2">4/2</option><option value="5/2">5/2</option><option value="5/3CC">5/3 de centro cerrado</option></select>
+<label for="vAct">Accionamiento</label><select id="vAct"><option value="pulsador" selected>Pulsador</option><option value="palanca">Palanca</option><option value="pedal">Pedal</option><option value="rodillo">Rodillo (final de carrera)</option><option value="neumatico">Pilotaje neumático</option><option value="electro">Electroimán (electroválvula)</option></select>
+<label for="vRet">Retorno</label><select id="vRet"><option value="muelle" selected>Muelle (monoestable)</option><option value="neumatico">Pilotaje neumático (biestable)</option><option value="electro">Electroimán (biestable)</option></select>
+<div class="playbar" id="vBtns"></div>
+<div class="formula" id="vName"></div>
+<ul id="vConn" class="csteps"></ul>
+</div>
+<div><div class="svgstage" id="vStage"></div>
+<p class="muted" id="vMsg"></p></div>
+</div>
+<h3 style="margin-top:18px">Funciones lógicas con válvulas: selectora (O) y de simultaneidad (Y)</h3>
+<div class="lab">
+<div class="card">
+<p>Activa las entradas y observa la salida. Se usan para mandar un cilindro desde dos puntos (O) o para el mando de seguridad a dos manos (Y).</p>
+<div class="playbar"><button class="btn" id="lgX" type="button" aria-pressed="false">Entrada X: 0</button><button class="btn" id="lgY" type="button" aria-pressed="false">Entrada Y: 0</button></div>
+<div id="lgTable"></div>
+</div>
+<div class="svgstage" id="lgStage"></div>
+</div>
+<h3 style="margin-top:18px">Otros símbolos que debes reconocer</h3>
+<div class="symgrid" id="symGrid"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Introduce los datos de un ejercicio y obtén el resultado con el <b>desarrollo paso a paso</b>, igual que lo escribirías en el examen. Convención: 1 bar = 1 atm.</p>
+<div class="grid">
+<div class="card"><h3>Fuerza de un cilindro</h3>
+<label for="kTipo">Tipo</label><select id="kTipo"><option value="se">Simple efecto</option><option value="de">Doble efecto</option></select>
+<label for="kP">Presión p (bar)</label><input id="kP" type="number" value="6" min="0" step="0.5">
+<label for="kD">Diámetro del émbolo D (mm)</label><input id="kD" type="number" value="50" min="1">
+<label for="kd">Diámetro del vástago d (mm) · doble efecto</label><input id="kd" type="number" value="20" min="0">
+<label for="kR">Pérdidas por rozamiento (% de F teórica)</label><input id="kR" type="number" value="12" min="0" max="100">
+<label for="kM">Fuerza del muelle (% de F teórica) · simple efecto</label><input id="kM" type="number" value="6" min="0" max="100">
+<button class="btn primary" id="calcF">Calcular fuerzas</button><p class="kpi" id="fOut">—</p>
+<div class="formula">F = p·A · Fef = F − Froz − Fmuelle</div></div>
+<div class="card"><h3>Consumo de aire</h3>
+<label for="aTipo">Tipo</label><select id="aTipo"><option value="se">Simple efecto</option><option value="de">Doble efecto</option></select>
+<label for="aD">Diámetro del émbolo D (mm)</label><input id="aD" type="number" value="50" min="1">
+<label for="ad">Diámetro del vástago d (mm) · doble efecto</label><input id="ad" type="number" value="20" min="0">
+<label for="aL">Carrera L (mm)</label><input id="aL" type="number" value="250" min="1">
+<label for="aP">Presión p (bar)</label><input id="aP" type="number" value="6" min="0" step="0.5">
+<label for="aN">Ciclos por minuto n</label><input id="aN" type="number" value="12" min="0">
+<button class="btn primary" id="calcA">Calcular consumo</button><p class="kpi" id="aOut">—</p>
+<div class="formula">V = A·L·(p + 1)/1 · Q = V·n</div></div>
+<div class="card"><h3>Diámetro a partir del consumo</h3>
+<p class="muted" style="margin:0">Cilindro de simple efecto: conoces el aire que gasta por ciclo en condiciones normales.</p>
+<label for="iV">Consumo por ciclo en condiciones normales V (cm³)</label><input id="iV" type="number" value="9.5" min="0" step="0.1">
+<label for="iL">Carrera L (cm)</label><input id="iL" type="number" value="25" min="0.1" step="0.1">
+<label for="iP">Presión p (bar)</label><input id="iP" type="number" value="8" min="0" step="0.5">
+<button class="btn primary" id="calcI">Calcular diámetro</button><p class="kpi" id="iOut">—</p>
+<div class="formula">A = V·patm / (L·(p + patm)) · D = √(4A/π)</div></div>
+<div class="card"><h3>Prensa hidráulica</h3>
+<label for="hF1">Fuerza F₁ (N)</label><input id="hF1" type="number" value="200" min="0">
+<label for="hD1">Diámetro del émbolo pequeño D₁ (mm)</label><input id="hD1" type="number" value="20" min="1">
+<label for="hD2">Diámetro del émbolo grande D₂ (mm)</label><input id="hD2" type="number" value="100" min="1">
+<button class="btn primary" id="calcH">Calcular</button><p class="kpi" id="hOut">—</p>
+<div class="formula">p = F₁/A₁ · F₂ = p·A₂</div></div>
+<div class="card"><h3>Ley de Boyle</h3>
+<label for="yV1">Volumen inicial V₁ (L)</label><input id="yV1" type="number" value="10" min="0">
+<label for="yP1">Presión inicial (relativa) p₁ (bar)</label><input id="yP1" type="number" value="0" min="0" step="0.5">
+<label for="yP2">Presión final (relativa) p₂ (bar)</label><input id="yP2" type="number" value="6" min="0" step="0.5">
+<button class="btn primary" id="calcY">Calcular volumen</button><p class="kpi" id="yOut">—</p>
+<div class="formula">p₁·V₁ = p₂·V₂ (absolutas)</div></div>
+</div>
+</section>
