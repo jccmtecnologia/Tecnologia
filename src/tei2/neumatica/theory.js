@@ -5,17 +5,17 @@ const GRP=['Punto de partida','Fundamentos','Producción y actuadores','Válvula
 /* [saber, apartado, laboratorio, test, tipo] */
 const SABERES=[
  ['Principios físicos: presión, principio de Pascal y ley de Boyle-Mariotte; presión absoluta y relativa','principios','principios','principios','t'],
- ['Producción y preparación del aire comprimido: compresor, depósito y unidad de mantenimiento','produccion','valvulas','teoria','t'],
+ ['Producción y preparación del aire comprimido: compresor, depósito, presostato y unidad de mantenimiento','produccion','aire','aire','t'],
  ['Actuadores: cilindros de simple y doble efecto, partes y funcionamiento','actuadores','cilindros','cilindros','t'],
  ['Válvulas distribuidoras: vías, posiciones, numeración y designación','valvulas','valvulas','valvulas','t'],
  ['Accionamientos y retornos; válvulas monoestables y biestables','accionamientos','valvulas','valvulas','t'],
  ['Válvulas de bloqueo y de caudal: antirretorno, selectora, simultaneidad y estranguladoras','otras','valvulas','valvulas','t'],
- ['Esquemas característicos: mando directo e indirecto, desde dos puntos, a dos manos y regulación de velocidad','circuitos','valvulas','valvulas','t'],
- ['Secuencias de movimientos y diagrama espacio-fase','secuencias','valvulas','teoria','t'],
- ['Hidráulica: componentes, caudal, velocidad y potencia','hidraulica','principios','teoria','t'],
+ ['Esquemas característicos: mando directo e indirecto, desde dos puntos, a dos manos y regulación de velocidad, retroceso automático, ciclo continuo y parada intermedia','circuitos','circuitos','circuitos','t'],
+ ['Secuencias de movimientos, finales de carrera y diagrama espacio-fase','secuencias','circuitos','circuitos','t'],
+ ['Hidráulica: bomba, limitadora, distribuidor 4/3; caudal, velocidad y potencia','hidraulica','hidraulica','hidraulica','t'],
  ['Cálculo de cilindros: fuerza teórica y efectiva, pérdidas y consumo de aire','calculo','cilindros','cilindros','p'],
  ['Prensa hidráulica y ley de Boyle aplicadas a problemas','principios','calculos','calculos','p'],
- ['Ejercicio de neumática de la EvAU: identificar los elementos de un esquema y explicar su funcionamiento','metodo','valvulas','evau','p']];
+ ['Ejercicio de neumática de la EvAU: identificar los elementos de un esquema y explicar su funcionamiento','metodo','circuitos','evau','p']];
 const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
@@ -88,7 +88,10 @@ ${fig(FIG.produccion(),'Del aire de la atmósfera al aire preparado para los con
 <h4>Depósito o acumulador</h4><p>Almacena el aire comprimido, compensa las variaciones de consumo, estabiliza la presión y permite que el compresor no funcione continuamente. Al enfriarse el aire, el vapor de agua condensa: se <b>purga</b> por la parte inferior. Lleva manómetro y válvula de seguridad.</p>
 <h4>Secador y red de distribución</h4><p>El secador elimina la humedad. La red se instala con una ligera <b>pendiente</b> (1–2 %) y las tomas salen por arriba, para que el agua no llegue a los equipos.</p>
 <h4>Unidad de mantenimiento (FRL)</h4><p>Antes de cada máquina se coloca una unidad con <b>filtro</b> (retiene partículas y agua), <b>regulador de presión</b> con manómetro (fija la presión de trabajo aunque varíe la de la red) y <b>lubricador</b> (añade niebla de aceite para las juntas, aunque muchos equipos modernos no lo necesitan).</p>
-${ev('si te piden los elementos de un esquema, la fuente de presión y la unidad de mantenimiento también cuentan como elementos. Nómbralos con su función.')}`,go:{tab:'valvulas',l:'Galería de símbolos',quiz:'teoria'}},
+<h4>Presostato y ciclo del compresor</h4><p>Un <b>presostato</b> arranca el compresor cuando la presión del depósito baja a la de <b>arranque</b> y lo para al llegar a la de <b>parada</b>. Entre ambas, el depósito guarda un aire útil que se consume mientras el compresor está parado.</p>
+${eq('Aire libre en el depósito: V<sub>cn</sub> = V·(p + 1)      (1 bar = 1 atm)<br>Aire útil: ΔV = V·(p<sub>parada</sub> − p<sub>arranque</sub>)<br>En marcha: t<sub>on</sub> = ΔV/(Q<sub>c</sub> − Q<sub>u</sub>)      Parado: t<sub>off</sub> = ΔV/Q<sub>u</sub><br>Fracción de trabajo del compresor = Q<sub>u</sub>/Q<sub>c</sub>')}
+<p>Un depósito mayor no cambia el porcentaje de trabajo, pero alarga los ciclos y reduce los <b>arranques por hora</b>, que son los que más desgastan el motor.</p>
+${ev('si te piden los elementos de un esquema, la fuente de presión y la unidad de mantenimiento también cuentan como elementos. Nómbralos con su función.')}`,go:{tab:'aire',l:'Simulación 2 · Aire comprimido',quiz:'aire'}},
 /* ---------- 5 ---------- */
 {id:'actuadores',g:2,t:'Actuadores: cilindros y motores',k:'Componentes neumáticos',html:()=>`
 <p>Los <b>actuadores</b> transforman la energía del aire en trabajo mecánico. Los más usados son los <b>cilindros</b>, que producen un movimiento lineal.</p>
@@ -97,7 +100,7 @@ ${fig(FIG.cilindros(),'Partes de los cilindros de simple y doble efecto.')}
 <h4>Cilindro de doble efecto</h4><p>Tiene dos tomas: el aire hace el avance y el retroceso. Da fuerza en los dos sentidos y admite carreras largas. Al retroceder, el aire empuja sobre la <b>sección anular</b> (la del émbolo menos la del vástago), así que la fuerza de retroceso es menor que la de avance.</p>
 <h4>Otras variantes</h4><ul><li><b>Con amortiguación</b> al final de la carrera, para evitar golpes.</li><li><b>De doble vástago</b>: misma fuerza en los dos sentidos.</li><li><b>Tándem</b>: dos cilindros en serie para sumar fuerza.</li><li><b>Sin vástago</b> y <b>de giro</b> (actuadores rotativos de ángulo limitado).</li></ul>
 <h4>Motores neumáticos</h4><p>Producen un giro continuo (de paletas, de engranajes, de turbina). Se usan en herramientas: taladros, amoladoras, atornilladores.</p>
-${tip('En los esquemas, los cilindros se numeran 1.0, 2.0… o con letras A, B… La cifra o letra identifica la cadena de mando de cada cilindro.')}`,go:{tab:'cilindros',l:'Simulación 2 · Cilindros',quiz:'cilindros'}},
+${tip('En los esquemas, los cilindros se numeran 1.0, 2.0… o con letras A, B… La cifra o letra identifica la cadena de mando de cada cilindro.')}`,go:{tab:'cilindros',l:'Simulación 3 · Cilindros',quiz:'cilindros'}},
 /* ---------- 6 ---------- */
 {id:'calculo',g:2,t:'Cálculo de cilindros: fuerza y consumo de aire',k:'Cálculo de cilindros',html:()=>`
 <p>Es el contenido de la <b>opción b</b> del ejercicio de neumática de la EvAU.</p>
@@ -112,7 +115,7 @@ ${tbl(['Pérdidas','Fuerza efectiva'],[['Rozamiento 10 %','0,90·F'],['Rozamient
 ${eq('Simple efecto: V<sub>ciclo</sub> = A·L·(p + 1)/1<br>Doble efecto: V<sub>ciclo</sub> = [A·L + (A − a)·L]·(p + 1)/1<br>Consumo: Q = V<sub>ciclo</sub>·n      (n = ciclos por minuto)')}
 <p>Si te dan el consumo y te piden el diámetro, despeja: A = V<sub>ciclo</sub>/(L·(p + 1)) y D = √(4A/π).</p>
 ${ev('Tres errores típicos: usar la presión absoluta en la fuerza (se usa la relativa), olvidar el +1 en el consumo y olvidar que en el doble efecto el retroceso usa el área anular.')}
-${det('Ejemplo · cilindro de simple efecto',`<p>D = 40 mm, L = 100 mm, p = 6 bar, rozamiento 10 %, muelle 8 %, 20 ciclos/min.</p>${eq('A = π·4²/4 = 12,57 cm² = 12,57·10⁻⁴ m²<br>F = 6·10⁵ · 12,57·10⁻⁴ = 753,98 N<br>F<sub>ef</sub> = 753,98 − 75,40 − 60,32 = 618,27 N   (0,82·F)<br>V<sub>ciclo</sub> = 12,57·10·(6 + 1) = 879,65 cm³<br>Q = 879,65·20 = 17 592,9 cm³/min ≈ 17,59 L/min')}`)}`,go:{tab:'cilindros',l:'Simulación 2 · Cilindros',quiz:'cilindros'}},
+${det('Ejemplo · cilindro de simple efecto',`<p>D = 40 mm, L = 100 mm, p = 6 bar, rozamiento 10 %, muelle 8 %, 20 ciclos/min.</p>${eq('A = π·4²/4 = 12,57 cm² = 12,57·10⁻⁴ m²<br>F = 6·10⁵ · 12,57·10⁻⁴ = 753,98 N<br>F<sub>ef</sub> = 753,98 − 75,40 − 60,32 = 618,27 N   (0,82·F)<br>V<sub>ciclo</sub> = 12,57·10·(6 + 1) = 879,65 cm³<br>Q = 879,65·20 = 17 592,9 cm³/min ≈ 17,59 L/min')}`)}`,go:{tab:'cilindros',l:'Simulación 3 · Cilindros',quiz:'cilindros'}},
 /* ---------- 7 ---------- */
 {id:'valvulas',g:3,t:'Válvulas distribuidoras: símbolo y designación',k:'Válvulas',html:()=>`
 <p>Las <b>válvulas distribuidoras</b> (o vías) abren, cierran y dirigen el paso del aire. Se representan con un símbolo normalizado (norma ISO 1219).</p>
@@ -125,7 +128,7 @@ ${fig(FIG.valvula(),'Cómo se lee el símbolo de una válvula.')}
 ${tbl(['Válvula','Uso típico'],[['2/2','Abrir o cerrar un paso (llave)'],['3/2 NC','Mandar un cilindro de simple efecto; dar señales de pilotaje'],['3/2 NA','Igual, pero con salida en reposo'],['4/2 y 5/2','Mandar un cilindro de doble efecto'],['5/3','Doble efecto con parada intermedia (centro cerrado, abierto o a escape)']])}
 <h4>Numeración de las vías (ISO 5599)</h4>
 ${tbl(['Número','Letra (norma antigua)','Función'],[['1','P','Alimentación de presión'],['2 y 4','A y B','Utilización (salidas a los cilindros)'],['3 y 5','R y S','Escape'],['12 y 14','Y y Z','Pilotaje: la señal 12 comunica 1 con 2; la 14, 1 con 4']])}
-${ev('la designación completa vale puntos: «válvula 3/2 normalmente cerrada, accionada por pulsador y con retorno por muelle». No basta con «válvula 3/2».')}`,go:{tab:'valvulas',l:'Simulación 3 · Válvulas',quiz:'valvulas'}},
+${ev('la designación completa vale puntos: «válvula 3/2 normalmente cerrada, accionada por pulsador y con retorno por muelle». No basta con «válvula 3/2».')}`,go:{tab:'valvulas',l:'Simulación 4 · Válvulas',quiz:'valvulas'}},
 /* ---------- 8 ---------- */
 {id:'accionamientos',g:3,t:'Accionamientos y retornos',k:'Válvulas',html:()=>`
 <p>El <b>accionamiento</b> es lo que cambia la válvula de posición. Se dibuja junto a la casilla que activa. El <b>retorno</b> se dibuja en el lado contrario.</p>
@@ -135,7 +138,7 @@ ${tbl(['Tipo','Ejemplos','Cuándo se usa'],[['Manual','Pulsador, palanca, pedal'
 <ul><li><b>Monoestable</b>: con retorno por muelle. Solo tiene una posición estable: al dejar de accionarla, vuelve al reposo.</li>
 <li><b>Biestable</b>: con accionamiento en los dos lados (por ejemplo, pilotaje 14 y 12). Se queda en la última posición aunque desaparezca la señal: funciona como una <b>memoria</b>.</li></ul>
 <p>Las válvulas de 3 posiciones (5/3) suelen estar <b>centradas por muelles</b>: sin señal vuelven a la posición central.</p>
-${tip('En la simulación de válvulas, elige un retorno por pilotaje y comprueba que la válvula «recuerda» la última señal.')}`,go:{tab:'valvulas',l:'Simulación 3 · Válvulas',quiz:'valvulas'}},
+${tip('En la simulación de válvulas, elige un retorno por pilotaje y comprueba que la válvula «recuerda» la última señal.')}`,go:{tab:'valvulas',l:'Simulación 4 · Válvulas',quiz:'valvulas'}},
 /* ---------- 9 ---------- */
 {id:'otras',g:3,t:'Válvulas de bloqueo, caudal y presión',k:'Válvulas',html:()=>`
 <h4>Válvulas de bloqueo</h4><ul>
@@ -170,14 +173,21 @@ ${fig(FIG.cAnd(),'Mando a dos manos con una válvula de simultaneidad.')}
 <h4>6 · Regulación de velocidad</h4>
 <p>Lo más habitual es <b>estrangular el escape</b>: el aire que sale del cilindro pasa por la estrangulación y el que entra lo hace libre por el antirretorno. El movimiento es más suave y estable que si se estrangula la entrada.</p>
 ${fig(FIG.c6(),'Regulación de la velocidad de avance estrangulando el escape.')}
-${ev('en la opción a, explica el circuito en orden: <b>estado de reposo</b> → qué pasa al <b>accionar</b> cada elemento (qué vías se comunican, qué cámara recibe aire y cuál escapa) → qué pasa al <b>soltar</b>.')}`,go:{tab:'valvulas',l:'Simulación 3 · Válvulas',quiz:'valvulas'}},
+<h4>7 · Retroceso automático con final de carrera</h4>
+<p>Un pulso en 1.2 pilota la 5/2 biestable y el cilindro sale; al final de la carrera pisa el rodillo <b>a1</b>, que pilota la válvula en sentido contrario y el cilindro vuelve solo. Si 1.2 sigue pulsado cuando el vástago llega a a1, la válvula recibe dos señales contrarias y no cambia: es el problema de las <b>señales permanentes</b>.</p>
+${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[7]).svg({static:true}),'Avance por pulsador y retroceso automático con el final de carrera a1.'):''}
+<h4>8 · Ciclo continuo A+ A−</h4><p>Una palanca de marcha y el final de carrera <b>a0</b> llegan a una válvula de simultaneidad: un ciclo solo empieza con el cilindro dentro. Mientras la marcha esté puesta, el cilindro sale y entra sin parar; al quitarla, termina el ciclo y se para dentro.</p>
+<h4>9 · Parada intermedia con válvula 5/3</h4><p>Con la válvula de <b>centro cerrado</b> en reposo, el aire queda encerrado en las dos cámaras y el cilindro se para donde esté. Por la compresibilidad del aire la parada no es muy precisa; para posicionar con precisión se usa la hidráulica.</p>
+${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[9]).svg({static:true}),'Parada intermedia con una válvula 5/3 de centro cerrado accionada por palanca.'):''}
+${tip('En la Simulación 5 puedes accionar los diez esquemas y leer su funcionamiento paso a paso. En el Simulacro EvAU hay una opción a con esquemas aleatorios.')}
+${ev('en la opción a, explica el circuito en orden: <b>estado de reposo</b> → qué pasa al <b>accionar</b> cada elemento (qué vías se comunican, qué cámara recibe aire y cuál escapa) → qué pasa al <b>soltar</b>.')}`,go:{tab:'circuitos',l:'Simulación 5 · Circuitos',quiz:'circuitos'}},
 /* ---------- 11 ---------- */
 {id:'secuencias',g:4,t:'Secuencias y diagrama espacio-fase',k:'Esquemas característicos',html:()=>`
 <p>En los automatismos los cilindros siguen una secuencia. Se nombran con letras mayúsculas y un signo: <b>A+</b> (el vástago de A sale) y <b>A−</b> (entra). La secuencia «A+ B+ A− B−» indica el orden de los movimientos.</p>
 <p>Los <b>finales de carrera</b> se nombran con minúscula y un número: <b>a0</b> detecta que A está dentro y <b>a1</b> que está fuera. Suelen ser válvulas 3/2 con accionamiento por rodillo.</p>
 ${fig(FIG.espacio(),'Diagrama espacio-fase de un ciclo A+ A−.')}
 <h4>Ciclo automático A+ A−</h4><ol><li>Con A dentro (a0 pisado), el pulsador de marcha pilota la 5/2 biestable: A sale (A+).</li><li>Al llegar al final, A pisa <b>a1</b>, que pilota la 5/2 en sentido contrario: A vuelve (A−).</li><li>Al llegar atrás pisa a0. Si la marcha sigue pulsada (o hay un selector de ciclo continuo), empieza otro ciclo.</li></ol>
-${tip('El diagrama espacio-fase representa en vertical la posición de cada cilindro (0 dentro, 1 fuera) y en horizontal las fases. Sirve para diseñar y comprobar la secuencia antes de montar el circuito.')}`,go:{tab:'valvulas',l:'Simulación 3 · Válvulas',quiz:'teoria'}},
+${tip('El diagrama espacio-fase representa en vertical la posición de cada cilindro (0 dentro, 1 fuera) y en horizontal las fases. Sirve para diseñar y comprobar la secuencia antes de montar el circuito.')}`,go:{tab:'circuitos',l:'Simulación 5 · Circuitos',quiz:'circuitos'}},
 /* ---------- 12 ---------- */
 {id:'hidraulica',g:5,t:'Hidráulica: componentes y cálculos',k:'Hidráulica',html:()=>`
 <p>Un circuito oleohidráulico usa <b>aceite</b> en un circuito cerrado: el aceite sale del depósito, lo impulsa la bomba, trabaja en los actuadores y vuelve al depósito.</p>
@@ -191,7 +201,10 @@ ${fig(FIG.hidraulico(),'Circuito hidráulico básico.')}
 <h4>Cálculos básicos</h4>
 ${eq('Fuerza: F = p·A<br>Velocidad del vástago: v = Q/A      (Q en m³/s, A en m² ⇒ v en m/s)<br>Potencia hidráulica: P = p·Q      (Pa · m³/s = W)<br>Rendimiento: η = P<sub>útil</sub>/P<sub>absorbida</sub>')}
 ${det('Ejemplo · cilindro hidráulico',`<p>D = 80 mm, p = 100 bar, Q = 20 L/min.</p>${eq('A = π·0,08²/4 = 5,027·10⁻³ m²<br>F = 100·10⁵ · 5,027·10⁻³ = 50 265 N ≈ 50,3 kN<br>Q = 20/60 000 = 3,333·10⁻⁴ m³/s ⇒ v = Q/A = 0,0663 m/s ≈ 6,6 cm/s<br>P = p·Q = 10⁷ · 3,333·10⁻⁴ = 3333 W ≈ 3,3 kW')}`)}
-${ev('en hidráulica no hay condiciones normales: el aceite no se comprime, así que el volumen es el mismo a cualquier presión.')}`,go:{tab:'principios',l:'Prensa hidráulica',quiz:'teoria'}},
+<h4>Presión, velocidad y limitadora</h4><p>La bomba da un caudal casi constante: la <b>velocidad</b> la fija el caudal (v = Q/A) y la <b>presión</b> la fija la carga (p = F/A). Si la carga exige más presión que el tarado de la limitadora, esta abre, el aceite vuelve al depósito y el cilindro se para: la fuerza máxima es F<sub>máx</sub> = p<sub>tarado</sub>·A.</p>
+${eq('Retroceso de un doble efecto: v<sub>ret</sub> = Q/(A − a) > v<sub>av</sub><br>Potencia del motor de la bomba: P<sub>motor</sub> = p·Q/η')}
+<p>Con una distribuidora <b>4/3 de centro cerrado</b> en el centro, el cilindro queda bloqueado y todo el caudal sale por la limitadora a la presión de tarado: esa energía se convierte en calor.</p>
+${ev('en hidráulica no hay condiciones normales: el aceite no se comprime, así que el volumen es el mismo a cualquier presión.')}`,go:{tab:'hidraulica',l:'Simulación 6 · Hidráulica',quiz:'hidraulica'}},
 /* ---------- 13 ---------- */
 {id:'metodo',g:6,t:'Cómo resolver el ejercicio de neumática de la EvAU',k:'Ejercicio EvAU',html:()=>`
 <h4>Opción a · Identificar y explicar un esquema</h4>

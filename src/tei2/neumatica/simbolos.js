@@ -20,6 +20,7 @@ const VALVES={
  '3/2NA':{n:2,rest:1,name:'3/2 normalmente abierta',top:{2:.5},bot:{1:.25,3:.75},sq:[[['a','2','3'],['x','1']],[['a','1','2'],['x','3']]]},
  '4/2':{n:2,rest:1,name:'4/2',top:{4:.25,2:.75},bot:{1:.25,3:.75},sq:[[['a','1','4'],['a','2','3']],[['a','1','2'],['a','4','3']]]},
  '5/2':{n:2,rest:1,name:'5/2',top:{4:.3,2:.7},bot:{5:.15,1:.5,3:.85},sq:[[['a','1','4'],['a','2','3'],['x','5']],[['a','1','2'],['a','4','5'],['x','3']]]},
+ '4/3CC':{n:3,rest:1,name:'4/3 de centro cerrado',top:{4:.25,2:.75},bot:{1:.25,3:.75},sq:[[['a','1','4'],['a','2','3']],[['x','4'],['x','2'],['x','1'],['x','3']],[['a','1','2'],['a','4','3']]]},
  '5/3CC':{n:3,rest:1,name:'5/3 de centro cerrado',top:{4:.3,2:.7},bot:{5:.15,1:.5,3:.85},sq:[[['a','1','4'],['a','2','3'],['x','5']],[['x','4'],['x','2'],['x','5'],['x','1'],['x','3']],[['a','1','2'],['a','4','5'],['x','3']]]}
 };
 const ACTS={pulsador:'pulsador',palanca:'palanca',pedal:'pedal',rodillo:'rodillo',neumatico:'pilotaje neumático',electro:'electroimán',muelle:'muelle'};
@@ -76,7 +77,7 @@ function valveWidth(type,S=56){return VALVES[type].n*S}
 function valveName(type,act,ret){const v=VALVES[type];
  const a={pulsador:'pulsador',palanca:'palanca',pedal:'pedal',rodillo:'rodillo (final de carrera)',neumatico:'pilotaje neumático',electro:'electroimán'}[act];
  const r={muelle:'retorno por muelle',neumatico:'retorno por pilotaje neumático (biestable)',electro:'retorno por electroimán (biestable)',pulsador:'retorno por pulsador',palanca:'retorno por palanca'}[ret];
- return `Válvula ${v.name}${type==='5/3CC'?', centrada por muelles,':''} accionada por ${a}${type==='5/3CC'?' en ambos lados':' y '+r}`}
+ const tres=v.n===3;return `Válvula ${v.name}${tres?', centrada por muelles,':''} accionada por ${a}${tres?' en ambos lados':' y '+r}`}
 
 /* ---------------- Cilindros ----------------
    pos 0 = vástago recogido, 1 = vástago fuera. */
@@ -125,6 +126,9 @@ function frl(x,y){/* unidad de mantenimiento (filtro, regulador con manómetro, 
  +TX(x+28,y+64,'filtro',{s:10})+TX(x+80,y+64,'regulador',{s:10})+TX(x+132,y+64,'lubricador',{s:10})}
 function compressor(x,y,hyd){return `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="${K.ln}" stroke-width="2"/><path d="M${x-8} ${y+2}L${x+8} ${y+2}L${x} ${y-16}Z" fill="${hyd?K.ln:'none'}" stroke="${K.ln}" stroke-width="2"/>`+`<circle cx="${x-34}" cy="${y}" r="9" fill="none" stroke="${K.ln}" stroke-width="2"/>`+TX(x-34,y+4,'M',{s:11,c:K.ln})+L(x-25,y,x-18,y,K.ln)+L(x,y-18,x,y-30,K.p,2.2)}
 function gauge(x,y){return `<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${K.ln}" stroke-width="2"/>`+ARW(x-8,y+8,x+8,y-8,K.ln,1.6)+L(x,y+12,x,y+22,K.ln)}
+/* hidráulica: bomba (triángulo relleno) y depósito */
+function pump(x,y){return `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${K.ln}" stroke-width="2"/><path d="M${x-7} ${y+1}L${x+7} ${y+1}L${x} ${y-14}Z" fill="${K.ln}"/>`}
+function tank(x,y,w=26){return `<path d="M${x-w/2} ${y}V${y+12}H${x+w/2}V${y}" fill="none" stroke="${K.ln}" stroke-width="2"/>`}
 function svg(w,h,body,lbl){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lbl||''}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`}
-return {K,L,TX,ARW,VALVES,ACTS,valve,valveWidth,valveName,actuator,cylinder,source,exhaust,check,shuttle,throttle,frl,compressor,gauge,svg};
+return {pump,tank,K,L,TX,ARW,VALVES,ACTS,valve,valveWidth,valveName,actuator,cylinder,source,exhaust,check,shuttle,throttle,frl,compressor,gauge,svg};
 })();

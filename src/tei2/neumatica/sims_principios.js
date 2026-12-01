@@ -2,6 +2,7 @@
 const fmt=(n,d=1)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d});
 const fmtA=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
 const PATM=1; /* bar · convención 1 bar = 1 atm */
+const eqs=t=>'<span class="eq">'+t+'</span>';
 /* tarjetas de resultados: [etiqueta, valor, nota, insignia] */
 function kcards(id,list){$(id).innerHTML=list.map(k=>`<div class="kcard"><div class="kh"><span>${k[0]}</span>${k[3]?`<span class="kbadge">${k[3]}</span>`:''}</div><div class="kv">${k[1]}</div><small>${k[2]||''}</small></div>`).join('')}
 const rv=id=>+$(id).value;

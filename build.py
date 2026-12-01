@@ -59,7 +59,7 @@ def build_lab(subj, lab_dir, mode):
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + CSS_LAB + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n<body class="glass">\n<header>\n'
+    page += '<style>\n' + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n<body class="glass">\n<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'

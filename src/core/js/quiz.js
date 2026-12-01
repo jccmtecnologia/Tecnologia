@@ -33,8 +33,12 @@ function render(){
   <p>${sel==='general'?'Prueba final que mezcla preguntas de todos los laboratorios y de teoría. Cada intento es distinto.':'Test de autoevaluación del laboratorio. El orden de las preguntas y de las respuestas cambia en cada intento.'}</p>
   <p class="muted"><b>${n}</b> preguntas · recibes la explicación tras cada respuesta${best[sel]!=null?' · mejor nota: <b>'+fmt(best[sel],1)+' / 10</b>':''}</p>
   <button class="btn primary" id="startQ">▶ Empezar el test</button></div>`;
+ /* gancho opcional del laboratorio (p. ej. la opción a del simulacro de neumática) */
+ const extra=sel==='evau'&&LAB.quizExtra&&!(run&&run.k===sel);
+ if(extra)body+='<div id="quizExtra"></div>';
  if(sel!=='general'&&CH[sel])body+=renderChallenges();
  app.innerHTML=`<div class="labsel" id="labSel">${sels}</div>${body}`;
+ if(extra)LAB.quizExtra.mount(document.getElementById('quizExtra'));
 }
 function renderRun(){
  const r=run;

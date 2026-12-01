@@ -5,6 +5,9 @@
 <div class="card"><h3>🧪 Principios físicos</h3><p>Pascal: la presión se transmite igual en todo el fluido. Boyle: al comprimir el aire, su volumen baja.</p><div class="formula">p = F / A · p₁·V₁ = p₂·V₂</div></div>
 <div class="card"><h3>↔️ Cilindros</h3><p>Convierten la presión del aire en una fuerza lineal. Consumen aire en cada ciclo.</p><div class="formula">F = p · A · consumo = A·L·(p+1)/1</div></div>
 <div class="card"><h3>🔀 Válvulas</h3><p>Abren, cierran y dirigen el aire. Se nombran por sus vías, posiciones, accionamiento y retorno.</p><div class="formula">3/2 NC · pulsador · retorno por muelle</div></div>
+<div class="card"><h3>🏭 Aire comprimido</h3><p>Compresor, depósito y presostato: el compresor arranca y para según el consumo.</p><div class="formula">V<sub>cn</sub> = V·(p+1) · trabajo = Q<sub>u</sub>/Q<sub>c</sub></div></div>
+<div class="card"><h3>🔧 Circuitos</h3><p>Diez esquemas característicos animados: mando directo e indirecto, funciones O e Y, regulación de velocidad y automatismos.</p><div class="formula">1.0 cilindro · 1.1 potencia · 1.2… mandos</div></div>
+<div class="card"><h3>🛢️ Hidráulica</h3><p>Bomba, limitadora y distribuidor 4/3: la carga fija la presión y el caudal, la velocidad.</p><div class="formula">p = F/A · v = Q/A · P = p·Q</div></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
 <ol><li>La <b>presión</b> es fuerza por unidad de superficie: 1 bar = 10⁵ Pa = 10 N/cm².</li><li>Los manómetros miden <b>presión relativa</b> (por encima de la atmosférica). Para la ley de Boyle hace falta la <b>absoluta</b>: p<sub>abs</sub> = p<sub>rel</sub> + p<sub>atm</sub>.</li><li>El aire se mide en <b>condiciones normales</b> (a presión atmosférica): es el aire que aspira el compresor.</li></ol>
@@ -13,7 +16,7 @@
 <ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
 <li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con símbolo, unidad y significado.</li>
 <li><b>Teoría C.3</b>: recorrido teórico adaptado a Castilla-La Mancha, con la ficha de la EvAU, simbología, problemas resueltos y formulario.</li>
-<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos de cálculo con datos aleatorios, un <b>Simulacro EvAU</b> del ejercicio de neumática y una prueba general.</li></ul></div>
+<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos de cálculo con datos aleatorios, un <b>Simulacro EvAU</b> del ejercicio de neumática (opción a con esquemas y opción b de cálculo) y una prueba general.</li></ul></div>
 </section>
 
 <section class="panel" id="principios">
@@ -47,8 +50,29 @@
 <div class="card" style="margin-top:14px"><h3>Prueba a pensar</h3><p>En la prensa, ¿qué ganas y qué pierdes al hacer el émbolo grande el doble de ancho? En el aire comprimido, ¿por qué una presión relativa de 6 bar reduce el volumen 7 veces y no 6?</p><p class="muted">Mira el trabajo de los dos émbolos y la presión absoluta en las tarjetas de resultados.</p></div>
 </section>
 
+<section class="panel" id="aire">
+<h2>Simulación 2 · Producción de aire comprimido</h2>
+<p>El compresor llena el depósito y un <b>presostato</b> lo arranca y lo para entre dos presiones. Cambia el tamaño del depósito, el caudal del compresor y el consumo de la instalación, y observa cuánto tiempo trabaja el compresor.</p>
+<div class="lab">
+<div class="card">
+<label for="aV">Volumen del depósito V: <b id="aVV">200</b> L</label><input id="aV" type="range" min="50" max="1000" step="10" value="200">
+<label for="aQc">Caudal del compresor (aire libre): <b id="aQcV">250</b> L/min</label><input id="aQc" type="range" min="50" max="600" step="10" value="250">
+<label for="aQu">Consumo de la instalación (aire libre): <b id="aQuV">120</b> L/min</label><input id="aQu" type="range" min="0" max="500" step="10" value="120">
+<label for="aPon">Presión de arranque del compresor: <b id="aPonV">6</b> bar</label><input id="aPon" type="range" min="3" max="9" step="0.5" value="6">
+<label for="aPoff">Presión de parada del compresor: <b id="aPoffV">8</b> bar</label><input id="aPoff" type="range" min="4" max="10" step="0.5" value="8">
+<label>Velocidad de la simulación</label>
+<div class="seg" id="aSpd" role="group" aria-label="Velocidad"><button type="button" data-v="10">×10</button><button type="button" data-v="60" class="active">×60</button><button type="button" data-v="300">×300</button></div>
+<div class="playbar"><button class="btn primary" id="aPlay" type="button">▶ Arrancar</button><button class="btn" id="aReset" type="button">↺ Depósito vacío</button></div>
+<p id="aMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="aStage"></div><div class="svgstage" id="aChart" style="margin-top:10px"></div>
+<div class="kgrid" id="aK"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo con tus datos</h3><div id="aSteps"></div></div>
+</section>
+
 <section class="panel" id="cilindros">
-<h2>Simulación 2 · Cilindros neumáticos</h2>
+<h2>Simulación 3 · Cilindros neumáticos</h2>
 <p>Elige un cilindro de <b>simple</b> o de <b>doble efecto</b>, cambia sus medidas y la presión, y observa la fuerza que da y el aire que consume. Es el cálculo de la opción b del ejercicio de neumática de la EvAU.</p>
 <div class="lab">
 <div class="card">
@@ -70,7 +94,7 @@
 </section>
 
 <section class="panel" id="valvulas">
-<h2>Simulación 3 · Válvulas distribuidoras</h2>
+<h2>Simulación 4 · Válvulas distribuidoras</h2>
 <p>Elige una válvula, su accionamiento y su retorno. Acciónala y observa cómo se desplaza el símbolo, qué vías se comunican y qué hace el cilindro. Es lo que te piden al <b>nombrar los elementos</b> de un esquema en la opción a del ejercicio de neumática.</p>
 <div class="lab">
 <div class="card">
@@ -95,6 +119,48 @@
 </div>
 <h3 style="margin-top:18px">Otros símbolos que debes reconocer</h3>
 <div class="symgrid" id="symGrid"></div>
+</section>
+
+<section class="panel" id="circuitos">
+<h2>Simulación 5 · Circuitos característicos</h2>
+<p>Elige un circuito y acciónalo con los mandos. Observa qué conducciones tienen presión (en azul), cómo cambian las válvulas y cómo se mueve el cilindro. Son los esquemas que aparecen en la opción a del ejercicio de neumática.</p>
+<div class="lab">
+<div class="card">
+<label for="ciSel">Circuito</label><select id="ciSel"></select>
+<p class="muted" style="margin:10px 0 0;font-size:14px">Mandos (los pulsadores funcionan mientras los mantienes pulsados; las palancas se quedan en su posición):</p>
+<div class="playbar" id="ciBtns"></div>
+<div id="ciSlowBox" hidden><label for="ciK">Apertura de la estranguladora: <b id="ciKV">35</b> %</label><input id="ciK" type="range" min="10" max="100" step="5" value="35"></div>
+<p id="ciState" class="formula" style="margin-top:12px"></p>
+<div class="playbar"><button class="btn" id="ciReset" type="button">↺ Reiniciar el circuito</button></div>
+</div>
+<div class="svgstage" id="ciStage"></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Elementos</h3><ul id="ciNames" class="csteps"></ul></div>
+<div class="card"><h3>Funcionamiento</h3><ol id="ciSteps" class="csteps"></ol></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Practica como en el examen</h3><p>En el Simulacro EvAU tienes la <b>opción a</b>: un esquema de este catálogo para identificar sus elementos y ordenar su funcionamiento, con corrección automática.</p><button class="btn primary" type="button" id="ciGoEvau">🎓 Ir al simulacro de la opción a</button></div>
+</section>
+
+<section class="panel" id="hidraulica">
+<h2>Simulación 6 · Circuito hidráulico</h2>
+<p>Una bomba envía aceite a un cilindro a través de una válvula 4/3. Cambia la carga, el caudal y el tarado de la válvula limitadora, y acciona el cilindro: verás la presión que se crea, la velocidad y la potencia.</p>
+<div class="lab">
+<div class="card">
+<label for="hyD">Diámetro del émbolo D: <b id="hyDV">80</b> mm</label><input id="hyD" type="range" min="40" max="200" step="5" value="80">
+<label for="hyd">Diámetro del vástago d: <b id="hydV">40</b> mm</label><input id="hyd" type="range" min="20" max="100" step="5" value="40">
+<label for="hyL">Carrera L: <b id="hyLV">400</b> mm</label><input id="hyL" type="range" min="100" max="1000" step="50" value="400">
+<label for="hyQ">Caudal de la bomba Q: <b id="hyQV">20</b> L/min</label><input id="hyQ" type="range" min="5" max="100" step="5" value="20">
+<label for="hyF">Carga que vence al avanzar F: <b id="hyFV">50</b> kN</label><input id="hyF" type="range" min="0" max="250" step="5" value="50">
+<label for="hyPt">Tarado de la válvula limitadora: <b id="hyPtV">160</b> bar</label><input id="hyPt" type="range" min="40" max="250" step="10" value="160">
+<label for="hyEta">Rendimiento del grupo motor-bomba: <b id="hyEtaV">85</b> %</label><input id="hyEta" type="range" min="50" max="95" step="5" value="85">
+<p class="muted" style="margin:12px 0 0;font-size:14px">Mantén pulsado para mover el cilindro (la válvula está centrada por muelles):</p>
+<div class="playbar"><button class="btn primary" id="hyAdv" type="button">◀ 14 · Avanzar</button><button class="btn" id="hyRet" type="button">Retroceder · 12 ▶</button></div>
+<p id="hyMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="hyStage"></div><div class="kgrid" id="hyK"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo con tus datos</h3><div id="hySteps"></div></div>
 </section>
 
 <section class="panel" id="calculos">

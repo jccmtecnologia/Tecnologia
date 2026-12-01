@@ -17,7 +17,7 @@ python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teor
 | Asignatura | Laboratorio | Contenido |
 | --- | --- | --- |
 | Tecnología e Ingeniería II | Máquinas térmicas | 6 simulaciones, 20 apartados de teoría, 102 preguntas, 37 retos, 18 problemas |
-| Tecnología e Ingeniería II | Neumática e hidráulica (fase 1) | Principios físicos, cilindros, válvulas y calculadora; 17 apartados, 60 preguntas, 13 retos, 12 problemas |
+| Tecnología e Ingeniería II | Neumática e hidráulica | 6 simulaciones (principios, aire comprimido, cilindros, válvulas, 10 circuitos animados, hidráulica) y calculadora; 17 apartados, 96 preguntas, 19 retos, simulacro EvAU opciones a y b, 21 problemas |
 
 ## Licencia
 
@@ -52,6 +52,11 @@ src/
       theory.js                 LAB.theory(h) → {GRP, SABERES, SEC}
       banco.js                  LAB.banco = {intro, groups}
       print.js                  LAB.print(h) → {RES, cover, …}
+    neumatica/                  mismo esquema, más:
+      simbolos.js               NSYM: símbolos ISO 1219 en SVG (válvulas, cilindros, FRL, bomba…)
+      circuitos.js              NCIRC: motor de circuitos neumáticos (redes, pilotajes, finales de carrera)
+                                y catálogo de 10 esquemas; lo reutilizará el futuro editor libre
+      opcion_a.js               LAB.quizExtra: simulacro de la opción a (nombrar y ordenar el funcionamiento)
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
 ```
 
@@ -59,7 +64,7 @@ tools/                          generadores de bancos de problemas (verificados 
 
 1. Crea `src/<asignatura>/<id>/` copiando la estructura de `maquinas-termicas`.
 2. Rellena `lab.json` (en `scripts` van las simulaciones en orden) y `panels.html`: el primer panel es Inicio; los paneles de Teoría y de Retos los añade el build.
-3. Escribe los datos (`help.js`, `quiz_bank.js`, `quiz.js`, `figs.js`, `theory.js`, `banco.js`, `print.js`). Los motores del núcleo los leen desde `LAB`.
+3. Escribe los datos (`help.js`, `quiz_bank.js`, `quiz.js`, `figs.js`, `theory.js`, `banco.js`, `print.js`). Los motores del núcleo los leen desde `LAB`. Opcional: `LAB.quizExtra = {mount(el)}` añade un bloque propio al Simulacro EvAU. En `lab.json`, `printHead` cambia la cabecera de las páginas del PDF.
 4. En `asignatura.json`, el laboratorio con ese `id` pasa solo a «Disponible» en cuanto existe su `lab.json`.
 5. `python3 build.py` y las pruebas.
 

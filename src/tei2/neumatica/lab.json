@@ -5,11 +5,11 @@
  "title": "Laboratorio de Neumática e Hidráulica",
  "short": "Neumática e hidráulica",
  "block": "C.3",
- "card": "Principios físicos, aire comprimido, cilindros de simple y doble efecto, válvulas y su simbología, con cálculos tipo EvAU.",
+ "card": "Principios físicos, aire comprimido, cilindros, válvulas, 10 circuitos característicos animados e hidráulica, con cálculos y esquemas tipo EvAU.",
  "saberes": "C · Neumática e hidráulica: componentes y principios físicos. Descripción y análisis. Esquemas característicos de aplicación.",
  "criterio": "4.3",
  "docTitle": "Laboratorio de Neumática e Hidráulica · Tecnología e Ingeniería II",
- "description": "Laboratorio interactivo de neumática: principio de Pascal, ley de Boyle, cilindros, válvulas distribuidoras y simbología ISO 1219. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "description": "Laboratorio interactivo de neumática e hidráulica: Pascal y Boyle, producción de aire comprimido, cilindros, válvulas, 10 circuitos animados con simbología ISO 1219 e hidráulica. Tecnología e Ingeniería II, Castilla-La Mancha.",
  "h1": "💨 Laboratorio de Neumática e Hidráulica",
  "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Comprime aire, mueve cilindros, acciona válvulas y comprueba tus cálculos paso a paso, con la simbología normalizada y el estilo de los ejercicios de la EvAU de Castilla-La Mancha.",
  "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Neumática e hidráulica<br>Uso educativo. Modelos ideales simplificados: convención 1 bar = 1 atm, como en los modelos de examen de la UCLM.",
@@ -27,12 +27,24 @@
    "label": "Principios físicos"
   },
   {
+   "id": "aire",
+   "label": "Aire comprimido"
+  },
+  {
    "id": "cilindros",
    "label": "Cilindros"
   },
   {
    "id": "valvulas",
    "label": "Válvulas"
+  },
+  {
+   "id": "circuitos",
+   "label": "Circuitos"
+  },
+  {
+   "id": "hidraulica",
+   "label": "Hidráulica"
   },
   {
    "id": "calculos",
@@ -55,9 +67,14 @@
  "status": "disponible",
  "scripts": [
   "simbolos.js",
+  "circuitos.js",
+  "opcion_a.js",
   "sims_principios.js",
+  "sims_aire.js",
   "sims_cilindros.js",
   "sims_valvulas.js",
+  "sims_circuitos.js",
+  "sims_hidraulica.js",
   "sims_calculos.js"
  ]
 }

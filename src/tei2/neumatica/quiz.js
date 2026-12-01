@@ -2,10 +2,11 @@
 LAB.quiz=function(h){
 const {fmt,pick}=h;
 const LABS=[
- {k:'teoria',n:'Teoría',ic:'📚'},{k:'principios',n:'1 · Principios',ic:'🧪'},{k:'cilindros',n:'2 · Cilindros',ic:'↔️'},{k:'valvulas',n:'3 · Válvulas',ic:'🔀'},
+ {k:'teoria',n:'Teoría',ic:'📚'},{k:'principios',n:'1 · Principios',ic:'🧪'},{k:'aire',n:'2 · Aire comprimido',ic:'🏭'},{k:'cilindros',n:'3 · Cilindros',ic:'↔️'},{k:'valvulas',n:'4 · Válvulas',ic:'🔀'},
+ {k:'circuitos',n:'5 · Circuitos',ic:'🔧'},{k:'hidraulica',n:'6 · Hidráulica',ic:'🛢️'},
  {k:'calculos',n:'Calculadora',ic:'🧮'},{k:'evau',n:'Simulacro EvAU',ic:'🎓'},{k:'general',n:'Prueba general',ic:'🏆'}];
-const NAME={teoria:'Teoría general',principios:'Simulación 1 · Principios físicos',cilindros:'Simulación 2 · Cilindros',valvulas:'Simulación 3 · Válvulas',calculos:'Calculadora técnica',evau:'Simulacro EvAU · Ejercicio de neumática',general:'Prueba general'};
-const GENERAL_PLAN={principios:4,cilindros:5,valvulas:5,calculos:4,teoria:6};
+const NAME={teoria:'Teoría general',principios:'Simulación 1 · Principios físicos',aire:'Simulación 2 · Aire comprimido',cilindros:'Simulación 3 · Cilindros',valvulas:'Simulación 4 · Válvulas',circuitos:'Simulación 5 · Circuitos',hidraulica:'Simulación 6 · Hidráulica',calculos:'Calculadora técnica',evau:'Simulacro EvAU · Ejercicio de neumática',general:'Prueba general'};
+const GENERAL_PLAN={principios:3,aire:3,cilindros:4,valvulas:3,circuitos:4,hidraulica:3,calculos:3,teoria:5};
 const PI=Math.PI,AR=Dmm=>PI*(Dmm/1000)**2/4; /* área en m² a partir del diámetro en mm */
 const SERIE=[20,25,32,40,50,63,80,100,125];
 /* cada reto: {t:enunciado html, f:[{l:etiqueta,u:unidad,a:respuesta}], s:solución html} */
@@ -53,6 +54,32 @@ calculos:[
   return{t:`Un depósito de <b>${V} L</b>, inicialmente a presión atmosférica, se llena hasta <b>${p} bar</b> (relativos) con un compresor de <b>${c} L/min</b> de aire libre. Calcula el aire libre que contiene lleno y el tiempo de llenado.`,
   f:[{l:'Aire libre en el depósito',u:'L',a:Vf},{l:'Tiempo de llenado',u:'min',a:t}],
   s:`Vcn = V·(p + 1) = ${V}·${p+1} = ${fmt(Vf,0)} L<br>Aspira Vcn − V = ${fmt(asp,0)} L (ya contenía ${V} L) ⇒ t = ${fmt(asp,0)}/${c} = ${fmt(t,2)} min`}}],
+aire:[
+ ()=>{const V=pick([100,150,200,250,300,500]),p=pick([6,7,8,9,10]),Vf=V*(p+1);
+  return{t:`Un depósito de <b>${V} L</b> está a <b>${p} bar</b> de presión relativa. ¿Cuánto aire libre (en condiciones normales) contiene? ¿Cuánto aire libre ha tenido que aspirar el compresor si al principio estaba a presión atmosférica?`,
+  f:[{l:'Aire libre contenido',u:'L',a:Vf},{l:'Aire aspirado',u:'L',a:Vf-V}],
+  s:`Vcn = V·(p + 1) = ${V}·${p+1} = ${fmt(Vf,0)} L<br>Al principio ya contenía ${V} L de aire libre ⇒ aspira ${fmt(Vf,0)} − ${V} = ${fmt(Vf-V,0)} L`}},
+ ()=>{const V=pick([150,200,250,300,400,500]),on=pick([5,6]),off=on+pick([1,2]),Qu=pick([80,100,120,150]),Qc=Qu+pick([60,100,150,200]),dV=V*(off-on),ton=dV/(Qc-Qu),toff=dV/Qu;
+  return{t:`Un compresor de <b>${Qc} L/min</b> alimenta un depósito de <b>${V} L</b>. El presostato lo arranca a <b>${on} bar</b> y lo para a <b>${off} bar</b>. La instalación consume <b>${Qu} L/min</b> de aire libre. Calcula el aire útil entre arranque y parada, el tiempo en marcha y el tiempo parado de cada ciclo.`,
+  f:[{l:'Aire útil ΔV',u:'L',a:dV},{l:'Tiempo en marcha',u:'min',a:ton},{l:'Tiempo parado',u:'min',a:toff}],
+  s:`ΔV = V·(p<sub>off</sub> − p<sub>on</sub>) = ${V}·${off-on} = ${fmt(dV,0)} L<br>En marcha la presión sube con Qc − Qu: t<sub>on</sub> = ${fmt(dV,0)}/(${Qc} − ${Qu}) = ${fmt(ton,2)} min<br>Parado solo consume: t<sub>off</sub> = ${fmt(dV,0)}/${Qu} = ${fmt(toff,2)} min`}},
+ ()=>{const Qu=pick([60,80,100,120,150,180]),Qc=pick([200,250,300,400]),V=pick([200,300,500]),on=6,off=8,dV=V*(off-on),ton=dV/(Qc-Qu),toff=dV/Qu,frac=Qu/Qc*100,arr=60/(ton+toff);
+  return{t:`Una instalación consume <b>${Qu} L/min</b> de aire libre y la alimenta un compresor de <b>${Qc} L/min</b> con un depósito de <b>${V} L</b> regulado entre ${on} y ${off} bar. Calcula el porcentaje del tiempo que trabaja el compresor y el número de arranques por hora.`,
+  f:[{l:'Tiempo de trabajo',u:'%',a:frac},{l:'Arranques por hora',u:'',a:arr}],
+  s:`Fracción de trabajo = Qu/Qc = ${Qu}/${Qc} = ${fmt(frac,1)} %<br>ΔV = ${V}·${off-on} = ${dV} L ; t<sub>on</sub> = ${fmt(ton,2)} min ; t<sub>off</sub> = ${fmt(toff,2)} min<br>Arranques/h = 60/(t<sub>on</sub> + t<sub>off</sub>) = ${fmt(arr,2)}`}}],
+hidraulica:[
+ ()=>{const D=pick([50,63,80,100]),F=pick([20,30,40,50,60]),Q=pick([10,12,15,20,25]),A=AR(D),p=F*1000/A/1e5,v=Q/60000/A*100;
+  return{t:`Un cilindro hidráulico de <b>${D} mm</b> de diámetro tiene que vencer una carga de <b>${F} kN</b> al avanzar. La bomba da <b>${Q} L/min</b>. Calcula la presión necesaria y la velocidad de avance.`,
+  f:[{l:'Presión',u:'bar',a:p},{l:'Velocidad',u:'cm/s',a:v}],
+  s:`A = π·${fmt(D/1000,3)}²/4 = ${fmt(A,6)} m²<br>p = F/A = ${F*1000}/${fmt(A,6)} = ${fmt(p*1e5,0)} Pa = ${fmt(p,1)} bar<br>v = Q/A = ${fmt(Q/60000,6)}/${fmt(A,6)} = ${fmt(v/100,4)} m/s = ${fmt(v,2)} cm/s`}},
+ ()=>{const D=pick([63,80,100]),d=pick([28,36,40,45]),Q=pick([12,16,20,25]),L=pick([300,400,500]),A=AR(D),a=AR(d),va=Q/60000/A,vr=Q/60000/(A-a),T=L/1000/va+L/1000/vr;
+  return{t:`Un cilindro hidráulico de doble efecto (D = <b>${D} mm</b>, d = <b>${d} mm</b>, carrera <b>${L} mm</b>) recibe <b>${Q} L/min</b>. Calcula las velocidades de avance y de retroceso y la duración de un ciclo completo.`,
+  f:[{l:'Velocidad de avance',u:'cm/s',a:va*100},{l:'Velocidad de retroceso',u:'cm/s',a:vr*100},{l:'Tiempo de ciclo',u:'s',a:T}],
+  s:`A = ${fmt(A*1e4,3)} cm² ; A − a = ${fmt((A-a)*1e4,3)} cm² ; Q = ${fmt(Q/60000*1e6,1)} cm³/s<br>v<sub>av</sub> = Q/A = ${fmt(va*100,2)} cm/s ; v<sub>ret</sub> = Q/(A − a) = ${fmt(vr*100,2)} cm/s<br>T = L/v<sub>av</sub> + L/v<sub>ret</sub> = ${fmt(L/1000/va,2)} + ${fmt(L/1000/vr,2)} = ${fmt(T,2)} s`}},
+ ()=>{const p=pick([80,100,120,150,160]),Q=pick([10,15,20,30]),eta=pick([75,80,85,90]),D=pick([63,80,100]),Ph=p*1e5*Q/60000,Pm=Ph/(eta/100),Fm=p*1e5*AR(D)/1000;
+  return{t:`La válvula limitadora de un circuito hidráulico está tarada a <b>${p} bar</b>. La bomba da <b>${Q} L/min</b> y el grupo motor-bomba tiene un rendimiento del <b>${eta} %</b>. El cilindro mide <b>${D} mm</b> de diámetro. Calcula la potencia hidráulica máxima, la potencia del motor y la fuerza máxima de avance.`,
+  f:[{l:'Potencia hidráulica',u:'W',a:Ph},{l:'Potencia del motor',u:'W',a:Pm},{l:'Fuerza máxima',u:'kN',a:Fm}],
+  s:`P = p·Q = ${fmt(p*1e5,0)}·${fmt(Q/60000,6)} = ${fmt(Ph,0)} W<br>P<sub>motor</sub> = P/η = ${fmt(Ph,0)}/${fmt(eta/100,2)} = ${fmt(Pm,0)} W<br>F<sub>máx</sub> = p·A = ${fmt(p*1e5,0)}·${fmt(AR(D),6)} = ${fmt(Fm*1000,0)} N = ${fmt(Fm,2)} kN`}}],
 evau:[
  ()=>{const D=pick([32,40,50,63]),L=pick([15,20,25,30]),p=pick([6,7,8]),n=pick([10,12,15]),r=pick([10,12]),m=pick([5,6,8]);
   const A=PI*(D/10)**2/4,V=+(A*L*(p+1)/1000).toFixed(3),Q=V*n,Ac=V*1000/(L*(p+1)),Dc=Math.sqrt(4*Ac/PI)*10,F=p*1e5*Ac*1e-4,Fe=F*(1-(r+m)/100);
@@ -72,6 +99,6 @@ evau:[
   s:`a) Fef = p·A·${fmt(k,2)} ⇒ A = ${Fr}/(${fmt(p*1e5,0)}·${fmt(k,2)}) = ${fmt(Amin*1e4,3)} cm² ⇒ D = ${fmt(Dmin,1)} mm<br>b) Se elige D = ${Dn} mm ⇒ Fef = ${fmt(p*1e5,0)}·${fmt(AR(Dn),7)}·${fmt(k,2)} = ${fmt(Fn,1)} N<br>c) V = A·L·(p + 1) = ${fmt(PI*(Dn/10)**2/4,3)}·${L}·${p+1} = ${fmt(Q/n*1000,1)} cm³ ; Q = ${fmt(Q,3)} L/min`}}]
 };
 return {LABS,NAME,GENERAL_PLAN,CH,first:'principios',
- evauIntro:'<p>En la EvAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento: practícala con la simulación de válvulas y el apartado de esquemas característicos. Aquí tienes la <b>opción b</b> de cálculo, con datos aleatorios y la puntuación de cada apartado (2,5 puntos en total).</p>',
+ evauIntro:'<p>En la EvAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento; la <b>opción b</b> es de cálculo. Aquí tienes las dos, con la puntuación de cada apartado (2,5 puntos cada una): primero un esquema aleatorio de la simulación de circuitos y después los ejercicios de cálculo con datos aleatorios.</p>',
  evauHint:'Resuelve cada ejercicio como en el examen. ',tolNote:'Se admite un 1 % de error. '};
 };

@@ -43,6 +43,38 @@ try:
         pg.click('#lgY'); ok(pg.locator('.lgt tr.on td').nth(3).inner_text() == '1', 'simultaneidad: X=1, Y=1 ⇒ salida 1')
         ok(pg.locator('#symGrid .card').count() == 12, 'galería: 12 símbolos')
         pg.screenshot(path=f'{SH}/n_valvulas.png', full_page=True)
+        # --- aire comprimido (modelo del presostato)
+        tab('aire')
+        r = pg.evaluate("(()=>{const a=window.__aire;a.reset();let sw=0,last=a.on,mx=0;for(let i=0;i<40000;i++){a.step(0.002);if(a.on!==last){sw++;last=a.on}mx=Math.max(mx,a.p)}return {sw,mx,p:a.p}})()")
+        ok(r['sw'] >= 6 and 7.9 < r['mx'] <= 8.05, f'aire: el presostato arranca y para ({r["sw"]} cambios, pmáx {r["mx"]:.2f} bar)')
+        ka = pg.locator('#aK').inner_text(); ok('12,31' in ka and '48' in ka and '9,4' in ka, 'aire: llenado 12,31 min, 48 % de trabajo y 9,4 arranques/h')
+        ok(not BAD.search(pg.locator('#aire').inner_text()), 'aire: sin NaN ni undefined')
+        # --- circuitos: los 10 esquemas
+        tab('circuitos'); nc = pg.evaluate('NCIRC.CATALOG.length'); ok(nc == 10, f'circuitos: {nc} esquemas en el catálogo')
+        res = pg.evaluate('''(()=>{const out=[];const run=(ci,s)=>{for(let i=0;i<Math.round(s/0.02);i++)ci.step(0.02)};
+          const C=NCIRC.CATALOG,mk=i=>NCIRC.make(C[i]),pos=ci=>ci.st.cyl['1.0'];
+          let ci=mk(0);ci.press('1.1','L',1);run(ci,3);out.push(pos(ci)>.99);ci.press('1.1','L',0);run(ci,3);out.push(pos(ci)<.01);
+          ci=mk(3);ci.press('1.2','L',1);run(ci,.3);ci.press('1.2','L',0);run(ci,3);out.push(pos(ci)>.99);ci.press('1.3','L',1);run(ci,.3);ci.press('1.3','L',0);run(ci,3);out.push(pos(ci)<.01);
+          ci=mk(5);ci.press('1.2','L',1);run(ci,3);out.push(pos(ci)<.01);ci.press('1.4','L',1);run(ci,3);out.push(pos(ci)>.99);
+          ci=mk(4);ci.press('1.4','L',1);run(ci,3);out.push(pos(ci)>.99);
+          ci=mk(7);ci.press('1.2','L',1);run(ci,.3);ci.press('1.2','L',0);let top=0;for(let i=0;i<250;i++){ci.step(.02);top=Math.max(top,pos(ci))}out.push(top>.999&&pos(ci)<.01);
+          ci=mk(9);ci.press('1.1','L',1);run(ci,.8);ci.press('1.1','L',0);const m=pos(ci);run(ci,2);out.push(m>.2&&m<.8&&Math.abs(pos(ci)-m)<1e-9);
+          return out})()''')
+        ok(all(res), f'circuitos: directo, memoria biestable, función Y y O, retroceso automático y parada 5/3 {res}')
+        for i in range(10):
+            pg.select_option('#ciSel', str(i)); pg.wait_for_timeout(60)
+            for btn in pg.locator('#ciBtns button').all():
+                btn.dispatch_event('pointerdown'); pg.wait_for_timeout(250); btn.dispatch_event('pointerup')
+            if BAD.search(pg.locator('#circuitos').inner_text()) or pg.locator('#ciSteps li').count() < 3: fails.append(f'circuito {i}')
+        ok(not [f for f in fails if f.startswith('circuito ')], 'circuitos: los 10 esquemas se accionan y muestran su funcionamiento')
+        # --- hidráulica
+        tab('hidraulica')
+        c = pg.evaluate("window.__hyd.calc(window.__hyd.P())"); ok(abs(c['pn'] - 99.47) < .1 and abs(c['va'] * 100 - 6.63) < .01 and not c['stall'], 'hidráulica: 99,5 bar y 6,63 cm/s con 50 kN')
+        pg.evaluate("(()=>{const e=document.getElementById('hyF');e.value=150;e.dispatchEvent(new Event('input'))})()"); pg.wait_for_timeout(100)
+        c = pg.evaluate("window.__hyd.calc(window.__hyd.P())"); ok(c['stall'], 'hidráulica: con 150 kN supera el tarado y se para')
+        pg.evaluate("(()=>{const e=document.getElementById('hyF');e.value=50;e.dispatchEvent(new Event('input'))})()")
+        pg.locator('#hyAdv').dispatch_event('pointerdown'); pg.wait_for_timeout(1500); pg.locator('#hyAdv').dispatch_event('pointerup')
+        ok(not BAD.search(pg.locator('#hidraulica').inner_text()), 'hidráulica: sin NaN ni undefined')
         tab('calculos')
         outs = {i: pg.locator('#' + i).inner_text() for i in ['fOut', 'aOut', 'iOut', 'hOut', 'yOut']}
         print('   calculadora:', outs)
@@ -60,19 +92,19 @@ try:
         ok(not [f for f in fails if f.startswith('teoría')], 'teoría: ningún apartado con NaN o undefined')
         ok(figs >= 15, f'teoría: {figs} figuras SVG')
         pg.evaluate("window.__goTheory('banco')"); pg.wait_for_timeout(100)
-        ok(pg.locator('[data-bp]').count() == 12 and pg.locator('[data-bk="valvulas"] svg').count() == 3, 'banco: 12 problemas; los de esquemas con su figura')
+        ok(pg.locator('[data-bp]').count() == 21 and pg.locator('[data-bk="valvulas"] svg').count() == 3 and pg.locator('[data-bk="circuitos"] svg').count() == 3, 'banco: 21 problemas; los de esquemas con su figura')
         pg.evaluate("window.__goTheory('circuitos')"); pg.wait_for_timeout(100); pg.screenshot(path=f'{SH}/n_teoria_circuitos.png', full_page=True)
         # --- ayudas
-        ok(pg.locator('.helpbtn').count() == 6, 'ayuda ? en 6 paneles')
+        ok(pg.locator('.helpbtn').count() == 9, 'ayuda ? en 9 paneles')
         ok(pg.locator('.vi[data-vid]').count() >= 30, f'iconos ⓘ: {pg.locator(".vi[data-vid]").count()}')
-        for k_ in ['principios', 'cilindros', 'valvulas', 'calculos']:
+        for k_ in ['principios', 'aire', 'cilindros', 'valvulas', 'circuitos', 'hidraulica', 'calculos']:
             for t in ['intro', 'vars', 'tech']:
                 pg.evaluate(f"window.__help.open('{k_}','{t}')")
                 if BAD.search(pg.locator('#hBody').inner_text()): fails.append('ayuda ' + k_ + t)
         pg.evaluate("document.querySelector('.hclose').click()")
         ok(not [f for f in fails if f.startswith('ayuda')], 'ayudas sin errores')
         # --- tests
-        for lab in ['teoria', 'principios', 'cilindros', 'valvulas', 'calculos', 'general']:
+        for lab in ['teoria', 'principios', 'aire', 'cilindros', 'valvulas', 'circuitos', 'hidraulica', 'calculos', 'general']:
             pg.evaluate(f"window.__goQuiz('{lab}')"); pg.wait_for_timeout(150); pg.click('#startQ')
             for _ in range(40):
                 if pg.locator('.qopt').count() == 0: break
@@ -80,9 +112,9 @@ try:
                 nx = pg.locator('#qfb button')
                 if nx.count(): nx.first.click()
             if pg.locator('.score').count() != 1: fails.append('test ' + lab)
-        ok(not [f for f in fails if f.startswith('test')], 'tests de 5 laboratorios y prueba general completados')
+        ok(not [f for f in fails if f.startswith('test')], 'tests de 8 laboratorios y prueba general completados')
         # --- retos y simulacro con respuestas exactas
-        for lab in ['principios', 'cilindros', 'calculos', 'evau']:
+        for lab in ['principios', 'aire', 'cilindros', 'hidraulica', 'calculos', 'evau']:
             pg.evaluate(f"window.__goQuiz('{lab}')"); pg.wait_for_timeout(200); n = pg.locator('.chal').count()
             for rep in range(8):
                 for i in range(n):
@@ -93,6 +125,16 @@ try:
         pg.evaluate("window.__goQuiz('evau')"); pg.wait_for_timeout(200)
         pg.evaluate("""()=>{const c=window.__quiz.solved['evau0'].c;const inp=document.querySelectorAll('.chal[data-i="0"] input');const w=c.f[1].a*1.1;inp[0].value=String(c.f[0].a);inp[1].value=String(w);inp[2].value=String(c.f[2].alt([c.f[0].a,w]))}""")
         pg.click('[data-chk="0"]'); ok('encadenado' in pg.locator('#sol0').inner_text(), 'simulacro: resultado encadenado reconocido')
+        # --- opción a
+        ok(pg.locator('#quizExtra svg').count() == 1, 'simulacro: opción a con esquema')
+        sc = []
+        for _ in range(6):
+            pg.evaluate('''(()=>{const st=LAB.quizExtra._state();document.querySelectorAll('[data-oaa]').forEach(s=>{s.value=st.names[s.dataset.oaa][1];s.dispatchEvent(new Event('change'))});document.querySelectorAll('[data-oab]').forEach(s=>{s.value=String(+s.dataset.oab+1);s.dispatchEvent(new Event('change'))})})()''')
+            pg.click('[data-oa="chk"]'); sc.append('2,5 / 2,5' in pg.locator('#oaSol').inner_text())
+            pg.click('[data-oa="new"]'); pg.wait_for_timeout(50)
+        ok(all(sc), f'simulacro opción a: respuestas correctas puntúan 2,5 {sc}')
+        pg.click('[data-oa="chk"]'); ok('0 / 1' in pg.locator('#oaSol').inner_text(), 'opción a en blanco puntúa 0')
+        pg.click('[data-oa="sol"]'); ok(pg.locator('#oaSol li').count() >= 5, 'opción a: respuesta modelo')
         pg.screenshot(path=f'{SH}/n_evau.png', full_page=True)
         # --- PDF
         for mode in ['ext', 'res']:

@@ -1,5 +1,4 @@
 /* ===== Simulación 2 · Cilindros de simple y doble efecto ===== */
-const eqs=t=>'<span class="eq">'+t+'</span>';
 function cylCalc(o){/* o: {tipo,D(mm),d(mm),L(mm),p(bar),n,r(%),m(%)} → resultados en SI y unidades de examen */
  const A=Math.PI*(o.D/1000)**2/4,a=o.tipo==='de'?Math.PI*(o.d/1000)**2/4:0,pa=o.p*1e5,R=o.r/100,M=o.tipo==='se'?o.m/100:0;
  const Ft=pa*A,Froz=R*Ft,Fm=M*Ft,Fav=Ft-Froz-Fm,Ftr=o.tipo==='de'?pa*(A-a):0,Fret=Ftr*(1-R);
