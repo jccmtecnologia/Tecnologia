@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const eq=s=>`<div class="eqb">${s}</div>`,tip=s=>`<div class="tip">💡 ${s}</div>`,warn=s=>`<div class="warn">⚠ ${s}</div>`,ev=s=>`<div class="evaubox">📝 <b>Ojo en la EvAU:</b> ${s}</div>`;
+const eq=s=>`<div class="eqb">${s}</div>`,tip=s=>`<div class="tip">💡 ${s}</div>`,warn=s=>`<div class="warn">⚠ ${s}</div>`,ev=s=>`<div class="evaubox">📝 <b>Ojo en la PAU:</b> ${s}</div>`;
 const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const fig=(svg,cap)=>`<figure>${svg}<figcaption>${cap}</figcaption></figure>`;
 const det=(t,b)=>`<details><summary>${t}</summary>${b}</details>`;
@@ -24,7 +24,7 @@ function render(){
  const nd=SEC.filter(x=>done[x.id]).length;
  const badges=(s.k?`<span class="badge saber">Saber ${LAB.meta.block} · ${s.k}</span>`:'')+(s.ext?'<span class="badge ext">Ampliación</span>':'');
  let body=s.html().replace('<!--MAPA-->',mapa());
- const act=s.go?`<div class="tr-actions"><button class="btn primary" data-lab="${s.go.tab}">🎮 ${s.go.l}</button>${s.go.quiz?`<button class="btn" data-quiz="${s.go.quiz}">📝 ${s.go.quiz==='evau'?'Simulacro EvAU':'Test de este tema'}</button>`:''}</div>`:'';
+ const act=s.go?`<div class="tr-actions"><button class="btn primary" data-lab="${s.go.tab}">🎮 ${s.go.l}</button>${s.go.quiz?`<button class="btn" data-quiz="${s.go.quiz}">📝 ${s.go.quiz==='evau'?'Simulacro PAU':'Test de este tema'}</button>`:''}</div>`:'';
  app.innerHTML=`<div class="tr"><nav class="tr-idx" aria-label="Índice del recorrido"><div class="tr-prog"><i style="width:${nd/SEC.length*100}%"></i></div><div class="tr-prog-l">${nd} de ${SEC.length} apartados estudiados</div>${idx}</nav>
  <div class="tr-main card"><div class="tr-head"><h3>${i?i+'. ':''}${s.t}</h3></div><div>${badges}</div><div class="tr-body">${body}</div>${act}
  <div class="tr-foot"><button class="btn" data-go="${i>0?SEC[i-1].id:''}" ${i===0?'disabled':''}>← Anterior</button><label class="chk"><input type="checkbox" data-done="${s.id}" ${done[s.id]?'checked':''}> Marcar como estudiado</label><button class="btn primary" data-go="${i<SEC.length-1?SEC[i+1].id:''}" ${i===SEC.length-1?'disabled':''}>Siguiente →</button></div></div></div>`;

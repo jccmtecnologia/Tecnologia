@@ -5,13 +5,13 @@
  "title": "Laboratorio de Neumática e Hidráulica",
  "short": "Neumática e hidráulica",
  "block": "C.3",
- "card": "Principios físicos, aire comprimido, cilindros, válvulas, 10 circuitos característicos animados e hidráulica, con cálculos y esquemas tipo EvAU.",
+ "card": "Principios físicos, aire comprimido, cilindros, válvulas, 10 circuitos característicos animados e hidráulica, con cálculos y esquemas tipo PAU.",
  "saberes": "C · Neumática e hidráulica: componentes y principios físicos. Descripción y análisis. Esquemas característicos de aplicación.",
  "criterio": "4.3",
  "docTitle": "Laboratorio de Neumática e Hidráulica · Tecnología e Ingeniería II",
  "description": "Laboratorio interactivo de neumática e hidráulica: Pascal y Boyle, producción de aire comprimido, cilindros, válvulas, 10 circuitos animados con simbología ISO 1219 e hidráulica. Tecnología e Ingeniería II, Castilla-La Mancha.",
  "h1": "💨 Laboratorio de Neumática e Hidráulica",
- "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Comprime aire, mueve cilindros, acciona válvulas y comprueba tus cálculos paso a paso, con la simbología normalizada y el estilo de los ejercicios de la EvAU de Castilla-La Mancha.",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Comprime aire, mueve cilindros, acciona válvulas y comprueba tus cálculos paso a paso, con la simbología normalizada y el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
  "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Neumática e hidráulica<br>Uso educativo. Modelos ideales simplificados: convención 1 bar = 1 atm, como en los modelos de examen de la UCLM.",
  "tabs": [
   {
@@ -61,11 +61,11 @@
  ],
  "teoriaPanel": {
   "h2": "Recorrido teórico · Neumática e hidráulica",
-  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.3, el Ejercicio 3 de la EvAU, simbología, problemas resueltos y formulario."
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.3, el Ejercicio 3 de la PAU, simbología, problemas resueltos y formulario."
  },
  "retosPanel": {
   "h2": "Retos y test de autoevaluación",
-  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos de cálculo</b> con datos aleatorios. Incluye un <b>Simulacro EvAU</b> del ejercicio de neumática y una <b>prueba general</b>."
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos de cálculo</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> del ejercicio de neumática y una <b>prueba general</b>."
  },
  "legacy": {},
  "status": "disponible",

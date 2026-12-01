@@ -8,7 +8,7 @@ out = os.path.join(D, 'shots', args[0] if args else 'temas'); os.makedirs(out, e
 combos = args[1:] or ['defecto']
 movil, rapido = '--movil' in sys.argv, '--rapido' in sys.argv
 PAGES = [('portal', '/', None), ('tei2', '/tei2/', None)]
-LABS = {'maquinas-termicas': ['inicio', 'teoria', 'ciclos', 'retos'], 'neumatica': ['inicio', 'circuitos', 'editor'], 'automaticos': ['lazos', 'bloques', 'retos']}
+LABS = {'maquinas-termicas': ['inicio', 'teoria', 'ciclos', 'retos'], 'neumatica': ['inicio', 'circuitos', 'editor'], 'automaticos': ['lazos', 'bloques', 'retos'], 'materiales': ['traccion', 'dureza', 'retos']}
 if rapido: LABS = {'maquinas-termicas': ['inicio', 'teoria'], 'neumatica': ['circuitos'], 'automaticos': ['retos']}
 for lab, tabs in LABS.items():
     for t in tabs: PAGES.append((f'{lab}_{t}', f'/tei2/{lab}/', t))

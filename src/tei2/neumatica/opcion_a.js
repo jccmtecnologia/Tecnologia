@@ -1,4 +1,4 @@
-/* ===== Simulacro EvAU · Opción a: identificar elementos y explicar el funcionamiento ===== */
+/* ===== Simulacro PAU · Opción a: identificar elementos y explicar el funcionamiento ===== */
 LAB.quizExtra=(function(){
 const POOL_EXTRA=['Válvula 3/2 normalmente abierta accionada por pulsador y retorno por muelle','Válvula 4/2 accionada por pulsador y retorno por muelle',
  'Válvula 5/2 accionada por pulsador y retorno por muelle','Válvula 5/3 de centro abierto, centrada por muelles, accionada por palanca en ambos lados',

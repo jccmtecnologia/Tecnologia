@@ -26,6 +26,8 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
   new=grab('http://localhost:8780/tei2/maquinas-termicas/');old=grab('http://localhost:8781/index.html')
+  # la plataforma usa ahora «PAU» donde la v9 decía «EvAU»
+  old=json.loads(json.dumps(old,ensure_ascii=False).replace('EvAU','PAU').replace('EVAU','PAU'))
   for k in ['tabs','vi','helpbtn','bank','ch','plan','ext','res','retos']:
     same=new[k]==old[k];bad+=not same;print(('OK  ' if same else 'DIF ')+k,'' if same else (str(new[k])[:200],str(old[k])[:200]))
   for grp in ['panels','theory','help']:

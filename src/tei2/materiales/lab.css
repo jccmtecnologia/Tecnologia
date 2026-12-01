@@ -1,0 +1,33 @@
+/* ===== Laboratorio de materiales y ensayos ===== */
+.svgstage{background:#0a1524;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px}
+.svgstage svg{display:block;width:100%;height:auto}
+body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgba(var(--sink),.30));border:1px solid rgba(var(--hi),.16)}
+.btn[aria-pressed="true"]{background:var(--act);border-color:var(--act-line)}
+.calcout{margin-top:10px;font-size:14px}.calcout p{margin:6px 0}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}
+.csteps li{margin:6px 0}
+.edtool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.edcat select{max-width:330px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.edwrap{display:grid;grid-template-columns:170px minmax(0,1fr) 250px;gap:12px;align-items:start}
+.edpal{padding:10px;display:flex;flex-direction:column;gap:6px}
+.edpal h4{margin:6px 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.edpal button{text-align:left;font-size:13.5px;padding:6px 8px}
+.edstage{touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.edstage:focus-visible{box-shadow:0 0 0 2px #6cc4ff}
+.edmsg{min-height:1.4em;margin:6px 2px;font-size:14px;color:var(--muted)}
+.edprop{padding:12px 14px;font-size:14px}.edprop h3{margin:0 0 8px}.edprop label{display:block;margin-top:8px}
+.edprop select,.edprop input[type=text]{width:100%}.edprop ul{padding-left:18px;margin:6px 0}.edprop li{margin:3px 0}
+.edrow{display:flex;gap:8px;margin:6px 0}.edrow input,.edrow select{flex:1;min-width:0}
+.edok{color:var(--green)}.edko{color:var(--red)}
+.ednarrow{display:none}
+@media (max-width:1240px){.edwrap{grid-template-columns:160px minmax(0,1fr)}.edprop{grid-column:2}}
+@media (max-width:980px){.edwrap{grid-template-columns:1fr}.edprop{grid-column:auto}.edpal{flex-direction:row;flex-wrap:wrap}.edpal h4{width:100%}}
+@media (max-width:700px){.ednarrow{display:block}}
+.panel input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
+body.glass .panel input[type=text]{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}
+.btn.ppbtn[aria-pressed="true"],.btn.ttbtn[aria-pressed="true"]{background:var(--act)!important;border-color:var(--act-line)!important;color:#fff!important;box-shadow:0 0 0 2px rgba(var(--acc),.25)}
+.pauitem{display:grid;grid-template-columns:minmax(0,1fr) 130px 170px;gap:8px;align-items:center;margin:8px 0}
+.pauitem select,.pauitem input{width:100%}
+@media (max-width:640px){.pauitem{grid-template-columns:1fr 1fr}.pauitem>span{grid-column:1/-1}}
+.calcgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}

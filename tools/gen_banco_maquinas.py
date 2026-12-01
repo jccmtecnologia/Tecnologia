@@ -1,4 +1,4 @@
-# Genera banco.js (problemas tipo EvAU por laboratorio) con TODOS los resultados calculados aquí
+# Genera banco.js (problemas tipo PAU por laboratorio) con TODOS los resultados calculados aquí
 import json
 from math import pi,log
 R=8.314
@@ -181,7 +181,7 @@ B.append(('calculos','Calculadora técnica','Potencia, par, energía, consumo, p
 # ---------------- SALIDA JS (formato de la plataforma: LAB.banco) ----------------
 import os
 groups=json.dumps([{'k':k,'n':n,'d':d,'p':[{'id':x['id'],'t':x['t'],'html':x['html'],'res':x['res']} for x in g]} for k,n,d,g in B],ensure_ascii=False)
-out='/* ===== Banco de problemas tipo EvAU · datos (generados y verificados con Python: tools/gen_banco_maquinas.py) ===== */\nLAB.banco={\n'+' intro:\'<p>Cada laboratorio tiene <b>tres problemas completos</b> con el formato del examen: enunciado con datos, apartados con su puntuación (2,5 puntos en total) y solución razonada. Los enunciados son originales, inspirados en el estilo de los modelos de la UCLM; comprueba tu resultado con el desplegable.</p><p class="muted">Usamos T(K) = t(°C) + 273 y R = 8,314 J/(mol·K). Intenta resolver el problema en tu cuaderno antes de abrir la solución.</p>\','+'\n groups:'+groups+'\n};\n'
+out='/* ===== Banco de problemas tipo PAU · datos (generados y verificados con Python: tools/gen_banco_maquinas.py) ===== */\nLAB.banco={\n'+' intro:\'<p>Cada laboratorio tiene <b>tres problemas completos</b> con el formato del examen: enunciado con datos, apartados con su puntuación (2,5 puntos en total) y solución razonada. Los enunciados son originales, inspirados en el estilo de los modelos de la UCLM; comprueba tu resultado con el desplegable.</p><p class="muted">Usamos T(K) = t(°C) + 273 y R = 8,314 J/(mol·K). Intenta resolver el problema en tu cuaderno antes de abrir la solución.</p>\','+'\n groups:'+groups+'\n};\n'
 dst=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','tei2','maquinas-termicas','banco.js')
 open(dst,'w',encoding='utf-8').write(out)
 print(len(out),sum(len(g) for *_,g in B),'problemas ->',os.path.normpath(dst))

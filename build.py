@@ -156,7 +156,7 @@ def lab_card(subj, item, m, st):
         chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
                  f'<span class="pt-chip">Criterio {m.get("criterio", "")}</span>')
         facts = (f'{st.get("sections", 0)} apartados de teoría · {st.get("questions", 0)} preguntas · {st.get("challenges", 0)} retos · '
-                 f'{st.get("problems", 0)} problemas tipo EvAU')
+                 f'{st.get("problems", 0)} problemas tipo PAU')
         return (f'<article class="pt-card"><h3><span class="pt-ic">{m["icon"]}</span>{esc(m["short"])}</h3><div class="pt-chips">{chips}</div>'
                 f'<p>{esc(m["card"])}</p><p class="muted" style="font-size:13px">{facts}</p>'
                 f'<div class="pt-prog" data-prog=\'{esc(js(prog))}\'></div>'

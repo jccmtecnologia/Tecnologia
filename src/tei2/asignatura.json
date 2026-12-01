@@ -4,7 +4,7 @@
  "course": "2.º Bachillerato",
  "region": "Castilla-La Mancha",
  "icon": "⚙️",
- "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022) y orientados a la EvAU de la UCLM.",
+ "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022) y orientados a la PAU de la UCLM.",
  "blocks": {
   "A": "Proyectos de investigación y desarrollo",
   "B": "Materiales y fabricación",
@@ -40,8 +40,7 @@
    "block": "B",
    "icon": "🧪",
    "title": "Materiales y ensayos",
-   "card": "Estructura interna, ensayos de tracción, dureza y resiliencia, tratamientos y fabricación.",
-   "status": "próximamente"
+   "card": "Redes BCC y FCC, ensayo de tracción con su curva σ–ε, dureza Brinell, Vickers y Rockwell, péndulo de Charpy y tratamientos."
   },
   {
    "id": "alterna",

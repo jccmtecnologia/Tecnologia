@@ -3,8 +3,8 @@ LAB.quiz=function(h){
 const {fmt,pick}=h;
 const LABS=[
  {k:'teoria',n:'Teoría',ic:'📚'},{k:'motor',n:'1 · Motor',ic:'🔥'},{k:'ciclos',n:'2 · Ciclos',ic:'📈'},{k:'carnot',n:'3 · Carnot',ic:'🌡️'},
- {k:'frio',n:'4 · Frío',ic:'❄️'},{k:'cuatro',n:'5 · 4 tiempos',ic:'⚙️'},{k:'calculos',n:'Calculadora',ic:'🧮'},{k:'evau',n:'Simulacro EvAU',ic:'🎓'},{k:'general',n:'Prueba general',ic:'🏆'}];
-const NAME={teoria:'Teoría general',motor:'Simulación 1 · Motor térmico',ciclos:'Simulación 2 · Ciclos P-V y T-S',carnot:'Simulación 3 · Carnot',frio:'Simulación 4 · Frigorífico y bomba',cuatro:'Simulación 5 · Motor de cuatro tiempos',calculos:'Calculadora técnica',evau:'Simulacro EvAU · Ejercicios de C.2',general:'Prueba general'};
+ {k:'frio',n:'4 · Frío',ic:'❄️'},{k:'cuatro',n:'5 · 4 tiempos',ic:'⚙️'},{k:'calculos',n:'Calculadora',ic:'🧮'},{k:'evau',n:'Simulacro PAU',ic:'🎓'},{k:'general',n:'Prueba general',ic:'🏆'}];
+const NAME={teoria:'Teoría general',motor:'Simulación 1 · Motor térmico',ciclos:'Simulación 2 · Ciclos P-V y T-S',carnot:'Simulación 3 · Carnot',frio:'Simulación 4 · Frigorífico y bomba',cuatro:'Simulación 5 · Motor de cuatro tiempos',calculos:'Calculadora técnica',evau:'Simulacro PAU · Ejercicios de C.2',general:'Prueba general'};
 const GENERAL_PLAN={motor:4,ciclos:4,carnot:4,frio:4,cuatro:4,calculos:4,teoria:6};
 /* ---------- Generadores de retos de cálculo ---------- */
 /* cada reto: {t:enunciado html, f:[{l:etiqueta,u:unidad,a:respuesta}], s:solución html} */
@@ -79,6 +79,6 @@ calculos:[
   s:`a) Vd = π·${D}²·${L}/4 = ${fmt(Vd*1000,0)} mm³ = ${fmt(Vd)} cm³<br>b) r = (Vc + Vd)/Vc = (${Vc} + ${fmt(Vd)})/${Vc} = ${fmt(r)}<br>c) ω = 2π·${fmt(n,0)}/60 = ${fmt(w)} rad/s ; M = P/ω = ${fmt(P*1000,0)}/${fmt(w)} = ${fmt(M)} N·m<br>d) W = P·t = ${P} kW · 3600 s = ${fmt(P*3.6)} MJ`}}
 ]};
 return {LABS,NAME,GENERAL_PLAN,CH,first:'motor',
- evauIntro:"<p>En la EvAU, C.2 aparece en un ejercicio con <b>opción a o b</b>: resuelve <b>una</b> (se corrige solo la primera que aparezca). Cada opción vale <b>2,5 puntos</b> con el reparto indicado en cada apartado. Aquí tienes seis ejercicios con el estilo de los modelos de 2025-26 y 2023-24; los datos son aleatorios.</p><p class=\"muted\">Si un apartado depende de otro y te equivocas en el primero, se da por bueno el resultado encadenado, como en los criterios de corrección. Escribe siempre las fórmulas en tu cuaderno y la unidad en cada resultado: la penalización por unidades no se puede simular aquí.</p>",
+ evauIntro:"<p>En la PAU, C.2 aparece en un ejercicio con <b>opción a o b</b>: resuelve <b>una</b> (se corrige solo la primera que aparezca). Cada opción vale <b>2,5 puntos</b> con el reparto indicado en cada apartado. Aquí tienes seis ejercicios con el estilo de los modelos de 2025-26 y 2023-24; los datos son aleatorios.</p><p class=\"muted\">Si un apartado depende de otro y te equivocas en el primero, se da por bueno el resultado encadenado, como en los criterios de corrección. Escribe siempre las fórmulas en tu cuaderno y la unidad en cada resultado: la penalización por unidades no se puede simular aquí.</p>",
  evauHint:'Prueba una opción de cada modelo. ',tolNote:'Se admite un 1 % de error (±0,5 °C en temperaturas). '};
 };

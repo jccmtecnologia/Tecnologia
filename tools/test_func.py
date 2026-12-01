@@ -15,7 +15,7 @@ try:
   ok(pg.locator('.pt-card').count()==1,'portal raíz: 1 asignatura')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
-  ok(pg.locator('.pt-card:not(.off)').count()==3,'3 laboratorios disponibles')
+  ok(pg.locator('.pt-card:not(.off)').count()==4,'4 laboratorios disponibles')
   prog=pg.locator('[data-prog]').first.inner_text();print('   progreso:',prog.replace('\n',' '))
   ok('3' in prog and '20' in prog and '8,8' in prog,'el portal lee el progreso antiguo (3/20, media 8,8)')
   pg.screenshot(path=f'{D}/shots/portal_tei2.png',full_page=True)
@@ -43,7 +43,7 @@ try:
   ok(pg.locator('.score').count()==1,'test de motor terminado con nota')
   # 4. ayuda, banco, teoría
   pg.evaluate("document.querySelector('nav button[data-tab=\"carnot\"]').click()");pg.click('#carnot [data-b]');pg.wait_for_timeout(600)
-  ok(pg.locator('[data-bk="carnot"] details[open]').count()>=1,'botón Problemas tipo EvAU abre su grupo')
+  ok(pg.locator('[data-bk="carnot"] details[open]').count()>=1,'botón Problemas tipo PAU abre su grupo')
   # 5. PDF
   for mode,exp in [('ext',33),('res',9)]:
    pg.evaluate(f"window.__printPrepare('{mode}')");pg.emulate_media(media='print');pg.pdf(path=f'{D}/shots/{mode}.pdf',prefer_css_page_size=True,print_background=True);pg.emulate_media(media='screen');pg.evaluate('window.__printClean()')

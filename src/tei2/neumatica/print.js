@@ -20,14 +20,14 @@ banco:()=>`<p>Tres problemas por laboratorio, con apartados puntuados (2,5 p). R
 };
 const cover=function(mode){
  const ext=mode==='ext';
- return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería II · C · Sistemas mecánicos</div><h1>Neumática e hidráulica</h1><p class="pr-sub">Principios físicos, componentes, válvulas, circuitos característicos y cálculo de cilindros, adaptado a la EvAU de Castilla-La Mancha.</p><span class="pr-mode">${ext?'Versión extendida · apuntes completos':'Versión resumida · hoja de repaso'}</span></div>
+ return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería II · C · Sistemas mecánicos</div><h1>Neumática e hidráulica</h1><p class="pr-sub">Principios físicos, componentes, válvulas, circuitos característicos y cálculo de cilindros, adaptado a la PAU de Castilla-La Mancha.</p><span class="pr-mode">${ext?'Versión extendida · apuntes completos':'Versión resumida · hoja de repaso'}</span></div>
  <div>${FIG.c3()}
  <div class="pr-strip"><div><b>Presión</b>p = F/A<br>1 bar = 10⁵ Pa<br>p<sub>abs</sub> = p<sub>rel</sub> + 1</div><div><b>Cilindro</b>F = p·A<br>F<sub>ef</sub> = F − pérdidas<br>F<sub>ret</sub> = p·(A − a)</div><div><b>Consumo</b>V = A·L·(p + 1)<br>Q = V·n<br>D = √(4A/π)</div></div></div>
- <div class="pr-foot">${ext?'Antes de calcular: ¿la presión es relativa o absoluta? ¿el cilindro es de simple o de doble efecto? ¿las unidades son coherentes?<br>':''}Material didáctico original del Laboratorio de Neumática e Hidráulica. Los criterios de la EvAU proceden del modelo de examen y la información de la materia de la UCLM (curso 2025-26): compruébalos con la convocatoria vigente.</div></div>`;
+ <div class="pr-foot">${ext?'Antes de calcular: ¿la presión es relativa o absoluta? ¿el cilindro es de simple o de doble efecto? ¿las unidades son coherentes?<br>':''}Material didáctico original del Laboratorio de Neumática e Hidráulica. Los criterios de la PAU proceden del modelo de examen y la información de la materia de la UCLM (curso 2025-26): compruébalos con la convocatoria vigente.</div></div>`;
 };
 return {RES,cover,
  figCaps:{pascal:'Prensa hidráulica.',cilindros:'Partes de los cilindros.',valvula:'Lectura del símbolo de una válvula.',accionamientos:'Accionamientos.',c3:'Mando indirecto con 5/2 biestable.',espacio:'Diagrama espacio-fase A+ A−.'},
- resIntro:'<h2>Ficha de la EvAU · Neumática</h2><p>Saber básico del bloque C (Sistemas mecánicos): neumática e hidráulica, componentes, principios físicos y esquemas característicos. Criterio 4.3.</p>',
+ resIntro:'<h2>Ficha de la PAU · Neumática</h2><p>Saber básico del bloque C (Sistemas mecánicos): neumática e hidráulica, componentes, principios físicos y esquemas característicos. Criterio 4.3.</p>',
  resSkip:['inicio','formulario'], formulario:'formulario', formularioTitle:'Formulario y símbolos',
  end:'Laboratorio de Neumática e Hidráulica · Tecnología e Ingeniería II · Castilla-La Mancha',
  mapHead:'Saber básico'};

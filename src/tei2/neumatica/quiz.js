@@ -4,8 +4,8 @@ const {fmt,pick}=h;
 const LABS=[
  {k:'teoria',n:'Teoría',ic:'📚'},{k:'principios',n:'1 · Principios',ic:'🧪'},{k:'aire',n:'2 · Aire comprimido',ic:'🏭'},{k:'cilindros',n:'3 · Cilindros',ic:'↔️'},{k:'valvulas',n:'4 · Válvulas',ic:'🔀'},
  {k:'circuitos',n:'5 · Circuitos',ic:'🔧'},{k:'hidraulica',n:'6 · Hidráulica',ic:'🛢️'},
- {k:'calculos',n:'Calculadora',ic:'🧮'},{k:'evau',n:'Simulacro EvAU',ic:'🎓'},{k:'general',n:'Prueba general',ic:'🏆'}];
-const NAME={teoria:'Teoría general',principios:'Simulación 1 · Principios físicos',aire:'Simulación 2 · Aire comprimido',cilindros:'Simulación 3 · Cilindros',valvulas:'Simulación 4 · Válvulas',circuitos:'Simulación 5 · Circuitos',hidraulica:'Simulación 6 · Hidráulica',calculos:'Calculadora técnica',evau:'Simulacro EvAU · Ejercicio de neumática',general:'Prueba general'};
+ {k:'calculos',n:'Calculadora',ic:'🧮'},{k:'evau',n:'Simulacro PAU',ic:'🎓'},{k:'general',n:'Prueba general',ic:'🏆'}];
+const NAME={teoria:'Teoría general',principios:'Simulación 1 · Principios físicos',aire:'Simulación 2 · Aire comprimido',cilindros:'Simulación 3 · Cilindros',valvulas:'Simulación 4 · Válvulas',circuitos:'Simulación 5 · Circuitos',hidraulica:'Simulación 6 · Hidráulica',calculos:'Calculadora técnica',evau:'Simulacro PAU · Ejercicio de neumática',general:'Prueba general'};
 const GENERAL_PLAN={principios:3,aire:3,cilindros:4,valvulas:3,circuitos:4,hidraulica:3,calculos:3,teoria:5};
 const PI=Math.PI,AR=Dmm=>PI*(Dmm/1000)**2/4; /* área en m² a partir del diámetro en mm */
 const SERIE=[20,25,32,40,50,63,80,100,125];
@@ -99,6 +99,6 @@ evau:[
   s:`a) Fef = p·A·${fmt(k,2)} ⇒ A = ${Fr}/(${fmt(p*1e5,0)}·${fmt(k,2)}) = ${fmt(Amin*1e4,3)} cm² ⇒ D = ${fmt(Dmin,1)} mm<br>b) Se elige D = ${Dn} mm ⇒ Fef = ${fmt(p*1e5,0)}·${fmt(AR(Dn),7)}·${fmt(k,2)} = ${fmt(Fn,1)} N<br>c) V = A·L·(p + 1) = ${fmt(PI*(Dn/10)**2/4,3)}·${L}·${p+1} = ${fmt(Q/n*1000,1)} cm³ ; Q = ${fmt(Q,3)} L/min`}}]
 };
 return {LABS,NAME,GENERAL_PLAN,CH,first:'principios',
- evauIntro:'<p>En la EvAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento; la <b>opción b</b> es de cálculo. Aquí tienes las dos, con la puntuación de cada apartado (2,5 puntos cada una): primero un esquema aleatorio de la simulación de circuitos y después los ejercicios de cálculo con datos aleatorios.</p>',
+ evauIntro:'<p>En la PAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento; la <b>opción b</b> es de cálculo. Aquí tienes las dos, con la puntuación de cada apartado (2,5 puntos cada una): primero un esquema aleatorio de la simulación de circuitos y después los ejercicios de cálculo con datos aleatorios.</p>',
  evauHint:'Resuelve cada ejercicio como en el examen. ',tolNote:'Se admite un 1 % de error. '};
 };

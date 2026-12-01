@@ -6,7 +6,7 @@
 #prRoot{display:none}
 @page{size:A4;margin:17mm 15mm 18mm;
  @top-left{content:"@@PRINTHEAD@@";font:8pt system-ui,sans-serif;color:#6b7a8c}
- @top-right{content:"Castilla-La Mancha · EvAU";font:8pt system-ui,sans-serif;color:#6b7a8c}
+ @top-right{content:"Castilla-La Mancha · PAU";font:8pt system-ui,sans-serif;color:#6b7a8c}
  @bottom-center{content:"Página " counter(page) " de " counter(pages);font:8pt system-ui,sans-serif;color:#6b7a8c}}
 @page :first{@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
 @media print{

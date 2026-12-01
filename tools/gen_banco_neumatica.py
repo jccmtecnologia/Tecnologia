@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera src/tei2/neumatica/banco.js: 21 problemas tipo EvAU (3 por laboratorio).
+"""Genera src/tei2/neumatica/banco.js: 21 problemas tipo PAU (3 por laboratorio).
 Todos los resultados se calculan aquí; las soluciones de esquemas (opción a) se redactan a mano."""
 import json, os
 from math import pi, sqrt
@@ -142,7 +142,7 @@ g.append(prob('4.3', 'Mando directo de un doble efecto (opción a)',
     'a) 1.0 cilindro de doble efecto. 1.1 válvula 5/2 accionada por palanca y con retorno por muelle. Fuente de presión en 1 y escapes en 3 y 5.<br>'
     'b) En reposo, 1.1 comunica 1 con 2 y 4 con 5: la cámara delantera recibe aire, la trasera se descarga y el cilindro está dentro. Al accionar la palanca, comunica 1 con 4 y 2 con 3: entra aire por detrás, se descarga la cámara delantera y el cilindro avanza. Al soltar, el muelle devuelve la válvula y el cilindro retrocede. Para que se quede fuera hay que usar una válvula biestable: una 5/2 con palanca con enclavamiento (o con accionamiento en los dos lados).',
     None, 'Elementos, funcionamiento y propuesta de válvula biestable', ['c2']))
-B.append(('valvulas', 'Simulación 4 · Válvulas y esquemas', 'Opción a de la EvAU: identificar los elementos de un esquema y explicar su funcionamiento.', g))
+B.append(('valvulas', 'Simulación 4 · Válvulas y esquemas', 'Opción a de la PAU: identificar los elementos de un esquema y explicar su funcionamiento.', g))
 # ---------------- 5 · CIRCUITOS (opción a) ----------------
 g = []
 g.append(prob('5.1', 'Avance por pulsador y retroceso automático (opción a)',
@@ -164,7 +164,7 @@ g.append(prob('5.3', 'Parada intermedia con válvula 5/3 (opción a)',
     'a) 1.0 cilindro de doble efecto. 1.1 válvula 5/3 de centro cerrado, accionada por palanca en los dos sentidos y centrada por muelles. Fuente de presión en 1 y escapes en 3 y 5.<br>'
     'b) Sin accionar, los muelles centran 1.1: todas las vías están cerradas y el cilindro está quieto. Accionando la palanca hacia el lado 14, se comunica 1 con 4 y 2 con 3: el cilindro avanza mientras se mantenga. Si se suelta a mitad de carrera, la válvula vuelve al centro, el aire queda encerrado en las dos cámaras y el cilindro se para donde está. Hacia el lado 12, se comunica 1 con 2 y 4 con 5: el cilindro retrocede. Con carga variable la parada no es precisa: el aire es compresible y el vástago cede un poco; para posicionar con precisión se usa la hidráulica.',
     None, 'Elementos, tres posiciones y limitación por compresibilidad', ['NC9']))
-B.append(('circuitos', 'Simulación 5 · Circuitos', 'Opción a de la EvAU con automatismos: finales de carrera, ciclo continuo y parada intermedia.', g))
+B.append(('circuitos', 'Simulación 5 · Circuitos', 'Opción a de la PAU con automatismos: finales de carrera, ciclo continuo y parada intermedia.', g))
 # ---------------- 6 · HIDRÁULICA ----------------
 g = []
 D, F, pt = 100, 60, 120
@@ -248,10 +248,10 @@ parts = []
 for k, n_, d_, gg in B:
     ps = ','.join('{id:%s,t:%s,html:%s,res:%s}' % (json.dumps(x['id']), json.dumps(x['t'], ensure_ascii=False), js_html(x['html']), json.dumps(x['res'], ensure_ascii=False)) for x in gg)
     parts.append('{k:%s,n:%s,d:%s,p:[%s]}' % (json.dumps(k), json.dumps(n_, ensure_ascii=False), json.dumps(d_, ensure_ascii=False), ps))
-intro = ('<p>Cada laboratorio tiene <b>tres problemas completos</b> con el formato del ejercicio de neumática de la EvAU: enunciado, apartados con su puntuación (2,5 puntos en total) y solución razonada. '
+intro = ('<p>Cada laboratorio tiene <b>tres problemas completos</b> con el formato del ejercicio de neumática de la PAU: enunciado, apartados con su puntuación (2,5 puntos en total) y solución razonada. '
          'Los de las simulaciones 4 y 5 son de tipo <b>opción a</b> (esquemas); el resto, de tipo <b>opción b</b> (cálculo). Los enunciados son originales, con el estilo de los modelos de la UCLM.</p>'
          '<p class="muted">Convención 1 bar = 1 atm. Intenta resolver cada problema en tu cuaderno antes de abrir la solución.</p>')
-out = ('/* ===== Banco de problemas tipo EvAU · datos (generados y verificados con Python: tools/gen_banco_neumatica.py) ===== */\n'
+out = ('/* ===== Banco de problemas tipo PAU · datos (generados y verificados con Python: tools/gen_banco_neumatica.py) ===== */\n'
        'LAB.banco={\n intro:' + json.dumps(intro, ensure_ascii=False) + ',\n groups:[' + ',\n'.join(parts) + ']\n};\n'
        '/* las figuras de los esquemas se insertan al mostrar el problema */\n'
        'const bfig=(svg,cap)=>`<figure>${svg}<figcaption>${cap}</figcaption></figure>`;\n')

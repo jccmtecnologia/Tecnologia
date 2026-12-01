@@ -6,7 +6,7 @@ const fmt=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const BANK=LAB.quizBank;
-const {LABS,NAME,GENERAL_PLAN,CH,first,evauIntro,evauHint,tolNote}=LAB.quiz({fmt,pick});
+const {LABS,NAME,GENERAL_PLAN,CH,first,evauIntro,evauHint,tolNote,evauTag}=LAB.quiz({fmt,pick});
 
 /* ---------- Estado ---------- */
 let sel=first,run=null,solved={};
@@ -24,7 +24,7 @@ function buildRun(k){
 function root(){return $('retosApp')}
 function render(){
  const app=root();if(!app)return;
- const sels=LABS.map(l=>{const b=best[l.k];return `<button data-lab="${l.k}" class="${l.k===sel?'active':''}">${l.ic} ${l.n}<span class="bs">${b!=null?'Mejor: '+fmt(b,1)+'/10':(BANK[l.k]||l.k==='general'?'sin hacer':'2 opciones')}</span></button>`}).join('');
+ const sels=LABS.map(l=>{const b=best[l.k];return `<button data-lab="${l.k}" class="${l.k===sel?'active':''}">${l.ic} ${l.n}<span class="bs">${b!=null?'Mejor: '+fmt(b,1)+'/10':(BANK[l.k]||l.k==='general'?'sin hacer':(evauTag||'2 opciones'))}</span></button>`}).join('');
  let body='';
  const n=sel==='general'?Object.values(GENERAL_PLAN).reduce((a,b)=>a+b,0):(BANK[sel]?BANK[sel].length:0);
  if(run&&run.k===sel)body=renderRun();

@@ -15,12 +15,12 @@ const SABERES=[
  ['Hidráulica: bomba, limitadora, distribuidor 4/3; caudal, velocidad y potencia','hidraulica','hidraulica','hidraulica','t'],
  ['Cálculo de cilindros: fuerza teórica y efectiva, pérdidas y consumo de aire','calculo','cilindros','cilindros','p'],
  ['Prensa hidráulica y ley de Boyle aplicadas a problemas','principios','calculos','calculos','p'],
- ['Ejercicio de neumática de la EvAU: identificar los elementos de un esquema y explicar su funcionamiento','metodo','circuitos','evau','p']];
+ ['Ejercicio de neumática de la PAU: identificar los elementos de un esquema y explicar su funcionamiento','metodo','circuitos','evau','p']];
 const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Neumática e hidráulica: componentes y principios físicos. Descripción y análisis»</b> y los <b>esquemas característicos de aplicación</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b>. Corresponde al <b>criterio 4.3</b> del currículo de Castilla-La Mancha: interpretar y solucionar circuitos neumáticos e hidráulicos mediante montajes o simulaciones, documentar el funcionamiento de cada elemento y del sistema, y calcular sus parámetros.</p>
-<div class="evaubox"><b>📌 Cómo se evalúa en la EvAU de Castilla-La Mancha</b> (según el modelo de examen y la información de la materia de la UCLM, curso 2025-26)
+<div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el modelo de examen y la información de la materia de la UCLM, curso 2025-26)
 <ul>
 <li><b>Estructura:</b> 4 ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 eliges la <b>opción a o la b</b>; el 4 es competencial. En el modelo, la neumática es el <b>Ejercicio 3</b>.</li>
 <li><b>Opción a (esquema):</b> te dan un circuito y piden <b>nombrar los elementos y sus accionamientos</b> (1 punto) y <b>explicar el funcionamiento</b> (1,5 puntos).</li>
@@ -103,7 +103,7 @@ ${fig(FIG.cilindros(),'Partes de los cilindros de simple y doble efecto.')}
 ${tip('En los esquemas, los cilindros se numeran 1.0, 2.0… o con letras A, B… La cifra o letra identifica la cadena de mando de cada cilindro.')}`,go:{tab:'cilindros',l:'Simulación 3 · Cilindros',quiz:'cilindros'}},
 /* ---------- 6 ---------- */
 {id:'calculo',g:2,t:'Cálculo de cilindros: fuerza y consumo de aire',k:'Cálculo de cilindros',html:()=>`
-<p>Es el contenido de la <b>opción b</b> del ejercicio de neumática de la EvAU.</p>
+<p>Es el contenido de la <b>opción b</b> del ejercicio de neumática de la PAU.</p>
 <h4>Fuerza teórica</h4>
 ${eq('A = π·D²/4      (área del émbolo)<br>F<sub>teórica</sub> = p·A      (p relativa en Pa, A en m² ⇒ F en N)')}
 <h4>Fuerza efectiva</h4>
@@ -179,7 +179,7 @@ ${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[7]).svg({static:true})
 <h4>8 · Ciclo continuo A+ A−</h4><p>Una palanca de marcha y el final de carrera <b>a0</b> llegan a una válvula de simultaneidad: un ciclo solo empieza con el cilindro dentro. Mientras la marcha esté puesta, el cilindro sale y entra sin parar; al quitarla, termina el ciclo y se para dentro.</p>
 <h4>9 · Parada intermedia con válvula 5/3</h4><p>Con la válvula de <b>centro cerrado</b> en reposo, el aire queda encerrado en las dos cámaras y el cilindro se para donde esté. Por la compresibilidad del aire la parada no es muy precisa; para posicionar con precisión se usa la hidráulica.</p>
 ${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[9]).svg({static:true}),'Parada intermedia con una válvula 5/3 de centro cerrado accionada por palanca.'):''}
-${tip('En la Simulación 5 puedes accionar los diez esquemas y leer su funcionamiento paso a paso; en el Editor puedes montar los tuyos y resolver retos de montaje. En el Simulacro EvAU hay una opción a con esquemas aleatorios.')}
+${tip('En la Simulación 5 puedes accionar los diez esquemas y leer su funcionamiento paso a paso; en el Editor puedes montar los tuyos y resolver retos de montaje. En el Simulacro PAU hay una opción a con esquemas aleatorios.')}
 ${ev('en la opción a, explica el circuito en orden: <b>estado de reposo</b> → qué pasa al <b>accionar</b> cada elemento (qué vías se comunican, qué cámara recibe aire y cuál escapa) → qué pasa al <b>soltar</b>.')}`,go:{tab:'circuitos',l:'Simulación 5 · Circuitos',quiz:'circuitos'}},
 /* ---------- 11 ---------- */
 {id:'secuencias',g:4,t:'Secuencias y diagrama espacio-fase',k:'Esquemas característicos',html:()=>`
@@ -206,7 +206,7 @@ ${eq('Retroceso de un doble efecto: v<sub>ret</sub> = Q/(A − a) > v<sub>av</su
 <p>Con una distribuidora <b>4/3 de centro cerrado</b> en el centro, el cilindro queda bloqueado y todo el caudal sale por la limitadora a la presión de tarado: esa energía se convierte en calor.</p>
 ${ev('en hidráulica no hay condiciones normales: el aceite no se comprime, así que el volumen es el mismo a cualquier presión.')}`,go:{tab:'hidraulica',l:'Simulación 6 · Hidráulica',quiz:'hidraulica'}},
 /* ---------- 13 ---------- */
-{id:'metodo',g:6,t:'Cómo resolver el ejercicio de neumática de la EvAU',k:'Ejercicio EvAU',html:()=>`
+{id:'metodo',g:6,t:'Cómo resolver el ejercicio de neumática de la PAU',k:'Ejercicio PAU',html:()=>`
 <h4>Opción a · Identificar y explicar un esquema</h4>
 <ol><li><b>Numera</b> los elementos si no lo están (1.0 cilindro, 1.1 válvula principal, 1.2, 1.3… válvulas de señal).</li>
 <li><b>Nombra cada elemento</b> con su designación completa: tipo de cilindro; válvulas con vías/posiciones, NC/NA, accionamiento y retorno; válvulas auxiliares (selectora, simultaneidad, estranguladora unidireccional…); fuente de presión, unidad de mantenimiento y escapes.</li>
@@ -217,7 +217,7 @@ ${det('Respuesta modelo · mando a dos manos',`<p><b>Elementos:</b> 1.0 cilindro
 <ol><li>Copia los datos y pásalos a unidades coherentes (Pa y m², o bar y cm² con F = 10·p·A).</li><li>Consumo por ciclo en condiciones normales: V = A·L·(p + 1). Para n ciclos/min: Q = V·n.</li><li>Si te dan el consumo, despeja el área y el diámetro.</li><li>Fuerza teórica F = p·A. Resta las pérdidas para obtener la efectiva.</li><li>Pon la unidad en cada resultado y comprueba si es razonable (un cilindro industrial mide entre 8 y 320 mm de diámetro).</li></ol>
 ${ev('si un apartado depende de otro y arrastras un error, se puntúa igual si el planteamiento es correcto. No dejes un apartado en blanco porque no te salió el anterior: usa tu resultado.')}`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 14 ---------- */
-{id:'problemas',g:6,t:'Problemas resueltos tipo EvAU',k:'Ejercicio EvAU',html:()=>`
+{id:'problemas',g:6,t:'Problemas resueltos tipo PAU',k:'Ejercicio PAU',html:()=>`
 <p>Intenta resolver cada problema antes de abrir la solución.</p>
 ${det('Problema 1 · Modelo UCLM 2025-26, Ejercicio 3 b (2,5 p)',`<p>Un cilindro neumático de simple efecto tiene una carrera de 25 cm y una presión de operación de 8 bar. Consume un volumen de 9,5 cm³ de aire en condiciones normales (1 bar = 1 atm). Calcula: a) el consumo de aire en condiciones normales a 12 ciclos por minuto (0,5 p); b) el diámetro del cilindro (1 p); c) la fuerza efectiva de avance si las pérdidas por el muelle y el rozamiento son el 6 % y el 12 % de la fuerza teórica (1 p). <span class="muted">Enunciado reformulado.</span></p>
 ${eq('a) Q = V·n = 9,5 · 12 = 114 cm³/min = 0,114 L/min<br>b) V = A·L·(p + 1)/1 ⇒ A = 9,5/(25 · 9) = 0,04222 cm²<br>   D = √(4A/π) = 0,2319 cm = 2,32 mm<br>c) F = p·A = 8·10⁵ Pa · 0,04222·10⁻⁴ m² = 3,378 N<br>   F<sub>ef</sub> = F − 0,06·F − 0,12·F = 0,82 · 3,378 = 2,77 N')}
@@ -232,7 +232,7 @@ ${det('Problema 5 · Identificación de un esquema (opción a, 2,5 p)',`<p>Para 
 <p><b>a)</b> 1.0 cilindro de doble efecto. 1.1 válvula 5/2 accionada por palanca y con retorno por muelle. 1.01 válvula estranguladora unidireccional (reguladora de caudal) en la toma delantera. Fuente de presión en la vía 1 y escapes en 3 y 5.</p>
 <p><b>b)</b> En reposo, 1.1 comunica 1 con 2: el aire entra libre por el antirretorno de 1.01 a la cámara delantera y el cilindro se mantiene dentro; la cámara trasera escapa por 4 → 5. Al accionar la palanca, 1.1 comunica 1 con 4 y 2 con 3: entra aire en la cámara trasera y el cilindro avanza. El aire de la cámara delantera tiene que salir, pero el antirretorno se cierra y pasa por la estrangulación: el avance es lento y regulable. Al soltar, el muelle devuelve 1.1 al reposo y el cilindro retrocede a velocidad normal, porque el aire entra libre por el antirretorno.</p>`)}`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 15 ---------- */
-{id:'banco',g:6,t:'Banco de problemas tipo EvAU (3 por laboratorio)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
+{id:'banco',g:6,t:'Banco de problemas tipo PAU (3 por laboratorio)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 16 ---------- */
 {id:'formulario',g:6,t:'Formulario y símbolos',html:()=>`
 <p>Resumen de fórmulas. Convención: <b>1 bar = 1 atm = 10⁵ Pa</b>.</p>

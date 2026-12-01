@@ -98,7 +98,7 @@ aire:{icon:'🏭',title:'Simulación 2 · Producción de aire comprimido',
 circuitos:{icon:'🔧',title:'Simulación 5 · Circuitos neumáticos',
  intro:`<p>Diez esquemas característicos, dibujados con símbolos ISO 1219 y numerados como en el examen (1.0 cilindro, 1.1 válvula de potencia, 1.2, 1.3… mandos, 1.01 regulación). Puedes accionar los mandos y ver por dónde va el aire: las líneas con presión se marcan en azul.</p>
  <h4>Cómo usarla</h4><ol><li>Elige un circuito y lee debajo su <b>funcionamiento paso a paso</b>.</li><li>Mantén pulsados los pulsadores (o usa el teclado) y observa la válvula y el cilindro.</li><li>Compara el mando directo con el indirecto, y una válvula monoestable con una biestable (memoria).</li></ol>
- <div class="tip">💡 Así se responde la <b>opción a</b> de la EvAU: primero se nombran los elementos y después se explica el funcionamiento en orden.</div>`,
+ <div class="tip">💡 Así se responde la <b>opción a</b> de la PAU: primero se nombran los elementos y después se explica el funcionamiento en orden.</div>`,
  vars:['ciSel','ciK'],
  tech:`<h4>Cómo leer un esquema</h4><p>Las válvulas se dibujan en <b>reposo</b> y el cilindro, retraído. El aire va de abajo (alimentación) hacia arriba (actuadores). Los pilotajes se dibujan con línea discontinua.</p>
  <h4>Funciones lógicas y memoria</h4><div class="eqb">Selectora (O): sale aire si llega por 1 o por la otra entrada<br>Simultaneidad (Y): sale aire solo si llega por las dos<br>Biestable 5/2: recuerda la última señal (14 avance, 12 retroceso)</div>
@@ -123,9 +123,9 @@ calculos:{icon:'🧮',title:'Calculadora técnica',
  vars:['kP','kD','kd','kR','kM','aL','aN','iV','iL','iP'],
  tech:`<h4>Unidades</h4><div class="eqb">1 bar = 10⁵ Pa = 10 N/cm² · 1 L = 1000 cm³ = 10⁻³ m³<br>Con p en bar y A en cm²: F (N) = 10·p·A</div><p>La calculadora opera con todos los decimales y redondea al final. Usa la convención 1 bar = 1 atm.</p>`},
 teoria:{icon:'📖',title:'Recorrido teórico · Neumática e hidráulica',
- intro:`<p>Teoría ordenada según los saberes básicos de Castilla-La Mancha, con la ficha del ejercicio de neumática de la EvAU, simbología, circuitos característicos, problemas resueltos y formulario.</p><p>Marca cada apartado como estudiado para ver tu progreso, y descarga los apuntes en PDF (versión extendida o resumida).</p>`,vars:[],tech:'<p>Los apartados de ampliación no son imprescindibles para la EvAU, pero ayudan a entender los circuitos.</p>'},
+ intro:`<p>Teoría ordenada según los saberes básicos de Castilla-La Mancha, con la ficha del ejercicio de neumática de la PAU, simbología, circuitos característicos, problemas resueltos y formulario.</p><p>Marca cada apartado como estudiado para ver tu progreso, y descarga los apuntes en PDF (versión extendida o resumida).</p>`,vars:[],tech:'<p>Los apartados de ampliación no son imprescindibles para la PAU, pero ayudan a entender los circuitos.</p>'},
 retos:{icon:'🏆',title:'Retos y test',
- intro:`<p>Elige un laboratorio y haz su test (al menos 10 preguntas, en orden aleatorio) y sus retos de cálculo con datos aleatorios. El <b>Simulacro EvAU</b> reproduce las dos opciones del ejercicio de neumática: la a (nombrar los elementos de un esquema y ordenar su funcionamiento) y la b (cálculo), con puntos por apartado y resultados encadenados.</p>`,vars:[],tech:'<p>En los retos se admite un 1 % de error. Si un apartado sale mal por arrastrar un resultado anterior erróneo pero el planteamiento es correcto, se da por bueno (resultado encadenado), como en la EvAU.</p>'}
+ intro:`<p>Elige un laboratorio y haz su test (al menos 10 preguntas, en orden aleatorio) y sus retos de cálculo con datos aleatorios. El <b>Simulacro PAU</b> reproduce las dos opciones del ejercicio de neumática: la a (nombrar los elementos de un esquema y ordenar su funcionamiento) y la b (cálculo), con puntos por apartado y resultados encadenados.</p>`,vars:[],tech:'<p>En los retos se admite un 1 % de error. Si un apartado sale mal por arrastrar un resultado anterior erróneo pero el planteamiento es correcto, se da por bueno (resultado encadenado), como en la PAU.</p>'}
 };
 return {V,KPI,THEO,H};
 })();

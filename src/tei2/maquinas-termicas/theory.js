@@ -20,8 +20,8 @@ const SABERES=[
 const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
-<p>Este recorrido cubre el <b>módulo C.2 · Máquinas térmicas</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b>. Cada apartado trae explicación, fórmulas, un aviso de <b>errores típicos en la EvAU</b> y enlaces al laboratorio y al test correspondientes. Usa la notación de los saberes básicos: focos caliente y frío, <b>Tc, Qc, Tf, Qf, W</b>.</p>
-<div class="evaubox"><b>📌 Cómo se evalúa en la EvAU de Castilla-La Mancha</b> (según los documentos de la UCLM de los cursos 2023-24 y 2025-26)
+<p>Este recorrido cubre el <b>módulo C.2 · Máquinas térmicas</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b>. Cada apartado trae explicación, fórmulas, un aviso de <b>errores típicos en la PAU</b> y enlaces al laboratorio y al test correspondientes. Usa la notación de los saberes básicos: focos caliente y frío, <b>Tc, Qc, Tf, Qf, W</b>.</p>
+<div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según los documentos de la UCLM de los cursos 2023-24 y 2025-26)
 <ul>
 <li>El módulo C.2 tiene el <b>mayor peso orientativo</b> de la tabla de bloques (20), así que es de los que más probabilidad tienen de salir.</li>
 <li><b>Estructura:</b> en 2025-26, 4 ejercicios de 2,5 puntos; los ejercicios 1, 2 y 3 tienen <b>opción a o b</b> y el 4 es competencial, sin opción. En 2023-24 eran 5 ejercicios con opción a/b y se elegían 4. En los modelos publicados, C.2 aparece en un ejercicio con opción a/b (el Ejercicio 1 en 2025-26; el Ejercicio 2 en 2023-24).</li>
@@ -36,7 +36,7 @@ const SEC=[
 <p class="muted">Marca los que ya dominas. Se guarda en este dispositivo.</p>
 ${'<!--MAPA-->'}
 <h4>Ruta recomendada</h4>
-<ol><li><b>Fundamentos y principios</b> (secciones 1–4): unidades, calor, trabajo y balance de energía.</li><li><b>Transformaciones y Carnot</b> (5–8): el lenguaje del diagrama p–V y las fórmulas con temperaturas.</li><li><b>Refrigeración y bomba de calor</b> (9–10).</li><li><b>Motores</b> (11–15): cuatro tiempos, cilindrada, potencia, par y consumo.</li><li><b>Práctica</b> (16–19): problemas tipo EvAU, ejercicios de los modelos oficiales de la UCLM, banco de 18 problemas (3 por laboratorio) y formulario.</li></ol>
+<ol><li><b>Fundamentos y principios</b> (secciones 1–4): unidades, calor, trabajo y balance de energía.</li><li><b>Transformaciones y Carnot</b> (5–8): el lenguaje del diagrama p–V y las fórmulas con temperaturas.</li><li><b>Refrigeración y bomba de calor</b> (9–10).</li><li><b>Motores</b> (11–15): cuatro tiempos, cilindrada, potencia, par y consumo.</li><li><b>Práctica</b> (16–19): problemas tipo PAU, ejercicios de los modelos oficiales de la UCLM, banco de 18 problemas (3 por laboratorio) y formulario.</li></ol>
 ${tip('Método para cualquier problema: <b>esquema → datos con unidades → fórmula → despeje → sustitución → resultado con unidad → comprobación</b>.')}`},
 /* ---------- 1 ---------- */
 {id:'magnitudes',g:1,t:'Magnitudes y unidades',html:()=>`
@@ -242,26 +242,26 @@ ${eq('E(sum) = m(comb) · PCI            P(sum) = E(sum) / t<br>η = E(útil) / 
 <li>Un motor de 40 kW con η = 30 % y PCI = 42 000 kJ/kg: P(sum) = 40/0,30 = 133,3 kW; consumo = 133,3/42 000 kg/s ≈ <b>11,4 kg/h</b> (unos 13,6 L/h con ρ = 0,84 kg/L).</li></ul>
 ${warn('Antes de sustituir, pon la potencia en W (o kW), el tiempo en s (o h) y la velocidad en rad/s. Con ρ pasa de kg a litros: V = m / ρ.')}`,go:{tab:'calculos',l:'Calculadora · potencia',quiz:'calculos'}},
 /* ---------- 16 ---------- */
-{id:'problemas',g:7,t:'Problemas tipo EvAU resueltos',ext:false,html:()=>`
+{id:'problemas',g:7,t:'Problemas tipo PAU resueltos',ext:false,html:()=>`
 <p>Intenta resolver cada problema <b>antes</b> de abrir la solución. El reparto de puntos es orientativo, similar al del modelo de examen de la UCLM (cada ejercicio vale 2,5 puntos).</p>
 ${tip('Método: esquema → datos con unidades → fórmula → despeje → sustitución → resultado con unidad → comprobación.')}
 ${det('Problema 1 · Motor de Carnot (Tc, Tf, Qc, Qf, W, η)',`
 <p>Un motor térmico ideal (ciclo de Carnot) trabaja entre 800 K y 300 K y recibe 8000 kJ por ciclo. Calcula: a) su rendimiento; b) el trabajo por ciclo; c) el calor cedido al foco frío.</p>
 ${eq('a) η = 1 − Tf/Tc = 1 − 300/800 = 0,625 → 62,5 %<br>b) W = η·Qc = 0,625 · 8000 = 5000 kJ<br>c) Qf = Qc − W = 3000 kJ')}`)}
-${det('Problema 2 · Refrigerador (opción a, estilo EvAU)',`
+${det('Problema 2 · Refrigerador (opción a, estilo PAU)',`
 <p>Un refrigerador mantiene su interior a −3 °C. En una hora extrae 5400 kJ del interior y consume 1800 kJ de energía eléctrica. Calcula: a) su eficiencia (COP) <span class="pts">[1 p]</span>; b) el calor que cede a la cocina en esa hora <span class="pts">[0,5 p]</span>; c) si fuera una máquina de Carnot con esa misma eficiencia, ¿a qué temperatura en °C estaría la cocina? <span class="pts">[1 p]</span></p>
 ${eq('a) COP = Qf / W = 5400 / 1800 = 3<br>b) Qc = Qf + W = 5400 + 1800 = 7200 kJ<br>c) Tf = −3 + 273,15 = 270,15 K<br>   COP = Tf / (Tc − Tf) → Tc = Tf · (1 + 1/COP) = 270,15 · (1 + 1/3) = 360,2 K<br>   t = 360,2 − 273,15 ≈ 87 °C')}
 <p class="muted">Comentario: con la cocina a 27 °C el COP máximo sería 270,15/30 ≈ 9; el real de 3 es solo un 33 % del ideal.</p>`)}
 ${det('Problema 3 · Bomba de calor',`
 <p>Una bomba de calor entrega 12 kW de calefacción a una vivienda a 21 °C con el exterior a 5 °C. Calcula: a) el COP máximo; b) la potencia eléctrica mínima; c) la potencia y el coste de 8 h de funcionamiento a 0,18 €/kWh si su COP real es el 45 % del máximo.</p>
 ${eq('Tc = 294,15 K     Tf = 278,15 K     Tc − Tf = 16 K<br>a) COPBC,máx = Tc/(Tc − Tf) = 294,15/16 ≈ 18,4<br>b) Pmín = Q̇c / COPBC,máx = 12 / 18,4 ≈ 0,65 kW<br>c) COP real = 0,45 · 18,4 ≈ 8,27 → P = 12 / 8,27 ≈ 1,45 kW<br>   E = 1,45 kW · 8 h = 11,6 kWh → coste = 11,6 · 0,18 ≈ 2,09 €')}`)}
-${det('Problema 4 · Motor de tres cilindros (opción b, estilo EvAU)',`
+${det('Problema 4 · Motor de tres cilindros (opción b, estilo PAU)',`
 <p>Un motor alternativo de 3 cilindros tiene D = 72 mm, L = 82 mm y relación de compresión 10,5 : 1. Calcula: a) la cilindrada total en cm³ <span class="pts">[0,75 p]</span>; b) el volumen de la cámara de combustión de un cilindro <span class="pts">[0,75 p]</span>; c) el par motor si da 55 kW a 5000 rpm <span class="pts">[1 p]</span>.</p>
 ${eq('a) Vd = π·D²·L/4 = π·72²·82/4 = 333 863 mm³ = 333,9 cm³<br>   Vt = z·Vd = 3 · 333,9 = 1001,6 cm³<br>b) Vc = Vd/(r − 1) = 333,9 / 9,5 = 35,1 cm³<br>c) ω = 2π·5000/60 = 523,6 rad/s<br>   M = P/ω = 55 000 / 523,6 = 105 N·m')}`)}
 ${det('Problema 5 · Consumo y rendimiento de un motor Diésel',`
 <p>Un motor Diésel entrega 90 kW al eje y consume 24 L/h de gasóleo (ρ = 0,84 kg/L; PCI = 42 000 kJ/kg). Calcula: a) la potencia suministrada por el combustible; b) el rendimiento; c) el consumo específico en g/kWh.</p>
 ${eq('m = 24 · 0,84 = 20,16 kg/h<br>a) P(sum) = m·PCI / t = 20,16 · 42 000 / 3600 = 235,2 kW<br>b) η = P(útil)/P(sum) = 90 / 235,2 = 0,383 → 38,3 %<br>c) b = m / P(útil) = 20,16 / 90 = 0,224 kg/kWh = 224 g/kWh')}`)}
-<p class="muted">En el apartado de retos, el <b>Simulacro EvAU</b> genera ejercicios nuevos con este mismo formato (opción a y opción b) y los corrige.</p>`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
+<p class="muted">En el apartado de retos, el <b>Simulacro PAU</b> genera ejercicios nuevos con este mismo formato (opción a y opción b) y los corrige.</p>`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 17 ---------- */
 {id:'modelos',g:7,t:'Ejercicios de los modelos oficiales de la UCLM',html:()=>`
 <p>Estos seis ejercicios usan los <b>datos de los ejercicios de C.2 publicados por la UCLM</b> (modelos de 2023-24 y 2025-26). Los enunciados están reformulados y las soluciones son <b>elaboración propia</b>, no las oficiales. Usamos 273 K = 0 °C; si el enunciado de tu examen da otro valor, usa el suyo.</p>
@@ -282,9 +282,9 @@ ${eq('W = 750 · 90 = 67 500 J<br>a) Qf = COP · W = 2,5 · 67 500 = 168 750 J<b
 ${det('Modelo 2025-26 · Motor de tres cilindros (opción b)',`<p><b>Enunciado.</b> Un motor de tres cilindros desarrolla 60 CV a 3500 rpm. Cada pistón tiene 55 mm de diámetro, la carrera es de 90 mm y la relación de compresión es 10:1. Calcula: a) la cilindrada del motor (0,75 puntos); b) el volumen de la cámara de combustión (0,75 puntos); c) el par motor (1 punto).</p>
 ${eq('a) Vd = π·5,5²·9/4 = 213,8 cm³ ;  Vt = 3 · 213,8 = 641,5 cm³<br>b) Vc = Vd/(r − 1) = 213,8/9 = 23,8 cm³  (por cilindro)<br>c) P = 60 · 735,5 = 44 130 W ;  ω = 2π·3500/60 = 366,5 rad/s<br>M = P/ω = 44 130/366,5 = 120,4 N·m')}
 ${ev('la cilindrada es del motor completo (z·Vd); el volumen de cámara se calcula por cilindro. Convierte CV a W antes de dividir por ω.')}`)}
-<p class="muted">En Retos y test, el <b>Simulacro EvAU</b> genera ejercicios nuevos con este estilo y los corrige.</p>`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
+<p class="muted">En Retos y test, el <b>Simulacro PAU</b> genera ejercicios nuevos con este estilo y los corrige.</p>`,go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 18 ---------- */
-{id:'banco',g:7,t:'Banco de problemas tipo EvAU (3 por laboratorio)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
+{id:'banco',g:7,t:'Banco de problemas tipo PAU (3 por laboratorio)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'evau'}},
 /* ---------- 19 ---------- */
 {id:'formulario',g:7,t:'Formulario y símbolos',html:()=>`
 <p>Resumen de fórmulas. Todas las temperaturas de las fórmulas con cocientes deben estar en <b>kelvin</b>.</p>

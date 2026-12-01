@@ -27,8 +27,9 @@ function mutants(t){const out=[];const c=()=>BD.clone(t);
 function genB(){let tree;do{tree=BD.gen(Math.random,{pos:.15})}while(BD.count(tree)<3);
  const r=BD.tf(tree),cands=[r];shuffle(mutants(tree)).forEach(m=>{const x=BD.tf(m);if(cands.length<4&&!cands.some(c=>R.eq(c,x)))cands.push(x)});
  while(cands.length<4){const x=R.simp(R.add(r,R.c(1)));if(!cands.some(c=>R.eq(c,x)))cands.push(x);else break}
- const vals={};BD.leaves(tree).forEach(l=>{vals[l.g]=l.g[0]==='H'?pick([0.1,0.2,0.5,1,2]):pick([1,2,3,4,5,10])});
- const env={};Object.keys(vals).forEach(k=>env[k]=vals[k]);const num=P.eval(r.n,env)/P.eval(r.d,env);
+ /* valores numéricos: se repiten si el denominador se anula (S/E infinita) */
+ let vals,num,tries=0;do{vals={};BD.leaves(tree).forEach(l=>{vals[l.g]=l.g[0]==='H'?pick([0.1,0.2,0.5,1,2]):pick([1,2,3,4,5,10])});
+  const env={};Object.keys(vals).forEach(k=>env[k]=vals[k]);const den=P.eval(r.d,env);num=P.eval(r.n,env)/den;if(Math.abs(den)<1e-9)num=NaN}while(!isFinite(num)&&++tries<50);
  return {tree,r,cands,order:shuffle(cands.map((_,i)=>i)),vals,num,ans:{},done:false}}
 /* ---------- interfaz ---------- */
 function cardA(){const a=A;return `<div class="card" style="margin-bottom:14px"><div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">Opción a · Estabilidad <span class="muted" style="font-weight:400">(2,5 puntos)</span></h3><button class="btn" type="button" data-pa="newA">🎲 Otro ejercicio</button></div>
