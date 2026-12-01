@@ -35,16 +35,18 @@ src/
   core/                         núcleo común (no se toca al añadir laboratorios)
     css/  base · glass (tema cristal) · theory · print · plat (portal)
           palettes (7 paletas) · settings (menú ⚙) · light (capa clara común)
-          st-paper · st-doodle · st-sketch (estilos Papel, Doodle y Boceto)
+          st-paper · st-doodle · st-sketch · st-rough (estilos Papel, Doodle, Boceto y Rough)
     js/   plat.js  (PLAT.cfg, LAB, progreso por laboratorio)
           skin.js  (aplica estilo y paleta nada más abrir <body>, sin parpadeo)
           settings.js (menú ⚙: paleta y estilo)
+          sketchy.js (estilo Rough: dibuja bordes, rayados y gráficas con Rough.js)
           nav.js   (pestañas)       svg.js   (utilidades de figuras)
           theory.js (recorrido teórico)    print.js (PDF extendido y resumido)
           quiz.js  (tests, retos, simulacro, prueba general)
           banco.js (banco de problemas)    help.js  (ayudas ? e ⓘ)
           pwa.js
     fonts/  letras manuscritas de los estilos claros (woff2, OFL.txt)
+    vendor/ rough.js (Rough.js 4.6.6, MIT)
     icons/ · sw.template.js · LEEME.txt
   tei2/
     asignatura.json             bloques A–G y lista de laboratorios (disponibles y próximos)
@@ -82,14 +84,15 @@ tools/                          generadores de bancos de problemas (verificados 
 El botón ⚙ de arriba a la derecha abre dos ajustes independientes, que se combinan libremente y se guardan en el dispositivo:
 
 - **Paleta de colores** (`html[data-pal]`): Actual, Oscura, Violeta, Océano, Menta, Atardecer y Melocotón. Las seis nuevas siguen los fondos predefinidos del generador de [csstools.io/glassmorphism](https://csstools.io/es/glassmorphism) (Dark, Violet, Ocean, Mint, Sunset, Peach), siempre sobre base oscura para que el texto se lea bien. En Cristal cambian el fondo y los acentos; en Clásico, superficies y acentos; en los estilos claros, la tinta y los resaltados.
-- **Estilo visual** (`body.st-*`): Cristal, Clásico, Papel (estética de [PaperCSS](https://www.getpapercss.com), ISC, reproducida en CSS propio), Doodle (adaptado de [DoodleCSS](https://github.com/chr15m/DoodleCSS), MIT, con sus bordes incrustados) y Boceto (inspirado en [Wired Elements](https://wiredjs.com), solo con CSS: no usa sus componentes web, que obligarían a cambiar el HTML y los eventos de las simulaciones).
+- **Estilo visual** (`body.st-*`): Cristal, Clásico, Papel (estética de [PaperCSS](https://www.getpapercss.com), ISC, reproducida en CSS propio), Doodle (adaptado de [DoodleCSS](https://github.com/chr15m/DoodleCSS), MIT, con sus bordes incrustados) Boceto (inspirado en [Wired Elements](https://wiredjs.com), solo con CSS: no usa sus componentes web, que obligarían a cambiar el HTML y los eventos de las simulaciones) y Rough (dibujado de verdad con [Rough.js](https://roughjs.com), MIT, el motor que usa Wired Elements por dentro).
+- **Estilo Rough**: `sketchy.js` pone a cada panel, tarjeta, botón y campo una imagen de fondo SVG dibujada con Rough.js a su tamaño, con semilla fija por elemento (el trazo no tiembla) y solo se redibuja si cambia el tamaño, el estado o la paleta. Añade dos gráficas a mano: «Tu progreso» en el portal de la asignatura y «Tus mejores notas» en Retos (elementos `.rough-only` con `data-chart`). En la PWA, `vendor/rough.js` se descarga solo al elegir el estilo; en el HTML de un solo archivo va dentro. Se descartó roughViz: pesa unos 350 KB (incluye D3), solo hace gráficas estáticas y no sirve para las simulaciones, que se redibujan continuamente.
 
 Reglas para mantenerlo:
 
 - Los colores van en variables (`--hi`, `--sink`, `--acc`, `--act`, `--panel`…); una paleta nueva es un bloque en `palettes.css` y un estilo nuevo, un archivo `st-*.css` más su nombre en `skin.js` y `settings.js`.
 - Las pantallas de las simulaciones (canvas, escenarios SVG, figuras de teoría) se dibujan para fondo oscuro y se mantienen oscuras en los estilos claros, igual que en el PDF.
 - Mientras se imprime, `print.js` usa el tema base y luego recupera el elegido: el PDF es idéntico con cualquier estilo.
-- Las letras manuscritas (Short Stack, Neucha, Patrick Hand y Patrick Hand SC, OFL) no se piden a Google Fonts: en la PWA son archivos de `fonts/` que guarda el service worker, y en el HTML de un solo archivo van incrustadas (unos 165 KB más por laboratorio).
+- Las letras manuscritas (Short Stack, Neucha, Patrick Hand, Patrick Hand SC y Kalam, OFL) no se piden a Google Fonts: en la PWA son archivos de `fonts/` que guarda el service worker, y en el HTML de un solo archivo van incrustadas (unas decenas de KB por letra).
 
 ## Cómo añadir un laboratorio
 

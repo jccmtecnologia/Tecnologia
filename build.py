@@ -23,19 +23,22 @@ def js(o): return json.dumps(o, ensure_ascii=False)
 esc = lambda s: html.escape(s, quote=True)
 
 PLATFORM = json.loads(rd(SRC, 'platform.json'))
-SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css')  # paletas y estilos (⚙)
+SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css', 'st-rough.css')  # paletas y estilos (⚙)
 CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN)
 CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css') + SKIN)
-FONTS = {'Short Stack': 'short-stack.woff2', 'Neucha': 'neucha.woff2', 'Patrick Hand SC': 'patrick-hand-sc.woff2', 'Patrick Hand': 'patrick-hand.woff2'}
+FONTS = {'Short Stack': 'short-stack.woff2', 'Neucha': 'neucha.woff2', 'Patrick Hand SC': 'patrick-hand-sc.woff2', 'Patrick Hand': 'patrick-hand.woff2', 'Kalam': 'kalam.woff2', 'Kalam:700': 'kalam-700.woff2'}
 def fonts_css(mode, up):
     """Letras manuscritas de los estilos claros (OFL, en src/core/fonts). En la PWA son archivos aparte que solo se descargan
     si se usa el estilo; en el HTML de un solo archivo van incrustadas para que funcionen sin conexión."""
     src = lambda f: (f'{up}fonts/{f}' if mode == 'pwa' else
                      'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(CORE, 'fonts', f), 'rb').read()).decode())
-    return ''.join(f'@font-face{{font-family:"{n}";font-style:normal;font-weight:400;font-display:swap;src:url({src(f)}) format("woff2")}}\n'
+    return ''.join(f'@font-face{{font-family:"{n.split(":")[0]}";font-style:normal;font-weight:{(n.split(":")+["400"])[1]};font-display:swap;src:url({src(f)}) format("woff2")}}\n'
                    for n, f in FONTS.items())
-def body_open(attrs=''):
-    return f'<body class="glass"{attrs}>\n<script>\n' + rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n</script>\n'
+def body_open(attrs='', mode='pwa', up=''):
+    """Rough.js (estilo Rough): en la PWA se descarga solo si se elige ese estilo; en el HTML de un solo archivo va dentro."""
+    lib = (f'window.PLAT_ROUGH_SRC="{up}vendor/rough.js";\n' if mode == 'pwa' else '')
+    return (f'<body class="glass"{attrs}>\n<script>\n' + lib + rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n</script>\n'
+            + ('' if mode == 'pwa' else '<script>\n' + rd(CORE, 'vendor', 'rough.js').rstrip('\n') + '\n</script>\n'))
 core = lambda f: rd(CORE, 'js', f)
 LIC = PLATFORM.get('license', {})
 LICENSE_HTML = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license" style="color:inherit">{LIC["name"]}</a>: '
@@ -78,7 +81,7 @@ def build_lab(subj, lab_dir, mode):
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open() + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
@@ -103,7 +106,7 @@ def build_lab(subj, lab_dir, mode):
         L('banco.js') + '\n' + core('banco.js') + core('svg.js') + L('figs.js') + '\n' + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
-        core('settings.js'),
+        core('settings.js') + core('sketchy.js'),
         core('pwa.js'),
     ]
     for b in blocks:
@@ -122,6 +125,7 @@ PORTAL_JS = r"""
 (function(){
  const rd=k=>{try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(_){return null}};
  const leg=(l,k)=>l.legacy&&l.legacy[k]?rd(l.legacy[k]):null;
+ const rows=[];
  document.querySelectorAll('[data-prog]').forEach(el=>{
   const l=JSON.parse(el.dataset.prog),ns=l.subject+'.'+l.id+'.';
   const th=rd(ns+'theory')||leg(l,'theory')||{},best=rd(ns+'best')||leg(l,'best')||{};
@@ -129,7 +133,10 @@ PORTAL_JS = r"""
   const avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
   el.innerHTML=`<div class="pt-bar"><i style="width:${Math.round(nd/l.sections*100)}%"></i></div>
   <div>Teoría: <b>${nd}</b> de ${l.sections} apartados · Tests hechos: <b>${sc.length}</b>${avg!=null?' · media <b>'+avg.toLocaleString('es-ES',{maximumFractionDigits:1})+'</b>/10':''}</div>`;
+  const h=el.closest('.pt-card').querySelector('h3');rows.push({label:h.textContent.replace(h.querySelector('.pt-ic').textContent,'').trim(),
+   values:[Math.round(nd/l.sections*100),avg!=null?avg*10:null],text:[nd+'/'+l.sections,avg!=null?avg.toLocaleString('es-ES',{maximumFractionDigits:1})+'/10':'']});
  });
+ const pc=document.getElementById('ptChart');if(pc)pc.dataset.chart=JSON.stringify({series:['Teoría estudiada','Nota media de los tests'],max:100,rows});
  const ib=document.getElementById('installBtn');let dip=null;
  if(ib){addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;ib.hidden=false});ib.addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(_){}dip=null;ib.hidden=true})}
  const sw=document.body.dataset.sw;if(sw&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register(sw,{scope:document.body.dataset.scope}).catch(()=>{}));
@@ -138,9 +145,9 @@ PORTAL_JS = r"""
 
 def portal_page(title, desc, up, h1, lead, body, crumb=''):
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
-            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"') + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
+            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
             '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + '</script>\n</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js') + '</script>\n</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -167,6 +174,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
+    shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
     subjects, shortcuts, singles = [], [], []
     for sid in PLATFORM['subjects']:
         sdir = os.path.join(SRC, sid)
@@ -188,6 +196,7 @@ def main():
                 cards.append(lab_card(subj, item, None, {}))
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>'
+                '<div class="rough-only rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
                 f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo.</p></div></section>\n')

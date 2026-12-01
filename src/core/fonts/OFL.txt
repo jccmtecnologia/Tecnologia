@@ -4,6 +4,7 @@ Todas con licencia SIL Open Font License 1.1:
 - short-stack.woff2: Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com) with Reserved Font Names "Short Stack" and "Short Stack One".
 - neucha.woff2: Copyright (c) 2005-2010 by Jovanny Lemonad (lemonad@jovanny.ru). All rights reserved.
 - patrick-hand-sc.woff2: Copyright 2012 The Patrick Hand Authors (mail@patrickwagesreiter.at)
+- kalam.woff2, kalam-700.woff2: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Regular.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Bold.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 - patrick-hand.woff2: Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

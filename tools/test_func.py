@@ -55,7 +55,14 @@ try:
   pg.click('#setPanel label:has(input[value=classic])');ok(pg.evaluate("localStorage.getItem('plat.style')")=='classic' and not pg.evaluate("document.body.classList.contains('glass')"),'estilo Clásico aplicado y guardado en plat.style')
   pg.click('#setPanel label:has(input[value=violet])');ok(pg.evaluate("localStorage.getItem('plat.palette')+document.documentElement.dataset.pal")=='violetviolet','paleta Violeta aplicada y guardada en plat.palette')
   pg.keyboard.press('Escape');ok(not pg.locator('#setPanel').is_visible(),'Esc cierra el panel')
-  for st in ['paper','doodle','sketch']:
+  pg.evaluate("PLATSKIN.apply('rough','actual')");pg.wait_for_timeout(1200)
+  ok(pg.evaluate("!!window.rough&&!!document.getElementById('roughLib')"),'estilo rough: Rough.js se descarga solo al elegirlo (vendor/rough.js)')
+  ok(pg.evaluate("[...document.querySelectorAll('.panel.active,nav button')].filter(e=>e.style.backgroundImage.includes('svg')).length")>3,'estilo rough: paneles y botones dibujados con Rough.js')
+  pg.evaluate("window.__goQuiz('motor')");pg.wait_for_timeout(800)
+  ok(pg.evaluate("!!document.querySelector('#retosApp .rchart .rc-svg svg path')"),'estilo rough: gráfica de mejores notas en Retos')
+  pg.evaluate("PLATSKIN.apply('glass','actual')");pg.wait_for_timeout(300)
+  ok(pg.evaluate("[...document.querySelectorAll('*')].filter(e=>e.style.backgroundImage.includes('svg')).length")==0 and not pg.locator('#retosApp .rchart').is_visible(),'al salir de rough se borran los dibujos y la gráfica')
+  for st in ['paper','doodle','sketch','rough']:
    pg.evaluate(f"PLATSKIN.apply('{st}','ocean')");ok(pg.evaluate("document.body.classList.contains('lt')"),f'estilo {st}: capa clara activa')
    pg.evaluate("window.__printPrepare('ext')");pg.emulate_media(media='print');pg.pdf(path=f'{D}/shots/ext_{st}.pdf',prefer_css_page_size=True,print_background=True);pg.emulate_media(media='screen');pg.evaluate('window.__printClean()')
    n=int(subprocess.run(['pdfinfo',f'{D}/shots/ext_{st}.pdf'],capture_output=True,text=True).stdout.split('Pages:')[1].split()[0])
