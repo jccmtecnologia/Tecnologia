@@ -59,7 +59,7 @@ const V={
  Pot:{n:'Potencia hidráulica',s:'P',u:'W',c:'w',t:'P = p·Q con p en Pa y Q en m³/s. La potencia del motor es P/η.',out:1}
 };
 const KPI={};
-const THEO={principios:'principios',aire:'produccion',cilindros:'calculo',valvulas:'valvulas',circuitos:'circuitos',hidraulica:'hidraulica',calculos:'calculo'};
+const THEO={principios:'principios',aire:'produccion',cilindros:'calculo',valvulas:'valvulas',circuitos:'circuitos',editor:'circuitos',hidraulica:'hidraulica',calculos:'calculo'};
 const H={
 principios:{icon:'🧪',title:'Simulación 1 · Principios físicos',
  intro:`<p>Dos leyes de la física sostienen toda la neumática y la hidráulica. El <b>principio de Pascal</b> dice que la presión que aplicas a un fluido encerrado se transmite igual a todos sus puntos. La <b>ley de Boyle-Mariotte</b> dice que, a temperatura constante, si comprimes un gas su volumen baja en la misma proporción en que sube su presión.</p>
@@ -103,6 +103,14 @@ circuitos:{icon:'🔧',title:'Simulación 5 · Circuitos neumáticos',
  tech:`<h4>Cómo leer un esquema</h4><p>Las válvulas se dibujan en <b>reposo</b> y el cilindro, retraído. El aire va de abajo (alimentación) hacia arriba (actuadores). Los pilotajes se dibujan con línea discontinua.</p>
  <h4>Funciones lógicas y memoria</h4><div class="eqb">Selectora (O): sale aire si llega por 1 o por la otra entrada<br>Simultaneidad (Y): sale aire solo si llega por las dos<br>Biestable 5/2: recuerda la última señal (14 avance, 12 retroceso)</div>
  <p>Una <b>señal permanente</b> en un pilotaje bloquea a la contraria: por eso en el retroceso automático el cilindro no vuelve mientras se mantiene pulsado el mando de avance. En la regulación de velocidad se estrangula normalmente el <b>escape</b> (regulación a la salida), que da un movimiento más uniforme.</p>`},
+editor:{icon:'🛠️',title:'Editor de circuitos neumáticos',
+ intro:`<p>Una zona de montaje para diseñar tus propios circuitos con símbolos ISO 1219 y comprobar si funcionan. El mismo simulador mueve el catálogo de esquemas, así que lo que veas aquí se comporta igual.</p>
+ <h4>Cómo montar</h4><ol><li>Añade componentes desde la columna de la izquierda (hasta dos cilindros: A = 1.0 y B = 2.0).</li><li>Arrástralos a su sitio; con el teclado, las flechas los mueven (Mayús + flecha, más deprisa).</li><li>Une las vías: pulsa una vía (círculo) y después otra, o arrastra de una a otra. Los pilotajes se dibujan con línea discontinua.</li><li>Selecciona un elemento para cambiar su designación, tipo, accionamientos o, en los finales de carrera, qué cilindro detectan.</li><li>Pasa a <b>▶ Simular</b> y acciona los mandos con los botones o pulsando sobre la válvula.</li></ol>
+ <div class="tip">💡 La vía 1 de las válvulas toma aire de la red si no la conectas; los escapes (3 y 5) se dibujan solos.</div>`,
+ vars:[],
+ tech:`<h4>Retos de montaje</h4><p>La corrección no compara dibujos: simula tu circuito, acciona los mandos y comprueba que el cilindro hace lo que pide el enunciado. Por eso vale cualquier solución correcta.</p>
+ <h4>Secuencias y diagrama espacio-fase</h4><p>Al simular se apuntan los movimientos completos de cada cilindro (A+ sale, A− entra) y se dibuja el diagrama espacio-fase: una línea por cilindro, con una fase por movimiento.</p>
+ <h4>Guardar</h4><p>El montaje se guarda solo en el navegador. Para no perderlo al cambiar de navegador o de ordenador, o para entregarlo, descárgalo como archivo o comparte el enlace: el circuito va dentro del propio enlace.</p>`},
 hidraulica:{icon:'🛢️',title:'Simulación 6 · Circuito hidráulico',
  intro:`<p>Un circuito hidráulico básico: <b>bomba</b>, <b>válvula limitadora de presión</b>, <b>válvula 4/3 de centro cerrado</b> y cilindro de doble efecto. El aceite es casi incompresible: la <b>velocidad</b> depende del caudal y la <b>presión</b>, de la carga.</p>
  <h4>Cómo usarla</h4><ol><li>Mantén pulsado <b>Avanzar</b>: el manómetro marca la presión que exige la carga.</li><li>Sube la carga hasta superar la fuerza máxima: la limitadora abre y el cilindro se para.</li><li>Cambia el caudal y el diámetro y mira cómo cambian las velocidades y la potencia.</li></ol>

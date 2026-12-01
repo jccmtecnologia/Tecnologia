@@ -43,6 +43,10 @@
    "label": "Circuitos"
   },
   {
+   "id": "editor",
+   "label": "🛠️ Editor"
+  },
+  {
    "id": "hidraulica",
    "label": "Hidráulica"
   },
@@ -74,6 +78,8 @@
   "sims_cilindros.js",
   "sims_valvulas.js",
   "sims_circuitos.js",
+  "editor.js",
+  "editor_retos.js",
   "sims_hidraulica.js",
   "sims_calculos.js"
  ]

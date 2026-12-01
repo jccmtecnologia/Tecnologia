@@ -17,7 +17,7 @@ python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teor
 | Asignatura | Laboratorio | Contenido |
 | --- | --- | --- |
 | Tecnología e Ingeniería II | Máquinas térmicas | 6 simulaciones, 20 apartados de teoría, 102 preguntas, 37 retos, 18 problemas |
-| Tecnología e Ingeniería II | Neumática e hidráulica | 6 simulaciones (principios, aire comprimido, cilindros, válvulas, 10 circuitos animados, hidráulica) y calculadora; 17 apartados, 96 preguntas, 19 retos, simulacro EvAU opciones a y b, 21 problemas |
+| Tecnología e Ingeniería II | Neumática e hidráulica | 6 simulaciones (principios, aire comprimido, cilindros, válvulas, 10 circuitos animados, hidráulica), editor libre de circuitos con 9 retos de montaje y calculadora; 17 apartados, 96 preguntas, 19 retos, simulacro EvAU opciones a y b, 21 problemas |
 
 ## Licencia
 
@@ -55,7 +55,10 @@ src/
     neumatica/                  mismo esquema, más:
       simbolos.js               NSYM: símbolos ISO 1219 en SVG (válvulas, cilindros, FRL, bomba…)
       circuitos.js              NCIRC: motor de circuitos neumáticos (redes, pilotajes, finales de carrera)
-                                y catálogo de 10 esquemas; lo reutilizará el futuro editor libre
+                                y catálogo de 10 esquemas; lo usan el catálogo, el simulacro y el editor
+      editor.js                 NEDIT: editor libre de circuitos (arrastrar, unir vías, simular,
+                                diagrama espacio-fase, archivo, enlace con el circuito dentro, SVG)
+      editor_retos.js           NRETOS: 9 retos de montaje corregidos simulando el comportamiento
       opcion_a.js               LAB.quizExtra: simulacro de la opción a (nombrar y ordenar el funcionamiento)
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
 ```

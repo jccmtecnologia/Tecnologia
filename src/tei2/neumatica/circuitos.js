@@ -46,7 +46,7 @@ function make(def){
   const a=side==='L'||c.both?c.act:c.ret;
   if(!a||a==='muelle')return false;
   if(a==='neumatico')return has(c.id,side);
-  if(a==='rodillo'){const s=c.sensor,p=st.cyl[s.cyl];return s.at>=1?p>=.999:s.at<=0?p<=.001:Math.abs(p-s.at)<.01}
+  if(a==='rodillo'){const s=c.sensor;if(!s||st.cyl[s.cyl]==null)return false;const p=st.cyl[s.cyl];return s.at>=1?p>=.999:s.at<=0?p<=.001:Math.abs(p-s.at)<.01}
   return !!st.press[c.id+side]}
  function settle(){
   for(let it=0;it<12;it++){pressure();let ch=false;
@@ -59,14 +59,22 @@ function make(def){
   pressure()}
  function dirOf(c){const A=has(c.id,'A'),B=c.de&&has(c.id,'B');return c.de?(A&&!B?1:B&&!A?-1:0):(A?1:-1)}
  /* avanza dt segundos; devuelve true mientras algo se mueve */
+ /* estranguladoras unidireccionales: la vía t va hacia el cilindro (antirretorno libre de b a t).
+    Si t está en la red de una cámara, frena su escape; si es b, frena su llenado. */
+ const slowMap={};
+ if(!def.slow)Object.values(C).forEach(c=>{if(c.k!=='cyl')return;(c.de?['A','B']:['A']).forEach(P=>{
+  Object.values(C).forEach(T=>{if(T.k!=='thr')return;const k=(T.open||35)/100;
+   const fill=P==='A'?1:-1;
+   if(f(key(T.id,'t'))===f(key(c.id,P)))slowMap[c.id+(-fill)]=Math.min(slowMap[c.id+(-fill)]||1,k);
+   if(f(key(T.id,'b'))===f(key(c.id,P)))slowMap[c.id+fill]=Math.min(slowMap[c.id+fill]||1,k)})})});
  function step(dt){let busy=false;
   Object.keys(st.t).forEach(id=>{if(st.t[id]<1){st.t[id]=Math.min(1,st.t[id]+dt/.2);busy=true}});
   Object.values(C).forEach(c=>{if(c.k!=='cyl')return;const d=dirOf(c);let sp=1/(c.T||1.6);
-   if(def.slow&&def.slow.cyl===c.id&&def.slow.dir===d)sp*=st.slow;
+   if(def.slow&&def.slow.cyl===c.id&&def.slow.dir===d)sp*=st.slow;else if(slowMap[c.id+d])sp*=slowMap[c.id+d];
    const p0=st.cyl[c.id],p1=Math.max(0,Math.min(1,p0+d*sp*dt));if(p1!==p0){st.cyl[c.id]=p1;busy=true}});
   settle();return busy}
  function stateText(){return Object.values(C).filter(c=>c.k==='cyl').map(c=>{const p=st.cyl[c.id],d=dirOf(c);
-  return `<b>${c.id}</b>: ${d>0&&p<1?'avanzando':d<0&&p>0?'retrocediendo':p>=1?'vástago fuera':p<=0?'vástago dentro':'parado a mitad de carrera'}`}).join(' · ')}
+  return `<b>${c.label||c.id}</b>: ${d>0&&p<1?'avanzando':d<0&&p>0?'retrocediendo':p>=1?'vástago fuera':p<=0?'vástago dentro':'parado a mitad de carrera'}`}).join(' · ')}
  /* ---------- dibujo ---------- */
  function svg(o={}){
   let s='';const W=def.w||600,H=def.h||370;
@@ -75,7 +83,7 @@ function make(def){
    s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${on?K.p:K.ln}" stroke-width="${on?2.6:2}"${w.pilot?' stroke-dasharray="6 4"':''}/>`;
   });
   Object.values(C).forEach(c=>{
-   if(c.k==='cyl'){const p=o.static?(c.pos0||0):st.cyl[c.id];s+=N.cylinder({x:c.x,y:c.y,w:c.w,h:c.h,pos:p,spring:!c.de,de:c.de,pBack:!o.static&&has(c.id,'A'),pFront:!o.static&&c.de&&has(c.id,'B'),stub:c.stub==null?18:c.stub})+tag(c.x-8,c.y+c.h/2+4,c.id,'end',o)}
+   if(c.k==='cyl'){const p=o.static?(c.pos0||0):st.cyl[c.id];s+=N.cylinder({x:c.x,y:c.y,w:c.w,h:c.h,pos:p,spring:!c.de,de:c.de,pBack:!o.static&&has(c.id,'A'),pFront:!o.static&&c.de&&has(c.id,'B'),stub:c.stub==null?18:c.stub})+tag(c.x-8,c.y+c.h/2+4,c.label||c.id,'end',o)}
    else if(c.k==='valve'){const v=N.VALVES[c.type],S=c.S,pos=o.static?v.rest:st.pos[c.id],t=o.static?1:st.t[c.id],from=o.static?v.rest:st.from[c.id],cur=from+(pos-from)*t,dx=(v.rest-cur)*S;
     const lab=(side)=>c.act==='neumatico'||c.ret==='neumatico'?(c.type.startsWith('3/2')?'12':side==='L'?'14':'12'):'';
     s+=N.valve(c.type,{x:c.x,y:c.y,S,pos,from,t,act:c.act,ret:c.both?c.act:c.ret,both:c.both,src:!wired.has(key(c.id,'1')),flow:!o.static,actLab:c.act==='neumatico'?lab('L'):'',retLab:c.ret==='neumatico'?lab('R'):''});
@@ -83,8 +91,8 @@ function make(def){
     ['L','R'].forEach(sd=>{if(dx&&wired.has(key(c.id,sd))){const [px,py]=portXY(c,sd);s+=`<line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py}" stroke="${has(c.id,sd)?K.p:K.ln}" stroke-width="1.8" stroke-dasharray="3 3"/>`}});
     const tg=c.tag||[c.x-36,c.y+12,'end'];s+=tag(tg[0],tg[1],c.label?c.label:c.id,tg[2],o);
     if(c.role&&!o.static)s+=N.TX(c.x+v.n*S/2,c.y+S+38,c.role,{s:11})}
-   else if(c.k==='or'||c.k==='and'){const X=!o.static&&has(c.id,'X'),Y=!o.static&&has(c.id,'Y');s+=N.shuttle(c.x,c.y,c.k,{on:{l:X,r:Y},ball:X&&!Y?'r':Y&&!X?'l':'c',out:!o.static&&has(c.id,'S')})+tag(c.x+46,c.y-4,c.id,'start',o)}
-   else if(c.k==='thr'){s+=N.throttle(c.x,c.y,{oneway:true})+tag(c.x+48,c.y+18,c.id,'start',o)}
+   else if(c.k==='or'||c.k==='and'){const X=!o.static&&has(c.id,'X'),Y=!o.static&&has(c.id,'Y');s+=N.shuttle(c.x,c.y,c.k,{on:{l:X,r:Y},ball:X&&!Y?'r':Y&&!X?'l':'c',out:!o.static&&has(c.id,'S')})+tag(c.x+46,c.y-4,c.label||c.id,'start',o)}
+   else if(c.k==='thr'){s+=N.throttle(c.x,c.y,{oneway:true})+tag(c.x+48,c.y+18,c.label||c.id,'start',o)}
   });
   /* marcas de los finales de carrera sobre el cilindro */
   Object.values(C).forEach(c=>{if(c.k==='valve'&&c.sensor){const cy=C[c.sensor.cyl],x=cy.x+cy.w+cy.w*.55*c.sensor.at+8,y=cy.y+cy.h/2,on=!o.static&&actuated(c,'L');
@@ -94,7 +102,7 @@ function make(def){
  settle();
  return {def,C,st,step,settle,svg,stateText,press(id,side,v){st.press[id+side]=v;settle()},
   get manual(){return Object.values(C).filter(c=>c.k==='valve'&&['pulsador','palanca','pedal','electro'].includes(c.act))},
-  names:()=>Object.values(C).map(c=>[c.label||c.id,nameOf(c)])};
+  names:()=>Object.values(C).map(c=>[c.label||c.id,nameOf(c)]),slowMap};
 }
 /* ---------- catálogo ---------- */
 const cylSE=(x=150)=>({id:'1.0',k:'cyl',x,y:30,w:240,h:46,de:false});

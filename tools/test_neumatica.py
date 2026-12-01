@@ -1,5 +1,5 @@
 """Pruebas funcionales del laboratorio de neumática (dist/ y versión de un solo archivo)."""
-import subprocess, time, sys, os, re
+import json, subprocess, time, sys, os, re
 from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SH = os.path.join(D, 'shots'); os.makedirs(SH, exist_ok=True)
@@ -75,6 +75,43 @@ try:
         pg.evaluate("(()=>{const e=document.getElementById('hyF');e.value=50;e.dispatchEvent(new Event('input'))})()")
         pg.locator('#hyAdv').dispatch_event('pointerdown'); pg.wait_for_timeout(1500); pg.locator('#hyAdv').dispatch_event('pointerup')
         ok(not BAD.search(pg.locator('#hidraulica').inner_text()), 'hidráulica: sin NaN ni undefined')
+        # --- editor de circuitos
+        tab('editor')
+        pg.evaluate("localStorage.removeItem('tei2.neumatica.editor')")
+        diag = pg.evaluate('''(()=>{const R=NRETOS.RETOS,out=[];R.forEach((r,i)=>{NEDIT.load(NRETOS.solution(r),true);out.push(r.test(NRETOS.fresh()).every(x=>x[0]))});
+          NEDIT.load(NRETOS.solution(R[0]),true);out.push(!R[3].test(NRETOS.fresh()).every(x=>x[0]));NEDIT.load(NRETOS.solution(R[3]),true);out.push(!R[8].test(NRETOS.fresh()).every(x=>x[0]));return out})()''')
+        ok(all(diag), f'editor: las 9 soluciones superan su reto y las incorrectas fallan {diag}')
+        pg.click('#edClear'); pg.click('#edClear')
+        ok(pg.evaluate('NEDIT.D.comps.length') == 0, 'editor: vaciar con confirmación')
+        def cl(x, y):
+            r = pg.evaluate("(()=>{const s=document.querySelector('#edStage svg'),r=s.getBoundingClientRect(),v=s.viewBox.baseVal;return [r.left,r.top,r.width/v.width,r.height/v.height,v.x,v.y]})()")
+            return r[0] + (x - r[4]) * r[2], r[1] + (y - r[5]) * r[3]
+        def port(k):
+            return pg.evaluate("k=>{const [id,p]=k.split(':');const c=NEDIT.D.comps.find(c=>c.id===id);return NCIRC.portXY(Object.assign({S:50},c),p)}", k)
+        pg.click('[data-add="cylSE"]'); pg.click('[data-add="v32nc"]')
+        pg.evaluate("document.getElementById('edStage').scrollIntoView({block:'center'})"); pg.wait_for_timeout(100)
+        v = pg.evaluate('NEDIT.D.comps[1]'); x, y = cl(v['x'] + 50, v['y'] + 25)
+        pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 60, y + 20, steps=5); pg.mouse.up()
+        v2 = pg.evaluate('NEDIT.D.comps[1]'); ok(v2['x'] != v['x'], 'editor: se arrastra un componente')
+        pg.mouse.click(*cl(*port('c2:2'))); pg.mouse.click(*cl(*port('c1:A')))
+        ok(pg.evaluate('NEDIT.D.wires.length') == 1, 'editor: se unen dos vías con dos clics')
+        pg.evaluate("NRETOS.cur=0"); pg.click('#rtChk'); ok('Reto superado' in pg.locator('#rtOut').inner_text(), 'editor: reto 1 montado a mano y superado')
+        pg.click('#edMode [data-mode="sim"]'); pg.wait_for_timeout(100); pg.evaluate("document.getElementById('edStage').scrollIntoView({block:'center'})"); pg.wait_for_timeout(100)
+        v = pg.evaluate('NEDIT.D.comps[1]'); x, y = cl(v['x'] + 50, v['y'] + 25)
+        pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_function("NEDIT.m.st.cyl['c1']>=1", timeout=10000); pa = pg.evaluate("NEDIT.m.st.cyl['c1']"); pg.mouse.up(); pg.wait_for_function("NEDIT.m.st.cyl['c1']<=0", timeout=10000); pg.wait_for_timeout(200); pb = pg.evaluate("NEDIT.m.st.cyl['c1']")
+        ok(pa > .9 and pb < .01, f'editor: simulación pulsando sobre la válvula ({pa:.2f} → {pb:.2f})')
+        ok('A+' in pg.locator('#edSeq').inner_text() and pg.locator('#edSeq svg').count() == 1, 'editor: secuencia y diagrama espacio-fase')
+        pg.click('#edMode [data-mode="edit"]'); pg.click('#edUndo'); ok(pg.evaluate('NEDIT.D.wires.length') == 0, 'editor: deshacer')
+        with pg.expect_download() as dl: pg.click('#edDown')
+        jf = json.load(open(dl.value.path())); ok(len(jf['circuito']['comps']) == 2, 'editor: descarga el montaje como archivo')
+        pg.click('#edLink'); pg.wait_for_timeout(300); u = pg.input_value('#edLinkOut')
+        pg2 = b.new_page(); pg2.goto(u); pg2.wait_for_timeout(1200)
+        ok(pg2.evaluate('NEDIT.D.comps.length') == 2 and pg2.evaluate("document.getElementById('editor').classList.contains('active')"), 'editor: el enlace abre el circuito en el editor'); pg2.close()
+        pg.fill('#edName', 'Prueba'); pg.click('#edSave'); ok('Prueba' in pg.locator('#edList').inner_text(), 'editor: montajes guardados en el navegador')
+        with pg.expect_download() as dl2: pg.click('#edImg')
+        ok(open(dl2.value.path()).read().startswith('<svg width="1000"'), 'editor: imagen SVG del esquema')
+        pg.select_option('#edCat', '9'); ok(pg.evaluate('NEDIT.D.comps.length') == 2 and 'Parada' in pg.evaluate('NEDIT.D.title'), 'editor: abre esquemas del catálogo')
+        ok(not BAD.search(pg.locator('#editor').inner_text()), 'editor: sin NaN ni undefined')
         tab('calculos')
         outs = {i: pg.locator('#' + i).inner_text() for i in ['fOut', 'aOut', 'iOut', 'hOut', 'yOut']}
         print('   calculadora:', outs)
@@ -95,7 +132,7 @@ try:
         ok(pg.locator('[data-bp]').count() == 21 and pg.locator('[data-bk="valvulas"] svg').count() == 3 and pg.locator('[data-bk="circuitos"] svg').count() == 3, 'banco: 21 problemas; los de esquemas con su figura')
         pg.evaluate("window.__goTheory('circuitos')"); pg.wait_for_timeout(100); pg.screenshot(path=f'{SH}/n_teoria_circuitos.png', full_page=True)
         # --- ayudas
-        ok(pg.locator('.helpbtn').count() == 9, 'ayuda ? en 9 paneles')
+        ok(pg.locator('.helpbtn').count() == 10, 'ayuda ? en 10 paneles')
         ok(pg.locator('.vi[data-vid]').count() >= 30, f'iconos ⓘ: {pg.locator(".vi[data-vid]").count()}')
         for k_ in ['principios', 'aire', 'cilindros', 'valvulas', 'circuitos', 'hidraulica', 'calculos']:
             for t in ['intro', 'vars', 'tech']:

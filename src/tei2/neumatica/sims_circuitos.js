@@ -27,6 +27,7 @@
  sel.addEventListener('change',()=>load(+sel.value));
  $('ciReset').addEventListener('click',()=>load(+sel.value));
  $('ciK').addEventListener('input',()=>{$('ciKV').textContent=$('ciK').value;if(ci)ci.st.slow=rv('ciK')/100});
+ $('ciGoEd').addEventListener('click',()=>{if(typeof NEDIT==='undefined')return;if(NEDIT.m)NEDIT.setMode('edit');NEDIT.load(NEDIT.fromCatalog(+sel.value));const nb=document.querySelector('nav button[data-tab="editor"]');if(nb){nb.click();window.scrollTo({top:0})}});
  $('ciGoEvau').addEventListener('click',()=>window.__goQuiz&&window.__goQuiz('evau'));
  window.__circ={load,get ci(){return ci},kick};
  load(0);

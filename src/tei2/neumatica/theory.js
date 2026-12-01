@@ -179,7 +179,7 @@ ${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[7]).svg({static:true})
 <h4>8 · Ciclo continuo A+ A−</h4><p>Una palanca de marcha y el final de carrera <b>a0</b> llegan a una válvula de simultaneidad: un ciclo solo empieza con el cilindro dentro. Mientras la marcha esté puesta, el cilindro sale y entra sin parar; al quitarla, termina el ciclo y se para dentro.</p>
 <h4>9 · Parada intermedia con válvula 5/3</h4><p>Con la válvula de <b>centro cerrado</b> en reposo, el aire queda encerrado en las dos cámaras y el cilindro se para donde esté. Por la compresibilidad del aire la parada no es muy precisa; para posicionar con precisión se usa la hidráulica.</p>
 ${typeof NCIRC!=='undefined'?fig(NCIRC.make(NCIRC.CATALOG[9]).svg({static:true}),'Parada intermedia con una válvula 5/3 de centro cerrado accionada por palanca.'):''}
-${tip('En la Simulación 5 puedes accionar los diez esquemas y leer su funcionamiento paso a paso. En el Simulacro EvAU hay una opción a con esquemas aleatorios.')}
+${tip('En la Simulación 5 puedes accionar los diez esquemas y leer su funcionamiento paso a paso; en el Editor puedes montar los tuyos y resolver retos de montaje. En el Simulacro EvAU hay una opción a con esquemas aleatorios.')}
 ${ev('en la opción a, explica el circuito en orden: <b>estado de reposo</b> → qué pasa al <b>accionar</b> cada elemento (qué vías se comunican, qué cámara recibe aire y cuál escapa) → qué pasa al <b>soltar</b>.')}`,go:{tab:'circuitos',l:'Simulación 5 · Circuitos',quiz:'circuitos'}},
 /* ---------- 11 ---------- */
 {id:'secuencias',g:4,t:'Secuencias y diagrama espacio-fase',k:'Esquemas característicos',html:()=>`

@@ -74,7 +74,8 @@ def build_lab(subj, lab_dir, mode):
     page += f'</main>\n<footer>{m["footer"]}<br>{LICENSE_HTML}</footer>\n'
     cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode,
            'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None,
-           'portal': '../' if mode == 'pwa' else None}
+           'portal': '../' if mode == 'pwa' else None,
+           'url': PLATFORM.get('url', '') + subj['id'] + '/' + m['id'] + '/' if PLATFORM.get('url') else None}
     meta = {k: m[k] for k in ('id', 'subject', 'title', 'short', 'block', 'legacy') if k in m}
     L = lambda f: rd(lab_dir, f)
     blocks = [

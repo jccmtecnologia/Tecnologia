@@ -7,6 +7,7 @@
 <div class="card"><h3>🔀 Válvulas</h3><p>Abren, cierran y dirigen el aire. Se nombran por sus vías, posiciones, accionamiento y retorno.</p><div class="formula">3/2 NC · pulsador · retorno por muelle</div></div>
 <div class="card"><h3>🏭 Aire comprimido</h3><p>Compresor, depósito y presostato: el compresor arranca y para según el consumo.</p><div class="formula">V<sub>cn</sub> = V·(p+1) · trabajo = Q<sub>u</sub>/Q<sub>c</sub></div></div>
 <div class="card"><h3>🔧 Circuitos</h3><p>Diez esquemas característicos animados: mando directo e indirecto, funciones O e Y, regulación de velocidad y automatismos.</p><div class="formula">1.0 cilindro · 1.1 potencia · 1.2… mandos</div></div>
+<div class="card"><h3>🛠️ Editor de circuitos</h3><p>Monta tus propios esquemas con hasta dos cilindros, simúlalos y supera 9 retos de montaje con corrección automática.</p><div class="formula">A+ B+ A− B− · diagrama espacio-fase</div></div>
 <div class="card"><h3>🛢️ Hidráulica</h3><p>Bomba, limitadora y distribuidor 4/3: la carga fija la presión y el caudal, la velocidad.</p><div class="formula">p = F/A · v = Q/A · P = p·Q</div></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
@@ -139,7 +140,47 @@
 <div class="card"><h3>Elementos</h3><ul id="ciNames" class="csteps"></ul></div>
 <div class="card"><h3>Funcionamiento</h3><ol id="ciSteps" class="csteps"></ol></div>
 </div>
+<div class="card" style="margin-top:14px"><h3>Monta tus propios circuitos</h3><p>En el <b>editor</b> puedes abrir cualquiera de estos esquemas, modificarlo o montar uno nuevo, y resolver los retos de montaje.</p><button class="btn" type="button" id="ciGoEd">🛠️ Abrir este esquema en el editor</button></div>
 <div class="card" style="margin-top:14px"><h3>Practica como en el examen</h3><p>En el Simulacro EvAU tienes la <b>opción a</b>: un esquema de este catálogo para identificar sus elementos y ordenar su funcionamiento, con corrección automática.</p><button class="btn primary" type="button" id="ciGoEvau">🎓 Ir al simulacro de la opción a</button></div>
+</section>
+
+<section class="panel" id="editor">
+<h2>Editor de circuitos neumáticos</h2>
+<p>Monta tus propios circuitos con símbolos ISO 1219 y pruébalos: hasta dos cilindros, válvulas, finales de carrera, funciones O e Y y regulación de velocidad. Resuelve los <b>retos de montaje</b>: el editor comprueba si tu circuito funciona como se pide.</p>
+<p class="ednarrow muted">📱 El editor está pensado para ordenador o tableta. En una pantalla estrecha puedes simular, pero montar resulta incómodo.</p>
+<div class="edtool" role="toolbar" aria-label="Herramientas del editor">
+<div class="seg" id="edMode"><button type="button" data-mode="edit" class="on" aria-pressed="true">✏️ Montar</button><button type="button" data-mode="sim" aria-pressed="false">▶ Simular</button></div>
+<button class="btn" type="button" id="edUndo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+<button class="btn" type="button" id="edDel" title="Borrar la selección (Supr)">🗑 Borrar</button>
+<button class="btn" type="button" id="edClear">✖ Vaciar</button>
+<button class="btn" type="button" id="edReset" hidden>↺ Reiniciar</button>
+<label class="edcat"><span class="sr">Abrir un esquema del catálogo</span><select id="edCat"><option value="">📂 Abrir un esquema del catálogo…</option></select></label>
+</div>
+<div class="edwrap">
+<div class="card edpal" id="edPal" aria-label="Componentes"></div>
+<div class="edmain">
+<div class="svgstage edstage" id="edStage" tabindex="0" aria-label="Zona de montaje del circuito"></div>
+<p id="edMsg" class="edmsg" role="status" aria-live="polite"></p>
+<div id="edSimBox" hidden>
+<div class="playbar" id="edBtns"></div>
+<p id="edState" class="formula"></p>
+<div class="card edseq"><h3>Secuencia y diagrama espacio-fase</h3><div id="edSeq"></div></div>
+</div>
+</div>
+<div class="card edprop" id="edProp"></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card" id="edRetos"></div>
+<div class="card edfile"><h3>💾 Guardar y compartir</h3>
+<p class="muted" style="margin:0 0 8px">Tu montaje se guarda solo en este navegador. Descárgalo como archivo para no perderlo si cambias de navegador o de ordenador, o para entregarlo.</p>
+<div class="playbar"><button class="btn primary" type="button" id="edDown">⬇ Descargar archivo</button><button class="btn" type="button" id="edUpBtn">⬆ Abrir archivo</button><input type="file" id="edUp" accept=".json,application/json" hidden></div>
+<div class="playbar"><button class="btn" type="button" id="edLink">🔗 Copiar enlace</button><button class="btn" type="button" id="edImg">🖼 Imagen del esquema (SVG)</button></div>
+<input type="text" id="edLinkOut" readonly hidden aria-label="Enlace al circuito">
+<h4 style="margin:12px 0 6px">Mis montajes en este navegador</h4>
+<div class="edrow"><input type="text" id="edName" maxlength="60" placeholder="Nombre del montaje" aria-label="Nombre del montaje"><button class="btn" type="button" id="edSave">Guardar</button></div>
+<div class="edrow"><select id="edList" aria-label="Montajes guardados"></select><button class="btn" type="button" id="edOpen">Abrir</button><button class="btn" type="button" id="edRm">Borrar</button></div>
+</div>
+</div>
 </section>
 
 <section class="panel" id="hidraulica">
