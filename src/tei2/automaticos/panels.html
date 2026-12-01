@@ -1,0 +1,172 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un <b>sistema automático</b> hace su trabajo sin que nadie lo vigile: un horno que mantiene la temperatura, una cisterna que se llena hasta su nivel o un brazo robot que llega a su posición. La clave es la <b>realimentación</b>: medir la salida, compararla con lo que se quiere y corregir.</p>
+<div class="grid">
+<div class="card"><h3>🔁 Lazo abierto y cerrado</h3><p>Un horno y un depósito reales, con perturbaciones. En lazo abierto la salida se desvía; en lazo cerrado el sistema la corrige.</p><div class="formula">error = referencia − medida</div></div>
+<div class="card"><h3>🧩 Álgebra de bloques</h3><p>Simplifica diagramas paso a paso pulsando sobre los grupos: serie, paralelo y realimentación.</p><div class="formula">M = G/(1 + G·H)</div></div>
+<div class="card"><h3>📍 Estabilidad</h3><p>Polos en el plano s y respuesta acotada o no. Mueve K y busca dónde el sistema deja de ser estable.</p><div class="formula">estable ⇔ todos los polos con Re &lt; 0</div></div>
+<div class="card"><h3>🎛️ Reguladores</h3><p>Todo-nada, P, PI, PD y PID sobre procesos reales: sobreoscilación, rapidez y error permanente.</p><div class="formula">u = Kp·e + Ki·∫e + Kd·de/dt</div></div>
+<div class="card"><h3>🛠️ Editor de diagramas</h3><p>Monta tu diagrama de bloques: la app calcula su función de transferencia, sus polos y su respuesta. Con retos de montaje.</p><div class="formula">Y/R por la regla de Mason</div></div>
+<div class="card"><h3>🧮 Calculadora</h3><p>Lazo cerrado, polos de un polinomio, rango de K estable y error en régimen permanente, con el desarrollo.</p><div class="formula">s² + (3 − K)s + 2 = 0</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La <b>función de transferencia</b> es el cociente entre la salida y la entrada (en el dominio de s, con condiciones iniciales nulas). Un bloque multiplica su entrada por ella.</li>
+<li>En <b>lazo cerrado</b> el sensor mide la salida y el comparador calcula el <b>error</b>; el regulador actúa para que el error se haga pequeño, aunque haya perturbaciones.</li>
+<li>Un sistema es <b>estable</b> si, ante una entrada acotada, su salida no crece sin límite. Se ve en los <b>polos</b>: todos deben tener la parte real negativa.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría F</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con la ficha del examen, problemas resueltos y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos con datos aleatorios, un <b>Simulacro PAU</b> del ejercicio de sistemas automáticos (opciones a y b) y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="lazos">
+<h2>Simulación 1 · Lazo abierto y lazo cerrado</h2>
+<p>Elige un proceso y compara los dos modos de control. Provoca una <b>perturbación</b> y observa quién la corrige. Pulsa sobre cada elemento del diagrama de bloques para ver qué hace.</p>
+<div class="lab">
+<div class="card">
+<label>Proceso</label>
+<div class="seg" id="lzProc" role="group" aria-label="Proceso"><button type="button" data-v="horno" class="active">🔥 Horno</button><button type="button" data-v="deposito">💧 Depósito</button></div>
+<label style="margin-top:10px">Tipo de control</label>
+<div class="seg" id="lzLoop" role="group" aria-label="Tipo de control"><button type="button" data-v="abierto">Lazo abierto</button><button type="button" data-v="cerrado" class="active">Lazo cerrado</button></div>
+<div id="lzCtlBox"><label style="margin-top:10px">Regulador</label>
+<div class="seg" id="lzCtl" role="group" aria-label="Regulador"><button type="button" data-v="onoff" class="active">Todo-nada</button><button type="button" data-v="p">Proporcional</button></div></div>
+<label for="lzRef">Referencia (valor deseado): <b id="lzRefV">180</b> <span id="lzRefU">°C</span></label><input id="lzRef" type="range" min="60" max="250" step="5" value="180">
+<div id="lzKpBox" hidden><label for="lzKp">Ganancia proporcional Kp: <b id="lzKpV">5</b></label><input id="lzKp" type="range" min="1" max="40" step="1" value="5"></div>
+<div id="lzHyBox"><label for="lzHy">Histéresis del termostato: <b id="lzHyV">4</b> <span id="lzHyU">°C</span></label><input id="lzHy" type="range" min="1" max="20" step="1" value="4"></div>
+<label style="margin-top:10px">Perturbaciones</label>
+<div class="playbar"><button class="btn" type="button" id="lzD1" aria-pressed="false">🚪 Abrir la puerta</button><button class="btn" type="button" id="lzD2" aria-pressed="false">❄️ Ambiente frío</button></div>
+<label>Velocidad</label>
+<div class="seg" id="lzSpd" role="group" aria-label="Velocidad"><button type="button" data-v="30">×30</button><button type="button" data-v="90" class="active">×90</button><button type="button" data-v="300">×300</button></div>
+<div class="playbar"><button class="btn primary" id="lzPlay" type="button">⏸ Pausa</button><button class="btn" id="lzReset" type="button">↺ Empezar de nuevo</button></div>
+<p id="lzMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="lzScene"></div><div class="svgstage lzdiag" id="lzDiag" style="margin-top:10px"></div>
+<div class="card lzrole" id="lzRole"></div></div>
+</div>
+<div class="svgstage" id="lzChart" style="margin-top:12px"></div>
+<div class="kgrid" id="lzK"></div>
+<div class="card" style="margin-top:14px"><h3>Prueba a pensar</h3><p>¿Por qué en lazo abierto el horno no llega a la temperatura cuando abres la puerta? ¿Por qué el regulador todo-nada hace que la temperatura oscile? ¿Qué le pasa al error del proporcional si subes Kp?</p></div>
+</section>
+
+<section class="panel" id="bloques">
+<h2>Simulación 2 · Álgebra de bloques</h2>
+<p>Simplifica el diagrama paso a paso: <b>pulsa sobre un grupo resaltado</b> (bloques en serie, en paralelo o un lazo de realimentación) para sustituirlo por un solo bloque. Al final obtendrás la función de transferencia S(s)/E(s).</p>
+<div class="edtool bdtool">
+<div class="seg" id="bdMode" role="group" aria-label="Tipo de bloques"><button type="button" data-v="sym" class="active">Bloques con letras</button><button type="button" data-v="num">Funciones de s</button></div>
+<button class="btn primary" type="button" id="bdNew">🎲 Otro diagrama</button>
+<button class="btn" type="button" id="bdUndo">↶ Deshacer</button>
+<button class="btn" type="button" id="bdSolve">⏩ Resolver todo</button>
+<button class="btn" type="button" id="bdEdit">🛠️ Abrir en el editor</button>
+</div>
+<div class="svgstage bdstage" id="bdStage"></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>Pasos</h3><ol id="bdSteps" class="csteps"></ol><div id="bdRes"></div></div>
+<div class="card"><h3>Hazlo tú antes</h3><p class="muted" style="margin-top:0">Escribe la función de transferencia que esperas y compruébala. Usa letras y números: <code>G1*G2/(1+G1*G2*H1)</code>, <code>4/(s^2+2s+4)</code>.</p>
+<div class="edrow"><input type="text" id="bdAns" aria-label="Tu función de transferencia" placeholder="G1*G2/(1+G1*G2*H1)"><button class="btn" type="button" id="bdChk">Comprobar</button></div>
+<p id="bdAnsMsg"></p><div id="bdNum"></div></div>
+</div>
+</section>
+
+<section class="panel" id="estabilidad">
+<h2>Simulación 3 · Estabilidad</h2>
+<p>Un sistema es estable si todos sus <b>polos</b> (las raíces de la ecuación característica) tienen la <b>parte real negativa</b>. Mueve los coeficientes y mira a la vez dónde caen los polos y cómo responde el sistema a un escalón.</p>
+<div class="seg" id="esMode" role="group" aria-label="Caso"><button type="button" data-v="k" class="active">Lazo cerrado con K</button><button type="button" data-v="o2">Segundo orden</button><button type="button" data-v="o3">Tercer orden factorizado</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<div id="esKBox">
+<label for="esPlant">Proceso G(s) (realimentación unitaria negativa)</label><select id="esPlant"></select>
+<label for="esK">Ganancia K: <b id="esKV">2</b></label><input id="esK" type="range" min="-10" max="60" step="0.5" value="2">
+<div id="esRange"></div>
+</div>
+<div id="esO2Box" hidden>
+<label for="esA1">Coeficiente a₁: <b id="esA1V">2</b></label><input id="esA1" type="range" min="-6" max="10" step="0.5" value="2">
+<label for="esA0">Coeficiente a₀: <b id="esA0V">5</b></label><input id="esA0" type="range" min="-6" max="20" step="0.5" value="5">
+</div>
+<div id="esO3Box" hidden>
+<label for="esP">Raíz real a: <b id="esPV">−2</b></label><input id="esP" type="range" min="-6" max="3" step="0.5" value="-2">
+<label for="esB">Coeficiente b: <b id="esBV">2</b></label><input id="esB" type="range" min="-4" max="8" step="0.5" value="2">
+<label for="esC">Coeficiente c: <b id="esCV">5</b></label><input id="esC" type="range" min="-4" max="20" step="0.5" value="5">
+</div>
+<div class="formula" id="esEq"></div>
+<p id="esMsg"></p>
+</div>
+<div><div class="svgstage" id="esPlane"></div></div>
+</div>
+<div class="svgstage" id="esChart" style="margin-top:12px"></div>
+<div class="kgrid" id="esKc"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="esSteps"></div></div>
+</section>
+
+<section class="panel" id="reguladores">
+<h2>Simulación 4 · Reguladores</h2>
+<p>El regulador decide cuánto actuar a partir del error. Compara el <b>todo-nada</b> con las acciones <b>proporcional (P)</b>, <b>integral (I)</b> y <b>derivativa (D)</b>: rapidez, sobreoscilación y error permanente.</p>
+<div class="lab">
+<div class="card">
+<label for="rgPlant">Proceso</label><select id="rgPlant"></select>
+<label style="margin-top:10px">Regulador</label>
+<div class="seg" id="rgType" role="group" aria-label="Regulador"><button type="button" data-v="onoff">Todo-nada</button><button type="button" data-v="p" class="active">P</button><button type="button" data-v="pi">PI</button><button type="button" data-v="pd">PD</button><button type="button" data-v="pid">PID</button></div>
+<div id="rgKpBox"><label for="rgKp">Kp: <b id="rgKpV">2</b></label><input id="rgKp" type="range" min="0.2" max="20" step="0.2" value="2"></div>
+<div id="rgKiBox" hidden><label for="rgKi">Ki: <b id="rgKiV">1</b></label><input id="rgKi" type="range" min="0" max="10" step="0.1" value="1"></div>
+<div id="rgKdBox" hidden><label for="rgKd">Kd: <b id="rgKdV">0,5</b></label><input id="rgKd" type="range" min="0" max="5" step="0.05" value="0.5"></div>
+<div id="rgHyBox" hidden><label for="rgHy">Histéresis: <b id="rgHyV">0,05</b></label><input id="rgHy" type="range" min="0" max="0.3" step="0.01" value="0.05"></div>
+<label class="chk"><input type="checkbox" id="rgDist" checked> Perturbación a mitad de la prueba</label>
+<div class="formula" id="rgEq"></div>
+<p id="rgMsg"></p>
+</div>
+<div><div class="svgstage" id="rgDiag"></div><div class="kgrid" id="rgK"></div></div>
+</div>
+<div class="svgstage" id="rgChart" style="margin-top:12px"></div>
+<div class="card" style="margin-top:14px"><h3>Prueba a pensar</h3><p>Con el proceso del horno, ¿qué error queda con un P y Kp = 2? ¿Y con Kp = 10? Añade la acción integral: ¿qué le pasa al error? ¿Y a la sobreoscilación? Prueba la derivativa con el motor.</p></div>
+</section>
+
+<section class="panel" id="editor">
+<h2>Editor de diagramas de bloques</h2>
+<p>Monta un diagrama de bloques: escribe en cada bloque su función de transferencia (letras como <code>G1</code> o funciones de s como <code>5/(s+2)</code>) y une las salidas con las entradas. La app calcula <b>Y(s)/R(s)</b> por la regla de Mason, sus polos y su respuesta.</p>
+<p class="ednarrow muted">📱 El editor está pensado para ordenador o tableta.</p>
+<div class="edtool" role="toolbar" aria-label="Herramientas del editor">
+<button class="btn" type="button" id="dbUndo">↶ Deshacer</button>
+<button class="btn" type="button" id="dbDel">🗑 Borrar</button>
+<button class="btn" type="button" id="dbClear">✖ Vaciar</button>
+<label class="edcat"><span class="sr">Abrir un ejemplo</span><select id="dbEx"><option value="">📂 Abrir un ejemplo…</option></select></label>
+</div>
+<div class="edwrap">
+<div class="card edpal" id="dbPal" aria-label="Elementos"></div>
+<div class="edmain">
+<div class="svgstage edstage" id="dbStage" tabindex="0" aria-label="Zona de montaje del diagrama"></div>
+<p id="dbMsg" class="edmsg" role="status" aria-live="polite"></p>
+<div class="card"><h3>Función de transferencia</h3><div id="dbRes"></div></div>
+</div>
+<div class="card edprop" id="dbProp"></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card" id="dbRetos"></div>
+<div class="card edfile"><h3>💾 Guardar y compartir</h3>
+<p class="muted" style="margin:0 0 8px">El diagrama se guarda solo en este navegador. Descárgalo para no perderlo o para entregarlo.</p>
+<div class="playbar"><button class="btn primary" type="button" id="dbDown">⬇ Descargar archivo</button><button class="btn" type="button" id="dbUpBtn">⬆ Abrir archivo</button><input type="file" id="dbUp" accept=".json,application/json" hidden></div>
+<div class="playbar"><button class="btn" type="button" id="dbLink">🔗 Copiar enlace</button><button class="btn" type="button" id="dbImg">🖼 Imagen del diagrama (SVG)</button></div>
+<input type="text" id="dbLinkOut" readonly hidden aria-label="Enlace al diagrama">
+</div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Escribe las funciones con letras y números: <code>5/(s+2)</code>, <code>K/(s*(s+1))</code>, <code>s^2+3s+2</code>, <code>(s+1)(s^2+2s+5)</code>. Cada resultado trae su desarrollo para comprobar tus cálculos.</p>
+<div class="grid">
+<div class="card"><h3>1 · Lazo cerrado</h3>
+<label for="c1G">G(s), cadena directa</label><input type="text" id="c1G" value="10/(s*(s+2))">
+<label for="c1H">H(s), realimentación</label><input type="text" id="c1H" value="1">
+<div class="seg" id="c1S" role="group" aria-label="Signo de la realimentación" style="margin-top:8px"><button type="button" data-v="-1" class="active">Negativa</button><button type="button" data-v="1">Positiva</button></div>
+<div class="calcout" id="c1Out"></div></div>
+<div class="card"><h3>2 · Polos y estabilidad</h3>
+<label for="c2P">Ecuación característica (= 0)</label><input type="text" id="c2P" value="(s+1)(s^2+2s+5)">
+<div class="calcout" id="c2Out"></div></div>
+<div class="card"><h3>3 · Rango de K estable</h3>
+<label for="c3P">Ecuación característica con K (= 0)</label><input type="text" id="c3P" value="s^2+(3-K)s+2">
+<div class="calcout" id="c3Out"></div></div>
+<div class="card"><h3>4 · Régimen permanente</h3>
+<label for="c4G">G(s) con realimentación unitaria negativa</label><input type="text" id="c4G" value="8/(s^2+4s+3)">
+<div class="calcout" id="c4Out"></div></div>
+</div>
+</section>

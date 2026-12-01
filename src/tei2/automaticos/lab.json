@@ -1,0 +1,77 @@
+{
+ "subject": "tei2",
+ "id": "automaticos",
+ "icon": "🎛️",
+ "title": "Laboratorio de Sistemas Automáticos",
+ "short": "Sistemas automáticos",
+ "block": "F.1",
+ "card": "Lazo abierto y cerrado con procesos reales, álgebra de bloques paso a paso, estabilidad y rango de K, reguladores PID y un editor de diagramas de bloques.",
+ "saberes": "F · Sistemas automáticos: sistemas en lazo abierto y cerrado, función de transferencia, simplificación de diagramas de bloques y estabilidad.",
+ "criterio": "5.1",
+ "docTitle": "Laboratorio de Sistemas Automáticos · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de sistemas automáticos: lazo abierto y cerrado, álgebra de bloques, función de transferencia, estabilidad, rango de K, reguladores PID y editor de diagramas de bloques. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🎛️ Laboratorio de Sistemas Automáticos",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Controla un horno y un depósito, simplifica diagramas de bloques paso a paso, coloca polos en el plano s y ajusta reguladores, con el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Sistemas automáticos<br>Uso educativo. Modelos lineales simplificados; los procesos del horno y del depósito son ilustrativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría F"
+  },
+  {
+   "id": "lazos",
+   "label": "Lazo abierto y cerrado"
+  },
+  {
+   "id": "bloques",
+   "label": "Álgebra de bloques"
+  },
+  {
+   "id": "estabilidad",
+   "label": "Estabilidad"
+  },
+  {
+   "id": "reguladores",
+   "label": "Reguladores"
+  },
+  {
+   "id": "editor",
+   "label": "🛠️ Editor"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Sistemas automáticos",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 5.1, el ejercicio de sistemas automáticos de la PAU, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> del ejercicio de sistemas automáticos (opciones a y b) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "control.js",
+  "util.js",
+  "bloques.js",
+  "sims_lazos.js",
+  "sims_bloques.js",
+  "sims_estabilidad.js",
+  "sims_reguladores.js",
+  "editor.js",
+  "editor_retos.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}

@@ -10,6 +10,7 @@ python3 build.py              # genera dist/ y out/
 python3 tools/test_equiv.py   # compara Máquinas térmicas con la v9 original (fase 0)
 python3 tools/test_func.py    # portal, simulacro, tests, PDF, sin conexión, un solo archivo
 python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teoría, retos, simulacro y PDF
+python3 tools/test_automaticos.py  # sistemas automáticos: motor (comparado con sympy), simulaciones, editor, simulacro y PDF
 ```
 
 ## Laboratorios publicados
@@ -18,6 +19,7 @@ python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teor
 | --- | --- | --- |
 | Tecnología e Ingeniería II | Máquinas térmicas | 6 simulaciones, 20 apartados de teoría, 102 preguntas, 37 retos, 18 problemas |
 | Tecnología e Ingeniería II | Neumática e hidráulica | 6 simulaciones (principios, aire comprimido, cilindros, válvulas, 10 circuitos animados, hidráulica), editor libre de circuitos con 9 retos de montaje y calculadora; 17 apartados, 96 preguntas, 19 retos, simulacro EvAU opciones a y b, 21 problemas |
+| Tecnología e Ingeniería II | Sistemas automáticos | 4 simulaciones (lazo abierto y cerrado con horno y depósito, álgebra de bloques, estabilidad y rango de K, reguladores PID), editor de diagramas de bloques con regla de Mason y 8 retos, calculadora; 16 apartados, 72 preguntas, 15 retos, simulacro PAU opciones a y b, 15 problemas |
 
 ## Licencia
 
@@ -60,6 +62,12 @@ src/
                                 diagrama espacio-fase, archivo, enlace con el circuito dentro, SVG)
       editor_retos.js           NRETOS: 9 retos de montaje corregidos simulando el comportamiento
       opcion_a.js               LAB.quizExtra: simulacro de la opción a (nombrar y ordenar el funcionamiento)
+    automaticos/                mismo esquema, más:
+      control.js                CTRL: polinomios y funciones racionales simbólicas, lectura de expresiones,
+                                regla de Mason, polos, rango de K (Routh-Hurwitz) y respuesta temporal
+      bloques.js                BD: diagramas de bloques estructurados, dibujo, reducción paso a paso y generación
+      editor.js · editor_retos.js  NDB: editor libre de diagramas de bloques y sus 8 retos
+      evau.js                   LAB.quizExtra: simulacro PAU (opción a: rango de K; opción b: S/E)
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
 ```
 
