@@ -7,7 +7,8 @@
  const pn=document.getElementById('setPanel');if(!pn)return;
  const PRE=(pn.dataset.keys||'plat.').split(',').filter(Boolean),TAG='LABSCLM1.';
  const mine=k=>PRE.some(p=>k.indexOf(p)===0);
- function collect(){const keys={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!mine(k))continue;try{keys[k]=JSON.parse(localStorage.getItem(k))}catch(_){keys[k]=localStorage.getItem(k)}}
+ /* los valores se copian tal cual (texto): unos son JSON y otros, como plat.style, texto sin comillas */
+ function collect(){const keys={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(mine(k))keys[k]=localStorage.getItem(k)}
   return {app:'labs-tecnologia-clm',v:1,date:new Date().toISOString(),keys}}
  const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
  function merge(a,b){if(Array.isArray(a)&&Array.isArray(b)){const seen=new Set(a.map(x=>JSON.stringify(x)));const out=a.concat(b.filter(x=>!seen.has(JSON.stringify(x))));
@@ -17,10 +18,11 @@
   if(typeof a==='boolean'||typeof b==='boolean')return !!(a||b);
   return b}
  function restore(data){if(!data||data.app!=='labs-tecnologia-clm'||!isObj(data.keys))throw new Error('formato');let n=0;
-  Object.entries(data.keys).forEach(([k,v])=>{if(!mine(k))return;let cur=null;try{cur=JSON.parse(localStorage.getItem(k))}catch(_){}
-   /* un simulacro a medias (…​.cur) solo se trae si aquí no hay otro en marcha */
-   const val=cur==null?v:/\.cur$/.test(k)?cur:/^plat\./.test(k)?v:merge(cur,v);
-   try{localStorage.setItem(k,JSON.stringify(val));n++}catch(_){}});return n}
+  Object.entries(data.keys).forEach(([k,v])=>{if(!mine(k))return;if(typeof v!=='string')v=JSON.stringify(v);const cur=localStorage.getItem(k);let val=v;
+   /* un simulacro a medias (.cur) solo se trae si aquí no hay otro en marcha; los ajustes visuales (plat.*) se toman de la copia */
+   if(cur!=null&&/\.cur$/.test(k))val=cur;
+   else if(cur!=null&&!/^plat\./.test(k)){try{val=JSON.stringify(merge(JSON.parse(cur),JSON.parse(v)))}catch(_){val=v}}
+   try{localStorage.setItem(k,val);n++}catch(_){}});return n}
  const enc=o=>TAG+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  const dec=s=>{s=String(s).trim();if(s.indexOf(TAG)!==0)throw new Error('formato');s=s.slice(TAG.length).replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
   return JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))))};

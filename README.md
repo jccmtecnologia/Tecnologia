@@ -3,16 +3,20 @@
 Un solo código fuente genera:
 
 - `dist/` → la **PWA** con el portal raíz, un portal por asignatura y una página por laboratorio. Se sube tal cual a un hosting estático (GitHub Pages, Cloudflare Pages…).
-- `out/` → el **zip** de la PWA y un **HTML de un solo archivo** por laboratorio, que funciona sin servidor y sin conexión.
+- `out/` → el **zip** de la PWA, un **HTML de un solo archivo** por laboratorio y del simulacro PAU (funcionan sin servidor y sin conexión) y su **paquete SCORM 1.2** para aulas virtuales Moodle. Los mismos archivos se publican en `dist/descargas/` y se enlazan desde el portal de la asignatura.
 
 ```
+sh tools/test_all.sh          # genera y pasa todas las pruebas (lo mismo que hace GitHub antes de publicar)
 python3 build.py              # genera dist/ y out/
 python3 tools/test_equiv.py   # compara Máquinas térmicas con la v9 original (fase 0)
 python3 tools/test_func.py    # portal, simulacro, tests, PDF, sin conexión, un solo archivo
 python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teoría, retos, simulacro y PDF
 python3 tools/test_automaticos.py  # sistemas automáticos: motor (comparado con sympy), simulaciones, editor, simulacro y PDF
 python3 tools/test_materiales.py   # materiales y ensayos: modelo, simulaciones, simulacro con unidades, PDF y móvil
+python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
+
+Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos) y, para la accesibilidad, `axe-core` (`npm install --no-save axe-core@4`). En cada push, el workflow de GitHub genera la plataforma y pasa `tools/test_all.sh`; **solo publica en GitHub Pages desde `main` y si todas las pruebas pasan**. Si algo falla, sube las capturas de `shots/` como artefacto.
 
 ## Laboratorios publicados
 
@@ -46,7 +50,9 @@ src/
           theory.js (recorrido teórico)    print.js (PDF extendido y resumido)
           quiz.js  (tests, retos, simulacro, prueba general)
           banco.js (banco de problemas)    help.js  (ayudas ? e ⓘ)
-          pwa.js
+          pwa.js   (instalación, atajos #pestaña, #pau, #teoria:<apartado> y #problema:<id>)
+          pau.js   (simulacro PAU completo y modo profesorado)   backup.js (copia del progreso, en el menú ⚙)
+          search.js (buscador del portal)    scorm.js (solo en los paquetes SCORM)
     fonts/  letras manuscritas de los estilos claros (woff2, OFL.txt)
     vendor/ rough.js (Rough.js 4.6.6, MIT)
     icons/ · sw.template.js · LEEME.txt
@@ -81,6 +87,8 @@ src/
       materiales.js             MAT: datos orientativos de 8 materiales, curva σ–ε, huellas de dureza y Charpy
       evau.js                   LAB.quizExtra: Ejercicio 4 competencial con valor + unidad y penalización UCLM
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
+  pau_data.js                   bancos de problemas de una asignatura para el simulacro PAU (dibuja las figuras y separa apartados)
+  search_index.js               índice del buscador del portal (teoría y problemas)
   shots_temas.py                capturas de paletas y estilos: python3 tools/shots_temas.py carpeta paper:violet doodle:actual [--movil]
 ```
 
@@ -107,9 +115,27 @@ Reglas para mantenerlo:
 4. En `asignatura.json`, el laboratorio con ese `id` pasa solo a «Disponible» en cuanto existe su `lab.json`.
 5. `python3 build.py` y las pruebas.
 
+## Simulacro PAU y modo profesorado
+
+`<asignatura>/pau/` (y `TEI2_simulacro_PAU_un_archivo.html`) monta un examen completo con los bancos de problemas de los laboratorios. La estructura va en `asignatura.json` → `pau`: ejercicios, laboratorio de cada uno, qué grupos o problemas entran en la opción a y en la b (o `comp` si es competencial), minutos, instrucciones y penalización por unidades.
+
+- **Alumnado:** elige opción, resuelve en papel con cuenta atrás y, al entregar, se corrige por apartados (completo, a medias, mal) con la rúbrica y la penalización global por unidades de la UCLM. Las notas quedan en un historial.
+- **Profesorado:** examen con portada de instrucciones, hasta 4 versiones, solucionario con rúbrica y figuras en blanco para ahorrar tinta; y hojas de problemas de cualquier laboratorio, con las soluciones al final, debajo de cada problema o sin ellas.
+- **Código del examen** (p. ej. `K7P2-QX9A`): guarda qué problema va en cada hueco y lleva una letra de control. El mismo código abre el mismo examen en el simulacro: el profesorado reparte el examen impreso y el alumnado lo corrige en su móvil. Para que los códigos antiguos sigan valiendo, **los problemas nuevos se añaden al final** de cada banco y de cada lista de `pau`.
+
+## Aula virtual (EducamosCLM y otros Moodle)
+
+Cada laboratorio y el simulacro se generan también como paquete SCORM 1.2 (`*_SCORM.zip`: `imsmanifest.xml` + el HTML de un solo archivo). En el curso: *Añadir una actividad o un recurso → Paquete SCORM* y se sube el .zip sin descomprimir. Al abrirlo queda completado y la mejor nota de la prueba general del laboratorio, o del simulacro PAU guardado, pasa al calificador (0–100).
+
 ## Progreso del alumnado
 
-Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
+Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`; el simulacro usa `<asignatura>.pau.hist` y `.cur`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
+
+**Copia del progreso** (⚙ → Tu progreso): descarga un archivo JSON o copia un texto (`LABSCLM1.…`) para pasarlo a otro dispositivo. Al restaurar se combina con lo que ya hay: en las notas se queda la mejor, las casillas de teoría marcadas en cualquiera de las dos copias quedan marcadas y los historiales se juntan sin repetir. No hay cuentas ni seguimiento: todo queda en el dispositivo.
+
+## Accesibilidad
+
+Enlace «Saltar al contenido», foco visible, etiquetas asociadas a todos los campos (el build las une con `for`), `<canvas>` con nombre como imagen, grupos del diagrama de bloques manejables con teclado y respeto a `prefers-reduced-motion`. `test_nucleo.py` pasa axe-core por portales, simulacro y todas las pestañas de los laboratorios, y comprueba el contraste en los estilos claros. axe no puede medir el contraste sobre los fondos con degradado de los estilos oscuros (los deja «sin decidir»), así que ahí la comprobación automática no es completa.
 
 ## Versiones
 

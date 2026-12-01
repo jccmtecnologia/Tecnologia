@@ -78,3 +78,8 @@ small{color:var(--muted)}@media(max-width:600px){.panel{padding:16px}header{padd
 .eq{font-family:ui-monospace,Menlo,monospace;color:#9fe0ff;overflow-wrap:anywhere}
 .csteps .ok{color:var(--green)}
 header{padding-top:max(28px,env(safe-area-inset-top))}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:#ffd166;color:#111;font-weight:800;text-decoration:none}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

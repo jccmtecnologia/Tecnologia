@@ -264,7 +264,7 @@ function init(){
  const items=[['Cilindros'],['cylSE','Simple efecto',ic(N.cylinder({x:4,y:8,w:40,h:16,pos:0,spring:true,stub:0}),70,32)],['cylDE','Doble efecto',ic(N.cylinder({x:4,y:8,w:40,h:16,pos:0,de:true,stub:0}),70,32)],
   ['Válvulas'],['v32nc','3/2 NC · pulsador'],['v32na','3/2 NA · pulsador'],['v52','5/2 biestable'],['v42','4/2 biestable'],['v53','5/3 centro cerrado'],['roller','Final de carrera'],
   ['Lógica y regulación'],['or','Selectora (O)'],['and','Simultaneidad (Y)'],['thr','Estranguladora unidireccional']];
- pal.innerHTML=items.map(x=>x.length===1?`<h4>${x[0]}</h4>`:`<button class="btn" type="button" data-add="${x[0]}">＋ ${x[1]}</button>`).join('');
+ pal.innerHTML=items.map(x=>x.length===1?`<h3 class="edh">${x[0]}</h3>`:`<button class="btn" type="button" data-add="${x[0]}">＋ ${x[1]}</button>`).join('');
  pal.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
  $e('edCat').innerHTML+=NCIRC.CATALOG.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join('');
  $e('edCat').addEventListener('change',e=>{const v=e.target.value;if(v==='')return;load(fromCatalog(+v));e.target.value=''});

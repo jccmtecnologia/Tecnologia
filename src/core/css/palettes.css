@@ -4,7 +4,7 @@
    con base oscura para que el texto claro se lea bien en Cristal y Clásico.
    Variables: g-* → fondo y acentos del tema Cristal · bg/panel/line/act → tema Clásico · acc* → resaltados (r,g,b)
    lt-* → tinta y resaltados de los estilos claros (Papel, Doodle, Boceto). */
-:root{--lt-acc:#0b74d5;--lt-acc-rgb:11,116,213;--lt-soft:#d8ebfd}
+:root{--lt-acc:#0b63b8;--lt-acc-rgb:11,99,184;--lt-soft:#d8ebfd}
 
 html[data-pal=dark]{
  --g-base:#09090b;--g-d1:#0a0a0d;--g-d2:#17171c;--g-nav:14,14,18;--g-cyan:#e4e4e7;--g-blue:#cbd5e1;--g-h1:#d4d4d8;--g-h2:#a1a1aa;

@@ -20,7 +20,7 @@ body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgb
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .edwrap{display:grid;grid-template-columns:170px minmax(0,1fr) 250px;gap:12px;align-items:start}
 .edpal{padding:10px;display:flex;flex-direction:column;gap:6px}
-.edpal h4{margin:6px 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.edpal :is(h3,h4){margin:6px 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .edpal button{text-align:left;font-size:13.5px;padding:6px 8px}
 .edstage{touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
 .edstage:focus-visible{box-shadow:0 0 0 2px #6cc4ff}
@@ -32,7 +32,7 @@ body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgb
 .edok{color:var(--green)}.edko{color:var(--red)}
 .ednarrow{display:none}
 @media (max-width:1240px){.edwrap{grid-template-columns:160px minmax(0,1fr)}.edprop{grid-column:2}}
-@media (max-width:980px){.edwrap{grid-template-columns:1fr}.edprop{grid-column:auto}.edpal{flex-direction:row;flex-wrap:wrap}.edpal h4{width:100%}}
+@media (max-width:980px){.edwrap{grid-template-columns:1fr}.edprop{grid-column:auto}.edpal{flex-direction:row;flex-wrap:wrap}.edpal :is(h3,h4){width:100%}}
 @media (max-width:700px){.ednarrow{display:block}}
 .panel input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
 body.glass .panel input[type=text]{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}

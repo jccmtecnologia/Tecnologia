@@ -34,7 +34,7 @@ body.lt .pt-bar,body.lt .qbar,body.lt .tr-prog{background:rgba(var(--hi),.14)}
 body.lt nav button.active,body.lt .btn.primary,body.lt .btn[aria-pressed="true"],body.lt .labsel button.active,body.lt .tr-idx button.active,
 body.lt .htabs button[aria-selected=true],body.lt .seg button.active,body.lt .seg button.on,body.lt .edtool .seg button.on{
  background:var(--lt-soft);color:var(--lt-acc);border-color:var(--lt-acc);font-weight:800}
-body.lt .labsel button .bs{color:var(--muted)}
+body.lt .labsel button .bs{color:var(--muted);opacity:1}
 body.lt .tr-idx button.done .n{background:#86efac;color:#14532d}
 body.lt nav button:hover,body.lt .btn:hover{filter:none}
 

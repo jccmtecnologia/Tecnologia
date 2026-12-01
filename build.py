@@ -77,18 +77,26 @@ THEME = (f'<button class="setbtn" id="setBtn" type="button" aria-haspopup="dialo
          f'title="Configuración: paleta y estilo" aria-label="Configuración: paleta de colores y estilo visual">{GEAR}</button>\n'
          f'<div class="setpanel" id="setPanel" role="dialog" hidden data-keys="{",".join([s + "." for s in PLATFORM["subjects"]] + ["plat.", "mt_"])}"></div>\n')
 
+LABEL_RE = re.compile(r'<label>((?:(?!</label>).)*)</label>(\s*)<(input|select|textarea)\b([^>]*?)\sid="([^"]+)"', re.S)
+def a11y(h):
+    """Accesibilidad de los paneles: asocia cada <label> con el control que le sigue y anuncia los <canvas> con nombre como imágenes."""
+    h = LABEL_RE.sub(lambda m: f'<label for="{m[5]}">{m[1]}</label>{m[2]}<{m[3]}{m[4]} id="{m[5]}"', h)
+    h = re.sub(r'<canvas(?![^>]*\brole=)([^>]*\baria-label=)', r'<canvas role="img"\1', h)
+    return h
+SKIP = '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+
 def build_lab(subj, lab_dir, mode):
     """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
-    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
+    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
     page += ''.join(f'<button{" class=\"active\"" if i == 0 else ""} data-tab="{t["id"]}">{t["label"]}</button>\n' for i, t in enumerate(m['tabs']))
     page += '</nav>\n\n'
-    secs = re.split(r'(?=<section class="panel)', rd(lab_dir, 'panels.html'))
+    secs = re.split(r'(?=<section class="panel)', a11y(rd(lab_dir, 'panels.html')))
     secs = [s for s in secs if s.strip()]
     tp, rp = m['teoriaPanel'], m['retosPanel']
     teoria = f'<section class="panel" id="teoria">\n<h2>{tp["h2"]}</h2>\n<p>{tp["p"]}</p>\n<div id="teoriaApp"></div>\n</section>\n\n'
@@ -129,12 +137,12 @@ def build_pau(subj, sdir, data, mode):
     cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
     title = f'Simulacro PAU · {subj["name"]}'
     page = head(f'{title} · {PLATFORM["name"]}', f'Simulacro completo de la PAU de {subj["name"]} con corrección por rúbrica, y exámenes y hojas de problemas imprimibles para el profesorado.', mode, up, 'Simulacro PAU')
-    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + '</style>\n</head>\n' + body_open('', mode, up) + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
              'corrección por apartados y, para el profesorado, exámenes y hojas de problemas imprimibles con solucionario.</p>\n'
-             + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
+             + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
              '<button class="active" data-tab="sim">📝 Simulacro</button>\n<button data-tab="prof">🧑‍🏫 Profesorado</button>\n<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
              '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
              '<section class="panel" id="prof"><h2>Modo profesorado</h2><p>Genera exámenes tipo PAU y hojas de problemas listos para imprimir o guardar en PDF, con su solucionario.</p><div id="profApp"></div></section>\n'
@@ -189,8 +197,8 @@ PORTAL_JS = r"""
 
 def portal_page(title, desc, up, h1, lead, body, crumb='', extra=''):
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
-            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
-            '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
+            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
+            '</header>\n<main id="contenido" tabindex="-1">\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
             '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + '</script>\n' + extra + '</body></html>\n')
 
 def lab_card(subj, item, m, st):
@@ -212,6 +220,21 @@ def lab_card(subj, item, m, st):
     return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item["title"])}</h3>'
             f'<div class="pt-chips">{chips}</div><p>{esc(item.get("card", ""))}</p></article>')
 
+# ------------------------------------------------------------------ descargas para el aula virtual (SCORM 1.2)
+MANIFEST = """<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="labs-tecnologia-clm-{id}" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+ <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+ <organizations default="org1"><organization identifier="org1"><title>{title}</title><item identifier="item1" identifierref="res1" isvisible="true"><title>{title}</title></item></organization></organizations>
+ <resources><resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/></resource></resources>
+</manifest>
+"""
+def scorm_zip(path, ident, title, page):
+    """El HTML de un solo archivo como paquete SCORM 1.2: se sube tal cual (sin descomprimir) como actividad SCORM."""
+    page = page.replace('</body></html>', '<script>\n' + core('scorm.js').rstrip('\n') + '\n</script>\n</body></html>')
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('imsmanifest.xml', MANIFEST.format(id=ident, title=html.escape(title)))
+        z.writestr('index.html', page)
+
 # ------------------------------------------------------------------ build
 def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
@@ -223,7 +246,7 @@ def main():
     for sid in PLATFORM['subjects']:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
-        cards, avail = [], 0
+        cards, avail, downloads = [], 0, []
         for item in subj['labs']:
             ldir = os.path.join(sdir, item['id'])
             if os.path.exists(os.path.join(ldir, 'lab.json')):
@@ -232,6 +255,7 @@ def main():
                 _, single = build_lab(subj, ldir, 'single')
                 fn = f'{subj["id"].upper()}_{m["id"]}_un_archivo.html'
                 wr(os.path.join(OUT, fn), single); singles.append(fn)
+                downloads.append((subj['id'] + '-' + m['id'], f'{m["icon"]} {m["short"]}', m['title'] if 'title' in m else m['short'], fn, single))
                 st = stats(ldir); avail += 1
                 cards.append(lab_card(subj, item, m, st))
                 shortcuts.append({'name': m['short'], 'url': f'./{sid}/{m["id"]}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
@@ -242,11 +266,28 @@ def main():
             data = pau_data(sdir)
             wr(os.path.join(DIST, sid, 'pau', 'index.html'), build_pau(subj, sdir, data, 'pwa'))
             fn = f'{subj["id"].upper()}_simulacro_PAU_un_archivo.html'
-            wr(os.path.join(OUT, fn), build_pau(subj, sdir, data, 'single')); singles.append(fn)
+            pau_single = build_pau(subj, sdir, data, 'single')
+            wr(os.path.join(OUT, fn), pau_single); singles.append(fn)
+            downloads.append((subj['id'] + '-pau', '📝 Simulacro PAU', f'Simulacro PAU · {subj["name"]}', fn, pau_single))
             cards.insert(0, PAU_CARD)
             shortcuts.insert(0, {'name': 'Simulacro PAU', 'url': f'./{sid}/pau/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
             print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
+        # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
+        dl_rows = ''
+        for ident, label, title, fn, page in downloads:
+            zfn = fn.replace('_un_archivo.html', '_SCORM.zip')
+            wr(os.path.join(DIST, 'descargas', fn), page)
+            scorm_zip(os.path.join(DIST, 'descargas', zfn), ident, title, page)
+            shutil.copy(os.path.join(DIST, 'descargas', zfn), os.path.join(OUT, zfn))
+            kb = lambda f: f'{os.path.getsize(os.path.join(DIST, "descargas", f)) // 1024} KB'
+            dl_rows += (f'<tr><td>{esc(label)}</td><td><a href="../descargas/{fn}" download>HTML de un archivo</a> <span class="muted">({kb(fn)})</span></td>'
+                        f'<td><a href="../descargas/{zfn}" download>Paquete SCORM</a> <span class="muted">({kb(zfn)})</span></td></tr>')
+        dl = ('<details class="pt-sec pt-dl"><summary><h3>📦 Para el aula virtual y sin conexión</h3></summary>'
+              '<p>Cada laboratorio y el simulacro como <b>un solo archivo HTML</b> (funciona sin internet, desde un USB o adjunto) y como <b>paquete SCORM 1.2</b> '
+              'para aulas virtuales Moodle, como las de EducamosCLM: en el curso, <i>Añadir una actividad o un recurso → Paquete SCORM</i> y sube el .zip <b>sin descomprimirlo</b>. '
+              'La actividad queda completada al abrirla y la nota de la prueba general (o del simulacro PAU) pasa al calificador.</p>'
+              f'<table class="pt-dlt"><thead><tr><th>Material</th><th>Sin conexión</th><th>Aula virtual</th></tr></thead><tbody>{dl_rows}</tbody></table></details>')
         idx = search_index(sdir)
         srch = ('<form class="srch" role="search" onsubmit="return false"><label for="srchIn">🔎 Buscar en la teoría y los problemas de todos los laboratorios</label>'
                 '<input id="srchIn" type="search" autocomplete="off" placeholder="Ej.: Carnot, válvula 5/2, Brinell, rango de K…"></form><div id="srchOut" aria-live="polite"></div>')
@@ -255,7 +296,7 @@ def main():
                 '<div class="rough-only rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
-                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo.</p></div></section>\n')
+                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
@@ -278,7 +319,7 @@ def main():
     wr(os.path.join(DIST, 'manifest.webmanifest'), json.dumps(manifest, ensure_ascii=False, indent=1))
     files = sorted(os.path.relpath(os.path.join(d, f), DIST).replace(os.sep, '/') for d, _, fs in os.walk(DIST) for f in fs)
     h = hashlib.sha256(b''.join(open(os.path.join(DIST, f), 'rb').read() for f in files)).hexdigest()[:10]
-    assets = ['./'] + ['./' + (f[:-len('index.html')] if f.endswith('index.html') else f) for f in files]
+    assets = ['./'] + ['./' + (f[:-len('index.html')] if f.endswith('index.html') else f) for f in files if not f.startswith('descargas/')]
     wr(os.path.join(DIST, 'sw.js'), rd(CORE, 'sw.template.js').replace('__VERSION__', 'lab-tecnologia-' + h).replace('__ASSETS__', js(sorted(set(assets)))))
     wr(os.path.join(DIST, 'LEEME.txt'), rd(CORE, 'LEEME.txt').replace('__NAME__', PLATFORM['name']).replace('__VERSION__', h))
     zp = os.path.join(OUT, 'Plataforma_Laboratorios_PWA.zip')

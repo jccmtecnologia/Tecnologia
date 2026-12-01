@@ -71,3 +71,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #prRoot .pau-psol h2{font-size:12pt}
 #prRoot .pau-rubt td:nth-child(n+2),#prRoot .pau-rubt th:nth-child(n+2){width:12%;text-align:center}
 #prRoot.ink svg{background:transparent!important;filter:invert(1) hue-rotate(180deg)}
+body.lt :is(.pau-code input,.pau-form input,.pau-form select,.pau-slot select,.pau-inl select){background:#fff;color:var(--ink);border-color:var(--line)}

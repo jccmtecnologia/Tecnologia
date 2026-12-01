@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Dependencias de las pruebas (Playwright usa el Chrome del runner)
-        run: pip install playwright sympy
+        run: pip install playwright sympy && npm install --no-save axe-core@4
       - name: Generar y probar
         run: sh tools/test_all.sh
       - name: Capturas de las pruebas (solo si fallan)

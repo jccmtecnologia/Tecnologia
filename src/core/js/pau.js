@@ -81,26 +81,26 @@ function renderSim(){
   clock();tick=setInterval(clock,1000);return}
  /* fase de corrección */
  const sc=score();
- app.innerHTML=`<div class="pau-bar"><span>Código <b>${S.code}</b></span><span class="pau-sp"></span><span class="pau-total">Nota: <b id="pauTot">${fmt(sc.tot)}</b> / ${fmt(MAX)}</span></div>
+ app.innerHTML=`<div class="pau-bar"><span>Código <b>${S.code}</b></span><span class="pau-sp"></span><span class="pau-total">Nota: <b id="pauTot">${fmt(sc.tot,3)}</b> / ${fmt(MAX)}</span></div>
  <div class="card"><h3>Corrígete con la rúbrica</h3><p>Compara tu hoja con la solución y marca cada apartado. <b>Completo</b>: planteamiento, desarrollo y resultado correctos. <b>A medias</b>: buen planteamiento con errores de cálculo o razonamiento incompleto. Un resultado erróneo que solo arrastra un error de un apartado anterior cuenta como bueno si el planteamiento es correcto.</p></div>`+
  X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const other=x.opts.find(q=>q!==o);
   return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}<p class="pau-chosen">${x.e.comp?'':optName(o.k)+' · '}<b>${esc(o.p.t)}</b> <span class="muted">(${esc(x.e.lab.short)} · problema ${o.p.id})</span></p>
   <details><summary>Ver el enunciado</summary>${enunHtml(o.p)}</details><h4>Solución</h4><div class="pau-sol">${o.p.sol}</div>
   <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${o.p.parts.map(pt=>{const m=S.marks[i][pt.l];
    return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span><span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-mk="${i}|${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')}
-  <div class="pau-sub">Ejercicio ${i+1}: <b>${fmt(sc.per[i])}</b> / ${fmt(x.e.pts)}</div></div>
+  <div class="pau-sub">Ejercicio ${i+1}: <b>${fmt(sc.per[i],3)}</b> / ${fmt(x.e.pts)}</div></div>
   <div class="pau-links">${other?`<details><summary>Ver también la ${optName(other.k).toLowerCase()}</summary><p><b>${esc(other.p.t)}</b></p>${enunHtml(other.p)}<h4>Solución</h4><div class="pau-sol">${other.p.sol}</div></details>`:''}${labLink(x.e.lab.id,'🎲 Practicar este ejercicio con datos aleatorios')}</div></section>`}).join('')+
  `<section class="card"><h3>Unidades</h3><p>Cuenta los resultados de todo el examen con la unidad mal o sin unidad. La penalización es global: ${unitsText}.</p>
   <div class="pau-units"><button class="btn" type="button" data-u="-1" aria-label="Un error menos">−</button><output id="pauU" aria-live="polite">${S.units||0}</output><button class="btn" type="button" data-u="1" aria-label="Un error más">+</button><span>Penalización: <b id="pauPen">${sc.pen?'−'+fmt(sc.pen):'0'}</b></span></div></section>
- <div class="card pau-final"><div class="score" id="pauScore">${fmt(sc.tot)}<small> / ${fmt(MAX)}</small></div><p id="pauDone" class="muted">${sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}</p>
+ <div class="card pau-final"><div class="score" id="pauScore">${fmt(sc.tot,3)}<small> / ${fmt(MAX)}</small></div><p id="pauDone" class="muted">${sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}</p>
   <button class="btn primary" id="pauSave" type="button"${sc.done?'':' disabled'}>💾 Guardar la nota y terminar</button> <button class="btn" id="pauNew" type="button">Empezar otro simulacro</button></div>`}
 
 function histHtml(h){if(!h.length)return '';const best=Math.max(...h.map(x=>x.n));
- return `<div class="card" style="margin-top:14px"><h3>Tus simulacros</h3><p class="muted">Mejor nota: <b>${fmt(best)}</b> / ${fmt(MAX)} · ${h.length} ${h.length===1?'simulacro':'simulacros'} en este dispositivo.</p>
- <table class="pau-hist"><thead><tr><th>Fecha</th><th>Código</th>${EX.map((_,i)=>`<th>Ej. ${i+1}</th>`).join('')}<th>Unidades</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td><button class="lnk" type="button" data-redo="${x.c}" title="Repetir este examen">${x.c}</button></td>${x.e.map(v=>`<td>${fmt(v)}</td>`).join('')}<td>${x.u?'−'+fmt(x.u):'0'}</td><td><b>${fmt(x.n)}</b></td></tr>`).join('')}</tbody></table></div>`}
+ return `<div class="card" style="margin-top:14px"><h3>Tus simulacros</h3><p class="muted">Mejor nota: <b>${fmt(best,3)}</b> / ${fmt(MAX)} · ${h.length} ${h.length===1?'simulacro':'simulacros'} en este dispositivo.</p>
+ <table class="pau-hist"><thead><tr><th>Fecha</th><th>Código</th>${EX.map((_,i)=>`<th>Ej. ${i+1}</th>`).join('')}<th>Unidades</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td><button class="lnk" type="button" data-redo="${x.c}" title="Repetir este examen">${x.c}</button></td>${x.e.map(v=>`<td>${fmt(v,3)}</td>`).join('')}<td>${x.u?'−'+fmt(x.u):'0'}</td><td><b>${fmt(x.n,3)}</b></td></tr>`).join('')}</tbody></table></div>`}
 
-function refreshScore(){const sc=score();$('pauTot').textContent=fmt(sc.tot);$('pauScore').firstChild.nodeValue=fmt(sc.tot);
- document.querySelectorAll('#simApp .pau-ex').forEach((el,i)=>{const s=el.querySelector('.pau-sub b');if(s)s.textContent=fmt(sc.per[i])});
+function refreshScore(){const sc=score();$('pauTot').textContent=fmt(sc.tot,3);$('pauScore').firstChild.nodeValue=fmt(sc.tot,3);
+ document.querySelectorAll('#simApp .pau-ex').forEach((el,i)=>{const s=el.querySelector('.pau-sub b');if(s)s.textContent=fmt(sc.per[i],3)});
  $('pauPen').textContent=sc.pen?'−'+fmt(sc.pen):'0';$('pauU').textContent=S.units||0;$('pauSave').disabled=!sc.done;$('pauDone').textContent=sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}
 
 document.addEventListener('click',e=>{
@@ -115,8 +115,8 @@ document.addEventListener('click',e=>{
  const mk=t.closest('[data-mk]');if(mk){const [i,l,v]=mk.dataset.mk.split('|');S.marks[+i][l]=+v;save();
   mk.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===mk));return refreshScore()}
  const u=t.closest('[data-u]');if(u){S.units=Math.max(0,Math.min(20,(S.units||0)+ +u.dataset.u));save();return refreshScore()}
- if(t.closest('#pauSave')){const sc=score();const h=store.get('hist',[]);h.push({d:new Date().toISOString(),c:S.code,e:sc.per.map(v=>Math.round(v*100)/100),u:sc.pen,n:Math.round(sc.tot*100)/100});
-  store.set('hist',h.slice(-40));S=null;store.del('cur');renderSim();scrollTo({top:0,behavior:'smooth'});return}
+ if(t.closest('#pauSave')){const sc=score();const h=store.get('hist',[]);h.push({d:new Date().toISOString(),c:S.code,e:sc.per.map(v=>Math.round(v*1000)/1000),u:sc.pen,n:Math.round(sc.tot*1000)/1000});
+  store.set('hist',h.slice(-40));if(window.PLAT_LMS)PLAT_LMS.score(sc.tot/MAX*100);S=null;store.del('cur');renderSim();scrollTo({top:0,behavior:'smooth'});return}
  if(t.closest('#pauNew')){if(!confirm('¿Empezar otro simulacro? La corrección actual no se guardará.'))return;S=null;store.del('cur');return renderSim()}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='pauCodeF')return;e.preventDefault();const idx=decode($('pauCode').value);

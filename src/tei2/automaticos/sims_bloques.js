@@ -15,6 +15,8 @@ function render(){
   if(!h)h='<p><b>Ganancia pura:</b> la función de transferencia no depende de s, así que no tiene polos y no hay dinámica que estudiar.</p>';
   $('bdNum').innerHTML=done?h:''}else $('bdNum').innerHTML='';
  $('bdUndo').disabled=!hist.length}
+/* con teclado: Tab hasta un grupo resaltado y Intro o espacio para reducirlo */
+$('bdStage').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('bdred')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));requestAnimationFrame(()=>{const n=$('bdStage').querySelector('.bdred');if(n)n.focus()})}});
 $('bdStage').addEventListener('click',e=>{const r=e.target.closest('.bdred');if(!r)return;hist.push({cur,steps:steps.slice()});const out=BD.reduce(cur,r.dataset.path,opt());cur=out.tree;steps.push(out.step);render()});
 $('bdNew').addEventListener('click',()=>fresh());
 $('bdUndo').addEventListener('click',()=>{const h=hist.pop();if(!h)return;cur=h.cur;steps=h.steps;render()});

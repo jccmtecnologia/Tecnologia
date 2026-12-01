@@ -49,12 +49,12 @@ function draw(tree,o={}){
  const L=lay(tree,o),pad=14,lx=52,W=lx+L.w+60,H=L.h+pad*2+(o.caption?16:0);
  let s=SV.TX(8,pad+L.y+5,o.inName||'E(s)',{s:13,a:'start',c:KC.acc,b:1})+SV.ARW(40,pad+L.y,lx-1,pad+L.y)+L.draw(lx,pad)+SV.ARW(lx+L.w,pad+L.y,W-44,pad+L.y)+SV.TX(W-40,pad+L.y+5,o.outName||'S(s)',{s:13,a:'start',c:KC.acc,b:1});
  if(o.inter){/* rectángulos de los grupos reducibles: se recalcula la posición recorriendo el árbol */
-  (function walk(n,x,y,path){if(isLeaf(n))return;const l=lay(n,o);if(reducible(n))s+=`<rect class="bdred" data-path="${path}" x="${f1(x-6)}" y="${f1(y-8)}" width="${f1(l.w+12)}" height="${f1(l.h+16)}" rx="8"/>`;
+  (function walk(n,x,y,path){if(isLeaf(n))return;const l=lay(n,o);if(reducible(n))s+=`<rect class="bdred" data-path="${path}" x="${f1(x-6)}" y="${f1(y-8)}" width="${f1(l.w+12)}" height="${f1(l.h+16)}" rx="8" tabindex="0" role="button" aria-label="Reducir este grupo: ${n.t==='s'?'bloques en serie':n.t==='p'?'bloques en paralelo':'lazo de realimentación'}"/>`;
    if(n.t==='s'){const LL=n.a.map(c=>lay(c,o));let cx=x;LL.forEach((c,i)=>{walk(n.a[i],cx,y+l.y-c.y,path+'.'+i);cx+=c.w+GAP})}
    else if(n.t==='p'){const LL=n.a.map(c=>lay(c,o)),bw=Math.max(...LL.map(c=>c.w));let oy=0;LL.forEach((c,i)=>{walk(n.a[i],x+26+(bw-c.w)/2,y+oy,path+'.'+i);oy+=c.h+20})}
    else if(n.t==='f'){const F=lay(n.a[0],o);walk(n.a[0],x+RC+1+RC+GAP-4,y,path+'.0')}})(tree,lx,pad,'r');
  }
- return SV.svg(W,H,s,o.lbl||'Diagrama de bloques')}
+ return o.inter?SV.svg(W,H,s,o.lbl||'Diagrama de bloques').replace('role="img"','role="group"'):SV.svg(W,H,s,o.lbl||'Diagrama de bloques')}
 /* ---------- reducción ---------- */
 function get(tree,path){let n=tree;path.split('.').slice(1).forEach(i=>n=n.a[+i]);return n}
 function describe(n,o){const t=x=>label(x,o)||'1',N=n.a;

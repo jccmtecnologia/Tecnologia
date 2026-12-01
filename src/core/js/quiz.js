@@ -60,7 +60,7 @@ function renderChallenges(){
  const list=CH[sel];if(!list)return '';
  const items=list.map((g,i)=>{const key=sel+i;if(!solved[key]||!solved[key].c)solved[key]=Object.assign(solved[key]||{},{c:g()});const c=solved[key].c;
   return `<div class="chal ${solved[key].ok?'done':''}" data-i="${i}"><div class="ch"><b>${c.title||('Reto '+(i+1))}</b><button class="btn" data-new="${i}" style="padding:5px 10px">🎲 Nuevo</button></div>
-  <p style="margin:6px 0">${c.t}</p><div class="fields">${c.f.map((f,j)=>`<div><label style="margin:0 0 3px">${f.l}${f.u?' ('+f.u+')':''}${f.p?' · '+fmt(f.p)+' p':''}</label><input type="text" inputmode="decimal" data-f="${j}" placeholder="Tu resultado" autocomplete="off"></div>`).join('')}</div>
+  <p style="margin:6px 0">${c.t}</p><div class="fields">${c.f.map((f,j)=>`<div><label style="margin:0 0 3px" for="ch-${sel}-${i}-${j}">${f.l}${f.u?' ('+f.u+')':''}${f.p?' · '+fmt(f.p)+' p':''}</label><input type="text" inputmode="decimal" id="ch-${sel}-${i}-${j}" data-f="${j}" placeholder="Tu resultado" autocomplete="off"></div>`).join('')}</div>
   <button class="btn primary" data-chk="${i}">Comprobar</button><div class="sol" id="sol${i}"></div></div>`}).join('');
  const nOk=list.filter((_,i)=>solved[sel+i]&&solved[sel+i].ok).length;
  return `<div class="card" style="margin-top:14px"><h3>${sel==='evau'?'Ejercicios':'Retos de cálculo · '+NAME[sel]}</h3><p class="muted">${sel==='evau'?evauHint:list.length+' retos con datos aleatorios. '}${tolNote}${sel==='evau'?'':'Superados: <b id="nOk">'+nOk+'</b> / '+list.length}</p>${items}</div>`;
@@ -89,7 +89,7 @@ document.addEventListener('click',e=>{
   const last=run.i===run.qs.length-1;
   $('qfb').innerHTML=`<div class="qfb"><b class="${j===okIdx?'good':'bad'}">${j===okIdx?'¡Correcto!':'No exactamente.'}</b> ${q.e}</div><button class="btn primary" id="nextQ">${last?'Ver resultado':'Siguiente →'}</button>`;
   $('nextQ').focus();return}
- if(e.target.closest('#nextQ')){if(run.i===run.qs.length-1){run.done=true;const nota=run.score/run.qs.length*10;if(best[run.k]==null||nota>best[run.k]){best[run.k]=nota;saveBest()}}else run.i++;return render()}
+ if(e.target.closest('#nextQ')){if(run.i===run.qs.length-1){run.done=true;const nota=run.score/run.qs.length*10;if(best[run.k]==null||nota>best[run.k]){best[run.k]=nota;saveBest()}if(run.k==='general'&&window.PLAT_LMS)PLAT_LMS.score(nota*10)}else run.i++;return render()}
  const nw=e.target.closest('[data-new]');if(nw){const i=+nw.dataset.new;solved[sel+i]={c:CH[sel][i]()};return render()}
  const ck=e.target.closest('[data-chk]');if(ck)return checkChallenge(+ck.dataset.chk)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.chal input')){const b=e.target.closest('.chal').querySelector('[data-chk]');b&&b.click()}});

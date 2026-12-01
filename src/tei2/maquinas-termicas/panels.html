@@ -30,7 +30,7 @@
 </div>
 <div class="card">
 <h3>Diagrama de energía</h3>
-<canvas id="motorChart" width="560" height="310"></canvas>
+<canvas id="motorChart" width="560" height="310" aria-label="Barras de energía por ciclo: calor del foco caliente, trabajo y calor cedido al foco frío"></canvas>
 <p class="muted">Las barras muestran la proporción del calor recibido que se convierte en trabajo y la que se rechaza.</p>
 </div>
 </div>
@@ -160,7 +160,7 @@
 <div class="lab">
  <div class="card">
   <div class="vhead"><b>Motor de cuatro tiempos</b>
-   <select id="fsType" style="width:auto"><option value="otto">Otto (gasolina)</option><option value="diesel">Diésel (gasóleo)</option></select></div>
+   <select id="fsType" style="width:auto" aria-label="Tipo de motor"><option value="otto">Otto (gasolina)</option><option value="diesel">Diésel (gasóleo)</option></select></div>
   <div class="stage">
    <canvas id="engCanvas4" aria-label="Motor de cuatro tiempos animado"></canvas>
    <div class="hud">
