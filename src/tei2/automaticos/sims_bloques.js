@@ -12,6 +12,7 @@ function render(){
  $('bdRes').innerHTML=done?`<div class="bdfinal"><span>S(s)/E(s) =</span> ${R.fmt(final())}</div><p class="edok">✔ Diagrama reducido a un solo bloque.</p>`:'';
  if(mode==='num'){const f=final(),d=CTRL.P.num(f.d);let h='';
   if(d&&d.length>1){const st=CTRL.stable(d);h=`<p><b>Ecuación característica:</b> ${CTRL.P.fmt(f.d)} = 0<br><b>Polos:</b> ${st.r.map(cplx).join(' ; ')}<br>${st.ok?'<span class="edok">✔ Estable: todos los polos tienen parte real negativa.</span>':'<span class="edko">✘ Inestable: hay polos con parte real positiva o nula.</span>'}</p>`}
+  if(!h)h='<p><b>Ganancia pura:</b> la función de transferencia no depende de s, así que no tiene polos y no hay dinámica que estudiar.</p>';
   $('bdNum').innerHTML=done?h:''}else $('bdNum').innerHTML='';
  $('bdUndo').disabled=!hist.length}
 $('bdStage').addEventListener('click',e=>{const r=e.target.closest('.bdred');if(!r)return;hist.push({cur,steps:steps.slice()});const out=BD.reduce(cur,r.dataset.path,opt());cur=out.tree;steps.push(out.step);render()});

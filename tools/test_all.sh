@@ -1,8 +1,18 @@
 #!/bin/sh
-# Genera la plataforma y pasa todas las pruebas.
-set -e
+# Genera la plataforma y pasa todas las pruebas. Sale con error si falla alguna:
+# el workflow de GitHub Pages lo usa como filtro y no publica si algo falla.
 cd "$(dirname "$0")/.."
-python3 build.py
-python3 tools/test_equiv.py
-python3 tools/test_func.py
-python3 tools/test_neumatica.py
+python3 build.py || exit 1
+fallos=""
+for t in test_func test_neumatica test_automaticos test_materiales test_nucleo; do
+  [ -f "tools/$t.py" ] || continue
+  echo "=== $t"
+  python3 "tools/$t.py" || fallos="$fallos $t"
+done
+# Comparación con la v9 original de Máquinas térmicas: solo si está la copia de referencia (fase 0, uso local).
+if [ -d /home/claude/work/glass/pwa9 ]; then
+  echo "=== test_equiv"
+  python3 tools/test_equiv.py || fallos="$fallos test_equiv"
+fi
+if [ -n "$fallos" ]; then echo "FALLAN:$fallos"; exit 1; fi
+echo "TODAS LAS PRUEBAS OK"

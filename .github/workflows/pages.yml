@@ -1,29 +1,39 @@
-name: Publicar en GitHub Pages
-# Cada cambio en main genera la plataforma con build.py y publica dist/ en GitHub Pages.
+name: Pruebas y publicación en GitHub Pages
+# En cada push se genera la plataforma con build.py y se pasan todas las pruebas (tools/test_all.sh).
+# Solo en main, y solo si las pruebas pasan, se publica dist/ en GitHub Pages.
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - run: python3 build.py
-      - uses: actions/upload-pages-artifact@v3
+      - name: Dependencias de las pruebas (Playwright usa el Chrome del runner)
+        run: pip install playwright sympy
+      - name: Generar y probar
+        run: sh tools/test_all.sh
+      - name: Capturas de las pruebas (solo si fallan)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: capturas, path: shots/, if-no-files-found: ignore }
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

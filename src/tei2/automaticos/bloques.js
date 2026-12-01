@@ -84,7 +84,12 @@ function gen(rnd=Math.random,o={}){const k=o.tpl!=null?o.tpl:Math.floor(rnd()*TP
  return number(t)}
 /* funciones de s sencillas para el modo numérico */
 const GS=['2','3','4','5','10','1/s','2/s','1/(s+1)','2/(s+1)','3/(s+2)','4/(s+3)','1/(s+2)','5/(s+5)','s+1'],HS=['1','2','0.5','0.1','s','1/(s+1)'];
-function numMap(tree,rnd=Math.random){const m={};leaves(tree).forEach(l=>{if(!l.g)return;const L=l.g[0]==='H'?HS:GS;m[l.g]=CTRL.parse(L[Math.floor(rnd()*L.length)])});return m}
+/* asigna funciones de s a los bloques; repite el sorteo si el conjunto queda en una ganancia pura (sin polos),
+   porque el modo numérico sirve para estudiar polos y estabilidad */
+function numMap(tree,rnd=Math.random){const pick=()=>{const m={};leaves(tree).forEach(l=>{if(!l.g)return;const L=l.g[0]==='H'?HS:GS;m[l.g]=CTRL.parse(L[Math.floor(rnd()*L.length)])});return m};
+ const T=tf(tree);let m;for(let k=0;k<60;k++){m=pick();const d=CTRL.P.num(CTRL.R.sub(T,m).d);if(d&&d.length>1)return m}
+ /* último recurso: el primer bloque G pasa a 1/(s+1) */
+ const g=leaves(tree).find(l=>l.g&&l.g[0]!=='H');if(g)m[g.g]=CTRL.parse('1/(s+1)');return m}
 const count=t=>leaves(t).length;
 return {tf,draw,reduce,solve,firstReducible,reducible,gen,numMap,TPL,leaves,count,clone,label,describe,get,S,P:Pp,F,B:g=>({t:'b',g}),U:U_};
 })();

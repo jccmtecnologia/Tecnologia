@@ -63,6 +63,8 @@ try:
         pg.fill('#bdAns', 'G1+G2'); pg.click('#bdChk'); ok('No coincide' in pg.locator('#bdAnsMsg').inner_text(), 'bloques: una respuesta errónea se detecta')
         pg.click('#bdMode button[data-v=num]'); pg.click('#bdSolve'); pg.wait_for_timeout(100)
         ok('Polos' in pg.locator('#bdNum').inner_text(), 'bloques: con funciones de s se calculan los polos')
+        z = pg.evaluate('''(()=>{let z=0;for(let i=0;i<600;i++){const t=BD.gen(Math.random,{tpl:i%BD.TPL.length});const d=CTRL.P.num(CTRL.R.sub(BD.tf(t),BD.numMap(t)).d);if(!(d&&d.length>1))z++}return z})()''')
+        ok(z == 0, f'bloques: el modo con funciones de s nunca queda en ganancia pura (600 sorteos, {z} sin polos)')
         for _ in range(12):
             pg.click('#bdNew'); pg.click('#bdSolve')
             if BAD.search(pg.locator('#bloques').inner_text()): fails.append('bloques aleatorio')
