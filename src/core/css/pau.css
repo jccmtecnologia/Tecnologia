@@ -5,7 +5,7 @@
 .pau-code input,.pau-form input,.pau-form select,.pau-slot select,.pau-inl select{background:#0b1626;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;min-width:0}
 .pau-code input{width:12em;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .pau-code p{margin:6px 0 0;min-height:1.2em;font-size:14px}
-.pau-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(var(--sink),.92);border:1px solid rgba(var(--hi),.18);box-shadow:0 8px 22px #0005}
+.pau-bar{position:sticky;top:var(--pau-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(var(--sink),.92);border:1px solid rgba(var(--hi),.18);box-shadow:0 8px 22px #0005}
 .pau-sp{flex:1}
 .pau-time{font-size:20px;font-variant-numeric:tabular-nums}.pau-time b{font-size:24px}
 .pau-bar.warn .pau-time b{color:var(--orange)}.pau-bar.over .pau-time b{color:var(--red)}

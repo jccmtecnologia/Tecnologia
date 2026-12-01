@@ -185,6 +185,9 @@ function renderCrit(){const el=$('critApp');if(!el)return;
  el.innerHTML=`<div class="card"><h3>Estructura del examen</h3><table class="pau-hist"><thead><tr><th>Ejercicio</th><th>Contenido</th><th>Puntos</th><th>Opciones</th><th>Problemas en el banco</th></tr></thead><tbody>${EX.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${fmt(e.pts)}</td><td>${e.comp?'Competencial, sin opciones':'a o b'}</td><td>${e.opts.map(o=>(o.k?o.k+': ':'')+o.pool.length).join(' · ')}</td></tr>`).join('')}</tbody></table></div>
  <div class="card" style="margin-top:14px"><h3>Criterios de corrección</h3><ul>${C.criteria.map(c=>`<li>${c}</li>`).join('')}</ul><p class="muted">${C.source}</p></div>`}
 
+/* la barra del reloj se pega justo debajo de las pestañas cuando estas también son fijas (estilo Cristal) */
+function stickTop(){const n=document.querySelector('nav#tabs');const st=n&&getComputedStyle(n).position==='sticky';document.documentElement.style.setProperty('--pau-top',st?(n.offsetHeight+(parseFloat(getComputedStyle(n).top)||0)+8)+'px':'0px')}
+addEventListener('resize',stickTop);document.addEventListener('platskin',()=>setTimeout(stickTop,50));stickTop();
 window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX};
 renderSim();renderProf();renderCrit();
 })();
