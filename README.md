@@ -34,12 +34,17 @@ src/
   platform.json                 nombre de la plataforma y asignaturas publicadas
   core/                         núcleo común (no se toca al añadir laboratorios)
     css/  base · glass (tema cristal) · theory · print · plat (portal)
-    js/   plat.js  (PLAT.cfg, LAB, progreso por laboratorio, tema)
+          palettes (7 paletas) · settings (menú ⚙) · light (capa clara común)
+          st-paper · st-doodle · st-sketch (estilos Papel, Doodle y Boceto)
+    js/   plat.js  (PLAT.cfg, LAB, progreso por laboratorio)
+          skin.js  (aplica estilo y paleta nada más abrir <body>, sin parpadeo)
+          settings.js (menú ⚙: paleta y estilo)
           nav.js   (pestañas)       svg.js   (utilidades de figuras)
           theory.js (recorrido teórico)    print.js (PDF extendido y resumido)
           quiz.js  (tests, retos, simulacro, prueba general)
           banco.js (banco de problemas)    help.js  (ayudas ? e ⓘ)
-          theme.js · pwa.js
+          pwa.js
+    fonts/  letras manuscritas de los estilos claros (woff2, OFL.txt)
     icons/ · sw.template.js · LEEME.txt
   tei2/
     asignatura.json             bloques A–G y lista de laboratorios (disponibles y próximos)
@@ -69,7 +74,22 @@ src/
       editor.js · editor_retos.js  NDB: editor libre de diagramas de bloques y sus 8 retos
       evau.js                   LAB.quizExtra: simulacro PAU (opción a: rango de K; opción b: S/E)
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
+  shots_temas.py                capturas de paletas y estilos: python3 tools/shots_temas.py carpeta paper:violet doodle:actual [--movil]
 ```
+
+## Paletas y estilos (menú ⚙)
+
+El botón ⚙ de arriba a la derecha abre dos ajustes independientes, que se combinan libremente y se guardan en el dispositivo:
+
+- **Paleta de colores** (`html[data-pal]`): Actual, Oscura, Violeta, Océano, Menta, Atardecer y Melocotón. Las seis nuevas siguen los fondos predefinidos del generador de [csstools.io/glassmorphism](https://csstools.io/es/glassmorphism) (Dark, Violet, Ocean, Mint, Sunset, Peach), siempre sobre base oscura para que el texto se lea bien. En Cristal cambian el fondo y los acentos; en Clásico, superficies y acentos; en los estilos claros, la tinta y los resaltados.
+- **Estilo visual** (`body.st-*`): Cristal, Clásico, Papel (estética de [PaperCSS](https://www.getpapercss.com), ISC, reproducida en CSS propio), Doodle (adaptado de [DoodleCSS](https://github.com/chr15m/DoodleCSS), MIT, con sus bordes incrustados) y Boceto (inspirado en [Wired Elements](https://wiredjs.com), solo con CSS: no usa sus componentes web, que obligarían a cambiar el HTML y los eventos de las simulaciones).
+
+Reglas para mantenerlo:
+
+- Los colores van en variables (`--hi`, `--sink`, `--acc`, `--act`, `--panel`…); una paleta nueva es un bloque en `palettes.css` y un estilo nuevo, un archivo `st-*.css` más su nombre en `skin.js` y `settings.js`.
+- Las pantallas de las simulaciones (canvas, escenarios SVG, figuras de teoría) se dibujan para fondo oscuro y se mantienen oscuras en los estilos claros, igual que en el PDF.
+- Mientras se imprime, `print.js` usa el tema base y luego recupera el elegido: el PDF es idéntico con cualquier estilo.
+- Las letras manuscritas (Short Stack, Neucha, Patrick Hand y Patrick Hand SC, OFL) no se piden a Google Fonts: en la PWA son archivos de `fonts/` que guarda el service worker, y en el HTML de un solo archivo van incrustadas (unos 165 KB más por laboratorio).
 
 ## Cómo añadir un laboratorio
 
@@ -81,7 +101,7 @@ tools/                          generadores de bancos de problemas (verificados 
 
 ## Progreso del alumnado
 
-Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`) y el tema en `plat.theme`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
+Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
 
 ## Versiones
 

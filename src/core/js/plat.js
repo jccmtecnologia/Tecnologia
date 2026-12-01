@@ -13,7 +13,3 @@ PLAT.store=(function(){
   set(k,v){try{localStorage.setItem(ns()+k,JSON.stringify(v))}catch(_){}}
  };
 })();
-PLAT.theme={
- get(){try{let v=localStorage.getItem('plat.theme');if(v==null){const o=localStorage.getItem('mt_theme');if(o){v=o;localStorage.setItem('plat.theme',o)}}return v||'glass'}catch(_){return 'glass'}},
- set(v){try{localStorage.setItem('plat.theme',v)}catch(_){}}
-};

@@ -1,0 +1,74 @@
+/* ===== Capa clara común (body.lt): Papel, Doodle y Boceto =====
+   Cambia las variables a tinta oscura sobre papel y corrige los colores fijos pensados para fondo oscuro.
+   Las «pantallas» de las simulaciones (canvas, escenarios SVG, figuras) siguen oscuras, como en el PDF. */
+body.lt{
+ --hi:45,40,30;--sink:236,228,212;--paper:#fbf8f1;--card:#fffdf8;
+ --bg:var(--paper);--panel:var(--card);--panel2:#fff;--ink:#28241f;--muted:#655d52;--line:rgba(60,52,40,.32);
+ --cyan:var(--lt-acc);--blue:var(--lt-acc);--acc:var(--lt-acc-rgb);--acc2:var(--lt-acc-rgb);--acc3:var(--lt-acc-rgb);
+ --act:var(--lt-acc);--act-line:var(--lt-acc);--act-rgb:var(--lt-acc-rgb);--bar-a:var(--lt-acc);--bar-b:var(--lt-acc);
+ --orange:#b45309;--green:#15803d;--red:#b91c1c;
+ --bg-grad:var(--paper);--head-grad:transparent;
+ background:var(--paper);color:var(--ink)}
+body.lt header{border-bottom:2px solid var(--ink)}
+body.lt header p,body.lt p,body.lt .csteps,body.lt .tr-body p,body.lt .tr-body li,body.lt .hbody p,body.lt .hbody li{color:var(--ink)}
+body.lt .warning{color:#a16207}
+body.lt .eq,body.lt .tr-body .eqb,body.lt .hbody .eqb{color:var(--lt-acc)}
+body.lt .panel{box-shadow:none}
+
+/* controles y superficies */
+body.lt input[type=number],body.lt input[type=text],body.lt select,body.lt .chal input[type=text],body.lt .panel input[type=text]{background:#fff;color:var(--ink);border-color:var(--line)}
+body.lt input[type=range],body.lt .chk input,body.lt .sab input{accent-color:var(--lt-acc)}
+body.lt .formula{background:#fff;color:var(--ink)}
+body.lt .step,body.lt .stbox,body.lt .kcard,body.lt .readout div,body.lt .quizq,body.lt .seg,body.lt .qfb,body.lt .chal,body.lt .vcard{background:#fff}
+body.lt .quizq button{background:#fff;color:var(--ink)}
+body.lt .quizq button.correct,body.lt .qopt.correct{background:#dcfce7}body.lt .quizq button.wrong,body.lt .qopt.wrong{background:#fee2e2}
+body.lt .node{background:var(--lt-soft);border-color:var(--lt-acc);color:var(--ink)}
+body.lt .kbadge{background:var(--lt-soft);color:var(--lt-acc)}
+body.lt .kcard.has-help .kh>span:first-child::after{color:var(--lt-acc)}
+body.lt .seg button{color:var(--muted)}
+body.lt .score{text-shadow:none}
+body.lt .lgt tr.on td{color:var(--ink)}
+body.lt .pt-bar,body.lt .qbar,body.lt .tr-prog{background:rgba(var(--hi),.14)}
+
+/* resaltado de lo activo: fondo suave y tinta de la paleta */
+body.lt nav button.active,body.lt .btn.primary,body.lt .btn[aria-pressed="true"],body.lt .labsel button.active,body.lt .tr-idx button.active,
+body.lt .htabs button[aria-selected=true],body.lt .seg button.active,body.lt .seg button.on,body.lt .edtool .seg button.on{
+ background:var(--lt-soft);color:var(--lt-acc);border-color:var(--lt-acc);font-weight:800}
+body.lt .labsel button .bs{color:var(--muted)}
+body.lt .tr-idx button.done .n{background:#86efac;color:#14532d}
+body.lt nav button:hover,body.lt .btn:hover{filter:none}
+
+/* teoría */
+body.lt .badge{color:var(--ink);border-color:var(--line)}
+body.lt .badge.saber{color:#0f766e}body.lt .badge.ext{color:#9a3412}body.lt .badge.evau{color:#b91c1c}
+body.lt .tr-body th{color:var(--ink)}
+body.lt .tr-body .pts{color:#b45309}
+
+/* ayuda: botón ?, ⓘ, ficha y ventana */
+body.lt .helpbtn{color:#fff;background:var(--lt-acc);border-color:var(--lt-acc);box-shadow:0 2px 0 rgba(var(--hi),.4);animation:none}
+body.lt .vi{color:var(--lt-acc);background:var(--lt-soft);border-color:var(--lt-acc)}
+body.lt .vi:hover,body.lt .vi[aria-expanded=true]{background:var(--lt-acc);color:#fff}
+body.lt .pop{background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 5px 0 rgba(var(--hi),.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lt .pop .pm{color:var(--muted)}
+body.lt .hmodal{background:rgba(40,34,26,.35)}
+body.lt .hbox{background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 10px 0 rgba(var(--hi),.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lt .hclose,body.lt .set-x{color:var(--ink)}
+body.lt .vcard .vr{color:var(--muted)}
+
+/* configuración */
+body.lt .setbtn{background:var(--card);border:2px solid var(--ink);box-shadow:2px 3px 0 rgba(var(--hi),.35)}
+body.lt .setpanel{background:var(--card);border:2px solid var(--ink);box-shadow:6px 8px 0 rgba(var(--hi),.22)}
+body.lt .set-sw i{box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+
+/* portal */
+body.lt .pt-blocks div{background:#fff}
+
+/* pantallas: las simulaciones y figuras se dibujan para fondo oscuro, así que se mantienen oscuras */
+body.lt :is(.stage,.cw,.svgstage,.hudbox,.piston){
+ --ink:#eef5fb;--muted:#a9bacb;--line:#2a405c;--hi:255,255,255;--sink:6,12,28;--cyan:#4ed6d0;--blue:#55b8f2;--orange:#ffb45e;--green:#65d6a3;--red:#ff7f7f;color:#eef5fb}
+body.lt :is(.stage,.cw,.svgstage){background:#0f1b2e;border:2px solid var(--ink)}
+body.lt canvas{background:#0a1524}
+body.lt .stage canvas,body.lt .cw canvas{background:transparent}
+body.lt .tr-body svg,body.lt .symgrid svg,body.lt .edpal button svg,body.lt .edseq svg,body.lt .figrules svg,body.lt .card>svg,body.lt .panel>svg,body.lt figure svg{
+ background:#0f1b2e;border-radius:10px}
+body.lt .edpal button svg{border-radius:6px}

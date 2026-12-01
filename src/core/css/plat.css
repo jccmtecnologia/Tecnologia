@@ -13,11 +13,11 @@
 .pt-chip.prep{color:#5a3a06;background:#ffd8a0;border-color:#ffd8a0}
 .pt-prog{font-size:13px;color:var(--muted)}
 .pt-prog b{color:var(--ink)}
-.pt-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.pt-bar{height:6px;border-radius:9px;background:rgba(var(--hi),.12);overflow:hidden}
 .pt-bar i{display:block;height:100%;background:linear-gradient(90deg,#4ed6d0,#65d6a3)}
 .pt-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .pt-act a{text-decoration:none}
 .pt-sec{margin-top:22px}
 .pt-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
-.pt-blocks div{font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.pt-blocks div{font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--hi),.04)}
 .pt-blocks b{color:var(--cyan);margin-right:6px}

@@ -23,8 +23,19 @@ def js(o): return json.dumps(o, ensure_ascii=False)
 esc = lambda s: html.escape(s, quote=True)
 
 PLATFORM = json.loads(rd(SRC, 'platform.json'))
-CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css'))
-CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css'))
+SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css')  # paletas y estilos (⚙)
+CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN)
+CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css') + SKIN)
+FONTS = {'Short Stack': 'short-stack.woff2', 'Neucha': 'neucha.woff2', 'Patrick Hand SC': 'patrick-hand-sc.woff2', 'Patrick Hand': 'patrick-hand.woff2'}
+def fonts_css(mode, up):
+    """Letras manuscritas de los estilos claros (OFL, en src/core/fonts). En la PWA son archivos aparte que solo se descargan
+    si se usa el estilo; en el HTML de un solo archivo van incrustadas para que funcionen sin conexión."""
+    src = lambda f: (f'{up}fonts/{f}' if mode == 'pwa' else
+                     'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(CORE, 'fonts', f), 'rb').read()).decode())
+    return ''.join(f'@font-face{{font-family:"{n}";font-style:normal;font-weight:400;font-display:swap;src:url({src(f)}) format("woff2")}}\n'
+                   for n, f in FONTS.items())
+def body_open(attrs=''):
+    return f'<body class="glass"{attrs}>\n<script>\n' + rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n</script>\n'
 core = lambda f: rd(CORE, 'js', f)
 LIC = PLATFORM.get('license', {})
 LICENSE_HTML = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license" style="color:inherit">{LIC["name"]}</a>: '
@@ -52,14 +63,22 @@ def head(title, desc, mode, up, apple_title):
 INSTALL = ('<div style="margin-top:14px"><button class="btn primary" id="installBtn" hidden>⬇ Instalar aplicación</button>'
            '<p class="muted" id="iosHint" hidden style="margin:8px 0 0;font-size:14px">En iPhone/iPad: pulsa <b>Compartir</b> y luego '
            '<b>Añadir a pantalla de inicio</b> para instalarla.</p></div>\n')
-THEME = '<div class="themebtn"><button class="btn" id="themeBtn" type="button" aria-pressed="true">✨ Tema cristal: activado</button></div>\n'
+GEAR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 '
+        '1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06'
+        'a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 '
+        '2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33'
+        'l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>')
+THEME = (f'<button class="setbtn" id="setBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="setPanel" '
+         f'title="Configuración: paleta y estilo" aria-label="Configuración: paleta de colores y estilo visual">{GEAR}</button>\n'
+         '<div class="setpanel" id="setPanel" role="dialog" hidden></div>\n')
 
 def build_lab(subj, lab_dir, mode):
     """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n<body class="glass">\n<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open() + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main>\n<nav id="tabs">\n'
@@ -84,7 +103,7 @@ def build_lab(subj, lab_dir, mode):
         L('banco.js') + '\n' + core('banco.js') + core('svg.js') + L('figs.js') + '\n' + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
-        core('theme.js'),
+        core('settings.js'),
         core('pwa.js'),
     ]
     for b in blocks:
@@ -111,9 +130,6 @@ PORTAL_JS = r"""
   el.innerHTML=`<div class="pt-bar"><i style="width:${Math.round(nd/l.sections*100)}%"></i></div>
   <div>Teoría: <b>${nd}</b> de ${l.sections} apartados · Tests hechos: <b>${sc.length}</b>${avg!=null?' · media <b>'+avg.toLocaleString('es-ES',{maximumFractionDigits:1})+'</b>/10':''}</div>`;
  });
- const b=document.getElementById('themeBtn');if(b){let g=true;try{g=(localStorage.getItem('plat.theme')||localStorage.getItem('mt_theme')||'glass')!=='classic'}catch(_){}
-  const ap=()=>{document.body.classList.toggle('glass',g);b.textContent=g?'✨ Tema cristal: activado':'◐ Tema clásico: activado';b.setAttribute('aria-pressed',g);try{localStorage.setItem('plat.theme',g?'glass':'classic')}catch(_){}};
-  b.addEventListener('click',()=>{g=!g;ap()});ap()}
  const ib=document.getElementById('installBtn');let dip=null;
  if(ib){addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;ib.hidden=false});ib.addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(_){}dip=null;ib.hidden=true})}
  const sw=document.body.dataset.sw;if(sw&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register(sw,{scope:document.body.dataset.scope}).catch(()=>{}));
@@ -121,10 +137,10 @@ PORTAL_JS = r"""
 """
 
 def portal_page(title, desc, up, h1, lead, body, crumb=''):
-    return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + CSS_PORTAL + '</style>\n</head>\n'
-            f'<body class="glass" data-sw="{up}sw.js" data-scope="{up}">\n<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
+    return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
+            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"') + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
             '</header>\n<main>\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + '</script>\n</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + '</script>\n</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -150,6 +166,7 @@ def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
+    shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     subjects, shortcuts, singles = [], [], []
     for sid in PLATFORM['subjects']:
         sdir = os.path.join(SRC, sid)

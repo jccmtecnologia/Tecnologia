@@ -1,0 +1,55 @@
+/* ===== Paletas de color (html[data-pal]) =====
+   «Actual» son los colores de siempre (valores por defecto de base.css y glass.css).
+   Las otras seis siguen los fondos predefinidos de csstools.io/glassmorphism (Dark, Violet, Ocean, Mint, Sunset, Peach),
+   con base oscura para que el texto claro se lea bien en Cristal y Clásico.
+   Variables: g-* → fondo y acentos del tema Cristal · bg/panel/line/act → tema Clásico · acc* → resaltados (r,g,b)
+   lt-* → tinta y resaltados de los estilos claros (Papel, Doodle, Boceto). */
+:root{--lt-acc:#0b74d5;--lt-acc-rgb:11,116,213;--lt-soft:#d8ebfd}
+
+html[data-pal=dark]{
+ --g-base:#09090b;--g-d1:#0a0a0d;--g-d2:#17171c;--g-nav:14,14,18;--g-cyan:#e4e4e7;--g-blue:#cbd5e1;--g-h1:#d4d4d8;--g-h2:#a1a1aa;
+ --g-b1:rgba(148,163,184,.34);--g-b2:rgba(100,116,139,.30);--g-b3:rgba(226,232,240,.16);--g-b4:rgba(71,85,105,.36);
+ --acc:203,213,225;--acc2:71,85,105;--acc3:226,232,240;--bar-a:#94a3b8;--bar-b:#e2e8f0;
+ --bg:#0c0c0f;--panel:#17171c;--panel2:#212128;--line:#34343e;--cyan:#d4d4d8;--blue:#a1a1aa;--act:#3f3f4a;--act-line:#6b6b78;--act-rgb:63,63,74;
+ --bg-grad:linear-gradient(135deg,#0a0a0d,#18181d);--head-grad:linear-gradient(110deg,#1c1c22,#2a2a33);
+ --lt-acc:#3f3f46;--lt-acc-rgb:63,63,70;--lt-soft:#e4e4e7}
+
+html[data-pal=violet]{
+ --g-base:#0d0820;--g-d1:#0f0a24;--g-d2:#1c1042;--g-nav:20,12,44;--g-cyan:#c4b5fd;--g-blue:#a78bfa;--g-h1:#ddd6fe;--g-h2:#f9a8d4;
+ --g-b1:rgba(139,92,246,.58);--g-b2:rgba(236,72,153,.44);--g-b3:rgba(99,102,241,.50);--g-b4:rgba(192,132,252,.42);
+ --acc:167,139,250;--acc2:109,40,217;--acc3:221,214,254;--bar-a:#c084fc;--bar-b:#f0abfc;
+ --bg:#0f0b1e;--panel:#1a1433;--panel2:#241c45;--line:#3b2f66;--cyan:#c4b5fd;--blue:#a78bfa;--act:#6d28d9;--act-line:#8b5cf6;--act-rgb:109,40,217;
+ --bg-grad:linear-gradient(135deg,#0d0a1c,#1b1236);--head-grad:linear-gradient(110deg,#2a1b52,#3d2373);
+ --lt-acc:#6d28d9;--lt-acc-rgb:109,40,217;--lt-soft:#ede9fe}
+
+html[data-pal=ocean]{
+ --g-base:#04111f;--g-d1:#041426;--g-d2:#06243d;--g-nav:4,20,38;--g-cyan:#67e8f9;--g-blue:#38bdf8;--g-h1:#a5f3fc;--g-h2:#7dd3fc;
+ --g-b1:rgba(14,165,233,.58);--g-b2:rgba(37,99,235,.52);--g-b3:rgba(6,182,212,.46);--g-b4:rgba(20,184,166,.42);
+ --acc:56,189,248;--acc2:3,105,161;--acc3:186,230,253;--bar-a:#22d3ee;--bar-b:#38bdf8;
+ --bg:#05121f;--panel:#0b2034;--panel2:#102b45;--line:#1d4466;--cyan:#67e8f9;--blue:#38bdf8;--act:#0369a1;--act-line:#0ea5e9;--act-rgb:3,105,161;
+ --bg-grad:linear-gradient(135deg,#03101c,#0a2238);--head-grad:linear-gradient(110deg,#0b3150,#0e4a72);
+ --lt-acc:#0369a1;--lt-acc-rgb:3,105,161;--lt-soft:#e0f2fe}
+
+html[data-pal=mint]{
+ --g-base:#04160f;--g-d1:#05190f;--g-d2:#0a2a1e;--g-nav:6,28,20;--g-cyan:#6ee7b7;--g-blue:#5eead4;--g-h1:#bbf7d0;--g-h2:#99f6e4;
+ --g-b1:rgba(52,211,153,.52);--g-b2:rgba(45,212,191,.44);--g-b3:rgba(163,230,53,.30);--g-b4:rgba(110,231,183,.40);
+ --acc:52,211,153;--acc2:4,120,87;--acc3:167,243,208;--bar-a:#a7f3d0;--bar-b:#34d399;
+ --bg:#06140f;--panel:#0d2219;--panel2:#133024;--line:#1f4a38;--cyan:#6ee7b7;--blue:#5eead4;--act:#047857;--act-line:#10b981;--act-rgb:4,120,87;
+ --bg-grad:linear-gradient(135deg,#04110c,#0c241a);--head-grad:linear-gradient(110deg,#0c3325,#0f4a34);
+ --lt-acc:#047857;--lt-acc-rgb:4,120,87;--lt-soft:#d1fae5}
+
+html[data-pal=sunset]{
+ --g-base:#1a0a12;--g-d1:#1c0a14;--g-d2:#2e0f22;--g-nav:34,10,22;--g-cyan:#fda4af;--g-blue:#fdba74;--g-h1:#fed7aa;--g-h2:#fda4af;
+ --g-b1:rgba(251,146,60,.56);--g-b2:rgba(168,85,247,.44);--g-b3:rgba(244,63,94,.50);--g-b4:rgba(250,204,21,.32);
+ --acc:251,113,133;--acc2:190,18,60;--acc3:254,205,211;--bar-a:#fb923c;--bar-b:#f43f5e;
+ --bg:#170a10;--panel:#26111b;--panel2:#331724;--line:#552639;--cyan:#fda4af;--blue:#fdba74;--act:#be123c;--act-line:#f43f5e;--act-rgb:190,18,60;
+ --bg-grad:linear-gradient(135deg,#14080e,#2a0f1c);--head-grad:linear-gradient(110deg,#4a1426,#6b1f2c);
+ --lt-acc:#be123c;--lt-acc-rgb:190,18,60;--lt-soft:#ffe4e6}
+
+html[data-pal=peach]{
+ --g-base:#1b100c;--g-d1:#1d110d;--g-d2:#2f1b14;--g-nav:34,20,15;--g-cyan:#ffc9a8;--g-blue:#f9a8d4;--g-h1:#ffe4d0;--g-h2:#fbcfe8;
+ --g-b1:rgba(253,164,120,.52);--g-b2:rgba(249,168,212,.40);--g-b3:rgba(252,165,165,.44);--g-b4:rgba(254,215,170,.32);
+ --acc:251,170,140;--acc2:194,94,62;--acc3:255,218,200;--bar-a:#ffb38a;--bar-b:#f9a8d4;
+ --bg:#170e0b;--panel:#261813;--panel2:#33211a;--line:#553628;--cyan:#ffc9a8;--blue:#f9a8d4;--act:#c2410c;--act-line:#fb923c;--act-rgb:194,65,12;
+ --bg-grad:linear-gradient(135deg,#140c09,#2a1a13);--head-grad:linear-gradient(110deg,#4a2a1e,#6b3b29);
+ --lt-acc:#c2410c;--lt-acc-rgb:194,65,12;--lt-soft:#ffedd5}

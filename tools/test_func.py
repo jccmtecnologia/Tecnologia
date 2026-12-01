@@ -50,8 +50,18 @@ try:
    n=int(subprocess.run(['pdfinfo',f'{D}/shots/{mode}.pdf'],capture_output=True,text=True).stdout.split('Pages:')[1].split()[0])
    ok(n==exp,f'PDF {mode}: {n} páginas (v9: {exp})')
   # 6. tema
-  pg.click('#themeBtn');ok(pg.evaluate("localStorage.getItem('plat.theme')")=='"classic"' or pg.evaluate("localStorage.getItem('plat.theme')")=='classic','tema clásico guardado en plat.theme')
-  pg.click('#themeBtn')
+  ok(pg.evaluate("document.body.classList.contains('glass')"),'tema migrado: mt_theme=glass → estilo Cristal')
+  pg.click('#setBtn');ok(pg.locator('#setPanel').is_visible(),'⚙ abre el panel de configuración')
+  pg.click('#setPanel label:has(input[value=classic])');ok(pg.evaluate("localStorage.getItem('plat.style')")=='classic' and not pg.evaluate("document.body.classList.contains('glass')"),'estilo Clásico aplicado y guardado en plat.style')
+  pg.click('#setPanel label:has(input[value=violet])');ok(pg.evaluate("localStorage.getItem('plat.palette')+document.documentElement.dataset.pal")=='violetviolet','paleta Violeta aplicada y guardada en plat.palette')
+  pg.keyboard.press('Escape');ok(not pg.locator('#setPanel').is_visible(),'Esc cierra el panel')
+  for st in ['paper','doodle','sketch']:
+   pg.evaluate(f"PLATSKIN.apply('{st}','ocean')");ok(pg.evaluate("document.body.classList.contains('lt')"),f'estilo {st}: capa clara activa')
+   pg.evaluate("window.__printPrepare('ext')");pg.emulate_media(media='print');pg.pdf(path=f'{D}/shots/ext_{st}.pdf',prefer_css_page_size=True,print_background=True);pg.emulate_media(media='screen');pg.evaluate('window.__printClean()')
+   n=int(subprocess.run(['pdfinfo',f'{D}/shots/ext_{st}.pdf'],capture_output=True,text=True).stdout.split('Pages:')[1].split()[0])
+   ok(n==33 and pg.evaluate("document.body.classList.contains('st-"+st+"')"),f'PDF con estilo {st}: {n} páginas (33) y se recupera el estilo')
+  pg.reload();pg.wait_for_timeout(600);ok(pg.evaluate("document.body.className").find('st-classic')>=0 and pg.evaluate("document.documentElement.dataset.pal")=='violet','al recargar se mantiene lo guardado (Clásico + Violeta)')
+  pg.evaluate("PLATSKIN.apply('glass','actual');PLATSKIN.save()")
   # 7. enlace al portal
   pg.click('.portal-link');pg.wait_for_timeout(500);ok(pg.url.endswith('/tei2/'),'enlace ← vuelve al portal de la asignatura')
   # 8. sin conexión (service worker)
