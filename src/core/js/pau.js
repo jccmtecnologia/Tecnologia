@@ -203,13 +203,15 @@ function printSheet(){const ids=[...document.querySelectorAll('#profApp [data-hp
  printNow(`<section class="pau-print"><div class="pau-ph"><div class="pr-kicker">${esc(C.subjectName)} · ${esc(C.region)}</div><h1 class="pau-h1">${esc(tit)}</h1><table class="pau-hd"><tr><td>Nombre y apellidos</td><td colspan="3"></td></tr></table></div>${items}</section>${sols}`,T.ink)}
 
 /* ---------- criterios ---------- */
+/* «a», «a o de b», «a, de b o de c» */
+const orList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', de ')+' o de '+a[a.length-1];
 function renderCrit(){const el=$('critApp');if(!el)return;
  el.innerHTML=`<div class="card"><h3>Estructura del examen</h3><table class="pau-hist"><thead><tr><th>Ejercicio</th><th>Contenido</th><th>Puntos</th><th>Opciones</th><th>Problemas en el banco</th></tr></thead><tbody>${EX.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${fmt(e.pts)}</td><td>${e.comp?'Competencial, sin opciones':'a o b'}</td><td>${e.opts.map(o=>(o.k?o.k+': ':'')+o.pool.length).join(' · ')}</td></tr>`).join('')}</tbody></table></div>
- ${C.extra?`<div class="card" style="margin-top:14px"><h3>${esc(C.extra.name)}</h3><p>Fuera del modelo de examen. Un ejercicio suelto de ${C.extra.labs.map(l=>esc(l.name).toLowerCase()).join(' o de ')}, de ${pts(C.extra.pts)}, para practicar el bloque D, que pesa en el documento de la materia aunque el modelo no lo traiga. Está en la pestaña «Bloque D» y no cuenta para la nota del simulacro.</p></div>`:''}
+ ${C.extra?`<div class="card" style="margin-top:14px"><h3>${esc(C.extra.name)}</h3><p>Fuera del modelo de examen. Un ejercicio suelto de ${orList(C.extra.labs.map(l=>esc(l.name).toLowerCase()))}, de ${pts(C.extra.pts)}, para practicar temas que pesan en el documento de la materia aunque el modelo no los traiga. Está en la pestaña «${esc(C.extra.tab||'Bloque D')}» y no cuenta para la nota del simulacro.</p></div>`:''}
  <div class="card" style="margin-top:14px"><h3>Criterios de corrección</h3><ul>${C.criteria.map(c=>`<li>${c}</li>`).join('')}</ul><p class="muted">${C.source}</p></div>`}
 
 /* =====================================================================
-   EJERCICIO EXTRA DEL BLOQUE D: un ejercicio suelto, fuera del modelo de examen
+   EJERCICIO EXTRA (estructuras y bloque D): un ejercicio suelto, fuera del modelo de examen
    ===================================================================== */
 const XC=C.extra||null;
 const XL=XC?XC.labs.filter(l=>D.labs[l.lab]).map(l=>Object.assign({},l,{pool:expand(l.lab,l.groups)})).filter(l=>l.pool.length):[];
@@ -226,9 +228,9 @@ function renderExtra(){const app=$('extraApp');if(!app||!XC)return;
  if(!XS){const h=store.get('xhist',[]);
   app.innerHTML=`<div class="card">${XC.intro}
    ${AU?`<fieldset class="pau-mode"><legend>¿Cómo vas a responder?</legend><label><input type="radio" name="pauModeX" value="auto"${mode==='auto'?' checked':''}> <span><b>En pantalla</b>, con corrección automática</span></label><label><input type="radio" name="pauModeX" value="paper"${mode==='paper'?' checked':''}> <span><b>En papel</b>, con la rúbrica</span></label></fieldset>`:''}
-   <div class="playbar">${XL.map((l,i)=>`<button class="btn primary" type="button" data-xs="${i}">${l.icon||''} ${esc(l.name)}</button>`).join('')}<button class="btn" type="button" data-xs="">🎲 Cualquiera de los dos</button></div>
+   <div class="playbar">${XL.map((l,i)=>`<button class="btn primary" type="button" data-xs="${i}">${l.icon||''} ${esc(l.name)}</button>`).join('')}<button class="btn" type="button" data-xs="">🎲 ${XL.length===2?'Cualquiera de los dos':'Al azar'}</button></div>
    <p class="muted">Sin reloj: en el examen, un ejercicio de 2,5 puntos son unos 20 minutos.</p></div>`+
-   (h.length?`<div class="card" style="margin-top:14px"><h3>Tus ejercicios del bloque D</h3><table class="pau-hist"><thead><tr><th>Fecha</th><th>Tema</th><th>Problema</th><th>Modo</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>{const q=P[x.p];
+   (h.length?`<div class="card" style="margin-top:14px"><h3>${esc(XC.hist||'Tus ejercicios extra')}</h3><table class="pau-hist"><thead><tr><th>Fecha</th><th>Tema</th><th>Problema</th><th>Modo</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>{const q=P[x.p];
     return `<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td>${esc(xLab(x.lab).name)}</td><td>${q?`<button class="lnk" type="button" data-xredo="${esc(x.p)}" title="Repetir este ejercicio">${esc(q.id)} · ${esc(q.t)}</button>`:'—'}</td><td>${x.m==='a'?'Pantalla':'Papel'}</td><td><b>${fmt(x.n,3)}</b> / ${fmt(XC.pts)}</td></tr>`}).join('')}</tbody></table></div>`:'');
   return}
  const p=P[XS.p],L=xLab(XS.lab),pre='D|x';

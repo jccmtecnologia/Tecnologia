@@ -102,9 +102,10 @@ try:
         # ---------- 2 ter. ejercicio extra del bloque D (fuera del modelo)
         pg.goto(U + 'tei2/pau/#extra'); pg.wait_for_timeout(500)
         xl = pg.evaluate("__pau.XL.map(l=>[l.lab,l.pool.length])")
-        ok(pg.locator('#extra.active').count() == 1 and xl == [['alterna', 15], ['digital-combinacional', 15]], f'bloque D: pestaña propia con 15 problemas de alterna y 15 de digital, sin los de ampliación {xl}')
+        ok(pg.locator('#extra.active').count() == 1 and xl == [['estructuras', 9], ['alterna', 15], ['digital-combinacional', 15]] and '🧩 Fuera del modelo' in pg.locator('nav').inner_text(),
+           f'fuera del modelo: pestaña propia con 9 problemas de estructuras, 15 de alterna y 15 de digital, sin los de ampliación {xl}')
         pg.check('input[name=pauModeX][value=auto]'); xs = []
-        for li in (0, 1):
+        for li in (0, 1, 2):
             pg.click(f'[data-xs="{li}"]'); pg.wait_for_timeout(150)
             sol = pg.evaluate("PAU_AUTO.solve(__pau.P[__pau.XS.p],'D|x')")
             for k_, v_ in sol.items():
@@ -119,7 +120,7 @@ try:
             xs.append((pg.locator('#xTot').inner_text(), pg.locator('#extraApp .pau-fbi.ko').count(), pg.locator('#xSaveB').is_disabled()))
             if BAD.search(pg.locator('#extraApp').inner_text()): xs.append('NaN')
             pg.click('#xSaveB'); pg.wait_for_timeout(150)
-        ok(xs == [('2,5', 0, False), ('2,5', 0, False)], f'bloque D: alterna y digital respondidos en pantalla puntúan 2,5 y se guardan {xs}')
+        ok(xs == [('2,5', 0, False)] * 3, f'fuera del modelo: estructuras, alterna y digital respondidos en pantalla puntúan 2,5 y se guardan {xs}')
         pg.check('input[name=pauModeX][value=paper]'); pg.click('[data-xs=""]'); pg.wait_for_timeout(150)
         pap = pg.locator('#extraApp .pau-ans').count() == 0; pg.click('#xEnd'); pg.wait_for_timeout(150)
         ok(pap and pg.locator('#xSaveB').is_disabled() and pg.locator('#xTot').inner_text() == '0', 'bloque D: en papel no hay campos y la nota sale de la rúbrica')
@@ -128,13 +129,13 @@ try:
         p0 = pg.evaluate("__pau.P[__pau.XS.p].parts[0].p")
         ok(abs(float(pg.locator('#xTot').inner_text().replace(',', '.')) - (2.5 - p0 / 2)) < 1e-6 and not pg.locator('#xSaveB').is_disabled(), 'bloque D: la rúbrica suma por apartados')
         pg.click('#xSaveB'); pg.wait_for_timeout(150); xh = pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.xhist'))")
-        ok(len(xh) == 3 and pg.locator('#extraApp .pau-hist tbody tr').count() == 3 and pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist')).length") == 1,
+        ok(len(xh) == 4 and pg.locator('#extraApp .pau-hist tbody tr').count() == 4 and pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist')).length") == 1,
            'bloque D: historial propio, aparte del de los simulacros')
         pg.click('#extraApp [data-xredo]'); pg.wait_for_timeout(150); ok(pg.evaluate('__pau.XS.p') == xh[-1]['p'], 'bloque D: se puede repetir un ejercicio del historial')
         pg.reload(); pg.wait_for_timeout(500); ok(pg.locator('#xEnd').count() == 1, 'bloque D: el ejercicio en curso sigue al recargar')
         pg.click('#xQuit'); pg.wait_for_timeout(100); ok(pg.evaluate("localStorage.getItem('tei2.pau.xcur')") == 'null' or pg.evaluate("localStorage.getItem('tei2.pau.xcur')") is None, 'bloque D: abandonar borra el ejercicio en curso')
         pg.screenshot(path=f'{SH}/pau_bloqueD.png', full_page=True)
-        pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('Bloque D' in pg.locator('#critApp').inner_text() or 'bloque D' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra del bloque D')
+        pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna o de electrónica digital' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
         # ---------- 3. modo profesorado
         pg.goto(U + 'tei2/pau/#prof'); pg.wait_for_timeout(500)
         ok(pg.locator('#prof.active').count() == 1 and pg.locator('#profApp select[data-slot]').count() == 7, 'profesorado: #prof abre la pestaña con 7 huecos')

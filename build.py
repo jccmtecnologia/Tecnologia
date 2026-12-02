@@ -143,7 +143,7 @@ def build_pau(subj, sdir, data, mode):
     page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
              'corrección por apartados y, para el profesorado, exámenes y hojas de problemas imprimibles con solucionario.</p>\n'
              + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
-             '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + ('<button data-tab="extra">⚡ Bloque D</button>\n' if P.get('extra') else '') +
+             '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{P["extra"].get("icon", "⚡")} {esc(P["extra"].get("tab", "Bloque D"))}</button>\n' if P.get('extra') else '') +
              '<button data-tab="prof">🧑‍🏫 Profesorado</button>\n<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
              '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
              + (f'<section class="panel" id="extra"><h2>{esc(P["extra"]["name"])}</h2><div id="extraApp"></div></section>\n' if P.get('extra') else '') +
