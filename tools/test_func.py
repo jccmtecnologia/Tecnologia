@@ -18,6 +18,7 @@ try:
   ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==8,'8 laboratorios disponibles')
   prog=pg.locator('[data-prog]').first.inner_text();print('   progreso:',prog.replace('\n',' '))
   ok('3' in prog and '20' in prog and '8,8' in prog,'el portal lee el progreso antiguo (3/20, media 8,8)')
+  ok(pg.locator('#ptChart').is_visible() and pg.locator('#ptChart .rc-svg svg rect').count()>=8*3 and '3/20' in pg.locator('#ptChart').inner_html(),'gráfica «Tu progreso» visible con el estilo Cristal (no solo con Rough)')
   pg.screenshot(path=f'{D}/shots/portal_tei2.png',full_page=True)
   pg.click('.pt-card:not(.off):not(.pt-pau) >> nth=0 >> text=Abrir');pg.wait_for_timeout(1200)
   ok('maquinas-termicas' in pg.url,'abre el laboratorio')
@@ -61,7 +62,8 @@ try:
   pg.evaluate("window.__goQuiz('motor')");pg.wait_for_timeout(800)
   ok(pg.evaluate("!!document.querySelector('#retosApp .rchart .rc-svg svg path')"),'estilo rough: gráfica de mejores notas en Retos')
   pg.evaluate("PLATSKIN.apply('glass','actual')");pg.wait_for_timeout(300)
-  ok(pg.evaluate("[...document.querySelectorAll('*')].filter(e=>e.style.backgroundImage.includes('svg')).length")==0 and not pg.locator('#retosApp .rchart').is_visible(),'al salir de rough se borran los dibujos y la gráfica')
+  ok(pg.evaluate("[...document.querySelectorAll('*')].filter(e=>e.style.backgroundImage.includes('svg')).length")==0 and pg.locator('#retosApp .rchart').is_visible()
+     and pg.evaluate("!!document.querySelector('#retosApp .rchart .rc-svg svg rect')&&!document.querySelector('#retosApp .rchart .rc-svg svg path')"),'al salir de rough se borran los dibujos y la gráfica se redibuja con el estilo nuevo')
   for st in ['paper','doodle','sketch','rough']:
    pg.evaluate(f"PLATSKIN.apply('{st}','ocean')");ok(pg.evaluate("document.body.classList.contains('lt')"),f'estilo {st}: capa clara activa')
    pg.evaluate("window.__printPrepare('ext')");pg.emulate_media(media='print');pg.pdf(path=f'{D}/shots/ext_{st}.pdf',prefer_css_page_size=True,print_background=True);pg.emulate_media(media='screen');pg.evaluate('window.__printClean()')

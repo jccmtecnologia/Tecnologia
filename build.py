@@ -115,7 +115,7 @@ def build_lab(subj, lab_dir, mode):
         L('banco.js') + '\n' + core('banco.js') + core('svg.js') + ('' if 'figs.js' in m['scripts'] else L('figs.js') + '\n') + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
-        core('settings.js') + core('backup.js') + core('sketchy.js'),
+        core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'),
         core('pwa.js'),
     ]
     for b in blocks:
@@ -153,7 +153,7 @@ def build_pau(subj, sdir, data, mode):
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
               'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau.js'),
-              core('settings.js') + core('backup.js') + core('sketchy.js'), core('pwa.js')]
+              core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('pwa.js')]
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
     return page + '</body></html>\n'
@@ -201,7 +201,7 @@ def portal_page(title, desc, up, h1, lead, body, crumb='', extra=''):
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
             + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
             '</header>\n<main id="contenido" tabindex="-1">\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + '</script>\n' + extra + '</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + '</script>\n' + extra + '</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -295,7 +295,7 @@ def main():
                 '<input id="srchIn" type="search" autocomplete="off" placeholder="Ej.: Carnot, válvula 5/2, Brinell, rango de K…"></form><div id="srchOut" aria-live="polite"></div>')
         extra = '<script>\nwindow.SEARCH_INDEX=' + idx.replace('</', '<\\/') + ';\n' + core('search.js') + '</script>\n'
         body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>' + srch +
-                '<div class="rough-only rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
+                '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
                 f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')

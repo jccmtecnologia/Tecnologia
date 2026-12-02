@@ -53,7 +53,7 @@
   let C;try{C=JSON.parse(el.dataset.chart)}catch(_){return}
   const box=el.querySelector('.rc-svg')||el.appendChild(Object.assign(document.createElement('div'),{className:'rc-svg'}));
   const W=Math.max(240,box.clientWidth||el.clientWidth-24),ns=C.series.length,narrow=W<520,cols=[acc,'#e8590c','#2f9e44'];
-  const lw=narrow?0:Math.min(200,W*.34),top=narrow?22:0,rowH=top+ns*20+(narrow?10:18),x0=narrow?2:lw+10,bw=W-x0-70;
+  const lw=narrow?0:Math.min(W*.42,Math.max(...C.rows.map(r=>String(r.label).length))*8.2+8),top=narrow?22:0,rowH=top+ns*20+(narrow?10:18),x0=narrow?2:lw+10,bw=W-x0-70;
   const legH=narrow?ns*18+6:22,H=C.rows.length*rowH+legH+8;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o} font-family="Kalam,'Comic Sans MS',cursive" fill="${ink}">${esc(s)}</text>`;

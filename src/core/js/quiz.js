@@ -38,7 +38,7 @@ function render(){
  if(extra)body+='<div id="quizExtra"></div>';
  if(sel!=='general'&&CH[sel])body+=renderChallenges();
  const tests=LABS.filter(l=>BANK[l.k]||l.k==='general'),ch={series:['Mejor nota (sobre 10)'],max:10,rows:tests.map(l=>({label:l.n,values:[best[l.k]!=null?best[l.k]:null],text:[best[l.k]!=null?fmt(best[l.k],1):'']}))};
- const chart=`<div class="rough-only rchart" data-chart="${JSON.stringify(ch).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"><h3>✏️ Tus mejores notas</h3></div>`;
+ const chart=`<div class="card rchart" data-chart="${JSON.stringify(ch).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"><h3>✏️ Tus mejores notas</h3></div>`;
  app.innerHTML=`<div class="labsel" id="labSel">${sels}</div>${chart}${body}`;
  if(extra)LAB.quizExtra.mount(document.getElementById('quizExtra'));
 }

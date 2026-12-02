@@ -54,6 +54,7 @@ src/
           skin.js  (aplica estilo y paleta nada más abrir <body>, sin parpadeo)
           settings.js (menú ⚙: paleta y estilo)
           sketchy.js (estilo Rough: dibuja bordes, rayados y gráficas con Rough.js)
+          chart.js (gráficas de barras «Tu progreso» y «Tus mejores notas» en los demás estilos, con los colores de la paleta)
           nav.js   (pestañas)       svg.js   (utilidades de figuras)
           theory.js (recorrido teórico)    print.js (PDF extendido y resumido)
           quiz.js  (tests, retos, simulacro, prueba general)
