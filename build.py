@@ -112,7 +112,7 @@ def build_lab(subj, lab_dir, mode):
     blocks = [
         'window.PLAT={cfg:' + js(cfg) + '};\n' + core('plat.js') + 'LAB.meta=' + js(meta) + ';\n' + core('nav.js'),
         *[L(f) for f in m['scripts']],
-        L('banco.js') + '\n' + core('banco.js') + core('svg.js') + L('figs.js') + '\n' + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
+        L('banco.js') + '\n' + core('banco.js') + core('svg.js') + ('' if 'figs.js' in m['scripts'] else L('figs.js') + '\n') + L('theory.js') + core('theory.js') + '\n' + L('print.js') + core('print.js'),
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
         core('settings.js') + core('backup.js') + core('sketchy.js'),

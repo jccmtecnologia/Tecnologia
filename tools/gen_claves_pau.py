@@ -1,6 +1,6 @@
 """Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
 
-Cada apartado de los 69 problemas de los bancos lleva uno o varios campos:
+Cada apartado de los 87 problemas de los bancos lleva uno o varios campos:
   N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
          encadenados (se recalcula con los resultados anteriores del alumno)
   SET    varios valores sin orden (p. ej. dos polos reales)
@@ -13,7 +13,7 @@ Cada apartado de los 69 problemas de los bancos lleva uno o varios campos:
 Comprobaciones: la fórmula se evalúa aquí y cada resultado numérico tiene que aparecer en la solución publicada del banco
 (tools/pau_data.js), y cada apartado del banco tiene su clave. Las fórmulas usan una sintaxis válida en Python y en JS."""
 import json, math, os, re, subprocess, sys
-from math import sqrt, pi, log, exp, cos, sin, acos, floor, radians, degrees
+from math import sqrt, pi, log, exp, cos, sin, acos, floor, radians, degrees, tan, atan
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'src', 'tei2', 'pau_claves.json')
@@ -30,7 +30,7 @@ UNITS = {
  'vol': [['cm³', 1e-6], ['mL', 1e-6], ['L', 1e-3], ['dm³', 1e-3], ['m³', 1]],
  'caudal': [['L/min', 1e-3 / 60], ['L/s', 1e-3], ['m³/s', 1], ['m³/h', 1 / 3600], ['cm³/min', 1e-6 / 60], ['cm³/s', 1e-6]],
  'vel': [['m/s', 1], ['cm/s', 0.01], ['mm/s', 0.001], ['km/h', 1 / 3.6]],
- 'tiempo': [['s', 1], ['min', 60], ['h', 3600]],
+ 'tiempo': [['s', 1], ['min', 60], ['h', 3600], ['ms', 1e-3]],
  'par': [['N·m', 1], ['kN·m', 1e3]],
  'velang': [['rad/s', 1], ['rpm', 2 * pi / 60]],
  'masa': [['g', 1e-3], ['kg', 1], ['t', 1e3]],
@@ -43,13 +43,24 @@ UNITS = {
  'angulo': [['°', 1], ['rad', 180 / pi]],
  'dinero': [['€', 1], ['céntimos', 0.01]],
  'cons100': [['L/100 km', 1], ['L/km', 100]],
+ 'volt': [['V', 1], ['kV', 1e3], ['mV', 1e-3]],
+ 'corriente': [['A', 1], ['mA', 1e-3], ['kA', 1e3]],
+ 'imped': [['Ω', 1], ['kΩ', 1e3], ['mΩ', 1e-3]],
+ 'potact': [['W', 1], ['kW', 1e3], ['MW', 1e6]],
+ 'reactiva': [['var', 1], ['kvar', 1e3]],
+ 'aparente': [['VA', 1], ['kVA', 1e3]],
+ 'frec': [['Hz', 1], ['kHz', 1e3]],
+ 'capac': [['µF', 1e-6], ['nF', 1e-9], ['mF', 1e-3], ['F', 1]],
+ 'induc': [['mH', 1e-3], ['H', 1]],
 }
 # unidades de otra magnitud que se ofrecen como distractores (cuentan como error de unidades)
 WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J', 'kJ', 'kWh'], 'temp': ['J', 'Pa'],
  'presion': ['N', 'J'], 'fuerza': ['Pa', 'kg', 'N·m'], 'long': ['m²', 'cm²'], 'vol': ['cm²', 'L/min'], 'caudal': ['L', 'm³'],
  'vel': ['m', 'm/s²'], 'tiempo': ['Hz', 'm'], 'par': ['N', 'J'], 'velang': ['Hz', 'm/s'], 'masa': ['N', 'kp'],
  'caudalm': ['kg', 'L/h'], 'dens': ['kg', 'g'], 'consesp': ['g', 'kWh'], 'tension': ['N', 'N·m'], 'dureza': ['kp', 'N', 'mm²'],
- 'resil': ['J', 'N/mm²'], 'angulo': ['rad/s'], 'dinero': ['kWh'], 'cons100': ['L', 'km']}
+ 'resil': ['J', 'N/mm²'], 'angulo': ['rad/s'], 'dinero': ['kWh'], 'cons100': ['L', 'km'],
+ 'volt': ['A', 'W', 'Ω'], 'corriente': ['V', 'Ω', 'W'], 'imped': ['A', 'V', 'H'], 'potact': ['VA', 'var', 'kWh'], 'reactiva': ['W', 'VA'],
+ 'aparente': ['W', 'var'], 'frec': ['rad/s', 's'], 'capac': ['H', 'Ω'], 'induc': ['F', 'Ω']}
 DEFAULT_MAG = {}
 for m_, us in UNITS.items():
     for u in us: DEFAULT_MAG.setdefault(u[0], m_)
@@ -423,8 +434,94 @@ K(L, '5.3', a=[NAME('Tratamiento de cada caso', [['(1) Chapa endurecida por la l
                         'El termoquímico añade una capa de otro metal; el superficial cambia la composición', 'Son lo mismo con distinto nombre',
                         'El termoquímico se hace en frío y el superficial en caliente'])])
 
+# =================================================================== CORRIENTE ALTERNA
+L = 'alterna'
+K(L, '1.1', dict(Vef=230, f=50, t=0.003),
+  a=[N('Vm', 'Valor máximo', 'V', 'Vef*sqrt(2)'), N('Vpp', 'Valor pico a pico', 'V', '2*Vm'), N('Vmed', 'Valor medio (en un semiperiodo)', 'V', '2*Vm/pi')],
+  b=[N('T', 'Periodo', 'ms', '1000/f'), N('w', 'Pulsación', 'rad/s', '2*pi*f'),
+     SEL('Expresión del valor instantáneo', ['v(t) = 325,27·sen(314,16·t) V', 'v(t) = 230·sen(314,16·t) V', 'v(t) = 325,27·sen(50·t) V', 'v(t) = 325,27·cos(314,16·t) V'])],
+  c=[N('v', 'Valor instantáneo a los 3 ms', 'V', 'Vm*sin(w*t)')])
+K(L, '1.2', dict(dv=3.2, sv=50, dt=8, st=2.5),
+  a=[N('Vm', 'Valor máximo', 'V', 'dv*sv'), N('Vef', 'Valor eficaz', 'V', 'Vm/sqrt(2)'), N('Vmed', 'Valor medio (en un semiperiodo)', 'V', '2*Vm/pi')],
+  b=[N('T', 'Periodo', 'ms', 'dt*st'), N('f', 'Frecuencia', 'Hz', '1000/T'), N('w', 'Pulsación', 'rad/s', '2*pi*f')],
+  c=[N('ff', 'Factor de forma', '', 'Vef/Vmed'), N('fp', 'Factor de pico', '', 'Vm/Vef')])
+K(L, '1.3', dict(N=200, B=0.25, S=0.01, rpm=3000),
+  a=[N('f', 'Frecuencia', 'Hz', 'rpm/60'), N('w', 'Pulsación', 'rad/s', '2*pi*f')],
+  b=[N('Em', 'Fem máxima', 'V', 'N*B*S*w'), N('Eef', 'Fem eficaz', 'V', 'Em/sqrt(2)')],
+  c=[CHK('Marca las afirmaciones correctas', [('Con transformadores se eleva la tensión para transportar la energía con menos corriente y menos pérdidas', 1),
+     ('La alterna se transporta mejor porque no tiene pérdidas por efecto Joule', 0), ('La electrónica, las baterías y la electrólisis usan corriente continua', 1),
+     ('Los motores de alterna necesitan escobillas y colector: por eso son más robustos', 0)])])
+K(L, '2.1', dict(Pe=2000, V=230, h=3, prc=0.15),
+  a=[N('I', 'Corriente eficaz', 'A', 'Pe/V'), N('R', 'Resistencia', 'Ω', 'V/I')],
+  b=[N('Im', 'Corriente máxima', 'A', 'I*sqrt(2)'), SEL('Desfase entre la tensión y la corriente', ['En fase (φ = 0°)', 'La corriente se retrasa 90°', 'La corriente se adelanta 90°'])],
+  c=[N('E', 'Energía en 3 h', 'kWh', 'Pe/1000*h'), N('c', 'Coste', '€', 'E*prc')])
+K(L, '2.2', dict(Lb=0.2, V=230, f=50, f2=60),
+  a=[N('XL', 'Reactancia inductiva', 'Ω', '2*pi*f*Lb'), N('I', 'Corriente', 'A', 'V/XL')],
+  b=[N('P', 'Potencia activa', 'W', '0', mag='potact', tol=0.5), N('Q', 'Potencia reactiva', 'var', 'V*I'),
+     SEL('Desfase', ['La corriente se retrasa 90° respecto a la tensión', 'La corriente se adelanta 90° respecto a la tensión', 'Están en fase'])],
+  c=[N('I2', 'Corriente a 60 Hz', 'A', 'V/(2*pi*f2*Lb)')])
+K(L, '2.3', dict(Cf=50e-6, V=230, f=50),
+  a=[N('XC', 'Reactancia capacitiva', 'Ω', '1/(2*pi*f*Cf)'), N('I', 'Corriente', 'A', 'V/XC')],
+  b=[N('Q', 'Potencia reactiva (capacitiva)', 'var', '-V*I', ab=True), N('Im', 'Corriente máxima', 'A', 'I*sqrt(2)'),
+     SEL('Desfase', ['La corriente se adelanta 90° respecto a la tensión', 'La corriente se retrasa 90° respecto a la tensión', 'Están en fase'])],
+  c=[N('I2', 'Corriente a 100 Hz', 'A', '2*I')])
+K(L, '3.1', dict(V=230, f=50, R=40, Lb=0.25, Cf=60e-6),
+  a=[N('XL', 'Reactancia inductiva', 'Ω', '2*pi*f*Lb'), N('XC', 'Reactancia capacitiva', 'Ω', '1/(2*pi*f*Cf)'), N('Z', 'Impedancia', 'Ω', 'sqrt(R**2+(XL-XC)**2)')],
+  b=[N('I', 'Intensidad', 'A', 'V/Z'), N('cf', 'Factor de potencia', '', 'R/Z'), N('VR', 'Tensión en la resistencia', 'V', 'I*R'),
+     N('VL', 'Tensión en la bobina', 'V', 'I*XL'), N('VC', 'Tensión en el condensador', 'V', 'I*XC')],
+  c=[N('P', 'Potencia activa', 'W', 'I**2*R', mag='potact'), N('Q', 'Potencia reactiva', 'var', 'I**2*(XL-XC)'), N('S', 'Potencia aparente', 'VA', 'V*I')])
+K(L, '3.2', dict(Vdc=12, Idc=2, Vac=12, Iac=1.2, f=50),
+  a=[N('R', 'Resistencia', 'Ω', 'Vdc/Idc'), N('Z', 'Impedancia en alterna', 'Ω', 'Vac/Iac')],
+  b=[N('XL', 'Reactancia inductiva', 'Ω', 'sqrt(Z**2-R**2)'), N('Lb', 'Coeficiente de autoinducción', 'mH', 'XL/(2*pi*f)*1000')],
+  c=[N('cf', 'Factor de potencia', '', 'R/Z'), N('P', 'Potencia activa', 'W', 'Iac**2*R', mag='potact')])
+K(L, '3.3', dict(V=100, R=10, Lb=0.1, Cf=25e-6, f=50),
+  a=[N('f0', 'Frecuencia de resonancia', 'Hz', '1/(2*pi*sqrt(Lb*Cf))')],
+  b=[N('I0', 'Corriente en resonancia', 'A', 'V/R'), N('VL', 'Tensión en la bobina en resonancia', 'V', 'I0*2*pi*f0*Lb')],
+  c=[N('Z', 'Impedancia a 50 Hz', 'Ω', 'sqrt(R**2+(2*pi*f*Lb-1/(2*pi*f*Cf))**2)'), N('I', 'Corriente a 50 Hz', 'A', 'V/Z'), SEL('Carácter del circuito a 50 Hz', ['Capacitivo', 'Inductivo', 'Resistivo'])])
+K(L, '4.1', dict(V=230, f=50, R=46, Lb=0.1),
+  a=[N('IR', 'Corriente por la resistencia', 'A', 'V/R'), N('IL', 'Corriente por la bobina', 'A', 'V/(2*pi*f*Lb)'), N('I', 'Corriente total', 'A', 'sqrt(IR**2+IL**2)')],
+  b=[N('Z', 'Impedancia equivalente', 'Ω', 'V/I'), N('cf', 'Factor de potencia', '', 'IR/I')],
+  c=[N('P', 'Potencia activa', 'W', 'V*IR', mag='potact'), N('Q', 'Potencia reactiva', 'var', 'V*IL'), N('S', 'Potencia aparente', 'VA', 'V*I')])
+K(L, '4.2', dict(V=100, R1=8, X1=6, X2=20),
+  a=[N('Z1', 'Módulo de Z₁', 'Ω', 'sqrt(R1**2+X1**2)'), N('a1', 'Ángulo de Z₁', '°', 'degrees(atan(X1/R1))'), N('Z2', 'Módulo de Z₂', 'Ω', 'X2'), N('a2', 'Ángulo de Z₂', '°', '-90')],
+  b=[N('I1', 'Corriente del motor', 'A', 'V/Z1'), N('I2', 'Corriente del condensador', 'A', 'V/Z2'),
+     N('I', 'Corriente total', 'A', 'sqrt((V/Z1*cos(radians(a1)))**2+(V/Z2-V/Z1*sin(radians(a1)))**2)'),
+     N('aI', 'Ángulo de la corriente total', '°', 'degrees(atan((V/Z2-V/Z1*sin(radians(a1)))/(V/Z1*cos(radians(a1)))))')],
+  c=[N('P', 'Potencia activa', 'W', 'V*V/Z1*cos(radians(a1))', mag='potact'), N('Q', 'Potencia reactiva', 'var', 'V*(V/Z1*sin(radians(a1))-V/Z2)'), N('cf', 'Factor de potencia', '', 'cos(radians(aI))')])
+K(L, '4.3', dict(V=230, R1=10, XL=20, R2=20),
+  a=[N('Rt', 'Parte real de Z', 'Ω', 'R1+R2*XL**2/(R2**2+XL**2)'), N('Xt', 'Parte imaginaria de Z', 'Ω', 'R2**2*XL/(R2**2+XL**2)'), N('Z', 'Módulo de Z', 'Ω', 'sqrt(Rt**2+Xt**2)')],
+  b=[N('I', 'Corriente total', 'A', 'V/Z'), N('VR1', 'Tensión en R₁', 'V', 'I*R1'), N('Vp', 'Tensión del paralelo', 'V', 'I*sqrt((Rt-R1)**2+Xt**2)')],
+  c=[N('IL', 'Corriente por la bobina', 'A', 'Vp/XL'), N('IR2', 'Corriente por R₂', 'A', 'Vp/R2'), N('cf', 'Factor de potencia', '', 'Rt/Z')])
+K(L, '5.1', dict(P1=5000, c1=0.8, P2=2000, P3=3000, c3=0.7, V=230),
+  a=[N('Q1', 'Reactiva del motor de 5 kW', 'var', 'P1*sqrt(1-c1**2)/c1'), N('Q3', 'Reactiva del motor de 3 kW', 'var', 'P3*sqrt(1-c3**2)/c3'),
+     N('P', 'Potencia activa total', 'W', 'P1+P2+P3', mag='potact'), N('Q', 'Potencia reactiva total', 'var', 'Q1+Q3')],
+  b=[N('S', 'Potencia aparente', 'VA', 'sqrt(P**2+Q**2)'), N('cf', 'Factor de potencia', '', 'P/S'), N('I', 'Corriente de la línea', 'A', 'S/V')],
+  c=[CHK('Marca las afirmaciones correctas', [('Las corrientes de los receptores están desfasadas y se suman como vectores', 1), ('La corriente total es la suma aritmética de las corrientes', 0),
+     ('Las potencias activas y las reactivas se suman (teorema de Boucherot)', 1), ('Las potencias aparentes se suman', 0)])])
+K(L, '5.2', dict(P=10000, c1=0.7, c2=0.95, V=230, f=50),
+  a=[N('Q1', 'Potencia reactiva', 'var', 'P*sqrt(1-c1**2)/c1'), N('S1', 'Potencia aparente', 'VA', 'P/c1'), N('I1', 'Corriente', 'A', 'S1/V')],
+  b=[N('Qc', 'Reactiva de la batería', 'var', 'P*(sqrt(1-c1**2)/c1-sqrt(1-c2**2)/c2)'), N('C', 'Capacidad de la batería', 'µF', 'Qc/(2*pi*f*V**2)*1e6')],
+  c=[N('I2', 'Corriente después de corregir', 'A', 'P/(V*c2)'), CHK('Ventajas de mejorar el factor de potencia', [('Menos pérdidas por efecto Joule en la línea', 1),
+     ('Cables y transformadores más pequeños', 1), ('Los motores dan más potencia útil', 0), ('No se paga el recargo por energía reactiva', 1)])])
+K(L, '5.3', dict(V=230, I=8, Pw=1500, f=50),
+  a=[N('S', 'Potencia aparente', 'VA', 'V*I'), N('cf', 'Factor de potencia', '', 'Pw/S')],
+  b=[N('Q', 'Potencia reactiva', 'var', 'sqrt(S**2-Pw**2)'), N('phi', 'Ángulo de desfase', '°', 'degrees(acos(cf))')],
+  c=[N('R', 'Resistencia equivalente', 'Ω', 'Pw/I**2'), N('X', 'Reactancia equivalente', 'Ω', 'Q/I**2'), N('Lb', 'Inductancia', 'mH', 'X/(2*pi*f)*1000')])
+K(L, '6.1', dict(VL=400, R=16, X=12),
+  a=[N('Vf', 'Tensión de fase', 'V', 'VL/sqrt(3)'), N('Z', 'Impedancia de fase', 'Ω', 'sqrt(R**2+X**2)')],
+  b=[N('If', 'Corriente de fase', 'A', 'Vf/Z'), N('IL', 'Corriente de línea', 'A', 'If')],
+  c=[N('P', 'Potencia activa', 'W', 'sqrt(3)*VL*IL*R/Z', mag='potact'), N('Q', 'Potencia reactiva', 'var', 'sqrt(3)*VL*IL*X/Z'), N('S', 'Potencia aparente', 'VA', 'sqrt(3)*VL*IL')])
+K(L, '6.2', dict(VL=400, R=16, X=12),
+  a=[N('Vf', 'Tensión de fase', 'V', 'VL'), N('If', 'Corriente de fase', 'A', 'VL/sqrt(R**2+X**2)')],
+  b=[N('IL', 'Corriente de línea', 'A', 'sqrt(3)*If')],
+  c=[N('P', 'Potencia activa', 'W', 'sqrt(3)*VL*IL*R/sqrt(R**2+X**2)', mag='potact'), N('Q', 'Potencia reactiva', 'var', 'sqrt(3)*VL*IL*X/sqrt(R**2+X**2)'), N('S', 'Potencia aparente', 'VA', 'sqrt(3)*VL*IL')])
+K(L, '6.3', dict(VL=400, Pu=7500, eta=0.88, cf=0.85),
+  a=[N('Pab', 'Potencia absorbida', 'W', 'Pu/eta', mag='potact')],
+  b=[N('IL', 'Corriente de línea', 'A', 'Pab/(sqrt(3)*VL*cf)')],
+  c=[N('S', 'Potencia aparente', 'VA', 'Pab/cf'), N('Q', 'Potencia reactiva', 'var', 'sqrt(S**2-Pab**2)')])
+
 # =================================================================== COMPROBACIONES
-FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max)
+FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max, tan=tan, atan=atan)
 NUM = re.compile(r'[−-]?\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|[−-]?\d+(?:,\d+)?')
 def nums(text):
     out = []

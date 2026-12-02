@@ -46,8 +46,8 @@
    "block": "D",
    "icon": "⚡",
    "title": "Corriente alterna",
-   "card": "Circuitos RLC, fasores, impedancia y triángulo de potencias.",
-   "status": "próximamente"
+   "card": "Onda senoidal y osciloscopio, R, L y C, circuitos RLC en serie con fasores y resonancia, paralelo y mixtos, triángulo de potencias, corrección del factor de potencia y trifásica.",
+   "criterio": "4.4"
   },
   {
    "id": "digital-combinacional",

@@ -15,7 +15,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const nice=v=>{if(!isFinite(v))return '—';const a=Math.abs(v);const d=a>=1000?1:a>=100?2:a>=1?3:a>=0.01?4:6;return Number(v).toLocaleString('es-ES',{maximumFractionDigits:d})};
 /* ---------- fórmulas de las claves (generadas por nosotros: sintaxis común a Python y JS) ---------- */
 const FN={sqrt:Math.sqrt,pi:Math.PI,log:Math.log,exp:Math.exp,cos:Math.cos,sin:Math.sin,acos:Math.acos,floor:Math.floor,
- radians:x=>x*Math.PI/180,degrees:x=>x*180/Math.PI,abs:Math.abs,min:Math.min,max:Math.max};
+ radians:x=>x*Math.PI/180,degrees:x=>x*180/Math.PI,abs:Math.abs,min:Math.min,max:Math.max,tan:Math.tan,atan:Math.atan};
 const fcache={};
 function evalF(f,scope){const fn=fcache[f]||(fcache[f]=new Function('S','with(S){return ('+f+')}'));try{const v=fn(Object.assign({},FN,scope));return typeof v==='number'?v:NaN}catch(_){return NaN}}
 /* ---------- orden estable de opciones (el mismo examen se ve igual en cada recarga) ---------- */

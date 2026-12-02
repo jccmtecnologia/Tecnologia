@@ -13,6 +13,7 @@ python3 tools/test_func.py    # portal, simulacro, tests, PDF, sin conexión, un
 python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teoría, retos, simulacro y PDF
 python3 tools/test_automaticos.py  # sistemas automáticos: motor (comparado con sympy), simulaciones, editor, simulacro y PDF
 python3 tools/test_materiales.py   # materiales y ensayos: modelo, simulaciones, simulacro con unidades, PDF y móvil
+python3 tools/test_alterna.py      # corriente alterna: modelo con complejos (comparado con Python), simulaciones, retos, simulacro con unidades, PDF y móvil
 python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
 
@@ -26,6 +27,7 @@ Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos) y,
 | Tecnología e Ingeniería II | Neumática e hidráulica | 6 simulaciones (principios, aire comprimido, cilindros, válvulas, 10 circuitos animados, hidráulica), editor libre de circuitos con 9 retos de montaje y calculadora; 17 apartados, 96 preguntas, 19 retos, simulacro PAU opciones a y b, 21 problemas |
 | Tecnología e Ingeniería II | Sistemas automáticos | 4 simulaciones (lazo abierto y cerrado con horno y depósito, álgebra de bloques, estabilidad y rango de K, reguladores PID), editor de diagramas de bloques con regla de Mason y 8 retos, calculadora; 16 apartados, 72 preguntas, 15 retos, simulacro PAU opciones a y b, 15 problemas |
 | Tecnología e Ingeniería II | Materiales y ensayos | 5 simulaciones (redes BCC y FCC con propiedades, ensayo de tracción con curva σ–ε y descarga, dureza Brinell, Vickers y Rockwell, péndulo de Charpy con transición dúctil-frágil, tratamientos) y calculadora; 17 apartados, 84 preguntas, 18 retos, simulacro PAU del Ejercicio 4 con selector de unidades (4 variantes), 15 problemas |
+| Tecnología e Ingeniería II | Corriente alterna | 6 simulaciones (onda senoidal con osciloscopio, fasor y alternador, y reto de lectura; R, L y C con desfases y reactancia frente a f; RLC serie con fasores, triángulos y resonancia; paralelo y mixtos con complejos o Boucherot; potencias de un taller y batería de condensadores; trifásica en estrella y triángulo, de ampliación) y calculadora con números complejos; 18 apartados, 96 preguntas, 18 retos, simulacro PAU de alterna con selector de unidades (4 variantes), 18 problemas |
 
 ## Licencia
 
@@ -87,6 +89,12 @@ src/
     materiales/                 mismo esquema, más:
       materiales.js             MAT: datos orientativos de 8 materiales, curva σ–ε, huellas de dureza y Charpy
       evau.js                   LAB.quizExtra: Ejercicio 4 competencial con valor + unidad y penalización UCLM
+    alterna/                    mismo esquema, más:
+      alterna.js                CA: números complejos, impedancias, circuitos serie, paralelo y mixtos, potencias (Boucherot),
+                                corrección del factor de potencia y trifásica; formato binómico y polar y lectura de complejos
+      figs.js                   FIG: esquemas, fasores, triángulos y osciloscopio; va en `scripts` porque lo usan las simulaciones
+                                (el build no lo vuelve a cargar con la teoría)
+      evau.js                   LAB.quizExtra: ejercicio de alterna (serie, paralelo, potencias u onda) con valor + unidad
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
   pau_data.js                   bancos de problemas de una asignatura para el simulacro PAU (dibuja las figuras y separa apartados)
   search_index.js               índice del buscador del portal (teoría y problemas)
@@ -123,7 +131,7 @@ Reglas para mantenerlo:
 
 - **Alumnado:** elige opción, resuelve en papel con cuenta atrás y, al entregar, se corrige por apartados (completo, a medias, mal) con la rúbrica y la penalización global por unidades de la UCLM. Las notas quedan en un historial.
 - **En pantalla (autocorrección):** el alumnado escribe sus resultados en «Tus respuestas» y al entregar se corrigen solos. Cada apartado usa el formato que mejor le va: valor y desplegable de unidades, varios valores sin orden (polos), expresión escrita (S/E, ecuación característica, comparada numéricamente), rango de K, un desplegable por elemento (nombrar componentes, emparejar), casillas de afirmaciones o la respuesta completa en un desplegable. Los números admiten un 1 % de error y cualquier unidad válida de la magnitud; una unidad de otra magnitud o vacía cuenta como error de unidades; los resultados encadenados se recalculan con los resultados anteriores del alumno. La corrección rellena la rúbrica y el contador de unidades, que se pueden ajustar.
-- **Claves:** `tools/gen_claves_pau.py` define las respuestas de los 196 apartados de los 69 problemas y genera `src/tei2/pau_claves.json`. Comprueba que cada resultado numérico coincide con la solución publicada del banco y que ningún apartado se queda sin clave; `tools/test_all.sh` lo ejecuta antes de las pruebas. Al añadir un problema a un banco hay que escribir su clave: si falta, el generador avisa y las pruebas no pasan.
+- **Claves:** `tools/gen_claves_pau.py` define las respuestas de los 250 apartados de los 87 problemas y genera `src/tei2/pau_claves.json`. Comprueba que cada resultado numérico coincide con la solución publicada del banco y que ningún apartado se queda sin clave; `tools/test_all.sh` lo ejecuta antes de las pruebas. Al añadir un problema a un banco hay que escribir su clave: si falta, el generador avisa y las pruebas no pasan.
 - **Profesorado:** examen con portada de instrucciones, hasta 4 versiones, solucionario con rúbrica y figuras en blanco para ahorrar tinta; y hojas de problemas de cualquier laboratorio, con las soluciones al final, debajo de cada problema o sin ellas.
 - **Código del examen** (p. ej. `K7P2-QX9A`): guarda qué problema va en cada hueco y lleva una letra de control. El mismo código abre el mismo examen en el simulacro: el profesorado reparte el examen impreso y el alumnado lo corrige en su móvil. Para que los códigos antiguos sigan valiendo, **los problemas nuevos se añaden al final** de cada banco y de cada lista de `pau`.
 
