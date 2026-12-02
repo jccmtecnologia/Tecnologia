@@ -39,5 +39,12 @@ for (const item of subj.labs) {
   const groups = B.groups.map(g => ({k: g.k, n: g.n, d: g.d, p: g.p.map(x => parse(item.id, g, x)).filter(Boolean)}));
   out.labs[item.id] = {id: item.id, title: meta.title || meta.short, short: meta.short, icon: meta.icon, block: meta.block, groups};
 }
+/* claves del modo en pantalla (tools/gen_claves_pau.py → src/<asignatura>/pau_claves.json) */
+const KF = path.join(sdir, 'pau_claves.json');
+if (!process.argv.includes('--sin-claves') && fs.existsSync(KF)) {
+  const C = JSON.parse(fs.readFileSync(KF, 'utf8')); out.units = C.units; out.wrong = C.wrong; let n = 0;
+  for (const [lab, L] of Object.entries(out.labs)) for (const g of L.groups) for (const p of g.p) { const k = (C.keys[lab] || {})[p.id]; if (k) { p.k = k; n++; } }
+  out.keyed = n;
+}
 if (errs.length) { console.error('pau_data.js:\n' + errs.join('\n')); process.exit(1); }
 process.stdout.write(JSON.stringify(out));

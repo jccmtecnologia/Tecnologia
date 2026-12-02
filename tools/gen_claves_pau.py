@@ -1,0 +1,488 @@
+"""Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
+
+Cada apartado de los 69 problemas de los bancos lleva uno o varios campos:
+  N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
+         encadenados (se recalcula con los resultados anteriores del alumno)
+  SET    varios valores sin orden (p. ej. dos polos reales)
+  SEL    desplegable con la respuesta completa (o sí/no)
+  CHK    casillas de afirmaciones verdaderas y falsas
+  NAME   un desplegable por elemento (nombrar componentes, emparejar)
+  EXPR   expresión (función de transferencia), comparada numéricamente en varios puntos
+  EQ     ecuación característica (igual salvo un factor constante)
+  RANGE  intervalo de K (un extremo vacío = sin límite)
+Comprobaciones: la fórmula se evalúa aquí y cada resultado numérico tiene que aparecer en la solución publicada del banco
+(tools/pau_data.js), y cada apartado del banco tiene su clave. Las fórmulas usan una sintaxis válida en Python y en JS."""
+import json, math, os, re, subprocess, sys
+from math import sqrt, pi, log, exp, cos, sin, acos, floor, radians, degrees
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'src', 'tei2', 'pau_claves.json')
+
+# ---------------- unidades: [etiqueta, factor a la unidad de referencia(, desplazamiento)] ----------------
+UNITS = {
+ 'adim': [['sin unidad', 1], ['%', 0.01]],
+ 'energia': [['J', 1], ['kJ', 1e3], ['MJ', 1e6], ['Wh', 3600], ['kWh', 3.6e6], ['cal', 4.184], ['kcal', 4184]],
+ 'potencia': [['W', 1], ['kW', 1e3], ['MW', 1e6], ['CV', 735.5]],
+ 'temp': [['K', 1, 0], ['°C', 1, 273.15]],
+ 'presion': [['Pa', 1], ['kPa', 1e3], ['bar', 1e5], ['MPa', 1e6], ['atm', 101325], ['N/m²', 1], ['N/cm²', 1e4]],
+ 'fuerza': [['N', 1], ['kN', 1e3], ['daN', 10], ['kp', 9.81]],
+ 'long': [['nm', 1e-9], ['µm', 1e-6], ['mm', 1e-3], ['cm', 1e-2], ['m', 1]],
+ 'vol': [['cm³', 1e-6], ['mL', 1e-6], ['L', 1e-3], ['dm³', 1e-3], ['m³', 1]],
+ 'caudal': [['L/min', 1e-3 / 60], ['L/s', 1e-3], ['m³/s', 1], ['m³/h', 1 / 3600], ['cm³/min', 1e-6 / 60], ['cm³/s', 1e-6]],
+ 'vel': [['m/s', 1], ['cm/s', 0.01], ['mm/s', 0.001], ['km/h', 1 / 3.6]],
+ 'tiempo': [['s', 1], ['min', 60], ['h', 3600]],
+ 'par': [['N·m', 1], ['kN·m', 1e3]],
+ 'velang': [['rad/s', 1], ['rpm', 2 * pi / 60]],
+ 'masa': [['g', 1e-3], ['kg', 1], ['t', 1e3]],
+ 'caudalm': [['kg/h', 1], ['kg/s', 3600], ['g/h', 1e-3]],
+ 'dens': [['g/cm³', 1], ['kg/m³', 1e-3], ['kg/dm³', 1], ['kg/L', 1]],
+ 'consesp': [['g/kWh', 1], ['kg/kWh', 1e3]],
+ 'tension': [['MPa', 1], ['N/mm²', 1], ['GPa', 1e3], ['Pa', 1e-6], ['kp/mm²', 9.81]],
+ 'dureza': [['kp/mm²', 1], ['N/mm²', 1 / 9.81], ['MPa', 1 / 9.81], ['sin unidad (HB, HV)', 1]],
+ 'resil': [['J/cm²', 1], ['J/mm²', 100], ['kJ/m²', 0.1], ['J/m²', 1e-4]],
+ 'angulo': [['°', 1], ['rad', 180 / pi]],
+ 'dinero': [['€', 1], ['céntimos', 0.01]],
+ 'cons100': [['L/100 km', 1], ['L/km', 100]],
+}
+# unidades de otra magnitud que se ofrecen como distractores (cuentan como error de unidades)
+WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J', 'kJ', 'kWh'], 'temp': ['J', 'Pa'],
+ 'presion': ['N', 'J'], 'fuerza': ['Pa', 'kg', 'N·m'], 'long': ['m²', 'cm²'], 'vol': ['cm²', 'L/min'], 'caudal': ['L', 'm³'],
+ 'vel': ['m', 'm/s²'], 'tiempo': ['Hz', 'm'], 'par': ['N', 'J'], 'velang': ['Hz', 'm/s'], 'masa': ['N', 'kp'],
+ 'caudalm': ['kg', 'L/h'], 'dens': ['kg', 'g'], 'consesp': ['g', 'kWh'], 'tension': ['N', 'N·m'], 'dureza': ['kp', 'N', 'mm²'],
+ 'resil': ['J', 'N/mm²'], 'angulo': ['rad/s'], 'dinero': ['kWh'], 'cons100': ['L', 'km']}
+DEFAULT_MAG = {}
+for m_, us in UNITS.items():
+    for u in us: DEFAULT_MAG.setdefault(u[0], m_)
+DEFAULT_MAG.update({'MPa': 'tension', 'GPa': 'tension', 'kp/mm²': 'dureza', 'Pa': 'presion', '%': 'adim'})
+
+# ---------------- tipos de campo ----------------
+def N(n, l, u, f, mag=None, tol=None, ab=False):
+    """u = '' → número sin unidad (sin desplegable). tol: tolerancia absoluta en la unidad u (por defecto, 1 % relativo).
+    ab: se compara el valor absoluto (parte imaginaria ±)."""
+    if u and (mag or DEFAULT_MAG.get(u)) is None: raise ValueError('unidad desconocida ' + u)
+    d = {'t': 'num', 'n': n, 'l': l, 'u': u, 'f': f}
+    if u: d['m'] = mag or DEFAULT_MAG[u]
+    if tol is not None: d['tol'] = tol
+    if ab: d['ab'] = 1
+    return d
+def SET(l, vals, tol=0.02): return {'t': 'set', 'l': l, 'a': vals, 'tol': tol}
+def SEL(l, o, a=0): return {'t': 'sel', 'l': l, 'o': o, 'a': a}
+def CHK(l, it): return {'t': 'chk', 'l': l, 'o': [[t, bool(v)] for t, v in it]}
+def NAME(l, it, cat): return {'t': 'name', 'l': l, 'it': it, 'o': cat}
+def EXPR(n, l, a, v, at=None): return {'t': 'expr', 'n': n, 'l': l, 'a': a, 'v': v}
+def EQ(l, a, v): return {'t': 'eq', 'l': l, 'a': a, 'v': v}
+def RANGE(l, lo, hi, v='K'): return {'t': 'range', 'l': l, 'lo': lo, 'hi': hi, 'v': v}
+def EV(n, l, expr_name, at):
+    """valor numérico de una expresión anterior (S/E con valores dados); encadenado: se evalúa la expresión del alumno"""
+    return {'t': 'num', 'n': n, 'l': l, 'u': '', 'ev': expr_name, 'at': at}
+
+KEYS = {}
+def K(lab, id_, datos=None, **parts):
+    KEYS.setdefault(lab, {})[id_] = {'d': datos or {}, 'p': parts}
+
+YES_NO = ['Sí', 'No']
+# =================================================================== MÁQUINAS TÉRMICAS
+L = 'maquinas-termicas'
+K(L, '1.1', dict(Qc=50, Qf=32, f=5),
+  a=[N('W', 'Trabajo por ciclo', 'kJ', 'Qc-Qf'), N('eta', 'Rendimiento', 'sin unidad', 'W/Qc')],
+  b=[N('P', 'Potencia útil', 'kW', 'W*f')],
+  c=[N('Q10', 'Calor cedido en 10 minutos', 'MJ', 'Qf*f*600/1000')])
+K(L, '1.2', dict(Pu=40, eta=0.25, PCI=42),
+  a=[N('Pc', 'Potencia aportada por el combustible', 'kW', 'Pu/eta')],
+  b=[N('Qf', 'Calor cedido en una hora', 'MJ', '(Pc-Pu)*3600/1000')],
+  c=[N('m', 'Combustible consumido por hora', 'kg/h', 'Pc*3600/1000/PCI'), N('b', 'Consumo específico', 'g/kWh', 'm*1000/Pu')])
+K(L, '1.3', dict(Tc=300, Tf=30, Qc=600, W=350),
+  a=[N('etaC', 'Rendimiento máximo (Carnot)', 'sin unidad', '1-(Tf+273)/(Tc+273)')],
+  b=[N('etai', 'Rendimiento que declara el inventor', 'sin unidad', 'W/Qc')],
+  c=[SEL('¿Es posible?', ['No: su rendimiento supera el de Carnot y violaría el segundo principio', 'Sí: su rendimiento es menor que el de Carnot',
+                         'Sí: basta con que el trabajo sea menor que el calor absorbido', 'No: un motor nunca puede ceder calor al foco frío']),
+     N('Wmax', 'Trabajo máximo por ciclo', 'kJ', 'etaC*Qc')])
+K(L, '2.1', dict(n=2, R=8.314, p=2e5, V1=0.010, V2=0.025),
+  a=[N('T1', 'Temperatura inicial', 'K', 'p*V1/(n*R)'), N('T2', 'Temperatura final', 'K', 'p*V2/(n*R)')],
+  b=[N('W', 'Trabajo realizado por el gas', 'J', 'p*(V2-V1)')],
+  c=[N('dU', 'Variación de energía interna', 'J', 'n*1.5*R*(T2-T1)'), N('Q', 'Calor absorbido', 'J', 'dU+W')])
+K(L, '2.2', dict(p1=3e5, p2=1e5, Va=2e-3, Vb=6e-3, Qa=2400),
+  a=[SEL('Sentido del ciclo (el dibujo no se corrige aquí)', ['Horario', 'Antihorario']), N('W12', 'Trabajo en la isóbara 1→2', 'J', 'p1*(Vb-Va)'),
+     N('W34', 'Trabajo en la isóbara 3→4', 'J', 'p2*(Va-Vb)')],
+  b=[N('Wn', 'Trabajo neto', 'J', 'W12+W34')],
+  c=[N('eta', 'Rendimiento', 'sin unidad', 'Wn/Qa'), N('Qc', 'Calor cedido', 'J', 'Qa-Wn'), SEL('Funciona como', ['Motor', 'Máquina frigorífica'])])
+K(L, '2.3', dict(n=0.5, R=8.314, T=400, V1=0.005, V2=0.010, g=1.4),
+  a=[N('p1', 'Presión inicial', 'bar', 'n*R*T/V1/1e5')],
+  b=[N('Wi', 'Trabajo en la isoterma', 'J', 'n*R*T*log(V2/V1)'), N('Qi', 'Calor en la isoterma', 'J', 'Wi')],
+  c=[N('T2', 'Temperatura final', 'K', 'T*(V1/V2)**(g-1)'), N('Wa', 'Trabajo en la adiabática', 'J', 'n*2.5*R*(T-T2)')])
+K(L, '3.1', dict(Tc=400, Tf=40, Qc=900),
+  a=[N('eta', 'Rendimiento', 'sin unidad', '1-(Tf+273)/(Tc+273)')],
+  b=[N('W', 'Trabajo por ciclo', 'kJ', 'eta*Qc')],
+  c=[N('Qf', 'Calor cedido al foco frío', 'kJ', 'Qc-W')])
+K(L, '3.2', dict(Tc=480, Tf=35, fr=0.55, Pu=12),
+  a=[N('etaC', 'Rendimiento de Carnot', 'sin unidad', '1-(Tf+273)/(Tc+273)')],
+  b=[N('eta', 'Rendimiento real', 'sin unidad', 'fr*etaC')],
+  c=[N('Pc', 'Potencia térmica absorbida', 'MW', 'Pu/eta'), N('Pf', 'Potencia térmica cedida', 'MW', 'Pc-Pu')])
+K(L, '3.3', dict(eta=0.4, Qf=1200, tf=27),
+  a=[N('Tf', 'Temperatura del foco frío', 'K', 'tf+273')],
+  b=[N('Tc', 'Temperatura del foco caliente', 'K', 'Tf/(1-eta)'), N('tc', 'Temperatura del foco caliente en °C', '°C', 'Tc-273')],
+  c=[N('Qc', 'Calor absorbido', 'J', 'Qf/(1-eta)'), N('W', 'Trabajo producido', 'J', 'Qc-Qf')])
+K(L, '4.1', dict(COP=3.2, P=400, tf=-20, tc=25, h=2),
+  a=[N('Qf', 'Energía extraída del interior', 'MJ', 'COP*P*h*3600/1e6')],
+  b=[N('Qc', 'Energía cedida al ambiente', 'MJ', 'Qf+P*h*3600/1e6')],
+  c=[N('COPC', 'COP máximo teórico', 'sin unidad', '(tf+273)/(tc-tf)'), N('Pmin', 'Potencia eléctrica mínima', 'W', 'COP*P/COPC')])
+K(L, '4.2', dict(COP=4, Qc=8, h=8, pr=0.18),
+  a=[N('W', 'Potencia eléctrica consumida', 'kW', 'Qc/COP')],
+  b=[N('Qf', 'Potencia térmica tomada del exterior', 'kW', 'Qc-W')],
+  c=[N('cb', 'Coste diario de la bomba', '€', 'W*h*pr'), N('cr', 'Coste diario de la resistencia', '€', 'Qc*h*pr')])
+K(L, '4.3', dict(tf=5, tc=25, W=1.2, fr=0.3),
+  a=[N('COP', 'COP de la bomba ideal', 'sin unidad', '(tc+273)/(tc-tf)')],
+  b=[N('Qc', 'Potencia calorífica entregada', 'kW', 'COP*W'), N('Qf', 'Potencia tomada del exterior', 'kW', 'Qc-W')],
+  c=[N('Qr', 'Potencia calorífica de la bomba real', 'kW', 'fr*COP*W')])
+K(L, '5.1', dict(D=8.8, L=8.2, r=11, n=6000),
+  a=[N('Vd', 'Cilindrada', 'cm³', 'pi*D**2*L/4')],
+  b=[N('Vc', 'Volumen de la cámara de combustión', 'cm³', 'Vd/(r-1)')],
+  c=[N('f', 'Carreras de expansión por segundo', '', 'n/120'), N('Vm', 'Volumen de mezcla desplazado por minuto', 'L/min', 'Vd*n/2/1000')])
+K(L, '5.2', dict(D=7.6, L=8.2, r=10.5, P=85000, n=5500, z=4),
+  a=[N('Vd', 'Cilindrada unitaria', 'cm³', 'pi*D**2*L/4'), N('Vt', 'Cilindrada total', 'cm³', 'z*Vd')],
+  b=[N('Vc', 'Volumen de la cámara de cada cilindro', 'cm³', 'Vd/(r-1)')],
+  c=[N('w', 'Velocidad angular', 'rad/s', '2*pi*n/60'), N('M', 'Par motor', 'N·m', 'P/w')])
+K(L, '5.3', dict(M1=280, n1=1800, P2=70000, n2=3800),
+  a=[N('P1', 'Potencia con el par máximo', 'kW', 'M1*2*pi*n1/60/1000')],
+  b=[N('M2', 'Par con la potencia máxima', 'N·m', 'P2/(2*pi*n2/60)')],
+  c=[N('cv', 'Potencia máxima', 'CV', 'P2/735.5'), N('Ek', 'Energía útil en 15 minutos', 'kWh', 'P2/1000*0.25'), N('Em', 'Energía útil en 15 minutos, en MJ', 'MJ', 'Ek*3.6')])
+K(L, '6.1', dict(Vh=28, rho=0.75, PCI=44, Pu=90),
+  a=[N('m', 'Caudal másico de combustible', 'kg/h', 'Vh*rho')],
+  b=[N('Pc', 'Potencia suministrada por el combustible', 'kW', 'm*PCI*1000/3600')],
+  c=[N('eta', 'Rendimiento', 'sin unidad', 'Pu/Pc'), N('b', 'Consumo específico', 'g/kWh', 'm*1000/Pu')])
+K(L, '6.2', dict(Pi=80, r1=0.12, r2=0.06, n=3000),
+  a=[N('Pp', 'Potencia total perdida', 'kW', '(r1+r2)*Pi')],
+  b=[N('Pe', 'Potencia efectiva', 'kW', 'Pi-Pp'), N('etam', 'Rendimiento mecánico', 'sin unidad', 'Pe/Pi')],
+  c=[N('M', 'Par motor efectivo', 'N·m', 'Pe*1000/(2*pi*n/60)')])
+K(L, '6.3', dict(P=18, t=2, eta=0.3, PCI=42, rho=0.84, km=180),
+  a=[N('Ek', 'Energía útil', 'kWh', 'P*t'), N('Em', 'Energía útil en MJ', 'MJ', 'Ek*3.6')],
+  b=[N('Es', 'Energía suministrada por el combustible', 'MJ', 'Em/eta'), N('m', 'Masa de combustible', 'kg', 'Es/PCI')],
+  c=[N('V', 'Volumen de gasóleo', 'L', 'm/rho'), N('c', 'Consumo', 'L/100 km', 'V/km*100')])
+
+# =================================================================== NEUMÁTICA E HIDRÁULICA
+L = 'neumatica'
+K(L, '1.1', dict(m=1200, g=9.81, D2=25, D1=2.5, x1=6, h=15),
+  a=[N('p', 'Presión del aceite', 'bar', 'm*g/(pi*(D2/100)**2/4)/1e5')],
+  b=[N('F1', 'Fuerza sobre el émbolo de la bomba', 'N', 'm*g*(D1/D2)**2')],
+  c=[N('n', 'Número de emboladas', '', 'h/(x1*(D1/D2)**2)', tol=0.5)])
+K(L, '1.2', dict(V=300, p=8, Qc=200, Qu=120, p2=6),
+  a=[N('Vcn', 'Aire libre en el depósito lleno', 'L', 'V*(p+1)')],
+  b=[N('t', 'Tiempo de llenado', 'min', '(Vcn-V)/Qc')],
+  c=[N('t2', 'Tiempo hasta 6 bar', 'min', 'V*(p-p2)/Qu')])
+K(L, '1.3', dict(V=10, p=200, c=1.5, pmin=10, p6=6),
+  a=[N('Vcn', 'Aire libre en la botella', 'L', 'V*(p+1)')],
+  b=[N('n', 'Ciclos completos', '', 'floor((Vcn-V*(pmin+1))/c)', tol=0.5)],
+  c=[N('V6', 'Volumen a 6 bar', 'L', 'Vcn/(p6+1)')])
+K(L, '2.1', dict(Qc=400, V=500, pon=6, poff=8, Qu=150),
+  a=[N('dV', 'Aire útil entre parada y arranque', 'L', 'V*(poff-pon)')],
+  b=[N('ton', 'Tiempo en marcha', 'min', 'dV/(Qc-Qu)'), N('toff', 'Tiempo parado', 'min', 'dV/Qu')],
+  c=[N('pt', 'Porcentaje del tiempo en marcha', '%', '100*ton/(ton+toff)'), N('arr', 'Arranques por hora', '', '60/(ton+toff)', tol=0.06)])
+K(L, '2.2', dict(Qc=500, Qu=250, nmax=10, dp=2),
+  a=[N('T', 'Duración mínima del ciclo', 'min', '60/nmax')],
+  b=[N('Vmin', 'Volumen mínimo del depósito', 'L', 'T*Qu*(Qc-Qu)/Qc/dp')],
+  c=[SEL('Depósito comercial elegido', ['100 L', '150 L', '200 L', '270 L', '300 L', '500 L', '750 L', '1000 L'], 5),
+     N('arr', 'Arranques por hora', '', '60/(500*dp*Qc/(Qu*(Qc-Qu)))')])
+K(L, '2.3', dict(D1=4, L1=10, n1=20, D2=6.3, d2=2, L2=25, n2=8, p=6, fug=0.2, Qcomp=300, Pm=2.2, h=8),
+  a=[N('Qcil', 'Consumo de los cilindros', 'L/min', '(2*pi*D1**2/4*L1*(p+1)*n1+(pi*D2**2/4+pi*(D2**2-d2**2)/4)*L2*(p+1)*n2)/1000')],
+  b=[N('Qu', 'Consumo total con fugas', 'L/min', 'Qcil*(1+fug)'), N('pt', 'Tiempo de trabajo del compresor', '%', '100*Qu/Qcomp')],
+  c=[N('E', 'Energía diaria del compresor', 'kWh', 'Pm*h*Qu/Qcomp'), N('Ef', 'Energía perdida por las fugas', 'kWh', 'Pm*h*(Qu-Qcil)/Qcomp')])
+K(L, '3.1', dict(L=20, p=6, V=1.1, n=15, r1=0.06, r2=0.10),
+  a=[N('Q', 'Consumo a 15 ciclos/min', 'L/min', 'V*n')],
+  b=[N('D', 'Diámetro del cilindro', 'mm', 'sqrt(4*(V*1000/(L*(p+1)))/pi)*10')],
+  c=[N('Fef', 'Fuerza efectiva de avance', 'N', 'p*1e5*pi*(D/1000)**2/4*(1-r1-r2)')])
+K(L, '3.2', dict(D=8, dv=2.5, L=40, p=7, r=0.08, n=6),
+  a=[N('Fa', 'Fuerza efectiva de avance', 'N', 'p*1e5*pi*D**2/4*1e-4*(1-r)')],
+  b=[N('Fr', 'Fuerza efectiva de retroceso', 'N', 'p*1e5*pi*(D**2-dv**2)/4*1e-4*(1-r)')],
+  c=[N('Q', 'Consumo de aire', 'L/min', '(pi*D**2/4+pi*(D**2-dv**2)/4)*L*(p+1)*n/1000')])
+K(L, '3.3', dict(F=2500, p=6, r=0.10, dv=25),
+  a=[N('Dmin', 'Diámetro mínimo del émbolo', 'mm', 'sqrt(4*F/(p*1e5*(1-r))/pi)*1000')],
+  b=[SEL('Diámetro normalizado', ['63 mm', '76,8 mm', '80 mm', '100 mm'], 2), N('Fa', 'Fuerza efectiva de avance', 'N', 'p*1e5*pi*0.08**2/4*(1-r)')],
+  c=[N('Fr', 'Fuerza efectiva de retroceso', 'N', 'p*1e5*pi*(0.08**2-(dv/1000)**2)/4*(1-r)'), SEL('¿Llega a 2500 N?', ['No', 'Sí'])])
+CN = ['Cilindro de simple efecto con retorno por muelle', 'Cilindro de doble efecto', 'Válvula 3/2 NC, pulsador y retorno por muelle',
+      'Válvula 3/2 NA, pulsador y retorno por muelle', 'Válvula 3/2 NC, rodillo (final de carrera) y retorno por muelle',
+      'Válvula 3/2 NC, palanca y retorno por muelle', 'Válvula 5/2 biestable, pilotada en los dos lados', 'Válvula 5/2, palanca y retorno por muelle',
+      'Válvula 5/2 monoestable, pilotaje neumático y retorno por muelle', 'Válvula 5/3 de centro cerrado, palanca y centrada por muelles',
+      'Válvula selectora (función O)', 'Válvula de simultaneidad (función Y)', 'Válvula estranguladora unidireccional']
+c1, c2, p32, rod, pal, b52, p52, v53, sel_, sim = CN[0], CN[1], CN[2], CN[4], CN[5], CN[6], CN[7], CN[9], CN[10], CN[11]
+NM = 'Nombra cada elemento con su accionamiento'
+EXP = 'Marca las afirmaciones correctas'
+K(L, '4.1', a=[NAME(NM, [['1.0', c2], ['1.1', b52], ['1.2', p32], ['1.3', p32]], CN)],
+  b=[CHK(EXP, [('En reposo la cámara delantera tiene presión y el cilindro está dentro', 1), ('Al pulsar 1.2 se pilota la entrada 14 de 1.1 y el cilindro avanza', 1),
+               ('Al soltar 1.2 el cilindro retrocede solo', 0), ('La válvula 1.1 es biestable: conserva su posición sin señal', 1),
+               ('Al pulsar 1.3 se pilota la entrada 12 y el cilindro retrocede', 1), ('Los pulsadores alimentan directamente las cámaras del cilindro', 0),
+               ('Si se pulsan 1.2 y 1.3 a la vez, el cilindro retrocede', 0)])])
+K(L, '4.2', a=[NAME(NM, [['1.0', c1], ['1.2', p32], ['1.4', p32], ['1.6', sel_]], CN)],
+  b=[CHK(EXP, [('Pulsando 1.2 o 1.4 el cilindro avanza', 1), ('Hay que pulsar 1.2 y 1.4 a la vez para que avance', 0),
+               ('Al soltar, el muelle hace retroceder el cilindro', 1), ('La selectora 1.6 evita que el aire de una válvula escape por la vía 3 de la otra', 1),
+               ('La válvula 1.6 es de simultaneidad (función Y)', 0), ('En reposo el cilindro está fuera', 0)])])
+K(L, '4.3', a=[NAME(NM, [['1.0', c2], ['1.1', p52]], CN)],
+  b=[CHK(EXP, [('En reposo la cámara delantera recibe aire y el cilindro está dentro', 1), ('Al accionar la palanca el cilindro avanza', 1),
+               ('Al soltar la palanca el cilindro se queda fuera', 0), ('Es un mando directo: la válvula gobierna el cilindro', 1),
+               ('Para que se quede fuera hay que usar una válvula biestable (palanca con enclavamiento o accionada en los dos lados)', 1),
+               ('Para que se quede fuera basta con añadir una estranguladora', 0)])])
+K(L, '5.1', a=[NAME(NM, [['1.0', c2], ['1.1', b52], ['1.2', p32], ['a1', rod]], CN)],
+  b=[CHK(EXP, [('Al pulsar 1.2 el cilindro avanza (A+)', 1), ('Al llegar al final, a1 pilota la entrada 12 y el cilindro retrocede solo', 1),
+               ('El cilindro retrocede al soltar 1.2', 0), ('Si se mantiene pulsado 1.2, el cilindro se queda fuera hasta que se suelta', 1),
+               ('Si se mantiene pulsado 1.2, el cilindro hace ciclos continuos', 0), ('a1 es un final de carrera accionado por rodillo', 1)])])
+K(L, '5.2', a=[NAME(NM, [['1.0', c2], ['1.1', b52], ['1.2', pal], ['1.8', sim], ['a0', rod], ['a1', rod]], CN)],
+  b=[CHK(EXP, [('Con la marcha puesta, el cilindro hace ciclos A+ A− continuos', 1), ('La válvula 1.8 solo deja empezar un ciclo con la marcha puesta y el cilindro dentro (a0)', 1),
+               ('La válvula 1.8 es una selectora (función O)', 0), ('Al quitar la marcha, el cilindro se para donde esté', 0),
+               ('Al quitar la marcha, el cilindro termina el ciclo y se para dentro', 1), ('a1 pilota la entrada 12 y hace retroceder el cilindro', 1)])])
+K(L, '5.3', a=[NAME(NM, [['1.0', c2], ['1.1', v53]], CN)],
+  b=[CHK(EXP, [('Sin accionar, los muelles centran la válvula y el cilindro queda quieto', 1), ('Si se suelta la palanca a mitad de carrera, el cilindro se para donde está', 1),
+               ('Accionando hacia el lado 12 el cilindro avanza', 0), ('Con carga variable la parada es precisa porque el aire no se comprime', 0),
+               ('Con carga variable la parada no es precisa porque el aire es compresible', 1), ('Para posicionar con precisión se usa la hidráulica', 1)])])
+K(L, '6.1', dict(D=0.1, pt=120, F1=60000),
+  a=[N('p', 'Presión del manómetro', 'bar', 'F1/(pi*D**2/4)/1e5')],
+  b=[N('Fmax', 'Fuerza máxima', 'kN', 'pt*1e5*pi*D**2/4/1000')],
+  c=[SEL('¿Qué ocurre con 100 kN?', ['La presión sube hasta 120 bar, la limitadora abre y devuelve el caudal al tanque: el cilindro se para y el circuito queda protegido',
+                                     'La bomba sube la presión hasta vencer los 100 kN', 'La limitadora se cierra y el cilindro avanza más despacio',
+                                     'El cilindro aplasta la pieza porque la presión la da la bomba'])])
+K(L, '6.2', dict(D=0.08, dv=0.045, L=0.6, Q=18),
+  a=[N('va', 'Velocidad de avance', 'cm/s', 'Q/60000/(pi*D**2/4)*100'), N('vr', 'Velocidad de retroceso', 'cm/s', 'Q/60000/(pi*(D**2-dv**2)/4)*100')],
+  b=[N('t', 'Duración del ciclo completo', 's', 'L*100/va+L*100/vr')],
+  c=[N('Q2', 'Caudal para avanzar a 10 cm/s', 'L/min', '0.1*pi*D**2/4*60000')])
+K(L, '6.3', dict(Q=25, p=90, eta=0.8, pl=140),
+  a=[N('P', 'Potencia hidráulica al avanzar', 'W', 'p*1e5*Q/60000')],
+  b=[N('Pm', 'Potencia del motor eléctrico', 'W', 'P/eta')],
+  c=[N('Pc', 'Potencia perdida en calor', 'W', 'pl*1e5*Q/60000'),
+     SEL('¿Cómo se evita?', ['Con una distribuidora de centro en tándem o abierto, parando la bomba o con una bomba de caudal variable',
+                             'Tarando la limitadora a más presión', 'Con una distribuidora de centro cerrado más grande', 'Aumentando el caudal de la bomba'])])
+K(L, '7.1', dict(L=30, p=7, V=2.4, n=10, r=0.15),
+  a=[N('Q', 'Consumo a 10 ciclos/min', 'L/min', 'V*n')],
+  b=[N('D', 'Diámetro del cilindro', 'mm', 'sqrt(4*(V*1000/(L*(p+1)))/pi)*10')],
+  c=[N('Fef', 'Fuerza efectiva de avance', 'N', 'p*1e5*pi*(D/1000)**2/4*(1-r)')])
+K(L, '7.2', dict(m=3000, g=9.81, D=0.1, Q=30, eta=0.85),
+  a=[N('p', 'Presión necesaria', 'bar', 'm*g/(pi*D**2/4)/1e5')],
+  b=[N('v', 'Velocidad de subida', 'cm/s', 'Q/60000/(pi*D**2/4)*100')],
+  c=[N('P', 'Potencia hidráulica', 'W', 'p*1e5*Q/60000'), N('Pm', 'Potencia del motor', 'W', 'P/eta')])
+K(L, '7.3', dict(D=5, dd=2, L=20, n=10, p=6, D2=3.2, L2=5, n2=30, mar=0.25),
+  a=[N('Q1', 'Consumo de un cilindro de doble efecto', 'L/min', '(pi*D**2/4+pi*(D**2-dd**2)/4)*L*(p+1)*n/1000')],
+  b=[N('Qt', 'Consumo total de la máquina', 'L/min', '3*Q1+2*pi*D2**2/4*L2*(p+1)*n2/1000')],
+  c=[N('Qc', 'Caudal mínimo del compresor', 'L/min', '(1+mar)*Qt')])
+
+# =================================================================== SISTEMAS AUTOMÁTICOS
+L = 'automaticos'
+K(L, '1.1', a=[NAME('Componente real de cada elemento (el dibujo no se corrige aquí)',
+                    [['Comparador y regulador', 'El termostato todo-nada'], ['Actuador', 'El relé y la resistencia'], ['Proceso', 'El horno'],
+                     ['Sensor', 'El termopar'], ['Perturbación', 'Abrir la puerta o el ambiente']],
+                    ['El termostato todo-nada', 'El relé y la resistencia', 'El horno', 'El termopar', 'Abrir la puerta o el ambiente', 'La temperatura de 200 °C'])],
+  b=[N('ton', 'Se enciende a', '°C', '200-4'), N('toff', 'Se apaga a', '°C', '200+4')],
+  c=[CHK(EXP, [('Al abrir la puerta la temperatura baja y el termopar lo detecta', 1), ('El termostato mantiene la resistencia encendida más tiempo hasta recuperar la referencia', 1),
+               ('En lazo abierto con temporizador la temperatura se queda baja: la perturbación no se corrige', 1),
+               ('En lazo abierto el temporizador alarga el encendido al abrir la puerta', 0), ('El lazo cerrado no puede corregir perturbaciones', 0)])])
+K(L, '1.2', a=[SEL('Versión A (programador)', ['Lazo abierto', 'Lazo cerrado'], 0), SEL('Versión B (sensor de humedad)', ['Lazo abierto', 'Lazo cerrado'], 1)],
+  b=[NAME('Elementos de la versión B', [['Referencia', 'La humedad deseada'], ['Comparador y regulador', 'El controlador de riego'], ['Actuador', 'La electroválvula'],
+                                        ['Proceso', 'El suelo del jardín'], ['Sensor', 'La sonda de humedad'], ['Perturbación', 'La lluvia, el calor o el viento']],
+          ['La humedad deseada', 'El controlador de riego', 'La electroválvula', 'El suelo del jardín', 'La sonda de humedad', 'La lluvia, el calor o el viento', 'El programador horario'])],
+  c=[SEL('Una ventaja de B', ['No riega si ha llovido y riega más si hace calor: ahorra agua', 'Es más barata', 'No necesita mantenimiento', 'Riega siempre a la misma hora']),
+     SEL('Un inconveniente de B', ['Es más cara y hay que mantener el sensor', 'Gasta más agua', 'No se adapta al tiempo', 'Riega aunque haya llovido'])])
+K(L, '1.3', dict(Tref=180, Ta=20),
+  a=[N('e', 'Error permanente (°C)', '', '(Tref-Ta)/(1+4)'), N('T', 'Temperatura final', '°C', 'Tref-e')],
+  b=[N('Kp', 'Kp necesaria', '', '(Tref-Ta)/5-1')],
+  c=[SEL('Acción que anula el error', ['Integral (regulador PI): acumula el error y sigue actuando hasta anularlo', 'Derivativa: anticipa los cambios del error',
+                                       'Subir mucho Kp hasta que el error sea cero', 'Ninguna: con realimentación el error siempre es cero'])])
+SE = 'Función de transferencia S/E'
+K(L, '2.1', a=[EXPR('S', SE, 'G1*G2/(1+G1*G2*H1)', ['G1', 'G2', 'H1'])], b=[EV('v', 'Valor de S/E', 'S', {'G1': 10, 'G2': 2, 'H1': 0.2})])
+K(L, '2.2', a=[EXPR('S', SE, 'G1*G2/(1+G2*H2+G1*G2*H1)', ['G1', 'G2', 'H1', 'H2'])], b=[EV('v', 'Valor de S/E', 'S', {'G1': 2, 'G2': 4, 'H2': 0.5, 'H1': 0.25})])
+K(L, '2.3', a=[EXPR('S', SE, '(G1+G2)*G3/(1+(G1+G2)*G3*H1)', ['G1', 'G2', 'G3', 'H1'])], b=[EV('v', 'Valor de S/E', 'S', {'G1': 3, 'G2': 1, 'G3': 5, 'H1': 0.1})])
+K(L, '3.1', a=[EXPR('M', 'Función de transferencia en lazo cerrado M(s)', 'K*(4-s)/((s+1)*(s+3)+K*(4-s))', ['s', 'K']),
+               EQ('Ecuación característica', 's^2+(4-K)*s+3+4*K', ['s', 'K'])],
+  b=[RANGE('Valores de K estables', -0.75, 4)])
+POLE_IM = 'Parte imaginaria de los polos complejos (±)'
+K(L, '3.2', a=[N('p1', 'Polo real', '', '-3'), N('re', 'Parte real de los polos complejos', '', '-1'), N('im', POLE_IM, '', '3', ab=True)],
+  b=[SEL('Estabilidad y respuesta al escalón', ['Estable: todos los polos tienen parte real negativa; la salida oscila amortiguándose hasta su valor final',
+                                                 'Estable y sin oscilaciones, porque hay un polo real', 'Inestable: los polos complejos hacen crecer la salida',
+                                                 'Críticamente estable: oscila sin amortiguarse'])])
+K(L, '3.3', a=[EXPR('M', 'Función de transferencia en lazo cerrado M(s)', 'K/(s^2+5*s+K)', ['s', 'K'])],
+  b=[RANGE('Valores de K estables', 0, None)],
+  c=[SET('Polos para K = 6', [-2, -3]), N('re', 'K = 10: parte real de los polos', '', '-2.5'), N('im', 'K = 10: parte imaginaria (±)', '', 'sqrt(10-6.25)', ab=True),
+     SEL('¿En qué caso oscila la respuesta?', ['Con K = 10', 'Con K = 6', 'En los dos', 'En ninguno'])])
+K(L, '4.1', dict(Kp=4, G0=2, es=0.05),
+  a=[N('e', 'Error en régimen permanente', '', '1/(1+Kp*G0)', tol=0.002), N('y', 'Valor final de la salida', '', '1-e', tol=0.002)],
+  b=[N('Kp2', 'Kp necesaria', '', '(1/es-1)/G0')],
+  c=[SEL('¿Por qué no basta la acción proporcional?', ['Si el error fuera cero, la acción P sería cero y la salida no se mantendría: hace falta acción integral',
+                                                       'Porque Kp nunca puede ser mayor que 1', 'Porque la acción proporcional hace inestable el sistema',
+                                                       'Sí basta: con una Kp muy grande el error se anula'])])
+K(L, '4.2', a=[EXPR('M', 'Función de transferencia en lazo cerrado M(s)', '5/(s^2+2*s+5)', ['s'])],
+  b=[N('re', 'Parte real de los polos', '', '-1'), N('im', 'Parte imaginaria (±)', '', '2', ab=True),
+     SEL('Estabilidad', ['Estable, con oscilación amortiguada', 'Estable, sin oscilación', 'Inestable', 'Críticamente estable'])],
+  c=[N('e', 'Error permanente ante un escalón', '', '0', tol=0.005),
+     SEL('Justificación', ['G(s) tiene un polo en s = 0 (integrador): M(0) = 1 y la salida llega a la referencia', 'Porque Kp = 5 es grande',
+                           'Porque el sistema es de segundo orden', 'Porque los polos son complejos'])])
+K(L, '4.3', a=[N('tau', 'Constante de tiempo en lazo abierto', 's', '10'), N('k', 'Ganancia estática en lazo abierto', '', '5')],
+  b=[EXPR('M', 'Función de transferencia en lazo cerrado M(s)', '5/(10*s+6)', ['s']), N('tau2', 'Constante de tiempo en lazo cerrado', 's', '10/6'),
+     N('k2', 'Ganancia estática en lazo cerrado', '', '5/6', tol=0.005)],
+  c=[CHK(EXP, [('El lazo cerrado es unas 6 veces más rápido', 1), ('El lazo cerrado corrige las perturbaciones', 1),
+               ('Queda un error permanente de casi el 17 % con solo acción proporcional', 1), ('El lazo cerrado anula el error permanente', 0),
+               ('El lazo cerrado es más lento que el abierto', 0)])])
+K(L, '5.1', a=[EXPR('S', SE, '10/(s^2+s+10)', ['s'])],
+  b=[N('re', 'Parte real de los polos', '', '-0.5'), N('im', 'Parte imaginaria (±)', '', 'sqrt(39)/2', ab=True), SEL('Estabilidad', ['Estable', 'Inestable', 'Críticamente estable'])])
+K(L, '5.2', a=[EXPR('M', 'Función de transferencia en lazo cerrado M(s)', 'K/(s^2+6*s+8-K)', ['s', 'K'])],
+  b=[RANGE('Valores de K estables', None, 8)],
+  c=[SET('Polos para K = 5', [-3 - sqrt(6), -3 + sqrt(6)])])
+K(L, '5.3', a=[SEL('Función de transferencia', ['El cociente entre la transformada de Laplace de la salida y la de la entrada, con condiciones iniciales nulas',
+                                                'El cociente entre la entrada y la salida medidas en el tiempo', 'La diferencia entre la referencia y la salida',
+                                                'La derivada de la salida respecto a la entrada'])],
+  b=[SEL('Sistema estable', ['Ante una entrada acotada la salida está acotada; ocurre si todos los polos tienen parte real negativa',
+                             'La salida nunca oscila; ocurre si todos los polos son reales', 'La salida llega justo a la referencia; ocurre si no hay polos en s = 0',
+                             'La salida crece sin límite; ocurre si algún polo es positivo'])],
+  c=[N('p1', 'Polo real', '', '2'), N('re', 'Parte real de los polos complejos', '', '-0.5'), N('im', POLE_IM, '', 'sqrt(3)/2', ab=True),
+     SEL('Estabilidad', ['Inestable: hay un polo con parte real positiva', 'Estable: hay polos con parte real negativa', 'Críticamente estable'])])
+
+# =================================================================== MATERIALES Y ENSAYOS
+L = 'materiales'
+NA = 6.022e23
+K(L, '1.1', dict(R=0.124, M=55.85, NA=NA),
+  a=[N('n', 'Átomos por celda (el dibujo no se corrige aquí)', '', '2', tol=0)],
+  b=[N('a', 'Parámetro de red', 'nm', '4*R/sqrt(3)')],
+  c=[N('rho', 'Densidad', 'g/cm³', 'n*M/(NA*(a*1e-7)**3)')])
+K(L, '1.2', dict(R=0.143, M=26.98, NA=NA),
+  a=[N('a', 'Parámetro de red', 'nm', '2*sqrt(2)*R')],
+  b=[N('FE', 'Factor de empaquetamiento', 'sin unidad', '4*4/3*pi*R**3/a**3'),
+     SEL('¿Qué significa?', ['El 74 % del volumen de la celda está ocupado por átomos, el máximo posible', 'La celda tiene 74 átomos',
+                             'El material es un 74 % más denso que el hierro', 'El 74 % de los átomos están en los vértices'])],
+  c=[N('rho', 'Densidad', 'g/cm³', '4*M/(NA*(a*1e-7)**3)'),
+     SEL('¿Por qué se usa en aviación?', ['Es casi tres veces menos denso que el hierro y, con buena resistencia específica, aligera las estructuras',
+                                          'Es más duro que el acero', 'Es más denso y aguanta más carga', 'Es el único metal que no se oxida'])])
+K(L, '1.3', a=[NAME('Definición de cada propiedad', [['Dureza', 'Resistencia a ser rayado o penetrado'], ['Tenacidad', 'Capacidad de absorber energía deformándose antes de romper'],
+                                                     ['Elasticidad', 'Capacidad de recuperar la forma al retirar la carga'],
+                                                     ['Fatiga', 'Rotura por cargas repetidas, aunque sean menores que el límite elástico']],
+                    ['Resistencia a ser rayado o penetrado', 'Capacidad de absorber energía deformándose antes de romper', 'Capacidad de recuperar la forma al retirar la carga',
+                     'Rotura por cargas repetidas, aunque sean menores que el límite elástico', 'Rotura sin deformación previa'])],
+  b=[NAME('Propiedad y ensayo de cada pieza', [['Broca', 'Dureza · Brinell, Vickers o Rockwell'], ['Cable del ascensor', 'Límite elástico y resistencia · tracción'],
+                                               ['Depósito a −160 °C', 'Resiliencia en frío · Charpy'], ['Muelles', 'Elasticidad y fatiga · tracción y fatiga']],
+          ['Dureza · Brinell, Vickers o Rockwell', 'Límite elástico y resistencia · tracción', 'Resiliencia en frío · Charpy', 'Elasticidad y fatiga · tracción y fatiga',
+           'Conductividad · ensayo eléctrico'])],
+  c=[SEL('Material para el depósito', ['Inoxidable austenítico (FCC): no tiene transición dúctil-frágil y sigue siendo tenaz a −160 °C',
+                                       'Acero al carbono (BCC): es más tenaz en frío', 'Acero al carbono (BCC): es más barato y el frío no le afecta',
+                                       'Cualquiera de los dos: la temperatura no influye'])])
+K(L, '2.1', dict(d0=12, L0=100, F=22000, dL=8.5, se=250),
+  a=[N('s', 'Tensión máxima', 'MPa', 'F/(pi*d0**2/4)')],
+  b=[SEL('¿Quedará con deformación permanente?', ['No: σ es menor que el límite elástico y trabaja en la zona elástica', 'Sí: σ supera el límite elástico',
+                                                  'Sí: todo alargamiento deja deformación permanente', 'No: el acero nunca se deforma plásticamente'])],
+  c=[N('e', 'Alargamiento unitario', 'sin unidad', 'dL/L0')])
+K(L, '2.2', dict(d0=10, L0=50, F1=15700, dL1=0.048, Fe=21600, Fm=33000, Lu=61, du=6),
+  a=[N('E', 'Módulo de elasticidad', 'GPa', 'F1/(pi*d0**2/4)/(dL1/L0)/1000')],
+  b=[N('se', 'Límite elástico', 'MPa', 'Fe/(pi*d0**2/4)'), N('sr', 'Resistencia a la tracción', 'MPa', 'Fm/(pi*d0**2/4)')],
+  c=[N('A', 'Alargamiento de rotura', '%', '100*(Lu-L0)/L0'), N('Z', 'Estricción', '%', '100*(d0**2-du**2)/d0**2')])
+K(L, '2.3', dict(E=70000, se=270, L=2000, F=30000, n=2, db=18),
+  a=[N('st', 'Tensión admisible', 'MPa', 'se/n')],
+  b=[N('d', 'Diámetro mínimo', 'mm', 'sqrt(4*F/st/pi)')],
+  c=[N('dL', 'Alargamiento con la carga', 'mm', 'F/(pi*db**2/4)/E*L')])
+K(L, '3.1', dict(KK=30, D=10, d=4),
+  a=[N('P', 'Carga en kp', 'kp', 'KK*D**2'), N('PN', 'Carga en N', 'N', 'P*9.81')],
+  b=[N('HB', 'Dureza Brinell', 'kp/mm²', '2*P/(pi*D*(D-sqrt(D**2-d**2)))')],
+  c=[SEL('Expresión normalizada', ['229 HB 10 3000 15', '229 HB 3000 10 15', '229 kp/mm² 10 15', 'HB 229']),
+     SEL('¿Es válido el ensayo?', ['Sí: 0,25·D ≤ d ≤ 0,6·D', 'No: la huella es demasiado grande', 'No: la huella es demasiado pequeña'])],
+  d=[SEL('¿Sirve el acero para el eje?', ['Sí: supera los 200 HB', 'No: no llega a 200 HB'])])
+K(L, '3.2', dict(D=5, HB=100),
+  a=[N('KK', 'Constante K', '', '10', tol=0), N('P', 'Carga', 'kp', 'KK*D**2')],
+  b=[N('d', 'Diámetro de huella esperado', 'mm', 'sqrt(D**2-(D-2*P/(pi*D*HB))**2)')],
+  c=[SEL('¿Estaría la huella en el rango válido?', ['Sí: está entre 0,25·D y 0,6·D', 'No: es menor que 0,25·D', 'No: es mayor que 0,6·D'])])
+K(L, '3.3', dict(P=30, d1=0.4, d2=0.42, e1=0.08, e2=0.12),
+  a=[N('HV', 'Dureza Vickers', 'kp/mm²', '1.8544*P/((d1+d2)/2)**2'), SEL('Expresión (15 s)', ['331 HV 30 15', '331 HV 15 30', 'HV 331', '331 HRC 30 15'])],
+  b=[N('HRC', 'Dureza HRC', '', '100-e1/0.002')],
+  c=[N('HRB', 'Dureza HRB', '', '130-e2/0.002'),
+     SEL('¿Por qué otra escala?', ['La escala B (bola de 1/16", 100 kp) es para materiales blandos: el cono de diamante de la C penetraría demasiado',
+                                   'La escala B es para materiales templados', 'La escala C solo sirve para aceros inoxidables', 'Da igual: las dos escalas dan el mismo número'])])
+K(L, '4.1', dict(m=25, g=9.81, L=0.9, al=160, be=70, S=80),
+  a=[N('E0', 'Energía al soltarlo', 'J', 'm*g*L*(1-cos(radians(al)))')],
+  b=[N('E', 'Energía absorbida', 'J', 'm*g*L*(cos(radians(be))-cos(radians(al)))')],
+  c=[N('r1', 'Resiliencia en J/cm²', 'J/cm²', 'E/(S/100)'), N('r2', 'Resiliencia en J/mm²', 'J/mm²', 'E/S')])
+K(L, '4.2', dict(m=20, g=9.81, h0=1.5, h1=1.38, S=80),
+  a=[N('E', 'Energía absorbida', 'J', 'm*g*(h0-h1)')],
+  b=[N('r', 'Resiliencia', 'J/cm²', 'E/(S/100)')],
+  c=[SEL('¿Cumple? ¿Qué le ocurre al acero?', ['No cumple: es un acero BCC por debajo de su temperatura de transición dúctil-frágil; alternativa: grano fino o inoxidable austenítico (FCC)',
+                                               'Sí cumple: supera los 40 J/cm²', 'No cumple porque la probeta era pequeña: basta con repetir el ensayo',
+                                               'Sí cumple: a baja temperatura el acero es más tenaz'])])
+K(L, '4.3', dict(m=20, g=9.81, L=0.8, al=150, E=120, S=50),
+  a=[N('E0', 'Energía máxima', 'J', 'm*g*L*(1-cos(radians(al)))')],
+  b=[N('be', 'Ángulo de subida', '°', 'degrees(acos(cos(radians(al))+E/(m*g*L)))')],
+  c=[N('r', 'Resiliencia', 'J/cm²', 'E/(S/100)')])
+K(L, '5.1', a=[SEL('Primer tratamiento', ['Temple: calentar por encima de la austenización y enfriar muy rápido', 'Recocido: calentar y enfriar lentamente en el horno',
+                                          'Revenido: calentar por debajo de la austenización después del temple', 'Normalizado: calentar y enfriar al aire']),
+               SEL('Segundo tratamiento', ['Revenido: calentar por debajo de la austenización después del temple y enfriar', 'Temple: calentar por encima de la austenización y enfriar muy rápido',
+                                           'Cementación: añadir carbono a la superficie', 'Recocido: calentar y enfriar lentamente en el horno'])],
+  b=[CHK(EXP, [('Con el temple sube mucho la dureza (martensita)', 1), ('Con el temple baja la tenacidad y quedan tensiones internas', 1),
+               ('Con el revenido se eliminan tensiones y sube la tenacidad', 1), ('El revenido aumenta todavía más la dureza', 0), ('El temple aumenta la tenacidad', 0)])],
+  c=[SEL('Si se enfriara dentro del horno', ['Sería un recocido: el acero quedaría blando y dúctil, no apto para un cincel', 'Sería un temple más intenso',
+                                             'No cambiaría nada', 'Sería una cementación'])])
+K(L, '5.2', dict(e1=0.6, t1=4, t2=16, e3=1.5),
+  a=[CHK(EXP, [('Se añade carbono a la superficie calentando la pieza en un medio rico en carbono', 1), ('Después se templa la pieza', 1),
+               ('Se consigue una superficie dura y un núcleo tenaz', 1), ('Se cubre la pieza con una capa de otro metal', 0), ('Se endurece toda la pieza por igual', 0)])],
+  b=[N('e2', 'Profundidad en 16 h', 'mm', 'e1*sqrt(t2/t1)')],
+  c=[N('t3', 'Tiempo para 1,5 mm', 'h', 't1*(e3/e1)**2')])
+TR = ['Recocido', 'Nitruración', 'Metalización (cincado)', 'Cromado', 'Normalizado', 'Temple', 'Cementación']
+K(L, '5.3', a=[NAME('Tratamiento de cada caso', [['(1) Chapa endurecida por la laminación', 'Recocido'], ['(2) Cigüeñal con superficie muy dura', 'Nitruración'],
+                                                 ['(3) Valla a la intemperie', 'Metalización (cincado)'], ['(4) Grifo resistente y con buen aspecto', 'Cromado'],
+                                                 ['(5) Acero forjado de grano grueso', 'Normalizado']], TR)],
+  b=[NAME('Tipo de cada tratamiento', [['Recocido', 'Térmico'], ['Normalizado', 'Térmico'], ['Nitruración', 'Termoquímico'], ['Metalización (cincado)', 'Superficial'],
+                                       ['Cromado', 'Superficial']], ['Térmico', 'Termoquímico', 'Superficial', 'Mecánico'])],
+  c=[SEL('Diferencia', ['El termoquímico cambia la composición de la superficie del propio material (C, N); el superficial añade una capa de otro material',
+                        'El termoquímico añade una capa de otro metal; el superficial cambia la composición', 'Son lo mismo con distinto nombre',
+                        'El termoquímico se hace en frío y el superficial en caliente'])])
+
+# =================================================================== COMPROBACIONES
+FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max)
+NUM = re.compile(r'[−-]?\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|[−-]?\d+(?:,\d+)?')
+def nums(text):
+    out = []
+    for m in NUM.finditer(text):
+        s = m.group(0).replace('−', '-').replace(' ', '').replace(' ', '').replace(' ', '').replace(',', '.')
+        try: out.append(float(s))
+        except ValueError: pass
+    # potencias de diez escritas como 1,684·10⁻³
+    for m in re.finditer(r'([\d,]+)·10([⁻]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)', text):
+        e = int(''.join(str('⁰¹²³⁴⁵⁶⁷⁸⁹'.index(c)) for c in m.group(3))) * (-1 if m.group(2) else 1)
+        out.append(float(m.group(1).replace(',', '.')) * 10 ** e)
+    return out
+def pyexpr(s): return s.replace('^', '**')
+
+data = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'pau_data.js'), os.path.join(ROOT, 'src', 'tei2'), '--sin-claves'],
+                                 capture_output=True, text=True, check=True).stdout)
+errs, checked = [], 0
+for lab, L_ in data['labs'].items():
+    for g in L_['groups']:
+        for p in g['p']:
+            k = KEYS.get(lab, {}).get(p['id'])
+            if not k: errs.append(f'{lab} {p["id"]}: sin clave'); continue
+            letters = [pt['l'] for pt in p['parts']]
+            if sorted(k['p']) != sorted(letters): errs.append(f'{lab} {p["id"]}: apartados {letters} y claves {sorted(k["p"])}')
+            sol = re.sub(r'<[^>]+>', ' ', re.sub(r'<svg[\s\S]*?</svg>', '', p['sol'])).replace('&lt;', '<').replace('&gt;', '>')
+            # trozo de la solución de cada apartado: «a) …», «b) …» en orden (una «a)» dentro de una fórmula no cuenta)
+            pos, want = [], 0
+            for m in re.finditer(r'(?:^|\s)([a-e])\)\s', sol):
+                if want < len(letters) and m.group(1) == letters[want]: pos.append((m.group(1), m.end())); want += 1
+            segs = {l: sol[e:(pos[i + 1][1] - 3 if i + 1 < len(pos) else len(sol))] for i, (l, e) in enumerate(pos)}
+            ns = dict(FN, **k['d']); exprs = {}
+            for l in letters:
+                for f in k['p'].get(l, []):
+                    if f['t'] == 'expr':
+                        exprs[f['n']] = f['a']
+                    if f['t'] == 'num':
+                        if 'ev' in f: v = eval(pyexpr(exprs[f['ev']]), dict(f['at']))
+                        else: v = eval(f['f'], dict(ns))
+                        ns[f['n']] = v
+                        cand = nums(segs.get(l, '')) or nums(sol)
+                        okv = any(abs(abs(c) - abs(v)) <= max(0.011 * abs(v), 0.006, f.get('tol', 0) or 0) for c in cand)
+                        if not okv: errs.append(f'{lab} {p["id"]}{l} {f["n"]} = {v:.6g} no aparece en la solución: {segs.get(l, "")[:120]}')
+                        checked += 1
+                    if f['t'] == 'set':
+                        for v in f['a']:
+                            if not any(abs(c - v) <= 0.011 * abs(v) + 0.006 for c in nums(segs.get(l, ''))): errs.append(f'{lab} {p["id"]}{l} polo {v} no aparece')
+                        checked += 1
+                    if f['t'] == 'name':
+                        for tag, a in f['it']:
+                            if a not in f['o']: errs.append(f'{lab} {p["id"]}{l}: «{a}» no está en el catálogo')
+                    if f['t'] == 'sel' and not 0 <= f['a'] < len(f['o']): errs.append(f'{lab} {p["id"]}{l}: índice de SEL')
+                    if f['t'] == 'chk' and not any(v for _, v in f['o']): errs.append(f'{lab} {p["id"]}{l}: CHK sin verdaderas')
+                    if f['t'] == 'num' and f.get('u') and f['u'] not in [u[0] for u in UNITS[f['m']]]: errs.append(f'{lab} {p["id"]}{l}: unidad {f["u"]} fuera de {f["m"]}')
+for lab, ks in KEYS.items():
+    for id_ in ks:
+        if not any(p['id'] == id_ for g in data['labs'][lab]['groups'] for p in g['p']): errs.append(f'{lab} {id_}: clave sin problema')
+if errs:
+    print('\n'.join(errs)); sys.exit(1)
+out = {'units': UNITS, 'wrong': WRONG, 'keys': KEYS}
+open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+print(f'{sum(len(v) for v in KEYS.values())} problemas, {checked} resultados numéricos comprobados con las soluciones → {os.path.relpath(OUT, ROOT)}')

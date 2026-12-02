@@ -101,7 +101,7 @@
  "pau": {
   "title": "Simulacro PAU · Tecnología e Ingeniería II",
   "minutes": 90,
-  "intro": "<p>Un examen completo con la estructura del modelo de la UCLM de 2025-26, montado con los problemas de los cuatro laboratorios.</p>",
+  "intro": "<p>Un examen completo con la estructura del modelo de la UCLM de 2025-26, montado con los problemas de los cuatro laboratorios. Puedes responder en pantalla, con corrección automática, o en papel y corregirte con la rúbrica.</p>",
   "instructions": "Duración: 90 minutos. Responde a los cuatro ejercicios. En los ejercicios 1, 2 y 3 elige una opción, a o b; si respondes a las dos, solo se corrige la que aparezca primero. Cada ejercicio vale 2,5 puntos con el reparto que indica cada apartado. Escribe las fórmulas y razona los pasos.",
   "unitsText": "1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75",
   "units": [

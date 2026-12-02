@@ -49,9 +49,20 @@ const labLink=(lab,txt)=>C.labBase?`<a class="btn" href="${C.labBase}${lab}/#pau
 /* =====================================================================
    SIMULACRO DEL ALUMNADO
    ===================================================================== */
-let S=store.get('cur',null),tick=null;
+let S=store.get('cur',null),tick=null,saveT=null;
 const save=()=>store.set('cur',S);
-function startExam(idx){S={code:encode(idx),idx,t0:Date.now(),ch:EX.map(e=>e.comp?'':'a'),phase:'run',marks:EX.map(()=>({})),units:0};save();renderSim();scrollTo({top:0,behavior:'smooth'})}
+const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
+const AU=window.PAU_AUTO;
+const MODE_TXT={auto:'En pantalla',paper:'En papel'};
+let mode=store.get('mode','auto');if(!AU)mode='paper';
+function startExam(idx){S={code:encode(idx),idx,t0:Date.now(),ch:EX.map(e=>e.comp?'':'a'),phase:'run',marks:EX.map(()=>({})),units:0,mode:AU?mode:'paper',ans:{}};save();renderSim();scrollTo({top:0,behavior:'smooth'})}
+const isAuto=()=>S&&S.mode==='auto'&&AU;
+/* enunciado de la opción elegida y, en pantalla, sus campos de respuesta */
+const optBody=(o,i)=>enunHtml(o.p)+(isAuto()?AU.formHtml(o.p,`${i}|${o.k}`,S.ans,S.code):'');
+/* corrección automática al entregar: rellena la rúbrica y el contador de unidades (se pueden ajustar después) */
+function autoGrade(){let u=0;exam(S.idx).forEach((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const r=AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code);u+=r.units;
+ Object.entries(r.parts).forEach(([l,v])=>{if(v.mark!=null)S.marks[i][l]=v.mark})});S.units=u;S.autoUnits=u}
+
 function left(){return C.minutes*60-Math.floor((Date.now()-S.t0)/1000)}
 function clock(){const el=$('pauClock');if(!el||!S||S.phase!=='run')return;const s=left(),a=Math.abs(s);
  el.textContent=(s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');
@@ -66,42 +77,47 @@ function renderSim(){
   const hist=store.get('hist',[]);
   app.innerHTML=`<div class="card"><h3>Simulacro completo de la PAU</h3>${C.intro}
    <ul class="pau-facts"><li><b>${EX.length} ejercicios</b> de ${pts(EX[0].pts)}; en ${EX.map((e,i)=>e.comp?0:i+1).filter(Boolean).join(', ').replace(/, (\d+)$/,' y $1')} eliges la opción a o la b.</li><li><b>${C.minutes} minutos</b> con cuenta atrás. Resuelve en papel, como en el examen.</li><li>Al entregar ves las soluciones y te corriges <b>por apartados</b> con los criterios de la UCLM, incluida la penalización por unidades.</li></ul>
+   ${AU?`<fieldset class="pau-mode"><legend>¿Cómo vas a responder?</legend><label><input type="radio" name="pauMode" value="auto"${mode==='auto'?' checked':''}> <b>En pantalla</b>: escribes tus resultados (valor y unidad, expresiones, opciones) y se corrigen solos.</label><label><input type="radio" name="pauMode" value="paper"${mode==='paper'?' checked':''}> <b>En papel</b>: resuelves en tu hoja y te corriges con la rúbrica.</label><p class="muted">En los dos casos, al final puedes ajustar la nota de cada apartado con la rúbrica.</p></fieldset>`:''}
    <div class="pau-start"><button class="btn primary" id="pauGo">▶ Empezar un simulacro nuevo</button>
    <form id="pauCodeF" class="pau-code"><label for="pauCode">¿Te han dado un código de examen?</label><div><input id="pauCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: K7P2-QX9A" maxlength="14"><button class="btn" type="submit">Abrir</button></div><p class="muted" id="pauCodeMsg" role="status"></p></form></div></div>`+histHtml(hist);
   return}
  const X=exam(S.idx);
  if(S.phase==='run'){
   app.innerHTML=`<div class="pau-bar" role="timer"><span class="pau-time">⏱ <b id="pauClock">--:--</b></span><span class="muted">Código <b>${S.code}</b></span><span class="pau-sp"></span><button class="btn" id="pauQuit" type="button">Abandonar</button><button class="btn primary" id="pauEnd" type="button">Entregar y corregir</button></div>
-  <p class="muted pau-note">Responde en papel. En los ejercicios con opciones, la que dejes marcada al entregar es la que se corrige. Si sales de la página, el simulacro sigue guardado en este dispositivo.</p>`+
+  <p class="muted pau-note">${isAuto()?'Resuelve en tu hoja y escribe los resultados en «Tus respuestas», con su unidad. Puedes rellenar las dos opciones, pero solo se corrige la que dejes marcada al entregar.':'Responde en papel. En los ejercicios con opciones, la que dejes marcada al entregar es la que se corrige.'} Si sales de la página, el simulacro sigue guardado en este dispositivo.</p>`+
   X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];
    return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}`+(x.e.comp?`<p class="muted">${esc(x.e.note||'Ejercicio obligatorio, sin opciones.')}</p>`:
    `<div class="pau-opts" role="radiogroup" aria-label="Opción del ejercicio ${i+1}">${x.opts.map(q=>`<button type="button" role="radio" aria-checked="${q.k===o.k}" data-ch="${q.k}">${optName(q.k)}</button>`).join('')}</div>`)+
-   `${enunHtml(o.p)}</section>`}).join('')+
+   `<div class="pau-obody">${optBody(o,i)}</div></section>`}).join('')+
   `<div class="pau-endrow"><button class="btn primary" id="pauEnd2" type="button">Entregar y corregir</button></div>`;
   clock();tick=setInterval(clock,1000);return}
  /* fase de corrección */
  const sc=score();
  app.innerHTML=`<div class="pau-bar"><span>Código <b>${S.code}</b></span><span class="pau-sp"></span><span class="pau-total">Nota: <b id="pauTot">${fmt(sc.tot,3)}</b> / ${fmt(MAX)}</span></div>
- <div class="card"><h3>Corrígete con la rúbrica</h3><p>Compara tu hoja con la solución y marca cada apartado. <b>Completo</b>: planteamiento, desarrollo y resultado correctos. <b>A medias</b>: buen planteamiento con errores de cálculo o razonamiento incompleto. Un resultado erróneo que solo arrastra un error de un apartado anterior cuenta como bueno si el planteamiento es correcto.</p></div>`+
+ <div class="card"><h3>${isAuto()?'Corrección automática':'Corrígete con la rúbrica'}</h3>${isAuto()?'<p>Tus respuestas ya están corregidas y la rúbrica viene marcada. <b>Revísala</b>: si tu planteamiento era bueno y solo fallaste un cálculo, puedes subir un apartado a «a medias». Los resultados encadenados ya se dan por buenos.</p>':''}<p>${isAuto()?'Criterios de la rúbrica:':'Compara tu hoja con la solución y marca cada apartado.'} <b>Completo</b>: planteamiento, desarrollo y resultado correctos. <b>A medias</b>: buen planteamiento con errores de cálculo o razonamiento incompleto. Un resultado erróneo que solo arrastra un error de un apartado anterior cuenta como bueno si el planteamiento es correcto.</p></div>`+
  X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const other=x.opts.find(q=>q!==o);
   return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}<p class="pau-chosen">${x.e.comp?'':optName(o.k)+' · '}<b>${esc(o.p.t)}</b> <span class="muted">(${esc(x.e.lab.short)} · problema ${o.p.id})</span></p>
   <details><summary>Ver el enunciado</summary>${enunHtml(o.p)}</details><h4>Solución</h4><div class="pau-sol">${o.p.sol}</div>
-  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${o.p.parts.map(pt=>{const m=S.marks[i][pt.l];
-   return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span><span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-mk="${i}|${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')}
+  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${(()=>{const G=isAuto()?AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code):null;return o.p.parts.map(pt=>{const m=S.marks[i][pt.l],g=G&&G.parts[pt.l];
+   const fb=g&&g.fields.length?`<div class="pau-fb">${g.fields.map(f=>`<div class="pau-fbi ${f.frac>=0.999?'ok':'ko'}">${f.msg}</div>`).join('')}<div class="pau-auto">Corrección automática: <b>${g.mark===1?'completo':g.mark===0.5?'a medias':'mal'}</b></div></div>`:'';
+   return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span>${fb}<span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-mk="${i}|${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')})()}
   <div class="pau-sub">Ejercicio ${i+1}: <b>${fmt(sc.per[i],3)}</b> / ${fmt(x.e.pts)}</div></div>
   <div class="pau-links">${other?`<details><summary>Ver también la ${optName(other.k).toLowerCase()}</summary><p><b>${esc(other.p.t)}</b></p>${enunHtml(other.p)}<h4>Solución</h4><div class="pau-sol">${other.p.sol}</div></details>`:''}${labLink(x.e.lab.id,'🎲 Practicar este ejercicio con datos aleatorios')}</div></section>`}).join('')+
- `<section class="card"><h3>Unidades</h3><p>Cuenta los resultados de todo el examen con la unidad mal o sin unidad. La penalización es global: ${unitsText}.</p>
+ `<section class="card"><h3>Errores de unidades</h3><p>Es una penalización aparte, global en todo el examen: ${unitsText}. Cuenta los resultados escritos <b>con la unidad mal o sin unidad</b>, aunque el número esté bien. Los apartados que marcas «Mal o en blanco» <b>no</b> van aquí: esos ya restan sus puntos en la nota.</p>
+  <p class="muted" id="pauUnote">${isAuto()?`Detectados automáticamente: <b>${S.autoUnits||0}</b>. Puedes corregir el contador si hace falta.`:'En papel la aplicación no ve tus unidades: cuéntalas tú en tu hoja.'} ${unitNote()}</p>
   <div class="pau-units"><button class="btn" type="button" data-u="-1" aria-label="Un error menos">−</button><output id="pauU" aria-live="polite">${S.units||0}</output><button class="btn" type="button" data-u="1" aria-label="Un error más">+</button><span>Penalización: <b id="pauPen">${sc.pen?'−'+fmt(sc.pen):'0'}</b></span></div></section>
  <div class="card pau-final"><div class="score" id="pauScore">${fmt(sc.tot,3)}<small> / ${fmt(MAX)}</small></div><p id="pauDone" class="muted">${sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}</p>
   <button class="btn primary" id="pauSave" type="button"${sc.done?'':' disabled'}>💾 Guardar la nota y terminar</button> <button class="btn" id="pauNew" type="button">Empezar otro simulacro</button></div>`}
 
+/* cuántos apartados están marcados mal (para no confundirlos con los errores de unidades) */
+function unitNote(){let n=0;EX.forEach((_,i)=>Object.values(S.marks[i]||{}).forEach(v=>{if(v===0)n++}));return n?`Apartados marcados «Mal o en blanco»: ${n} (ya descontados en la nota).`:''}
 function histHtml(h){if(!h.length)return '';const best=Math.max(...h.map(x=>x.n));
  return `<div class="card" style="margin-top:14px"><h3>Tus simulacros</h3><p class="muted">Mejor nota: <b>${fmt(best,3)}</b> / ${fmt(MAX)} · ${h.length} ${h.length===1?'simulacro':'simulacros'} en este dispositivo.</p>
- <table class="pau-hist"><thead><tr><th>Fecha</th><th>Código</th>${EX.map((_,i)=>`<th>Ej. ${i+1}</th>`).join('')}<th>Unidades</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td><button class="lnk" type="button" data-redo="${x.c}" title="Repetir este examen">${x.c}</button></td>${x.e.map(v=>`<td>${fmt(v,3)}</td>`).join('')}<td>${x.u?'−'+fmt(x.u):'0'}</td><td><b>${fmt(x.n,3)}</b></td></tr>`).join('')}</tbody></table></div>`}
+ <table class="pau-hist"><thead><tr><th>Fecha</th><th>Código</th><th>Modo</th>${EX.map((_,i)=>`<th>Ej. ${i+1}</th>`).join('')}<th>Unidades</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td><button class="lnk" type="button" data-redo="${x.c}" title="Repetir este examen">${x.c}</button></td><td>${x.m==='a'?'Pantalla':x.m==='p'?'Papel':'—'}</td>${x.e.map(v=>`<td>${fmt(v,3)}</td>`).join('')}<td>${x.u?'−'+fmt(x.u):'0'}</td><td><b>${fmt(x.n,3)}</b></td></tr>`).join('')}</tbody></table></div>`}
 
 function refreshScore(){const sc=score();$('pauTot').textContent=fmt(sc.tot,3);$('pauScore').firstChild.nodeValue=fmt(sc.tot,3);
  document.querySelectorAll('#simApp .pau-ex').forEach((el,i)=>{const s=el.querySelector('.pau-sub b');if(s)s.textContent=fmt(sc.per[i],3)});
- $('pauPen').textContent=sc.pen?'−'+fmt(sc.pen):'0';$('pauU').textContent=S.units||0;$('pauSave').disabled=!sc.done;$('pauDone').textContent=sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}
+ $('pauPen').textContent=sc.pen?'−'+fmt(sc.pen):'0';$('pauU').textContent=S.units||0;const un=$('pauUnote');if(un)un.innerHTML=(isAuto()?`Detectados automáticamente: <b>${S.autoUnits||0}</b>. Puedes corregir el contador si hace falta.`:'En papel la aplicación no ve tus unidades: cuéntalas tú en tu hoja.')+' '+unitNote();$('pauSave').disabled=!sc.done;$('pauDone').textContent=sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}
 
 document.addEventListener('click',e=>{
  const app=$('simApp');if(!app||!app.contains(e.target))return;const t=e.target;
@@ -109,16 +125,22 @@ document.addEventListener('click',e=>{
  const redo=t.closest('[data-redo]');if(redo){const idx=decode(redo.dataset.redo);if(idx)startExam(idx);return}
  const ch=t.closest('[data-ch]');if(ch&&S){const i=+ch.closest('[data-ex]').dataset.ex;S.ch[i]=ch.dataset.ch;save();
   const sec=ch.closest('.pau-ex');sec.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-checked',b===ch));
-  const o=exam(S.idx)[i].opts.find(o=>o.k===S.ch[i]);sec.querySelector('.pau-enun').outerHTML=enunHtml(o.p);return}
- if(t.closest('#pauEnd,#pauEnd2')){if(!confirm('¿Entregar el simulacro? Después verás las soluciones.'))return;S.phase='fix';S.t1=Date.now();save();renderSim();scrollTo({top:0,behavior:'smooth'});return}
+  const o=exam(S.idx)[i].opts.find(o=>o.k===S.ch[i]);sec.querySelector('.pau-obody').innerHTML=optBody(o,i);return}
+ if(t.closest('#pauEnd,#pauEnd2')){if(!confirm('¿Entregar el simulacro? Después verás las soluciones.'))return;S.phase='fix';S.t1=Date.now();if(isAuto())autoGrade();save();renderSim();scrollTo({top:0,behavior:'smooth'});return}
  if(t.closest('#pauQuit')){if(!confirm('¿Abandonar el simulacro? No se guardará ninguna nota.'))return;S=null;store.del('cur');return renderSim()}
  const mk=t.closest('[data-mk]');if(mk){const [i,l,v]=mk.dataset.mk.split('|');S.marks[+i][l]=+v;save();
   mk.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===mk));return refreshScore()}
  const u=t.closest('[data-u]');if(u){S.units=Math.max(0,Math.min(20,(S.units||0)+ +u.dataset.u));save();return refreshScore()}
- if(t.closest('#pauSave')){const sc=score();const h=store.get('hist',[]);h.push({d:new Date().toISOString(),c:S.code,e:sc.per.map(v=>Math.round(v*1000)/1000),u:sc.pen,n:Math.round(sc.tot*1000)/1000});
+ if(t.closest('#pauSave')){const sc=score();const h=store.get('hist',[]);h.push({d:new Date().toISOString(),c:S.code,m:S.mode==='auto'?'a':'p',e:sc.per.map(v=>Math.round(v*1000)/1000),u:sc.pen,n:Math.round(sc.tot*1000)/1000});
   store.set('hist',h.slice(-40));if(window.PLAT_LMS)PLAT_LMS.score(sc.tot/MAX*100);S=null;store.del('cur');renderSim();scrollTo({top:0,behavior:'smooth'});return}
  if(t.closest('#pauNew')){if(!confirm('¿Empezar otro simulacro? La corrección actual no se guardará.'))return;S=null;store.del('cur');return renderSim()}
 });
+/* respuestas en pantalla y modo elegido en la portada */
+document.addEventListener('input',e=>{const t=e.target,app=$('simApp');if(!S||!app||!app.contains(t)||!t.dataset||t.dataset.a==null||t.type==='checkbox')return;S.ans[t.dataset.a]=t.value;saveSoon()});
+document.addEventListener('change',e=>{const t=e.target,app=$('simApp');if(!app||!app.contains(t))return;
+ if(t.name==='pauMode'){mode=t.value;store.set('mode',mode);return}
+ if(!S||!t.dataset||t.dataset.a==null)return;const k=t.dataset.a;
+ if(t.type==='checkbox'){const a=(S.ans[k]||[]).filter(v=>v!==+t.value);if(t.checked)a.push(+t.value);S.ans[k]=a}else S.ans[k]=t.value;saveSoon()});
 document.addEventListener('submit',e=>{if(e.target.id!=='pauCodeF')return;e.preventDefault();const idx=decode($('pauCode').value);
  if(!idx){$('pauCodeMsg').textContent='Ese código no es válido. Revisa las letras y los números.';return}startExam(idx)});
 

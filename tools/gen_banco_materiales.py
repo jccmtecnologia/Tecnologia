@@ -130,12 +130,13 @@ G.append(prob('4.1', 'Resiliencia de un acero',
     f'b) E = m·g·L·(cos β − cos α) = {es(m*g*L,2)}·(cos {be}° − cos {al}°) = <b>{es(Ea,1)} J</b><br>'
     f'c) ρ = E/S = {es(Ea,1)} J/0,8 cm² = <b>{es(rho,1)} J/cm²</b> = {es(rho/100,3)} J/mm²',
     res=f'E = {es(Ea,1)} J; ρ = {es(rho,1)} J/cm²'))
-m, h0, h1, S = 20, 1.5, 1.2, 80
+m, h0, h1, S = 20, 1.5, 1.38, 80
 Ea2 = m * g * (h0 - h1); rho2 = Ea2 / (S / 100); req = 40
+assert rho2 < req, 'la probeta debe NO cumplir, como dice la solución'
 G.append(prob('4.2', 'Plataforma en un clima frío',
-    f'Para la plataforma de una estación de esquí se exige una resiliencia mínima de {req} J/cm² a −20 °C. Una probeta (entalla en V, S = {S} mm²) enfriada a esa temperatura se rompe con un péndulo de {m} kg que cae desde {es(h0,1)} m y sube hasta {es(h1,1)} m.',
+    f'Para la plataforma de una estación de esquí se exige una resiliencia mínima de {req} J/cm² a −20 °C. Una probeta (entalla en V, S = {S} mm²) enfriada a esa temperatura se rompe con un péndulo de {m} kg que cae desde {es(h0,1)} m y sube hasta {es(h1,2)} m.',
     [('Calcula la energía absorbida.', 1), ('Calcula la resiliencia.', .75), ('¿Cumple la exigencia? Explica qué le ocurre a este acero a baja temperatura y qué alternativa propondrías.', .75)],
-    f'a) E = m·g·(h − h′) = {m}·9,81·({es(h0,1)} − {es(h1,1)}) = <b>{es(Ea2,2)} J</b><br>'
+    f'a) E = m·g·(h − h′) = {m}·9,81·({es(h0,1)} − {es(h1,2)}) = <b>{es(Ea2,2)} J</b><br>'
     f'b) ρ = {es(Ea2,2)}/0,8 = <b>{es(rho2,2)} J/cm²</b><br>'
     f'c) {es(rho2,2)} &lt; {req} J/cm² ⇒ <b>no</b> cumple. Es un acero BCC por debajo de su temperatura de transición dúctil-frágil: rompe casi sin absorber energía. Alternativa: un acero de grano fino con menor temperatura de transición o un inoxidable austenítico (FCC).',
     res=f'E = {es(Ea2,2)} J; ρ = {es(rho2,2)} J/cm²; no cumple'))

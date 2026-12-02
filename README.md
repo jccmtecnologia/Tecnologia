@@ -52,6 +52,7 @@ src/
           banco.js (banco de problemas)    help.js  (ayudas ? e ⓘ)
           pwa.js   (instalación, atajos #pestaña, #pau, #teoria:<apartado> y #problema:<id>)
           pau.js   (simulacro PAU completo y modo profesorado)   backup.js (copia del progreso, en el menú ⚙)
+          pau_auto.js (respuestas en pantalla y autocorrección del simulacro)
           search.js (buscador del portal)    scorm.js (solo en los paquetes SCORM)
     fonts/  letras manuscritas de los estilos claros (woff2, OFL.txt)
     vendor/ rough.js (Rough.js 4.6.6, MIT)
@@ -89,6 +90,7 @@ src/
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
   pau_data.js                   bancos de problemas de una asignatura para el simulacro PAU (dibuja las figuras y separa apartados)
   search_index.js               índice del buscador del portal (teoría y problemas)
+  gen_claves_pau.py             claves del simulacro en pantalla (comprobadas con las soluciones de los bancos) → src/tei2/pau_claves.json
   shots_temas.py                capturas de paletas y estilos: python3 tools/shots_temas.py carpeta paper:violet doodle:actual [--movil]
 ```
 
@@ -120,6 +122,8 @@ Reglas para mantenerlo:
 `<asignatura>/pau/` (y `TEI2_simulacro_PAU_un_archivo.html`) monta un examen completo con los bancos de problemas de los laboratorios. La estructura va en `asignatura.json` → `pau`: ejercicios, laboratorio de cada uno, qué grupos o problemas entran en la opción a y en la b (o `comp` si es competencial), minutos, instrucciones y penalización por unidades.
 
 - **Alumnado:** elige opción, resuelve en papel con cuenta atrás y, al entregar, se corrige por apartados (completo, a medias, mal) con la rúbrica y la penalización global por unidades de la UCLM. Las notas quedan en un historial.
+- **En pantalla (autocorrección):** el alumnado escribe sus resultados en «Tus respuestas» y al entregar se corrigen solos. Cada apartado usa el formato que mejor le va: valor y desplegable de unidades, varios valores sin orden (polos), expresión escrita (S/E, ecuación característica, comparada numéricamente), rango de K, un desplegable por elemento (nombrar componentes, emparejar), casillas de afirmaciones o la respuesta completa en un desplegable. Los números admiten un 1 % de error y cualquier unidad válida de la magnitud; una unidad de otra magnitud o vacía cuenta como error de unidades; los resultados encadenados se recalculan con los resultados anteriores del alumno. La corrección rellena la rúbrica y el contador de unidades, que se pueden ajustar.
+- **Claves:** `tools/gen_claves_pau.py` define las respuestas de los 196 apartados de los 69 problemas y genera `src/tei2/pau_claves.json`. Comprueba que cada resultado numérico coincide con la solución publicada del banco y que ningún apartado se queda sin clave; `tools/test_all.sh` lo ejecuta antes de las pruebas. Al añadir un problema a un banco hay que escribir su clave: si falta, el generador avisa y las pruebas no pasan.
 - **Profesorado:** examen con portada de instrucciones, hasta 4 versiones, solucionario con rúbrica y figuras en blanco para ahorrar tinta; y hojas de problemas de cualquier laboratorio, con las soluciones al final, debajo de cada problema o sin ellas.
 - **Código del examen** (p. ej. `K7P2-QX9A`): guarda qué problema va en cada hueco y lleva una letra de control. El mismo código abre el mismo examen en el simulacro: el profesorado reparte el examen impreso y el alumnado lo corrige en su móvil. Para que los códigos antiguos sigan valiendo, **los problemas nuevos se añaden al final** de cada banco y de cada lista de `pau`.
 

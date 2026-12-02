@@ -3,6 +3,8 @@
 # el workflow de GitHub Pages lo usa como filtro y no publica si algo falla.
 cd "$(dirname "$0")/.."
 python3 build.py || exit 1
+# claves del simulacro en pantalla: cada resultado tiene que coincidir con la solución publicada del banco
+python3 tools/gen_claves_pau.py || exit 1
 fallos=""
 for t in test_func test_neumatica test_automaticos test_materiales test_nucleo; do
   [ -f "tools/$t.py" ] || continue

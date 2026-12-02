@@ -31,7 +31,8 @@ try:
         ok(inv[0] is None and inv[1] is None and inv[2], 'simulacro: un código con una letra cambiada o corto se rechaza; minúsculas y espacios valen')
         pen = pg.evaluate("[0,1,2,3,4,5,6,9].map(__pau.penalty)")
         ok(pen == [0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75], f'simulacro: penalización global por unidades de la UCLM {pen}')
-        # ---------- 2. simulacro: hacer, entregar y corregir
+        # ---------- 2. simulacro en papel: hacer, entregar y corregir con la rúbrica
+        pg.check('input[name=pauMode][value=paper]')
         pg.fill('#pauCode', 'ZZZZ-ZZZZ'); pg.click('#pauCodeF button'); pg.wait_for_timeout(150)
         ok('no es válido' in pg.locator('#pauCodeMsg').inner_text(), 'simulacro: aviso si el código no es válido')
         code = pg.evaluate("__pau.encode([0,1,0,1,2,0,1])")
@@ -65,6 +66,39 @@ try:
         h = pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist'))")
         ok(len(h) == 1 and h[0]['n'] == 9.75 and h[0]['c'] == code and pg.locator('#simApp .pau-hist').count() == 1, f'simulacro: la nota se guarda en el historial {h}')
         pg.screenshot(path=f'{SH}/pau_historial.png')
+        # ---------- 2 bis. simulacro en pantalla con corrección automática
+        allk = pg.evaluate('''(()=>{let n=0,p=0,bad=[];for(const L of Object.values(PAU_DATA.labs))for(const g of L.groups)for(const q of g.p){n++;
+          const r=PAU_AUTO.grade(q,'t',PAU_AUTO.solve(q,'t'),'s');for(const [l,v] of Object.entries(r.parts)){p++;if(v.mark!==1)bad.push(L.id+' '+q.id+l)}if(r.units)bad.push(q.id+' uds')}
+          return {n,p,keyed:PAU_DATA.keyed,bad}})()''')
+        ok(allk['n'] == 69 and allk['keyed'] == 69 and allk['p'] == 196 and not allk['bad'], f"pantalla: las respuestas correctas de los 196 apartados sacan la nota completa {allk['bad'][:3]}")
+        pg.check('input[name=pauMode][value=auto]')
+        ok(pg.evaluate("localStorage.getItem('tei2.pau.mode')") == '"auto"', 'pantalla: se recuerda el modo elegido')
+        code2 = pg.evaluate("__pau.encode([1,0,1,0,0,2,0])")
+        pg.fill('#pauCode', code2); pg.click('#pauCodeF button'); pg.wait_for_timeout(300)
+        ok(pg.locator('.pau-ans').count() == 4, 'pantalla: cada ejercicio tiene «Tus respuestas»')
+        # ejercicio 1 escrito a mano en los campos; el resto, con las respuestas correctas
+        sol1 = pg.evaluate("(()=>{const x=__pau.exam(__pau.S.idx)[0],o=x.opts.find(o=>o.k===__pau.S.ch[0]);return PAU_AUTO.solve(o.p,'0|'+o.k)})()")
+        for k_, v_ in sol1.items():
+            loc = pg.locator(f'#simApp [data-a="{k_}"]')
+            if loc.count() and loc.first.evaluate('e=>e.tagName') == 'SELECT': loc.first.select_option(v_)
+            elif loc.count(): loc.first.fill(v_.replace('.', ','))
+        ok(pg.evaluate("Object.keys(__pau.S.ans).length") >= len(sol1), 'pantalla: lo escrito se guarda mientras se responde')
+        pg.locator('.pau-ex').nth(1).locator('[data-ch=b]').click(); pg.wait_for_timeout(100)
+        ok(pg.locator('.pau-ex').nth(1).locator('.pau-ans').count() == 1, 'pantalla: al cambiar de opción aparecen sus campos')
+        pg.evaluate('''(()=>{const X=__pau.exam(__pau.S.idx);for(let i=1;i<4;i++){const o=X[i].opts.find(o=>o.k===__pau.S.ch[i]);Object.assign(__pau.S.ans,PAU_AUTO.solve(o.p,i+'|'+o.k))}})()''')
+        # un resultado del ejercicio 4 con una unidad de otra magnitud: cuenta como error de unidades pero no resta el apartado
+        wk = pg.evaluate('''(()=>{const X=__pau.exam(__pau.S.idx),o=X[3].opts[0],A=__pau.S.ans;const k=Object.keys(A).find(k=>k.startsWith('3|')&&k.endsWith('|u'));
+          const m=o.p.k.p[k.split('|')[2]][+k.split('|')[3]].m;A[k]=PAU_DATA.wrong[m][0];return k})()''')
+        pg.click('#pauEnd2'); pg.wait_for_timeout(400)
+        ok(pg.locator('#pauTot').inner_text() == '10' and pg.locator('#pauU').inner_text() == '1', f"pantalla: corrección automática 10 con 1 error de unidades ({pg.locator('#pauTot').inner_text()}, {pg.locator('#pauU').inner_text()} · {wk})")
+        ok(pg.locator('.pau-fb').count() >= 8 and pg.locator('.pau-fbi.ko').count() == 0 and 'Detectados automáticamente: 1' in pg.locator('#pauUnote').inner_text(), 'pantalla: cada apartado muestra su corrección y las unidades detectadas')
+        pg.click('[data-u="1"]'); ok(pg.locator('#pauPen').inner_text() == '−0,25' and pg.locator('#pauTot').inner_text() == '9,75', 'pantalla: el contador de unidades se puede ajustar')
+        pg.locator('[data-mk="0|a|0.5"]').click()
+        ok(pg.locator('#pauTot').inner_text() != '9,75', 'pantalla: la rúbrica rellenada se puede cambiar')
+        pg.click('#pauSave'); pg.wait_for_timeout(300)
+        h3 = pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist'))")
+        ok(h3[-1]['m'] == 'a' and 'Pantalla' in pg.locator('#simApp .pau-hist').inner_text(), 'pantalla: el historial indica el modo')
+        pg.evaluate("localStorage.setItem('tei2.pau.hist',JSON.stringify(JSON.parse(localStorage.getItem('tei2.pau.hist')).slice(0,1)))")
         # ---------- 3. modo profesorado
         pg.goto(U + 'tei2/pau/#prof'); pg.wait_for_timeout(500)
         ok(pg.locator('#prof.active').count() == 1 and pg.locator('#profApp select[data-slot]').count() == 7, 'profesorado: #prof abre la pestaña con 7 huecos')
