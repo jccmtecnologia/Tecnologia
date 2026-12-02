@@ -69,8 +69,8 @@ const num=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'));
 function checkChallenge(i){
  const key=sel+i,c=solved[key].c,box=document.querySelector('.chal[data-i="'+i+'"]');
  const ins=[...box.querySelectorAll('input')],vals=ins.map(x=>num(x.value));let all=true,pts=0,chained=false;
- const hit=(v,a,tl)=>isFinite(v)&&Math.abs(v-a)<=Math.max(Math.abs(a)*.01,.011,tl||0);
- const res=c.f.map((f,j)=>{let ok=hit(vals[j],f.a,f.tol);if(!ok&&f.alt&&hit(vals[j],f.alt(vals),f.tol)){ok=true;chained=true}if(!ok)all=false;else pts+=f.p||0;ins[j].style.borderColor=ok?'var(--green)':'var(--red)';return ok});
+ const hit=(v,a,tl,ex)=>isFinite(v)&&Math.abs(v-a)<=(ex?1e-9:Math.max(Math.abs(a)*.01,.011,tl||0));
+ const res=c.f.map((f,j)=>{let ok=hit(vals[j],f.a,f.tol,f.ex);if(!ok&&f.alt&&hit(vals[j],f.alt(vals),f.tol,f.ex)){ok=true;chained=true}if(!ok)all=false;else pts+=f.p||0;ins[j].style.borderColor=ok?'var(--green)':'var(--red)';return ok});
  solved[key].ok=all;box.classList.toggle('done',all);
  const score=c.pts?` <b>Puntuación: ${fmt(pts)} / ${fmt(c.f.reduce((a,f)=>a+(f.p||0),0))}</b>${chained?' (con resultado encadenado)':''}.`:'';
  $('sol'+i).innerHTML=(all?'<span class="good">✔ ¡Correcto!</span>':'<span class="bad">✘ Revisa: '+res.map((o,j)=>o?'':c.f[j].l).filter(Boolean).join(', ')+'</span>')+score+'<br><span class="muted">Solución:</span><br>'+c.s+(all?'':'<br><span class="muted">Resultados: '+c.f.map(f=>fmt(f.a)+(f.u?' '+f.u:'')).join(' · ')+'</span>');

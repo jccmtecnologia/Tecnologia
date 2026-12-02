@@ -1,6 +1,6 @@
 """Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
 
-Cada apartado de los 87 problemas de los bancos lleva uno o varios campos:
+Cada apartado de los 105 problemas de los bancos lleva uno o varios campos:
   N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
          encadenados (se recalcula con los resultados anteriores del alumno)
   SET    varios valores sin orden (p. ej. dos polos reales)
@@ -67,15 +67,21 @@ for m_, us in UNITS.items():
 DEFAULT_MAG.update({'MPa': 'tension', 'GPa': 'tension', 'kp/mm²': 'dureza', 'Pa': 'presion', '%': 'adim'})
 
 # ---------------- tipos de campo ----------------
-def N(n, l, u, f, mag=None, tol=None, ab=False):
+def N(n, l, u, f, mag=None, tol=None, ab=False, raw=None):
     """u = '' → número sin unidad (sin desplegable). tol: tolerancia absoluta en la unidad u (por defecto, 1 % relativo).
-    ab: se compara el valor absoluto (parte imaginaria ±)."""
+    ab: se compara el valor absoluto (parte imaginaria ±). raw: texto con el que se muestra la respuesta correcta
+    (códigos binarios: 0101 1001 y no 1.011.001)."""
     if u and (mag or DEFAULT_MAG.get(u)) is None: raise ValueError('unidad desconocida ' + u)
     d = {'t': 'num', 'n': n, 'l': l, 'u': u, 'f': f}
     if u: d['m'] = mag or DEFAULT_MAG[u]
     if tol is not None: d['tol'] = tol
     if ab: d['ab'] = 1
+    if raw is not None: d['raw'] = raw
     return d
+def I(n, l, v, raw=None):
+    """número entero exacto sin unidad (recuentos, valores decimales, códigos binarios escritos como cifras)"""
+    if raw is not None: assert int(raw.replace(' ', '')) == v, (raw, v)
+    return N(n, l, '', str(v), tol=0.4, raw=raw)
 def SET(l, vals, tol=0.02): return {'t': 'set', 'l': l, 'a': vals, 'tol': tol}
 def SEL(l, o, a=0): return {'t': 'sel', 'l': l, 'o': o, 'a': a}
 def CHK(l, it): return {'t': 'chk', 'l': l, 'o': [[t, bool(v)] for t, v in it]}
@@ -520,6 +526,67 @@ K(L, '6.3', dict(VL=400, Pu=7500, eta=0.88, cf=0.85),
   b=[N('IL', 'Corriente de línea', 'A', 'Pab/(sqrt(3)*VL*cf)')],
   c=[N('S', 'Potencia aparente', 'VA', 'Pab/cf'), N('Q', 'Potencia reactiva', 'var', 'sqrt(S**2-Pab**2)')])
 
+# =================================================================== ELECTRÓNICA DIGITAL COMBINACIONAL
+# Los números (decimales, recuentos y códigos binarios) son enteros exactos: I(). Las expresiones booleanas se eligen
+# entre varias (la mínima, una equivalente sin simplificar o un error típico) para no depender del modo de escribirlas.
+L = 'digital-combinacional'
+K(L, '1.1', a=[I('b', '213 en binario', 11010101, raw='11010101')],
+  b=[SEL('213 en hexadecimal', ['D5', '5D', 'C5', 'D3']), I('o', '213 en octal', 325)],
+  c=[I('d1', '2E₁₆ en decimal', 46), I('d2', '1101 1001₂ en decimal', 217)])
+K(L, '1.2', a=[I('bcd', '59 en BCD', 1011001, raw='0101 1001'), I('bn', '59 en binario natural', 111011, raw='111011')],
+  b=[I('nb', 'Bits en BCD', 8), I('nn', 'Bits en binario natural', 6)],
+  c=[I('d', 'Número decimal', 873), SEL('¿Es válido 1010 en BCD?', ['No: vale 10, que no es una cifra decimal', 'Sí: es el 10 en BCD', 'Sí: es el 5 en BCD'])])
+K(L, '1.3', a=[I('s', 'Suma en binario', 100010001, raw='100010001')],
+  b=[I('d', 'Resultado en decimal', 273)],
+  c=[SEL('¿Cabe en un registro de 8 bits?', ['No: el máximo es 255 y hay desbordamiento', 'Sí: con 8 bits se llega hasta 511', 'Sí, porque el acarreo final se desprecia']),
+     I('nb', 'Bits necesarios', 9)])
+K(L, '2.1', a=[SEL('Función del circuito', ['F = (A + B)·C̅', 'F = A + B·C̅', 'F = (A + B)·C', 'F = A·B·C̅'])],
+  b=[SET('Mintérminos', [2, 4, 6])],
+  c=[I('F', 'Valor de F', 0)])
+K(L, '2.2', a=[SEL('Función simplificada', ['F = A + B', 'F = A·B', 'F = A ⊕ B', 'F = 1'])],
+  b=[SET('Mintérminos', [1, 2, 3])],
+  c=[SEL('Puerta equivalente', ['OR', 'AND', 'XOR', 'NAND'])])
+K(L, '2.3', a=[SEL('Expresión de F', ['F = NAND(A, B) ⊕ C', 'F = (A·B) ⊕ C', 'F = NAND(A, B) + C', 'F = NAND(A, B)·C'])],
+  b=[SET('Mintérminos', [0, 2, 4, 7])],
+  c=[I('n', 'Filas con F = 1', 4)])
+K(L, '3.1', a=[SET('Mintérminos', [3, 5, 6, 7])],
+  b=[SET('Maxtérminos', [0, 1, 2, 4])],
+  c=[SEL('Función simplificada', ['F = A·B + A·C + B·C', 'F = A·B·C', 'F = A + B + C', 'F = A·B + C'])])
+K(L, '3.2', a=[SET('Mintérminos', [13, 14, 15])],
+  b=[I('nM', 'Número de maxtérminos', 13)],
+  c=[SEL('Función simplificada', ['F = A·B·C + A·B·D', 'F = A·B·C·D', 'F = A·B + C + D', 'F = A + B·(C + D)'])])
+K(L, '3.3', a=[SET('Mintérminos', [0, 1, 3])],
+  b=[SET('Indiferencias', [4, 5])],
+  c=[SEL('Función simplificada', ['F = B̅ + A̅·C', 'F = A̅·B̅ + A̅·C', 'F = B̅ + C', 'F = A̅ + B̅'])])
+K(L, '4.1', a=[SEL('Función simplificada', ['F = B·D + B̅·D̅', 'F = B ⊕ D', 'F = B̅·D + B·D̅', 'F = A·B + C·D'])],
+  b=[I('g', 'Número de grupos', 2)],
+  c=[I('nl', 'Número de literales', 4)])
+K(L, '4.2', a=[SEL('Función simplificada', ['F = A + B·C', 'F = A·B̅·C̅ + A̅·B·C', 'F = A + B', 'F = B·C'])],
+  b=[I('l1', 'Literales sin indiferencias', 6)],
+  c=[I('l2', 'Literales con indiferencias', 3)])
+K(L, '4.3', a=[SET('Mintérminos', [4, 8, 9, 12, 13, 14]),
+               SEL('Función simplificada', ['F = A·C̅ + A·B·D̅ + B·C̅·D̅', 'F = A·C̅ + B·D̅', 'F = A·B + C̅·D̅', 'F = A·C̅ + A·B·D̅'])],
+  b=[I('nt', 'Número de términos', 3)],
+  c=[I('nl', 'Número de literales', 8)])
+K(L, '5.1', a=[SEL('Función simplificada', ['F = A·C + B·C', 'F = A + B + C', 'F = A·B·C', 'F = A·B + C'])],
+  b=[I('n', 'Puertas NAND', 3)],
+  c=[SEL('Expresión con NAND', ['F = NAND(NAND(A, C), NAND(B, C))', 'F = NAND(A, B, C)', 'F = NAND(NAND(A, B), C)', 'F = NOR(NOR(A, C), NOR(B, C))'])])
+K(L, '5.2', a=[SEL('Función simplificada', ['F = C + A·B', 'F = A·B·C', 'F = A + B + C', 'F = C·(A + B)'])],
+  b=[I('n', 'Puertas de dos entradas', 2)],
+  c=[I('e', 'Entradas de puerta', 4)])
+K(L, '5.3', a=[I('n', 'Puertas NOR', 4)],
+  b=[SET('Mintérminos', [2, 3, 5, 7])],
+  c=[SEL('Expresión con NOR', ['F = NOR(NOR(A, B), NOR(NOR(A, A), C))', 'F = NOR(A, B, C)', 'F = NOR(NOR(A, B), NOR(A, C))', 'F = NAND(NAND(A, B), NAND(A, C))'])])
+K(L, '6.1', a=[I('n', 'Número de salidas', 8)],
+  b=[SEL('Salida activa', ['Y₅', 'Y₂', 'Y₃', 'Y₆'])],
+  c=[SEL('Montaje de F', ['Una OR con las salidas Y₁, Y₂, Y₄ e Y₇', 'Una AND con las salidas Y₁, Y₂, Y₄ e Y₇', 'Una OR con las salidas Y₀, Y₃, Y₅ e Y₆', 'No se puede: hace falta un multiplexor'])])
+K(L, '6.2', a=[I('n', 'Entradas de selección', 2)],
+  b=[I('Y', 'Salida', 1)],
+  c=[I('n16', 'Entradas de selección con 16 datos', 4)])
+K(L, '6.3', a=[SEL('Semisumador', ['S = A ⊕ B y C = A·B', 'S = A + B y C = A·B', 'S = A·B y C = A ⊕ B', 'S = A ⊕ B y C = A + B'])],
+  b=[I('S', 'Suma S', 1), I('Co', 'Acarreo Cₒ', 1)],
+  c=[I('n', 'Sumadores completos', 4), I('s', 'Resultado', 1100, raw='1100')])
+
 # =================================================================== COMPROBACIONES
 FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max, tan=tan, atan=atan)
 NUM = re.compile(r'[−-]?\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|[−-]?\d+(?:,\d+)?')
@@ -562,7 +629,8 @@ for lab, L_ in data['labs'].items():
                         else: v = eval(f['f'], dict(ns))
                         ns[f['n']] = v
                         cand = nums(segs.get(l, '')) or nums(sol)
-                        okv = any(abs(abs(c) - abs(v)) <= max(0.011 * abs(v), 0.006, f.get('tol', 0) or 0) for c in cand)
+                        if 'raw' in f and f['raw'] not in segs.get(l, ''): errs.append(f'{lab} {p["id"]}{l} {f["n"]}: «{f["raw"]}» no aparece en la solución')
+                        okv = ('raw' in f and f['raw'] in segs.get(l, '')) or any(abs(abs(c) - abs(v)) <= max(0.011 * abs(v), 0.006, f.get('tol', 0) or 0) for c in cand)
                         if not okv: errs.append(f'{lab} {p["id"]}{l} {f["n"]} = {v:.6g} no aparece en la solución: {segs.get(l, "")[:120]}')
                         checked += 1
                     if f['t'] == 'set':

@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const CORE = path.join(__dirname, '..', 'src', 'core');
 const sdir = path.resolve(process.argv[2]);
 const subj = JSON.parse(fs.readFileSync(path.join(sdir, 'asignatura.json'), 'utf8'));
-const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'figs.js', 'theory.js', 'banco.js'];
+const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'logic.js', 'figs.js', 'theory.js', 'banco.js'];
 const STOP = new Set('a al algo como con cual cuando de del desde donde el ella en entre es esa ese eso esta este esto hay la las lo los mas mismo muy no o para pero por que se sea si sin sobre son su sus tambien tiene un una uno unos y ya'.split(' '));
 const plain = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

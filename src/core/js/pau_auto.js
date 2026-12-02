@@ -102,7 +102,7 @@ function grade(p,pre,A,seed){
     r.frac=ok?1:0;
     const yours=isFinite(x)?`${esc(A[key])}${uu?' '+esc(uu):''}`:'sin responder';
     r.msg=`${ok?'✔':'✘'} ${esc(f.l)}: <b>${yours}</b>`+(ok?(chained?` <span class="pau-tag">encadenado</span> con tus resultados anteriores sale ${nice(ks)}${unitShown}`:'')
-     :` · correcto: ${nice(k)}${unitShown}`+(isFinite(ks)&&!tolOK(ks,k,f)?` (con tus resultados anteriores, ${nice(ks)}${unitShown})`:''))+
+     :` · correcto: ${f.raw!=null?esc(f.raw):nice(k)}${unitShown}`+(isFinite(ks)&&!tolOK(ks,k,f)?` (con tus resultados anteriores, ${nice(ks)}${unitShown})`:''))+
      (unitErr&&isFinite(x)?` <span class="pau-tag bad">unidad: ${uu?'«'+esc(uu)+'» no es de esta magnitud':'falta la unidad'}</span>`:'')}
    else if(f.t==='set'){const ins=f.a.map((_,q)=>num(A[`${key}|${q}`])),used=new Set();let hit=0;
     f.a.forEach(k=>{const q=ins.findIndex((x,ix)=>!used.has(ix)&&isFinite(x)&&Math.abs(x-k)<=f.tol);if(q>=0){used.add(q);hit++}});

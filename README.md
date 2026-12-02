@@ -14,6 +14,7 @@ python3 tools/test_neumatica.py  # laboratorio de neumática: simulaciones, teor
 python3 tools/test_automaticos.py  # sistemas automáticos: motor (comparado con sympy), simulaciones, editor, simulacro y PDF
 python3 tools/test_materiales.py   # materiales y ensayos: modelo, simulaciones, simulacro con unidades, PDF y móvil
 python3 tools/test_alterna.py      # corriente alterna: modelo con complejos (comparado con Python), simulaciones, retos, simulacro con unidades, PDF y móvil
+python3 tools/test_digital.py      # electrónica digital: motor lógico (Quine-McCluskey comparado por fuerza bruta), simulaciones, editor con retos, simulacro, PDF y móvil
 python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
 
@@ -28,6 +29,7 @@ Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos) y,
 | Tecnología e Ingeniería II | Sistemas automáticos | 4 simulaciones (lazo abierto y cerrado con horno y depósito, álgebra de bloques, estabilidad y rango de K, reguladores PID), editor de diagramas de bloques con regla de Mason y 8 retos, calculadora; 16 apartados, 72 preguntas, 15 retos, simulacro PAU opciones a y b, 15 problemas |
 | Tecnología e Ingeniería II | Materiales y ensayos | 5 simulaciones (redes BCC y FCC con propiedades, ensayo de tracción con curva σ–ε y descarga, dureza Brinell, Vickers y Rockwell, péndulo de Charpy con transición dúctil-frágil, tratamientos) y calculadora; 17 apartados, 84 preguntas, 18 retos, simulacro PAU del Ejercicio 4 con selector de unidades (4 variantes), 15 problemas |
 | Tecnología e Ingeniería II | Corriente alterna | 6 simulaciones (onda senoidal con osciloscopio, fasor y alternador, y reto de lectura; R, L y C con desfases y reactancia frente a f; RLC serie con fasores, triángulos y resonancia; paralelo y mixtos con complejos o Boucherot; potencias de un taller y batería de condensadores; trifásica en estrella y triángulo, de ampliación) y calculadora con números complejos; 18 apartados, 96 preguntas, 18 retos, simulacro PAU de alterna con selector de unidades (4 variantes), 18 problemas |
+| Tecnología e Ingeniería II | Electrónica digital combinacional | 6 simulaciones (numeración, BCD y suma binaria; las siete puertas en ASA y DIN con comprobador de Boole; del enunciado a la tabla de verdad y las formas canónicas; Karnaugh de 2 a 4 variables agrupando a mano, con indiferencias; diseño AND-OR, solo NAND, solo NOR y con puertas de dos entradas; bloques combinacionales, de ampliación), editor libre de circuitos con 11 retos y calculadora (Quine-McCluskey); 17 apartados, 96 preguntas, 15 retos, simulacro PAU de digital (4 variantes), 18 problemas |
 
 ## Licencia
 
@@ -95,6 +97,13 @@ src/
       figs.js                   FIG: esquemas, fasores, triángulos y osciloscopio; va en `scripts` porque lo usan las simulaciones
                                 (el build no lo vuelve a cargar con la teoría)
       evau.js                   LAB.quizExtra: ejercicio de alterna (serie, paralelo, potencias u onda) con valor + unidad
+    digital-combinacional/      mismo esquema, más:
+      logic.js                  LG: lectura de expresiones (A', ¬A, !A, ~A, /A, ⊕), tablas de verdad, formas canónicas,
+                                Quine-McCluskey con cobertura mínima exacta, síntesis AND-OR, NAND, NOR y de dos entradas, bases y BCD
+      figs.js                   FIG: puertas en simbología ASA o DIN (selector común guardado en el dispositivo), circuitos, mapas de Karnaugh
+      sims_editor.js            editor libre de circuitos lógicos con 11 retos (solo NAND, solo NOR, número máximo de puertas)
+      evau.js                   LAB.quizExtra: ejercicio de digital (numeración, enunciado, Karnaugh o solo NAND); una expresión
+                                equivalente pero no mínima vale la mitad
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
   pau_data.js                   bancos de problemas de una asignatura para el simulacro PAU (dibuja las figuras y separa apartados)
   search_index.js               índice del buscador del portal (teoría y problemas)

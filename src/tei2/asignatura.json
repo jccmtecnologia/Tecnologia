@@ -54,8 +54,8 @@
    "block": "D",
    "icon": "🔢",
    "title": "Electrónica digital combinacional",
-   "card": "Puertas lógicas, tablas de verdad y mapas de Karnaugh.",
-   "status": "próximamente"
+   "card": "Sistemas de numeración y suma binaria, puertas lógicas y álgebra de Boole, del enunciado a la tabla de verdad, mapas de Karnaugh con indiferencias, diseño con NAND o NOR, editor de circuitos con retos y bloques combinacionales.",
+   "criterio": "4.5"
   },
   {
    "id": "digital-secuencial",

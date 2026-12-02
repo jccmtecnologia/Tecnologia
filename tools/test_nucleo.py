@@ -70,7 +70,7 @@ try:
         allk = pg.evaluate('''(()=>{let n=0,p=0,bad=[];for(const L of Object.values(PAU_DATA.labs))for(const g of L.groups)for(const q of g.p){n++;
           const r=PAU_AUTO.grade(q,'t',PAU_AUTO.solve(q,'t'),'s');for(const [l,v] of Object.entries(r.parts)){p++;if(v.mark!==1)bad.push(L.id+' '+q.id+l)}if(r.units)bad.push(q.id+' uds')}
           return {n,p,keyed:PAU_DATA.keyed,bad}})()''')
-        ok(allk['n'] == 87 and allk['keyed'] == 87 and allk['p'] == 250 and not allk['bad'], f"pantalla: las respuestas correctas de los 250 apartados sacan la nota completa {allk['bad'][:3]}")
+        ok(allk['n'] == 105 and allk['keyed'] == 105 and allk['p'] == 304 and not allk['bad'], f"pantalla: las respuestas correctas de los 304 apartados sacan la nota completa {allk['bad'][:3]}")
         pg.check('input[name=pauMode][value=auto]')
         ok(pg.evaluate("localStorage.getItem('tei2.pau.mode')") == '"auto"', 'pantalla: se recuerda el modo elegido')
         code2 = pg.evaluate("__pau.encode([1,0,1,0,0,2,0])")
@@ -167,7 +167,7 @@ try:
         pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.classList.contains('skip')"), 'accesibilidad: el primer Tab lleva a «Saltar al contenido»')
         if os.path.exists(AXE):
             axe = open(AXE).read(); viol = {}
-            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/']:
+            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/']:
                 pg.goto(U + u); pg.wait_for_timeout(500)
                 tabs = pg.evaluate("[...document.querySelectorAll('nav#tabs button')].map(b=>b.dataset.tab)") or [None]
                 for t in tabs:
