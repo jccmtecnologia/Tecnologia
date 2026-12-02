@@ -188,7 +188,7 @@ try:
             n = int(subprocess.run(['pdfinfo', f'{SH}/automaticos_{mode}.pdf'], capture_output=True, text=True).stdout.split('Pages:')[1].split()[0])
             print(f'   PDF {mode}: {n} páginas')
         pg.goto('http://localhost:8793/tei2/'); pg.wait_for_timeout(500)
-        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 7, 'portal: 7 laboratorios disponibles')
+        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 8, 'portal: 8 laboratorios disponibles')
         ok(not errs, 'sin errores de JavaScript ' + str(errs[:3]))
         p2 = b.new_page(); e2 = []; ext = []
         p2.on('pageerror', lambda e: e2.append(str(e))); p2.on('request', lambda r: ext.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) else None)

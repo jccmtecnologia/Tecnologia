@@ -1,0 +1,171 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un semáforo, un contador de personas o el teclado de un ascensor tienen algo que un circuito combinacional no tiene: <b>memoria</b>. Su salida depende de lo que ha pasado antes, no solo de las entradas de ahora. La pieza que guarda un bit es el <b>biestable</b>; con varios biestables y un <b>reloj</b> se construyen contadores, registros y máquinas que siguen una secuencia de estados.</p>
+<div class="grid">
+<div class="card"><h3>🔁 Biestables</h3><p>RS con puertas NOR y NAND, RS síncrono, D, JK y T, activos por nivel o por flanco, con entradas asíncronas de puesta a 1 y a 0.</p><div class="formula">JK: 00 mantiene · 01 reset · 10 set · 11 bascula</div></div>
+<div class="card"><h3>📈 Cronogramas</h3><p>El ejercicio típico: con las entradas y el reloj dibujados, completa tú la salida Q flanco a flanco y compruébala.</p><div class="formula">Q(t+1) = f(entradas, Q)</div></div>
+<div class="card"><h3>🔢 Contadores</h3><p>Asíncronos y síncronos, ascendentes y descendentes, de módulo 2ⁿ o de módulo N con puesta a cero, como divisores de frecuencia.</p><div class="formula">f(Qₙ) = f / 2ⁿ⁺¹</div></div>
+<div class="card"><h3>➡️ Registros</h3><p>Registros de desplazamiento serie y paralelo, en anillo y Johnson: cómo viajan los bits y para qué sirven.</p><div class="formula">SISO · SIPO · PISO · PIPO</div></div>
+<div class="card"><h3>🛠️ Editor con reloj</h3><p>Monta circuitos con puertas y biestables, da pulsos de reloj, mira el cronograma y supera los retos.</p><div class="formula">divisor, contador, registro…</div></div>
+<div class="card"><h3>🧭 Máquinas de estados</h3><p>De ampliación: diagrama de estados, tabla de transiciones y diseño con biestables D de un detector de secuencia o un semáforo.</p><div class="formula">estado + entrada → estado siguiente</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un circuito <b>combinacional</b> no tiene memoria: su salida depende solo de las entradas de ese instante. Uno <b>secuencial</b> tiene memoria: la salida depende también de su <b>estado</b>, es decir, de lo que ha ocurrido antes.</li>
+<li>El <b>reloj</b> (CLK) es una señal cuadrada que marca cuándo cambian los biestables síncronos: en el <b>flanco de subida</b> (de 0 a 1), en el <b>de bajada</b> o mientras el reloj está a 1 (por <b>nivel</b>).</li>
+<li>Q̅ es siempre la negación de Q. En la PAU de Castilla-La Mancha la electrónica secuencial entra como teoría (diferencia entre circuitos combinacionales y secuenciales); los cronogramas, contadores y registros te preparan para entenderla y para el bachillerato de ingeniería.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con problemas resueltos, banco de problemas y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de electrónica secuencial y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="biestables">
+<h2>Simulación 1 · Biestables</h2>
+<p>Un <b>biestable</b> (flip-flop) guarda un bit: tiene dos estados estables, Q = 0 y Q = 1, y se queda en el último hasta que sus entradas lo cambian. Cambia las entradas, da pulsos de reloj y mira cómo responde y cómo se dibuja su cronograma.</p>
+<div class="lab">
+<div class="card">
+<label for="biTipo">Biestable</label><select id="biTipo"><option value="rsnor">RS asíncrono con puertas NOR</option><option value="rsnand">RS asíncrono con puertas NAND (S̅ y R̅)</option><option value="RS">RS síncrono</option><option value="D" selected>D</option><option value="JK">JK</option><option value="T">T</option></select>
+<label for="biModo">Disparo</label><select id="biModo"><option value="subida">Por flanco de subida</option><option value="bajada">Por flanco de bajada</option><option value="nivel">Por nivel alto (latch)</option></select>
+<div class="chk"><input type="checkbox" id="biAsync"><label for="biAsync" style="margin:0">Entradas asíncronas PR̅ y CLR̅ (activas a nivel bajo)</label></div>
+<label>Entradas (pulsa para cambiarlas)</label><div class="bitrow" id="biIns"></div>
+<div class="playbar" style="margin-top:10px"><button class="btn primary" type="button" id="biPulse">⏱ Pulso de reloj</button><button class="btn" type="button" id="biClk">CLK = 0</button><button class="btn" type="button" id="biReset">Borrar cronograma</button></div>
+<p id="biMsg" class="muted"></p>
+<div class="simreto"><button class="btn" type="button" id="biQ">🎲 Reto: ¿cuánto valdrá Q?</button>
+<div id="biQBox" hidden><p id="biQTxt"></p><div class="playbar"><button class="btn" type="button" data-qa="0">Q = 0</button><button class="btn" type="button" data-qa="1">Q = 1</button><button class="btn" type="button" data-qa="x">Prohibido / indeterminado</button></div><p id="biQMsg"></p></div></div>
+</div>
+<div>
+<div class="figrow" id="biFigs"><div class="svgstage" id="biFig"></div><div class="svgstage" id="biGates"></div></div>
+<div class="svgstage" id="biCrono" style="margin-top:10px"></div>
+<div class="kgrid" id="biK"></div>
+</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Tabla característica y tabla de excitación</h3><div class="figrow" id="biTabs"></div><div id="biTxt"></div></div>
+</section>
+
+<section class="panel" id="cronogramas">
+<h2>Simulación 2 · Cronogramas</h2>
+<p>El ejercicio clásico de los biestables: se dan el reloj y las entradas y hay que dibujar la salida. Pulsa en cada tramo de la fila <b>Q</b> para ponerlo a 0 o a 1 y comprueba tu cronograma. Recuerda: en un biestable por flanco, Q solo cambia en los <b>flancos activos</b> (las líneas naranjas numeradas) y con el valor que tenían las entradas justo antes.</p>
+<div class="lab">
+<div class="card">
+<label for="crTipo">Biestable</label><select id="crTipo"><option value="RS">RS síncrono</option><option value="D">D</option><option value="JK" selected>JK</option><option value="T">T</option></select>
+<label for="crModo">Flanco activo</label><select id="crModo"><option value="subida" selected>De subida</option><option value="bajada">De bajada</option></select>
+<label for="crN">Periodos de reloj: <b id="crNV">8</b></label><input id="crN" type="range" min="4" max="12" step="1" value="8">
+<label for="crQ0">Q inicial</label><select id="crQ0"><option value="0">Q = 0</option><option value="1">Q = 1</option></select>
+<div class="playbar" style="margin-top:10px"><button class="btn primary" type="button" id="crNew">🎲 Nuevo cronograma</button></div>
+<div class="playbar"><button class="btn primary" type="button" id="crChk">✔ Comprobar</button><button class="btn" type="button" id="crSol">Ver solución</button><button class="btn" type="button" id="crClr">Borrar mi Q</button></div>
+<p id="crMsg" class="muted"></p>
+</div>
+<div><div class="kgrid" id="crK" style="margin-top:0"></div><div class="card" id="crHow"><p style="margin:0">Pulsa los tramos de la fila <b>Q</b> (entre dos flancos activos) para ponerlos a 1, a 0 o borrarlos. En cada flanco, mira las entradas <b>justo antes</b> de la línea naranja y aplica la tabla del biestable al valor que tenía Q.</p></div></div>
+</div>
+<div class="svgstage" id="crFig" style="margin-top:14px"></div>
+<div class="card" style="margin-top:14px"><h3>Flanco a flanco</h3><div id="crSteps" class="tblwrap" tabindex="0" role="region" aria-label="Resolución flanco a flanco"></div></div>
+</section>
+
+<section class="panel" id="contadores">
+<h2>Simulación 3 · Contadores</h2>
+<p>Un <b>contador</b> es un grupo de biestables que recorre una secuencia de estados con cada pulso de reloj. Con n biestables se cuentan hasta 2ⁿ estados; para un <b>módulo N</b> menor, se vuelve a 0 al llegar a N. Cada salida divide la frecuencia del reloj.</p>
+<div class="lab">
+<div class="card">
+<label for="coTipo">Tipo</label><select id="coTipo"><option value="asinc" selected>Asíncrono (en cascada)</option><option value="sinc">Síncrono (reloj común)</option></select>
+<label for="coDir">Sentido</label><select id="coDir"><option value="up" selected>Ascendente</option><option value="down">Descendente</option></select>
+<label for="coBits">Biestables: <b id="coBitsV">3</b></label><input id="coBits" type="range" min="2" max="4" step="1" value="3">
+<label for="coMod">Módulo: <b id="coModV">8</b></label><input id="coMod" type="range" min="2" max="8" step="1" value="8">
+<label for="coF">Frecuencia del reloj: <b id="coFV">1000</b> Hz</label><input id="coF" type="range" min="1" max="10000" step="1" value="1000">
+<div class="playbar" style="margin-top:10px"><button class="btn primary" type="button" id="coPulse">⏱ Pulso</button><button class="btn" type="button" id="coPlay">▶ Automático</button><button class="btn" type="button" id="coReset">⟲ A cero</button></div>
+<div class="corow"><div class="svgstage" id="coSeg"></div><p id="coMsg" class="muted"></p></div>
+<div class="simreto"><button class="btn" type="button" id="coQ">🎲 Reto: estado tras n pulsos</button>
+<div id="coQBox" hidden><p id="coQTxt"></p><label for="coQA">Estado (en decimal)</label><input type="text" id="coQA" inputmode="numeric" autocomplete="off"><div class="playbar"><button class="btn primary" type="button" id="coQChk">Comprobar</button></div><p id="coQMsg"></p></div></div>
+</div>
+<div>
+<div class="svgstage" id="coFig"></div>
+<div class="svgstage" id="coCrono" style="margin-top:10px"></div>
+<div class="kgrid" id="coK"></div>
+</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Secuencia y diseño</h3><div id="coSteps"></div></div>
+</section>
+
+<section class="panel" id="registros">
+<h2>Simulación 4 · Registros de desplazamiento</h2>
+<p>Un <b>registro</b> es un grupo de biestables D que guarda una palabra de n bits. En un registro de <b>desplazamiento</b>, con cada pulso de reloj cada bit pasa al biestable de al lado: así se convierten datos de serie a paralelo y al revés, o se multiplica y divide por 2.</p>
+<div class="lab">
+<div class="card">
+<label for="rgModo">Modo</label><select id="rgModo"><option value="serie" selected>Entrada serie E</option><option value="anillo">Contador en anillo</option><option value="johnson">Contador Johnson</option></select>
+<label for="rgDir">Sentido</label><select id="rgDir"><option value="der" selected>Hacia la derecha (entra por Q0)</option><option value="izq">Hacia la izquierda (entra por Q3)</option></select>
+<label id="rgELbl">Entrada serie E</label><div class="bitrow" id="rgE"></div>
+<label>Carga en paralelo</label><div class="bitrow" id="rgP"></div>
+<div class="playbar" style="margin-top:10px"><button class="btn primary" type="button" id="rgPulse">⏱ Pulso</button><button class="btn" type="button" id="rgLoad">⤓ Cargar en paralelo</button><button class="btn" type="button" id="rgReset">⟲ A cero</button></div>
+<p id="rgMsg" class="muted"></p>
+<div class="simreto"><button class="btn" type="button" id="rgQ">🎲 Reto: contenido tras los pulsos</button>
+<div id="rgQBox" hidden><p id="rgQTxt"></p><label for="rgQA">Contenido Q0 Q1 Q2 Q3 (cuatro bits, p. ej. 0110)</label><input type="text" id="rgQA" inputmode="numeric" autocomplete="off"><div class="playbar"><button class="btn primary" type="button" id="rgQChk">Comprobar</button></div><p id="rgQMsg"></p></div></div>
+</div>
+<div><div class="svgstage" id="rgFig"></div><div class="svgstage" id="rgCrono" style="margin-top:10px"></div><div class="kgrid" id="rgK"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Estados del registro</h3><div id="rgSteps" class="tblwrap" tabindex="0" role="region" aria-label="Estados del registro"></div></div>
+</section>
+
+<section class="panel" id="editor">
+<h2>Editor de circuitos secuenciales</h2>
+<p>Añade puertas y biestables (activos por flanco de subida), une una <b>salida</b> (punto naranja) con una <b>entrada</b> (punto azul) pulsando primero una y luego la otra, y da pulsos de reloj. Cada biestable tiene su entrada de reloj ▷: llévale <b>CLK</b> o, en un contador asíncrono, la salida de otro biestable. Elige un reto y compruébalo.</p>
+<div class="edtool">
+<label for="edReto" class="sr">Reto</label><select id="edReto" aria-label="Reto"></select>
+<button class="btn primary" type="button" id="edChk">✔ Comprobar el reto</button>
+<div class="seg symseg" role="group" aria-label="Simbología"><button type="button" data-v="asa" class="active">ASA</button><button type="button" data-v="din">DIN</button></div>
+</div>
+<p id="edRetoTxt"></p>
+<div class="edwrap">
+<div class="card edpal" id="edPal"><h4>Biestables</h4></div>
+<div><div class="svgstage edstage" id="edStage" tabindex="0" aria-label="Zona de montaje del circuito"></div><p class="edmsg" id="edMsg">Pulsa un biestable o una puerta de la paleta para añadirlo.</p>
+<div class="playbar"><button class="btn primary" type="button" id="edPulse">⏱ Pulso de reloj</button><button class="btn" type="button" id="edRst">⟲ Biestables a 0</button></div>
+<div class="svgstage" id="edCrono" style="margin-top:8px"></div></div>
+<div class="card edprop"><h3>Estado del montaje</h3><div id="edState"></div>
+<div class="playbar"><button class="btn" type="button" id="edDel">🗑 Borrar lo seleccionado</button><button class="btn" type="button" id="edClr">Vaciar</button></div></div>
+</div>
+</section>
+
+<section class="panel" id="maquinas">
+<h2>Simulación 5 · Máquinas de estados <span class="badge">Ampliación</span></h2>
+<p>Un circuito secuencial síncrono es una <b>máquina de estados</b>: en cada pulso de reloj pasa de un estado a otro según sus entradas. Se describe con un <b>diagrama de estados</b> y se construye con biestables D (uno por bit del código del estado) y puertas que calculan el estado siguiente.</p>
+<div class="lab">
+<div class="card">
+<label for="maQ">Máquina</label><select id="maQ"></select>
+<p id="maDesc" class="muted"></p>
+<label>Entradas</label><div class="bitrow" id="maIns"></div>
+<div class="playbar" style="margin-top:10px"><button class="btn primary" type="button" id="maPulse">⏱ Pulso</button><button class="btn" type="button" id="maReset">⟲ Estado inicial</button></div>
+<label for="maSeq" style="margin-top:12px">O escribe una secuencia de entradas (un valor por pulso)</label><input type="text" id="maSeq" autocomplete="off" placeholder="p. ej. 1101011">
+<div class="playbar"><button class="btn" type="button" id="maRun">▶ Aplicar la secuencia</button></div>
+<p id="maMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="maFig"></div><div class="svgstage" id="maCrono" style="margin-top:10px"></div><div class="kgrid" id="maK"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Tabla de transiciones y diseño con biestables D</h3><div id="maSteps"></div></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora de electrónica secuencial</h2>
+<p>Resultados con todos los pasos para comprobar tus ejercicios.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>1 · Cronograma de un biestable</h3>
+<label for="c1t">Biestable</label><select id="c1t"><option value="JK">JK</option><option value="D">D</option><option value="T">T</option><option value="RS">RS síncrono</option></select>
+<label for="c1a" id="c1aL">J en cada flanco (bits seguidos)</label><input type="text" id="c1a" value="10110011" autocomplete="off">
+<label for="c1b" id="c1bL">K en cada flanco</label><input type="text" id="c1b" value="01110010" autocomplete="off">
+<label for="c1q">Q inicial</label><select id="c1q"><option value="0">0</option><option value="1">1</option></select>
+<div class="calcout" id="c1Out"></div></div>
+<div class="card"><h3>2 · Contador y divisor de frecuencia</h3>
+<label for="c2m">Módulo N (número de estados)</label><input type="text" id="c2m" value="10" autocomplete="off">
+<label for="c2f">Frecuencia del reloj (Hz)</label><input type="text" id="c2f" value="1000" autocomplete="off">
+<label for="c2p">Pulsos aplicados desde 0</label><input type="text" id="c2p" value="27" autocomplete="off">
+<div class="calcout" id="c2Out"></div></div>
+<div class="card"><h3>3 · Registro de desplazamiento</h3>
+<label for="c3i">Contenido inicial Q0 Q1 Q2 Q3</label><input type="text" id="c3i" value="0000" autocomplete="off">
+<label for="c3e">Bits que entran por E (uno por pulso)</label><input type="text" id="c3e" value="1011" autocomplete="off">
+<label for="c3m">Modo</label><select id="c3m"><option value="serie">Entrada serie, hacia la derecha</option><option value="anillo">Anillo</option><option value="johnson">Johnson</option></select>
+<div class="calcout" id="c3Out"></div></div>
+<div class="card wide"><h3>4 · Diseño de un contador síncrono</h3>
+<label for="c4m">Módulo N</label><input type="text" id="c4m" value="6" autocomplete="off">
+<label for="c4t">Biestables</label><select id="c4t"><option value="JK">JK</option><option value="T">T</option><option value="D">D</option></select>
+<label for="c4d">Sentido</label><select id="c4d"><option value="up">Ascendente</option><option value="down">Descendente</option></select>
+<div class="calcout" id="c4Out"></div></div>
+</div>
+</section>

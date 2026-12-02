@@ -15,7 +15,7 @@ try:
   ok(pg.locator('.pt-card').count()==1,'portal raíz: 1 asignatura')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card:not(.pt-pau)').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
-  ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==7,'7 laboratorios disponibles')
+  ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==8,'8 laboratorios disponibles')
   prog=pg.locator('[data-prog]').first.inner_text();print('   progreso:',prog.replace('\n',' '))
   ok('3' in prog and '20' in prog and '8,8' in prog,'el portal lee el progreso antiguo (3/20, media 8,8)')
   pg.screenshot(path=f'{D}/shots/portal_tei2.png',full_page=True)

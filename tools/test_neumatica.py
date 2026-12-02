@@ -184,7 +184,7 @@ try:
             print(f'   PDF {mode}: {n} páginas')
         # --- portal
         pg.goto('http://localhost:8792/tei2/'); pg.wait_for_timeout(500)
-        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 7, 'portal: 7 laboratorios disponibles')
+        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 8, 'portal: 8 laboratorios disponibles')
         pg.screenshot(path=f'{SH}/n_portal.png', full_page=True)
         ok(not errs, 'sin errores de JavaScript ' + str(errs[:3]))
         # --- un solo archivo

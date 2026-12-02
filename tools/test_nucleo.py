@@ -70,7 +70,7 @@ try:
         allk = pg.evaluate('''(()=>{let n=0,p=0,bad=[];for(const L of Object.values(PAU_DATA.labs))for(const g of L.groups)for(const q of g.p){n++;
           const r=PAU_AUTO.grade(q,'t',PAU_AUTO.solve(q,'t'),'s');for(const [l,v] of Object.entries(r.parts)){p++;if(v.mark!==1)bad.push(L.id+' '+q.id+l)}if(r.units)bad.push(q.id+' uds')}
           return {n,p,keyed:PAU_DATA.keyed,bad}})()''')
-        ok(allk['n'] == 123 and allk['keyed'] == 123 and allk['p'] == 358 and not allk['bad'], f"pantalla: las respuestas correctas de los 358 apartados sacan la nota completa {allk['bad'][:3]}")
+        ok(allk['n'] == 141 and allk['keyed'] == 141 and allk['p'] == 411 and not allk['bad'], f"pantalla: las respuestas correctas de los 411 apartados sacan la nota completa {allk['bad'][:3]}")
         pg.check('input[name=pauMode][value=auto]')
         ok(pg.evaluate("localStorage.getItem('tei2.pau.mode')") == '"auto"', 'pantalla: se recuerda el modo elegido')
         code2 = pg.evaluate("__pau.encode([1,0,1,0,0,2,0])")
@@ -102,10 +102,10 @@ try:
         # ---------- 2 ter. ejercicio extra del bloque D (fuera del modelo)
         pg.goto(U + 'tei2/pau/#extra'); pg.wait_for_timeout(500)
         xl = pg.evaluate("__pau.XL.map(l=>[l.lab,l.pool.length])")
-        ok(pg.locator('#extra.active').count() == 1 and xl == [['estructuras', 9], ['alterna', 15], ['digital-combinacional', 15]] and '🧩 Fuera del modelo' in pg.locator('nav').inner_text(),
-           f'fuera del modelo: pestaña propia con 9 problemas de estructuras, 15 de alterna y 15 de digital, sin los de ampliación {xl}')
+        ok(pg.locator('#extra.active').count() == 1 and xl == [['estructuras', 9], ['alterna', 15], ['digital-combinacional', 15], ['digital-secuencial', 12]] and '🧩 Fuera del modelo' in pg.locator('nav').inner_text(),
+           f'fuera del modelo: pestaña propia con 9 problemas de estructuras, 15 de alterna, 15 de combinacional y 12 de secuencial, sin los de ampliación {xl}')
         pg.check('input[name=pauModeX][value=auto]'); xs = []
-        for li in (0, 1, 2):
+        for li in (0, 1, 2, 3):
             pg.click(f'[data-xs="{li}"]'); pg.wait_for_timeout(150)
             sol = pg.evaluate("PAU_AUTO.solve(__pau.P[__pau.XS.p],'D|x')")
             for k_, v_ in sol.items():
@@ -120,7 +120,7 @@ try:
             xs.append((pg.locator('#xTot').inner_text(), pg.locator('#extraApp .pau-fbi.ko').count(), pg.locator('#xSaveB').is_disabled()))
             if BAD.search(pg.locator('#extraApp').inner_text()): xs.append('NaN')
             pg.click('#xSaveB'); pg.wait_for_timeout(150)
-        ok(xs == [('2,5', 0, False)] * 3, f'fuera del modelo: estructuras, alterna y digital respondidos en pantalla puntúan 2,5 y se guardan {xs}')
+        ok(xs == [('2,5', 0, False)] * 4, f'fuera del modelo: estructuras, alterna, combinacional y secuencial respondidos en pantalla puntúan 2,5 y se guardan {xs}')
         pg.check('input[name=pauModeX][value=paper]'); pg.click('[data-xs=""]'); pg.wait_for_timeout(150)
         pap = pg.locator('#extraApp .pau-ans').count() == 0; pg.click('#xEnd'); pg.wait_for_timeout(150)
         ok(pap and pg.locator('#xSaveB').is_disabled() and pg.locator('#xTot').inner_text() == '0', 'bloque D: en papel no hay campos y la nota sale de la rúbrica')
@@ -129,13 +129,13 @@ try:
         p0 = pg.evaluate("__pau.P[__pau.XS.p].parts[0].p")
         ok(abs(float(pg.locator('#xTot').inner_text().replace(',', '.')) - (2.5 - p0 / 2)) < 1e-6 and not pg.locator('#xSaveB').is_disabled(), 'bloque D: la rúbrica suma por apartados')
         pg.click('#xSaveB'); pg.wait_for_timeout(150); xh = pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.xhist'))")
-        ok(len(xh) == 4 and pg.locator('#extraApp .pau-hist tbody tr').count() == 4 and pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist')).length") == 1,
+        ok(len(xh) == 5 and pg.locator('#extraApp .pau-hist tbody tr').count() == 5 and pg.evaluate("JSON.parse(localStorage.getItem('tei2.pau.hist')).length") == 1,
            'bloque D: historial propio, aparte del de los simulacros')
         pg.click('#extraApp [data-xredo]'); pg.wait_for_timeout(150); ok(pg.evaluate('__pau.XS.p') == xh[-1]['p'], 'bloque D: se puede repetir un ejercicio del historial')
         pg.reload(); pg.wait_for_timeout(500); ok(pg.locator('#xEnd').count() == 1, 'bloque D: el ejercicio en curso sigue al recargar')
         pg.click('#xQuit'); pg.wait_for_timeout(100); ok(pg.evaluate("localStorage.getItem('tei2.pau.xcur')") == 'null' or pg.evaluate("localStorage.getItem('tei2.pau.xcur')") is None, 'bloque D: abandonar borra el ejercicio en curso')
         pg.screenshot(path=f'{SH}/pau_bloqueD.png', full_page=True)
-        pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna o de electrónica digital' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
+        pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna, de electrónica combinacional o de electrónica secuencial' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
         # ---------- 3. modo profesorado
         pg.goto(U + 'tei2/pau/#prof'); pg.wait_for_timeout(500)
         ok(pg.locator('#prof.active').count() == 1 and pg.locator('#profApp select[data-slot]').count() == 7, 'profesorado: #prof abre la pestaña con 7 huecos')
@@ -204,7 +204,7 @@ try:
         pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.classList.contains('skip')"), 'accesibilidad: el primer Tab lleva a «Saltar al contenido»')
         if os.path.exists(AXE):
             axe = open(AXE).read(); viol = {}
-            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/']:
+            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/', 'tei2/digital-secuencial/']:
                 pg.goto(U + u); pg.wait_for_timeout(500)
                 tabs = pg.evaluate("[...document.querySelectorAll('nav#tabs button')].map(b=>b.dataset.tab)") or [None]
                 for t in tabs:

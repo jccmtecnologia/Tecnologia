@@ -62,8 +62,8 @@
    "block": "D",
    "icon": "⏱️",
    "title": "Electrónica digital secuencial",
-   "card": "Biestables, contadores y registros con cronogramas.",
-   "status": "próximamente"
+   "card": "Biestables RS, D, JK y T, cronogramas para completar, contadores asíncronos y síncronos, registros de desplazamiento, editor de circuitos con reloj y retos, y máquinas de estados.",
+   "criterio": "4.5"
   },
   {
    "id": "estructuras",
@@ -187,7 +187,7 @@
    "icon": "🧩",
    "hist": "Tus ejercicios fuera del modelo",
    "pts": 2.5,
-   "intro": "<p>El modelo de examen de la UCLM de 2025-26 no trae ejercicios de estructuras ni del bloque D, aunque el documento de la materia les da peso: las estructuras, 12 sobre 100; la corriente alterna, 12, y la electrónica digital, 14. Aquí puedes practicar un ejercicio suelto de esos temas con el mismo formato: 2,5 puntos repartidos por apartados, respuesta en pantalla o en papel y corrección con la rúbrica.</p><p class=\"muted\">No cuenta para la nota del simulacro completo. Los problemas de ampliación (celosías, tensión, flexión y pandeo; trifásica; bloques combinacionales) no salen aquí: están en sus laboratorios.</p>",
+   "intro": "<p>El modelo de examen de la UCLM de 2025-26 no trae ejercicios de estructuras ni del bloque D, aunque el documento de la materia les da peso: las estructuras, 12 sobre 100; la corriente alterna, 12, y la electrónica digital, 14. Aquí puedes practicar un ejercicio suelto de esos temas con el mismo formato: 2,5 puntos repartidos por apartados, respuesta en pantalla o en papel y corrección con la rúbrica.</p><p class=\"muted\">No cuenta para la nota del simulacro completo. Los problemas de ampliación (celosías, tensión, flexión y pandeo; trifásica; bloques combinacionales; máquinas de estados) no salen aquí: están en sus laboratorios.</p>",
    "labs": [
     {
      "lab": "estructuras",
@@ -213,7 +213,7 @@
     },
     {
      "lab": "digital-combinacional",
-     "name": "Electrónica digital",
+     "name": "Electrónica combinacional",
      "icon": "🔢",
      "groups": [
       "numeracion",
@@ -221,6 +221,17 @@
       "tabla",
       "karnaugh",
       "diseno"
+     ]
+    },
+    {
+     "lab": "digital-secuencial",
+     "name": "Electrónica secuencial",
+     "icon": "⏱️",
+     "groups": [
+      "biestables",
+      "cronogramas",
+      "contadores",
+      "registros"
      ]
     }
    ]

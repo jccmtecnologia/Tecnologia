@@ -1,0 +1,1 @@
+../digital-combinacional/figs.js

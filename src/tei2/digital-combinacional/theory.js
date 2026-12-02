@@ -134,7 +134,7 @@ ${fig(FIG.semisumador(),'Semisumador: una XOR para la suma y una AND para el aca
 /* ---------- 12 ---------- */
 {id:'secuencial',g:5,t:'Circuitos combinacionales y secuenciales',k:'Teoría PAU',html:()=>`
 <ul><li>En un circuito <b>combinacional</b> la salida depende solo de las entradas en ese instante: con las mismas entradas, siempre la misma salida. No tiene memoria. Todos los de este laboratorio lo son.</li>
-<li>En un circuito <b>secuencial</b> la salida depende de las entradas y del <b>estado</b> anterior: tiene memoria, porque parte de sus salidas se realimenta. Sus elementos básicos son los <b>biestables</b> (RS, JK, D, T), con los que se montan contadores y registros, normalmente al ritmo de una señal de reloj.</li></ul>
+<li>En un circuito <b>secuencial</b> la salida depende de las entradas y del <b>estado</b> anterior: tiene memoria, porque parte de sus salidas se realimenta. Sus elementos básicos son los <b>biestables</b> (RS, JK, D, T), con los que se montan contadores y registros, normalmente al ritmo de una señal de reloj. Se estudian en el laboratorio de <b>electrónica digital secuencial</b>.</li></ul>
 ${tbl(['','Combinacional','Secuencial'],[['La salida depende de','Las entradas actuales','Las entradas y el estado anterior'],['Memoria','No','Sí'],['Realimentación','No','Sí'],['Ejemplos','Decodificador, sumador, alarma','Biestable, contador, registro, semáforo']])}
 ${tip('Un ejemplo cotidiano: el pulsador de un timbre es combinacional (suena mientras lo pulsas); el de la luz de una escalera que se enciende y se apaga con el mismo pulsador es secuencial (recuerda si estaba encendida).')}`,go:{tab:'editor',l:'Editor de circuitos',quiz:'teoria'}},
 /* ---------- 13 ---------- */

@@ -1,6 +1,6 @@
 """Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
 
-Cada apartado de los 123 problemas de los bancos lleva uno o varios campos:
+Cada apartado de los 141 problemas de los bancos lleva uno o varios campos:
   N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
          encadenados (se recalcula con los resultados anteriores del alumno)
   SET    varios valores sin orden (p. ej. dos polos reales)
@@ -654,6 +654,60 @@ K(L, '6.2', dict(q=10, L=5, se=275, n=1.5),
 K(L, '6.3', dict(d=40, L=2, E=210, F=20),
   a=[N('I', 'Momento de inercia', 'cm⁴', 'pi*d**4/64/1e4')], b=[N('Fcr', 'Carga crítica', 'kN', 'pi**2*E*1000*(pi*d**4/64)/(L*1000)**2/1000'), N('n', 'Coeficiente de seguridad a pandeo', '', 'Fcr/F')],
   c=[N('Fcr2', 'Carga crítica biempotrada', 'kN', '4*Fcr')])
+
+# =================================================================== ELECTRÓNICA DIGITAL SECUENCIAL
+L = 'digital-secuencial'
+DIF = ['Sus salidas dependen de las entradas y del estado anterior: tiene memoria y realimentación', 'Sus salidas dependen solo de las entradas de ese instante',
+       'Usa puertas NAND y NOR en lugar de AND y OR', 'Trabaja con señales analógicas']
+K(L, '1.1', a=[SEL('¿Qué distingue a un circuito secuencial?', DIF)],
+  b=[CHK('Circuitos secuenciales', [('Contador', 1), ('Registro de desplazamiento', 1), ('Biestable JK', 1), ('Decodificador', 0), ('Multiplexor', 0), ('Sumador completo', 0)])],
+  c=[I('n', 'Biestables para un byte', 8)])
+K(L, '1.2', a=[I('Q', 'Q después de cada combinación (seis bits)', 110011, raw='1 1 0 0 1 1')],
+  b=[SEL('S = R = 1', ['Es la combinación prohibida: Q y Q̅ valen 0 y después el estado es imprevisible', 'El biestable bascula', 'Pone Q a 1', 'Mantiene el estado'])],
+  c=[SEL('Entradas con puertas NAND', ['Activas a nivel bajo (S̅ y R̅): actúan con un 0', 'Activas a nivel alto, igual que con NOR', 'Síncronas, con reloj', 'No tiene entradas: oscila'])])
+K(L, '1.3', a=[I('Q', 'Q después de cada flanco (cinco bits)', 10010, raw='1 0 0 1 0')],
+  b=[SEL('De JK a T', ['Uniendo J y K, que pasan a ser la entrada T', 'Uniendo J con Q y K con Q̅', 'Poniendo J = 1 y K = 0', 'Quitando la entrada de reloj'])],
+  c=[N('f', 'Frecuencia de Q', 'Hz', '1000')])
+K(L, '2.1', a=[I('Q', 'Q después de cada flanco (ocho bits)', 11010011, raw='1 1 0 1 0 0 1 1')], b=[I('c', 'Cambios de Q', 5)],
+  c=[SEL('Funcionamiento', ['Copia D en Q en cada flanco activo y lo mantiene hasta el siguiente', 'Invierte Q en cada flanco', 'Sigue a D en todo momento, sin reloj', 'Pone Q a 1 cuando D = 0'])])
+K(L, '2.2', a=[I('Q', 'Q después de cada flanco de bajada (ocho bits)', 11010110, raw='1 1 0 1 0 1 1 0')], b=[SET('Flancos en los que bascula', [3, 4])],
+  c=[SEL('Mantiene el estado con', ['J = K = 0', 'J = K = 1', 'J = 1 y K = 0', 'J = 0 y K = 1'])])
+K(L, '2.3', a=[I('Q', 'Q después de cada flanco (ocho bits)', 10010111, raw='1 0 0 1 0 1 1 1')], b=[I('c', 'Cambios de Q', 5)],
+  c=[SEL('Biestable T con un D', ['Con una XOR: D = T ⊕ Q', 'Con una AND: D = T·Q', 'Uniendo D con T directamente', 'Con una NOT: D = T̅'])])
+K(L, '3.1', a=[I('M', 'Número de estados', 8), I('u', 'Último estado antes de volver a 0', 7)],
+  b=[I('e', 'Estado tras 13 pulsos (decimal)', 5), I('b', 'Estado tras 13 pulsos (binario)', 101, raw='101')],
+  c=[N('f0', 'Frecuencia de Q0', 'Hz', '2000'), N('f1', 'Frecuencia de Q1', 'Hz', '1000'), N('f2', 'Frecuencia de Q2', 'Hz', '500')])
+K(L, '3.2', a=[I('n', 'Biestables', 4)],
+  b=[I('d', 'Estado que se detecta (decimal)', 10), I('b', 'Estado que se detecta (binario)', 1010, raw='1010'), SET('Salidas que van a la NAND (sus números)', [1, 3])],
+  c=[I('e', 'Estado tras 27 pulsos', 7), N('f', 'Frecuencia de Q3', 'Hz', '100')])
+K(L, '3.3', a=[I('n', 'Biestables', 3), I('l', 'Estados sin usar', 2)],
+  b=[SEL('J₂', ['J₂ = Q₁·Q₀', 'J₂ = Q₀', 'J₂ = Q₂·Q₁', 'J₂ = 1']), SEL('K₂', ['K₂ = Q₀', 'K₂ = Q₁·Q₀', 'K₂ = 1', 'K₂ = Q̅₀']),
+     SEL('J₁', ['J₁ = Q̅₂·Q₀', 'J₁ = Q₀', 'J₁ = Q₂·Q₀', 'J₁ = Q̅₀']), SEL('K₁', ['K₁ = Q₀', 'K₁ = Q̅₂·Q₀', 'K₁ = 1', 'K₁ = Q₂'])],
+  c=[N('f', 'Frecuencia de Q2', 'Hz', '100')])
+K(L, '4.1', a=[I('s2', 'Q0Q1Q2Q3 tras el 2.º pulso', 1100, raw='1100'), I('s4', 'Q0Q1Q2Q3 tras el 4.º pulso', 1011, raw='1011')],
+  b=[I('p', 'Pulsos para meter 4 bits', 4)],
+  c=[SEL('Tipo de registro', ['Serie-paralelo (SIPO): entra en serie y se lee en paralelo', 'Paralelo-serie (PISO)', 'Paralelo-paralelo (PIPO)', 'Contador en anillo'])])
+K(L, '4.2', a=[I('n', 'Estados del contador en anillo', 4), I('s', 'Contenido tras 6 pulsos', 10, raw='0010')],
+  b=[I('n2', 'Estados del contador Johnson', 8), I('s2', 'Contenido tras 5 pulsos', 111, raw='0111')])
+K(L, '4.3', a=[I('b', 'Contenido en binario', 1010, raw='1010'), I('d', 'Número en decimal', 10)],
+  b=[I('b2', 'Contenido en binario', 100, raw='0100'), I('d2', 'Número en decimal', 4)],
+  c=[I('d3', 'Número tras el primer desplazamiento hacia Q0', 5), I('d4', 'Número tras el segundo', 2)])
+K(L, '5.1', a=[N('f0', 'Frecuencia de Q0', 'Hz', '4000'), N('f1', 'Frecuencia de Q1', 'Hz', '2000')],
+  b=[I('s3', 'Q1Q0 tras 3 pulsos', 11, raw='11'), I('s6', 'Q1Q0 tras 6 pulsos', 10, raw='10')],
+  c=[SEL('Sentido de la cuenta', ['Hacia arriba: Q1 cambia cuando Q0 pasa de 1 a 0', 'Hacia abajo: Q1 cambia cuando Q0 pasa de 0 a 1', 'No cuenta: los dos biestables cambian a la vez'])])
+K(L, '5.2', a=[SEL('Valor de D', ['T = 0: D = Q (mantiene); T = 1: D = Q̅ (cambia)', 'T = 0: D = 0; T = 1: D = 1', 'T = 0: D = Q̅; T = 1: D = Q', 'D = T siempre'])],
+  b=[I('Q', 'Q después de cada flanco (seis bits)', 100110, raw='1 0 0 1 1 0')],
+  c=[SEL('Equivale a', ['Un biestable T', 'Un biestable D', 'Un biestable RS', 'Un latch por nivel'])])
+K(L, '5.3', a=[I('F', 'F después de cada flanco (siete bits)', 100110, raw='0 1 0 0 1 1 0')], b=[I('n', 'Veces con F = 1', 3)],
+  c=[SEL('Tipo de circuito', ['Secuencial: F depende también de los valores anteriores de A', 'Combinacional: F depende solo de A', 'Combinacional, porque tiene una puerta AND'])])
+K(L, '6.1', a=[I('e', 'Estados', 4), I('b', 'Biestables', 2)],
+  b=[I('Z', 'Z después de cada pulso (siete bits)', 1010, raw='0 0 0 1 0 1 0'), I('d', 'Secuencias detectadas', 2)],
+  c=[SEL('Ecuación de D₀', ['D₀ = X', 'D₀ = Q₀·X', 'D₀ = Q₁ ⊕ X', 'D₀ = X̅'])])
+K(L, '6.2', a=[I('b', 'Biestables', 2), I('l', 'Códigos libres', 1)],
+  b=[SEL('Color final', ['Rojo', 'Verde', 'Ámbar']), I('n', 'Pulsos en ámbar', 2)],
+  c=[SEL('D₁', ['D₁ = Q₀', 'D₁ = Q₁', 'D₁ = P', 'D₁ = Q̅₀']), SEL('V', ['V = Q̅₁·Q̅₀', 'V = Q₁·Q₀', 'V = Q₀', 'V = Q̅₁'])])
+K(L, '6.3', a=[I('e', 'Estados', 2), I('b', 'Biestables', 1)], b=[I('P', 'P después de cada pulso (seis bits)', 110110, raw='1 1 0 1 1 0')],
+  c=[SEL('Ecuación del biestable D', ['D = Q ⊕ X', 'D = Q·X', 'D = X', 'D = Q̅']), SEL('Sin puertas', ['Un biestable T con T = X', 'Un biestable D con D = X', 'Un RS con S = X', 'Un JK con J = 1 y K = 0'])])
 
 # =================================================================== COMPROBACIONES
 FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max, tan=tan, atan=atan)

@@ -5,7 +5,7 @@
    dibuja los enunciados que llevan figura y separa enunciado, apartados con su puntuación y solución. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), CORE = path.join(ROOT, 'src', 'core');
-const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'logic.js', 'est.js', 'figs.js', 'banco.js'];
+const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'logic.js', 'est.js', 'gates.js', 'seq.js', 'figs.js', 'banco.js'];
 const sdir = path.resolve(process.argv[2]);
 const subj = JSON.parse(fs.readFileSync(path.join(sdir, 'asignatura.json'), 'utf8'));
 const out = {subject: subj.id, labs: {}};
