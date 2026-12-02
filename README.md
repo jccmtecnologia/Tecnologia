@@ -19,7 +19,7 @@ python3 tools/test_estructuras.py  # estructuras: vigas y celosías (comparadas 
 python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
 
-Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos) y, para la accesibilidad, `axe-core` (`npm install --no-save axe-core@4`). En cada push, el workflow de GitHub genera la plataforma y pasa `tools/test_all.sh`; **solo publica en GitHub Pages desde `main` y si todas las pruebas pasan**. Si algo falla, sube las capturas de `shots/` como artefacto.
+Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos), `numpy` (estructuras) y, para la accesibilidad, `axe-core` (`npm install --no-save axe-core@4`). En cada push, el workflow de GitHub genera la plataforma y pasa `tools/test_all.sh`; **solo publica en GitHub Pages desde `main` y si todas las pruebas pasan**. Si algo falla, sube las capturas de `shots/` como artefacto.
 
 ## Laboratorios publicados
 

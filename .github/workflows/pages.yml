@@ -24,7 +24,7 @@ jobs:
       - name: Dependencias de las pruebas (Playwright usa el Chrome del runner; pdfinfo cuenta las páginas de los PDF)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          pip install playwright sympy
+          pip install playwright sympy numpy
           npm install --no-save axe-core@4
       - name: Generar y probar
         run: sh tools/test_all.sh
