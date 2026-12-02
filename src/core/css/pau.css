@@ -89,6 +89,8 @@ body.lt :is(.pau-code input,.pau-form input,.pau-form select,.pau-slot select,.p
 .pau-in{flex-wrap:nowrap;max-width:100%}.pau-in input{flex:1 1 6em;width:6em;min-width:4.5em;max-width:9em}.pau-in select{flex:0 1 auto;max-width:9.5em}
 .pau-rg{flex-wrap:wrap}.pau-rg input{flex:0 1 6em}
 .pau-fw{flex-direction:column;align-items:stretch}.pau-fw select{width:100%}
+/* en columna, la base de 220px de la etiqueta sería su altura */
+.pau-fw .pau-fl{flex:0 0 auto}
 .pau-expr{width:100%;font-family:ui-monospace,Menlo,monospace}
 .pau-hint{font-size:12.5px;color:var(--muted)}
 .pau-chks,.pau-names{border:0;padding:0;margin:6px 0}

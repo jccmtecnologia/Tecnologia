@@ -205,11 +205,65 @@ function printSheet(){const ids=[...document.querySelectorAll('#profApp [data-hp
 /* ---------- criterios ---------- */
 function renderCrit(){const el=$('critApp');if(!el)return;
  el.innerHTML=`<div class="card"><h3>Estructura del examen</h3><table class="pau-hist"><thead><tr><th>Ejercicio</th><th>Contenido</th><th>Puntos</th><th>Opciones</th><th>Problemas en el banco</th></tr></thead><tbody>${EX.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${fmt(e.pts)}</td><td>${e.comp?'Competencial, sin opciones':'a o b'}</td><td>${e.opts.map(o=>(o.k?o.k+': ':'')+o.pool.length).join(' · ')}</td></tr>`).join('')}</tbody></table></div>
+ ${C.extra?`<div class="card" style="margin-top:14px"><h3>${esc(C.extra.name)}</h3><p>Fuera del modelo de examen. Un ejercicio suelto de ${C.extra.labs.map(l=>esc(l.name).toLowerCase()).join(' o de ')}, de ${pts(C.extra.pts)}, para practicar el bloque D, que pesa en el documento de la materia aunque el modelo no lo traiga. Está en la pestaña «Bloque D» y no cuenta para la nota del simulacro.</p></div>`:''}
  <div class="card" style="margin-top:14px"><h3>Criterios de corrección</h3><ul>${C.criteria.map(c=>`<li>${c}</li>`).join('')}</ul><p class="muted">${C.source}</p></div>`}
+
+/* =====================================================================
+   EJERCICIO EXTRA DEL BLOQUE D: un ejercicio suelto, fuera del modelo de examen
+   ===================================================================== */
+const XC=C.extra||null;
+const XL=XC?XC.labs.filter(l=>D.labs[l.lab]).map(l=>Object.assign({},l,{pool:expand(l.lab,l.groups)})).filter(l=>l.pool.length):[];
+let XS=store.get('xcur',null);if(XS&&!P[XS.p])XS=null;
+const xSave=()=>store.set('xcur',XS);
+const xAuto=()=>XS&&XS.mode==='auto'&&AU;
+const xLab=k=>XL.find(l=>l.lab===k)||{name:k,icon:''};
+function xStart(li,pid){const L=li==null||li===''?XL[Math.floor(rnd()*XL.length)]:XL[+li];
+ const recent=new Set(store.get('xhist',[]).slice(-6).map(h=>h.p)),free=L.pool.filter(k=>!recent.has(k)),pool=free.length?free:L.pool;
+ XS={p:pid||pool[Math.floor(rnd()*pool.length)],lab:L.lab,phase:'run',marks:{},ans:{},units:0,mode:AU?mode:'paper',seed:'D'+Date.now().toString(36).toUpperCase()};
+ xSave();renderExtra();scrollTo({top:0,behavior:'smooth'})}
+function xScore(){const p=P[XS.p];let t=0,done=true;p.parts.forEach(pt=>{const m=XS.marks[pt.l];if(m==null)done=false;else t+=m*pt.p});return {t,done}}
+function renderExtra(){const app=$('extraApp');if(!app||!XC)return;
+ if(!XS){const h=store.get('xhist',[]);
+  app.innerHTML=`<div class="card">${XC.intro}
+   ${AU?`<fieldset class="pau-mode"><legend>¿Cómo vas a responder?</legend><label><input type="radio" name="pauModeX" value="auto"${mode==='auto'?' checked':''}> <span><b>En pantalla</b>, con corrección automática</span></label><label><input type="radio" name="pauModeX" value="paper"${mode==='paper'?' checked':''}> <span><b>En papel</b>, con la rúbrica</span></label></fieldset>`:''}
+   <div class="playbar">${XL.map((l,i)=>`<button class="btn primary" type="button" data-xs="${i}">${l.icon||''} ${esc(l.name)}</button>`).join('')}<button class="btn" type="button" data-xs="">🎲 Cualquiera de los dos</button></div>
+   <p class="muted">Sin reloj: en el examen, un ejercicio de 2,5 puntos son unos 20 minutos.</p></div>`+
+   (h.length?`<div class="card" style="margin-top:14px"><h3>Tus ejercicios del bloque D</h3><table class="pau-hist"><thead><tr><th>Fecha</th><th>Tema</th><th>Problema</th><th>Modo</th><th>Nota</th></tr></thead><tbody>${h.slice().reverse().map(x=>{const q=P[x.p];
+    return `<tr><td>${new Date(x.d).toLocaleDateString('es-ES')}</td><td>${esc(xLab(x.lab).name)}</td><td>${q?`<button class="lnk" type="button" data-xredo="${esc(x.p)}" title="Repetir este ejercicio">${esc(q.id)} · ${esc(q.t)}</button>`:'—'}</td><td>${x.m==='a'?'Pantalla':'Papel'}</td><td><b>${fmt(x.n,3)}</b> / ${fmt(XC.pts)}</td></tr>`}).join('')}</tbody></table></div>`:'');
+  return}
+ const p=P[XS.p],L=xLab(XS.lab),pre='D|x';
+ const head=`<div class="pau-exh"><h3>${L.icon||''} ${esc(L.name)}</h3><span class="pts">${pts(XC.pts)}</span></div>`;
+ if(XS.phase==='run'){
+  app.innerHTML=`<section class="card pau-ex">${head}<p class="muted pau-note">${xAuto()?'Resuélvelo en tu hoja y escribe los resultados en «Tus respuestas», con su unidad cuando la tenga.':'Resuélvelo en papel y después corrígete con la rúbrica.'}</p>${enunHtml(p)}${xAuto()?AU.formHtml(p,pre,XS.ans,XS.seed):''}
+   <div class="pau-endrow"><button class="btn" type="button" id="xQuit">Abandonar</button> <button class="btn primary" type="button" id="xEnd">Corregir</button></div></section>`;return}
+ const G=xAuto()?AU.grade(p,pre,XS.ans,XS.seed):null,sc=xScore();
+ app.innerHTML=`<section class="card pau-ex">${head}<p class="pau-chosen"><b>${esc(p.t)}</b> <span class="muted">(${esc(D.labs[XS.lab].short)} · problema ${esc(p.id)})</span></p>
+  <details><summary>Ver el enunciado</summary>${enunHtml(p)}</details><h4>Solución</h4><div class="pau-sol">${p.sol}</div>
+  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio">${p.parts.map(pt=>{const m=XS.marks[pt.l],g=G&&G.parts[pt.l];
+   const fb=g&&g.fields.length?`<div class="pau-fb">${g.fields.map(f=>`<div class="pau-fbi ${f.frac>=0.999?'ok':'ko'}">${f.msg}</div>`).join('')}<div class="pau-auto">Corrección automática: <b>${g.mark===1?'completo':g.mark===0.5?'a medias':'mal'}</b></div></div>`:'';
+   return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span>${fb}<span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-xmk="${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')}
+  <div class="pau-sub">Nota del ejercicio: <b id="xTot">${fmt(sc.t,3)}</b> / ${fmt(XC.pts)}</div></div>
+  ${xAuto()?`<p class="muted">Errores de unidades detectados: <b>${XS.units}</b>. En el examen completo, la penalización por unidades es global: ${unitsText}.</p>`:''}
+  <div class="pau-links">${labLink(XS.lab,'🎲 Practicar este tema con datos aleatorios')}</div>
+  <div class="pau-endrow"><span class="muted" id="xDone">${sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.'}</span> <button class="btn primary" type="button" id="xSaveB"${sc.done?'':' disabled'}>💾 Guardar la nota</button> <button class="btn" type="button" id="xOther">Otro ejercicio</button></div></section>`}
+function xBind(){const app=$('extraApp');if(!app)return;
+ app.addEventListener('click',e=>{const t=e.target;
+  const st=t.closest('[data-xs]');if(st)return xStart(st.dataset.xs);
+  const rd=t.closest('[data-xredo]');if(rd){const L=XL.findIndex(l=>l.pool.includes(rd.dataset.xredo));if(L>=0)xStart(L,rd.dataset.xredo);return}
+  if(t.closest('#xEnd')){XS.phase='fix';if(xAuto()){const r=AU.grade(P[XS.p],'D|x',XS.ans,XS.seed);XS.units=r.units;Object.entries(r.parts).forEach(([l,v])=>{if(v.mark!=null)XS.marks[l]=v.mark})}xSave();renderExtra();scrollTo({top:0,behavior:'smooth'});return}
+  if(t.closest('#xQuit')){if(!confirm('¿Abandonar este ejercicio?'))return;XS=null;store.del('xcur');return renderExtra()}
+  const mk=t.closest('[data-xmk]');if(mk){const [l,v]=mk.dataset.xmk.split('|');XS.marks[l]=+v;xSave();mk.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===mk));
+   const sc=xScore();$('xTot').textContent=fmt(sc.t,3);$('xSaveB').disabled=!sc.done;$('xDone').textContent=sc.done?'Todos los apartados corregidos.':'Faltan apartados por marcar.';return}
+  if(t.closest('#xSaveB')){const h=store.get('xhist',[]);h.push({d:new Date().toISOString(),p:XS.p,lab:XS.lab,m:XS.mode==='auto'?'a':'p',n:Math.round(xScore().t*1000)/1000});store.set('xhist',h.slice(-40));XS=null;store.del('xcur');return renderExtra()}
+  if(t.closest('#xOther')){if(!xScore().done&&!confirm('¿Pasar a otro ejercicio sin guardar la nota?'))return;XS=null;store.del('xcur');return renderExtra()}});
+ app.addEventListener('input',e=>{const t=e.target;if(!XS||!t.dataset||t.dataset.a==null||t.type==='checkbox')return;XS.ans[t.dataset.a]=t.value;xSave()});
+ app.addEventListener('change',e=>{const t=e.target;if(t.name==='pauModeX'){mode=t.value;store.set('mode',mode);return}
+  if(!XS||!t.dataset||t.dataset.a==null)return;const k=t.dataset.a;
+  if(t.type==='checkbox'){const a=(XS.ans[k]||[]).filter(v=>v!==+t.value);if(t.checked)a.push(+t.value);XS.ans[k]=a}else XS.ans[k]=t.value;xSave()})}
 
 /* la barra del reloj se pega justo debajo de las pestañas cuando estas también son fijas (estilo Cristal) */
 function stickTop(){const n=document.querySelector('nav#tabs');const st=n&&getComputedStyle(n).position==='sticky';document.documentElement.style.setProperty('--pau-top',st?(n.offsetHeight+(parseFloat(getComputedStyle(n).top)||0)+8)+'px':'0px')}
 addEventListener('resize',stickTop);document.addEventListener('platskin',()=>setTimeout(stickTop,50));stickTop();
-window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX};
-renderSim();renderProf();renderCrit();
+window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX,XL,xStart,get XS(){return XS}};
+renderSim();renderProf();renderCrit();xBind();renderExtra();
 })();

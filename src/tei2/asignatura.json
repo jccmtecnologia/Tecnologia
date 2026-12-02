@@ -181,6 +181,15 @@
     "note": "Ejercicio competencial y obligatorio, sin opciones."
    }
   ],
+  "extra": {
+   "name": "Ejercicio extra del bloque D",
+   "pts": 2.5,
+   "intro": "<p>El modelo de examen de la UCLM de 2025-26 no trae ningún ejercicio del bloque D, aunque el documento de la materia da a la corriente alterna un peso de 12 sobre 100 y a la electrónica digital, de 14. Aquí puedes practicar un ejercicio suelto de ese bloque con el mismo formato: 2,5 puntos repartidos por apartados, respuesta en pantalla o en papel y corrección con la rúbrica.</p><p class=\"muted\">No cuenta para la nota del simulacro completo. Los problemas de ampliación (trifásica y bloques combinacionales) no salen aquí: están en sus laboratorios.</p>",
+   "labs": [
+    {"lab": "alterna", "name": "Corriente alterna", "icon": "⚡", "groups": ["onda", "receptores", "serie", "paralelo", "potencias"]},
+    {"lab": "digital-combinacional", "name": "Electrónica digital", "icon": "🔢", "groups": ["numeracion", "puertas", "tabla", "karnaugh", "diseno"]}
+   ]
+  },
   "criteria": [
    "El examen tiene cuatro ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 se elige una opción, a o b; si se responden las dos, solo se corrige la primera que aparezca. El ejercicio 4 es competencial y no tiene opciones.",
    "Se valoran el planteamiento, el desarrollo, la interpretación de los resultados, el pensamiento crítico y la claridad. Hay que escribir las fórmulas y razonar.",
