@@ -1,6 +1,6 @@
 """Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
 
-Cada apartado de los 105 problemas de los bancos lleva uno o varios campos:
+Cada apartado de los 123 problemas de los bancos lleva uno o varios campos:
   N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
          encadenados (se recalcula con los resultados anteriores del alumno)
   SET    varios valores sin orden (p. ej. dos polos reales)
@@ -27,7 +27,7 @@ UNITS = {
  'presion': [['Pa', 1], ['kPa', 1e3], ['bar', 1e5], ['MPa', 1e6], ['atm', 101325], ['N/m²', 1], ['N/cm²', 1e4]],
  'fuerza': [['N', 1], ['kN', 1e3], ['daN', 10], ['kp', 9.81]],
  'long': [['nm', 1e-9], ['µm', 1e-6], ['mm', 1e-3], ['cm', 1e-2], ['m', 1]],
- 'vol': [['cm³', 1e-6], ['mL', 1e-6], ['L', 1e-3], ['dm³', 1e-3], ['m³', 1]],
+ 'vol': [['cm³', 1e-6], ['mm³', 1e-9], ['mL', 1e-6], ['L', 1e-3], ['dm³', 1e-3], ['m³', 1]],
  'caudal': [['L/min', 1e-3 / 60], ['L/s', 1e-3], ['m³/s', 1], ['m³/h', 1 / 3600], ['cm³/min', 1e-6 / 60], ['cm³/s', 1e-6]],
  'vel': [['m/s', 1], ['cm/s', 0.01], ['mm/s', 0.001], ['km/h', 1 / 3.6]],
  'tiempo': [['s', 1], ['min', 60], ['h', 3600], ['ms', 1e-3]],
@@ -52,6 +52,8 @@ UNITS = {
  'frec': [['Hz', 1], ['kHz', 1e3]],
  'capac': [['µF', 1e-6], ['nF', 1e-9], ['mF', 1e-3], ['F', 1]],
  'induc': [['mH', 1e-3], ['H', 1]],
+ 'area': [['mm²', 1], ['cm²', 100], ['m²', 1e6]],
+ 'inercia': [['cm⁴', 1], ['mm⁴', 1e-4], ['m⁴', 1e8]],
 }
 # unidades de otra magnitud que se ofrecen como distractores (cuentan como error de unidades)
 WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J', 'kJ', 'kWh'], 'temp': ['J', 'Pa'],
@@ -60,7 +62,8 @@ WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J'
  'caudalm': ['kg', 'L/h'], 'dens': ['kg', 'g'], 'consesp': ['g', 'kWh'], 'tension': ['N', 'N·m'], 'dureza': ['kp', 'N', 'mm²'],
  'resil': ['J', 'N/mm²'], 'angulo': ['rad/s'], 'dinero': ['kWh'], 'cons100': ['L', 'km'],
  'volt': ['A', 'W', 'Ω'], 'corriente': ['V', 'Ω', 'W'], 'imped': ['A', 'V', 'H'], 'potact': ['VA', 'var', 'kWh'], 'reactiva': ['W', 'VA'],
- 'aparente': ['W', 'var'], 'frec': ['rad/s', 's'], 'capac': ['H', 'Ω'], 'induc': ['F', 'Ω']}
+ 'aparente': ['W', 'var'], 'frec': ['rad/s', 's'], 'capac': ['H', 'Ω'], 'induc': ['F', 'Ω'],
+ 'area': ['mm', 'mm³'], 'inercia': ['cm³', 'mm²']}
 DEFAULT_MAG = {}
 for m_, us in UNITS.items():
     for u in us: DEFAULT_MAG.setdefault(u[0], m_)
@@ -586,6 +589,71 @@ K(L, '6.2', a=[I('n', 'Entradas de selección', 2)],
 K(L, '6.3', a=[SEL('Semisumador', ['S = A ⊕ B y C = A·B', 'S = A + B y C = A·B', 'S = A·B y C = A ⊕ B', 'S = A ⊕ B y C = A + B'])],
   b=[I('S', 'Suma S', 1), I('Co', 'Acarreo Cₒ', 1)],
   c=[I('n', 'Sumadores completos', 4), I('s', 'Resultado', 1100, raw='1100')])
+
+# =================================================================== ESTRUCTURAS
+L = 'estructuras'
+TCS = ['Compresión', 'Tracción', 'Barra nula']
+K(L, '1.1', a=[SEL('El cable y el tirante trabajan a…', ['Tracción', 'Compresión', 'Flexión', 'Torsión'])],
+  b=[SEL('La torre trabaja principalmente a…', ['Compresión', 'Tracción', 'Torsión', 'Cortadura'])],
+  c=[SEL('¿Por qué son estructuras trianguladas?', ['Porque el triángulo es indeformable: rigidez con poco peso', 'Para que las barras trabajen a flexión', 'Porque los triángulos pesan menos que los cuadrados', 'Para que la estructura sea hiperestática'])])
+K(L, '1.2', dict(P=5, b=1.5, F=2, h=2.4),
+  a=[N('Mv', 'Momento de vuelco', 'kN·m', 'F*h'), N('Me', 'Momento estabilizador', 'kN·m', 'P*b/2')],
+  b=[SEL('¿Vuelca?', ['Sí: el momento de vuelco supera al estabilizador', 'No: el peso lo impide', 'No se puede saber sin la altura del cartel']), N('Cs', 'Coeficiente de seguridad al vuelco', '', 'Me/Mv')],
+  c=[N('bmin', 'Base mínima', 'm', '2*1.5*Mv/P')])
+K(L, '1.3', dict(P=1.2, b=0.4, F=0.3, h=1.8),
+  a=[N('Mv', 'Momento de vuelco', 'kN·m', 'F*h'), N('Me', 'Momento estabilizador', 'kN·m', 'P*b/2'), SEL('¿Vuelca?', ['Sí', 'No'])],
+  b=[N('Q', 'Lastre mínimo', 'kN', '2*Mv/b-P')],
+  c=[SEL('¿Cómo se rigidiza?', ['Triangulándolo con diagonales (cruz de San Andrés)', 'Haciendo las baldas más gruesas', 'Aflojando los tornillos de los nudos', 'Poniéndole ruedas'])])
+K(L, '2.1', dict(L=5, F=15, x=2),
+  a=[N('RB', 'Reacción en B', 'kN', 'F*x/L')], b=[N('RA', 'Reacción en A', 'kN', 'F-RB')],
+  c=[SEL('Tipo de estructura', ['Isostática: tres incógnitas y tres ecuaciones', 'Hiperestática: más incógnitas que ecuaciones', 'Hipostática: menos incógnitas que ecuaciones'])])
+K(L, '2.2', dict(F1=10, x1=2, F2=20, x2=5, L=8),
+  a=[N('RB', 'Reacción en B', 'kN', '(F1*x1+F2*x2)/L')], b=[N('RA', 'Reacción en A', 'kN', 'F1+F2-RB')],
+  c=[N('RB2', 'Nueva reacción en B', 'kN', '(F1*x1+F2*L/2)/L')])
+K(L, '2.3', dict(F1=4, x1=1, F2=6, L=2),
+  a=[N('R', 'Reacción vertical', 'kN', 'F1+F2')], b=[N('ME', 'Momento de empotramiento', 'kN·m', 'F1*x1+F2*L')],
+  c=[SEL('Sentido del momento de empotramiento', ['Antihorario', 'Horario'])])
+K(L, '3.1', dict(P=12, L=6),
+  a=[N('RA', 'Reacción en cada apoyo', 'kN', 'P/2')],
+  b=[N('V1', 'Cortante en el primer tramo', 'kN', 'P/2'), N('V2', 'Cortante en el segundo tramo', 'kN', '-P/2'), N('M', 'Flector bajo la carga', 'kN·m', 'P*L/4')],
+  c=[SEL('Forma del diagrama de flectores', ['Un triángulo con el máximo bajo la carga', 'Una parábola', 'Un rectángulo'])])
+K(L, '3.2', dict(F1=6, x1=1.5, F2=12, x2=4, L=6),
+  a=[N('RB', 'Reacción en B', 'kN', '(F1*x1+F2*x2)/L'), N('RA', 'Reacción en A', 'kN', 'F1+F2-RB')],
+  b=[N('V1', 'Cortante 0–1,5 m', 'kN', 'RA'), N('V2', 'Cortante 1,5–4 m', 'kN', 'RA-F1'), N('V3', 'Cortante 4–6 m', 'kN', '-RB'),
+     N('M1', 'Flector en x = 1,5 m', 'kN·m', 'RA*x1'), N('M2', 'Flector en x = 4 m', 'kN·m', 'RA*x2-F1*(x2-x1)')],
+  c=[SEL('¿Dónde está el flector máximo?', ['Bajo la carga de 12 kN, donde el cortante cambia de signo', 'En el centro de la viga', 'En el apoyo A']), N('Mmax', 'Flector máximo', 'kN·m', 'M2')])
+K(L, '3.3', dict(F1=2, x1=1, F2=5, L=3),
+  a=[N('R', 'Reacción vertical', 'kN', 'F1+F2'), N('ME', 'Momento de empotramiento', 'kN·m', 'F1*x1+F2*L')],
+  b=[N('V1', 'Cortante 0–1 m', 'kN', 'R'), N('V2', 'Cortante 1–3 m', 'kN', 'F2'), N('M0', 'Flector en el empotramiento', 'kN·m', '-ME'), N('M1', 'Flector en x = 1 m', 'kN·m', 'R*x1-ME')],
+  c=[SEL('¿Dónde es máximo el flector?', ['En el empotramiento', 'En el extremo libre', 'Bajo la carga de 2 kN']), SEL('Cara traccionada', ['La superior', 'La inferior'])])
+K(L, '4.1', dict(L=6, H=2, P=12),
+  a=[N('V', 'Reacción en cada apoyo', 'kN', 'P/2')],
+  b=[N('Fi', 'Esfuerzo en las barras inclinadas', 'kN', 'P/(2*sin(atan(H/(L/2))))'), SEL('Las barras inclinadas trabajan a…', TCS)],
+  c=[N('Ft', 'Esfuerzo en el tirante AB', 'kN', 'Fi*cos(atan(H/(L/2)))'), SEL('El tirante trabaja a…', TCS, 1)])
+K(L, '4.2', dict(L=2, H=1.5, P=6),
+  a=[N('Fp', 'Esfuerzo en el puntal BC', 'kN', 'P*sqrt(L**2+H**2)/H'), SEL('El puntal trabaja a…', TCS)],
+  b=[N('Ft', 'Esfuerzo en el tirante AC', 'kN', 'P*L/H'), SEL('El tirante trabaja a…', TCS, 1)],
+  c=[N('HA', 'Fuerza horizontal en el anclaje A', 'kN', 'Ft')])
+K(L, '4.3', dict(L=8, H=3, P=10),
+  a=[N('V', 'Reacción en cada apoyo', 'kN', 'P/2')],
+  b=[N('Fp', 'Esfuerzo en los pares (compresión)', 'kN', 'P*sqrt(H**2+(L/2)**2)/(2*H)'), N('Ft', 'Esfuerzo en el tirante (tracción)', 'kN', 'Fp*(L/2)/sqrt(H**2+(L/2)**2)')],
+  c=[N('Fn', 'Esfuerzo en el pendolón', 'kN', '0', tol=0.05), SEL('El pendolón es…', ['Una barra nula con esta carga', 'Un tirante muy cargado', 'Un puntal a compresión'])])
+K(L, '5.1', dict(d=16, F=25, L=3, E=210, se=275),
+  a=[N('s', 'Tensión', 'MPa', 'F*1000/(pi*d**2/4)')], b=[N('dL', 'Alargamiento', 'mm', 's/(E*1000)*L*1000')], c=[N('n', 'Coeficiente de seguridad', '', 'se/s')])
+K(L, '5.2', dict(se=355, n=2.5, F=60),
+  a=[N('sadm', 'Tensión admisible', 'MPa', 'se/n')], b=[N('A', 'Área mínima', 'mm²', 'F*1000/sadm'), N('dmin', 'Diámetro mínimo', 'mm', 'sqrt(4*A/pi)')],
+  c=[SEL('Diámetro comercial', ['El de 25 mm', 'El de 22 mm', 'El de 20 mm', 'El de 30 mm'])])
+K(L, '5.3', dict(a=300, F=900, L=3, E=27, fck=25),
+  a=[N('s', 'Tensión de compresión', 'MPa', 'F*1000/a**2')], b=[N('dL', 'Acortamiento', 'mm', 's/(E*1000)*L*1000')], c=[N('n', 'Coeficiente de seguridad', '', 'fck/s')])
+K(L, '6.1', dict(b=60, h=180, L=3, P=4),
+  a=[N('M', 'Flector máximo', 'kN·m', 'P*L/4')], b=[N('W', 'Módulo resistente de canto', 'cm³', 'b*h**2/6/1000'), N('s1', 'Tensión máxima de canto', 'MPa', 'M*1e6/(b*h**2/6)')],
+  c=[N('s2', 'Tensión máxima tumbada', 'MPa', 'M*1e6/(h*b**2/6)'), SEL('¿Resiste tumbada?', ['No: supera la resistencia de la madera', 'Sí, con margen', 'Sí, justo en el límite'])])
+K(L, '6.2', dict(q=10, L=5, se=275, n=1.5),
+  a=[N('M', 'Flector máximo', 'kN·m', 'q*L**2/8')], b=[N('W', 'Módulo resistente mínimo', 'cm³', 'M*1e6/(se/n)/1000')],
+  c=[SEL('Perfil elegido', ['IPE 200', 'IPE 180', 'IPE 160']), N('s', 'Tensión máxima con ese perfil', 'MPa', 'M*1e6/194000')])
+K(L, '6.3', dict(d=40, L=2, E=210, F=20),
+  a=[N('I', 'Momento de inercia', 'cm⁴', 'pi*d**4/64/1e4')], b=[N('Fcr', 'Carga crítica', 'kN', 'pi**2*E*1000*(pi*d**4/64)/(L*1000)**2/1000'), N('n', 'Coeficiente de seguridad a pandeo', '', 'Fcr/F')],
+  c=[N('Fcr2', 'Carga crítica biempotrada', 'kN', '4*Fcr')])
 
 # =================================================================== COMPROBACIONES
 FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max, tan=tan, atan=atan)

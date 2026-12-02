@@ -15,6 +15,7 @@ python3 tools/test_automaticos.py  # sistemas automáticos: motor (comparado con
 python3 tools/test_materiales.py   # materiales y ensayos: modelo, simulaciones, simulacro con unidades, PDF y móvil
 python3 tools/test_alterna.py      # corriente alterna: modelo con complejos (comparado con Python), simulaciones, retos, simulacro con unidades, PDF y móvil
 python3 tools/test_digital.py      # electrónica digital: motor lógico (Quine-McCluskey comparado por fuerza bruta), simulaciones, editor con retos, simulacro, PDF y móvil
+python3 tools/test_estructuras.py  # estructuras: vigas y celosías (comparadas con numpy), simulaciones, retos, simulacro con unidades, PDF y móvil
 python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
 
@@ -30,6 +31,7 @@ Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos) y,
 | Tecnología e Ingeniería II | Materiales y ensayos | 5 simulaciones (redes BCC y FCC con propiedades, ensayo de tracción con curva σ–ε y descarga, dureza Brinell, Vickers y Rockwell, péndulo de Charpy con transición dúctil-frágil, tratamientos) y calculadora; 17 apartados, 84 preguntas, 18 retos, simulacro PAU del Ejercicio 4 con selector de unidades (4 variantes), 15 problemas |
 | Tecnología e Ingeniería II | Corriente alterna | 6 simulaciones (onda senoidal con osciloscopio, fasor y alternador, y reto de lectura; R, L y C con desfases y reactancia frente a f; RLC serie con fasores, triángulos y resonancia; paralelo y mixtos con complejos o Boucherot; potencias de un taller y batería de condensadores; trifásica en estrella y triángulo, de ampliación) y calculadora con números complejos; 18 apartados, 96 preguntas, 18 retos, simulacro PAU de alterna con selector de unidades (4 variantes), 18 problemas |
 | Tecnología e Ingeniería II | Electrónica digital combinacional | 6 simulaciones (numeración, BCD y suma binaria; las siete puertas en ASA y DIN con comprobador de Boole; del enunciado a la tabla de verdad y las formas canónicas; Karnaugh de 2 a 4 variables agrupando a mano, con indiferencias; diseño AND-OR, solo NAND, solo NOR y con puertas de dos entradas; bloques combinacionales, de ampliación), editor libre de circuitos con 11 retos y calculadora (Quine-McCluskey); 17 apartados, 96 preguntas, 15 retos, simulacro PAU de digital (4 variantes), 18 problemas |
+| Tecnología e Ingeniería II | Estructuras | 6 simulaciones (esfuerzos simples, triangulación y vuelco; reacciones de vigas biapoyadas y en voladizo con cargas puntuales, repartidas, inclinadas y momentos, y grado de estaticidad; diagramas de cortantes, flectores y axiles con ecuaciones por tramos; celosías por el método de los nudos paso a paso; tensión, deformación y coeficiente de seguridad; flexión con perfiles IPE y pandeo de Euler, de ampliación) y calculadora; 18 apartados, 96 preguntas, 16 retos, simulacro PAU de estructuras (4 variantes, con unidades), 18 problemas |
 
 ## Licencia
 
@@ -104,6 +106,11 @@ src/
       sims_editor.js            editor libre de circuitos lógicos con 11 retos (solo NAND, solo NOR, número máximo de puertas)
       evau.js                   LAB.quizExtra: ejercicio de digital (numeración, enunciado, Karnaugh o solo NAND); una expresión
                                 equivalente pero no mínima vale la mitad
+    estructuras/                mismo esquema, más:
+      est.js                    ES: vigas isostáticas (reacciones, V, M y N por secciones, máximos), celosías (método de los nudos con
+                                el orden de resolución), secciones (rectangular, circular, tubo, IPE), materiales y pandeo de Euler
+      vb.js, vtxt.js            constructor de vigas con cargas editables y textos de las ecuaciones de equilibrio y por tramos
+      evau.js                   LAB.quizExtra: ejercicio de estructuras (viga apoyada, voladizo, celosía o tirante) con valor + unidad
 tools/                          generadores de bancos de problemas (verificados con Python), estadísticas, pruebas
   pau_data.js                   bancos de problemas de una asignatura para el simulacro PAU (dibuja las figuras y separa apartados)
   search_index.js               índice del buscador del portal (teoría y problemas)
@@ -140,7 +147,7 @@ Reglas para mantenerlo:
 
 - **Alumnado:** elige opción, resuelve en papel con cuenta atrás y, al entregar, se corrige por apartados (completo, a medias, mal) con la rúbrica y la penalización global por unidades de la UCLM. Las notas quedan en un historial.
 - **En pantalla (autocorrección):** el alumnado escribe sus resultados en «Tus respuestas» y al entregar se corrigen solos. Cada apartado usa el formato que mejor le va: valor y desplegable de unidades, varios valores sin orden (polos), expresión escrita (S/E, ecuación característica, comparada numéricamente), rango de K, un desplegable por elemento (nombrar componentes, emparejar), casillas de afirmaciones o la respuesta completa en un desplegable. Los números admiten un 1 % de error y cualquier unidad válida de la magnitud; una unidad de otra magnitud o vacía cuenta como error de unidades; los resultados encadenados se recalculan con los resultados anteriores del alumno. La corrección rellena la rúbrica y el contador de unidades, que se pueden ajustar.
-- **Claves:** `tools/gen_claves_pau.py` define las respuestas de los 304 apartados de los 105 problemas y genera `src/tei2/pau_claves.json`. Comprueba que cada resultado numérico coincide con la solución publicada del banco y que ningún apartado se queda sin clave; `tools/test_all.sh` lo ejecuta antes de las pruebas. Al añadir un problema a un banco hay que escribir su clave: si falta, el generador avisa y las pruebas no pasan.
+- **Claves:** `tools/gen_claves_pau.py` define las respuestas de los 358 apartados de los 123 problemas y genera `src/tei2/pau_claves.json`. Comprueba que cada resultado numérico coincide con la solución publicada del banco y que ningún apartado se queda sin clave; `tools/test_all.sh` lo ejecuta antes de las pruebas. Al añadir un problema a un banco hay que escribir su clave: si falta, el generador avisa y las pruebas no pasan.
 - **Bloque D (extra):** pestaña aparte, fuera del modelo de examen, con un ejercicio suelto de corriente alterna o de electrónica digital (sin los problemas de ampliación), en pantalla o en papel, con su rúbrica y un historial propio que no se mezcla con el de los simulacros. Se configura en `pau.extra` (laboratorios y grupos).
 - **Profesorado:** examen con portada de instrucciones, hasta 4 versiones, solucionario con rúbrica y figuras en blanco para ahorrar tinta; y hojas de problemas de cualquier laboratorio, con las soluciones al final, debajo de cada problema o sin ellas.
 - **Código del examen** (p. ej. `K7P2-QX9A`): guarda qué problema va en cada hueco y lleva una letra de control. El mismo código abre el mismo examen en el simulacro: el profesorado reparte el examen impreso y el alumnado lo corrige en su móvil. Para que los códigos antiguos sigan valiendo, **los problemas nuevos se añaden al final** de cada banco y de cada lista de `pau`.

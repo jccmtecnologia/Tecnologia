@@ -181,7 +181,7 @@ try:
             mb.screenshot(path=f'{SH}/mm_{t}.png', full_page=True)
         ok(not wide and not me, f'móvil: ninguna pestaña desborda en horizontal {wide} {me[:2]}')
         pg.goto('http://localhost:8795/tei2/'); pg.wait_for_timeout(500)
-        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 6, 'portal: 6 laboratorios disponibles')
+        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 7, 'portal: 7 laboratorios disponibles')
         ok(not errs, 'sin errores de JavaScript ' + str(errs[:3]))
         p2 = b.new_page(); e2 = []; ext = []
         p2.on('pageerror', lambda e: e2.append(str(e))); p2.on('request', lambda r: ext.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) else None)

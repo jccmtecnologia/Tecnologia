@@ -1,0 +1,83 @@
+{
+ "subject": "tei2",
+ "id": "estructuras",
+ "icon": "🏗️",
+ "title": "Laboratorio de Estructuras",
+ "short": "Estructuras",
+ "block": "C.1",
+ "card": "Esfuerzos, triangulación y vuelco; reacciones de vigas apoyadas y en voladizo; diagramas de cortantes y flectores; celosías por el método de los nudos; tensión y deformación; flexión y pandeo.",
+ "saberes": "C · Sistemas mecánicos: estructuras sencillas, tipos de cargas, estabilidad y cálculos básicos; montaje o simulación de ejemplos sencillos.",
+ "criterio": "4.1",
+ "docTitle": "Laboratorio de Estructuras · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de estructuras: esfuerzos simples, triangulación y estabilidad al vuelco, reacciones en vigas apoyadas y en voladizo, diagramas de esfuerzos cortantes y momentos flectores, celosías resueltas por el método de los nudos, tensión y deformación, flexión y pandeo. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🏗️ Laboratorio de Estructuras",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Monta vigas y cárgalas, calcula sus reacciones, dibuja los diagramas de cortantes y flectores y resuelve celosías nudo a nudo, con el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Estructuras<br>Uso educativo. Estructuras planas isostáticas, peso propio despreciado; los datos de los materiales y perfiles son orientativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría C"
+  },
+  {
+   "id": "esfuerzos",
+   "label": "Esfuerzos"
+  },
+  {
+   "id": "reacciones",
+   "label": "Reacciones"
+  },
+  {
+   "id": "diagramas",
+   "label": "Cortantes y flectores"
+  },
+  {
+   "id": "celosias",
+   "label": "Celosías"
+  },
+  {
+   "id": "tension",
+   "label": "Tensión"
+  },
+  {
+   "id": "flexion",
+   "label": "Flexión y pandeo"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Estructuras",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.1, lo que pide la PAU de la UCLM, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> de estructuras (con sus unidades) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "est.js",
+  "figs.js",
+  "vb.js",
+  "vtxt.js",
+  "sims_esfuerzos.js",
+  "sims_reacciones.js",
+  "sims_diagramas.js",
+  "sims_celosias.js",
+  "sims_tension.js",
+  "sims_flexion.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}

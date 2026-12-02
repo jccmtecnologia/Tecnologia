@@ -70,8 +70,8 @@
    "block": "C",
    "icon": "🏗️",
    "title": "Estructuras",
-   "card": "Tipos de cargas, estabilidad y cálculos básicos.",
-   "status": "próximamente"
+   "card": "Esfuerzos, triangulación y vuelco, reacciones de vigas apoyadas y en voladizo, diagramas de cortantes y flectores, celosías por el método de los nudos, tensión y deformación, y flexión y pandeo.",
+   "criterio": "4.1"
   },
   {
    "id": "informaticos",

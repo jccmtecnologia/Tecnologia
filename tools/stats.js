@@ -3,7 +3,7 @@ const vm=require('vm'),fs=require('fs'),path=require('path');
 const dir=process.argv[2];
 const ctx={LAB:{},PLAT:{svg:{C:{},defs:'',T:()=>'',AR:()=>'',axes:()=>'',poly:()=>''}},window:{},document:{}};vm.createContext(ctx);
 const load=f=>{const p=path.join(dir,f);if(fs.existsSync(p))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:f})};
-['simbolos.js','control.js','util.js','bloques.js','figs.js','theory.js','quiz_bank.js','quiz.js','banco.js','help.js'].forEach(load);
+['simbolos.js','control.js','util.js','bloques.js','est.js','figs.js','theory.js','quiz_bank.js','quiz.js','banco.js','help.js'].forEach(load);
 const id=x=>x, h={eq:id,tip:id,warn:id,ev:id,tbl:()=>'',fig:()=>'',det:()=>''};
 const out={};
 if(ctx.LAB.theory){const t=ctx.LAB.theory(h);out.sections=t.SEC.length;out.saberes=t.SABERES.length}

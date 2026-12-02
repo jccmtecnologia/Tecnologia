@@ -1,0 +1,37 @@
+/* ===== Laboratorio de estructuras ===== */
+.svgstage{background:#0a1524;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px}
+.svgstage svg{display:block;width:100%;height:auto}
+body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgba(var(--sink),.30));border:1px solid rgba(var(--hi),.16)}
+.btn[aria-pressed="true"]{background:var(--act);border-color:var(--act-line)}
+.calcout{margin-top:10px;font-size:14px}.calcout p{margin:6px 0}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}
+.csteps li{margin:6px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.edrow{display:flex;gap:8px;margin:6px 0}.edrow input,.edrow select{flex:1;min-width:0}
+.edok{color:var(--green)}.edko{color:var(--red)}
+.panel input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
+body.glass .panel input[type=text]{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}
+.btn.ppbtn[aria-pressed="true"]{background:var(--act)!important;border-color:var(--act-line)!important;color:#fff!important;box-shadow:0 0 0 2px rgba(var(--acc),.25)}
+.pauitem{display:grid;grid-template-columns:minmax(0,1fr) 130px 170px;gap:8px;align-items:center;margin:8px 0}
+.pauitem select,.pauitem input{width:100%}
+@media (max-width:640px){.pauitem{grid-template-columns:1fr 1fr}.pauitem>span{grid-column:1/-1}}
+.calcgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tblwrap{overflow-x:auto}.tblwrap table{width:100%;border-collapse:collapse;font-size:14px}
+.tblwrap th,.tblwrap td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tblwrap th:first-child,.tblwrap td:first-child{text-align:left}
+.panel h2 .badge,.card h3 .badge{font-size:11px;vertical-align:middle;margin-left:6px}
+/* constructor de vigas */
+.vbloads{display:flex;flex-direction:column;gap:6px}
+.vbrow{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr)) 38px;gap:6px;align-items:end;padding:6px;border:1px solid var(--line);border-radius:10px}
+.vbrow .vbn{align-self:center;color:var(--orange,#ffc27a)}
+.vbf{display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;color:var(--muted)}
+.vbf input{padding:6px 8px!important;font-size:14px!important}
+.vbdel{padding:6px 8px;min-width:0}
+.vbrow .vbf:nth-last-child(2):nth-child(3){grid-column:span 2}
+/* esfuerzos en celdas y figuras en paralelo en la teoría */
+.figcells{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.figcell svg{display:block;width:100%;height:auto}
+.figrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:700px){.figrow{grid-template-columns:1fr}}
+.kfig{max-width:440px;margin:0 auto}
+#esTipo,#flView,#esView{flex-wrap:wrap;height:auto}
