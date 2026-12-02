@@ -5,7 +5,7 @@
    dibuja los enunciados que llevan figura y separa enunciado, apartados con su puntuación y solución. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), CORE = path.join(ROOT, 'src', 'core');
-const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'logic.js', 'est.js', 'gates.js', 'seq.js', 'figs.js', 'banco.js'];
+const LIBS = ['util.js', 'simbolos.js', 'circuitos.js', 'control.js', 'bloques.js', 'materiales.js', 'alterna.js', 'logic.js', 'est.js', 'gates.js', 'seq.js', 'kit.js', 'emer.js', 'proy.js', 'sost.js', 'figs.js', 'banco.js'];
 const sdir = path.resolve(process.argv[2]);
 const subj = JSON.parse(fs.readFileSync(path.join(sdir, 'asignatura.json'), 'utf8'));
 const out = {subject: subj.id, labs: {}};
@@ -28,6 +28,9 @@ function parse(lab, g, x) {
 for (const item of subj.labs) {
   const ldir = path.join(sdir, item.id);
   if (!fs.existsSync(path.join(ldir, 'lab.json'))) continue;
+  /* "simulacro": false en asignatura.json = su banco se queda en el laboratorio (bloques A, E y G, que no son ejercicios del modelo);
+     gen_claves_pau.py los pide igualmente con --todos para comprobar sus soluciones */
+  if (item.simulacro === false && !process.argv.includes('--todos')) continue;
   const meta = JSON.parse(fs.readFileSync(path.join(ldir, 'lab.json'), 'utf8'));
   const stub = {querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, createElement: () => ({style: {}, getContext: () => null, setAttribute() {}, appendChild() {}})};
   const ctx = {LAB: {}, PLAT: {cfg: {}}, document: stub, console, Math, JSON, Date, Number, String, Array, Object, isFinite, parseFloat, parseInt, setTimeout() {}, addEventListener() {}};

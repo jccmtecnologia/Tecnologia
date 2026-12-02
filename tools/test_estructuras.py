@@ -322,7 +322,7 @@ try:
         mb.evaluate("document.querySelector('nav button[data-tab=\"diagramas\"]').click()"); mb.wait_for_timeout(300)
         ok(mb.evaluate("document.querySelector('#diFig svg').viewBox.baseVal.width") == 440, 'móvil: al abrir la pestaña, las vigas se redibujan con el ancho del móvil')
         pg.goto('http://localhost:8798/tei2/'); pg.wait_for_timeout(500)
-        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 8 and pg.locator('a[href="estructuras/"]').count() >= 1, 'portal: 8 laboratorios disponibles, entre ellos Estructuras')
+        ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 11 and pg.locator('a[href="estructuras/"]').count() >= 1, 'portal: 11 laboratorios disponibles, entre ellos Estructuras')
         ok(not errs, 'sin errores de JavaScript ' + str(errs[:3]))
         p2 = b.new_page(); e2 = []; ext = []
         p2.on('pageerror', lambda e: e2.append(str(e))); p2.on('request', lambda r: ext.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) else None)

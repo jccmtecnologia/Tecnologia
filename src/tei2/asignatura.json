@@ -78,24 +78,27 @@
    "block": "E",
    "icon": "🤖",
    "title": "Sistemas informáticos emergentes",
-   "card": "Inteligencia artificial, big data, bases de datos distribuidas y ciberseguridad.",
-   "status": "próximamente"
+   "card": "Aprendizaje automático, chatbot, contraseñas y cifrado, amenazas y cortafuegos, big data con contadores inteligentes y bases de datos distribuidas.",
+   "criterio": "5.2",
+   "simulacro": false
   },
   {
    "id": "sostenible",
    "block": "G",
    "icon": "🌱",
    "title": "Tecnología sostenible",
-   "card": "Impacto social y ambiental, informes de evaluación y valoración ecosocial.",
-   "status": "próximamente"
+   "card": "Huella de carbono por fases del ciclo de vida, EIA y EAE, informe ecosocial con ODS, matriz de impactos e importancia de un impacto.",
+   "criterio": "2.2 y 6.1",
+   "simulacro": false
   },
   {
    "id": "proyectos",
    "block": "A",
    "icon": "📋",
    "title": "Proyectos de investigación y desarrollo",
-   "card": "Gestión de proyectos, metodologías Agile y documentación técnica.",
-   "status": "próximamente"
+   "card": "Ishikawa, OKR, mapa de empatía y retrospectiva, tablero Kanban y Scrum, Gantt con camino crítico y PERT, documentos, presupuesto y referencias.",
+   "criterio": "1.1, 1.2 y 1.3",
+   "simulacro": false
   }
  ],
  "pau": {

@@ -1,0 +1,264 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>El móvil que reconoce tu cara, el correo que separa el spam, la tienda que te recomienda lo que vas a comprar, el banco que te pide un código por SMS o la factura de la luz que llega con tu consumo hora a hora: detrás de todo eso hay <b>sistemas informáticos emergentes</b>. Aquí vas a entrenar una inteligencia artificial, a poner a prueba contraseñas y cifrados, a defender un servidor, a buscar información en miles de datos de contadores inteligentes y a repartir una base de datos entre las cinco provincias de Castilla-La Mancha.</p>
+<div class="grid">
+<div class="card"><h3>🧠 Inteligencia artificial</h3><p>Aprendizaje supervisado (k vecinos y perceptrón), no supervisado (k-medias), un chatbot con procesamiento del lenguaje natural y los cuatro tipos de aprendizaje.</p><div class="formula">exactitud = aciertos / total</div></div>
+<div class="card"><h3>🔐 Ciberseguridad</h3><p>Contraseñas y ataques de fuerza bruta, cifrado César y de clave pública, huellas digitales, amenazas habituales y un cortafuegos frente a una denegación de servicio.</p><div class="formula">combinaciones = N<sup>L</sup> · bits = L·log₂ N</div></div>
+<div class="card"><h3>📊 Big data e IoT</h3><p>Un mes de lecturas de los contadores inteligentes de una ciudad: filtra, agrupa, busca relaciones y descubre las cinco V.</p><div class="formula">volumen = sensores × lecturas × tamaño</div></div>
+<div class="card"><h3>🗄️ Bases de datos</h3><p>Centralizada o distribuida, fragmentación y replicación, transparencia, réplicas con quórum y, de ampliación, una cadena de bloques.</p><div class="formula">W + R &gt; N ⇒ se lee el último dato</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Una <b>inteligencia artificial</b> que aprende no sigue reglas escritas por una persona: encuentra patrones en los <b>datos</b>. Si los datos están mal o sesgados, el modelo también lo estará.</li>
+<li>La <b>ciberseguridad</b> protege la confidencialidad, la integridad y la disponibilidad de la información. El eslabón más débil suele ser la persona: por eso funcionan el phishing y la ingeniería social.</li>
+<li>Cuando los datos crecen tanto que un ordenador no puede con ellos (<b>big data</b>), se reparten entre muchas máquinas: así nacen las <b>bases de datos distribuidas</b>.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría E</b>: recorrido teórico con lo que pide la PAU de Castilla-La Mancha, cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de cuestiones y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="ia">
+<h2>Simulación 1 · Inteligencia artificial</h2>
+<p>Un sistema de <b>aprendizaje automático</b> aprende a partir de ejemplos. Si los ejemplos llevan la respuesta (la etiqueta), el aprendizaje es <b>supervisado</b>; si no la llevan y el sistema tiene que encontrar grupos por su cuenta, es <b>no supervisado</b>.</p>
+<div class="seg wrapseg" id="iaView" role="group" aria-label="Vista"><button type="button" data-v="sup" class="active">Clasificar (supervisado)</button><button type="button" data-v="nosup">Agrupar (no supervisado)</button><button type="button" data-v="pln">Chatbot (PLN)</button><button type="button" data-v="tipos">Tipos de aprendizaje</button></div>
+<div id="iaSup">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="iaSet">Datos de entrenamiento</label><select id="iaSet"></select>
+<label for="iaMod">Modelo</label><select id="iaMod"><option value="knn">k vecinos más próximos (kNN)</option><option value="per">Perceptrón (una neurona)</option></select>
+<div id="iaKnnBox"><label for="iaK">Vecinos k: <b id="iaKV">3</b></label><input id="iaK" type="range" min="1" max="9" step="2" value="3"></div>
+<div id="iaPerBox" hidden><label for="iaEp">Épocas de entrenamiento: <b id="iaEpV">10</b></label><input id="iaEp" type="range" min="1" max="40" step="1" value="10">
+<label for="iaLr">Tasa de aprendizaje: <b id="iaLrV">0,2</b></label><input id="iaLr" type="range" min="0.05" max="1" step="0.05" value="0.2"></div>
+<div class="playbar"><button class="btn" type="button" id="iaNew">🎲 Otros datos</button></div>
+<p id="iaTxt"></p>
+<p class="muted">Toca la gráfica para colocar una fruta nueva: el modelo dirá qué es. Los puntos rellenos son de entrenamiento; los huecos, de prueba (el modelo no los ha visto).</p>
+</div>
+<div><div class="svgstage" id="iaFig"></div></div>
+</div>
+<div class="kgrid" id="iaKp"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><h3>Matriz de confusión (datos de prueba)</h3><div id="iaCM"></div></div><div class="card"><h3>Qué está pasando</h3><div id="iaExp"></div></div></div>
+</div>
+<div id="iaNoSup" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Ahora los datos <b>no tienen etiqueta</b>: son clientes de una tienda online según el tiempo que pasan en la web y lo que gastan. El algoritmo <b>k-medias</b> busca k grupos parecidos.</p>
+<label for="kmK">Número de grupos k: <b id="kmKV">3</b></label><input id="kmK" type="range" min="2" max="5" step="1" value="3">
+<div class="playbar"><button class="btn primary" type="button" id="kmStep">▶ Un paso</button><button class="btn" type="button" id="kmRun">⏩ Hasta que se estabilice</button><button class="btn" type="button" id="kmReset">↺ Empezar de nuevo</button></div>
+<p id="kmTxt"></p>
+</div>
+<div><div class="svgstage" id="kmFig"></div></div>
+</div>
+<div class="kgrid" id="kmKp"></div>
+</div>
+<div id="iaPln" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Un <b>chatbot</b> sencillo para la secretaría del instituto. Usa <b>procesamiento del lenguaje natural</b> muy básico: trocea la frase en palabras, quita las palabras vacías, reduce cada palabra a su raíz y cuenta cuántas coinciden con el vocabulario de cada intención (una «bolsa de palabras»).</p>
+<label for="plQ">Escribe una pregunta</label><input id="plQ" type="text" value="¿A qué hora empiezan las clases los viernes?" autocomplete="off">
+<div class="playbar"><button class="btn primary" type="button" id="plGo">Preguntar</button></div>
+<div id="plEj" style="margin-top:6px"></div>
+</div>
+<div class="card"><div id="plOut"></div></div>
+</div>
+</div>
+<div id="iaTipos" hidden>
+<div class="card" style="margin-top:10px">
+<h3>Reto: ¿qué tipo de aprendizaje es?</h3>
+<p>Clasifica cada caso. Pista: ¿los datos llevan la respuesta? ¿Hay unos pocos con respuesta y muchos sin ella? ¿El sistema aprende probando y recibiendo premios o castigos?</p>
+<div id="tpSort"></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="ciber">
+<h2>Simulación 2 · Ciberseguridad</h2>
+<p>La <b>ciberseguridad</b> protege los sistemas y los datos frente a accesos no autorizados, robos, modificaciones y caídas del servicio. Aquí pruebas cinco de sus herramientas: contraseñas, cifrado, huellas digitales, detección de amenazas y cortafuegos.</p>
+<div class="seg wrapseg" id="ciView" role="group" aria-label="Vista"><button type="button" data-v="pw" class="active">Contraseñas</button><button type="button" data-v="cif">Cifrado</button><button type="button" data-v="hash">Huella digital</button><button type="button" data-v="amen">Amenazas</button><button type="button" data-v="fw">Cortafuegos</button></div>
+<div id="ciPwBox">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="ciPw">Contraseña de prueba (no escribas una real)</label><input id="ciPw" type="text" value="Hola1234" autocomplete="off" spellcheck="false">
+<label for="ciVel">Velocidad del atacante</label><select id="ciVel"><option value="100">En línea, con límite (100/s)</option><option value="1e6">En línea, sin límite (un millón/s)</option><option value="1e10" selected>Huellas robadas y tarjeta gráfica (10¹⁰/s)</option><option value="1e12">Granja de ordenadores (10¹²/s)</option></select>
+<div class="meter" aria-hidden="true"><i id="ciMeter"></i></div>
+<p id="ciVerdict"></p>
+<ul id="ciWarn"></ul>
+</div>
+<div class="card"><h3>Cómo crece con la longitud</h3><div id="ciPwT"></div></div>
+</div>
+<div class="kgrid" id="ciPwK"></div>
+<div class="card"><h3>Desarrollo</h3><div id="ciPwSteps"></div></div>
+</div>
+<div id="ciCifBox" hidden>
+<div class="seg" id="cfView" role="group" aria-label="Método de cifrado" style="margin-top:10px"><button type="button" data-v="cesar" class="active">César (clave simétrica)</button><button type="button" data-v="rsa">RSA (clave pública)</button><button type="button" data-v="e2e">Extremo a extremo</button></div>
+<div id="cfCesar">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="cfTxt">Mensaje</label><textarea id="cfTxt">Nos vemos en la biblioteca a las cinco para preparar la PAU</textarea>
+<label for="cfKey">Clave (desplazamiento): <b id="cfKeyV">3</b></label><input id="cfKey" type="range" min="0" max="26" step="1" value="3">
+<p><b>Cifrado:</b></p><p class="mono" id="cfOut"></p>
+<div class="playbar"><button class="btn" type="button" id="cfCrack">🕵️ Romperlo sin la clave</button></div>
+<div id="cfCrackOut"></div>
+</div>
+<div><div class="svgstage" id="cfFreq"></div><p class="muted">Frecuencia de cada letra en el mensaje cifrado (barras) y en el español (línea). La E y la A son las más frecuentes: en el cifrado aparecen desplazadas.</p></div>
+</div>
+</div>
+<div id="cfRsa" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Bea genera sus claves con dos primos p y q. Publica la <b>clave pública</b> (n, e) y guarda en secreto la <b>privada</b> d. Cualquiera puede cifrarle un mensaje, pero solo ella puede descifrarlo.</p>
+<div class="vrow"><div><label for="rsP">Primo p</label><select id="rsP"></select></div><div><label for="rsQ">Primo q</label><select id="rsQ"></select></div><div><label for="rsE">Exponente e</label><select id="rsE"></select></div></div>
+<label for="rsM">Mensaje m (un número menor que n): <b id="rsMV">9</b></label><input id="rsM" type="range" min="2" max="142" step="1" value="9">
+<p id="rsMsg"></p>
+</div>
+<div class="card"><h3>Claves y operaciones</h3><div id="rsOut"></div></div>
+</div>
+</div>
+<div id="cfE2e" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Ana escribe a Bea por una aplicación de mensajería. El mensaje pasa por el <b>servidor</b> de la empresa. ¿Qué puede leer el servidor (o alguien que lo asalte)?</p>
+<label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e2eOn" checked> Cifrado de extremo a extremo</label>
+<label for="e2eMsg">Mensaje de Ana</label><input id="e2eMsg" type="text" value="Mañana te paso los apuntes" autocomplete="off">
+<p id="e2eTxt"></p>
+</div>
+<div><div class="svgstage" id="e2eFig"></div></div>
+</div>
+</div>
+</div>
+<div id="ciHashBox" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Una <b>función hash</b> (aquí, SHA-256) convierte cualquier texto en una huella de 256 bits. Es imposible volver atrás, y un cambio mínimo en el texto cambia por completo la huella: por eso sirve para guardar contraseñas y para comprobar que un archivo no se ha modificado.</p>
+<label for="hsA">Texto A</label><input id="hsA" type="text" value="Transferir 100 € a la cuenta de Lucía" autocomplete="off">
+<label for="hsB">Texto B (cambia una sola letra o cifra)</label><input id="hsB" type="text" value="Transferir 900 € a la cuenta de Lucía" autocomplete="off">
+</div>
+<div class="card"><div id="hsOut"></div></div>
+</div>
+</div>
+<div id="ciAmenBox" hidden>
+<div class="card" style="margin-top:10px"><h3>Reto 1: ¿qué amenaza es?</h3><p>Todos los casos son inventados. Clasifica cada uno.</p><div id="amSort"></div></div>
+<div class="card" style="margin-top:12px"><h3>Reto 2: ¿qué herramienta lo resuelve mejor?</h3><div id="toSort"></div></div>
+</div>
+<div id="ciFwBox" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Un <b>cortafuegos</b> decide qué tráfico entra en la red del instituto según unas <b>reglas</b> que se leen en orden: manda la primera que coincide; si ninguna coincide, se aplica la política por defecto.</p>
+<label for="fwPre">Reglas de partida</label><select id="fwPre"><option value="abierto">Sin cortafuegos (todo permitido)</option><option value="web" selected>Servidor web público</option><option value="admin">Web pública y administración solo desde dentro</option></select>
+<div id="fwRules"></div>
+<div class="playbar"><button class="btn" type="button" id="fwAdd">＋ Añadir regla</button></div>
+<label for="fwDef">Política por defecto</label><select id="fwDef"><option value="bloquear">Bloquear</option><option value="permitir">Permitir</option></select>
+<label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fwDos"> Ataque de denegación de servicio (miles de peticiones desde pocas direcciones)</label>
+<label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fwRate"> Limitar a 3 peticiones por dirección y minuto</label>
+</div>
+<div class="card"><h3>Un minuto de tráfico</h3><div id="fwOut"></div></div>
+</div>
+<div class="kgrid" id="fwKp"></div>
+<div class="card"><h3>Paquetes</h3><div id="fwTab"></div></div>
+</div>
+</section>
+
+<section class="panel" id="bigdata">
+<h2>Simulación 3 · Big data e Internet de las cosas</h2>
+<p>Los <b>contadores inteligentes</b> de una ciudad (Internet de las cosas) envían cada hora el consumo eléctrico de cinco zonas y tres tipos de usuario, junto con la temperatura. Un mes son más de diez mil registros. Haz preguntas a los datos: filtra, agrupa y busca relaciones.</p>
+<div class="kgrid" id="bdV" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="bdZona">Zona</label><select id="bdZona"></select></div><div><label for="bdTipo">Tipo de usuario</label><select id="bdTipo"></select></div></div>
+<label for="bdH0">Desde la hora: <b id="bdH0V">0</b> h</label><input id="bdH0" type="range" min="0" max="23" step="1" value="0">
+<label for="bdH1">Hasta la hora: <b id="bdH1V">23</b> h</label><input id="bdH1" type="range" min="0" max="23" step="1" value="23">
+<div class="vrow"><div><label for="bdGroup">Agrupar por</label><select id="bdGroup"><option value="hora" selected>Hora del día</option><option value="dia">Día del mes</option><option value="zona">Zona</option><option value="tipo">Tipo de usuario</option></select></div>
+<div><label for="bdAgg">Calcular</label><select id="bdAgg"><option value="media" selected>Media</option><option value="suma">Suma</option><option value="max">Máximo</option><option value="min">Mínimo</option><option value="recuento">Recuento</option></select></div></div>
+<label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bdErr"> Contadores averiados (lecturas erróneas)</label>
+<label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bdClean"> Limpiar los datos antes de analizar</label>
+<p id="bdTxt"></p>
+</div>
+<div><div class="svgstage" id="bdChart"></div></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px">
+<div class="card"><h3>¿Influye la temperatura? (hogares)</h3><div class="svgstage" id="bdScat"></div><p id="bdR"></p></div>
+<div class="card"><h3>Los datos en bruto</h3><div id="bdTab"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>¿Y si fuera toda la provincia?</h3>
+<label for="bdN">Contadores conectados: <b id="bdNV">15</b></label><input id="bdN" type="range" min="0" max="12" step="1" value="2">
+<div id="bdScale"></div></div>
+</section>
+
+<section class="panel" id="bdd">
+<h2>Simulación 4 · Bases de datos centralizadas y distribuidas</h2>
+<p>Una <b>base de datos</b> guarda información organizada (tablas con filas y columnas) y la gestiona un programa, el SGBD. Si toda está en un único ordenador es <b>centralizada</b>; si se reparte entre varios ordenadores conectados en red, que funcionan como una sola base de datos, es <b>distribuida</b>.</p>
+<div class="seg wrapseg" id="dbView" role="group" aria-label="Vista"><button type="button" data-v="dist" class="active">Centralizada o distribuida</button><button type="button" data-v="rep">Réplicas y consistencia</button><button type="button" data-v="chain">Cadena de bloques</button></div>
+<div id="dbDist">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="dbDis">Diseño de la base de datos del alumnado</label><select id="dbDis"><option value="centralizada">Centralizada (todo en Toledo)</option><option value="horizontal" selected>Distribuida: fragmentación horizontal (filas)</option><option value="vertical">Distribuida: fragmentación vertical (columnas)</option><option value="replicada">Distribuida: replicación completa</option></select>
+<label class="chk" id="dbReplBox" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dbRepl"> Copia de seguridad de cada fragmento en Toledo</label>
+<label for="dbQ">Consulta</label><select id="dbQ"></select>
+<div class="vrow"><div id="dbProvBox"><label for="dbProv">Provincia</label><select id="dbProv"></select></div><div id="dbIdBox" hidden><label for="dbId">Alumno</label><select id="dbId"></select></div><div><label for="dbHere">Se consulta desde</label><select id="dbHere"></select></div></div>
+<label>Sedes caídas (tócalas para apagarlas)</label><div id="dbDown"></div>
+</div>
+<div><div class="svgstage" id="dbFig"></div></div>
+</div>
+<div class="kgrid" id="dbKp"></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Qué ha pasado</h3><div id="dbInfo"></div></div><div class="card"><h3>Resultado</h3><div id="dbRes"></div></div></div>
+</div>
+<div id="dbRep" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>La nota de un examen se guarda en <b>tres réplicas</b> (A, B y C). Una escritura se da por buena cuando la confirman <b>W</b> réplicas, y una lectura pregunta a <b>R</b> réplicas y se queda con la versión más reciente.</p>
+<div class="vrow"><div><label for="rpW">Réplicas de escritura W: <b id="rpWV">2</b></label><input id="rpW" type="range" min="1" max="3" step="1" value="2"></div><div><label for="rpR">Réplicas de lectura R: <b id="rpRV">2</b></label><input id="rpR" type="range" min="1" max="3" step="1" value="2"></div></div>
+<label for="rpVal">Nota que se escribe</label><input id="rpVal" type="text" value="7,5" autocomplete="off">
+<label for="rpMode">Si no hay bastantes réplicas…</label><select id="rpMode"><option value="cp">Se rechaza la operación (prima la consistencia)</option><option value="ap">Se escribe en las que haya (prima la disponibilidad)</option></select>
+<div class="playbar"><button class="btn primary" type="button" id="rpWrite">✍️ Escribir</button><button class="btn" type="button" id="rpRead">👁️ Leer</button><button class="btn" type="button" id="rpSync">🔄 Sincronizar</button><button class="btn" type="button" id="rpReset">↺</button></div>
+<label>Réplicas (tócalas para desconectarlas)</label><div id="rpNodes"></div>
+<p id="rpTxt"></p>
+</div>
+<div><div class="svgstage" id="rpFig"></div><ol class="loglist" id="rpLog" aria-live="polite"></ol></div>
+</div>
+</div>
+<div id="dbChain" hidden>
+<div class="card" style="margin-top:10px">
+<h3>Cadena de bloques <span class="badge ext">Ampliación</span></h3>
+<p>Una <b>cadena de bloques</b> es una base de datos distribuida en la que cada bloque guarda la huella (hash) del anterior. Para añadir un bloque hay que «minarlo»: buscar un número (nonce) que haga que su huella empiece por varios ceros. Cambia el dato de un bloque y mira qué pasa con los siguientes.</p>
+<label for="chDif">Dificultad (ceros al principio de la huella): <b id="chDifV">2</b></label><input id="chDif" type="range" min="1" max="4" step="1" value="2">
+<div class="playbar"><button class="btn" type="button" id="chReset">↺ Cadena nueva</button></div>
+<div id="chBlocks" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: contraseñas, unidades de información, volumen de datos de sensores, cifrado César, RSA de juguete y quórum de réplicas.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔑 Contraseña</h3>
+<label for="c1N">Caracteres posibles N</label><select id="c1N"><option value="10">10 (solo cifras)</option><option value="26">26 (minúsculas)</option><option value="36">36 (minúsculas y cifras)</option><option value="52">52 (minúsculas y mayúsculas)</option><option value="62" selected>62 (letras y cifras)</option><option value="94">94 (con símbolos)</option></select>
+<label for="c1L">Longitud L: <b id="c1LV">10</b></label><input id="c1L" type="range" min="1" max="24" step="1" value="10">
+<label for="c1V">Intentos por segundo</label><select id="c1V"><option value="1000">mil</option><option value="1e6">un millón</option><option value="1e9">mil millones</option><option value="1e10" selected>diez mil millones</option></select>
+<div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>💾 Unidades de información</h3>
+<div class="vrow"><div><label for="c2v">Cantidad</label><input id="c2v" type="text" value="4,7" inputmode="decimal"></div><div><label for="c2u">Unidad</label><select id="c2u"><option value="1">B</option><option value="1e3">kB</option><option value="1e6">MB</option><option value="1e9" selected>GB</option><option value="1e12">TB</option><option value="1024">KiB</option><option value="1048576">MiB</option><option value="1073741824">GiB</option></select></div></div>
+<label for="c2s">Velocidad de la conexión: <b id="c2sV">100</b> Mb/s</label><input id="c2s" type="range" min="1" max="1000" step="1" value="100">
+<div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📡 Datos de sensores (IoT)</h3>
+<label for="c3n">Sensores: <b id="c3nV">1000</b></label><input id="c3n" type="range" min="1" max="100000" step="1" value="1000">
+<label for="c3f">Lecturas por hora: <b id="c3fV">60</b></label><input id="c3f" type="range" min="1" max="3600" step="1" value="60">
+<label for="c3b">Bytes por lectura: <b id="c3bV">64</b></label><input id="c3b" type="range" min="8" max="1024" step="8" value="64">
+<label for="c3d">Días: <b id="c3dV">365</b></label><input id="c3d" type="range" min="1" max="3650" step="1" value="365">
+<div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔤 Cifrado César</h3>
+<label for="c4t">Texto</label><input id="c4t" type="text" value="TECNOLOGIA" autocomplete="off">
+<label for="c4k">Clave: <b id="c4kV">5</b></label><input id="c4k" type="range" min="0" max="26" step="1" value="5">
+<label for="c4m">Operación</label><select id="c4m"><option value="c">Cifrar</option><option value="d">Descifrar</option></select>
+<div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🗝️ RSA de juguete</h3>
+<div class="vrow"><div><label for="c5p">p</label><input id="c5p" type="text" value="5" inputmode="numeric"></div><div><label for="c5q">q</label><input id="c5q" type="text" value="11" inputmode="numeric"></div><div><label for="c5e">e</label><input id="c5e" type="text" value="3" inputmode="numeric"></div><div><label for="c5m">m</label><input id="c5m" type="text" value="8" inputmode="numeric"></div></div>
+<div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🗄️ Quórum de réplicas</h3>
+<label for="c6N">Réplicas N: <b id="c6NV">5</b></label><input id="c6N" type="range" min="1" max="9" step="1" value="5">
+<label for="c6W">Escritura W: <b id="c6WV">3</b></label><input id="c6W" type="range" min="1" max="9" step="1" value="3">
+<label for="c6R">Lectura R: <b id="c6RV">3</b></label><input id="c6R" type="range" min="1" max="9" step="1" value="3">
+<label for="c6p">Disponibilidad de cada réplica: <b id="c6pV">99</b> %</label><input id="c6p" type="range" min="50" max="99.9" step="0.1" value="99">
+<div class="calcout" id="c6o"></div></div>
+</div>
+</section>

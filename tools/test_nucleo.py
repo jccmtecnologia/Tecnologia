@@ -71,6 +71,8 @@ try:
           const r=PAU_AUTO.grade(q,'t',PAU_AUTO.solve(q,'t'),'s');for(const [l,v] of Object.entries(r.parts)){p++;if(v.mark!==1)bad.push(L.id+' '+q.id+l)}if(r.units)bad.push(q.id+' uds')}
           return {n,p,keyed:PAU_DATA.keyed,bad}})()''')
         ok(allk['n'] == 141 and allk['keyed'] == 141 and allk['p'] == 411 and not allk['bad'], f"pantalla: las respuestas correctas de los 411 apartados sacan la nota completa {allk['bad'][:3]}")
+        fuera = pg.evaluate("['informaticos','proyectos','sostenible'].filter(l=>PAU_DATA.labs[l])")
+        ok(not fuera, f'los bancos de A, E y G se quedan en sus laboratorios, no en el simulacro {fuera}')
         pg.check('input[name=pauMode][value=auto]')
         ok(pg.evaluate("localStorage.getItem('tei2.pau.mode')") == '"auto"', 'pantalla: se recuerda el modo elegido')
         code2 = pg.evaluate("__pau.encode([1,0,1,0,0,2,0])")
@@ -204,7 +206,7 @@ try:
         pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.classList.contains('skip')"), 'accesibilidad: el primer Tab lleva a «Saltar al contenido»')
         if os.path.exists(AXE):
             axe = open(AXE).read(); viol = {}
-            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/', 'tei2/digital-secuencial/']:
+            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/', 'tei2/digital-secuencial/', 'tei2/informaticos/', 'tei2/proyectos/', 'tei2/sostenible/']:
                 pg.goto(U + u); pg.wait_for_timeout(500)
                 tabs = pg.evaluate("[...document.querySelectorAll('nav#tabs button')].map(b=>b.dataset.tab)") or [None]
                 for t in tabs:

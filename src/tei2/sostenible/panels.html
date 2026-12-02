@@ -1,0 +1,96 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Toda tecnología tiene consecuencias: consume materiales y energía, genera residuos y emisiones, crea o destruye empleo, mejora la vida de unas personas y a veces empeora la de otras. Una ingeniera o un ingeniero responsable las tiene en cuenta desde el diseño. Aquí vas a calcular la huella de carbono de productos cotidianos, a preparar el informe ecosocial de un proyecto y a valorar sus impactos con las herramientas de la evaluación ambiental.</p>
+<div class="grid">
+<div class="card"><h3>👣 Huella de carbono</h3><p>Emisiones de un producto en cada fase de su vida: materiales, fabricación, transporte, uso y fin de vida. ¿Cuántos usos hacen falta para que compense un producto reutilizable?</p><div class="formula">huella = Σ actividad × factor de emisión</div></div>
+<div class="card"><h3>📝 Informe ecosocial</h3><p>Evaluación de impacto ambiental de proyectos y evaluación ambiental estratégica de planes, y un informe guiado con alternativas, impactos, medidas y Objetivos de Desarrollo Sostenible.</p><div class="formula">proyecto → EIA · plan o programa → EAE</div></div>
+<div class="card"><h3>🧮 Matriz de impactos</h3><p>Acciones del proyecto frente a factores del medio, con la magnitud y la importancia de cada impacto, y la valoración de un impacto con diez atributos.</p><div class="formula">I = ±(3IN + 2EX + MO + PE + RV + SI + AC + EF + PR + MC)</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un impacto puede ser <b>ambiental</b> (aire, agua, suelo, biodiversidad, clima) o <b>social</b> (empleo, salud, igualdad, acceso a servicios), y puede ser positivo o negativo.</li>
+<li>Para comparar productos hay que mirar <b>todo su ciclo de vida</b> y referirse a la misma función (la unidad funcional): no basta con lo que pesa o con lo que cuesta fabricarlo.</li>
+<li>La sostenibilidad no es una etiqueta: se mide, se compara con alternativas y se valora de forma crítica, también frente a los <b>Objetivos de Desarrollo Sostenible</b>.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría G</b>: recorrido teórico con lo que pide la PAU de Castilla-La Mancha, cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de cuestiones y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="huella">
+<h2>Simulación 1 · Huella de carbono</h2>
+<p>La <b>huella de carbono</b> de un producto suma los gases de efecto invernadero que se emiten en todas las fases de su vida, expresados en kilogramos de CO₂ equivalente (kg CO₂e). Para comparar dos productos, se refiere a la misma <b>unidad funcional</b>: un café, un litro de agua, una puesta de una camiseta.</p>
+<div class="lab">
+<div class="card">
+<label for="hfFam">¿Qué queremos hacer?</label><select id="hfFam"></select>
+<div class="vrow"><div><label for="hfA">Producto A</label><select id="hfA"></select></div><div><label for="hfB">Producto B</label><select id="hfB"></select></div></div>
+<label for="hfFe">Factor de emisión de la electricidad: <b id="hfFeV">0,15</b> kg CO₂e/kWh</label><input id="hfFe" type="range" min="0" max="0.8" step="0.01" value="0.15">
+<h3 style="margin-top:14px">Cambia el producto A</h3>
+<div class="vrow"><div><label for="hfMasa">Masa: <b id="hfMasaV">0,3</b> kg</label><input id="hfMasa" type="range" min="0.005" max="1" step="0.005" value="0.3"></div><div><label for="hfUsos">Usos en su vida: <b id="hfUsosV">1000</b></label><input id="hfUsos" type="range" min="1" max="3000" step="1" value="1000"></div></div>
+<div class="vrow"><div><label for="hfKm">Distancia en camión: <b id="hfKmV">600</b> km</label><input id="hfKm" type="range" min="0" max="5000" step="50" value="600"></div><div><label for="hfEol">Fin de vida</label><select id="hfEol"><option value="vertedero">Vertedero</option><option value="incinera">Incineración</option><option value="recicla">Reciclaje</option></select></div></div>
+<div class="playbar"><button class="btn" type="button" id="hfRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Huella por unidad funcional</h3><div class="svgstage" id="hfFig"></div><p id="hfTxt"></p></div>
+</div>
+<div class="kgrid" id="hfKp"></div>
+<div class="card"><h3>Desglose del producto A (toda su vida)</h3><div id="hfTab"></div></div>
+</section>
+
+<section class="panel" id="informe">
+<h2>Simulación 2 · Informe ecosocial</h2>
+<p>Antes de aprobar un proyecto o un plan con efectos sobre el medio, se evalúan sus impactos. La <b>evaluación de impacto ambiental</b> (EIA) se aplica a <b>proyectos</b> concretos y la <b>evaluación ambiental estratégica</b> (EAE), a <b>planes y programas</b>. Además, un informe ecosocial valora los efectos sociales y la contribución a los Objetivos de Desarrollo Sostenible.</p>
+<div class="seg wrapseg" id="inView" role="group" aria-label="Vista"><button type="button" data-v="tipo" class="active">¿EIA o EAE?</button><button type="button" data-v="rep">Informe guiado</button></div>
+<div id="inTipo">
+<div class="card" style="margin-top:10px"><h3>¿Qué tipo de evaluación necesita?</h3><div id="eaSort"></div></div>
+<div class="card" style="margin-top:12px"><h3>Fases de una evaluación de impacto ambiental ordinaria</h3><div class="svgstage" id="eaFig"></div></div>
+</div>
+<div id="inRep" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="rpPre">Proyecto</label><select id="rpPre"></select>
+<p id="rpDesc"></p>
+<div id="rpSecs"></div>
+</div>
+<div class="card"><h3>Informe</h3><div id="rpOut"></div></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="matriz">
+<h2>Simulación 3 · Matriz de impactos</h2>
+<p>Una <b>matriz de impactos</b> cruza las <b>acciones</b> del proyecto (columnas) con los <b>factores</b> del medio que pueden verse afectados (filas). En cada cruce se valora la <b>magnitud</b> del efecto (de −10 a +10; negativo si es perjudicial) y su <b>importancia</b> (de 1 a 10).</p>
+<div class="seg" id="mxView" role="group" aria-label="Vista"><button type="button" data-v="mtx" class="active">Matriz</button><button type="button" data-v="con">Valorar un impacto</button></div>
+<div id="mxBox">
+<div class="card" style="margin-top:10px">
+<label for="mxPre">Proyecto</label><select id="mxPre"></select>
+<p class="muted">Toca una celda para cambiar su magnitud e importancia. Cada celda muestra magnitud/importancia; el color indica el producto M·I.</p>
+<div id="mxTab"></div>
+<div id="mxEd" class="vrow" style="margin-top:8px"></div>
+</div>
+<div class="kgrid" id="mxKp"></div>
+<div class="card"><h3>Lectura de la matriz</h3><div id="mxTxt"></div></div>
+</div>
+<div id="cnBox" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="cnPre">Impacto que se valora</label><select id="cnPre"></select>
+<label for="cnSig">Signo</label><select id="cnSig"><option value="-1">Perjudicial (−)</option><option value="1">Beneficioso (+)</option></select>
+<div id="cnAttrs" class="vrow"></div>
+</div>
+<div class="card"><h3>Importancia del impacto</h3><div id="cnOut"></div></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: huella de materiales, transporte y electricidad, amortización energética de un panel solar, importancia de un impacto y usos para amortizar un producto reutilizable.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🧱 Materiales</h3><label for="c1m">Material</label><select id="c1m"></select><label for="c1k">Masa: <b id="c1kV">2</b> kg</label><input id="c1k" type="range" min="0.1" max="100" step="0.1" value="2"><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🚚 Transporte</h3><label for="c2m">Modo</label><select id="c2m"></select><div class="vrow"><div><label for="c2t">Carga (kg)</label><input id="c2t" type="text" value="500" inputmode="decimal"></div><div><label for="c2d">Distancia (km)</label><input id="c2d" type="text" value="800" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⚡ Electricidad</h3><div class="vrow"><div><label for="c3p">Potencia (W)</label><input id="c3p" type="text" value="60" inputmode="decimal"></div><div><label for="c3h">Horas al día</label><input id="c3h" type="text" value="6" inputmode="decimal"></div><div><label for="c3d">Días</label><input id="c3d" type="text" value="365" inputmode="decimal"></div></div><label for="c3f">Factor: <b id="c3fV">0,15</b> kg CO₂e/kWh</label><input id="c3f" type="range" min="0" max="0.8" step="0.01" value="0.15"><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>☀️ Panel solar</h3><div class="vrow"><div><label for="c4e">Energía para fabricarlo (kWh)</label><input id="c4e" type="text" value="600" inputmode="decimal"></div><div><label for="c4p">Potencia pico (W)</label><input id="c4p" type="text" value="400" inputmode="decimal"></div><div><label for="c4h">Horas solares pico al año</label><input id="c4h" type="text" value="1700" inputmode="decimal"></div></div><label for="c4f">Factor de la red: <b id="c4fV">0,15</b> kg CO₂e/kWh</label><input id="c4f" type="range" min="0" max="0.8" step="0.01" value="0.15"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>⚖️ Importancia (Conesa)</h3><div class="vrow"><div><label for="c5in">IN</label><input id="c5in" type="text" value="4" inputmode="numeric"></div><div><label for="c5ex">EX</label><input id="c5ex" type="text" value="2" inputmode="numeric"></div><div><label for="c5re">Resto (suma de MO, PE, RV, SI, AC, EF, PR y MC)</label><input id="c5re" type="text" value="18" inputmode="numeric"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>♻️ ¿Cuándo compensa reutilizar?</h3><div class="vrow"><div><label for="c6f">Huella fija del reutilizable (kg CO₂e)</label><input id="c6f" type="text" value="0,63" inputmode="decimal"></div><div><label for="c6u">Por uso del reutilizable (g CO₂e)</label><input id="c6u" type="text" value="2,3" inputmode="decimal"></div><div><label for="c6d">Por uso del desechable (g CO₂e)</label><input id="c6d" type="text" value="14,7" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

@@ -1,6 +1,6 @@
 """Claves de respuesta del simulacro PAU en pantalla: genera src/tei2/pau_claves.json.
 
-Cada apartado de los 141 problemas de los bancos lleva uno o varios campos:
+Cada apartado de los 174 problemas de los bancos lleva uno o varios campos:
   N      valor numérico con desplegable de unidades (o sin unidad); la fórmula sirve para la clave y para los resultados
          encadenados (se recalcula con los resultados anteriores del alumno)
   SET    varios valores sin orden (p. ej. dos polos reales)
@@ -54,6 +54,7 @@ UNITS = {
  'induc': [['mH', 1e-3], ['H', 1]],
  'area': [['mm²', 1], ['cm²', 100], ['m²', 1e6]],
  'inercia': [['cm⁴', 1], ['mm⁴', 1e-4], ['m⁴', 1e8]],
+ 'datos': [['B', 1], ['kB', 1e3], ['MB', 1e6], ['GB', 1e9], ['TB', 1e12], ['KiB', 1024], ['MiB', 1048576], ['GiB', 1073741824]],
 }
 # unidades de otra magnitud que se ofrecen como distractores (cuentan como error de unidades)
 WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J', 'kJ', 'kWh'], 'temp': ['J', 'Pa'],
@@ -63,7 +64,7 @@ WRONG = {'adim': ['J', 'W', 'mm'], 'energia': ['W', 'kW', 'N'], 'potencia': ['J'
  'resil': ['J', 'N/mm²'], 'angulo': ['rad/s'], 'dinero': ['kWh'], 'cons100': ['L', 'km'],
  'volt': ['A', 'W', 'Ω'], 'corriente': ['V', 'Ω', 'W'], 'imped': ['A', 'V', 'H'], 'potact': ['VA', 'var', 'kWh'], 'reactiva': ['W', 'VA'],
  'aparente': ['W', 'var'], 'frec': ['rad/s', 's'], 'capac': ['H', 'Ω'], 'induc': ['F', 'Ω'],
- 'area': ['mm', 'mm³'], 'inercia': ['cm³', 'mm²']}
+ 'area': ['mm', 'mm³'], 'inercia': ['cm³', 'mm²'], 'datos': ['Mb/s', 'Hz']}
 DEFAULT_MAG = {}
 for m_, us in UNITS.items():
     for u in us: DEFAULT_MAG.setdefault(u[0], m_)
@@ -709,6 +710,108 @@ K(L, '6.2', a=[I('b', 'Biestables', 2), I('l', 'Códigos libres', 1)],
 K(L, '6.3', a=[I('e', 'Estados', 2), I('b', 'Biestables', 1)], b=[I('P', 'P después de cada pulso (seis bits)', 110110, raw='1 1 0 1 1 0')],
   c=[SEL('Ecuación del biestable D', ['D = Q ⊕ X', 'D = Q·X', 'D = X', 'D = Q̅']), SEL('Sin puertas', ['Un biestable T con T = X', 'Un biestable D con D = X', 'Un RS con S = X', 'Un JK con J = 1 y K = 0'])])
 
+# =================================================================== SISTEMAS INFORMÁTICOS EMERGENTES (bloque E)
+L = 'informaticos'
+TIPOS_A = ['Supervisado', 'No supervisado', 'Semisupervisado', 'Por refuerzo']
+K(L, '1.1', a=[SEL('Aprendizaje automático', ['Parte de la IA en la que un sistema aprende patrones a partir de datos, sin programar las reglas', 'Programa que sigue reglas escritas por expertos', 'Robot que imita los movimientos humanos', 'Búsqueda de información en Internet'])],
+  b=[NAME('Tipo de aprendizaje', [['(1) Filtro de correo con ejemplos marcados', 'Supervisado'], ['(2) Agrupar al alumnado por los libros', 'No supervisado'], ['(3) Robot que gana y pierde puntos', 'Por refuerzo'], ['(4) Fotos: 300 con nombre y 30 000 sin nombre', 'Semisupervisado']], TIPOS_A)],
+  c=[SEL('Qué recibe el robot', ['Recompensas y penalizaciones según el resultado de sus acciones', 'Ejemplos resueltos con la respuesta correcta', 'Datos sin etiquetar para agruparlos', 'Reglas escritas por el profesor'])])
+K(L, '1.2', dict(tp=50, tn=120, fp=18, fn=12),
+  a=[I('ac', 'Aciertos', 170), N('ex', 'Exactitud', '%', '100*(tp+tn)/(tp+tn+fp+fn)')], b=[N('se', 'Defectuosas detectadas', '%', '100*tp/(tp+fn)')],
+  c=[SEL('Qué le pasa', ['Está sobreajustado: ha memorizado los datos de entrenamiento', 'Está perfectamente entrenado', 'Le faltan épocas de entrenamiento', 'Los datos de prueba están mal'])])
+K(L, '1.3', a=[SEL('Aprendizaje profundo', ['Redes neuronales con muchas capas; destaca con imágenes, audio, vídeo y texto', 'Reglas escritas a mano; destaca con tablas pequeñas', 'Un único perceptrón; destaca con pocos datos', 'Búsqueda en bases de datos; destaca con texto ordenado'])],
+  b=[I('np', 'Palabras de la frase', 6), I('nu', 'Palabras sin las vacías', 2), SEL('Intención', ['Matrícula', 'Horario', 'Becas', 'Biblioteca'])],
+  c=[CHK('Aplicaciones del PLN', [['Traductores automáticos', 1], ['Asistentes de voz', 1], ['Análisis de opiniones en redes sociales', 1], ['Correctores ortográficos y gramaticales', 1], ['Cortafuegos de red', 0], ['Hojas de cálculo', 0], ['Contadores inteligentes de la luz', 0]])])
+AMEN = ['Phishing', 'Ransomware', 'Denegación de servicio distribuida (DDoS)', 'Ingeniería social', 'Malware (troyano)']
+K(L, '2.1', a=[NAME('Amenaza', [['(1) SMS de «Correos»', 'Phishing'], ['(2) Archivos cifrados y rescate', 'Ransomware'], ['(3) Web caída por miles de equipos', 'Denegación de servicio distribuida (DDoS)'], ['(4) Llamada fingiendo ser la jefa', 'Ingeniería social']], AMEN)],
+  b=[SEL('Ransomware', ['Malware que cifra los archivos y pide un rescate; copias de seguridad desconectadas y actualizaciones', 'Correo que suplanta a un banco; borrar el correo', 'Saturar un servidor; comprar otro servidor', 'Programa que muestra anuncios; desinstalarlo'])],
+  c=[SEL('DoS y DDoS', ['El DoS se lanza desde uno o pocos equipos; el DDoS, desde miles a la vez (botnet)', 'El DoS roba datos y el DDoS los cifra', 'El DDoS es un tipo de antivirus', 'Son lo mismo con distinto nombre'])])
+HERR = ['Antivirus', 'Cortafuegos', 'Servidor proxy', 'Escáner de vulnerabilidades', 'Cifrado de extremo a extremo']
+K(L, '2.2', a=[NAME('Qué hace', [['Detecta y elimina software malicioso', 'Antivirus'], ['Filtra el tráfico de red según reglas', 'Cortafuegos'], ['Hace de intermediario con Internet y oculta las direcciones internas', 'Servidor proxy'], ['Busca fallos conocidos antes que el atacante', 'Escáner de vulnerabilidades']], HERR)],
+  b=[I('np', 'Conexiones que pasan', 3)],
+  c=[SEL('Ventaja', ['Solo el emisor y el receptor pueden leer el mensaje: el servidor ve datos ilegibles', 'El mensaje llega más rápido', 'El servidor puede revisar el contenido para filtrar virus', 'No hace falta contraseña'])])
+K(L, '2.3', dict(N=36, L=8, v=1e10),
+  a=[N('c', 'Contraseñas distintas', '', 'N**L'), N('b', 'Entropía (bits)', '', 'L*log(N)/log(2)')], b=[N('t', 'Tiempo máximo', 's', 'c/v'), SEL('Qué aumenta más el tiempo', ['Hacerla más larga', 'Añadir un número al final', 'Poner la primera letra en mayúscula'])],
+  c=[SEL('PAU con clave 3', ['SDX', 'RCV', 'SCX', 'QBV']), SEL('Por qué no es seguro', ['Solo hay 27 claves y conserva las frecuencias de las letras', 'La clave es demasiado larga', 'No se puede descifrar', 'Usa números primos pequeños'])])
+UVES = ['Volumen', 'Velocidad', 'Variedad', 'Veracidad', 'Valor']
+K(L, '3.1', a=[CHK('Las cinco V', [['Volumen', 1], ['Velocidad', 1], ['Variedad', 1], ['Veracidad', 1], ['Valor', 1], ['Visibilidad', 0], ['Versatilidad', 0], ['Voltaje', 0]])],
+  b=[NAME('V de cada situación', [['(1) Miles de lecturas por segundo', 'Velocidad'], ['(2) Contadores que envían ceros', 'Veracidad'], ['(3) Números, fotos y partes escritos', 'Variedad'], ['(4) Varios petabytes', 'Volumen'], ['(5) Ajustar la producción', 'Valor']], UVES)])
+K(L, '3.2', dict(n=20000, f=4, b=80),
+  a=[I('l', 'Lecturas al día', 1920000, raw='1 920 000'), N('V', 'Volumen en un año', 'GB', 'n*f*24*365*b/1e9')], b=[N('t', 'Tiempo de descarga', 's', 'V*8000/100')],
+  c=[SEL('Por qué es IoT', ['Son objetos con sensor y conexión que envían datos sin intervención humana', 'Porque usan inteligencia artificial', 'Porque están en una base de datos centralizada', 'Porque los lee una persona cada mes'])])
+K(L, '3.3', dict(s=13.5),
+  a=[N('m', 'Media', 'kWh', 's/6'), N('mx', 'Máximo', 'kWh', '3.6')], b=[N('m2', 'Media sin el error', 'kWh', 's/5'), SEL('V', ['Veracidad', 'Velocidad', 'Volumen', 'Variedad'])],
+  c=[SEL('Interpretación', ['Relación inversa fuerte, pero una correlación sola no demuestra la causa', 'Relación directa débil', 'Demuestra que el frío causa el consumo', 'No hay ninguna relación'])])
+K(L, '4.1', a=[SEL('Diferencia', ['Centralizada: todo en un servidor; distribuida: datos repartidos en varios nodos en red que funcionan como una sola', 'Centralizada: en la nube; distribuida: en papel', 'Son lo mismo con más ordenadores', 'Distribuida: cada nodo es una base de datos independiente sin relación'])],
+  b=[CHK('Ventajas de la distribuida', [['Si cae un nodo, el resto sigue funcionando', 1], ['Consultas locales más rápidas', 1], ['Se puede crecer añadiendo nodos', 1], ['Es más sencilla de administrar', 0], ['No necesita red', 0], ['Nunca tiene datos desactualizados', 0]])],
+  c=[SEL('Inconveniente', ['Es más compleja: coordinar nodos y mantener iguales las copias', 'Tiene un único punto de fallo', 'No se puede consultar desde lejos', 'No admite tablas'])])
+K(L, '4.2', dict(nT=2000, nt=6000, by=250),
+  a=[I('f', 'Filas en Toledo', 2000, raw='2000'), N('kT', 'Ocupan', 'kB', 'nT*by/1000')], b=[N('kC', 'kB en Ciudad Real', 'kB', 'nt*by*0.6/1000')],
+  c=[SEL('Nivel de transparencia', ['Transparencia de localización', 'Transparencia de fragmentación', 'Transparencia de correspondencia local', 'No hay transparencia'])])
+K(L, '4.3', a=[I('tw', 'Caídas al escribir', 2), I('tr', 'Caídas al leer', 3)],
+  b=[SEL('¿Último dato siempre?', ['No, porque W + R no es mayor que N', 'Sí, porque W + R = N', 'Sí, porque W > R']), I('R', 'R mínimo', 3)], c=[I('u', 'Una vez de cada', 3200000, raw='3 200 000')])
+# =================================================================== PROYECTOS DE INVESTIGACIÓN Y DESARROLLO (bloque A)
+L = 'proyectos'
+K(L, '1.1', a=[CHK('Estrategias', [['Metas y roles claros', 1], ['Comunicación abierta', 1], ['Resolución constructiva de conflictos', 1], ['Reconocer los logros', 1], ['Que decida siempre la misma persona', 0], ['Evitar hablar de los problemas', 0], ['Buscar culpables cuando algo falla', 0]])],
+  b=[SEL('Desacuerdo', ['Hablarlo pronto, con hechos y criterios, probar los diseños y decidir con datos', 'Votar sin hablarlo', 'Que decida quien más insista', 'Dejar cada uno su diseño'])],
+  c=[SEL('Ante el fallo', ['Verlo como aprendizaje, sin culpables, y analizarlo en una retrospectiva', 'Buscar al responsable', 'Empezar de cero sin analizar', 'Ocultarlo al profesorado'])])
+M6 = ['Método', 'Máquina', 'Material', 'Mano de obra', 'Medición', 'Medio ambiente']
+K(L, '1.2', a=[CHK('Normas de la tormenta de ideas', [['No se critican las ideas mientras se generan', 1], ['Cuantas más ideas, mejor', 1], ['Se pueden mejorar las ideas de otros', 1], ['Al final se agrupan y se eligen', 1], ['Solo habla quien coordina', 0], ['Se elige la primera idea', 0]])],
+  b=[NAME('Categoría (6 M)', [['(1) Cama mal nivelada', 'Máquina'], ['(2) Filamento con humedad', 'Material'], ['(3) Corrientes de aire frío', 'Medio ambiente'], ['(4) Altura de la boquilla a ojo', 'Medición']], M6)],
+  c=[SEL('Ishikawa', ['Diagrama causa-efecto: el problema en la cabeza y las causas en espinas por categorías', 'Diagrama de barras de las tareas en el tiempo', 'Tablero con columnas por hacer, en curso y hecho', 'Mapa de lo que piensa y siente el usuario'])])
+K(L, '1.3', a=[N('k1', 'KR1', '', '(82-40)/(100-40)'), N('k2', 'KR2', '', '(9-6)/(20-6)'), N('k3', 'KR3', '', '150/150'), N('o', 'Objetivo', '', '(k1+k2+k3)/3')],
+  b=[SEL('¿Conseguido?', ['No del todo: la media no llega a 0,7', 'Sí, porque supera 0,5', 'Sí, porque el KR3 está al 100 %', 'No, porque no llega a 1'])],
+  c=[CHK('Zonas del mapa de empatía', [['Qué piensa y siente', 1], ['Qué ve', 1], ['Qué oye', 1], ['Qué dice y hace', 1], ['Esfuerzos y resultados', 1], ['Cuánto cobra', 0], ['Qué notas saca', 0]])])
+PRINC = ['Colaboración', 'Retroalimentación continua', 'Adaptabilidad', 'Autoorganización', 'Mejora continua']
+K(L, '2.1', a=[CHK('Principios ágiles', [['Colaboración', 1], ['Retroalimentación continua', 1], ['Adaptabilidad', 1], ['Autoorganización', 1], ['Mejora continua', 1], ['Planificación cerrada', 0], ['Entrega única al final', 0]])],
+  b=[SEL('Diferencia con la cascada', ['En cascada se planifica todo al principio y se entrega al final; en ágil, ciclos cortos con entregas y cambios aceptados', 'La cascada es más rápida siempre', 'En ágil no se planifica nada', 'Son lo mismo'])],
+  c=[NAME('Principio', [['Prueba cada dos semanas', 'Retroalimentación continua'], ['El equipo decide quién hace qué', 'Autoorganización'], ['Reordena ante el cambio de horarios', 'Adaptabilidad']], PRINC)])
+K(L, '2.2', dict(w=9, t=3),
+  a=[SEL('Límite WIP', ['Número máximo de tareas en curso a la vez', 'Duración de cada sprint', 'Número de personas del equipo', 'Presupuesto del proyecto'])],
+  b=[N('lt', 'Plazo medio (semanas)', '', 'w/t'), N('lt2', 'Con la mitad de WIP (semanas)', '', 'w/2/t')],
+  c=[SEL('Por qué', ['El trabajo se reparte entre más tareas y se pierde tiempo al cambiar de una a otra', 'Porque hay menos personas', 'Porque las tareas son más largas', 'No es cierto: cuantas más, antes acaba cada una'])])
+ROLES = ['Propietario del producto', 'Scrum Master', 'Desarrolladores']
+K(L, '2.3', dict(P=140, v=25, C=30, d=4, D=10),
+  a=[NAME('Rol', [['Ordena la pila del producto', 'Propietario del producto'], ['Facilita el método y elimina obstáculos', 'Scrum Master'], ['Construyen el producto', 'Desarrolladores']], ROLES)],
+  b=[I('n', 'Sprints', 6), I('s', 'Semanas', 12)], c=[N('id', 'Puntos ideales', '', 'C*(1-d/D)'), N('r', 'Retraso (puntos)', '', '24-id')])
+K(L, '3.1', a=[I('T', 'Duración (días)', 14), SEL('Camino crítico', ['A–B–D–E–G–H', 'A–C–E–G–H', 'A–B–F–G–H', 'A–B–D–E–F–G–H'])],
+  b=[I('hc', 'Holgura de C (días)', 1), I('hf', 'Holgura de F (días)', 1)], c=[I('T2', 'Nueva duración (días)', 16)])
+K(L, '3.2', a=[I('T', 'Duración (días)', 11)], b=[I('h', 'Holgura de D (días)', 5)],
+  c=[SEL('Gantt', ['Barras de cada actividad sobre un eje de tiempo: qué se hace cada día y qué se solapa', 'Red de causas de un problema', 'Tablero de tareas por columnas', 'Lista de historias de usuario'])])
+K(L, '3.3', a=[N('tb', 'tₑ de B (días)', '', '(3+4*5+13)/6'), N('Te', 'Duración esperada (días)', '', '4+tb+2')], b=[N('s', 'σ del proyecto (días)', '', 'sqrt(((6-2)/6)**2+((13-3)/6)**2+((3-1)/6)**2)')],
+  c=[N('P', 'Probabilidad', '%', '86.32')])
+DOCS = ['Memoria', 'Planos', 'Pliego de condiciones', 'Presupuesto']
+K(L, '4.1', a=[NAME('Documento', [['(1) Vistas acotadas de la caja', 'Planos'], ['(2) Protección IP65 y normas', 'Pliego de condiciones'], ['(3) Alternativas y solución elegida', 'Memoria'], ['(4) Unidades y precios', 'Presupuesto']], DOCS)],
+  b=[CHK('Apartados de la memoria', [['Objeto y necesidad', 1], ['Estudio de alternativas', 1], ['Descripción del funcionamiento', 1], ['Cálculos justificativos', 1], ['Vistas acotadas', 0], ['Precios unitarios', 0]])],
+  c=[CHK('Anexos', [['Código del programa', 1], ['Hojas de características', 1], ['Manual de uso y mantenimiento', 1], ['Cálculos detallados', 1], ['Objeto del proyecto', 0], ['Resumen del presupuesto', 0]])])
+K(L, '4.2', dict(pem=160.7), a=[N('pem', 'PEM', '€', '24.5+3*6.9+15.9+9.6+6*15')], b=[N('gg', 'Gastos generales', '€', '0.13*pem'), N('bi', 'Beneficio industrial', '€', '0.06*pem'), N('pec', 'PEC', '€', 'pem+gg+bi')],
+  c=[N('iva', 'IVA', '€', '0.21*pec'), N('tot', 'Total', '€', 'pec+iva')])
+K(L, '4.3', a=[SEL('Referencia UNE-ISO 690', ['GARCÍA LÓPEZ, Ana María. Proyectos de electrónica con Arduino. 2.ª ed. Barcelona: Marcombo, 2023.', 'Ana María García López (2023). Proyectos de electrónica con Arduino.', 'Proyectos de electrónica con Arduino, Marcombo, García.', 'García, A. Arduino. 2023. Barcelona.'])],
+  b=[SEL('Cita APA', ['(García López, 2023)', '[1]', '(Marcombo, 2023)', '(Proyectos de electrónica con Arduino)'])],
+  c=[CHK('CC BY-NC-SA permite', [['Copiar y distribuir citando a los autores', 1], ['Adaptar la obra', 1], ['Las obras derivadas llevan la misma licencia', 1], ['Usarla con fines comerciales', 0], ['Publicarla sin citar a los autores', 0]])])
+# =================================================================== TECNOLOGÍA SOSTENIBLE (bloque G)
+L = 'sostenible'
+K(L, '1.1', a=[N('h', 'Huella de fabricación', 'kg', '0.35*6+3*0.15')], b=[N('l', 'Huella de cada lavado', 'g', '0.01*0.15*1000')], c=[N('n', 'Rellenos para compensar', '', '2550/(50-1.5)', tol=1)])
+K(L, '1.2', a=[N('E1', 'Energía con fluorescentes', 'kWh', '20*36*8*180/1000'), N('E2', 'Energía con LED', 'kWh', '20*18*8*180/1000')], b=[N('co', 'CO₂e evitado al año', 'kg', '(E1-E2)*0.15')], c=[N('pb', 'Amortización (años)', '', '20*8/((E1-E2)*0.2)')])
+K(L, '1.3', a=[SEL('ACV y unidad funcional', ['El ACV estudia todas las fases de la vida del producto; la unidad funcional es la función que cumple, medida igual para comparar', 'El ACV mide solo la fabricación; la unidad funcional es el peso', 'El ACV calcula el precio; la unidad funcional es el número de piezas', 'Son lo mismo'])],
+  b=[N('ah', 'Ahorro por pieza', 'kg', '2*(11-0.6)'), N('pc', 'Porcentaje', '%', '100*(1-0.6/11)')], c=[N('tb', 'Barco', 'kg', '1*9000*0.015'), N('ta', 'Avión', 'kg', '1*9000*0.8')])
+K(L, '2.1', a=[SEL('EIA', ['Procedimiento previo a autorizar un proyecto para identificar, valorar y corregir sus efectos; el promotor redacta el estudio de impacto ambiental', 'Inspección después de construir; el ayuntamiento redacta un acta', 'Plan de urbanismo; el promotor redacta el plan', 'Licencia de obras; la redacta el constructor'])],
+  b=[CHK('Contenido del estudio', [['Descripción del proyecto', 1], ['Alternativas, incluida la de no hacerlo', 1], ['Inventario ambiental', 1], ['Identificación y valoración de impactos', 1], ['Medidas preventivas, correctoras y compensatorias', 1], ['Programa de vigilancia ambiental', 1], ['Presupuesto de publicidad', 0], ['Lista de clientes', 0]])],
+  c=[SEL('Ordinaria y simplificada', ['La ordinaria, para efectos más significativos, termina con la declaración de impacto ambiental; la simplificada, con un informe de impacto ambiental', 'La simplificada no tiene ningún documento', 'La ordinaria es para planes y la simplificada para proyectos', 'Son iguales'])])
+K(L, '2.2', a=[NAME('Evaluación', [['(1) Plan de ordenación municipal', 'EAE'], ['(2) Polideportivo', 'EIA'], ['(3) Plan de movilidad urbana', 'EAE'], ['(4) Depuradora', 'EIA']], ['EIA', 'EAE'])],
+  b=[SEL('Diferencias', ['La EAE evalúa planes y programas, antes y de forma global; la EIA, proyectos concretos', 'La EIA es para planes y la EAE para proyectos', 'La EAE se hace después de construir', 'No hay diferencias'])],
+  c=[NAME('Documento final', [['EIA ordinaria', 'Declaración de impacto ambiental'], ['EAE ordinaria', 'Declaración ambiental estratégica']], ['Declaración de impacto ambiental', 'Declaración ambiental estratégica', 'Informe de impacto ambiental', 'Informe ambiental estratégico'])])
+K(L, '2.3', a=[NAME('Tipo de impacto', [['(1) Reduce el CO₂', 'Ambiental positivo'], ['(2) Mortalidad de aves', 'Ambiental negativo'], ['(3) Empleo e ingresos', 'Social positivo'], ['(4) Impacto visual y ruido', 'Social negativo']], ['Ambiental positivo', 'Ambiental negativo', 'Social positivo', 'Social negativo'])],
+  b=[NAME('Medida', [['(A) Evitar los corredores de aves', 'Preventiva'], ['(B) Parar en el paso de aves', 'Correctora'], ['(C) Restaurar un humedal', 'Compensatoria']], ['Preventiva', 'Correctora', 'Compensatoria'])],
+  c=[CHK('ODS a los que contribuye', [['7 · Energía asequible y no contaminante', 1], ['13 · Acción por el clima', 1], ['8 · Trabajo decente y crecimiento económico', 1], ['14 · Vida submarina', 0], ['2 · Hambre cero', 0], ['5 · Igualdad de género', 0]])])
+K(L, '3.1', a=[I('c1', 'Construcción', -44), I('c2', 'Funcionamiento', 19), I('c3', 'Desmantelamiento', 4)],
+  b=[I('r1', 'Ruido', -38), I('r2', 'Suelo', -24), I('r3', 'Empleo', 41), SEL('Más perjudicado', ['Ruido', 'Suelo', 'Empleo'])],
+  c=[I('t', 'Balance', -21), SEL('Medidas', ['En la construcción: ruido y ocupación del suelo', 'En el funcionamiento', 'En el empleo', 'No hacen falta'])])
+K(L, '3.2', a=[I('I', '|I|', 36)], b=[SEL('Categoría', ['Moderado', 'Compatible', 'Severo', 'Crítico'])], c=[I('I2', '|I| con las pantallas', 29)])
+K(L, '3.3', a=[NAME('Tipo', [['(1) Ruido de la maquinaria', 'Temporal y reversible'], ['(2) Bosque de ribera inundado', 'Permanente e irreversible'], ['(3) Mosquitos por el cambio de clima', 'Indirecto'], ['(4) Vertidos concentrados', 'Sinérgico']], ['Temporal y reversible', 'Permanente e irreversible', 'Indirecto', 'Sinérgico'])],
+  b=[SEL('Directo e indirecto', ['El directo lo produce la acción misma; el indirecto es consecuencia de otro efecto', 'El directo es positivo y el indirecto negativo', 'El directo dura poco y el indirecto mucho', 'Son lo mismo'])],
+  c=[CHK('Medidas bien clasificadas', [['Preventiva: elegir otro emplazamiento', 1], ['Correctora: depurar los vertidos del pueblo', 1], ['Compensatoria: replantar un bosque de ribera en otro tramo', 1], ['Preventiva: replantar después de inundar', 0], ['Compensatoria: trabajar fuera de las horas de descanso', 0]])])
+
 # =================================================================== COMPROBACIONES
 FN = dict(sqrt=sqrt, pi=pi, log=log, exp=exp, cos=cos, sin=sin, acos=acos, floor=floor, radians=radians, degrees=degrees, abs=abs, min=min, max=max, tan=tan, atan=atan)
 NUM = re.compile(r'[−-]?\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|[−-]?\d+(?:,\d+)?')
@@ -725,7 +828,7 @@ def nums(text):
     return out
 def pyexpr(s): return s.replace('^', '**')
 
-data = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'pau_data.js'), os.path.join(ROOT, 'src', 'tei2'), '--sin-claves'],
+data = json.loads(subprocess.run(['node', os.path.join(ROOT, 'tools', 'pau_data.js'), os.path.join(ROOT, 'src', 'tei2'), '--sin-claves', '--todos'],
                                  capture_output=True, text=True, check=True).stdout)
 errs, checked = [], 0
 for lab, L_ in data['labs'].items():

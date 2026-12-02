@@ -15,7 +15,7 @@ try:
   ok(pg.locator('.pt-card').count()==1,'portal raíz: 1 asignatura')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card:not(.pt-pau)').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
-  ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==8,'8 laboratorios disponibles')
+  ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==11,'11 laboratorios disponibles')
   prog=pg.locator('[data-prog]').first.inner_text();print('   progreso:',prog.replace('\n',' '))
   ok('3' in prog and '20' in prog and '8,8' in prog,'el portal lee el progreso antiguo (3/20, media 8,8)')
   ok(pg.locator('#ptChart').is_visible() and pg.locator('#ptChart .rc-svg svg rect').count()>=8*3 and '3/20' in pg.locator('#ptChart').inner_html(),'gráfica «Tu progreso» visible con el estilo Cristal (no solo con Rough)')
