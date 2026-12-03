@@ -11,6 +11,8 @@ out/                      zip de la PWA y un HTML de un solo archivo por laborat
 import json, os, re, shutil, subprocess, hashlib, base64, html, zipfile, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(ROOT, 'tools'))
+from validar_pau import validate_pau, informe as informe_pau
 SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
 CORE = os.path.join(SRC, 'core')
 
@@ -266,6 +268,10 @@ def main():
                 cards.append(lab_card(subj, item, None, {}))
         if subj.get('pau'):
             data = pau_data(sdir)
+            # configuración del simulacro: los errores paran el build (tools/validar_pau.py, reglas v1)
+            errs, avisos = validate_pau(subj, json.loads(data))
+            informe_pau(errs, avisos)
+            if errs: sys.exit(f'validate_pau: {len(errs)} errores en la configuración del simulacro PAU de {sid}')
             wr(os.path.join(DIST, sid, 'pau', 'index.html'), build_pau(subj, sdir, data, 'pwa'))
             fn = f'{subj["id"].upper()}_simulacro_PAU_un_archivo.html'
             pau_single = build_pau(subj, sdir, data, 'single')
