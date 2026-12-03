@@ -67,6 +67,16 @@ JS_API = """(claves) => { const p = __pau, X = p.examen;
     congelado: Object.isFrozen(X) && Object.isFrozen(X.EX) && Object.isFrozen(X.SLOTS),
     id: X.id, esquema: X.esquema, conf: X.conf.title === PAU_CFG.title && X.conf !== PAU_CFG,
     xl: Array.isArray(p.XL) && p.XL.every(l => JSON.stringify(l.pool) === JSON.stringify(X.expand(l.lab, l.groups)))}; }"""
+JS_PROFUNDO = """() => {
+  const objetos = (...r) => { const v = new Set(), st = [...r]; while (st.length) { const o = st.pop(); if (!o || typeof o !== 'object' || v.has(o)) continue; v.add(o); for (const x of Object.values(o)) st.push(x); } return v; };
+  const com = (a, b) => { let n = 0; for (const o of a) if (b.has(o)) n++; return n; };
+  const X = __pau.examen, idx = X.draw(), Y = PAU_CONV.makeExam(PAU_CFG, PAU_DATA);
+  const AX = objetos(X.EX, X.SLOTS, X.P, X.conf, X.exam(idx)), AY = objetos(Y.EX, Y.SLOTS, Y.P, Y.conf, Y.exam(idx)), AD = objetos(PAU_DATA, PAU_CFG);
+  const t = []; for (let i = 0; i < 10; i++) { const t0 = performance.now(); PAU_CONV.makeExam(PAU_CFG, PAU_DATA); t.push(performance.now() - t0); }
+  t.sort((a, b) => a - b);
+  return {n: AX.size, xy: com(AX, AY), xd: com(AX, AD), libres: [...AX].filter(o => !Object.isFrozen(o)).length,
+    dataLibre: !Object.isFrozen(PAU_DATA) && !Object.isFrozen(PAU_DATA.labs) && !Object.isFrozen(Object.values(PAU_DATA.labs)[0].groups[0].p[0].parts),
+    ms: Math.round(t[5] * 10) / 10}; }"""
 TIPOS_V1 = {'EX': 'array', 'SLOTS': 'array', 'P': 'object', 'encode': 'function', 'decode': 'function', 'draw': 'function', 'exam': 'function',
             'penalty': 'function', 'T': 'object', 'MAX': 'number', 'XL': 'array', 'xStart': 'function'}
 
@@ -77,6 +87,10 @@ def comprobar_pagina(pg, donde):
     ok(api['mismo'] and api['congelado'] and api['id'] is None and api['esquema'] == 1 and api['conf'],
        f'{donde} · __pau es un adaptador de __pau.examen (mismos EX, SLOTS, P, MAX y funciones); el examen está congelado')
     ok(api['xl'], f'{donde} · los pools de «Fuera del modelo» (XL) salen de examen.expand')
+    pr = pg.evaluate(JS_PROFUNDO)
+    ok(pr['xy'] == 0 and pr['xd'] == 0 and pr['libres'] == 0 and pr['dataLibre'],
+       f'{donde} · aislamiento profundo: los {pr["n"]} objetos del examen de la página (y de un resultado de exam) están congelados y ninguno es de PAU_DATA, PAU_CFG ni de otro examen; PAU_DATA sigue sin congelar ({pr})')
+    print(f'   {donde}: makeExam tarda {pr["ms"]} ms (mediana de 10)')
     n = pg.evaluate(JS_PUREZA)
     ok(n == {'st': 0, 'rnd': 0, 'mut': 0}, f'{donde} · 20 exámenes × 10 sorteos: 0 accesos a almacenamiento, 0 cambios del DOM, 0 Math.random ({n})')
     so = pg.evaluate(JS_SORTEOS, len(SOR['sorteos'][str(SOR['semillas'][0])]))

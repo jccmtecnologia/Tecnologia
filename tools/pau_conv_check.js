@@ -119,6 +119,62 @@ ok(Object.keys(E1.P).length === nP && !Object.isFrozen(DATA.labs['neumatica'].gr
   `aislamiento: makeExam no modifica PAU_DATA (${nP} problemas copiados; los originales siguen sin «lab» y sin congelar)`);
 ok(!('window' in ctx) && !('document' in ctx) && !('localStorage' in ctx), 'pureza: makeExam, draw, encode, decode, exam y penalty funcionan en un contexto sin window, document ni localStorage');
 
+/* ---------------------------------------------------------------- B2. aislamiento profundo (revisión de PR-04)
+   Se recorre todo lo alcanzable desde un examen (EX, SLOTS, P, conf y resultados de exam) y se exige que ningún objeto
+   o array sea el mismo que en otro examen o en PAU_DATA/PAU_CFG, y que todos estén congelados uno a uno. */
+function objetos(...raices) {
+  const vistos = new Set(), pila = [...raices];
+  while (pila.length) { const o = pila.pop(); if (!o || typeof o !== 'object' || vistos.has(o)) continue; vistos.add(o); for (const v of Object.values(o)) pila.push(v); }
+  return vistos;
+}
+const comunes = (a, b) => { let n = 0; for (const o of a) if (b.has(o)) n++; return n; };
+const IDX = [COD.validos[0].idx, COD.validos[123].idx, COD.validos[499].idx];
+const alcanzable = E => objetos(E.EX, E.SLOTS, E.P, E.conf, ...IDX.map(i => E.exam(i)));
+const ID = 'neumatica:1.1', ID2 = 'maquinas-termicas:4.1';
+const F1 = mk({rng: mulberry(3).f}), F2 = mk({rng: mulberry(3).f});
+ok(Object.keys(F1.P).every(k => F1.P[k].parts !== F2.P[k].parts && F1.P[k].parts.every((pt, i) => pt !== F2.P[k].parts[i])),
+  'aislamiento profundo: P[id].parts y cada apartado son distintos en cada examen (los 141 problemas)');
+ok(F1.EX.every((e, i) => e.lab !== F2.EX[i].lab && e.lab.groups !== F2.EX[i].lab.groups && e.lab.groups.every((g, j) => g !== F2.EX[i].lab.groups[j] && g.p !== F2.EX[i].lab.groups[j].p && g.p.every((p, k) => p !== F2.EX[i].lab.groups[j].p[k] && p.parts !== F2.EX[i].lab.groups[j].p[k].parts))),
+  'aislamiento profundo: EX[i].lab, sus grupos, sus listas de problemas, los problemas y sus apartados son distintos en cada examen');
+const A1 = alcanzable(F1), A2 = alcanzable(F2), AD = objetos(DATA, CFG);
+ok(comunes(A1, A2) === 0, `aislamiento profundo: ningún objeto o array compartido entre dos exámenes (${A1.size} objetos recorridos; ${comunes(A1, A2)} compartidos)`);
+ok(comunes(A1, AD) === 0, `aislamiento profundo: ningún objeto o array del examen es de PAU_DATA o PAU_CFG (${comunes(A1, AD)} compartidos)`);
+const sinCongelar = [...A1].filter(o => !Object.isFrozen(o)).length;
+ok(sinCongelar === 0, `aislamiento profundo: los ${A1.size} objetos alcanzables (incluidos los resultados de exam) están congelados uno a uno (${sinCongelar} sin congelar)`);
+// foto completa de un examen, para comprobar que nada lo cambia
+const foto = E => JSON.stringify({ex: E.EX, slots: E.SLOTS, p: E.P, conf: E.conf, exam: IDX.map(i => E.exam(i)), cod: IDX.map(i => E.encode(i)), pen: [...Array(8).keys()].map(E.penalty)});
+const fotoData = () => JSON.stringify(DATA) + JSON.stringify(CFG);
+// datos originales modificados después de crear el examen
+const DATA2 = JSON.parse(JSON.stringify(DATA)), CFG2 = JSON.parse(JSON.stringify(CFG));
+const G2 = PC.makeExam(CFG2, DATA2, {rng: mulberry(3).f}), f0 = foto(G2), G3 = PC.makeExam(CFG2, DATA2, {rng: mulberry(1).f});
+let modificables = true;
+try {
+  const pn = DATA2.labs.neumatica.groups[0].p[0];
+  pn.parts[0].p = 99; pn.parts.push({l: 'z', p: 1, q: 'x'}); pn.t = 'cambiado'; pn.enun = '';
+  DATA2.labs['maquinas-termicas'].groups[0].p.reverse(); DATA2.labs['maquinas-termicas'].groups[0].k = 'otro'; DATA2.labs.materiales.title = 'x';
+  CFG2.units[1][1] = 9; CFG2.exercises[0].a.length = 0;
+} catch (_) { modificables = false; }
+ok(modificables, 'aislamiento profundo: makeExam no congela ni bloquea PAU_DATA ni PAU_CFG (se siguen pudiendo modificar)');
+ok(modificables && foto(G2) === f0 && J(sorteos(G3)) === J(SOR.sorteos[1]), 'aislamiento profundo: modificar PAU_DATA y PAU_CFG después de crear el examen no lo altera (apartados, títulos, orden de un grupo, nombres, unidades, pools) ni cambia sus sorteos');
+// intentos de modificar datos anidados de un examen
+const f2 = foto(F2), fd = fotoData();
+const R = F1.exam(IDX[1]);
+const intentos = [
+  () => { F1.P[ID].parts[0].p = 99; }, () => { F1.P[ID].parts.push({}); }, () => { F1.P[ID2].parts[1].q = 'x'; },
+  () => { F1.EX[0].lab.title = 'x'; }, () => { F1.EX[0].lab.groups.reverse(); }, () => { F1.EX[0].lab.groups[0].p[0].parts[0].p = 0; },
+  () => { F1.EX[2].lab.groups[1].p.pop(); }, () => { F1.conf.exercises[0].a.push('x'); },
+  () => { R[0].opts[0].p.parts[0].p = 99; }, () => { R[0].opts[0].p.parts.push({}); }, () => { R[0].e.lab.groups[0].k = 'x'; },
+  () => { R[0].e.opts[0].pool.push('x'); }, () => { R[0].opts.push({}); }, () => { R[0].opts[0].p = F1.P[ID]; }, () => { R.push({}); }];
+let rechazados = 0; for (const f of intentos) try { f(); } catch (_) { rechazados++; }
+ok(rechazados === intentos.length, `aislamiento profundo: los ${intentos.length} intentos de modificar datos anidados (problemas, apartados, laboratorios, grupos, pools, configuración y resultados de exam) lanzan excepción (${rechazados})`);
+ok(foto(F2) === f2 && fotoData() === fd && foto(F1) === foto(mk({rng: mulberry(3).f})), 'aislamiento profundo: tras esos intentos, el propio examen, otro examen y PAU_DATA siguen intactos');
+// la protección de los resultados no depende solo del objeto exterior
+const R2 = F1.exam(IDX[1]), suelto = Object.assign({}, R2[0]), sueltoOpt = Object.assign({}, R2[0].opts[0]);
+let anidados = 0; for (const f of [() => { suelto.opts[0].p.parts[0].p = 99; }, () => { sueltoOpt.p.parts.push({}); }, () => { suelto.e.lab.groups[0].p.length = 0; }, () => { sueltoOpt.p.parts[0].q = ''; }]) try { f(); } catch (_) { anidados++; }
+const AR = objetos(R2);
+ok(anidados === 4 && comunes(AR, AD) === 0 && comunes(AR, A2) === 0 && R2 !== R && R2[0] !== R[0],
+  'aislamiento profundo: copiando el exterior de un resultado de exam, sus datos anidados siguen protegidos y no son de PAU_DATA ni de otro examen; cada llamada devuelve objetos nuevos');
+
 /* ---------------------------------------------------------------- contrato del RNG */
 const lanza = (f, tipo) => { try { f(); return false; } catch (e) { return e instanceof tipo || e.constructor.name === tipo.name; } };
 ok(lanza(() => mk({rng: 0.5}), TypeError) && lanza(() => mk({rng: 'crypto'}), TypeError) && lanza(() => mk({rng: null}), TypeError), 'RNG: si no es una función, makeExam lanza TypeError');
