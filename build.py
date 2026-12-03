@@ -154,7 +154,7 @@ def build_pau(subj, sdir, data, mode):
              f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}</footer>\n')
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
-              'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau.js'),
+              'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau.js'),
               core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('pwa.js')]
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'

@@ -12,6 +12,7 @@ Línea base del simulacro PAU de Tecnología e Ingeniería II tal como está en 
 | `persistencia.json` | Cómo se ven un simulacro corregido, uno en pantalla sin entregar (y su corrección al entregarlo), el historial y el ejercicio extra; resultado de restaurar una copia en un dispositivo vacío y en uno con datos |
 | `guardados.json` | Datos guardados y copia de seguridad creados con la línea base. Son la **entrada** de la prueba: se cargan tal cual con el código actual (simulacros y copias de antes de la migración). La prueba también exige que el código actual guarde con el mismo formato |
 | `huella.sha256` | Huella SHA-256 del bloque `pau` de `src/tei2/asignatura.json` en JSON canónico (claves ordenadas, sin espacios). La comprueba `build.py` con `tools/validar_pau.py`: si la configuración de 2025-26 cambia, el build se para. No depende del orden de las claves ni de dónde esté el bloque, así que no cambia cuando el bloque pase a `convocatorias["2025-26"]` |
+| `sorteos.json` | Sorteos de la línea base con RNG fijo: 8 semillas × 40 exámenes (la mitad con `avoid`, como las versiones del modo profesorado), generados con el bloque de generación de `pau.js` de `c68c44d` y un `crypto.getRandomValues` falso (mulberry32). `tools/test_makeexam.py` exige que `PAU_CONV.makeExam` con el mismo RNG dé exactamente los mismos códigos, en node y en el navegador |
 | `manifiesto.json` | Ids, títulos, grupos y posiciones de los 11 bancos (`pau_data.js --todos`). Se permite añadir problemas al final de un grupo y grupos al final de un laboratorio; nada más. Lo usan `test_pau_v1.py` (11 bancos) y, desde PR-03, `build.py` (los 8 bancos del simulacro) |
 
 `persistencia.json` incluye el comportamiento actual de las copias con `.xcur`. Ese comportamiento es un fallo ya conocido (D-18): solo puede cambiar en el PR que lo corrija, y con una justificación aquí.
@@ -29,3 +30,4 @@ Línea base del simulacro PAU de Tecnología e Ingeniería II tal como está en 
 | --- | --- | --- | --- | --- |
 | 2026-12-03 | PR-01 | Todos (creación) | Línea base de `755498a` con Node 24 | F1-P04, autorización de primera fase (D-15) |
 | 2026-12-03 | PR-03 | `huella.sha256` (creación) | Huella del bloque v1 de `755498a` (`9156141220f0…`, la misma en `053fb57`) | F1-P04, primera fase (D-15) |
+| 2026-12-03 | PR-04 | `sorteos.json` (creación) | Sorteos de la línea base `c68c44d` con RNG fijo, capturados antes de cambiar `pau.js` (`node tools/pau_conv_check.js <PAU_DATA> --capturar-sorteos <pau.js de c68c44d>`). Ningún fixture anterior cambia | Autorización de PR-04 (F1-P04) |
