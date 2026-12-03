@@ -1,0 +1,15 @@
+# SHA-256 de los fixtures históricos de 2025-26 (PR-01: 11 archivos de datos; PR-03: huella.sha256; PR-04: sorteos.json).
+# Calculadas con sha256sum en 811681c. Comprobación: sha256sum -c tools/fixtures/pau_v1.sha256sums (desde la raíz del repositorio).
+de5e3dd114d1dd777364d5697d0cf25e85397c32cb2577bdb917152064e484bc  tools/fixtures/pau_v1/estructura.json
+2400b3dcd794490188c59cf4370b0a93aaf43b07c3509e6bd3659491115a8e0b  tools/fixtures/pau_v1/codigos.json
+641fd82045e787c8d95e9fe6172f577915cc5af64341d5c8f560fc3ea33b2b7e  tools/fixtures/pau_v1/correccion.json
+2b66b0a9ef72038f4fd956b10fe9c00d298165d597070dc891497cc1a5b89060  tools/fixtures/pau_v1/archivo_unico.json
+07d15f1193f9c8389ce3aeb5cbf162f4f44d2d8b2717637332858ba6ef96150d  tools/fixtures/pau_v1/impresion.json
+cb33536d1c6f577fdd02f457eee25a610f789f26fcab33e07f7bf5a5398ff11c  tools/fixtures/pau_v1/impresion_1.html
+58e46dd091ea1577773f1d3aeebfebec7d0070c0eca5e06f31b3f6e722485296  tools/fixtures/pau_v1/impresion_2.html
+263c9b653fbd48ec07afd2b6d9ba0eacf268f8a2a93715c9ccb917e82c4ca802  tools/fixtures/pau_v1/impresion_3.html
+9eefc9c0bbf7759ea3d1f9250aa32915097f882e1c47bdbd1b91f172de04a0ed  tools/fixtures/pau_v1/guardados.json
+2767c4d38b50b371f5b1c271e5931c14b42a5da4c06a86e2e98328bbf560136b  tools/fixtures/pau_v1/persistencia.json
+138f844df096837b88741c12fe1c78e7608707046864931e2fa7e033adbf5380  tools/fixtures/pau_v1/manifiesto.json
+1e852e6f40b5282629527f90750e5b9901845a9e175936bc0dfafde910fc3c65  tools/fixtures/pau_v1/huella.sha256
+d65a779b594b6d636dc4fd31a75f3a69dc5390160393454e0daa7f5564498cb7  tools/fixtures/pau_v1/sorteos.json
