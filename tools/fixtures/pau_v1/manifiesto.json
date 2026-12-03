@@ -1,0 +1,1010 @@
+{
+ "alterna": [
+  {
+   "grupo": "onda",
+   "problemas": [
+    [
+     "1.1",
+     "La tensión de un enchufe"
+    ],
+    [
+     "1.2",
+     "Lectura de un osciloscopio"
+    ],
+    [
+     "1.3",
+     "Alternador elemental"
+    ]
+   ]
+  },
+  {
+   "grupo": "receptores",
+   "problemas": [
+    [
+     "2.1",
+     "Una estufa eléctrica"
+    ],
+    [
+     "2.2",
+     "Una bobina ideal"
+    ],
+    [
+     "2.3",
+     "Un condensador"
+    ]
+   ]
+  },
+  {
+   "grupo": "serie",
+   "problemas": [
+    [
+     "3.1",
+     "Circuito RLC en serie"
+    ],
+    [
+     "3.2",
+     "Medida de una bobina real"
+    ],
+    [
+     "3.3",
+     "Resonancia en serie"
+    ]
+   ]
+  },
+  {
+   "grupo": "paralelo",
+   "problemas": [
+    [
+     "4.1",
+     "Resistencia y bobina en paralelo"
+    ],
+    [
+     "4.2",
+     "Un motor con un condensador en paralelo"
+    ],
+    [
+     "4.3",
+     "Circuito mixto (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "potencias",
+   "problemas": [
+    [
+     "5.1",
+     "Un taller con tres receptores"
+    ],
+    [
+     "5.2",
+     "Mejora del factor de potencia"
+    ],
+    [
+     "5.3",
+     "Medidas con vatímetro, voltímetro y amperímetro"
+    ]
+   ]
+  },
+  {
+   "grupo": "trifasica",
+   "problemas": [
+    [
+     "6.1",
+     "Carga equilibrada en estrella (ampliación)"
+    ],
+    [
+     "6.2",
+     "La misma carga en triángulo (ampliación)"
+    ],
+    [
+     "6.3",
+     "Motor trifásico (ampliación)"
+    ]
+   ]
+  }
+ ],
+ "automaticos": [
+  {
+   "grupo": "lazos",
+   "problemas": [
+    [
+     "1.1",
+     "Horno con termostato todo-nada"
+    ],
+    [
+     "1.2",
+     "Riego automático: abierto frente a cerrado"
+    ],
+    [
+     "1.3",
+     "Horno con regulador proporcional"
+    ]
+   ]
+  },
+  {
+   "grupo": "bloques",
+   "problemas": [
+    [
+     "2.1",
+     "Lazo con regulador, proceso y sensor"
+    ],
+    [
+     "2.2",
+     "Lazo interno dentro de un lazo externo"
+    ],
+    [
+     "2.3",
+     "Bloques en paralelo dentro de un lazo"
+    ]
+   ]
+  },
+  {
+   "grupo": "estabilidad",
+   "problemas": [
+    [
+     "3.1",
+     "Rango de K estable"
+    ],
+    [
+     "3.2",
+     "Estabilidad de un sistema de tercer orden"
+    ],
+    [
+     "3.3",
+     "Ganancia y forma de la respuesta"
+    ]
+   ]
+  },
+  {
+   "grupo": "reguladores",
+   "problemas": [
+    [
+     "4.1",
+     "Error permanente con un regulador P"
+    ],
+    [
+     "4.2",
+     "Control de posición de un motor"
+    ],
+    [
+     "4.3",
+     "El lazo cerrado acelera el proceso"
+    ]
+   ]
+  },
+  {
+   "grupo": "calculos",
+   "problemas": [
+    [
+     "5.1",
+     "Opción b con funciones de s"
+    ],
+    [
+     "5.2",
+     "Opción a con realimentación positiva"
+    ],
+    [
+     "5.3",
+     "Teoría y estabilidad"
+    ]
+   ]
+  }
+ ],
+ "digital-combinacional": [
+  {
+   "grupo": "numeracion",
+   "problemas": [
+    [
+     "1.1",
+     "Conversiones de un registro"
+    ],
+    [
+     "1.2",
+     "BCD y binario natural"
+    ],
+    [
+     "1.3",
+     "Suma binaria y desbordamiento"
+    ]
+   ]
+  },
+  {
+   "grupo": "puertas",
+   "problemas": [
+    [
+     "2.1",
+     "Función de un circuito"
+    ],
+    [
+     "2.2",
+     "Simplificación con el álgebra de Boole"
+    ],
+    [
+     "2.3",
+     "Una NAND y una XOR"
+    ]
+   ]
+  },
+  {
+   "grupo": "tabla",
+   "problemas": [
+    [
+     "3.1",
+     "Votación de un jurado"
+    ],
+    [
+     "3.2",
+     "Montacargas"
+    ],
+    [
+     "3.3",
+     "Bomba de un depósito (con indiferencias)"
+    ]
+   ]
+  },
+  {
+   "grupo": "karnaugh",
+   "problemas": [
+    [
+     "4.1",
+     "Las cuatro esquinas"
+    ],
+    [
+     "4.2",
+     "Dígito BCD mayor o igual que 6"
+    ],
+    [
+     "4.3",
+     "Comparador de dos números de dos bits"
+    ]
+   ]
+  },
+  {
+   "grupo": "diseno",
+   "problemas": [
+    [
+     "5.1",
+     "Alarma con puertas NAND"
+    ],
+    [
+     "5.2",
+     "Diseño con puertas de dos entradas"
+    ],
+    [
+     "5.3",
+     "Diseño solo con puertas NOR"
+    ]
+   ]
+  },
+  {
+   "grupo": "bloques",
+   "problemas": [
+    [
+     "6.1",
+     "Decodificador de 3 a 8 (ampliación)"
+    ],
+    [
+     "6.2",
+     "Multiplexor (ampliación)"
+    ],
+    [
+     "6.3",
+     "Sumadores (ampliación)"
+    ]
+   ]
+  }
+ ],
+ "digital-secuencial": [
+  {
+   "grupo": "biestables",
+   "problemas": [
+    [
+     "1.1",
+     "Circuitos combinacionales y secuenciales"
+    ],
+    [
+     "1.2",
+     "Biestable RS con puertas NOR"
+    ],
+    [
+     "1.3",
+     "Biestables JK y T"
+    ]
+   ]
+  },
+  {
+   "grupo": "cronogramas",
+   "problemas": [
+    [
+     "2.1",
+     "Cronograma de un biestable D"
+    ],
+    [
+     "2.2",
+     "Cronograma de un biestable JK"
+    ],
+    [
+     "2.3",
+     "Cronograma de un biestable T"
+    ]
+   ]
+  },
+  {
+   "grupo": "contadores",
+   "problemas": [
+    [
+     "3.1",
+     "Contador asíncrono de 3 bits"
+    ],
+    [
+     "3.2",
+     "Contador de décadas (módulo 10)"
+    ],
+    [
+     "3.3",
+     "Contador síncrono de módulo 6"
+    ]
+   ]
+  },
+  {
+   "grupo": "registros",
+   "problemas": [
+    [
+     "4.1",
+     "Registro serie-paralelo"
+    ],
+    [
+     "4.2",
+     "Contadores en anillo y Johnson"
+    ],
+    [
+     "4.3",
+     "Multiplicar y dividir por 2"
+    ]
+   ]
+  },
+  {
+   "grupo": "editor",
+   "problemas": [
+    [
+     "5.1",
+     "Divisor de frecuencia con biestables D"
+    ],
+    [
+     "5.2",
+     "Biestable T hecho con un D"
+    ],
+    [
+     "5.3",
+     "Detector de dos unos seguidos"
+    ]
+   ]
+  },
+  {
+   "grupo": "maquinas",
+   "problemas": [
+    [
+     "6.1",
+     "Detector de la secuencia 1-0-1 (ampliación)"
+    ],
+    [
+     "6.2",
+     "Semáforo con pulsador (ampliación)"
+    ],
+    [
+     "6.3",
+     "Detector de paridad (ampliación)"
+    ]
+   ]
+  }
+ ],
+ "estructuras": [
+  {
+   "grupo": "esfuerzos",
+   "problemas": [
+    [
+     "1.1",
+     "Los esfuerzos de una grúa torre"
+    ],
+    [
+     "1.2",
+     "Vuelco de un cartel publicitario"
+    ],
+    [
+     "1.3",
+     "Una estantería que vuelca"
+    ]
+   ]
+  },
+  {
+   "grupo": "reacciones",
+   "problemas": [
+    [
+     "2.1",
+     "Viga apoyada con una carga"
+    ],
+    [
+     "2.2",
+     "Viga apoyada con dos cargas"
+    ],
+    [
+     "2.3",
+     "Voladizo con dos cargas"
+    ]
+   ]
+  },
+  {
+   "grupo": "diagramas",
+   "problemas": [
+    [
+     "3.1",
+     "Carga en el centro"
+    ],
+    [
+     "3.2",
+     "Dos cargas puntuales"
+    ],
+    [
+     "3.3",
+     "Voladizo: cortantes y flectores"
+    ]
+   ]
+  },
+  {
+   "grupo": "celosias",
+   "problemas": [
+    [
+     "4.1",
+     "Cercha triangular (ampliación)"
+    ],
+    [
+     "4.2",
+     "Ménsula de pared (ampliación)"
+    ],
+    [
+     "4.3",
+     "Cercha con pendolón (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "tension",
+   "problemas": [
+    [
+     "5.1",
+     "Un tirante de acero (ampliación)"
+    ],
+    [
+     "5.2",
+     "Dimensionar un tirante (ampliación)"
+    ],
+    [
+     "5.3",
+     "Un pilar de hormigón (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "flexion",
+   "problemas": [
+    [
+     "6.1",
+     "Viga de madera de canto o tumbada (ampliación)"
+    ],
+    [
+     "6.2",
+     "Elegir un perfil IPE (ampliación)"
+    ],
+    [
+     "6.3",
+     "Pandeo de una barra (ampliación)"
+    ]
+   ]
+  }
+ ],
+ "informaticos": [
+  {
+   "grupo": "ia",
+   "problemas": [
+    [
+     "1.1",
+     "Tipos de aprendizaje automático"
+    ],
+    [
+     "1.2",
+     "Evaluar un clasificador"
+    ],
+    [
+     "1.3",
+     "Aprendizaje profundo y chatbot"
+    ]
+   ]
+  },
+  {
+   "grupo": "ciber",
+   "problemas": [
+    [
+     "2.1",
+     "Amenazas habituales"
+    ],
+    [
+     "2.2",
+     "Herramientas de protección"
+    ],
+    [
+     "2.3",
+     "Contraseñas y cifrado (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "bigdata",
+   "problemas": [
+    [
+     "3.1",
+     "Las cinco V del big data"
+    ],
+    [
+     "3.2",
+     "Contadores inteligentes"
+    ],
+    [
+     "3.3",
+     "Analizar los datos"
+    ]
+   ]
+  },
+  {
+   "grupo": "bdd",
+   "problemas": [
+    [
+     "4.1",
+     "Centralizada y distribuida"
+    ],
+    [
+     "4.2",
+     "Fragmentación y transparencia"
+    ],
+    [
+     "4.3",
+     "Réplicas y quórum (ampliación)"
+    ]
+   ]
+  }
+ ],
+ "maquinas-termicas": [
+  {
+   "grupo": "motor",
+   "problemas": [
+    [
+     "1.1",
+     "Motor térmico: trabajo, potencia y calor cedido"
+    ],
+    [
+     "1.2",
+     "Consumo de combustible y calor perdido"
+    ],
+    [
+     "1.3",
+     "¿Es posible este motor? (análisis crítico)"
+    ]
+   ]
+  },
+  {
+   "grupo": "ciclos",
+   "problemas": [
+    [
+     "2.1",
+     "Calentamiento isóbaro de un gas monoatómico"
+    ],
+    [
+     "2.2",
+     "Ciclo rectangular en el diagrama p–V"
+    ],
+    [
+     "2.3",
+     "Expansión isoterma y expansión adiabática"
+    ]
+   ]
+  },
+  {
+   "grupo": "carnot",
+   "problemas": [
+    [
+     "3.1",
+     "Motor de Carnot entre dos focos"
+    ],
+    [
+     "3.2",
+     "Turbina real como fracción de Carnot"
+    ],
+    [
+     "3.3",
+     "Despejar temperaturas y calores en Carnot"
+    ]
+   ]
+  },
+  {
+   "grupo": "frio",
+   "problemas": [
+    [
+     "4.1",
+     "Congelador doméstico"
+    ],
+    [
+     "4.2",
+     "Bomba de calor frente a resistencia eléctrica"
+    ],
+    [
+     "4.3",
+     "Bomba de calor de Carnot y bomba real"
+    ]
+   ]
+  },
+  {
+   "grupo": "cuatro",
+   "problemas": [
+    [
+     "5.1",
+     "Motor monocilíndrico de cuatro tiempos"
+    ],
+    [
+     "5.2",
+     "Motor de cuatro cilindros: cilindrada, cámara y par"
+    ],
+    [
+     "5.3",
+     "Curvas de par y potencia de un motor diésel"
+    ]
+   ]
+  },
+  {
+   "grupo": "calculos",
+   "problemas": [
+    [
+     "6.1",
+     "Consumo, rendimiento y consumo específico"
+    ],
+    [
+     "6.2",
+     "Pérdidas porcentuales y rendimiento mecánico"
+    ],
+    [
+     "6.3",
+     "Energía útil y gasto de combustible en un trayecto"
+    ]
+   ]
+  }
+ ],
+ "materiales": [
+  {
+   "grupo": "estructura",
+   "problemas": [
+    [
+     "1.1",
+     "Hierro α (BCC)"
+    ],
+    [
+     "1.2",
+     "Aluminio (FCC) y empaquetamiento"
+    ],
+    [
+     "1.3",
+     "Propiedades y elección de material"
+    ]
+   ]
+  },
+  {
+   "grupo": "traccion",
+   "problemas": [
+    [
+     "2.1",
+     "Cable de un puente colgante (modelo UCLM)"
+    ],
+    [
+     "2.2",
+     "Ensayo completo de una probeta"
+    ],
+    [
+     "2.3",
+     "Tirante de aluminio con coeficiente de seguridad"
+    ]
+   ]
+  },
+  {
+   "grupo": "dureza",
+   "problemas": [
+    [
+     "3.1",
+     "Brinell de un eje"
+    ],
+    [
+     "3.2",
+     "Elegir las condiciones de un ensayo Brinell"
+    ],
+    [
+     "3.3",
+     "Vickers y Rockwell en control de calidad"
+    ]
+   ]
+  },
+  {
+   "grupo": "charpy",
+   "problemas": [
+    [
+     "4.1",
+     "Resiliencia de un acero"
+    ],
+    [
+     "4.2",
+     "Plataforma en un clima frío"
+    ],
+    [
+     "4.3",
+     "Ángulo de subida del péndulo"
+    ]
+   ]
+  },
+  {
+   "grupo": "tratamientos",
+   "problemas": [
+    [
+     "5.1",
+     "Temple y revenido de una herramienta"
+    ],
+    [
+     "5.2",
+     "Cementación de engranajes"
+    ],
+    [
+     "5.3",
+     "Elegir el tratamiento adecuado"
+    ]
+   ]
+  }
+ ],
+ "neumatica": [
+  {
+   "grupo": "principios",
+   "problemas": [
+    [
+     "1.1",
+     "Elevador hidráulico de taller"
+    ],
+    [
+     "1.2",
+     "Depósito y compresor"
+    ],
+    [
+     "1.3",
+     "Botella de aire comprimido"
+    ]
+   ]
+  },
+  {
+   "grupo": "aire",
+   "problemas": [
+    [
+     "2.1",
+     "Ciclo de trabajo del compresor"
+    ],
+    [
+     "2.2",
+     "Dimensionar el depósito"
+    ],
+    [
+     "2.3",
+     "Consumo de una instalación con fugas"
+    ]
+   ]
+  },
+  {
+   "grupo": "cilindros",
+   "problemas": [
+    [
+     "3.1",
+     "Cilindro de simple efecto (formato del modelo UCLM)"
+    ],
+    [
+     "3.2",
+     "Cilindro de doble efecto: fuerzas y consumo"
+    ],
+    [
+     "3.3",
+     "Elegir el diámetro de un cilindro"
+    ]
+   ]
+  },
+  {
+   "grupo": "valvulas",
+   "problemas": [
+    [
+     "4.1",
+     "Mando indirecto de un cilindro de doble efecto (opción a)"
+    ],
+    [
+     "4.2",
+     "Mando desde dos puntos (opción a)"
+    ],
+    [
+     "4.3",
+     "Mando directo de un doble efecto (opción a)"
+    ]
+   ]
+  },
+  {
+   "grupo": "circuitos",
+   "problemas": [
+    [
+     "5.1",
+     "Avance por pulsador y retroceso automático (opción a)"
+    ],
+    [
+     "5.2",
+     "Ciclo automático continuo (opción a)"
+    ],
+    [
+     "5.3",
+     "Parada intermedia con válvula 5/3 (opción a)"
+    ]
+   ]
+  },
+  {
+   "grupo": "hidraulica",
+   "problemas": [
+    [
+     "6.1",
+     "Prensa con válvula limitadora"
+    ],
+    [
+     "6.2",
+     "Velocidades y tiempo de ciclo"
+    ],
+    [
+     "6.3",
+     "Potencia y pérdidas en un grupo hidráulico"
+    ]
+   ]
+  },
+  {
+   "grupo": "calculos",
+   "problemas": [
+    [
+     "7.1",
+     "Variante del modelo UCLM con datos realistas"
+    ],
+    [
+     "7.2",
+     "Plataforma elevadora hidráulica"
+    ],
+    [
+     "7.3",
+     "Consumo de una instalación y elección del compresor"
+    ]
+   ]
+  }
+ ],
+ "proyectos": [
+  {
+   "grupo": "equipo",
+   "problemas": [
+    [
+     "1.1",
+     "Estrategias de trabajo en equipo"
+    ],
+    [
+     "1.2",
+     "Tormenta de ideas y diagrama de Ishikawa"
+    ],
+    [
+     "1.3",
+     "OKR y mapa de empatía"
+    ]
+   ]
+  },
+  {
+   "grupo": "kanban",
+   "problemas": [
+    [
+     "2.1",
+     "Método ágil y sus principios"
+    ],
+    [
+     "2.2",
+     "Kanban y ley de Little"
+    ],
+    [
+     "2.3",
+     "Scrum (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "gantt",
+   "problemas": [
+    [
+     "3.1",
+     "Camino crítico de un robot"
+    ],
+    [
+     "3.2",
+     "Diagrama de Gantt de la feria de la ciencia"
+    ],
+    [
+     "3.3",
+     "PERT (ampliación)"
+    ]
+   ]
+  },
+  {
+   "grupo": "docu",
+   "problemas": [
+    [
+     "4.1",
+     "Documentos del proyecto"
+    ],
+    [
+     "4.2",
+     "Presupuesto"
+    ],
+    [
+     "4.3",
+     "Referencias y difusión"
+    ]
+   ]
+  }
+ ],
+ "sostenible": [
+  {
+   "grupo": "huella",
+   "problemas": [
+    [
+     "1.1",
+     "Botella reutilizable o de un solo uso"
+    ],
+    [
+     "1.2",
+     "Eficiencia energética en el aula"
+    ],
+    [
+     "1.3",
+     "Ciclo de vida y materiales"
+    ]
+   ]
+  },
+  {
+   "grupo": "informe",
+   "problemas": [
+    [
+     "2.1",
+     "Evaluación de impacto ambiental"
+    ],
+    [
+     "2.2",
+     "EIA y EAE"
+    ],
+    [
+     "2.3",
+     "Informe ecosocial de un parque eólico"
+    ]
+   ]
+  },
+  {
+   "grupo": "matriz",
+   "problemas": [
+    [
+     "3.1",
+     "Matriz de impactos"
+    ],
+    [
+     "3.2",
+     "Importancia de un impacto"
+    ],
+    [
+     "3.3",
+     "Tipos de impactos y medidas"
+    ]
+   ]
+  }
+ ]
+}

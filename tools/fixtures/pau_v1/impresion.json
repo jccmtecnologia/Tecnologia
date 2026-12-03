@@ -1,0 +1,41 @@
+[
+ {
+  "codigo": "AAAA-AAAT",
+  "idx": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sha256": "cb33536d1c6f577fdd02f457eee25a610f789f26fcab33e07f7bf5a5398ff11c"
+ },
+ {
+  "codigo": "JJEG-FQJ6",
+  "idx": [
+   8,
+   8,
+   4,
+   6,
+   5,
+   14,
+   8
+  ],
+  "sha256": "58e46dd091ea1577773f1d3aeebfebec7d0070c0eca5e06f31b3f6e722485296"
+ },
+ {
+  "codigo": "CABC-CEB9",
+  "idx": [
+   2,
+   0,
+   1,
+   2,
+   2,
+   4,
+   1
+  ],
+  "sha256": "263c9b653fbd48ec07afd2b6d9ba0eacf268f8a2a93715c9ccb917e82c4ca802"
+ }
+]

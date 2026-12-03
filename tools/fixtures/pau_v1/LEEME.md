@@ -1,0 +1,28 @@
+# Fixtures de la convocatoria PAU 2025-26
+
+Línea base del simulacro PAU de Tecnología e Ingeniería II tal como está en `main` en el commit `755498a`, del 3-12-2026. `tools/test_pau_v1.py` la compara con el simulacro generado por `build.py` y falla ante cualquier diferencia.
+
+| Archivo | Qué protege |
+| --- | --- |
+| `estructura.json` | `PAU_CFG` completo, ejercicios, pools de cada hueco y de «Fuera del modelo» (listas de ids en orden), opciones del modo profesorado y penalización por unidades de 0 a 25 errores |
+| `codigos.json` | 500 códigos (semilla 20261203): índices → código → índices y problemas de cada opción; 507 códigos alterados o mal escritos y lo que devuelve `decode` |
+| `correccion.json` | Para cada problema con clave: nota con las respuestas correctas y, por cada resultado numérico con unidad, la nota sin unidad, con el número ×1000 y con una unidad de otra magnitud; orden del desplegable de unidades |
+| `archivo_unico.json` | Que el simulacro de un solo archivo tenga los mismos pools, la misma penalización y los mismos códigos (hash) |
+| `impresion.json` y `impresion_1..3.html` | Examen impreso con solucionario de 3 códigos fijos, HTML exacto |
+| `persistencia.json` | Cómo se ven un simulacro corregido, uno en pantalla sin entregar (y su corrección al entregarlo), el historial y el ejercicio extra; resultado de restaurar una copia en un dispositivo vacío y en uno con datos |
+| `guardados.json` | Datos guardados y copia de seguridad creados con la línea base. Son la **entrada** de la prueba: se cargan tal cual con el código actual (simulacros y copias de antes de la migración). La prueba también exige que el código actual guarde con el mismo formato |
+| `manifiesto.json` | Ids, títulos, grupos y posiciones de los 11 bancos (`pau_data.js --todos`). Se permite añadir problemas al final de un grupo y grupos al final de un laboratorio; nada más |
+
+`persistencia.json` incluye el comportamiento actual de las copias con `.xcur`. Ese comportamiento es un fallo ya conocido (D-18): solo puede cambiar en el PR que lo corrija, y con una justificación aquí.
+
+## Reglas para cambiar los fixtures
+
+1. Una diferencia es una regresión hasta que se demuestre lo contrario. No se regeneran los fixtures para que pase la prueba.
+2. Solo se regeneran (`python3 tools/test_pau_v1.py --capturar`) en un PR que cambie a propósito el comportamiento de 2025-26 con autorización del profesor. Además, hay que añadir abajo una entrada con la fecha, el PR, qué archivo cambia, el motivo y la autorización.
+3. Los cambios en los bancos que solo añadan problemas o grupos al final no exigen tocar `manifiesto.json`, salvo que alteren un pool de 2025-26: en ese caso la prueba falla a propósito (D-19, pools congelados).
+
+## Registro de cambios
+
+| Fecha | PR | Archivos | Motivo | Autorización |
+| --- | --- | --- | --- | --- |
+| 2026-12-03 | PR-01 | Todos (creación) | Línea base de `755498a` con Node 24 | F1-P04, autorización de primera fase (D-15) |
