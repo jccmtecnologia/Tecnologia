@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
+      - uses: actions/setup-node@v7
+        with: { node-version: '24' }
       - name: Dependencias de las pruebas (Playwright usa el Chrome del runner; pdfinfo cuenta las páginas de los PDF)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
@@ -30,10 +30,10 @@ jobs:
         run: sh tools/test_all.sh
       - name: Capturas de las pruebas (solo si fallan)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: capturas, path: shots/, if-no-files-found: ignore }
       - if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with: { path: dist }
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -44,4 +44,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
