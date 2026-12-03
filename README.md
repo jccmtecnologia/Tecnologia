@@ -177,9 +177,9 @@ Cada laboratorio y el simulacro se generan también como paquete SCORM 1.2 (`*_S
 
 ## Progreso del alumnado
 
-Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`; el simulacro usa `<asignatura>.pau.hist` y `.cur`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
+Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`; el simulacro usa `<asignatura>.pau.hist` y `.cur`, y «Fuera del modelo», `.xhist` y `.xcur`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
 
-**Copia del progreso** (⚙ → Tu progreso): descarga un archivo JSON o copia un texto (`LABSCLM1.…`) para pasarlo a otro dispositivo. Al restaurar se combina con lo que ya hay: en las notas se queda la mejor, las casillas de teoría marcadas en cualquiera de las dos copias quedan marcadas y los historiales se juntan sin repetir. No hay cuentas ni seguimiento: todo queda en el dispositivo.
+**Copia del progreso** (⚙ → Tu progreso): descarga un archivo JSON o copia un texto (`LABSCLM1.…`) para pasarlo a otro dispositivo. Al restaurar se combina con lo que ya hay: en las notas se queda la mejor, las casillas de teoría marcadas en cualquiera de las dos copias quedan marcadas y los historiales se juntan sin repetir. Lo que está a medias (un simulacro, `.cur`, o un ejercicio de «Fuera del modelo», `.xcur`) no se combina nunca: se conserva entero el de este dispositivo, y el de la copia solo se trae si aquí no hay ninguno (`tools/test_backup.py`). No hay cuentas ni seguimiento: todo queda en el dispositivo.
 
 ## Accesibilidad
 

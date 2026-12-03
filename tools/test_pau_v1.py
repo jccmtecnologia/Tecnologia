@@ -7,7 +7,8 @@ Protege, contra la línea base capturada en main (755498a, 3-12-2026):
   · corrección automática (respuestas correctas y tres errores por campo numérico), orden de los desplegables
     de unidades y penalización global por unidades
   · examen impreso con solucionario para 3 códigos fijos
-  · simulacros guardados, historiales y restauración de copias de seguridad
+  · simulacros guardados, historiales y restauración de copias de seguridad (con D-18 corregido desde PR-02:
+    el ejercicio extra en curso de aquí no se mezcla con el de la copia; ver corregir_d18)
   · manifiesto de los bancos: ids, grupos, posiciones y títulos de los 11 laboratorios
 
 Uso:
@@ -213,6 +214,20 @@ def vista_guardado(b, url, estado, entregar=False):
     ctx.close()
     return v, errs
 
+# ejercicio extra en curso del dispositivo «con datos» al restaurar una copia (distinto del de la copia)
+OTRO_XCUR = json.dumps({'p': 'alterna:2.1', 'lab': 'alterna', 'phase': 'run', 'marks': {'a': 1}, 'ans': {}, 'units': 0, 'mode': 'paper', 'seed': 'DLOCAL'})
+# D-18 (corregido en PR-02): persistencia.json registra la línea base, en la que ese ejercicio se combinaba campo a
+# campo con el de la copia (problema y semilla de la copia, nota de aquí). Desde PR-02 se conserva el de aquí, entero.
+# El fixture no se toca: se compara con él cambiando solo ese valor, y solo si sigue siendo el valor mezclado conocido.
+D18_MEZCLA = '{"p":"alterna:1.2","lab":"alterna","phase":"run","marks":{"a":1},"ans":{},"units":0,"mode":"paper","seed":"DFIJO"}'
+
+def corregir_d18(fx):
+    st = fx['persistencia']['restauraciones']['con_datos']['st']
+    ok(st.get('tei2.pau.xcur') == D18_MEZCLA, 'D-18: persistencia.json conserva el valor de la línea base; se espera el ejercicio extra de aquí, entero')
+    esperado = copy.deepcopy(fx)
+    esperado['persistencia']['restauraciones']['con_datos']['st']['tei2.pau.xcur'] = OTRO_XCUR
+    return esperado
+
 JS_RESTAURA = """(a) => {
   localStorage.clear();
   for (const [k, v] of Object.entries(a.local)) localStorage.setItem(k, v);
@@ -267,11 +282,10 @@ def capturar_persistencia(b, cods, entrada=None):
     pg.evaluate("(st) => { localStorage.clear(); for (const [k, v] of Object.entries(st)) localStorage.setItem(k, v); }", todo)
     texto = entrada['copia'] if entrada else pg.evaluate("(() => { const d = __backup.collect(); d.date = '2025-12-03T00:00:00.000Z'; return __backup.enc(d); })()")
     otro_hist = json.dumps([{'d': '2025-11-01T00:00:00.000Z', 'c': cods[3]['c'], 'm': 'p', 'e': [2.5, 2, 1.5, 2.5], 'u': 0, 'n': 8.5}])
-    otro_xcur = json.dumps({'p': 'alterna:2.1', 'lab': 'alterna', 'phase': 'run', 'marks': {'a': 1}, 'ans': {}, 'units': 0, 'mode': 'paper', 'seed': 'DLOCAL'})
     rest = {
         'vacio': pg.evaluate(JS_RESTAURA, {'local': {}, 'texto': texto}),
         'con_datos': pg.evaluate(JS_RESTAURA, {'local': {'tei2.pau.cur': guard['papel_corregido']['tei2.pau.cur'],
-                                                         'tei2.pau.hist': otro_hist, 'tei2.pau.xcur': otro_xcur},
+                                                         'tei2.pau.hist': otro_hist, 'tei2.pau.xcur': OTRO_XCUR},
                                                'texto': texto}),
     }
     ctx.close()
@@ -396,7 +410,7 @@ try:
         print(f'Fixtures reescritos en {FX}. Documenta la justificación en LEEME.md antes de confirmarlos.')
     else:
         fx = leer_fixtures()
-        dif = comparar(fx, act)
+        dif = comparar(corregir_d18(fx), act)
         ok(not dif, 'regresión 2025-26: igual que los fixtures ' + (str(dif[:8]) if dif else ''))
         ok(canon(pers['nuevos']) == canon(entrada['guardados']),
            'persistencia: el código actual guarda simulacros, historiales y extras con el mismo formato que la línea base')
