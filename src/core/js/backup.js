@@ -7,6 +7,9 @@
  const pn=document.getElementById('setPanel');if(!pn)return;
  const PRE=(pn.dataset.keys||'plat.').split(',').filter(Boolean),TAG='LABSCLM1.';
  const mine=k=>PRE.some(p=>k.indexOf(p)===0);
+ /* estados «en curso», que nunca se combinan: el simulacro a medias (.cur) y el ejercicio de «Fuera del modelo» a medias (.xcur).
+    Lista cerrada (D-18): una clave que termine de otra forma se combina como las demás */
+ const EN_CURSO=['.cur','.xcur'],enCurso=k=>EN_CURSO.some(s=>k.endsWith(s));
  /* los valores se copian tal cual (texto): unos son JSON y otros, como plat.style, texto sin comillas */
  function collect(){const keys={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(mine(k))keys[k]=localStorage.getItem(k)}
   return {app:'labs-tecnologia-clm',v:1,date:new Date().toISOString(),keys}}
@@ -19,8 +22,8 @@
   return b}
  function restore(data){if(!data||data.app!=='labs-tecnologia-clm'||!isObj(data.keys))throw new Error('formato');let n=0;
   Object.entries(data.keys).forEach(([k,v])=>{if(!mine(k))return;if(typeof v!=='string')v=JSON.stringify(v);const cur=localStorage.getItem(k);let val=v;
-   /* un simulacro a medias (.cur) solo se trae si aquí no hay otro en marcha; los ajustes visuales (plat.*) se toman de la copia */
-   if(cur!=null&&/\.cur$/.test(k))val=cur;
+   /* un simulacro o un ejercicio extra a medias (.cur, .xcur) solo se trae si aquí no hay otro en marcha, y entero; los ajustes visuales (plat.*) se toman de la copia */
+   if(cur!=null&&enCurso(k))val=cur;
    else if(cur!=null&&!/^plat\./.test(k)){try{val=JSON.stringify(merge(JSON.parse(cur),JSON.parse(v)))}catch(_){val=v}}
    try{localStorage.setItem(k,val);n++}catch(_){}});return n}
  const enc=o=>TAG+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

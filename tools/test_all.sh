@@ -11,6 +11,9 @@ for t in test_func test_neumatica test_automaticos test_materiales test_alterna 
   echo "=== $t"
   python3 "tools/$t.py" || fallos="$fallos $t"
 done
+# copia del progreso: el ejercicio extra en curso (.xcur) no se mezcla al restaurar (PR-02, D-18)
+echo "=== test_backup"
+python3 tools/test_backup.py || fallos="$fallos test_backup"
 # Comparación con la v9 original de Máquinas térmicas: solo si está la copia de referencia (fase 0, uso local).
 if [ -d /home/claude/work/glass/pwa9 ]; then
   echo "=== test_equiv"
