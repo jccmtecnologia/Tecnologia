@@ -184,8 +184,8 @@ def main():
               if not (v and v.strip())]
     if faltan:
         fallo(f'una corrección necesita {", ".join(faltan)} (D-14: motivo y autorización documentados)')
-    if not __import__('re').fullmatch(r'\d{4}-\d{2}-\d{2}', a.fecha):
-        fallo('--fecha tiene que ser AAAA-MM-DD')
+    if not V.fecha_valida(a.fecha):
+        fallo('--fecha tiene que ser una fecha real con el formato AAAA-MM-DD')
     e = actual['problemas'].get(pid)
     if e is None:
         fallo(f'«{pid}» no es un problema congelado de {a.convocatoria}')

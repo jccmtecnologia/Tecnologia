@@ -29,7 +29,9 @@ Congelación (D-19, PR-05a):
   · todos los ids existen en PAU_DATA; ningún id repetido en ni entre pools; ≤ 32 por hueco
   · título, grupo y nombre del grupo de cada problema congelado = los del banco actual
   · contenido (t, enun, sol, res, parts, k) = huella vigente; un cambio solo vale con una corrección registrada (D-14)
-  · cadena de correcciones completa: huella original → … → huella vigente, cada una con campos, motivo y autorización
+  · huellas por campo almacenadas = las calculadas desde PAU_DATA y coherentes con la huella vigente (siempre)
+  · cadena de correcciones completa: huella original → … → huella vigente; cada corrección con fecha real AAAA-MM-DD,
+    campos (lista no vacía, sin repetidos, de los admitidos), huellas SHA-256 válidas y distintas, motivo y autorización
   · catálogo de unidades y distractores (units, wrong) = huella congelada (hasta PR-07)
   · transitorio hasta PR-05b: el simulacro aún construye los pools desde los grupos, así que la expansión actual tiene
     que dar exactamente las listas congeladas; un problema nuevo en un grupo de 2025-26 para el build
@@ -39,7 +41,7 @@ Avisos informativos: problemas nuevos del banco que no forman parte de ninguna c
 Uso suelto: python3 tools/validar_pau.py [src/<asignatura>]   (sale con 1 si hay errores)
            python3 tools/validar_pau.py --huella        (huella de la configuración de la convocatoria predeterminada)
 """
-import hashlib, json, os, re, subprocess, sys
+import datetime, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FX = os.path.join(ROOT, 'tools', 'fixtures', 'pau_v1')
@@ -300,6 +302,22 @@ def reglas_v1(P, data, err, avi, pre):
 
 
 # ---------------------------------------------------------------- congelación
+def fecha_valida(f):
+    """True si f es una fecha real escrita exactamente como AAAA-MM-DD (2026-02-30 o 2026-1-5 no lo son)."""
+    if not isinstance(f, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', f):
+        return False
+    try:
+        datetime.datetime.strptime(f, '%Y-%m-%d')
+        return True
+    except ValueError:
+        return False
+
+
+def es_sha256(x):
+    """SHA-256 en hexadecimal: 64 caracteres 0-9 a-f (como hashlib.hexdigest)."""
+    return isinstance(x, str) and re.fullmatch(r'[0-9a-f]{64}', x) is not None
+
+
 def ruta_congelacion(sdir, conv):
     return os.path.join(sdir, conv['congelacion']) if isinstance(conv.get('congelacion'), str) else None
 
@@ -406,12 +424,28 @@ def reglas_congelacion(conv, cong, data, err, avi, nucleo_fijo, sdir, usados=Non
         if faltan_c:
             err.append(f'{d}: faltan {", ".join(faltan_c)} (toda corrección necesita campos, motivo y autorización)')
             continue
-        if c['problema'] not in PR:
+        if not isinstance(c['problema'], str) or c['problema'] not in PR:
             err.append(f'{d}: «{c["problema"]}» no es un problema congelado'); continue
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(c['fecha'])):
-            err.append(f'{d}: fecha «{c["fecha"]}» no tiene el formato AAAA-MM-DD')
-        if not (isinstance(c['campos'], list) and set(c['campos']) <= set(CAMPOS)):
-            err.append(f'{d}: campos {c["campos"]} no válidos (se admiten {", ".join(CAMPOS)})')
+        if not fecha_valida(c['fecha']):
+            err.append(f'{d}: fecha «{c["fecha"]}» no es una fecha real con el formato AAAA-MM-DD')
+        cs = c['campos']
+        if not (isinstance(cs, list) and all(isinstance(x, str) for x in cs)):
+            err.append(f'{d}: campos tiene que ser una lista no vacía de nombres de campo (es {cs!r})')
+        else:
+            rep_c = sorted({x for x in cs if cs.count(x) > 1})
+            if rep_c:
+                err.append(f'{d}: campos repetidos: {", ".join(rep_c)}')
+            malos_c = [x for x in cs if x not in CAMPOS]
+            if malos_c:
+                err.append(f'{d}: campos no admitidos: {", ".join(malos_c)} (se admiten {", ".join(CAMPOS)})')
+        for k in ('huellaAnterior', 'huellaNueva'):
+            if not es_sha256(c[k]):
+                err.append(f'{d}.{k}: «{c[k]}» no es una SHA-256 hexadecimal de 64 caracteres (0-9, a-f)')
+        if c['huellaAnterior'] == c['huellaNueva']:
+            err.append(f'{d}: la huella anterior y la nueva son iguales; una corrección tiene que cambiar el contenido')
+        for k in ('motivo', 'autorizacion'):
+            if not isinstance(c[k], str) or not c[k].strip():
+                err.append(f'{d}.{k}: tiene que ser un texto no vacío (la autorización es la referencia documental del responsable)')
         cadena.setdefault(c['problema'], []).append(c)
 
     # ---- cada problema: metadatos, contenido y cadena de correcciones
@@ -427,6 +461,20 @@ def reglas_congelacion(conv, cong, data, err, avi, nucleo_fijo, sdir, usados=Non
         if meta:
             err.append(f'{d}: metadatos distintos del banco: ' + '; '.join(f'{c} «{a}» → «{b}»' for c, a, b in meta))
         h, campos = huella_problema(p)
+        # huellas por campo almacenadas: estructura, coherencia con la huella vigente y con PAU_DATA (también si la
+        # huella global coincide: una huella individual alterada no puede pasar inadvertida)
+        sc = e.get('campos')
+        if not isinstance(sc, dict) or set(sc) != set(CAMPOS):
+            err.append(f'{d}.campos: tiene que tener exactamente las huellas de {", ".join(CAMPOS)}'
+                       + (f' (tiene {", ".join(sorted(map(str, sc)))})' if isinstance(sc, dict) else ''))
+        else:
+            if e.get('huella') != sha(canon(sc)):
+                err.append(f'{d}.campos: no corresponden a la huella vigente del problema (huellas individuales alteradas)')
+            if h == e.get('huella'):
+                distintos = [k for k in CAMPOS if sc[k] != campos[k]]
+                if distintos:
+                    err.append(f'{d}.campos: las huellas individuales de {", ".join(distintos)} no coinciden con el contenido '
+                               'de PAU_DATA')
         hist = cadena.get(pid, [])
         prev = e.get('huellaOriginal')
         for c in hist:

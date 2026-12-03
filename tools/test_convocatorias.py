@@ -7,6 +7,7 @@
  6. Cambios de orden (congelación y bancos)                7. Cambios en la configuración
  8. Cambios de contenido y de metadatos (título, grupo, nombre del grupo)
  9. Cambios en el catálogo de unidades y distractores     10. Trazabilidad de correcciones autorizadas (D-14)
+10b. Huellas individuales almacenadas (auditoría O1)      10c. Forma y cadena del registro D-14 (auditoría O2)
 11. Una convocatoria provisional nueva no cambia 2025-26  12. Reproducibilidad de la congelación
 E1-E5: build.py en copias temporales (problema nuevo en un grupo de 2025-26 y en otro grupo, orden de grupos, orden de
 laboratorios, unidad nueva, contenido cambiado). Además: PAU_CFG = el de la línea base y la hoja de problemas sigue
@@ -358,6 +359,72 @@ try:
         ok(tiene(e, texto), f'trazabilidad: {nombre} → error' + ('' if tiene(e, texto) else f' · {e[:2]}'))
 finally:
     shutil.rmtree(t, ignore_errors=True)
+
+# ---------------------------------------------------------------- 10b. huellas individuales almacenadas (auditoría O1)
+# Se altera solo una huella de campo guardada; la huella global, el núcleo y el contenido de PAU_DATA no cambian.
+PID = 'neumatica:3.1'
+def campo_alterado(k, valor='0' * 64):
+    c = copy.deepcopy(CONG); c['problemas'][PID]['campos'][k] = valor; return c
+for k in V.CAMPOS:
+    c = campo_alterado(k)
+    intacto = V.nucleo(c) == V.nucleo(CONG) and c['problemas'][PID]['huella'] == CONG['problemas'][PID]['huella']
+    e, _ = val(cong=c)
+    ok(intacto and tiene(e, f'{PID}.campos: las huellas individuales de {k} no coinciden con el contenido de PAU_DATA')
+       and tiene(e, f'{PID}.campos: no corresponden a la huella vigente') and not tiene(e, 'error interno'),
+       f'O1: huella individual «{k}» alterada (huella global y núcleo intactos) → error')
+c = campo_alterado('sol', CONG['problemas'][PID]['campos']['enun'])
+e, _ = val(cong=c)
+ok(tiene(e, f'{PID}.campos: las huellas individuales de sol no coinciden'), 'O1: huella individual sustituida por otra huella válida del mismo problema → error')
+for nombre, mut, texto in [
+        ('sin una huella de campo', lambda c: c['problemas'][PID]['campos'].pop('k'), f'{PID}.campos: tiene que tener exactamente las huellas de'),
+        ('con una huella de campo de más', lambda c: c['problemas'][PID]['campos'].__setitem__('extra', '0' * 64), f'{PID}.campos: tiene que tener exactamente las huellas de'),
+        ('campos que no es un objeto', lambda c: c['problemas'][PID].__setitem__('campos', ['0' * 64]), f'{PID}.campos: tiene que tener exactamente')]:
+    e, _ = val(cong=con(mut))
+    ok(tiene(e, texto) and not tiene(e, 'error interno'), f'O1: {nombre} → error controlado')
+
+# ---------------------------------------------------------------- 10c. registro de correcciones D-14 (auditoría O2)
+CPID = 'maquinas-termicas:4.1'
+DATA_C = dat(lambda d: PB(d, CPID).__setitem__('res', PB(d, CPID)['res'] + ' (corregido)'))
+HN, CN = V.huella_problema(V.problemas(DATA_C)[CPID])
+def corregida(*extra, **cambios):
+    """Congelación con una corrección válida de CPID (contenido de DATA_C); cambios sustituye campos del registro."""
+    c = copy.deepcopy(CONG); ent = c['problemas'][CPID]
+    reg = {'problema': CPID, 'fecha': '2026-12-03', 'huellaAnterior': ent['huella'], 'huellaNueva': HN, 'campos': ['res'],
+           'motivo': 'Errata en los resultados', 'autorizacion': 'Prueba automática (test_convocatorias)'}
+    reg.update(cambios); c['correcciones'].append(reg); c['correcciones'] += list(extra)
+    ent['huella'], ent['campos'] = HN, CN
+    return c
+e, a = val(data=DATA_C, cong=corregida())
+ok(e == [] and a == [] and V.nucleo(corregida()) == V.nucleo(CONG), 'O2: una corrección bien formada es válida y no cambia el núcleo')
+for nombre, cambios, texto in [
+        ('fecha imposible 2026-02-30', {'fecha': '2026-02-30'}, 'no es una fecha real con el formato AAAA-MM-DD'),
+        ('fecha con mes 13', {'fecha': '2026-13-01'}, 'no es una fecha real'),
+        ('fecha 2026-1-5', {'fecha': '2026-1-5'}, 'no es una fecha real'),
+        ('fecha 03/12/2026', {'fecha': '03/12/2026'}, 'no es una fecha real'),
+        ('fecha con hora', {'fecha': '2026-12-03T10:00'}, 'no es una fecha real'),
+        ('fecha numérica', {'fecha': 20261203}, 'no es una fecha real'),
+        ('campos vacíos', {'campos': []}, 'faltan campos'),
+        ('campos repetidos', {'campos': ['res', 'res']}, 'campos repetidos: res'),
+        ('campo no admitido', {'campos': ['resultado']}, 'campos no admitidos: resultado'),
+        ('campos como texto', {'campos': 'res'}, 'campos tiene que ser una lista no vacía'),
+        ('campos con un número', {'campos': ['res', 3]}, 'campos tiene que ser una lista no vacía'),
+        ('huella anterior corta', {'huellaAnterior': 'abc'}, '.huellaAnterior: «abc» no es una SHA-256'),
+        ('huella anterior en mayúsculas', {'huellaAnterior': CONG['problemas'][CPID]['huella'].upper()}, '.huellaAnterior: «'),
+        ('huella nueva no hexadecimal', {'huellaNueva': 'g' * 64}, '.huellaNueva: «' + 'g' * 64 + '» no es una SHA-256'),
+        ('huella nueva de 63 caracteres', {'huellaNueva': HN[:63]}, '.huellaNueva: «'),
+        ('huella nueva = anterior', {'huellaNueva': CONG['problemas'][CPID]['huella']}, 'la huella anterior y la nueva son iguales'),
+        ('motivo en blanco', {'motivo': '   '}, '.motivo: tiene que ser un texto no vacío'),
+        ('autorización numérica', {'autorizacion': 123}, '.autorizacion: tiene que ser un texto no vacío')]:
+    e, _ = val(data=DATA_C, cong=corregida(**cambios))
+    ok(tiene(e, texto) and not tiene(e, 'error interno'), f'O2: {nombre} → error' + ('' if tiene(e, texto) else f' · {e[:2]}'))
+otra = {'problema': CPID, 'fecha': '2026-12-04', 'huellaAnterior': '1' * 64, 'huellaNueva': '2' * 64, 'campos': ['res'],
+        'motivo': 'x', 'autorizacion': 'y'}
+e, _ = val(data=DATA_C, cong=corregida(otra))
+ok(tiene(e, 'no parte de la huella anterior; cadena rota') and tiene(e, 'cambio sin registrar'),
+   'O2: una segunda corrección que no parte de la anterior → cadena rota, y la cadena ya no termina en la huella vigente')
+e, _ = val(data=DATA_C, cong=corregida(dict(otra, huellaAnterior=HN)))
+ok(tiene(e, 'la huella vigente no es la de la última corrección registrada') and not tiene(e, 'cadena rota'),
+   'O2: una cadena coherente que no termina exactamente en la huella vigente → error')
 
 # ---------------------------------------------------------------- 11. convocatoria provisional nueva
 t = copia()
