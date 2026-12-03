@@ -16,28 +16,7 @@ const KEY=C.subject+'.pau.';
 const store={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(_){return d}},
  set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(KEY+k)}catch(_){}}};
 
-/* ---------- problemas y huecos del examen ---------- */
-const P={};Object.values(D.labs).forEach(l=>l.groups.forEach(g=>g.p.forEach(p=>{P[l.id+':'+p.id]=Object.assign({lab:l.id},p)})));
-const expand=(lab,refs)=>{const out=[];refs.forEach(r=>{const L=D.labs[lab];const g=L.groups.find(x=>x.k===r);
- if(g)g.p.forEach(p=>out.push(lab+':'+p.id));else if(P[lab+':'+r])out.push(lab+':'+r);else console.warn('PAU: no existe',lab,r)});
- return out.filter((x,i)=>out.indexOf(x)===i)};
-const EX=C.exercises.map(e=>Object.assign({},e,{lab:D.labs[e.lab],opts:e.comp?[{k:'',pool:expand(e.lab,e.comp)}]:[{k:'a',pool:expand(e.lab,e.a)},{k:'b',pool:expand(e.lab,e.b)}]}));
-const SLOTS=[];EX.forEach((e,i)=>e.opts.forEach(o=>SLOTS.push({ex:i,k:o.k,pool:o.pool})));
-const MAX=EX.reduce((a,e)=>a+e.pts,0);
-
-/* ---------- código del examen ---------- */
-const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const check=idx=>AB[idx.reduce((a,v,i)=>a+(v+1)*(i+3),7)%32];
-function encode(idx){const s=idx.map(v=>AB[v]).join('')+check(idx);return s.replace(/(.{4})(?=.)/g,'$1-')}
-function decode(code){const s=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(s.length!==SLOTS.length+1)return null;const idx=[...s.slice(0,-1)].map(ch=>AB.indexOf(ch));
- if(idx.some((v,i)=>v<0||v>=SLOTS[i].pool.length))return null;return check(idx)===s.slice(-1)?idx:null}
-const rnd=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(_){return Math.random()}};
-function draw(avoid){const idx=SLOTS.map(s=>{const free=s.pool.map((_,i)=>i).filter(i=>!(avoid&&avoid.has(s.pool[i])));const L=free.length?free:s.pool.map((_,i)=>i);return L[Math.floor(rnd()*L.length)]});return idx}
-const exam=idx=>EX.map((e,i)=>({e,opts:e.opts.map(o=>{const si=SLOTS.findIndex(s=>s.ex===i&&s.k===o.k);return {k:o.k,p:P[SLOTS[si].pool[idx[si]]]}})}));
-
-/* ---------- penalización por unidades (global en el examen) ---------- */
-const penalty=n=>{for(const [lim,v] of C.units)if(lim==null||n<=lim)return v;return 0};
+/* ---------- examen: lo genera PAU_CONV.makeExam (pau_conv.js) y la pantalla lo recibe en mount(X) ---------- */
 const unitsText=C.unitsText;
 
 /* ---------- piezas de HTML ---------- */
@@ -45,6 +24,12 @@ const optName=k=>k?'Opción '+k:'Ejercicio competencial';
 function enunHtml(p){return `<div class="pau-enun">${p.enun}</div>`}
 function exHead(x,n){const e=x.e;return `<div class="pau-exh"><h3>Ejercicio ${n} · ${esc(e.name)}</h3><span class="pts">${pts(e.pts)}</span></div>`}
 const labLink=(lab,txt)=>C.labBase?`<a class="btn" href="${C.labBase}${lab}/#pau">${txt}</a>`:'';
+
+/* =====================================================================
+   PANTALLA: todo lo que sigue recibe el examen X explícitamente (sin globales del examen)
+   ===================================================================== */
+function mount(X){
+const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,expand}=X,rnd=X.rng;
 
 /* =====================================================================
    SIMULACRO DEL ALUMNADO
@@ -266,6 +251,9 @@ function xBind(){const app=$('extraApp');if(!app)return;
 /* la barra del reloj se pega justo debajo de las pestañas cuando estas también son fijas (estilo Cristal) */
 function stickTop(){const n=document.querySelector('nav#tabs');const st=n&&getComputedStyle(n).position==='sticky';document.documentElement.style.setProperty('--pau-top',st?(n.offsetHeight+(parseFloat(getComputedStyle(n).top)||0)+8)+'px':'0px')}
 addEventListener('resize',stickTop);document.addEventListener('platskin',()=>setTimeout(stickTop,50));stickTop();
-window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX,XL,xStart,get XS(){return XS}};
+/* adaptador de compatibilidad: window.__pau conserva su API (pruebas y depuración) y añade el examen como «examen» */
+window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX,XL,xStart,get XS(){return XS},examen:X};
 renderSim();renderProf();renderCrit();xBind();renderExtra();
+}
+mount(PAU_CONV.makeExam(C,D));
 })();
