@@ -355,6 +355,7 @@ def reglas_v2(P, data, err, avi, pre):
     bloques=P.get('bloques')
     if not isinstance(bloques,dict) or not bloques:
         err.append(f'{pre}.bloques: falta un objeto no vacío'); bloques={}
+    pool_ids={}
     for bid,b in bloques.items():
         d=f'{pre}.bloques.{bid}'
         if bid not in {str(i) for i in range(1,9)}:
@@ -386,6 +387,7 @@ def reglas_v2(P, data, err, avi, pre):
         for x in excl:
             if x not in all_ids:
                 err.append(f'{d}.excluir: «{x}» no pertenece al pool del bloque')
+        pool_ids[bid]=set(all_ids)-set(excl)
     comp=P.get('competenciales',{})
     if not isinstance(comp,dict):
         err.append(f'{pre}.competenciales: tiene que ser un objeto'); comp={}
@@ -425,8 +427,31 @@ def reglas_v2(P, data, err, avi, pre):
         for j,bid in enumerate(bs):
             if str(bid) not in bloques:
                 err.append(f'{d}.bloques[{j}]: bloque «{bid}» no definido')
-            elif not isinstance(bloques[str(bid)].get('pool'),dict) or not bloques[str(bid)]['pool']:
+            elif not isinstance(bloques[str(bid)],dict) or not isinstance(bloques[str(bid)].get('pool'),dict) or not bloques[str(bid)]['pool']:
                 err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no tiene pool')
+            elif isinstance(T[j],dict) and T[j].get('competencial') is True and not any(pid in comp for pid in pool_ids.get(str(bid),set())):
+                err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no contiene problemas marcados como competenciales')
+    X=P.get('extra')
+    if X is not None:
+        if not isinstance(X,dict):
+            err.append(f'{pre}.extra: no es un objeto')
+        else:
+            for k in sorted(set(X)-CLAVES_EXTRA):
+                avi.append(f'{pre}.extra.{k}: clave desconocida en el esquema v2 (no se usa)')
+            if not isinstance(X.get('name'),str) or not X['name'].strip():
+                err.append(f'{pre}.extra.name: falta o no es un texto')
+            XL=X.get('labs')
+            if not isinstance(XL,list) or not XL:
+                err.append(f'{pre}.extra.labs: falta o está vacío'); XL=[]
+            for j,l in enumerate(XL,1):
+                d=f'{pre}.extra.labs[{j}]'
+                if not isinstance(l,dict):
+                    err.append(f'{d}: no es un objeto'); continue
+                if l.get('lab') not in data.get('labs',{}):
+                    err.append(f'{d}.lab: laboratorio desconocido'); continue
+                groups={g['k'] for g in data['labs'][l['lab']]['groups']}
+                if not isinstance(l.get('groups'),list) or not l['groups'] or any(g not in groups for g in l.get('groups',[])):
+                    err.append(f'{d}.groups: grupos inexistentes o lista vacía')
     if P.get('asignacion') is not None and not isinstance(P.get('asignacion'),dict):
         err.append(f'{pre}.asignacion: tiene que ser objeto o null')
     if 'fuente' in P and not isinstance(P['fuente'],dict):
