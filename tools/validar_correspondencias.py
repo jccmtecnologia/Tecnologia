@@ -61,8 +61,11 @@ def validate(data,curriculum,assignment,labs):
         for c in missing:
             if not isinstance(c,dict) or not c.get("componente") or c.get("motivo") not in MOTIVES: errors.append("Componente noTrabaja sin motivo válido: "+str(ident))
         ev=x.get("evidenciaPotencial")
-        if not isinstance(ev,list) or any(v not in EVIDENCE for v in ev): errors.append("evidenciaPotencial inválida: "+str(ident)); ev=[]
-        if "autoevaluacion" in ev: errors.append("autoevaluacion debe ir fuera de evidenciaPotencial: "+str(ident))
+        if isinstance(ev,list) and "autoevaluacion" in ev:
+            errors.append("autoevaluacion debe ir fuera de evidenciaPotencial: "+str(ident))
+        if not isinstance(ev,list) or any(v not in EVIDENCE for v in ev):
+            errors.append("evidenciaPotencial inválida: "+str(ident))
+            ev=[]
         if not isinstance(x.get("autoevaluacion"),bool): errors.append("autoevaluacion debe ser booleano: "+str(ident))
         if x.get("alcance") not in {"parcial","amplia"}: errors.append("alcance debe ser parcial o amplia: "+str(ident))
         elif x.get("alcance")!=expected_coverage(x): errors.append("Cobertura declarada distinta de la deducida: "+str(ident))
