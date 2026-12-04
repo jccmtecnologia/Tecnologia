@@ -228,8 +228,9 @@ function makeExamV2(conv,data,opts){
     const slotIndex=SLOTS.findIndex(s=>s.ex===i&&s.k===o.k),p=P[SLOTS[slotIndex].pool[indices[slotIndex]]];
     return Object.freeze({k:o.k,p});
   }))})));
+  const penalty=n=>{for(const [lim,v] of (conv.units||[]))if(lim==null||n<=lim)return v;return 0};
   return Object.freeze({id:conv.id||null,esquema:2,scenarioIndex,scenario:deepFreeze(clone(scenario)),bloques:Object.freeze(resolvedBlocks),
-    conf:deepFreeze(clone(conv)),EX,SLOTS,P,MAX,encode,decode,draw,exam,rng:rnd,penalty:()=>0});
+    conf:deepFreeze(clone(conv)),EX,SLOTS,P,MAX,encode,decode,draw,exam,rng:rnd,penalty});
 }
 function detect(code){
   const n=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').length;
