@@ -21,7 +21,16 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 
 ## 2. Inventario [Observado]
 
-Duración y comprobaciones: run [47408399724](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47408399724) (push a `main`, `aae5b6a`; `build` y `deploy` correctos), medidas como intervalo entre los marcadores `=== prueba` del registro. Son aproximadas: la salida de cada prueba llega al registro al terminar. Paso «Generar y probar»: **26 min 53 s**; trabajo `build` completo: 27 min 37 s; 1104 `✔` y 0 `✘`. Como contraste, el run [47399232882](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47399232882) (`8dd9eca`, mismo contenido de pruebas) tardó 31 min 26 s en el mismo paso: la variación entre runs es de un 15–20 %.
+Duración y comprobaciones: los tiempos de CI se toman del paso «Generar y probar» de cada run; son aproximados porque la salida de cada prueba llega al registro al terminar. Referencias observadas:
+
+| Run | Commit / contexto | Paso de pruebas | Trabajo `build` | Resultado |
+|---|---|---:|---:|---|
+| [47399232882](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47399232882) | `8dd9eca`, mismo contenido de pruebas | 31 min 26 s | — | — |
+| [47408399724](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47408399724) | `main`, `aae5b6a` | **26 min 53 s** | 27 min 37 s | 1104 `✔`, 0 `✘`; build y deploy correctos |
+| [47419123737](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47419123737) | Rama documental, `e405b69` | **36 min 22 s** | ≈37 min | 1104 `✔`, 0 `✘`; build correcto |
+| [47427596236](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47427596236) | Rama documental, `e786582` | **49 min 15 s** | 49 min 52 s | 1104 `✔`, 0 `✘`; build correcto |
+
+La muestra ya no respalda la estimación anterior de variación del 15–20 %. Entre los dos runs más recientes el paso de pruebas pasó de 36 min 22 s a 49 min 15 s; el máximo observado (49 min 15 s) es aproximadamente un **83 %** superior al mínimo de esta tabla (26 min 53 s). Son ejecuciones en momentos y contextos distintos: esta diferencia describe la variación observada, no demuestra por sí sola que el runner sea la única causa. En el run `47427596236` se informó de una ralentización general de las pruebas con navegador (aprox. ×1,7–2,1 respecto al run de `main`), sin una prueba bloqueada. Mantener los tiempos individuales de la tabla de pruebas como referencia del run `47408399724`, no como garantías de duración.
 
 Leyenda de nivel: N1 específica · N2 regresión de módulo · N3 integración/contratos · N4 global (ver CI_POLICY §2).  
 Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright + Chrome) · **Nd** = node · **P** = `pdfinfo` · **G** = historia git con `main` · **T** = temporales propios (`tempfile`) · **R** = recompila en una copia temporal del repositorio.
