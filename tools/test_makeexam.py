@@ -45,7 +45,7 @@ ok('mount(PAU_CONV.makeExam(Object.assign({},C,{id:CO.id,congelacion:CO.congelac
 ok('expand' not in src and 'PAU_CONVS' in src,
    'pau.js: ya no expande grupos (los pools de los huecos y de «Fuera del modelo» vienen del examen)')
 bp = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
-ok("core('pau_auto.js') + core('pau_conv.js') + core('pau.js')" in bp, 'build.py: pau_conv.js va antes de pau.js en el simulacro')
+ok("core('pau_auto.js') + core('pau_conv.js') + core('pau_store.js') + core('pau.js')" in bp, 'build.py: pau_conv.js va antes de pau.js en el simulacro')
 ok("';\\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir))" in bp, 'build.py: inyecta window.PAU_CONVS después de PAU_DATA')
 
 SOR = json.load(open(os.path.join(FX, 'sorteos.json'), encoding='utf-8'))
