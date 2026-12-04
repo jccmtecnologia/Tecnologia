@@ -15,9 +15,6 @@ const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:0});
 const pts=n=>fmt(n,2)+(Math.abs(n-1)<1e-9?' punto':' puntos');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const KEY=C.subject+'.pau.';
-const store={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(_){return d}},
- set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(KEY+k)}catch(_){}}};
 
 /* ---------- examen: lo genera PAU_CONV.makeExam (pau_conv.js) y la pantalla lo recibe en mount(X) ---------- */
 const unitsText=C.unitsText;
@@ -33,6 +30,8 @@ const labLink=(lab,txt)=>C.labBase?`<a class="btn" href="${C.labBase}${lab}/#pau
    ===================================================================== */
 function mount(X){
 const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL}=X,rnd=X.rng;
+const store=window.PAU_STORE.forConv(C.subject,X.id);
+const prefs=window.PAU_STORE.shared(C.subject);
 
 /* =====================================================================
    SIMULACRO DEL ALUMNADO
@@ -42,7 +41,7 @@ const save=()=>store.set('cur',S);
 const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,300)};
 const AU=window.PAU_AUTO;
 const MODE_TXT={auto:'En pantalla',paper:'En papel'};
-let mode=store.get('mode','auto');if(!AU)mode='paper';
+let mode=prefs.get('mode','auto');if(!AU)mode='paper';
 function startExam(idx){S={code:encode(idx),idx,t0:Date.now(),ch:EX.map(e=>e.comp?'':'a'),phase:'run',marks:EX.map(()=>({})),units:0,mode:AU?mode:'paper',ans:{}};save();renderSim();scrollTo({top:0,behavior:'smooth'})}
 const isAuto=()=>S&&S.mode==='auto'&&AU;
 /* enunciado de la opción elegida y, en pantalla, sus campos de respuesta */
@@ -126,7 +125,7 @@ document.addEventListener('click',e=>{
 /* respuestas en pantalla y modo elegido en la portada */
 document.addEventListener('input',e=>{const t=e.target,app=$('simApp');if(!S||!app||!app.contains(t)||!t.dataset||t.dataset.a==null||t.type==='checkbox')return;S.ans[t.dataset.a]=t.value;saveSoon()});
 document.addEventListener('change',e=>{const t=e.target,app=$('simApp');if(!app||!app.contains(t))return;
- if(t.name==='pauMode'){mode=t.value;store.set('mode',mode);return}
+ if(t.name==='pauMode'){mode=t.value;prefs.set('mode',mode);return}
  if(!S||!t.dataset||t.dataset.a==null)return;const k=t.dataset.a;
  if(t.type==='checkbox'){const a=(S.ans[k]||[]).filter(v=>v!==+t.value);if(t.checked)a.push(+t.value);S.ans[k]=a}else S.ans[k]=t.value;saveSoon()});
 document.addEventListener('submit',e=>{if(e.target.id!=='pauCodeF')return;e.preventDefault();const idx=decode($('pauCode').value);
@@ -246,7 +245,7 @@ function xBind(){const app=$('extraApp');if(!app)return;
   if(t.closest('#xSaveB')){const h=store.get('xhist',[]);h.push({d:new Date().toISOString(),p:XS.p,lab:XS.lab,m:XS.mode==='auto'?'a':'p',n:Math.round(xScore().t*1000)/1000});store.set('xhist',h.slice(-40));XS=null;store.del('xcur');return renderExtra()}
   if(t.closest('#xOther')){if(!xScore().done&&!confirm('¿Pasar a otro ejercicio sin guardar la nota?'))return;XS=null;store.del('xcur');return renderExtra()}});
  app.addEventListener('input',e=>{const t=e.target;if(!XS||!t.dataset||t.dataset.a==null||t.type==='checkbox')return;XS.ans[t.dataset.a]=t.value;xSave()});
- app.addEventListener('change',e=>{const t=e.target;if(t.name==='pauModeX'){mode=t.value;store.set('mode',mode);return}
+ app.addEventListener('change',e=>{const t=e.target;if(t.name==='pauModeX'){mode=t.value;prefs.set('mode',mode);return}
   if(!XS||!t.dataset||t.dataset.a==null)return;const k=t.dataset.a;
   if(t.type==='checkbox'){const a=(XS.ans[k]||[]).filter(v=>v!==+t.value);if(t.checked)a.push(+t.value);XS.ans[k]=a}else XS.ans[k]=t.value;xSave()})}
 
