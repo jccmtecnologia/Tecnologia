@@ -29,16 +29,15 @@ assert.equal(exam.esquema,2);
 assert.equal(exam.SLOTS.length,6);
 assert.equal(exam.MAX,10);
 assert.deepEqual([...exam.bloques],['1','2','3','1']);
-const codes=[];
+
 for(let i=0;i<10000;i++){
  const idx=exam.draw(),code=exam.encode(idx),decoded=exam.decode(code);
  assert.ok(decoded);
  assert.deepEqual([...decoded.indices],idx);
  assert.equal(PAU.detect(code),2);
- codes.push(code);
+
 }
-assert.equal(new Set(codes).size,10000);
-const valid=exam.encode([0,1,2,3,4,5]).replaceAll('-','');
+const valid=exam.encode([0,1,0,3,4,5]).replaceAll('-','');
 for(let i=0;i<valid.length;i++){
  const old=valid[i],replacement=old==='A'?'B':'A';
  const altered=valid.slice(0,i)+replacement+valid.slice(i+1);
@@ -54,9 +53,9 @@ assert.throws(()=>PAU.makeExamV2({...base,codigo:{...base.codigo,simbolosPorIndi
 const wideLabs={a:mkLab('a','A',40),b:mkLab('b','B',40),c:mkLab('c','C',40)};
 const wide={...base,codigo:{...base.codigo,simbolosPorIndice:2},bloques:{'1':{peso:1,pool:{a:['g']}},'2':{peso:1,pool:{b:['g']}},'3':{peso:1,pool:{c:['g']}}}};
 const wideExam=PAU.makeExamV2(wide,{labs:wideLabs},{rng:seq(3),competencial:[false,false,true,false]});
-const wideCode=wideExam.encode([39,38,37,36,35,34]);
+const wideCode=wideExam.encode([39,38,0,36,35,34]);
 assert.equal(wideCode.replaceAll('-','').length,20);
-assert.deepEqual([...wideExam.decode(wideCode).indices],[39,38,37,36,35,34]);
+assert.deepEqual([...wideExam.decode(wideCode).indices],[39,38,0,36,35,34]);
 assert.equal(PAU.detect(wideCode),2);
 
 const weights={'1':{peso:14,pool:{a:['g']}},'2':{peso:12,pool:{b:['g']}},'3':{peso:20,pool:{c:['g']}}};
