@@ -9,7 +9,7 @@ with open(os.path.join(ROOT,'tools/fixtures/conv_v2_valid.json'),encoding='utf-8
     base=json.load(f)
 
 def lab(name):
-    return {'groups':[{'k':'g1','p':[{'id':str(i),'t':name+str(i)} for i in range(1,21)]},
+    return {'groups':[{'k':'g','p':[{'id':str(i),'t':name+str(i)} for i in range(1,21)]},
                       {'k':'g2','p':[{'id':str(i+20),'t':name+str(i+20)} for i in range(1,21)]}]}
 data={'labs':{'a':lab('A'),'b':lab('B'),'c':lab('C')}}
 def check(cfg):
@@ -43,7 +43,7 @@ add(lambda x:x['bloques']['1'].update(peso=0))
 add(lambda x:x['bloques']['1'].update(pool={}))
 add(lambda x:x['bloques']['1'].update(pool={'missing':['g1']}))
 add(lambda x:x['bloques']['1'].update(pool={'a':['no-existe']}))
-add(lambda x:x['bloques']['1'].update(pool={'a':['g1','g2']}))
+add(lambda x:x['bloques']['1'].update(pool={'a':['g','g2']}))
 add(lambda x:x['bloques']['1'].update(excluir=['a:999']))
 add(lambda x:x['competenciales'].update({'z:999':{'ce':['CE1'],'contexto':'x','apartadoCritico':'c'}}))
 add(lambda x:x['competenciales'].update({'c:1':{}}))
