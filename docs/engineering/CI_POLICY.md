@@ -117,12 +117,16 @@ Cada comprobación se informa con uno de estos estados:
 - **Validación CI:** identificador del run, SHA, conclusión del trabajo y, si se citan cifras, de qué registro salen.
 - Una validación local no se presenta como validación CI, ni al revés.
 
-### 7.3 Cuándo es obligatoria la suite global (N4)
+### 7.3 Validación exigible antes de fusionar y cuándo es obligatoria la suite global (N4)
 
-1. Antes de publicar: todo push a `main` (es lo que ya hace `pages.yml`).
-2. Antes de pedir la autorización de fusión de una PR que toque código, datos, build, pruebas o CI: el último SHA de la rama debe tener la suite global en verde.
-3. Cuando el mapa de activación no sepa clasificar un archivo modificado (regla de seguridad: ante la duda, global).
-4. Cuando el cambio toque el build, el núcleo, `asignatura.json`, la propia infraestructura de pruebas o el workflow.
+Antes de pedir la autorización de fusión, el último SHA de la rama debe tener en verde la validación que corresponda al **riesgo y a las dependencias** del cambio, según el análisis de impacto y la matriz de activación del inventario. Cuando N1–N3 sean suficientes, basta con ellos, siempre que la selección esté **justificada** (archivos modificados, reglas aplicadas y pruebas que quedan fuera, con su motivo). La suite global no es un requisito automático para toda PR de código.
+
+La suite global (N4) es obligatoria solo en estos casos:
+
+1. Antes de publicar en producción: todo push a `main` (es lo que ya hace `pages.yml`).
+2. Cambios no clasificables: el mapa de activación no sabe clasificar algún archivo modificado (regla de seguridad: ante la duda, global).
+3. Cambios de arquitectura, build o infraestructura global: el build, el núcleo, `asignatura.json`, la infraestructura de pruebas o el workflow.
+4. Cuando el análisis de impacto del cambio lo requiera.
 
 ### 7.4 Cambios solo documentales
 
@@ -130,7 +134,14 @@ Un cambio limitado a `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md` o `L
 
 ### 7.5 Pruebas nuevas
 
-Toda prueba nueva debe: registrarse en `tools/test_all.sh` (global), declararse en el inventario con su módulo, nivel y archivos que la activan, usar un puerto propio no repetido y escribir sus artefactos con un prefijo propio en `shots/`.
+Toda prueba nueva debe registrarse en el mecanismo global correspondiente (hoy, `tools/test_all.sh`) y declararse en el inventario con su módulo, nivel y archivos que la activan.
+
+Además, solo cuando le sean aplicables:
+
+- si levanta un servidor, usar un puerto propio no repetido;
+- si genera capturas u otros artefactos en `shots/`, escribirlos con un prefijo o en un espacio propio.
+
+Estos dos requisitos no se exigen a las pruebas que no levantan servidores ni escriben en `shots/`.
 
 ## 8. Mantenimiento
 

@@ -126,7 +126,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 
 Notas:
 
-- En `main` y antes de solicitar la fusión de una PR que no sea solo documental, se ejecuta siempre la suite global (CI_POLICY §7.3).
+- En `main` se ejecuta siempre la suite global. Antes de solicitar la fusión de una PR se exige la validación que corresponda a su riesgo y dependencias, y la suite global solo en los casos de CI_POLICY §7.3.
 - La matriz debe revisarse cuando se fusionen PR-06 y PR-07 (añaden `src/core/js/pau_store.js` y pruebas node).
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere una decisión aparte y pruebas de que el afinado no pierde fallos (ver «modo sombra» en CI-OPT-01).
 

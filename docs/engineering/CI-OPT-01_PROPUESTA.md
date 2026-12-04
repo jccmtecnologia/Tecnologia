@@ -56,7 +56,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 - Ramas solo documentales (regla A19): el trabajo de pruebas termina con `NO APLICA` explícito, sin navegador.
 - Ejecución global siempre que:
   1. el push sea a `main` (publicación: **sin cambios** respecto a hoy);
-  2. se lance `workflow_dispatch` con una entrada `global: true` (para obtener la evidencia global antes de pedir la fusión, CI_POLICY §7.3);
+  2. se lance `workflow_dispatch` con una entrada `global: true` (para obtener la evidencia global cuando CI_POLICY §7.3 la exija o se quiera disponer de ella);
   3. el selector lo decida (A1, A2, A20 o duda).
 - No se usa `paths-ignore` a nivel de workflow en `main` (R12): en `main` siempre corre la suite global. Propuesta adicional: `cancel-in-progress` solo para ramas distintas de `main` (p. ej. `cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`).
 
