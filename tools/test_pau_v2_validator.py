@@ -71,6 +71,12 @@ pending['competenciales']['a:1']={'ce':['CE1'],'contexto':'caso real','apartadoC
 err,_=check(pending)
 assert not err,err
 
+# Un escenario no autorizado es válido en configuración, pero no se puede generar desde makeExamV2.
+unauthorized=copy.deepcopy(base)
+unauthorized['escenarios'][0]['autorizado']=False
+err,_=check(unauthorized)
+assert not err,err
+
 # Dos símbolos permiten pools de 40; el mismo pool no cabe con un símbolo.
 wide=copy.deepcopy(base)
 wide['codigo']['simbolosPorIndice']=2
@@ -78,4 +84,4 @@ wide['bloques']['1']['pool']['a']=['g1','g2']
 err,_=check(wide)
 assert not err,err
 
-print(f'✔ validar_pau v2: 3 configuraciones válidas y {len(mutations)} defectuosas rechazadas')
+print(f'✔ validar_pau v2: 4 configuraciones válidas y {len(mutations)} defectuosas rechazadas')
