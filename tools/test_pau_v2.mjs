@@ -39,13 +39,45 @@ for(let i=0;i<10000;i++){
  assert.equal(PAU.detect(code,base),2);
 
 }
-const valid=exam.encode([0,1,0,3,4,5]).replaceAll('-','');
+// Huecos reales del fixture: 1a, 1b (bloque 1), 2a, 2b (bloque 2), 3 (bloque 3, único y competencial) y 4 (bloque 1).
+// El hueco 3 solo admite los problemas marcados en competenciales: el fixture marca c:1, así que su pool tiene 1 elemento
+// y su único índice válido es 0.
+assert.deepEqual([...exam.SLOTS].map(s=>s.ex+s.k),['0a','0b','1a','1b','2','3']);
+assert.deepEqual([...exam.SLOTS].map(s=>s.pool.length),[20,20,20,20,1,20]);
+assert.deepEqual([...exam.SLOTS[4].pool],['c:1']);
+assert.equal(exam.EX[2].competencial,true);
+// encode rechaza cualquier índice fuera de su pool (también el 1 del hueco competencial) y vectores mal formados
+assert.throws(()=>exam.encode([0,1,0,3,1,5]),/índice fuera del pool 4/);
+assert.throws(()=>exam.encode([0,1,0,3,4,5]),/índice fuera del pool 4/);
+assert.throws(()=>exam.encode([20,1,0,3,0,5]),/índice fuera del pool 0/);
+assert.throws(()=>exam.encode([0,1,0,3,0,20]),/índice fuera del pool 5/);
+assert.throws(()=>exam.encode([0,-1,0,3,0,5]),/índice fuera del pool 1/);
+assert.throws(()=>exam.encode([0,1,0.5,3,0,5]),/índice fuera del pool 2/);
+assert.throws(()=>exam.encode([0,1,0,3,0]),/índices v2 incorrectos/);
+// código válido: cada índice dentro de su pool y problemas distintos (a:1, a:2, b:1, b:4, c:1, a:6)
+const IDX=[0,1,0,3,0,5];
+IDX.forEach((v,i)=>assert.ok(Number.isInteger(v)&&v>=0&&v<exam.SLOTS[i].pool.length,'índice '+i+' dentro del pool'));
+assert.equal(new Set(IDX.map((v,i)=>exam.SLOTS[i].pool[v])).size,IDX.length);
+const valid=exam.encode(IDX).replaceAll('-','');
+assert.equal(valid.length,14);
+assert.deepEqual([...exam.decode(valid).indices],IDX);
+assert.equal(PAU.detect(valid,base),2);
 for(let i=0;i<valid.length;i++){
  const old=valid[i],replacement=old==='A'?'B':'A';
  const altered=valid.slice(0,i)+replacement+valid.slice(i+1);
  assert.equal(exam.decode(altered),null,'símbolo alterado en posición '+i);
 }
-for(let n=1;n<=20;n++)if(n!==14&&n!==20)assert.equal(PAU.detect('A'.repeat(n)),null);
+// decode rechaza un índice fuera del pool aunque el checksum sea correcto (posición 7+4 = índice del hueco 3)
+const fuera=valid.slice(0,11)+'B'+valid.slice(12,-1);
+const conChecksum=PAU.AB.split('').map(c=>fuera+c).filter(c=>c!==valid);
+assert.equal(conChecksum.length,32);
+assert.ok(conChecksum.every(c=>exam.decode(c)===null),'índice 1 en el hueco competencial: decode null con cualquier checksum');
+// detect clasifica por longitud: 8 símbolos → v1 (decode comprueba el resto); 14 y 20 → v2 solo con una convocatoria
+// v2 de esa etiqueta; cualquier otra longitud → null
+for(let n=1;n<=20;n++)if(n!==8&&n!==14&&n!==20)assert.equal(PAU.detect('A'.repeat(n)),null,'longitud '+n);
+assert.equal(PAU.detect('A'.repeat(8)),1);
+assert.equal(PAU.detect('A'.repeat(14)),null);
+assert.equal(PAU.detect('A'.repeat(20)),null);
 assert.equal(PAU.detect('ABCDEFGH'),1);
 assert.equal(PAU.detect('ABCDEFGH123456'),null);
 assert.equal(exam.decode('ABCDEFGH'),null);
@@ -57,10 +89,22 @@ assert.throws(()=>PAU.makeExamV2({...base,codigo:{...base.codigo,simbolosPorIndi
 const wideLabs={a:mkLab('a','A',40),b:mkLab('b','B',40),c:mkLab('c','C',40)};
 const wide={...base,codigo:{...base.codigo,simbolosPorIndice:2},bloques:{'1':{peso:1,pool:{a:['g']}},'2':{peso:1,pool:{b:['g']}},'3':{peso:1,pool:{c:['g']}}}};
 const wideExam=PAU.makeExamV2(wide,{labs:wideLabs},{rng:seq(3)});
-const wideCode=wideExam.encode([39,38,0,36,35,34]);
+assert.deepEqual([...wideExam.SLOTS].map(s=>s.pool.length),[40,40,40,40,1,40]);
+// índices dobles (≥ 32, dos símbolos) en los cinco huecos no competenciales; el competencial solo admite 0
+const WIDX=[39,38,37,36,0,34];
+WIDX.forEach((v,i)=>assert.ok(Number.isInteger(v)&&v>=0&&v<wideExam.SLOTS[i].pool.length,'índice ancho '+i+' dentro del pool'));
+assert.equal(new Set(WIDX.map((v,i)=>wideExam.SLOTS[i].pool[v])).size,WIDX.length);
+const wideCode=wideExam.encode(WIDX);
 assert.equal(wideCode.replaceAll('-','').length,20);
-assert.deepEqual([...wideExam.decode(wideCode).indices],[39,38,0,36,35,34]);
+assert.deepEqual([...wideExam.decode(wideCode).indices],WIDX);
 assert.equal(PAU.detect(wideCode,wide),2);
+assert.throws(()=>wideExam.encode([39,38,37,36,35,34]),/índice fuera del pool 4/);
+assert.throws(()=>wideExam.encode([40,38,37,36,0,34]),/índice fuera del pool 0/);
+const wideValid=wideCode.replaceAll('-','');
+for(let i=0;i<wideValid.length;i++){
+ const altered=wideValid.slice(0,i)+(wideValid[i]==='A'?'B':'A')+wideValid.slice(i+1);
+ assert.equal(wideExam.decode(altered),null,'símbolo alterado en posición '+i+' (índices dobles)');
+}
 
 const weights={'1':{peso:14,pool:{a:['g']}},'2':{peso:12,pool:{b:['g']}},'3':{peso:20,pool:{c:['g']}}};
 const a=PAU.drawBlocksV2(weights,2,seq(100)),b=PAU.drawBlocksV2(weights,2,seq(100));
@@ -70,4 +114,4 @@ const counts={'1':0,'2':0,'3':0};
 for(let i=0;i<10000;i++)counts[PAU.drawBlocksV2(weights,1,seq(i))[0]]++;
 assert.ok(counts['3']>counts['1']&&counts['1']>counts['2']);
 assert.throws(()=>PAU.drawBlocksV2({'1':{peso:1,pool:{} }},1,seq(1)),/suficientes bloques/);
-console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, inválidos, índices dobles y sorteo ponderado');
+console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, índices dentro de cada pool (encode y decode rechazan los de fuera), inválidos, índices dobles y sorteo ponderado');
