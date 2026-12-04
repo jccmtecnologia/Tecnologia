@@ -1,10 +1,13 @@
 /* ===== Simulacro PAU completo y modo profesorado =====
    Datos: window.PAU_DATA (bancos de problemas de los laboratorios, extraídos por tools/pau_data.js)
-          window.PAU_CFG  (estructura del examen de la asignatura: ejercicios, opciones, criterios; en asignatura.json → "pau")
+          window.PAU_CFG  (estructura del examen de la convocatoria predeterminada: ejercicios, opciones, criterios;
+                           en asignatura.json → "pau" → convocatorias → config)
+          window.PAU_CONVS (convocatorias: la predeterminada y las listas congeladas de cada hueco y de «Fuera del modelo»)
    Un examen es una lista de índices, uno por hueco (1a, 1b, 2a, 2b, 3a, 3b, 4), dentro de la lista de problemas de cada hueco.
    El código del examen (p. ej. K7P2-QX9A) guarda esos índices y una letra de control: el mismo código abre siempre el
-   mismo examen, en el simulacro del alumnado y en el modo profesorado. Para que los códigos antiguos sigan valiendo,
-   los problemas nuevos se añaden al final de cada lista. */
+   mismo examen, en el simulacro del alumnado y en el modo profesorado. Las listas de una convocatoria oficial están
+   congeladas (src/<asignatura>/pau/<id>.json, D-19): los problemas nuevos de los bancos no las cambian, así que los
+   códigos guardados siguen valiendo. */
 (function(){
 'use strict';
 const D=window.PAU_DATA,C=window.PAU_CFG;
@@ -29,7 +32,7 @@ const labLink=(lab,txt)=>C.labBase?`<a class="btn" href="${C.labBase}${lab}/#pau
    PANTALLA: todo lo que sigue recibe el examen X explícitamente (sin globales del examen)
    ===================================================================== */
 function mount(X){
-const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,expand}=X,rnd=X.rng;
+const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL}=X,rnd=X.rng;
 
 /* =====================================================================
    SIMULACRO DEL ALUMNADO
@@ -199,7 +202,6 @@ function renderCrit(){const el=$('critApp');if(!el)return;
    EJERCICIO EXTRA (estructuras y bloque D): un ejercicio suelto, fuera del modelo de examen
    ===================================================================== */
 const XC=C.extra||null;
-const XL=XC?XC.labs.filter(l=>D.labs[l.lab]).map(l=>Object.assign({},l,{pool:expand(l.lab,l.groups)})).filter(l=>l.pool.length):[];
 let XS=store.get('xcur',null);if(XS&&!P[XS.p])XS=null;
 const xSave=()=>store.set('xcur',XS);
 const xAuto=()=>XS&&XS.mode==='auto'&&AU;
@@ -255,5 +257,7 @@ addEventListener('resize',stickTop);document.addEventListener('platskin',()=>set
 window.__pau={EX,SLOTS,P,encode,decode,draw,exam,penalty,get S(){return S},get T(){return T},MAX,XL,xStart,get XS(){return XS},examen:X};
 renderSim();renderProf();renderCrit();xBind();renderExtra();
 }
-mount(PAU_CONV.makeExam(C,D));
+/* convocatoria predeterminada (D-02) con sus listas congeladas (D-19), que el build inyecta en PAU_CONVS */
+const CV=window.PAU_CONVS,CO=CV.convocatorias.find(c=>c.id===CV.predeterminada);
+mount(PAU_CONV.makeExam(Object.assign({},C,{id:CO.id,congelacion:CO.congelacion}),D));
 })();
