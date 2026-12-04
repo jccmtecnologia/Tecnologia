@@ -60,7 +60,7 @@ def validate(data):
         if not isinstance(p,dict) or p.get("elemento") not in by_id or not p.get("motivo"): errors.append("Entrada de pendientes inválida: "+str(p)); continue
         if p["elemento"] in pending_ids: errors.append("Elemento repetido en pendientes: "+p["elemento"])
         pending_ids.add(p["elemento"])
-    if data.get("estado")=="publicado" and any(x.get("verificacion",{}).get("estado")=="pendiente-cotejo" for x in by_id.values()): errors.append("Un catálogo publicado no puede contener elementos pendientes.")
+    if data.get("estado")=="publicado" and any(x.get("verificacion",{}).get("estado")!="cotejado" for x in by_id.values()): errors.append("Un catálogo publicado solo puede contener elementos cotejados.")
     return errors,warnings
 def main():
     try:

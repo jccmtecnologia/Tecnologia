@@ -46,8 +46,14 @@ def validate(data,curriculum,assignment,labs):
         if pair in seen_pairs: errors.append("Correspondencia duplicada: "+str(pair))
         seen_pairs.add(pair); actual.setdefault(lab,set()).add(element)
         if x.get("origen")!="lab.json": errors.append("PR-01 solo admite origen lab.json: "+str(ident))
-        if x.get("estado")!="propuesta": errors.append("Todas las correspondencias PR-01 deben estar en propuesta: "+str(ident))
-        if x.get("validacion") is not None: errors.append("Una propuesta no debe incluir validacion: "+str(ident))
+        state=x.get("estado"); validation=x.get("validacion")
+        if state=="propuesta":
+            if validation is not None: errors.append("Una propuesta no debe incluir validacion: "+str(ident))
+        elif state=="validada":
+            if not isinstance(validation,dict) or not validation.get("fecha") or not validation.get("persona"):
+                errors.append("Una correspondencia validada exige fecha y persona: "+str(ident))
+        else:
+            errors.append("estado debe ser propuesta o validada: "+str(ident))
         if x.get("lecturaProvisional") is not True: errors.append("lecturaProvisional debe ser true: "+str(ident))
         if not isinstance(x.get("trabaja"),list) or not x["trabaja"] or any(not isinstance(s,str) or not s.strip() for s in x["trabaja"]): errors.append("trabaja debe contener componentes: "+str(ident))
         missing=x.get("noTrabaja")
@@ -89,6 +95,11 @@ def validate(data,curriculum,assignment,labs):
         rec=x.get("recomendada")
         if not isinstance(rec,list) or any(v not in elements or elements[v].get("tipo")!="criterio" for v in rec): errors.append("recomendada contiene criterios inválidos: "+lab)
         elif not set(rec).issubset(actual.get(lab,set())): errors.append("SCORM recomienda criterio sin correspondencia: "+lab)
+        expected_rec={c["elemento"] for c in corr if c.get("actividad")==("lab:"+lab)
+                      and OBJECTIVE.intersection(c.get("evidenciaPotencial",[]))
+                      and not any(n.get("motivo")=="solo-conocimiento" for n in c.get("noTrabaja",[]))}
+        if isinstance(rec,list) and set(rec)!=expected_rec:
+            errors.append("SCORM recomendada no coincide con las correspondencias con evidencia objetiva: "+lab)
         tech=x.get("tecnica")
         if not isinstance(tech,dict) or not isinstance(tech.get("envia"),list) or tech.get("notasPorCriterio") is not False: errors.append("Descripción técnica SCORM incompleta: "+lab)
         checked=x.get("comprobada")
