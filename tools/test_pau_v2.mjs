@@ -35,7 +35,7 @@ for(let i=0;i<10000;i++){
  const idx=exam.draw(),code=exam.encode(idx),decoded=exam.decode(code);
  assert.ok(decoded);
  assert.deepEqual([...decoded.indices],idx);
- assert.equal(PAU.detect(code),2);
+ assert.equal(PAU.detect(code,base),2);
 
 }
 const valid=exam.encode([0,1,0,3,4,5]).replaceAll('-','');
@@ -46,6 +46,7 @@ for(let i=0;i<valid.length;i++){
 }
 for(let n=1;n<=20;n++)if(n!==14&&n!==20)assert.equal(PAU.detect('A'.repeat(n)),null);
 assert.equal(PAU.detect('ABCDEFGH'),1);
+assert.equal(PAU.detect('ABCDEFGH123456'),null);
 assert.equal(exam.decode('ABCDEFGH'),null);
 assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],autorizado:false}]},data,{competencial:[false,false,true,false]}),/no está autorizado/);
 assert.throws(()=>PAU.makeExamV2(base,data,{scenarioIndex:9}),/fuera de rango/);
@@ -57,7 +58,7 @@ const wideExam=PAU.makeExamV2(wide,{labs:wideLabs},{rng:seq(3),competencial:[fal
 const wideCode=wideExam.encode([39,38,0,36,35,34]);
 assert.equal(wideCode.replaceAll('-','').length,20);
 assert.deepEqual([...wideExam.decode(wideCode).indices],[39,38,0,36,35,34]);
-assert.equal(PAU.detect(wideCode),2);
+assert.equal(PAU.detect(wideCode,wide),2);
 
 const weights={'1':{peso:14,pool:{a:['g']}},'2':{peso:12,pool:{b:['g']}},'3':{peso:20,pool:{c:['g']}}};
 const a=PAU.drawBlocksV2(weights,2,seq(100)),b=PAU.drawBlocksV2(weights,2,seq(100));
