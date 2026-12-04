@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-d83-2022.ti",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "fuentes": [
     {
       "id": "d83-2022",
@@ -16,7 +16,7 @@
       ],
       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
       "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
-      "estado": "pendiente-cotejo"
+      "estado": "cotejada"
     },
     {
       "id": "d19-2024",
@@ -47,6 +47,19 @@
       "paginas": null,
       "url": null,
       "estado": "contexto"
+    },
+    {
+      "id": "errata-d83-2024",
+      "norma": "Corrección de errores del Decreto 83/2022",
+      "boletin": "DOCM",
+      "numero": 30,
+      "fecha": "2024-02-12",
+      "paginas": [
+        5141,
+        5141
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+      "estado": "revisada-no-afecta-a-tei"
     }
   ],
   "elementos": [
@@ -56,7 +69,7 @@
       "codigo": "1",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Coordinar y desarrollar proyectos de investigación con una actitud crítica y emprendedora, implementando estrategias y técnicas eficientes de resolución de problemas y comunicando los resultados de manera adecuada, para crear y mejorar productos y sistemas de manera continua.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -65,9 +78,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Coordinar y desarrollar proyectos de investigación con una actitud crítica y emprendedora, implementando estrategias y técnicas eficientes de resolución de problemas y comunicando los resultados de manera adecuada, para crear y mejorar productos y sistemas de manera continua."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.ce.2",
@@ -75,7 +97,7 @@
       "codigo": "2",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Seleccionar materiales y elaborar estudios de impacto, aplicando criterios técnicos y de sostenibilidad para fabricar productos de calidad que den respuesta a problemas y tareas planteados, desde un enfoque responsable y ético.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -84,9 +106,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Seleccionar materiales y elaborar estudios de impacto, aplicando criterios técnicos y de sostenibilidad para fabricar productos de calidad que den respuesta a problemas y tareas planteados, desde un enfoque responsable y ético."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.ce.3",
@@ -94,7 +125,7 @@
       "codigo": "3",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Utilizar las herramientas digitales adecuadas, analizando sus posibilidades, configurándolas de acuerdo a sus necesidades y aplicando conocimientos interdisciplinares, para resolver tareas, así como para realizar la presentación de los resultados de una manera óptima.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -103,9 +134,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Utilizar las herramientas digitales adecuadas, analizando sus posibilidades, configurándolas de acuerdo a sus necesidades y aplicando conocimientos interdisciplinares, para resolver tareas, así como para realizar la presentación de los resultados de una manera óptima."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.ce.4",
@@ -113,7 +153,7 @@
       "codigo": "4",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -122,9 +162,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.ce.5",
@@ -132,7 +181,7 @@
       "codigo": "5",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Diseñar, crear y evaluar sistemas tecnológicos y robóticos, aplicando conocimientos de programación informática, regulación automática y control, así como las posibilidades que ofrecen las tecnologías emergentes, para estudiar, controlar y automatizar tareas.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -141,9 +190,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Diseñar, crear y evaluar sistemas tecnológicos y robóticos, aplicando conocimientos de programación informática, regulación automática y control, así como las posibilidades que ofrecen las tecnologías emergentes, para estudiar, controlar y automatizar tareas."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.ce.6",
@@ -151,7 +209,7 @@
       "codigo": "6",
       "padre": null,
       "curso": "clm-d83-2022.ti",
-      "texto": null,
+      "texto": "Analizar y comprender sistemas tecnológicos de los distintos ámbitos de la ingeniería, estudiando sus características, consumo y eficiencia energética, para evaluar el uso responsable y sostenible que se hace de la tecnología.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -160,9 +218,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Analizar y comprender sistemas tecnológicos de los distintos ámbitos de la ingeniería, estudiando sus características, consumo y eficiencia energética, para evaluar el uso responsable y sostenible que se hace de la tecnología."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25061,
+            25063
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.1.1",
@@ -170,7 +237,7 @@
       "codigo": "1.1",
       "padre": "clm-d83-2022.ti.ce.1",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Desarrollar proyectos de investigación e innovación con el fin de crear y mejorar productos de forma continua, utilizando modelos de gestión cooperativos y flexibles.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -179,9 +246,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Desarrollar proyectos de investigación e innovación con el fin de crear y mejorar productos de forma continua, utilizando modelos de gestión cooperativos y flexibles."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.1.2",
@@ -189,7 +265,7 @@
       "codigo": "1.2",
       "padre": "clm-d83-2022.ti.ce.1",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Comunicar y difundir de forma clara y comprensible proyectos elaborados y presentarlos con la documentación técnica necesaria.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -198,9 +274,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Comunicar y difundir de forma clara y comprensible proyectos elaborados y presentarlos con la documentación técnica necesaria."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.1.3",
@@ -208,7 +293,7 @@
       "codigo": "1.3",
       "padre": "clm-d83-2022.ti.ce.1",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Perseverar en la consecución de objetivos en situaciones de incertidumbre, identificando y gestionando emociones, aceptando y aprendiendo de la crítica razonada y utilizando el error como parte del proceso de aprendizaje.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -217,9 +302,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Perseverar en la consecución de objetivos en situaciones de incertidumbre, identificando y gestionando emociones, aceptando y aprendiendo de la crítica razonada y utilizando el error como parte del proceso de aprendizaje."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.2.1",
@@ -227,7 +321,7 @@
       "codigo": "2.1",
       "padre": "clm-d83-2022.ti.ce.2",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Analizar la idoneidad de los materiales técnicos en la fabricación de productos sostenibles y de calidad, estudiando su estructura interna, propiedades, tratamientos de modificación y mejora de sus propiedades.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -236,9 +330,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Analizar la idoneidad de los materiales técnicos en la fabricación de productos sostenibles y de calidad, estudiando su estructura interna, propiedades, tratamientos de modificación y mejora de sus propiedades."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.2.2",
@@ -246,7 +349,7 @@
       "codigo": "2.2",
       "padre": "clm-d83-2022.ti.ce.2",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Elaborar informes sencillos de evaluación de impacto ambiental, de manera fundamentada y estructurada.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -255,9 +358,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Elaborar informes sencillos de evaluación de impacto ambiental, de manera fundamentada y estructurada."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.3.1",
@@ -265,7 +377,7 @@
       "codigo": "3.1",
       "padre": "clm-d83-2022.ti.ce.3",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Resolver problemas asociados a las distintas fases del desarrollo y gestión de un proyecto (diseño, simulación y montaje y presentación), utilizando las herramientas adecuadas que proveen las aplicaciones digitales.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -274,9 +386,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Resolver problemas asociados a las distintas fases del desarrollo y gestión de un proyecto (diseño, simulación y montaje y presentación), utilizando las herramientas adecuadas que proveen las aplicaciones digitales."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.4.1",
@@ -284,7 +405,7 @@
       "codigo": "4.1",
       "padre": "clm-d83-2022.ti.ce.4",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Calcular, montar o simular estructuras sencillas, estudiando los tipos de cargas a los que se puedan ver sometidas y su estabilidad.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -293,9 +414,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Calcular, montar o simular estructuras sencillas, estudiando los tipos de cargas a los que se puedan ver sometidas y su estabilidad."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.4.2",
@@ -303,7 +433,7 @@
       "codigo": "4.2",
       "padre": "clm-d83-2022.ti.ce.4",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Analizar las máquinas térmicas: máquinas frigoríficas, bombas de calor y motores térmicos, comprendiendo su funcionamiento y realizando simulaciones y cálculos básicos sobre su eficiencia.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -312,9 +442,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Analizar las máquinas térmicas: máquinas frigoríficas, bombas de calor y motores térmicos, comprendiendo su funcionamiento y realizando simulaciones y cálculos básicos sobre su eficiencia."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.4.3",
@@ -322,7 +461,7 @@
       "codigo": "4.3",
       "padre": "clm-d83-2022.ti.ce.4",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Interpretar y solucionar circuitos de sistemas neumáticos e hidráulicos, a través de montajes o simulaciones, comprendiendo y documentando el funcionamiento de cada uno de sus elementos y del sistema en su totalidad.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -331,9 +470,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Interpretar y solucionar circuitos de sistemas neumáticos e hidráulicos, a través de montajes o simulaciones, comprendiendo y documentando el funcionamiento de cada uno de sus elementos y del sistema en su totalidad."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.4.4",
@@ -341,7 +489,7 @@
       "codigo": "4.4",
       "padre": "clm-d83-2022.ti.ce.4",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Interpretar y resolver circuitos de corriente alterna, mediante montajes o simulaciones, identificando sus elementos y comprendiendo su funcionamiento.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -350,9 +498,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Interpretar y resolver circuitos de corriente alterna, mediante montajes o simulaciones, identificando sus elementos y comprendiendo su funcionamiento."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.4.5",
@@ -360,7 +517,7 @@
       "codigo": "4.5",
       "padre": "clm-d83-2022.ti.ce.4",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Experimentar y diseñar circuitos combinacionales y secuenciales físicos y simulados aplicando fundamentos de la electrónica digital, y comprendiendo su funcionamiento en el diseño de soluciones tecnológicas.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -369,9 +526,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Experimentar y diseñar circuitos combinacionales y secuenciales físicos y simulados aplicando fundamentos de la electrónica digital, y comprendiendo su funcionamiento en el diseño de soluciones tecnológicas."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.5.1",
@@ -379,7 +545,7 @@
       "codigo": "5.1",
       "padre": "clm-d83-2022.ti.ce.5",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Comprender y simular el funcionamiento de los procesos tecnológicos basados en sistemas automáticos de lazo abierto y cerrado, aplicando técnicas de simplificación y analizando su estabilidad.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -388,9 +554,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Comprender y simular el funcionamiento de los procesos tecnológicos basados en sistemas automáticos de lazo abierto y cerrado, aplicando técnicas de simplificación y analizando su estabilidad."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.5.2",
@@ -398,7 +573,7 @@
       "codigo": "5.2",
       "padre": "clm-d83-2022.ti.ce.5",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Conocer y evaluar sistemas informáticos emergentes y sus implicaciones en la seguridad de los datos, analizando modelos existentes.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -407,9 +582,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Conocer y evaluar sistemas informáticos emergentes y sus implicaciones en la seguridad de los datos, analizando modelos existentes."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.cr.6.1",
@@ -417,7 +601,7 @@
       "codigo": "6.1",
       "padre": "clm-d83-2022.ti.ce.6",
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Analizar los distintos sistemas de ingeniería desde el punto de vista de la responsabilidad social y la sostenibilidad, estudiando las características de eficiencia energética asociadas a los materiales y a los procesos de fabricación.",
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -426,9 +610,18 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
-      },
-      "inicioLiteral": "Analizar los distintos sistemas de ingeniería desde el punto de vista de la responsabilidad social y la sostenibilidad, estudiando las características de eficiencia energética asociadas a los materiales y a los procesos de fabricación."
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25065,
+            25066
+          ]
+        }
+      }
     },
     {
       "id": "clm-d83-2022.ti.2.sb.A",
@@ -436,9 +629,110 @@
       "codigo": "A",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Proyectos de investigación y desarrollo.",
       "resumen": "Proyectos de investigación y desarrollo",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.A.01",
+          "codigo": "01",
+          "texto": "Gestión y desarrollo de proyectos. Técnicas y estrategias de trabajo en equipo. Metodologías Agile: tipos, características y aplicaciones.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.A.02",
+          "codigo": "02",
+          "texto": "Difusión y comunicación de documentación técnica. Elaboración, referenciación y presentación.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.A.03",
+          "codigo": "03",
+          "texto": "Autoconfianza e iniciativa. Identificación y gestión de emociones. El error y la reevaluación como parte del proceso de aprendizaje.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.A.04",
+          "codigo": "04",
+          "texto": "Emprendimiento, resiliencia, perseverancia y creatividad para abordar problemas desde una perspectiva interdisciplinar.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -447,7 +741,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -456,9 +760,60 @@
       "codigo": "B",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Materiales y fabricación.",
       "resumen": "Materiales y fabricación",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.B.01",
+          "codigo": "01",
+          "texto": "Estructura interna. Propiedades y procedimientos de ensayo.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.B.02",
+          "codigo": "02",
+          "texto": "Técnicas de diseño y tratamientos de modificación y mejora de las propiedades y sostenibilidad de los materiales. Técnicas de fabricación industrial.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -467,7 +822,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -476,9 +841,110 @@
       "codigo": "C",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Sistemas mecánicos.",
       "resumen": "Sistemas mecánicos",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.C.01",
+          "codigo": "01",
+          "texto": "Estructuras sencillas. Tipos de cargas, estabilidad y cálculos básicos. Montaje o simulación de ejemplos sencillos.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.C.02",
+          "codigo": "02",
+          "texto": "Máquinas térmicas: máquina frigorífica, bomba de calor y motores térmicos. Cálculos básicos, simulación y aplicaciones.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.C.03",
+          "codigo": "03",
+          "texto": "Neumática e hidráulica: componentes y principios físicos. Descripción y análisis.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.C.04",
+          "codigo": "04",
+          "texto": "Esquemas característicos de aplicación. Diseño y montaje físico o simulado.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -487,7 +953,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -496,9 +972,85 @@
       "codigo": "D",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Sistemas eléctricos y electrónicos.",
       "resumen": "Sistemas eléctricos y electrónicos",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.D.01",
+          "codigo": "01",
+          "texto": "Circuitos de corriente alterna. Triángulo de potencias. Cálculo, montaje o simulación.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.D.02",
+          "codigo": "02",
+          "texto": "Electrónica digital combinacional. Diseño y simplificación: mapas de Karnaugh. Experimentación en simuladores.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.ti.2.sb.D.03",
+          "codigo": "03",
+          "texto": "Electrónica digital secuencial. Experimentación en simuladores.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25066
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25066
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -507,7 +1059,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -516,9 +1078,35 @@
       "codigo": "E",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Sistemas informáticos emergentes.",
       "resumen": "Sistemas informáticos emergentes",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.E.01",
+          "codigo": "01",
+          "texto": "Inteligencia artificial, big data, bases de datos distribuidas y ciberseguridad.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25067
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25067
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -527,7 +1115,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -536,9 +1134,35 @@
       "codigo": "F",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Sistemas automáticos.",
       "resumen": "Sistemas automáticos",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.F.01",
+          "codigo": "01",
+          "texto": "Álgebra de bloques y simplificación de sistemas. Estabilidad. Experimentación en simuladores.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25066,
+              25067
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25066,
+                25067
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -547,7 +1171,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     },
     {
@@ -556,9 +1190,35 @@
       "codigo": "G",
       "padre": null,
       "curso": "clm-d83-2022.ti.2",
-      "texto": null,
+      "texto": "Tecnología sostenible.",
       "resumen": "Tecnología sostenible",
-      "saberes": [],
+      "saberes": [
+        {
+          "id": "clm-d83-2022.ti.2.sb.G.01",
+          "codigo": "01",
+          "texto": "Impacto social y ambiental. Informes de evaluación. Valoración crítica de las tecnologías desde el punto de vista de la sostenibilidad ecosocial.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              25067,
+              25067
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-04",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                25067,
+                25067
+              ]
+            }
+          }
+        }
+      ],
       "ref": {
         "fuente": "d83-2022",
         "paginas": [
@@ -567,7 +1227,17 @@
         ]
       },
       "verificacion": {
-        "estado": "pendiente-cotejo"
+        "estado": "cotejado",
+        "fecha": "2026-12-04",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            25066,
+            25067
+          ]
+        }
       }
     }
   ],
