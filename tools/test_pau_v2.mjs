@@ -5,11 +5,8 @@ import vm from 'node:vm';
 const window={};
 vm.runInNewContext(readFileSync('src/core/js/pau_conv.js','utf8'),{window,console,Uint32Array,Math,JSON,Set,Object,Array,String,Number,TypeError,RangeError,Error});
 const PAU=window.PAU_CONV;
-const labs={
-  a:{id:'a',groups:[{k:'g',p:Array.from({length:20},(_,i)=>({id:String(i+1),t:'A'+(i+1),parts:[]}))}]},
-  b:{id:'b',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'B'+(i+1),parts:[]}))}]},
-  c:{id:'c',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'C'+(i+1),parts:[]}))}]}
-};
+const mkLab=(id,prefix,n)=>({id,groups:[{k:'g',p:Array.from({length:n},(_,i)=>({id:String(i+1),t:prefix+(i+1),parts:[]}))}]});
+const labs={a:mkLab('a','A',20),b:mkLab('b','B',20),c:mkLab('c','C',20)};
 const data={labs};
 const base={
  id:'2099-00',esquema:2,
@@ -54,7 +51,7 @@ assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],aut
 assert.throws(()=>PAU.makeExamV2(base,data,{scenarioIndex:9}),/fuera de rango/);
 assert.throws(()=>PAU.makeExamV2({...base,codigo:{...base.codigo,simbolosPorIndice:3}},data),/tiene que ser 1 o 2/);
 
-const wideLabs={a:{id:'a',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'A'+(i+1),parts:[]}))]},b:{id:'b',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'B'+(i+1),parts:[]}))]},c:{id:'c',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'C'+(i+1),parts:[]}))]}};
+const wideLabs={a:mkLab('a','A',40),b:mkLab('b','B',40),c:mkLab('c','C',40)};
 const wide={...base,codigo:{...base.codigo,simbolosPorIndice:2},bloques:{'1':{peso:1,pool:{a:['g']}},'2':{peso:1,pool:{b:['g']}},'3':{peso:1,pool:{c:['g']}}}};
 const wideExam=PAU.makeExamV2(wide,{labs:wideLabs},{rng:seq(3),competencial:[false,false,true,false]});
 const wideCode=wideExam.encode([39,38,37,36,35,34]);
