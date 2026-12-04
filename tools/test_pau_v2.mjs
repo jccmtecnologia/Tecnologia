@@ -6,7 +6,7 @@ const window={};
 vm.runInNewContext(readFileSync('src/core/js/pau_conv.js','utf8'),{window,console,Uint32Array,Math,JSON,Set,Object,Array,String,Number,TypeError,RangeError,Error});
 const PAU=window.PAU_CONV;
 const labs={
-  a:{id:'a',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'A'+(i+1),parts:[]}))}]},
+  a:{id:'a',groups:[{k:'g',p:Array.from({length:20},(_,i)=>({id:String(i+1),t:'A'+(i+1),parts:[]}))}]},
   b:{id:'b',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'B'+(i+1),parts:[]}))}]},
   c:{id:'c',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'C'+(i+1),parts:[]}))}]}
 };
@@ -20,7 +20,7 @@ const base={
   '2':{peso:12,pool:{b:['g']}},
   '3':{peso:20,pool:{c:['g']}}
  },
- competenciales:{'b:1':{ce:['CE1'],contexto:'caso real',apartadoCritico:'c'}},
+ competenciales:{'c:1':{ce:['CE1'],contexto:'caso real',apartadoCritico:'c'}},
  escenarios:[{id:'manual',autorizado:true,bloques:['1','2','3','1'],plantilla:[
   {tipo:'optativo',competencial:false},{tipo:'optativo',competencial:false},
   {tipo:'unico',competencial:true},{tipo:'unico',competencial:null}
@@ -54,8 +54,9 @@ assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],aut
 assert.throws(()=>PAU.makeExamV2(base,data,{scenarioIndex:9}),/fuera de rango/);
 assert.throws(()=>PAU.makeExamV2({...base,codigo:{...base.codigo,simbolosPorIndice:3}},data),/tiene que ser 1 o 2/);
 
+const wideLabs={a:{id:'a',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'A'+(i+1),parts:[]}))]},b:{id:'b',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'B'+(i+1),parts:[]}))]},c:{id:'c',groups:[{k:'g',p:Array.from({length:40},(_,i)=>({id:String(i+1),t:'C'+(i+1),parts:[]}))]}};
 const wide={...base,codigo:{...base.codigo,simbolosPorIndice:2},bloques:{'1':{peso:1,pool:{a:['g']}},'2':{peso:1,pool:{b:['g']}},'3':{peso:1,pool:{c:['g']}}}};
-const wideExam=PAU.makeExamV2(wide,data,{rng:seq(3),competencial:[false,false,true,false]});
+const wideExam=PAU.makeExamV2(wide,{labs:wideLabs},{rng:seq(3),competencial:[false,false,true,false]});
 const wideCode=wideExam.encode([39,38,37,36,35,34]);
 assert.equal(wideCode.replaceAll('-','').length,20);
 assert.deepEqual([...wideExam.decode(wideCode).indices],[39,38,37,36,35,34]);
