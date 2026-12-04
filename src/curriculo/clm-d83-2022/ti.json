@@ -1,0 +1,560 @@
+{
+  "esquema": "f2.curriculo.v1",
+  "id": "clm-d83-2022.ti",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "fuentes": [
+    {
+      "id": "d83-2022",
+      "norma": "Decreto 83/2022",
+      "boletin": "DOCM",
+      "numero": 134,
+      "fecha": "2022-07-14",
+      "paginas": [
+        25059,
+        25067
+      ],
+      "url": null,
+      "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
+      "estado": "copia-no-oficial"
+    },
+    {
+      "id": "d19-2024",
+      "norma": "Decreto 19/2024",
+      "boletin": "DOCM",
+      "numero": 74,
+      "fecha": "2024-04-16",
+      "paginas": null,
+      "url": "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf",
+      "estado": "revisada"
+    },
+    {
+      "id": "rd243-2022",
+      "norma": "Real Decreto 243/2022",
+      "boletin": "BOE",
+      "numero": 82,
+      "fecha": "2022-04-06",
+      "paginas": null,
+      "url": null,
+      "estado": "no-consultada"
+    },
+    {
+      "id": "o187-2022",
+      "norma": "Orden 187/2022",
+      "boletin": "DOCM",
+      "numero": null,
+      "fecha": "2022",
+      "paginas": null,
+      "url": null,
+      "estado": "contexto"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "clm-d83-2022.ti.ce.1",
+      "tipo": "competencia",
+      "codigo": "1",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.2",
+      "tipo": "competencia",
+      "codigo": "2",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.3",
+      "tipo": "competencia",
+      "codigo": "3",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.4",
+      "tipo": "competencia",
+      "codigo": "4",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.5",
+      "tipo": "competencia",
+      "codigo": "5",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.6",
+      "tipo": "competencia",
+      "codigo": "6",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.1",
+      "tipo": "criterio",
+      "codigo": "1.1",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.2",
+      "tipo": "criterio",
+      "codigo": "1.2",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.3",
+      "tipo": "criterio",
+      "codigo": "1.3",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.2.1",
+      "tipo": "criterio",
+      "codigo": "2.1",
+      "padre": "clm-d83-2022.ti.ce.2",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.2.2",
+      "tipo": "criterio",
+      "codigo": "2.2",
+      "padre": "clm-d83-2022.ti.ce.2",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.3.1",
+      "tipo": "criterio",
+      "codigo": "3.1",
+      "padre": "clm-d83-2022.ti.ce.3",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.1",
+      "tipo": "criterio",
+      "codigo": "4.1",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.2",
+      "tipo": "criterio",
+      "codigo": "4.2",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.3",
+      "tipo": "criterio",
+      "codigo": "4.3",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.4",
+      "tipo": "criterio",
+      "codigo": "4.4",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.5",
+      "tipo": "criterio",
+      "codigo": "4.5",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.5.1",
+      "tipo": "criterio",
+      "codigo": "5.1",
+      "padre": "clm-d83-2022.ti.ce.5",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.5.2",
+      "tipo": "criterio",
+      "codigo": "5.2",
+      "padre": "clm-d83-2022.ti.ce.5",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.6.1",
+      "tipo": "criterio",
+      "codigo": "6.1",
+      "padre": "clm-d83-2022.ti.ce.6",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.A",
+      "tipo": "bloque",
+      "codigo": "A",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Proyectos de investigación y desarrollo",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.B",
+      "tipo": "bloque",
+      "codigo": "B",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Materiales y fabricación",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.C",
+      "tipo": "bloque",
+      "codigo": "C",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas mecánicos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.D",
+      "tipo": "bloque",
+      "codigo": "D",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas eléctricos y electrónicos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.E",
+      "tipo": "bloque",
+      "codigo": "E",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas informáticos emergentes",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.F",
+      "tipo": "bloque",
+      "codigo": "F",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas automáticos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.G",
+      "tipo": "bloque",
+      "codigo": "G",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Tecnología sostenible",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    }
+  ],
+  "pendientes": [
+    {
+      "elemento": "clm-d83-2022.ti.2.cr.3.1",
+      "motivo": "Sin actividades identificadas que justifiquen una correspondencia"
+    }
+  ]
+}
