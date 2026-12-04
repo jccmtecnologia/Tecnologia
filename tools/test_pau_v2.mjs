@@ -35,7 +35,7 @@ assert.deepEqual([...exam.bloques],['1','2','3','1']);
 for(let i=0;i<10000;i++){
  const idx=exam.draw(),code=exam.encode(idx),decoded=exam.decode(code);
  assert.ok(decoded);
- assert.deepEqual([...decoded.indices],idx);
+ assert.deepEqual([...decoded.indices],[...idx]);
  assert.equal(PAU.detect(code,base),2);
 
 }
