@@ -102,149 +102,160 @@
   }
  ],
  "pau": {
-  "title": "Simulacro PAU · Tecnología e Ingeniería II",
-  "minutes": 90,
-  "intro": "<p>Un examen completo con la estructura del modelo de la UCLM de 2025-26, montado con los problemas de los cuatro laboratorios. Puedes responder en pantalla, con corrección automática, o en papel y corregirte con la rúbrica.</p>",
-  "instructions": "Duración: 90 minutos. Responde a los cuatro ejercicios. En los ejercicios 1, 2 y 3 elige una opción, a o b; si respondes a las dos, solo se corrige la que aparezca primero. Cada ejercicio vale 2,5 puntos con el reparto que indica cada apartado. Escribe las fórmulas y razona los pasos.",
-  "unitsText": "1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75",
-  "units": [
-   [
-    1,
-    0
-   ],
-   [
-    3,
-    0.25
-   ],
-   [
-    5,
-    0.5
-   ],
-   [
-    null,
-    0.75
-   ]
-  ],
-  "exercises": [
+  "predeterminada": "2025-26",
+  "convocatorias": [
    {
-    "lab": "maquinas-termicas",
-    "name": "Máquinas térmicas",
-    "pts": 2.5,
-    "a": [
-     "frio",
-     "carnot",
-     "ciclos"
-    ],
-    "b": [
-     "motor",
-     "cuatro",
-     "calculos"
-    ]
-   },
-   {
-    "lab": "automaticos",
-    "name": "Sistemas automáticos",
-    "pts": 2.5,
-    "a": [
-     "estabilidad",
-     "5.2",
-     "5.3"
-    ],
-    "b": [
-     "bloques",
-     "5.1",
-     "reguladores"
-    ]
-   },
-   {
-    "lab": "neumatica",
-    "name": "Neumática e hidráulica",
-    "pts": 2.5,
-    "a": [
-     "valvulas",
-     "circuitos"
-    ],
-    "b": [
-     "cilindros",
-     "calculos",
-     "aire",
-     "hidraulica",
-     "principios"
-    ]
-   },
-   {
-    "lab": "materiales",
-    "name": "Materiales y ensayos",
-    "pts": 2.5,
-    "comp": [
-     "traccion",
-     "dureza",
-     "charpy"
-    ],
-    "note": "Ejercicio competencial y obligatorio, sin opciones."
-   }
-  ],
-  "extra": {
-   "name": "Ejercicios fuera del modelo de examen",
-   "tab": "Fuera del modelo",
-   "icon": "🧩",
-   "hist": "Tus ejercicios fuera del modelo",
-   "pts": 2.5,
-   "intro": "<p>El modelo de examen de la UCLM de 2025-26 no trae ejercicios de estructuras ni del bloque D, aunque el documento de la materia les da peso: las estructuras, 12 sobre 100; la corriente alterna, 12, y la electrónica digital, 14. Aquí puedes practicar un ejercicio suelto de esos temas con el mismo formato: 2,5 puntos repartidos por apartados, respuesta en pantalla o en papel y corrección con la rúbrica.</p><p class=\"muted\">No cuenta para la nota del simulacro completo. Los problemas de ampliación (celosías, tensión, flexión y pandeo; trifásica; bloques combinacionales; máquinas de estados) no salen aquí: están en sus laboratorios.</p>",
-   "labs": [
-    {
-     "lab": "estructuras",
-     "name": "Estructuras",
-     "icon": "🏗️",
-     "groups": [
-      "esfuerzos",
-      "reacciones",
-      "diagramas"
-     ]
-    },
-    {
-     "lab": "alterna",
-     "name": "Corriente alterna",
-     "icon": "⚡",
-     "groups": [
-      "onda",
-      "receptores",
-      "serie",
-      "paralelo",
-      "potencias"
-     ]
-    },
-    {
-     "lab": "digital-combinacional",
-     "name": "Electrónica combinacional",
-     "icon": "🔢",
-     "groups": [
-      "numeracion",
-      "puertas",
-      "tabla",
-      "karnaugh",
-      "diseno"
-     ]
-    },
-    {
-     "lab": "digital-secuencial",
-     "name": "Electrónica secuencial",
-     "icon": "⏱️",
-     "groups": [
-      "biestables",
-      "cronogramas",
-      "contadores",
-      "registros"
-     ]
+    "id": "2025-26",
+    "esquema": 1,
+    "estado": "oficial",
+    "congelacion": "pau/2025-26.json",
+    "config": {
+     "title": "Simulacro PAU · Tecnología e Ingeniería II",
+     "minutes": 90,
+     "intro": "<p>Un examen completo con la estructura del modelo de la UCLM de 2025-26, montado con los problemas de los cuatro laboratorios. Puedes responder en pantalla, con corrección automática, o en papel y corregirte con la rúbrica.</p>",
+     "instructions": "Duración: 90 minutos. Responde a los cuatro ejercicios. En los ejercicios 1, 2 y 3 elige una opción, a o b; si respondes a las dos, solo se corrige la que aparezca primero. Cada ejercicio vale 2,5 puntos con el reparto que indica cada apartado. Escribe las fórmulas y razona los pasos.",
+     "unitsText": "1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75",
+     "units": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       0.25
+      ],
+      [
+       5,
+       0.5
+      ],
+      [
+       null,
+       0.75
+      ]
+     ],
+     "exercises": [
+      {
+       "lab": "maquinas-termicas",
+       "name": "Máquinas térmicas",
+       "pts": 2.5,
+       "a": [
+        "frio",
+        "carnot",
+        "ciclos"
+       ],
+       "b": [
+        "motor",
+        "cuatro",
+        "calculos"
+       ]
+      },
+      {
+       "lab": "automaticos",
+       "name": "Sistemas automáticos",
+       "pts": 2.5,
+       "a": [
+        "estabilidad",
+        "5.2",
+        "5.3"
+       ],
+       "b": [
+        "bloques",
+        "5.1",
+        "reguladores"
+       ]
+      },
+      {
+       "lab": "neumatica",
+       "name": "Neumática e hidráulica",
+       "pts": 2.5,
+       "a": [
+        "valvulas",
+        "circuitos"
+       ],
+       "b": [
+        "cilindros",
+        "calculos",
+        "aire",
+        "hidraulica",
+        "principios"
+       ]
+      },
+      {
+       "lab": "materiales",
+       "name": "Materiales y ensayos",
+       "pts": 2.5,
+       "comp": [
+        "traccion",
+        "dureza",
+        "charpy"
+       ],
+       "note": "Ejercicio competencial y obligatorio, sin opciones."
+      }
+     ],
+     "extra": {
+      "name": "Ejercicios fuera del modelo de examen",
+      "tab": "Fuera del modelo",
+      "icon": "🧩",
+      "hist": "Tus ejercicios fuera del modelo",
+      "pts": 2.5,
+      "intro": "<p>El modelo de examen de la UCLM de 2025-26 no trae ejercicios de estructuras ni del bloque D, aunque el documento de la materia les da peso: las estructuras, 12 sobre 100; la corriente alterna, 12, y la electrónica digital, 14. Aquí puedes practicar un ejercicio suelto de esos temas con el mismo formato: 2,5 puntos repartidos por apartados, respuesta en pantalla o en papel y corrección con la rúbrica.</p><p class=\"muted\">No cuenta para la nota del simulacro completo. Los problemas de ampliación (celosías, tensión, flexión y pandeo; trifásica; bloques combinacionales; máquinas de estados) no salen aquí: están en sus laboratorios.</p>",
+      "labs": [
+       {
+        "lab": "estructuras",
+        "name": "Estructuras",
+        "icon": "🏗️",
+        "groups": [
+         "esfuerzos",
+         "reacciones",
+         "diagramas"
+        ]
+       },
+       {
+        "lab": "alterna",
+        "name": "Corriente alterna",
+        "icon": "⚡",
+        "groups": [
+         "onda",
+         "receptores",
+         "serie",
+         "paralelo",
+         "potencias"
+        ]
+       },
+       {
+        "lab": "digital-combinacional",
+        "name": "Electrónica combinacional",
+        "icon": "🔢",
+        "groups": [
+         "numeracion",
+         "puertas",
+         "tabla",
+         "karnaugh",
+         "diseno"
+        ]
+       },
+       {
+        "lab": "digital-secuencial",
+        "name": "Electrónica secuencial",
+        "icon": "⏱️",
+        "groups": [
+         "biestables",
+         "cronogramas",
+         "contadores",
+         "registros"
+        ]
+       }
+      ]
+     },
+     "criteria": [
+      "El examen tiene cuatro ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 se elige una opción, a o b; si se responden las dos, solo se corrige la primera que aparezca. El ejercicio 4 es competencial y no tiene opciones.",
+      "Se valoran el planteamiento, el desarrollo, la interpretación de los resultados, el pensamiento crítico y la claridad. Hay que escribir las fórmulas y razonar.",
+      "Un resultado encadenado se da por bueno si el planteamiento es correcto y el error viene de un apartado anterior.",
+      "Unidades: hay que indicar la unidad de cada resultado y mantener las del enunciado, salvo que pidan el SI. La penalización es global en todo el examen: 1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75."
+     ],
+     "source": "Estructura y criterios tomados del modelo de examen de la UCLM de 2025-26 y de su documento de información de la materia. Cuando la UCLM publique los de 2026-27 se revisarán aquí. Los problemas y sus soluciones son de elaboración propia."
     }
-   ]
-  },
-  "criteria": [
-   "El examen tiene cuatro ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 se elige una opción, a o b; si se responden las dos, solo se corrige la primera que aparezca. El ejercicio 4 es competencial y no tiene opciones.",
-   "Se valoran el planteamiento, el desarrollo, la interpretación de los resultados, el pensamiento crítico y la claridad. Hay que escribir las fórmulas y razonar.",
-   "Un resultado encadenado se da por bueno si el planteamiento es correcto y el error viene de un apartado anterior.",
-   "Unidades: hay que indicar la unidad de cada resultado y mantener las del enunciado, salvo que pidan el SI. La penalización es global en todo el examen: 1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75."
-  ],
-  "source": "Estructura y criterios tomados del modelo de examen de la UCLM de 2025-26 y de su documento de información de la materia. Cuando la UCLM publique los de 2026-27 se revisarán aquí. Los problemas y sus soluciones son de elaboración propia."
+   }
+  ]
  }
 }

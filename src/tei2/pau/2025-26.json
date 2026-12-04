@@ -1,0 +1,1857 @@
+{
+ "convocatoria": "2025-26",
+ "esquema": 1,
+ "formato": 1,
+ "origen": {
+  "pools": "tools/fixtures/pau_v1/estructura.json (slots y extra), capturado en 755498a",
+  "contenido": "PAU_DATA de tools/pau_data.js, idéntico al de 755498a",
+  "herramienta": "tools/congelar_pau.py (PR-05a)"
+ },
+ "huellaConfig": "9156141220f0401ef32f5e25af52064c36c1b24df80a0308fd5f9b9ba3c30f63",
+ "huellaUnidades": "99f2cfbf111cb5979d9e2cabad90a96f326886d6190078e4475035baa92cef94",
+ "huecos": [
+  {
+   "ejercicio": 1,
+   "opcion": "a",
+   "problemas": [
+    "maquinas-termicas:4.1",
+    "maquinas-termicas:4.2",
+    "maquinas-termicas:4.3",
+    "maquinas-termicas:3.1",
+    "maquinas-termicas:3.2",
+    "maquinas-termicas:3.3",
+    "maquinas-termicas:2.1",
+    "maquinas-termicas:2.2",
+    "maquinas-termicas:2.3"
+   ]
+  },
+  {
+   "ejercicio": 1,
+   "opcion": "b",
+   "problemas": [
+    "maquinas-termicas:1.1",
+    "maquinas-termicas:1.2",
+    "maquinas-termicas:1.3",
+    "maquinas-termicas:5.1",
+    "maquinas-termicas:5.2",
+    "maquinas-termicas:5.3",
+    "maquinas-termicas:6.1",
+    "maquinas-termicas:6.2",
+    "maquinas-termicas:6.3"
+   ]
+  },
+  {
+   "ejercicio": 2,
+   "opcion": "a",
+   "problemas": [
+    "automaticos:3.1",
+    "automaticos:3.2",
+    "automaticos:3.3",
+    "automaticos:5.2",
+    "automaticos:5.3"
+   ]
+  },
+  {
+   "ejercicio": 2,
+   "opcion": "b",
+   "problemas": [
+    "automaticos:2.1",
+    "automaticos:2.2",
+    "automaticos:2.3",
+    "automaticos:5.1",
+    "automaticos:4.1",
+    "automaticos:4.2",
+    "automaticos:4.3"
+   ]
+  },
+  {
+   "ejercicio": 3,
+   "opcion": "a",
+   "problemas": [
+    "neumatica:4.1",
+    "neumatica:4.2",
+    "neumatica:4.3",
+    "neumatica:5.1",
+    "neumatica:5.2",
+    "neumatica:5.3"
+   ]
+  },
+  {
+   "ejercicio": 3,
+   "opcion": "b",
+   "problemas": [
+    "neumatica:3.1",
+    "neumatica:3.2",
+    "neumatica:3.3",
+    "neumatica:7.1",
+    "neumatica:7.2",
+    "neumatica:7.3",
+    "neumatica:2.1",
+    "neumatica:2.2",
+    "neumatica:2.3",
+    "neumatica:6.1",
+    "neumatica:6.2",
+    "neumatica:6.3",
+    "neumatica:1.1",
+    "neumatica:1.2",
+    "neumatica:1.3"
+   ]
+  },
+  {
+   "ejercicio": 4,
+   "opcion": "",
+   "problemas": [
+    "materiales:2.1",
+    "materiales:2.2",
+    "materiales:2.3",
+    "materiales:3.1",
+    "materiales:3.2",
+    "materiales:3.3",
+    "materiales:4.1",
+    "materiales:4.2",
+    "materiales:4.3"
+   ]
+  }
+ ],
+ "fueraDelModelo": [
+  {
+   "lab": "estructuras",
+   "problemas": [
+    "estructuras:1.1",
+    "estructuras:1.2",
+    "estructuras:1.3",
+    "estructuras:2.1",
+    "estructuras:2.2",
+    "estructuras:2.3",
+    "estructuras:3.1",
+    "estructuras:3.2",
+    "estructuras:3.3"
+   ]
+  },
+  {
+   "lab": "alterna",
+   "problemas": [
+    "alterna:1.1",
+    "alterna:1.2",
+    "alterna:1.3",
+    "alterna:2.1",
+    "alterna:2.2",
+    "alterna:2.3",
+    "alterna:3.1",
+    "alterna:3.2",
+    "alterna:3.3",
+    "alterna:4.1",
+    "alterna:4.2",
+    "alterna:4.3",
+    "alterna:5.1",
+    "alterna:5.2",
+    "alterna:5.3"
+   ]
+  },
+  {
+   "lab": "digital-combinacional",
+   "problemas": [
+    "digital-combinacional:1.1",
+    "digital-combinacional:1.2",
+    "digital-combinacional:1.3",
+    "digital-combinacional:2.1",
+    "digital-combinacional:2.2",
+    "digital-combinacional:2.3",
+    "digital-combinacional:3.1",
+    "digital-combinacional:3.2",
+    "digital-combinacional:3.3",
+    "digital-combinacional:4.1",
+    "digital-combinacional:4.2",
+    "digital-combinacional:4.3",
+    "digital-combinacional:5.1",
+    "digital-combinacional:5.2",
+    "digital-combinacional:5.3"
+   ]
+  },
+  {
+   "lab": "digital-secuencial",
+   "problemas": [
+    "digital-secuencial:1.1",
+    "digital-secuencial:1.2",
+    "digital-secuencial:1.3",
+    "digital-secuencial:2.1",
+    "digital-secuencial:2.2",
+    "digital-secuencial:2.3",
+    "digital-secuencial:3.1",
+    "digital-secuencial:3.2",
+    "digital-secuencial:3.3",
+    "digital-secuencial:4.1",
+    "digital-secuencial:4.2",
+    "digital-secuencial:4.3"
+   ]
+  }
+ ],
+ "problemas": {
+  "maquinas-termicas:4.1": {
+   "titulo": "Congelador doméstico",
+   "grupo": "frio",
+   "grupoNombre": "Simulación 4 · Frigorífico y bomba de calor",
+   "huellaOriginal": "25af74802cabb01d57c917d12e1066f4223e5018d13911410c4788e39c36510d",
+   "huella": "25af74802cabb01d57c917d12e1066f4223e5018d13911410c4788e39c36510d",
+   "campos": {
+    "t": "07179d6c2f62fbe35c468559169694cd8e377a6aa3cb3072767a956091432de6",
+    "enun": "cad4dd5a1f653510113e74f1198c4236721d5caff9817ac4a7f9e81760ef2445",
+    "sol": "90cc9e2351806a125d772ce9fa446a9e00abf4285e50e7f8306c63ba2e603cc0",
+    "res": "76762d35b2117e3674c7f4a401caa0e3be8405d24c7f040676bc7d2b6b7b718b",
+    "parts": "7147fd6d46319db873683ac8f28baa3233c9c9ee42c84152fc9b7d6fc4565e88",
+    "k": "df0dfd916204f12c2e9b7b1b560188934c14e9b5080b15feb79dd84dc29a338b"
+   }
+  },
+  "maquinas-termicas:4.2": {
+   "titulo": "Bomba de calor frente a resistencia eléctrica",
+   "grupo": "frio",
+   "grupoNombre": "Simulación 4 · Frigorífico y bomba de calor",
+   "huellaOriginal": "8a921f327f8c9a01f71db2ad33ae820c42066359cdf97f300c1df3280a941638",
+   "huella": "8a921f327f8c9a01f71db2ad33ae820c42066359cdf97f300c1df3280a941638",
+   "campos": {
+    "t": "64c5884c110b0a4cc01c9c83e76d62748dd206e62256198549a8099aab1dd515",
+    "enun": "8f46d65269ed7243a29bd346b990a359fe7a390bad39a16dcb00ff90c2c9b76f",
+    "sol": "a8a42e02884037b043b5f77f725d6994ec0fcda2721d44d7566d071b7f509923",
+    "res": "0b792798e0cc08620f397361833d3a9bf0ab33ce649dc4a54a049f359a9fa7d1",
+    "parts": "9b7084974b86b4a7fc5684a303f2ea9394fb8a14595f9cc9936cae63c74ba030",
+    "k": "480497377633077626c89867cd3b848c2ba7b696902480fad531a4c916d270cc"
+   }
+  },
+  "maquinas-termicas:4.3": {
+   "titulo": "Bomba de calor de Carnot y bomba real",
+   "grupo": "frio",
+   "grupoNombre": "Simulación 4 · Frigorífico y bomba de calor",
+   "huellaOriginal": "2964f7e6654ced4d5299df2da2f024c0c937b0cd2df9208f1ac6d61866948d68",
+   "huella": "2964f7e6654ced4d5299df2da2f024c0c937b0cd2df9208f1ac6d61866948d68",
+   "campos": {
+    "t": "2527c03350061a4f9f734034559ba3d98b99831ea784ac1732a028f0e7cf41e8",
+    "enun": "9f77dbf47edff82f4d2699552a95926f5b9bf784237480f0c371d9b4516ee89c",
+    "sol": "1e543c009936426fc6ef7f208df23be83fd70e4644219a0796d79b1210575a5f",
+    "res": "87f52be52eb0df9db21766306690f5bc4a6af40bbad9d0454df17346e6c06a40",
+    "parts": "1dc1330f7e66060a94e2c5f0175294c08c86d58ddabb1c5d871f736f80aec522",
+    "k": "55f6f8a0b8b9930deb1169ce384ea6976fc24668d35e0ec6391c06f2e8848227"
+   }
+  },
+  "maquinas-termicas:3.1": {
+   "titulo": "Motor de Carnot entre dos focos",
+   "grupo": "carnot",
+   "grupoNombre": "Simulación 3 · Ciclo de Carnot",
+   "huellaOriginal": "088a0c196e62f49cd7ddc8f48cd6fa5bfe6c0defa566ae745bae336b0193c40f",
+   "huella": "088a0c196e62f49cd7ddc8f48cd6fa5bfe6c0defa566ae745bae336b0193c40f",
+   "campos": {
+    "t": "b6a972f30cf378f0a9d73464db0236bd8d6e383a69c8ba9c63d58d693f62a018",
+    "enun": "089aa0ce3a96d3d12bf089c766344f39398defc44b77f9389b729f6d0b7b02cb",
+    "sol": "81ec06c3b1932043c525252732d6d2525cf674b2c9f82fd4a6c827d4abbfc6b9",
+    "res": "1835e6c5bc7f5f24202b7307e6b55b057715ce4e923f629088e312e316ebe811",
+    "parts": "f67e3b9f21a7f872749c36b8528b7a658c9bfd3ed747325eae609875225ba59f",
+    "k": "38981e8c4d67356043ac379190f965b8921bf07a6627e057dcb591ec6027e1a5"
+   }
+  },
+  "maquinas-termicas:3.2": {
+   "titulo": "Turbina real como fracción de Carnot",
+   "grupo": "carnot",
+   "grupoNombre": "Simulación 3 · Ciclo de Carnot",
+   "huellaOriginal": "5114eee25e2b9d46974615f72ec792e75cba7c2822d48ef0ce38598f84232610",
+   "huella": "5114eee25e2b9d46974615f72ec792e75cba7c2822d48ef0ce38598f84232610",
+   "campos": {
+    "t": "1e250495e7b4f9b3187b0f23337b19ac1c0b4e498fb19d532666640fd751d1d1",
+    "enun": "154c820d5ec324b6ce7a16d611f5124ab05cfc89b2db5c3fd0854fe9a7533b1e",
+    "sol": "2d38f587b36a8881cf48bf1c5df1ea1568b123333ae0fea4fa56db68972eca22",
+    "res": "b4c882c097dbb0561692b6f9690da5cbe1ea53f31ece5172b1f4474439d23416",
+    "parts": "552903d2be58e182fdc9c80e98f86a360cf77ca02df7ad78e6e88ca9956ce15b",
+    "k": "13bc6320a888e07e1c506ee662ceef9993b14a0538d85667f6e27465efe2e0f7"
+   }
+  },
+  "maquinas-termicas:3.3": {
+   "titulo": "Despejar temperaturas y calores en Carnot",
+   "grupo": "carnot",
+   "grupoNombre": "Simulación 3 · Ciclo de Carnot",
+   "huellaOriginal": "c5039635949ebbc2af2b8dd8de138881d5a271634719d78956a95422e617a2c0",
+   "huella": "c5039635949ebbc2af2b8dd8de138881d5a271634719d78956a95422e617a2c0",
+   "campos": {
+    "t": "6369f68898c2105d60a6283d6ac00204df2cd5b9f5c6465d472e350762767355",
+    "enun": "09be26273704c5ddb79fca1ed484a6081605343651049ae394ecac293763a920",
+    "sol": "da074eed06f04f7bf3b84113be53bc4b1f2fbc4bd99718cb5c9b2da57919a443",
+    "res": "a8984253e47444c3192807917aee8dcff1102389c907223bfc8cceb67c345feb",
+    "parts": "a8b0a0e3bddd602bcda8e539c34e8753a1a918774673b02e01670f0695a4bde5",
+    "k": "ff622b2a5c96971da23cff586aec6594177e2955e6eb9e1a2df7282cda4d7c8e"
+   }
+  },
+  "maquinas-termicas:2.1": {
+   "titulo": "Calentamiento isóbaro de un gas monoatómico",
+   "grupo": "ciclos",
+   "grupoNombre": "Simulación 2 · Ciclos y transformaciones p–V",
+   "huellaOriginal": "e6045775202a97409d240fefdfddde09f5595911a1b10b1ea7c54dd1573ced34",
+   "huella": "e6045775202a97409d240fefdfddde09f5595911a1b10b1ea7c54dd1573ced34",
+   "campos": {
+    "t": "77ff3ed16089ba169cfb9ec8d13de2812241378b9b08e0e748bfc70c3869ffdd",
+    "enun": "2095d7c4069475f52c508e3c8e413758d66ad8904c7ff7877e2a560b5611ac3a",
+    "sol": "d1652998e6c40cad38e0b3496fb1a6342ce02b6ee267284cdf60052750738b8b",
+    "res": "af81b5681e9bd064430df3529f8fa82518a1dd6dc681321af6b9653158fe0627",
+    "parts": "770ffce66b6f83752c30242ccb484d020f6b1f64d88c560008ee6a8ef660f9f5",
+    "k": "d51d4b11e7b3b3d93f5a408bf288a8ad466b7775df0164f2ec184cc861a053d0"
+   }
+  },
+  "maquinas-termicas:2.2": {
+   "titulo": "Ciclo rectangular en el diagrama p–V",
+   "grupo": "ciclos",
+   "grupoNombre": "Simulación 2 · Ciclos y transformaciones p–V",
+   "huellaOriginal": "00e8fe35bceaa5719ff4065859101113efb87ef7d8d86b05665092fc8c0c946e",
+   "huella": "00e8fe35bceaa5719ff4065859101113efb87ef7d8d86b05665092fc8c0c946e",
+   "campos": {
+    "t": "c2e592c9ce7857f950f082b31b67b0b6c8ac47fb5b85fa0d2ba5cd6f30e078fb",
+    "enun": "42412bf100b01cd53cb947c00d7793d5e92232c664013d4c35f4b2390e6f3943",
+    "sol": "8dc1890a0fb01f1446c0d8b754aff0f50a338d047479b4041da8ba41bda75be7",
+    "res": "a256e1f058aa6975235d65ea61f687ac287e8e5c91a2ac46ad2b66b6f7e59da8",
+    "parts": "abc9a4f1b98e534c25f251193f34db8f4924c671098993334c06b18010315b5e",
+    "k": "f0cb68e4e7e0338d81dab0249e20f8ed823cab8f30b137c14980d2954fb426e0"
+   }
+  },
+  "maquinas-termicas:2.3": {
+   "titulo": "Expansión isoterma y expansión adiabática",
+   "grupo": "ciclos",
+   "grupoNombre": "Simulación 2 · Ciclos y transformaciones p–V",
+   "huellaOriginal": "270126724cc51462e7d94d8343b34475fcaa261b3270ea099ffe0b8894539bb9",
+   "huella": "270126724cc51462e7d94d8343b34475fcaa261b3270ea099ffe0b8894539bb9",
+   "campos": {
+    "t": "315d3987a4f43c2f3ee101f2a2e9130f1902eaf1ee7a27eaf7ba8c8fca0769b9",
+    "enun": "6922afce51eecdea5f64d4e295e5ef3d346d479337304aed05f4c32c1c56c392",
+    "sol": "52fd0fb6e12df07b73a2cbdf247c81f211f98479055ba127535a2779236f9bff",
+    "res": "ea6c4d67ecfd30238ca0903a1c6cb3a1dc0b8137a3ea2a6385329782d8795d44",
+    "parts": "bb94036fde0aa9f896d738641bebc873576c1bbb529b23474fe3a58298b9cec8",
+    "k": "51523747892d22d01f17dd1506bc0c30e561539c76b0cef67e1f8e06103d1cfb"
+   }
+  },
+  "maquinas-termicas:1.1": {
+   "titulo": "Motor térmico: trabajo, potencia y calor cedido",
+   "grupo": "motor",
+   "grupoNombre": "Simulación 1 · Motor térmico",
+   "huellaOriginal": "4e75543a5bd518784ac4121e7ee2b47f268b440f1a646b171525a3f9c0a876a3",
+   "huella": "4e75543a5bd518784ac4121e7ee2b47f268b440f1a646b171525a3f9c0a876a3",
+   "campos": {
+    "t": "a1b32b16a7d608e8a4fce1a108c20cf892a398b52959f991f49172bc68c58bb1",
+    "enun": "667da6c5bccbd61ce5498f1d412085c2b7de3f518b282dc59a4b849400c1c920",
+    "sol": "3b3f4e32ae1c9afcc98e9caa54a3a5ddb12c923d98b92fc80c216347198e9828",
+    "res": "d75c83649bff45425a72a5f8b6d9802af07b7cd19b6b501fae3d89164458cffb",
+    "parts": "c1c6f4374b139c74894c08d861fa6000c32dbf3d5c1d8a1ea64b97a7c68192d1",
+    "k": "af5e723b477a45b84b420f713f0dd2077d3f79ca59c144843ca3fc9e28e6474e"
+   }
+  },
+  "maquinas-termicas:1.2": {
+   "titulo": "Consumo de combustible y calor perdido",
+   "grupo": "motor",
+   "grupoNombre": "Simulación 1 · Motor térmico",
+   "huellaOriginal": "1be97f560fa1b6024d4d91888cff7764e19bb109e51c57511ec166dc477ff5aa",
+   "huella": "1be97f560fa1b6024d4d91888cff7764e19bb109e51c57511ec166dc477ff5aa",
+   "campos": {
+    "t": "68c630aae25c5e53a97ac4d996d699ab79377713005e66b10bc3c22a094d2d50",
+    "enun": "c15b57ecc4f3c8cfca05e9c5fb90da9f6e1401805d2efa16b1ad3035423662f0",
+    "sol": "6dcfbf57aedfcd25decb93739d92051ac927aa09d73904b323c8a9d06f4c41c0",
+    "res": "6e6bd5de8b4accbfd56ffc8972bc53e94919436bab6713fc7c11f5f4775e39e3",
+    "parts": "f03837ab8a5da4f2ebed3b97a4339f6ec8bddd0a483595097623717dcdbeee29",
+    "k": "76d05a9f5e97b80cb65778193898816de506ad03410066c6487c7e3bea561c92"
+   }
+  },
+  "maquinas-termicas:1.3": {
+   "titulo": "¿Es posible este motor? (análisis crítico)",
+   "grupo": "motor",
+   "grupoNombre": "Simulación 1 · Motor térmico",
+   "huellaOriginal": "bf12b9e02177136c10fbace21137f4f7d804b9558acb6823c6ac24641c9b30ed",
+   "huella": "bf12b9e02177136c10fbace21137f4f7d804b9558acb6823c6ac24641c9b30ed",
+   "campos": {
+    "t": "74b45f8e31a69e7638986d52a20998cb4d4fce37e7cf2878866827f761e59fd8",
+    "enun": "c904f94a6d7ea65661af48dc30ea08d846ddf2d26f9bd0e6b333cb075244ff85",
+    "sol": "892e9a0b568fe718a2b1ed66e700c9c884d3d7ac7e95cd9b708e5528915142f7",
+    "res": "a81e364b7cdc8437a0ed91841336af7249ce00a6a1af3c269877509cb3b1b7ff",
+    "parts": "bcf0faecf2c4c50832e138a1fe02f70601721a1dfeb6c1703d70fee108181aa0",
+    "k": "bbbad30fe3c782aa500713b999f4a0d2069de9fe39ba9d7d3f82b6605809dfdd"
+   }
+  },
+  "maquinas-termicas:5.1": {
+   "titulo": "Motor monocilíndrico de cuatro tiempos",
+   "grupo": "cuatro",
+   "grupoNombre": "Simulación 5 · Motor de cuatro tiempos",
+   "huellaOriginal": "568d01f86c8f7bcc615cbbd19a2fc7e650d96dea667edd8c89f290e3ef4846b9",
+   "huella": "568d01f86c8f7bcc615cbbd19a2fc7e650d96dea667edd8c89f290e3ef4846b9",
+   "campos": {
+    "t": "e180a2a8e8c6a5a99ce215933cbeaabfd68b4091aa98e2bbc9fda1cfaf71fc5a",
+    "enun": "683e4f5ed86047197f49a82c0d934164b0ecaab0d790c23518671adbfe195dc2",
+    "sol": "6091687f9c12f9bc1a0d59f32eea520a486589a7a83769aa75ea24fc67afe4e9",
+    "res": "5aefe440d37a85788ba0cec4e68ccbb946ffaa72a9b16eccdd9076bc5c3adca1",
+    "parts": "d7d0e5ee05c823e960cdc6e35a582e8c429638b5b91a7265bfe598eb0dc7e5d0",
+    "k": "f92b3d1d7240823e6f428afa83aa1e4fd4d6ec3f32969f208fbbcd860c417789"
+   }
+  },
+  "maquinas-termicas:5.2": {
+   "titulo": "Motor de cuatro cilindros: cilindrada, cámara y par",
+   "grupo": "cuatro",
+   "grupoNombre": "Simulación 5 · Motor de cuatro tiempos",
+   "huellaOriginal": "af18cb905a36bf6c866d304248ec7fab31cdc94a1e558d63d79ca498851fe014",
+   "huella": "af18cb905a36bf6c866d304248ec7fab31cdc94a1e558d63d79ca498851fe014",
+   "campos": {
+    "t": "39860d766e8469c18ababa97b155a837504eacdb5e287a48dc7fba6365158770",
+    "enun": "cee7bf5be6554e64a81033cc8ea74dd2ff28382165b1392a8442f00563acf9ce",
+    "sol": "7668c839373c23ce806e2a604bca37b50b8ee93c5ccbe467c34fac11b90bee04",
+    "res": "873f9704e057f0bfa78297c714f231c2a78ccd4afcb2d6b44f5b35417dd95225",
+    "parts": "2c2c0d259faf1ced5acccb4cc52ddfca2d4edf0da4bc1e442bf4ca79e9e4271b",
+    "k": "e050090b3a8e844bc587a39fc1708b5d44de33f061b6ebf9018a5cf793264a73"
+   }
+  },
+  "maquinas-termicas:5.3": {
+   "titulo": "Curvas de par y potencia de un motor diésel",
+   "grupo": "cuatro",
+   "grupoNombre": "Simulación 5 · Motor de cuatro tiempos",
+   "huellaOriginal": "66b25f1c8b163b5e8ecffcd5c386ffa13c644caa84a7d75c8ce8e48f8296f8d2",
+   "huella": "66b25f1c8b163b5e8ecffcd5c386ffa13c644caa84a7d75c8ce8e48f8296f8d2",
+   "campos": {
+    "t": "bd5ba358e3a98706691b5d0833a932f3a50e522bae1c15d52e099c41308cd163",
+    "enun": "27e7ebfd11f6bf0f76f1b78ba57a5e8b33d2841c8bae5356d907ea32681c6540",
+    "sol": "c7224256233a75bee53b1b661aa6e212bc35dede75f4087b41df3206d4661b27",
+    "res": "faf2e7ad356f722e55d5015d7138d28f848a9f40aa6b0175f00c69d5536bbb8a",
+    "parts": "f92a8f061ff9af8df4e9675a42d09ff359565a779edc9dd018f559c9e85738d7",
+    "k": "cea4746e4e03a427497ce6b5a2edf5a14475eecf609843e6ed0fed41c3323736"
+   }
+  },
+  "maquinas-termicas:6.1": {
+   "titulo": "Consumo, rendimiento y consumo específico",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "9d583bfdc16f3d322a2f4d1d9df964cb8d8e05c952de5a94322d2788621112ee",
+   "huella": "9d583bfdc16f3d322a2f4d1d9df964cb8d8e05c952de5a94322d2788621112ee",
+   "campos": {
+    "t": "d7e9d9e439421b99a10ee74b509d6462c376f20cfe206fb79db80417aff3c224",
+    "enun": "52065800e2088dc8f0b83843a03cfc5e71036c8c9f6460c6216454fc983d5ff3",
+    "sol": "78a04f336e5cf52353c8d0807f1f9e34960c76d619adfd6dad6fa7c836713718",
+    "res": "f9d7ebdb0eb9583b0179e26d93cee5ac413febfc83f9b843cc2c7ebb734e8f98",
+    "parts": "c4d9fc9e34ee9a2305a97e012a97dbad7fc456595fd8ace11f20741762f0ba9e",
+    "k": "021e71be7d561a81c92116c57f6d2842933c569c2be97f1d76d6fcf058176708"
+   }
+  },
+  "maquinas-termicas:6.2": {
+   "titulo": "Pérdidas porcentuales y rendimiento mecánico",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "d38127508a32e2b62cb4c84570d304495e56b70f0d3d335eaa319d72e5a0b2f6",
+   "huella": "d38127508a32e2b62cb4c84570d304495e56b70f0d3d335eaa319d72e5a0b2f6",
+   "campos": {
+    "t": "fe28a230335bacced64b58da5d150496ed8891cf7bddf8fa549a32ce5701967e",
+    "enun": "3c7d9bf76552cbe098ece30ee0228421330144ae78e5282ce032a334a0063540",
+    "sol": "6539f76629f97fda3bcc5b061e90040a2068778bcfb6c0a92c68fd8c6ef97d9a",
+    "res": "f89734d5b415dc123baf67945dc7ffc93008f313ff0ca0c8efc8f035f5857466",
+    "parts": "5eda75ee105ed240aef02f86124b7b418872af178448bdc769dcccda50dd0dc9",
+    "k": "435a353e05fe215810ab899fb675093b8f0941cc9f721eaa3b341ccb49075a59"
+   }
+  },
+  "maquinas-termicas:6.3": {
+   "titulo": "Energía útil y gasto de combustible en un trayecto",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "e2081e3c283313e9c5fffb5e1556d75d74778d0f1bc02bd6d1693ef6d620400d",
+   "huella": "e2081e3c283313e9c5fffb5e1556d75d74778d0f1bc02bd6d1693ef6d620400d",
+   "campos": {
+    "t": "baa2da80b33916b2b893e69fecd35379444b5b4193575ae9f7db62008b4bac77",
+    "enun": "2ba69633c2a86fd06a8e37364e8614a66bce2edb022c9086fe9c88ed251f9bff",
+    "sol": "0e7722f6e97cbff8c4d60a97a051b5d018ecee3195186338c11ae43e217ee133",
+    "res": "06d0ba1a600b64e9bd34269abafad72270ef706e4dbf6ad6d6fb16644001d6bd",
+    "parts": "3f6492d46832ba0b229400e4e093770cc2489b0fc01035311f10e18c3844d5f7",
+    "k": "e7737c1e5d08d4c4862f1d24be207934ff01aa74aa10018fe3ca829fb39b8810"
+   }
+  },
+  "automaticos:3.1": {
+   "titulo": "Rango de K estable",
+   "grupo": "estabilidad",
+   "grupoNombre": "Simulación 3 · Estabilidad",
+   "huellaOriginal": "b514310906dc2b77ee5f1505ab74e80660a9f5fec8dfc96553305c5a7caf0f60",
+   "huella": "b514310906dc2b77ee5f1505ab74e80660a9f5fec8dfc96553305c5a7caf0f60",
+   "campos": {
+    "t": "4bd93ab398b526edec858333b0e987253240ee8dce1dfe64501d1db4294f76d7",
+    "enun": "9b98b26a67e8fd14db1714112ac9b3e84f698a4827670e42c54d2ada9f9a2da3",
+    "sol": "7acd304c4d850c478a8e976dc70278619026b54a22314a20b3e0212a691775cf",
+    "res": "6f760fada74c30b274c57b64dd875efc94732e512d2d08a1c82985ccac4acbf2",
+    "parts": "95b54c7d4b454857ce9f7cf8eb44bcf73fc2ae9d07ffd955c2cf23261142900a",
+    "k": "58f7d937e4b87cc03c910f2c19f0ac01bbb252f19a2ad360322e01ffcde162c9"
+   }
+  },
+  "automaticos:3.2": {
+   "titulo": "Estabilidad de un sistema de tercer orden",
+   "grupo": "estabilidad",
+   "grupoNombre": "Simulación 3 · Estabilidad",
+   "huellaOriginal": "f28b3778762ed6ae1a9ffd6fa1fcffac429cdd5926b89a0c4b354dd0778efa0f",
+   "huella": "f28b3778762ed6ae1a9ffd6fa1fcffac429cdd5926b89a0c4b354dd0778efa0f",
+   "campos": {
+    "t": "71936214b8fee45c65edb46b63b32e7db517a71deed9561855f9d5d8473c268f",
+    "enun": "83f8db61b1ae61612c8bb4ddbe1d0904bfeceb6fe80701d665fb26364ba4f140",
+    "sol": "8c3246c67b480d80b5e5551a6edd58ae3a9571821726b2a2409185f79a3a2b7a",
+    "res": "34c1b1657a93e172da119ec119e156b8a4118454197f630b72df000ad1b90d9c",
+    "parts": "346ac705a2ae339ab454e5e08a7ce57af9efa4c378baa73b71c3105c1881d0a3",
+    "k": "62b013c3f7da6729cf719fa7b8cd14df7ecf2e23c7168040e0fdd271667c2747"
+   }
+  },
+  "automaticos:3.3": {
+   "titulo": "Ganancia y forma de la respuesta",
+   "grupo": "estabilidad",
+   "grupoNombre": "Simulación 3 · Estabilidad",
+   "huellaOriginal": "59cf14c444a1c38dfa3007dec9ba54c33b76186beec717e6f2aca72c79a1e498",
+   "huella": "59cf14c444a1c38dfa3007dec9ba54c33b76186beec717e6f2aca72c79a1e498",
+   "campos": {
+    "t": "6bf772cdc68253e3577b78ea3f0d553017196b6ab671eac5b5ab34d9c60b01a2",
+    "enun": "a7dce32d27c7ce01e056d376caddb5b1ee9b12d4360e5a1586fd4291c1f0d895",
+    "sol": "758f8a97f6562b8e34b62b97e9c069dca3baf07860c38b6b9cbc9e700a0b7e5f",
+    "res": "447c6503f5533cf8670c705194ed15461b008e699b95ea1e5467bb31fd49a38a",
+    "parts": "b3be82cb490cc5f0e2b8171f4b474389e3358ea162a83551194fa2795184a67e",
+    "k": "1ac38ed07bd2ef612396d274886b33a8204608a832f8f7b0da26fa4dd6f55911"
+   }
+  },
+  "automaticos:5.2": {
+   "titulo": "Opción a con realimentación positiva",
+   "grupo": "calculos",
+   "grupoNombre": "Ejercicios completos tipo PAU",
+   "huellaOriginal": "69d90e2f42419eaa9c093d8931a7ed888e192a47f50e8e9b15a5dd9a91970ec4",
+   "huella": "69d90e2f42419eaa9c093d8931a7ed888e192a47f50e8e9b15a5dd9a91970ec4",
+   "campos": {
+    "t": "1998482339ad141598030b16a3540783e85fdc135c8de95c484194fe87d301c1",
+    "enun": "aa9d1b9c08f652d4739231c2df68dc6872b7fea3ce69e8dadb24e3d3772d4bc7",
+    "sol": "6f48796889267c5dd685d38db9283073c782f9cbd9ee8f9c7a2314768b6aabc7",
+    "res": "92e45a34ba98dd069de9d7343ba570e86233a1756b45bbea9ca62173b865c566",
+    "parts": "e716322986f1b7fbbf5649bac74dd1f29f367eb30cbde344311dd8c5d9f4dbc7",
+    "k": "10cb39ff448c69b6d73356fa4382cccb6d5fd9ed38ba44bd6614991f50e8700d"
+   }
+  },
+  "automaticos:5.3": {
+   "titulo": "Teoría y estabilidad",
+   "grupo": "calculos",
+   "grupoNombre": "Ejercicios completos tipo PAU",
+   "huellaOriginal": "788257884ef5e67c7d8255300a2c9542556eec286a40cbb6b779a8ce3937ac07",
+   "huella": "788257884ef5e67c7d8255300a2c9542556eec286a40cbb6b779a8ce3937ac07",
+   "campos": {
+    "t": "563d06bf73e759c24416338cc8dbc10788a9638a2be657835431a9ac1e872771",
+    "enun": "89b413e7d163e41b169e657269a63e29842210428dcfd9d5246068f99754e332",
+    "sol": "accb3ff39c2d9536b142f16423014e760b489fdc2cd4bbca161971f83f8fd616",
+    "res": "1ac352219b9b91ef6179ce678a7b6f02fce947516a87eff265996e7245b27462",
+    "parts": "952d9de7c1421c7e06901625f6a8d275a5506de42a751cb0bd472548c6f29489",
+    "k": "a9e19bba03902cb370e91d55c5f0821f4449fa50b428a9cbda75882cd51de98a"
+   }
+  },
+  "automaticos:2.1": {
+   "titulo": "Lazo con regulador, proceso y sensor",
+   "grupo": "bloques",
+   "grupoNombre": "Simulación 2 · Álgebra de bloques",
+   "huellaOriginal": "a5b2950257dbbead480140556b2b692f44987992a1551d76d261adff82320c6b",
+   "huella": "a5b2950257dbbead480140556b2b692f44987992a1551d76d261adff82320c6b",
+   "campos": {
+    "t": "eabe7c449e3b9121c78bb1bbe9a51bdc8f69be21b207ac5a4fd45f3d48d24a8a",
+    "enun": "5b0b68e211235585dc458ce19a6d274cb83e05a56122a2c6a2ebf9b66237baaf",
+    "sol": "c0185c6a73b9d3d31028ce9e0342ba52aefca986ab18d577522838b8ece41676",
+    "res": "0f790034e6211dd3337ffe853b7074ad107ae50ffe7f33af6acdc8dee7fc5e9f",
+    "parts": "088ad34c60e5952f83ac4f1d1a4ea8921b7d4867bff318e63385a50df965a5ca",
+    "k": "1240684bc4e38e9308e97b4772c563ec70673cd2cf474f35149d3c3860b7b8ab"
+   }
+  },
+  "automaticos:2.2": {
+   "titulo": "Lazo interno dentro de un lazo externo",
+   "grupo": "bloques",
+   "grupoNombre": "Simulación 2 · Álgebra de bloques",
+   "huellaOriginal": "7c9fb568ff90806e5722b36fe4e7a68cb5e269feef2c33dc23fbc118a6477c30",
+   "huella": "7c9fb568ff90806e5722b36fe4e7a68cb5e269feef2c33dc23fbc118a6477c30",
+   "campos": {
+    "t": "208dd2d1303c269f20c8e6aebb29f3e09b92541dca2ba636a43856f8058db3d5",
+    "enun": "f2313d49d60d6f831b93a905772105f2aebb3bff08333bd333c9e247aef960cf",
+    "sol": "6bbba57b8ce679b6865c07046f93e049cd2db25ee63cb3a96595518c5940e7d5",
+    "res": "f629b062bbc857819ef49dde83b7b6cac8e584d1367ad5bee33f6c4debabac42",
+    "parts": "31dcc2d61e022a52e383bf6ee58180b41e69ad93ace9fc8a0307e9745266d3b9",
+    "k": "cae9edc451065bb12e586a72df27621ec56d3954094221aef9727242a689db49"
+   }
+  },
+  "automaticos:2.3": {
+   "titulo": "Bloques en paralelo dentro de un lazo",
+   "grupo": "bloques",
+   "grupoNombre": "Simulación 2 · Álgebra de bloques",
+   "huellaOriginal": "2521e68c7bc869396301cb53a4a09e9583c75b16f47392d020e78dad6bad2dc9",
+   "huella": "2521e68c7bc869396301cb53a4a09e9583c75b16f47392d020e78dad6bad2dc9",
+   "campos": {
+    "t": "e06ecc3a3e1b0559f07e722a66261a71f2e953e357fd7da0bde5d7a167bf469e",
+    "enun": "03ed40875d72f5f3d05e4809fa25cd3a9ef6820d5fe1e62617584a0280341887",
+    "sol": "351f19c0d4eb0e17bbf7ed60d3042d9fbb96035a272aa46c4ab79206e3f533f1",
+    "res": "faeabe875bfaee6e25c19f0f40f7fe299aed7bce8d78f3e452afc0f0ae0e1470",
+    "parts": "192d238c9319455c972e14dd0f4353eff801e713a69162a723f271df807868ed",
+    "k": "5531467de3e5690a6e9797b9b952cc699a8eed34f246b6306682b69952a679f8"
+   }
+  },
+  "automaticos:5.1": {
+   "titulo": "Opción b con funciones de s",
+   "grupo": "calculos",
+   "grupoNombre": "Ejercicios completos tipo PAU",
+   "huellaOriginal": "50e31c0cabcad85587056f9db047f9a7134751e1df55cdfc3f2d4d6e3531e5bf",
+   "huella": "50e31c0cabcad85587056f9db047f9a7134751e1df55cdfc3f2d4d6e3531e5bf",
+   "campos": {
+    "t": "310955c635621c906d740370f90258cc0a677f785fa4c60a15f5f99be2e73b10",
+    "enun": "20b0c22d14aebfe38fd4f5b8996659379498b0666aa07adc93d744b5d4c73980",
+    "sol": "eb535403d590ab8c5641bd91160161f5477391d2ea0a2a53db2561ca88240502",
+    "res": "47aa70ca6ee425bf7d84ae32b5eff3f4a4b7e0c7ead8ffed14c8421dc08ff13d",
+    "parts": "e9f1c04c779cd9d5e30e9708372e254680926d0b936a905f8f0c3925697c5f4e",
+    "k": "a36f7a212cca56876c00a61ac186e8ede8e328aca247eeb49392c98b94ccedcd"
+   }
+  },
+  "automaticos:4.1": {
+   "titulo": "Error permanente con un regulador P",
+   "grupo": "reguladores",
+   "grupoNombre": "Simulación 4 · Reguladores",
+   "huellaOriginal": "0f8aa607c5473f5428982ed4fd51b686d8956152cf2ec78ea53e1e2844527aa0",
+   "huella": "0f8aa607c5473f5428982ed4fd51b686d8956152cf2ec78ea53e1e2844527aa0",
+   "campos": {
+    "t": "95b65c676b66bd72302f037637307b78a6d7c35ffc664e236ce20154edf80649",
+    "enun": "b43d63b6c1c92f25f34dafc2626de598c717d25da6c05a5495d3ee6b9b181927",
+    "sol": "3e3ff862c19c73f4c07de523547d549fce65045d7efb464203b0f4efccce3b20",
+    "res": "5586b4031efe929d259fdf319146b0e65eab7e79b270f85d1a0d7de25036f42f",
+    "parts": "8f0d6665be1724a62445cbb6785c84512919c8f3078667e8a4768f5e3c9fe29f",
+    "k": "bf2f6db2ef453d3fde3890fe8df1248ab31f84fd70fc0c2be2502400582fc1e8"
+   }
+  },
+  "automaticos:4.2": {
+   "titulo": "Control de posición de un motor",
+   "grupo": "reguladores",
+   "grupoNombre": "Simulación 4 · Reguladores",
+   "huellaOriginal": "bd957c356767bec17e925bab578f57ad449160aff4dc57ccd6aa8832b55d91dc",
+   "huella": "bd957c356767bec17e925bab578f57ad449160aff4dc57ccd6aa8832b55d91dc",
+   "campos": {
+    "t": "6c2fa5c8933bb9478d1fe47749b4602817253dbe3a8c242c429294fe657dbf2c",
+    "enun": "500c70f7cb070b402e44996475d180c4e15648634fece265b5001dd3151d65c3",
+    "sol": "2deaee6b828eabede1e0b457d7607973074ac001d3dc9a28a2647c5c2ed5f9f6",
+    "res": "e018bcfa422846bc5099cab140f902dad822964b56be39345a289289f2d11de4",
+    "parts": "c13a4088c4e4a4965070e90127deb5fa531c936a2999edcf2dab6d643405292f",
+    "k": "5f69693e98f50bc3b8e0c3c8ee33a1620cdf3679d9b7d080fc962d06d54206ec"
+   }
+  },
+  "automaticos:4.3": {
+   "titulo": "El lazo cerrado acelera el proceso",
+   "grupo": "reguladores",
+   "grupoNombre": "Simulación 4 · Reguladores",
+   "huellaOriginal": "65ffbabc0c9d6c764404cd35e9c4637a5510b0d56e191a801dbc0ad96b5dece9",
+   "huella": "65ffbabc0c9d6c764404cd35e9c4637a5510b0d56e191a801dbc0ad96b5dece9",
+   "campos": {
+    "t": "bc5a84e6c30f910476437a260ce57e14f63f8b13e0ec8c3c413e54f6b3c68142",
+    "enun": "bd08394c34cc8af9c87f938e95872be6220c5bf263231e6d2918e909ecc7b9da",
+    "sol": "40ff6528c029430ee69a4d9083991b22c5f9e234f04007347f37ca519fb875c6",
+    "res": "527bf50f61a8c63b00370d32a9eff101a9890cc81d89a11b1c4fcb4f11412bf1",
+    "parts": "a602c1e912b50a58c98b5a8e811dd7e6e752aff43c3d3804dd0e39a53ed6b5b8",
+    "k": "69bc9a5a7ac2f3e7ffbcfc448521befd080218b6eef39c4dba47115e32ae033a"
+   }
+  },
+  "neumatica:4.1": {
+   "titulo": "Mando indirecto de un cilindro de doble efecto (opción a)",
+   "grupo": "valvulas",
+   "grupoNombre": "Simulación 4 · Válvulas y esquemas",
+   "huellaOriginal": "0771f8f76178901ac2293ecf1767ca44b7b233a9b91394c99b557c2aaf0d21f4",
+   "huella": "0771f8f76178901ac2293ecf1767ca44b7b233a9b91394c99b557c2aaf0d21f4",
+   "campos": {
+    "t": "6d1381c9da1982df290df119687647f79727871251a73becc36a99a9dbb1c500",
+    "enun": "51caae1f6c99f99c45231b6f1b492e97fff28aefb6189d0cc0e291475417bdbd",
+    "sol": "ef393344201028cf241f97fab1ea77b9070c424d523e9667a46aee6a6d8c0f58",
+    "res": "25315a1925ff7670886e45eb7aa383e3fbe65943a8ac17b3ec017d8fc0b5c742",
+    "parts": "c85a99a8b8eb962fa1684ff3794d53897e019b8245e4ec007fa2a6a0012b3262",
+    "k": "a094d810133af4b2b03cee92ef98886456f81e234fed6970b9c0939a41e7fac7"
+   }
+  },
+  "neumatica:4.2": {
+   "titulo": "Mando desde dos puntos (opción a)",
+   "grupo": "valvulas",
+   "grupoNombre": "Simulación 4 · Válvulas y esquemas",
+   "huellaOriginal": "045e340e613e85ba91c4c948c268bc803aa5aae13cfa3e3ae5769c0d207570c1",
+   "huella": "045e340e613e85ba91c4c948c268bc803aa5aae13cfa3e3ae5769c0d207570c1",
+   "campos": {
+    "t": "1667569819500b21a55601190a3a8eaebef90fb8f176b9f96adb24eed1f67729",
+    "enun": "329a24f48c0df9f99a89492b0cf986ffd507e3352cc224a85bd32eb3469db9fc",
+    "sol": "4b9ccb6715e9c28b30f796785671ebbb7dd0b5a81d47d833e7272ccfbea362db",
+    "res": "efc0f4744b829561c45ce6e5355fab8162fe6f5bac92d2ce6bacff08583db0e3",
+    "parts": "715424d9e2e616a82d6f9778975062792588805919c9ed5f4a08ffed54b6b7a1",
+    "k": "5a8f8f74a0cdda928e3ff75eeac6b11da9ec19bace70e072ed153c29cc7a25b8"
+   }
+  },
+  "neumatica:4.3": {
+   "titulo": "Mando directo de un doble efecto (opción a)",
+   "grupo": "valvulas",
+   "grupoNombre": "Simulación 4 · Válvulas y esquemas",
+   "huellaOriginal": "a19a0d48edfcbe6c9a85f569f44c3a76163bdc8adef42534f28efccce2b6aef6",
+   "huella": "a19a0d48edfcbe6c9a85f569f44c3a76163bdc8adef42534f28efccce2b6aef6",
+   "campos": {
+    "t": "a3ec8651d78e0d0b376f2f340ce890b9821687a136a61181909494fe3c9eb797",
+    "enun": "503920b789dbe209b2dfe06f18333d6d70b87467240c14a92ed3eb5cc944ec6b",
+    "sol": "60763719878370e9315ef217e9eeae7dc3a64339f46ce9f7c545f8ff4dea5bc3",
+    "res": "3e1846ba6e036399e64d88f7a28e1db0700da39c99d9baacf11e344c39562315",
+    "parts": "09e13d98310029fbb28518c07eda25d15f6cd1202496e323ff56000f0374fdc6",
+    "k": "e1b2ccfe210002d508fc6d4b6835a437a3c82f61c2ba0bb0630e4ad2c7b94099"
+   }
+  },
+  "neumatica:5.1": {
+   "titulo": "Avance por pulsador y retroceso automático (opción a)",
+   "grupo": "circuitos",
+   "grupoNombre": "Simulación 5 · Circuitos",
+   "huellaOriginal": "d165563d7cdd44063e4e3f88d77e54ab03b9b5d18dd79def6ffa233c755516f6",
+   "huella": "d165563d7cdd44063e4e3f88d77e54ab03b9b5d18dd79def6ffa233c755516f6",
+   "campos": {
+    "t": "7a4fd4a5efee15b91415b76506ceb7b224a112f78dd861b23d1253eb8195f945",
+    "enun": "461ecb2a8168a6f8a8e8dbc200fb086d394bc181b84aae3d929fec6f7c300c5c",
+    "sol": "86e23ca5cbd346c5189f4d5283fe16a582cf51022b6d76107aa496af46dbd590",
+    "res": "487cd02f33e4b68a8aafed1792703b2c7293375734403c9932d454fee0fc0c92",
+    "parts": "422001ca714631ff25296c92603c411839d037b4c8b634d90cf6b54ccfff0e11",
+    "k": "94ff3d7a2ff1718a679dda5214202f7a035382a5ed130e90f1422c17d10911c3"
+   }
+  },
+  "neumatica:5.2": {
+   "titulo": "Ciclo automático continuo (opción a)",
+   "grupo": "circuitos",
+   "grupoNombre": "Simulación 5 · Circuitos",
+   "huellaOriginal": "6a13caaa89c63a718e050fd17c9fc606d2d449846f9d50552c8a26e4d69f9556",
+   "huella": "6a13caaa89c63a718e050fd17c9fc606d2d449846f9d50552c8a26e4d69f9556",
+   "campos": {
+    "t": "54c6462e021e66fae226204c95bdb443432beb4d7c2e808142db3b2529662b54",
+    "enun": "55f499694050ea5eca466319c46226a56969077c6dc25899b53ebbcbefa72a76",
+    "sol": "d65c6c1b36c137d9e26fd6a452267735db84afff73da578c5ca765a26f01f140",
+    "res": "a2dfd3e5eeb3d30f33de523243f4c67bc8856e86df332a4cb8781cf5f1cb59c2",
+    "parts": "daaf1823f985fb2b1b4d3c02c8bed5f79fbc60ec22e86e5c3ea270b7e59dabb2",
+    "k": "1c54af345ce6e9129ce75e6e43e525347d0635b652410ba84b6803dafacaa34c"
+   }
+  },
+  "neumatica:5.3": {
+   "titulo": "Parada intermedia con válvula 5/3 (opción a)",
+   "grupo": "circuitos",
+   "grupoNombre": "Simulación 5 · Circuitos",
+   "huellaOriginal": "28605038901b67dfb062fa28fefa00a554c6cedd6176e82cfe2921e990c6b51e",
+   "huella": "28605038901b67dfb062fa28fefa00a554c6cedd6176e82cfe2921e990c6b51e",
+   "campos": {
+    "t": "4e60b8dc8f8a407e710c896cdeab2abbbd050bf3d5abfab13a09dfc454fcd119",
+    "enun": "67b9dee75c4c8be3ecf25e63d3fb6926c877c8675cd49b5f9c71c966f694f85d",
+    "sol": "f6dba164a2de6b4d083fc853ae34701e793ed8def892cc0b4a8144ca32fd70e0",
+    "res": "1fcbc0af1c2c63288a0998c68dfb0e54c282bb1dc8f17733aa9b84ce7b722988",
+    "parts": "763f245800dd4e4372a5edc7adca555ee792349efad283b93a48059aa204431d",
+    "k": "5a251cd366b535f232e48c97e221b6d907904d04c61c3f3b97afa30f164c027a"
+   }
+  },
+  "neumatica:3.1": {
+   "titulo": "Cilindro de simple efecto (formato del modelo UCLM)",
+   "grupo": "cilindros",
+   "grupoNombre": "Simulación 3 · Cilindros",
+   "huellaOriginal": "a79bc737fec80e6218feb698e57e279c450cdc20d345191628045b5f46022e38",
+   "huella": "a79bc737fec80e6218feb698e57e279c450cdc20d345191628045b5f46022e38",
+   "campos": {
+    "t": "36bc5417179e4905be3d486780123850c211c48d9b4398d15d533f313090f3bf",
+    "enun": "38aa4c2eb66b08da146ea2d8b3f241f4edb9d367acf12e9fddb036368ffb2eea",
+    "sol": "0b817af68100634ced4fc4fe878d7407094a8fc0b6272e576534be6072d7b9b4",
+    "res": "1f9f2e2cf19ad0c4addd34cd1fd9da87ecc16b07afc696a447bd5f7d679973f4",
+    "parts": "1cfe6e6b54bb709b9125891d9e6aa30127c4e5c0977dda726c9e58bc40392e16",
+    "k": "ff214eb5ee158c4ddd48b0ac3b98eb1641bb88235e5d5b711c9b6fe3d4cb3b62"
+   }
+  },
+  "neumatica:3.2": {
+   "titulo": "Cilindro de doble efecto: fuerzas y consumo",
+   "grupo": "cilindros",
+   "grupoNombre": "Simulación 3 · Cilindros",
+   "huellaOriginal": "6dba1fec22754407b20369f17931d43ec32d05b071f1bdd7287e31cc9f238355",
+   "huella": "6dba1fec22754407b20369f17931d43ec32d05b071f1bdd7287e31cc9f238355",
+   "campos": {
+    "t": "e77f29cf4f651dc96bba56956e9bea2b31ab2a7e1eed8c53fb62395ba4811464",
+    "enun": "25d235357d81fa754f6c321710b78ecb6cf39b335c23629630d614dc48ffcad9",
+    "sol": "ca233059e6385dbf4ce1600f4852c2187f9b12bc9aec08190b95d37414551d92",
+    "res": "4d213114371cf6251b240afed2a51bf5ac94cc6dddc4fac9e547420613a92ea2",
+    "parts": "e94f8ec44befe276c666c5580eeea6e56d5067bd123cb178ed848a5c9c76d759",
+    "k": "ccdeef9d562dae3d517515f76d72ad7d7986521c41a1584c56772c3bbfffdd3e"
+   }
+  },
+  "neumatica:3.3": {
+   "titulo": "Elegir el diámetro de un cilindro",
+   "grupo": "cilindros",
+   "grupoNombre": "Simulación 3 · Cilindros",
+   "huellaOriginal": "96b428a199e87d57654b4b8f31e4567f45dba304cf8c1e1a4c3226432ae7a912",
+   "huella": "96b428a199e87d57654b4b8f31e4567f45dba304cf8c1e1a4c3226432ae7a912",
+   "campos": {
+    "t": "3b870ad602676d7dca5b410f85dba831e9bdb278b801e346f10a5bb4e706d554",
+    "enun": "98cafc121543379cf428cfcc1585c8af8274065e36e57c016e17d2c19ae44848",
+    "sol": "430b1d13a2424cde86fec3a51c01e12b2067f5ac15666ce02aa3036f0d6f35e7",
+    "res": "ef8d7c2ef8fb53730e2e8756dec6664f29a61c2d1393878e71726b9817153852",
+    "parts": "730a3496c75bd82754e5ef0639e6246714681978a65db9568ff478c6ddfce1f9",
+    "k": "cde70325aaed08c14e152d492f965f8374a77266c752bf0c4bef39d3d5316f22"
+   }
+  },
+  "neumatica:7.1": {
+   "titulo": "Variante del modelo UCLM con datos realistas",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "f95b02bec373a1d69c8c7ba5d53e13b414585ae2da2ba47931fbb231a02a82d5",
+   "huella": "f95b02bec373a1d69c8c7ba5d53e13b414585ae2da2ba47931fbb231a02a82d5",
+   "campos": {
+    "t": "5b09dabe5b1e8f05975b29fca9c13a73aecb9edeb19d0b9f2a6bddbf346ff768",
+    "enun": "a621441f62da56db023d41f777245b7696e037e5344468285132d047a0964f83",
+    "sol": "2a7a9220d93eacc79e2e593a02cffe7b9540f61bb618aeefe70fa2b34c22dadd",
+    "res": "928ecb08614afb3bd34171ce0a709e0333b4713ecbdfa27c515151a501c4d360",
+    "parts": "9fdb353f299b236c5d61a1e2f0435b6e3ecee01e76908c70405da8f94103350b",
+    "k": "d2a638cc850e9e347a65d19293007db97749461f4abbb19ea637166322985288"
+   }
+  },
+  "neumatica:7.2": {
+   "titulo": "Plataforma elevadora hidráulica",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "22ba14838245cc5d0ebfd83bf174e73be1402c08d682898d02e7079a1d3c45b5",
+   "huella": "22ba14838245cc5d0ebfd83bf174e73be1402c08d682898d02e7079a1d3c45b5",
+   "campos": {
+    "t": "ee97093dd55199fe12f82077f3b09c0ad59ed9e3190e1ef03d848ca354ddec4d",
+    "enun": "eaa3443c70128ca82644c6256e00ed9d4e1a15d0cce473fabc537a652d1f6a60",
+    "sol": "41373d39d4a6c4381700ecad881786dfde345f19a6c0b4f7f897cc816c756572",
+    "res": "6fd8ef85f793f63febca8123ac457490ffbdee0cb8ad61c13c7d212068802bde",
+    "parts": "35ec012e09ebff188851b9e677059dc6e398080043643c66b23fa1f3cde7d4a8",
+    "k": "9e425d5bcec7d8bd25d038c251b6d804aea0c6f8c2a04c86d2c7752ca062321c"
+   }
+  },
+  "neumatica:7.3": {
+   "titulo": "Consumo de una instalación y elección del compresor",
+   "grupo": "calculos",
+   "grupoNombre": "Calculadora técnica",
+   "huellaOriginal": "d88a28bbb8d912dade2b5c0eb2d260f4fc5cbb43af05fd43ce1ec9528fc9da4b",
+   "huella": "d88a28bbb8d912dade2b5c0eb2d260f4fc5cbb43af05fd43ce1ec9528fc9da4b",
+   "campos": {
+    "t": "b91f1f21959c670181f828fbe84d8977b1b15a07205dbb3982dc2ef95f8b00c4",
+    "enun": "37a3a1a3aee5aa4e8d11ca0bd74f3af66d7ad811a35ffdb17bdb085941b676ef",
+    "sol": "877f6c6d20a1b82210e965f87e7cf706e9a3a7716a648bb478ed6b549b4572c1",
+    "res": "046163182bafb03e748683986e001e307ab8518ab8899583776793ad202bc1c8",
+    "parts": "e850782623033260ca630f1a8bc224d12423859462fb2b2ad96fd34fda2d549f",
+    "k": "76e43f789aaf3a0c7c20a94f7708f7d9ee2558fc1d10801da080475953af2825"
+   }
+  },
+  "neumatica:2.1": {
+   "titulo": "Ciclo de trabajo del compresor",
+   "grupo": "aire",
+   "grupoNombre": "Simulación 2 · Aire comprimido",
+   "huellaOriginal": "a8d65e06e29425b57aae6f48bfd255925a71736abb0f22c209826b85fd9c0477",
+   "huella": "a8d65e06e29425b57aae6f48bfd255925a71736abb0f22c209826b85fd9c0477",
+   "campos": {
+    "t": "b28cca66f81a27dd8053b67a51e7fb6ea940aceb59dab848ee3b7044980c2ba7",
+    "enun": "15fcabe1b24aa02403cfdcaed9bb861938b495e387112d95224c49923364bf8b",
+    "sol": "194cdf696c3cbc1ed82876c50e49c5b47793bbd3195eec7ea30bc0e0ffd178cc",
+    "res": "449786f3509a9dff2601ab4d0cf0d664f70e0d33c089fb7ab591c692c7ab2091",
+    "parts": "7799132df9d2ae64959fff9dfc260eee7dd372501f836f6d07573af265b9d2d3",
+    "k": "ad129df0a83997274c8665540234097ab17a64f4644bd95e2d44e71d235b73c1"
+   }
+  },
+  "neumatica:2.2": {
+   "titulo": "Dimensionar el depósito",
+   "grupo": "aire",
+   "grupoNombre": "Simulación 2 · Aire comprimido",
+   "huellaOriginal": "e0d33eb821991958503302093920f25a414ec6ce3de7494fd03cc693328d0c19",
+   "huella": "e0d33eb821991958503302093920f25a414ec6ce3de7494fd03cc693328d0c19",
+   "campos": {
+    "t": "3a2b4902a1da483f9a014358ac1678f33d02f0ca0c587e45c71a747d6376bdd2",
+    "enun": "035eca30f4f9f55dfd23d51ffe6f559f2a3897c14a111b2470779d902227220a",
+    "sol": "3ab02c7745d71e2b388fce2097be4e0e75a6988cf6bffe1661f797c6992be0f7",
+    "res": "9c28f0071ddd2c0af992e65db23b26b5fc454e6baab5254da859f364482925b8",
+    "parts": "3ba820ddf4e91806fbf3c2900951ec722f27a0d04a25011590dfd635ad250215",
+    "k": "06b4cc0d913db56a4f92132312197e419c519394206f28801a3169d3e0de235b"
+   }
+  },
+  "neumatica:2.3": {
+   "titulo": "Consumo de una instalación con fugas",
+   "grupo": "aire",
+   "grupoNombre": "Simulación 2 · Aire comprimido",
+   "huellaOriginal": "189eab4294d0f0e8ddd6f92c61ee11000fef0a48f9ad3a346618e09a96d4c23b",
+   "huella": "189eab4294d0f0e8ddd6f92c61ee11000fef0a48f9ad3a346618e09a96d4c23b",
+   "campos": {
+    "t": "98b24de7dcf20c8b3f38eeb03926665a56c65ad1c7561b9c1656fca4ebe2ec53",
+    "enun": "15b725c02623754463aff0aaf8c59e998960488a3699d0d1d81823e7174dd59d",
+    "sol": "8f11087f82f1923e09dd8c8dddbf0f4151f53e54251cca370e0f131b0921122e",
+    "res": "48891641a49d9a1076d7d6a1368697b3a2e7194dd9416f8bb422bf19d7b490bc",
+    "parts": "0b01bb3939dd2da1c4f8b7eec87118945805eba9c4c1720241068120bddad63e",
+    "k": "9fbeac5fe5630ae3716adf20a9a1d5f7a8d6c7dd5ab8287306a0454515522f5a"
+   }
+  },
+  "neumatica:6.1": {
+   "titulo": "Prensa con válvula limitadora",
+   "grupo": "hidraulica",
+   "grupoNombre": "Simulación 6 · Hidráulica",
+   "huellaOriginal": "85f9027ebc30cb0be9dc19c24ae513172dfb9a4532c64f8088f9439e8074b83e",
+   "huella": "85f9027ebc30cb0be9dc19c24ae513172dfb9a4532c64f8088f9439e8074b83e",
+   "campos": {
+    "t": "47211539860ffbdbfd44e2e966b8d91a58a2d84ef356ef2206931347fcd26213",
+    "enun": "7c122120f30270c6eff04b6d914b74b06cf96340c90bb050e928ca8c68d11b3d",
+    "sol": "2bdbd18346014095569814e2d9596216ec0709db11defaea574ee57c115084c6",
+    "res": "1c04f50082f85a9b72bb39730e714a7bb0fa5dfe15826305f86c179954b44760",
+    "parts": "f1439806c5cb9bf0a2ae556cdedda65b3578f7bf2cdce8bb404d9b043efdd19c",
+    "k": "ce33d0c943842d7217c61a1cacf30831cb924f27fb16588c02ec07044d090c83"
+   }
+  },
+  "neumatica:6.2": {
+   "titulo": "Velocidades y tiempo de ciclo",
+   "grupo": "hidraulica",
+   "grupoNombre": "Simulación 6 · Hidráulica",
+   "huellaOriginal": "95d12aa1cdcacae78750ec7a34fbffb15011a4645acaaaf2085fb905bd8ba9d6",
+   "huella": "95d12aa1cdcacae78750ec7a34fbffb15011a4645acaaaf2085fb905bd8ba9d6",
+   "campos": {
+    "t": "43aeca5137859aba031f2a95064665b9bc4771939696f967fb6d5dca53a74ac6",
+    "enun": "26626be2e0f7e0997a5be39413e5b4dd4f8d009bded885c2b162345ea059f755",
+    "sol": "47bdef0565c6f7225e3b96eda300274ec9563139ac9dfeeb76502bfc3bb94aea",
+    "res": "33251a04e68e14a03dc8d498df61299bf6614ef539d35a2ccdce52ac27ee09c2",
+    "parts": "88c701413daece04d32774f6dda808e14418fff8966406f5b3fb6a03c48895fd",
+    "k": "744da5cb456661716b22d7940f358073f4035abf9de5a7c74de9fa0b9c90bd5b"
+   }
+  },
+  "neumatica:6.3": {
+   "titulo": "Potencia y pérdidas en un grupo hidráulico",
+   "grupo": "hidraulica",
+   "grupoNombre": "Simulación 6 · Hidráulica",
+   "huellaOriginal": "271a782f906f52843f3ec57cc76f01697859da496bc0b44421fd4a8ada5b1ed4",
+   "huella": "271a782f906f52843f3ec57cc76f01697859da496bc0b44421fd4a8ada5b1ed4",
+   "campos": {
+    "t": "8eaafa8afb1c5ca067f3390217ea068dcc3b595c7ac7101f30836d9c24554c54",
+    "enun": "e2ca057d977d040995bb2afae6a5af7ed5acce46714a76c4b5e41ee79df540bd",
+    "sol": "21b900a823f1e679cac1e56abf599eb361a86f14f29ab0505fb4cb56eaf0ac92",
+    "res": "b1434605afa01ee3b5fb6b4124db0a05886269e1e22d9d1581055f519ad00ac5",
+    "parts": "785e6256e8e6a507969964d36aa3e81eae3051a6936c484fc241878a0bd4a717",
+    "k": "1d8c63dde3626ed3368ddd536a3e5a3d4ea62376d0608db3e4e95f90aae17035"
+   }
+  },
+  "neumatica:1.1": {
+   "titulo": "Elevador hidráulico de taller",
+   "grupo": "principios",
+   "grupoNombre": "Simulación 1 · Principios físicos",
+   "huellaOriginal": "12d1264d5da49d5cebd3fac65fa2684d86e2b0de3d02f8bdedabcf548037b578",
+   "huella": "12d1264d5da49d5cebd3fac65fa2684d86e2b0de3d02f8bdedabcf548037b578",
+   "campos": {
+    "t": "fcc43b3ecc71eca8cee885ce95991023a768a723ce0c047c3fea2698b7564825",
+    "enun": "254bea7944bfdfbd3fae01e6a582de6996b70187bc9d46210280c688033b342f",
+    "sol": "9e67160ef460225f61550945842f8cc9694b0086471e4665577ca23c3e659843",
+    "res": "3dddef80a73082321650497aefda958811acf9a8d997d04c6a23581960eb06d0",
+    "parts": "47c7f01a7d31b583e9d6a37bae9bfd50be166396c093b505247839c4efeca07e",
+    "k": "5a129f3708acf45ffd116c35001535dbc8cc45540b50d6bdf7bcd7f5e6831789"
+   }
+  },
+  "neumatica:1.2": {
+   "titulo": "Depósito y compresor",
+   "grupo": "principios",
+   "grupoNombre": "Simulación 1 · Principios físicos",
+   "huellaOriginal": "80765b6c7823da6bbf7c8637bef55b9437764eb9f63879af27417cba7ca7d0b1",
+   "huella": "80765b6c7823da6bbf7c8637bef55b9437764eb9f63879af27417cba7ca7d0b1",
+   "campos": {
+    "t": "0ca6e6d74f2aaa92039cbed1ae70e75ff485ed3e3de9c41828e389dc0a470a78",
+    "enun": "b40c1a46cbe135c26d946ee9669a0abe40dee32ee6d63b6ebef701e23007bd48",
+    "sol": "99f24f99213ed551f9aa5ba7b6aa4452b6a9b2afb8cd3e4087f5073293f74e9f",
+    "res": "2cc279029e5f131f34c2ba41b64c8a4163ea5054f0af3dab06e20ee963eafc02",
+    "parts": "956b2da22ad3b71a8e8833fe50b63f4e9157683c50b4c5f1cdc3e042b4248ffc",
+    "k": "ab2aacfd17bbb490fa9408bb49c0d69831e50c0f79b6f75d6a8d3db5417b02b6"
+   }
+  },
+  "neumatica:1.3": {
+   "titulo": "Botella de aire comprimido",
+   "grupo": "principios",
+   "grupoNombre": "Simulación 1 · Principios físicos",
+   "huellaOriginal": "2fdb98552e8a2f3ef3c36ff0574fd6e1967198fd22ef26ea81c399bdd58223af",
+   "huella": "2fdb98552e8a2f3ef3c36ff0574fd6e1967198fd22ef26ea81c399bdd58223af",
+   "campos": {
+    "t": "18b6b490fa0b7843761e20058193e63e387026473ede9ab58fa0daea3ee53fd0",
+    "enun": "93d848c3ccac73e0ca4be1a2b46a74b5454acd046e085df940f771380c75527d",
+    "sol": "e1ae8d8d141dd7009accadd8c7975e156985fcaa1a9ca1c9091a44c676d43cb5",
+    "res": "d0865186d96d346c090be5ec73d02dd7639b5f87ae44b2f09c90d697ba13e23d",
+    "parts": "4e08dacd4d86e51bbb4cdca65fcc79a7134559a5579fe1de630bd14e34a2c3f6",
+    "k": "095674b5c202b61f672552271401e44111a26e697df4c730dd014c429a6b31fc"
+   }
+  },
+  "materiales:2.1": {
+   "titulo": "Cable de un puente colgante (modelo UCLM)",
+   "grupo": "traccion",
+   "grupoNombre": "Simulación 2 · Ensayo de tracción",
+   "huellaOriginal": "1730b335914bb0c0562726b2ba504a35f92e145537b3bce6704d52e380f6eab5",
+   "huella": "1730b335914bb0c0562726b2ba504a35f92e145537b3bce6704d52e380f6eab5",
+   "campos": {
+    "t": "4d3db26a0d8bad81f37528fc686fc365a0d049ab90f680a1678040b121b71b8e",
+    "enun": "b8afd293592e23bcad65acd29c25da9afbfc1714db9a8e2143d6f70bdf136523",
+    "sol": "afcaaaa8ad2b5bbd8709bf745460dc2e39d12561450a7a4302680dc79cbe9922",
+    "res": "6f7a6aa86d1ff1dda660a1da9178d8440f5cbedf18aef8baddad1014eb42c027",
+    "parts": "fcb26a6765176823da51c84ed8cbb70f9f61d7257d7af34afb8f4c9fe2c6b2fd",
+    "k": "09b96e7d42da07c5a3cda393cbd963a96a23e4a9508ad540d83062012d4b551d"
+   }
+  },
+  "materiales:2.2": {
+   "titulo": "Ensayo completo de una probeta",
+   "grupo": "traccion",
+   "grupoNombre": "Simulación 2 · Ensayo de tracción",
+   "huellaOriginal": "4f618f4c9b32e41ae36a3253a773f05d2d5978c403f61388521bac8bdaed880f",
+   "huella": "4f618f4c9b32e41ae36a3253a773f05d2d5978c403f61388521bac8bdaed880f",
+   "campos": {
+    "t": "71e0ae7074a9eb595f48be44fccb544d5bfe90489863a186a364355186804a81",
+    "enun": "064f47944a3a0aaf89b128c81a84700499b9d5377bd4db0a7a80f2d06b0c9698",
+    "sol": "74bc1c1b745e2a46640607fc8bdc149b9d29a8e042e1845bd9a067ecaec99579",
+    "res": "c85d0a17d074b94e1df92810a75ea2f407d7a2cb7b36050088099dee436e04bd",
+    "parts": "1615ebfaa2d161c4685c99ef1d941d34f76c42d970d930a586e637bf9fc3071c",
+    "k": "3e036efcf55757501258d2ad476913d261cff1ef52ec7cfd36777dab08c91acd"
+   }
+  },
+  "materiales:2.3": {
+   "titulo": "Tirante de aluminio con coeficiente de seguridad",
+   "grupo": "traccion",
+   "grupoNombre": "Simulación 2 · Ensayo de tracción",
+   "huellaOriginal": "d454b7c6be2378fa9964eb6de59f17d123f05f6c9433d045787d9bb12f4c1ba1",
+   "huella": "d454b7c6be2378fa9964eb6de59f17d123f05f6c9433d045787d9bb12f4c1ba1",
+   "campos": {
+    "t": "9eb79046bc40116c64b322300473c7d40e4c28837c1eba7b7e711fb9ceb9b304",
+    "enun": "3fa5a76dd17f10a7573e6592493d7bf6300db331a7015e32be73afad7af13a89",
+    "sol": "9050a99f3d891d54ba91d0b34fe7de18f44adbebfc42a9a7255c64b83e611739",
+    "res": "a4e0da8a3aa4864e3562cad9500addcd38477f3c9094ccfe3c22b98c743110a0",
+    "parts": "4d1f016ad19b56f38ec3e10e44ae38b2b8a4d36b586e5eff0910ac89b1530b8b",
+    "k": "9e520790e3c7fc9c24ff81bea0417afc055c816dd42a96a3ebe5e1fe139c98dd"
+   }
+  },
+  "materiales:3.1": {
+   "titulo": "Brinell de un eje",
+   "grupo": "dureza",
+   "grupoNombre": "Simulación 3 · Dureza",
+   "huellaOriginal": "06784906f18bc3ba733780f7f34a2a507bff10862feee0ba5df8e8b154136e50",
+   "huella": "06784906f18bc3ba733780f7f34a2a507bff10862feee0ba5df8e8b154136e50",
+   "campos": {
+    "t": "cc549ef4e113c954dbd1bbaa8c53972f997011c3460f1234ff962d71311e2af3",
+    "enun": "c085d9766a83fe9a9f1204758cf42dcd22487ce31bcd9c527c8ab2911f171881",
+    "sol": "37313102fd862632bcaf4060a84c78f7bed30cf634a51d844c1066c7cae1257d",
+    "res": "8239b5fa3b01411aac3bb12d0a6557de7e18c9c298d2fc1b932caaea3c87d851",
+    "parts": "13a79d8061e3760a7af706a6e6dca136119fd229e6fb09476cb088bef8c6a525",
+    "k": "e0e78d551315b87a6a36258957e2e57ce4cf7b0e71e1d2d4a32b4ac1fec1ee2e"
+   }
+  },
+  "materiales:3.2": {
+   "titulo": "Elegir las condiciones de un ensayo Brinell",
+   "grupo": "dureza",
+   "grupoNombre": "Simulación 3 · Dureza",
+   "huellaOriginal": "4193eceaf2ffad9545d19db7343961bd0bebb485b12a4f6fc288c46c31acb8b8",
+   "huella": "4193eceaf2ffad9545d19db7343961bd0bebb485b12a4f6fc288c46c31acb8b8",
+   "campos": {
+    "t": "b369ee74b30e87eeb393bc45526f096817de31225578186b915c6607ba6d9139",
+    "enun": "1b601e9e6d45e606a9fa15f77bec96918ed5e0f4fffacc0b16d3b0bfcfa0153d",
+    "sol": "ff51122c0782f83b5f3e452e37580b5348582c899e06f5c8530147c0dd4c2e82",
+    "res": "cb94480a042299200d350e31496c870267cbe9cceb06835c6b84091bc819e03d",
+    "parts": "4acc1bbe89d670c24296213c78a27a80c1edb9215a763487a4c97a81eb3ed148",
+    "k": "733ab234888542f34c4cc71b483aa2f2a85e7177fc6408bd73e9d3fae5a6384c"
+   }
+  },
+  "materiales:3.3": {
+   "titulo": "Vickers y Rockwell en control de calidad",
+   "grupo": "dureza",
+   "grupoNombre": "Simulación 3 · Dureza",
+   "huellaOriginal": "4e81558ad57b6b0c44b43bf7cb99bb00d347dec8562b0c0a6a30c1bd07e6add8",
+   "huella": "4e81558ad57b6b0c44b43bf7cb99bb00d347dec8562b0c0a6a30c1bd07e6add8",
+   "campos": {
+    "t": "1a1bb0adb59eef435994c9870f4471471471089aadf9bd69f8b880d4bb22c389",
+    "enun": "c355554fd5c2cc57535e3998d69f9ea2dca966e7bc50c28dc5f389248bbc93e5",
+    "sol": "afd468336bc323a8f3bc75c466d9cd480096e5f436707998bc96a83db832de00",
+    "res": "1581d2257185d73b515c3132c3a690ea7684a049017952249dbafc21f166af34",
+    "parts": "b3c584692093d3589789f192dc299ace1b50462efcdeda56eacfb79571611932",
+    "k": "4e691da3ccfae3fe5273f57a11d40cb671c0fa5112854e44f88ebad5ba315a88"
+   }
+  },
+  "materiales:4.1": {
+   "titulo": "Resiliencia de un acero",
+   "grupo": "charpy",
+   "grupoNombre": "Simulación 4 · Péndulo de Charpy",
+   "huellaOriginal": "d21273bdce2ee2562011f0145a6514f8a5e3e8a0adb2c55d53abbe45e44864a1",
+   "huella": "d21273bdce2ee2562011f0145a6514f8a5e3e8a0adb2c55d53abbe45e44864a1",
+   "campos": {
+    "t": "6be9f5b78fd868d507ecb3a0202f65ef4b7d3fa510aaa02c68b0cb9e91802269",
+    "enun": "74ecc57cfe994e6a030c36dd3f39a5b75c4f85945e88770a92589be84042a4c5",
+    "sol": "0002342f02431b12a2e3d9094a968a81770ea2eeaae70d5173b80bf23172f0e9",
+    "res": "333349de915518131e2fade5adb6f3c96af7f1e4960931089bf8bd438ba9b8b4",
+    "parts": "9b1f1f5a0daac4198ad2a31c74e361560540295f4553e1b8de151d9322687dff",
+    "k": "a79cafa51f9d7c1dcd45ab57ad7c46c13b5667a3b5770299bbfdc53836a7de29"
+   }
+  },
+  "materiales:4.2": {
+   "titulo": "Plataforma en un clima frío",
+   "grupo": "charpy",
+   "grupoNombre": "Simulación 4 · Péndulo de Charpy",
+   "huellaOriginal": "eb3e3bd5115b68d73392368cc12ddaf0a77955482480c4675f29ef48695d9beb",
+   "huella": "eb3e3bd5115b68d73392368cc12ddaf0a77955482480c4675f29ef48695d9beb",
+   "campos": {
+    "t": "08ad1b9c4aede87ea633177966ea8971f6c9598aade645530a9d51fd35533d84",
+    "enun": "04c69d0fddc27e00cc91322b55127090bbe169b20ba64ddc8dcc9d9ae4fef1b2",
+    "sol": "dbfafbcd3327d01a96281c103b2ee6c5c5fadcd77bb1eb87131bdbcee3416e48",
+    "res": "7a220d827f84a036a1a8baf279b1c6f9770458aff15ce8e7cd5eb41c688b7bcc",
+    "parts": "5e953706e6e468cbf1057b1d40a61206d1af98b2265ab10b118de126377942cd",
+    "k": "8f1a77caa7719ae9d3c0bdb6f38ec8fff41b9804caf46265de9fec8e1203a52d"
+   }
+  },
+  "materiales:4.3": {
+   "titulo": "Ángulo de subida del péndulo",
+   "grupo": "charpy",
+   "grupoNombre": "Simulación 4 · Péndulo de Charpy",
+   "huellaOriginal": "82f2cfc983fdd2dd4cb1cc19256593f4084ef4c89729decd0dd374fa449f4b16",
+   "huella": "82f2cfc983fdd2dd4cb1cc19256593f4084ef4c89729decd0dd374fa449f4b16",
+   "campos": {
+    "t": "fe5426f5d3153194d03fc0f1d2432184fcb02215339f07fe2b36a571e77fbfdd",
+    "enun": "8c1fbde2790637d46a6e610b3866b329e5df63ed0be3d5f50bb3ad04020b3a88",
+    "sol": "27f204f5c2665a835cdd506b0b89666ce640c5f80c3a45229ae1730ad9ce3c97",
+    "res": "66e7aadb2f6bb49f41ad4cece873e6903de1eda75653eb403012fe301b0c94a3",
+    "parts": "6488573fe338de2c3ea515dd02dbc4b2f0b97b149892cf4bd572803dc41e3a41",
+    "k": "7ff55a188ae751d4513bbbf95bf42d2db7fb2cb0a19abef23b1c4f5afad62486"
+   }
+  },
+  "estructuras:1.1": {
+   "titulo": "Los esfuerzos de una grúa torre",
+   "grupo": "esfuerzos",
+   "grupoNombre": "Simulación 1 · Esfuerzos y estabilidad",
+   "huellaOriginal": "82ec9f87353e1ad987406458dbfa95d7b7ca48afcea983dbc7909b62d44ace8e",
+   "huella": "82ec9f87353e1ad987406458dbfa95d7b7ca48afcea983dbc7909b62d44ace8e",
+   "campos": {
+    "t": "f745c7362439d04a93f56fe39734a5e0fd6c6a41cba79eee9f5ae78871cffde8",
+    "enun": "0f52067c188d35be0286a5e599dd7f1c858120846b27065d50324a2d078e1e8e",
+    "sol": "9e597eea78c47f4cd8deb27b0ce19ec1651bc1aad801ea4b4336c7f5a8ab1d93",
+    "res": "75adb1eb01286f34dfe968e8d6559b34b2c971196c49e8dd243829fdbb5eb3cf",
+    "parts": "881e1ca060ed2e4955f01fa4dad748f9f5f3132ac5f584741897584272097bc0",
+    "k": "5f22a26e43628662ab27356ef45560031e4105488b3c68a38842f0af1a16dede"
+   }
+  },
+  "estructuras:1.2": {
+   "titulo": "Vuelco de un cartel publicitario",
+   "grupo": "esfuerzos",
+   "grupoNombre": "Simulación 1 · Esfuerzos y estabilidad",
+   "huellaOriginal": "00686e98e5b7db5b413a29c4996a0c538640854bdd7a284f8285b7d2c67de4d6",
+   "huella": "00686e98e5b7db5b413a29c4996a0c538640854bdd7a284f8285b7d2c67de4d6",
+   "campos": {
+    "t": "091b8911f4de469b932075e0f620f5d3a909c8bd4c07a94b5d51e7fc8db25bfe",
+    "enun": "4b2ac010e10cfc0a3085992afeac592695ee5532625ff449a3ccabe0e77f6c03",
+    "sol": "7c67be661176053bee4bb4982887da507f62cd97c034fd43d23f3bd968f2540d",
+    "res": "0857097150b51bdd1a981c7fd2b24910c87694cbce4943ec4e47b123effa64a3",
+    "parts": "6df0f73d4da6c8e8cadd7d490a529a31eaac75d4207e5dd5e5f00842f827535a",
+    "k": "594340140608e110c28386b75c15191c90d1675e54377053d309dadbb5968f35"
+   }
+  },
+  "estructuras:1.3": {
+   "titulo": "Una estantería que vuelca",
+   "grupo": "esfuerzos",
+   "grupoNombre": "Simulación 1 · Esfuerzos y estabilidad",
+   "huellaOriginal": "e6f6c5d3b30b8a479612fd9ef7b4df7b35edb8c1d1edcd101e456e47366152ec",
+   "huella": "e6f6c5d3b30b8a479612fd9ef7b4df7b35edb8c1d1edcd101e456e47366152ec",
+   "campos": {
+    "t": "f586db02771cc56bbdf3933e4c0a79f778a34263672229c0ad953f1f74bcc3cd",
+    "enun": "3cf5d79b1836c1d5802ea6284562d2ff5c01c7044129a3a80e6e97b06b311621",
+    "sol": "815186c9ed107d324f9e97919d16800da9e62e9858f9389957ee8b25f10e067b",
+    "res": "1ec37d65a447493c6753290610e9ec3257099ab058532f2ca238661069d71e51",
+    "parts": "56b5ad5567ea9818b50741ea86852ed8bacae52fcdf4a6cdf2cad1684ddf0e0c",
+    "k": "6fdd372d19345fbb5665199ecf07a33b4fd21cfcbfb91f1091b8176302ace997"
+   }
+  },
+  "estructuras:2.1": {
+   "titulo": "Viga apoyada con una carga",
+   "grupo": "reacciones",
+   "grupoNombre": "Simulación 2 · Reacciones",
+   "huellaOriginal": "e747b203f1059997cc3c688abf3f5559f73a6fd55d03ff7e5068c7fc4b7eed15",
+   "huella": "e747b203f1059997cc3c688abf3f5559f73a6fd55d03ff7e5068c7fc4b7eed15",
+   "campos": {
+    "t": "f6db4fe90aaa7a7abf8d91d198c2cb4f47f266cab85b870108a09ad2e5aa4c42",
+    "enun": "c5ea1eb03cdbc48b0becca60adca35d270c18a850c73567e312b0076331d3861",
+    "sol": "e2e18a232a25989cd847cf50d6fdb2745e023e40a111ca1f303a951300d32ce6",
+    "res": "34ae1647d634b5f3416af0e4092bedde3696936f6bfc47bb82b0afbf2fff872c",
+    "parts": "1e5790b3cc12f36e2cdc9e9d6a9fa094c60667de349d26a47f5d815bf981153b",
+    "k": "452115b03902280f0f77b4a8f450b226e86a37ed3dda0ab381b6dd02f5983374"
+   }
+  },
+  "estructuras:2.2": {
+   "titulo": "Viga apoyada con dos cargas",
+   "grupo": "reacciones",
+   "grupoNombre": "Simulación 2 · Reacciones",
+   "huellaOriginal": "1cf994772432a4d327c684cfca4023ba9e8c79868f5061f96f8e67cd7c46d684",
+   "huella": "1cf994772432a4d327c684cfca4023ba9e8c79868f5061f96f8e67cd7c46d684",
+   "campos": {
+    "t": "97c5b2fc1db1368221be3bd62d2358c6c4986adcbf0df27e1b668deb907eaac7",
+    "enun": "701c7230566f3a6199cabccbb524b35feb7a791e55029e011262f76b7eda2d29",
+    "sol": "3a715b2dcaae2842b69036004c71502662660966400104fbe5032232158a00dd",
+    "res": "0a264f6e565f74e63bd05de72e413852cfee4faec8d5ed41e67918369cf8b2b0",
+    "parts": "564945e32429a252d60e6863011af52d5b5fec148730b5fcc7f359da7adaa4ca",
+    "k": "94749cab2669b4f9b10e21e18b8695213b05c4b206f204d8a2eb09d4db957b20"
+   }
+  },
+  "estructuras:2.3": {
+   "titulo": "Voladizo con dos cargas",
+   "grupo": "reacciones",
+   "grupoNombre": "Simulación 2 · Reacciones",
+   "huellaOriginal": "6eaf12e04b733c172453e5e8e42e96bebb3581eec8b0c89dc942eacb980280b4",
+   "huella": "6eaf12e04b733c172453e5e8e42e96bebb3581eec8b0c89dc942eacb980280b4",
+   "campos": {
+    "t": "e372c5bebce189a14712824807218d108c95665d4098f0aa2d5078d90c331783",
+    "enun": "bfec403a3f63eb6d1030335fe7f3870e1b3849b0df7568a5d67a6c14628b7063",
+    "sol": "395b2bc814f19daeb4eb54c6ee368a89f70d68187def213375813272845a2848",
+    "res": "55af580a5ad08bf9ccd7a80455de390f0840d0ac81a0fffa91b85588afe4c295",
+    "parts": "319efaa8e0873e64616caf9045b52e0f7eb1667c9220d60dfa5395246c9e69db",
+    "k": "9ab82ceb57c375cffef4f7630579933685b15f9c5217ced4894644c505916da4"
+   }
+  },
+  "estructuras:3.1": {
+   "titulo": "Carga en el centro",
+   "grupo": "diagramas",
+   "grupoNombre": "Simulación 3 · Cortantes y flectores",
+   "huellaOriginal": "8368a6c8622c0e3d2f3cacc155fdbf4719d74a97d7f7bb57d2944311f276febe",
+   "huella": "8368a6c8622c0e3d2f3cacc155fdbf4719d74a97d7f7bb57d2944311f276febe",
+   "campos": {
+    "t": "b3cf61137fde88bb6237dbcf14dde6376527a91029a83ba9107da1fd7952744d",
+    "enun": "3862442850ba2c34c903d9a8fc6cc8eec3ca542d5eb04cf16e43e2aa67bb9e2e",
+    "sol": "3706433f6f7a230cff60ba5282a222dff64f84666730ddd8926db1e0739092bb",
+    "res": "dd6fd946f2e29044b32ee5228a0b96b110c299bab1e9e6abbfc383e38e029a5d",
+    "parts": "f086714c1cc26dc997dfcde25551847de1e1799059ffd368825d74406bf55d9e",
+    "k": "e2f72f8c1cad893b26e8a20e46c46e3e26dcb99e9f894fcc41c64e805572afdc"
+   }
+  },
+  "estructuras:3.2": {
+   "titulo": "Dos cargas puntuales",
+   "grupo": "diagramas",
+   "grupoNombre": "Simulación 3 · Cortantes y flectores",
+   "huellaOriginal": "57af930e1b24ea6e4714c8053aa127e6ed10e143743c0d18b4fde98593b3618e",
+   "huella": "57af930e1b24ea6e4714c8053aa127e6ed10e143743c0d18b4fde98593b3618e",
+   "campos": {
+    "t": "af19ca69b2106f5d67be82a5b69c86a04700db91038c3d9fe1bab44bb75d39f8",
+    "enun": "122e6fc87c798036fec8d1a8c00a305c8d1dc3eb40d1b9fbfb10dd50a6c81d32",
+    "sol": "5818f097f90944afec24f493462309a6ad972566790b1ff6c1a402bbf471d75e",
+    "res": "924ca95ecd101db15932177b042e64085becb8de80b340842e1b950dcf63b959",
+    "parts": "fcc1d440a4e5a041f0b2cf955ff79957fedcf2319b0810a9a42be7b9142295fa",
+    "k": "b49a2850c5bccd787af002f53b60d65026848163c1c4a8d5d6e733343c591b4d"
+   }
+  },
+  "estructuras:3.3": {
+   "titulo": "Voladizo: cortantes y flectores",
+   "grupo": "diagramas",
+   "grupoNombre": "Simulación 3 · Cortantes y flectores",
+   "huellaOriginal": "19a363d5f5bc48d51867fb4dbbe4345777e42a874ba94c7808b5a381bb25b020",
+   "huella": "19a363d5f5bc48d51867fb4dbbe4345777e42a874ba94c7808b5a381bb25b020",
+   "campos": {
+    "t": "105333717756afe130d886338e6721f50f499bdd63a260623d56eb576e1479cc",
+    "enun": "55cc191a7bd720e9394e5dc044888a8d728dbde9c47a5711a285f4c7d6ff94c3",
+    "sol": "32b240b6638ee2b0c15340f265097bea5c5a2878b52eda1a25f096a4aa4c96d4",
+    "res": "c0ffa2210525f0727c2f01155588e797845779669fb30412258b0a4910f48b13",
+    "parts": "1882103fff783c274a3571a4758a5315dab83937588d6070fcf3f72c9fa4aa8e",
+    "k": "c75ce67674b491ddf163465fe530b8f88aaf8fc8b65ee7c4b408c979be9d27b2"
+   }
+  },
+  "alterna:1.1": {
+   "titulo": "La tensión de un enchufe",
+   "grupo": "onda",
+   "grupoNombre": "Simulación 1 · La onda senoidal",
+   "huellaOriginal": "85d2da84cb185f6a003a6a35746f783d1bfc4c625672a21c465425f28067a222",
+   "huella": "85d2da84cb185f6a003a6a35746f783d1bfc4c625672a21c465425f28067a222",
+   "campos": {
+    "t": "8ffa37468dfe804ab6311dbcb33fe20d96315474f1a9b3513fc27280e33fc8fe",
+    "enun": "c95b83cac61cb2fcf7ab04739acdd896c642a5d48f2e49ffb7f780daa565cb54",
+    "sol": "7d09c8fa5f9cf0d0d079523c2508a65a7e74fd097db06604733965eb0420130d",
+    "res": "f37b7b1384c99ee6810c46a4d2460f3b7451660a6e4c655d76a1695c9ed9bb96",
+    "parts": "59bc4faba9b84521c9d850db32084e1378562162a2aa18f0e4ab8d12b4782831",
+    "k": "8dc524b23962b173b4e5779083dc2f96b44e521751587e409de0ee3e323edbb8"
+   }
+  },
+  "alterna:1.2": {
+   "titulo": "Lectura de un osciloscopio",
+   "grupo": "onda",
+   "grupoNombre": "Simulación 1 · La onda senoidal",
+   "huellaOriginal": "be7f839d42274603db70cb4d455504ebc08a82e712ff323d08d63070fb2c44e2",
+   "huella": "be7f839d42274603db70cb4d455504ebc08a82e712ff323d08d63070fb2c44e2",
+   "campos": {
+    "t": "c3b3cdd739548d27e79083349b9d43037d51d19228545ba212151a4c43337ca3",
+    "enun": "2aa41891ebf414c0529a5987c1ad9690fadd6a8a3dfc196243b8ce788504ba23",
+    "sol": "a910be51bb835472582e7fbcda56631b190f4d96cc754cd3c5e020a9d1315763",
+    "res": "8e2a52d749d041adf8d667977b562d5cdb671bbdf5bd555d0411b96c31a2e16e",
+    "parts": "0ee976a934acd0879e4ce2eeb6502ab431cb4f749c309640f3c0c3735d71789f",
+    "k": "24af72fc64943faac91f51d9f35b3e984dd8140b0aff4819c5bbc515b8a27193"
+   }
+  },
+  "alterna:1.3": {
+   "titulo": "Alternador elemental",
+   "grupo": "onda",
+   "grupoNombre": "Simulación 1 · La onda senoidal",
+   "huellaOriginal": "5f080a592a47ca2df73c0f11ac3ff73d300ce08dfad93cc1a433db6696420181",
+   "huella": "5f080a592a47ca2df73c0f11ac3ff73d300ce08dfad93cc1a433db6696420181",
+   "campos": {
+    "t": "1edc13bf7df608fe01f9c74740ce5e1e678e76c8811e4569cc81288e8aabbfb5",
+    "enun": "7850265b8b2c1c0b20427a6de90464ecc5eb2ae8190efa7c5468cd4ea43b6346",
+    "sol": "3489d390db95fda936a9113010c0030f88f3def27b2c751c90157c6302b22486",
+    "res": "af8d0548d0d158fdd488751b120feb443f63ae84c6412072b831be02d9d408d3",
+    "parts": "1dc33a6f99f5ca8344e26af15a9ff6e7cbd926f385ac3d75ab1ca0f94235ab66",
+    "k": "2f8586b4f9719c337e593ad1f558313e259d72d58aec8b73837001b0f8054160"
+   }
+  },
+  "alterna:2.1": {
+   "titulo": "Una estufa eléctrica",
+   "grupo": "receptores",
+   "grupoNombre": "Simulación 2 · Resistencia, bobina y condensador",
+   "huellaOriginal": "41b9489542e6d8ca8a6849cfb510f562b3fa426ef0a960d22ea4de181bf2fb13",
+   "huella": "41b9489542e6d8ca8a6849cfb510f562b3fa426ef0a960d22ea4de181bf2fb13",
+   "campos": {
+    "t": "41333e989d647964cbbf6ba40f5514a83a3efc03a1eaa3c8b236e2340576f6cd",
+    "enun": "ba5b78d72074358b997af93fe48dc432ed6b104ab5a6010a2151eb894fd9a1f0",
+    "sol": "d0e7bd4b999e6239c6b5ceec70b216b9bb19bcf1a19bb44331112b14b4c03fc1",
+    "res": "b695016e4ba5b5001b81fa6d20a6c93be0307d11f3683949e255fc1167775b25",
+    "parts": "9d94893457c12a1ccef1d811289684d9791a2f7ee2f56915ec5b2a6a40a82353",
+    "k": "eb66fd18787c42b572741cd7bf3554860747eaa9d4482b385327e0587aef0a27"
+   }
+  },
+  "alterna:2.2": {
+   "titulo": "Una bobina ideal",
+   "grupo": "receptores",
+   "grupoNombre": "Simulación 2 · Resistencia, bobina y condensador",
+   "huellaOriginal": "e2dddf41366baaba37541795beb4689dff7b4e30c67a8e0eaa9e61a23d29d87b",
+   "huella": "e2dddf41366baaba37541795beb4689dff7b4e30c67a8e0eaa9e61a23d29d87b",
+   "campos": {
+    "t": "94f1c5e35532e304c7c531c0da804f3405901ef77dbd65016f0974d9a2108f3c",
+    "enun": "f552618886b785f48a2b8226d97f242df9fb7224c73df6abe1b16ea811374733",
+    "sol": "827c706c49979afda8b6159adceb274983aedaa84d05ce8b3f0260fbb67fcc0e",
+    "res": "12076c339f18b40289b49243027979b14e7a84fd5925aa95d27af96127b7735f",
+    "parts": "f37d0666ff57a93dca22ad6ded91a3c47efc28e55b2293764a461db826ba0b77",
+    "k": "c93ac6f56cd2df78eb53eaf11b030d550427ab1f88a0f8bf17115d6b609ea2a0"
+   }
+  },
+  "alterna:2.3": {
+   "titulo": "Un condensador",
+   "grupo": "receptores",
+   "grupoNombre": "Simulación 2 · Resistencia, bobina y condensador",
+   "huellaOriginal": "9b2ac17e2e080ddbd495f88956ea898811ade66ce1a88cfdc40612d7f65973a2",
+   "huella": "9b2ac17e2e080ddbd495f88956ea898811ade66ce1a88cfdc40612d7f65973a2",
+   "campos": {
+    "t": "ff0535f2f70f6efb2664c94cbf17392b8107f4a4c4cca4e09e6bc92b17f456d6",
+    "enun": "bd852c3a57dc0631199936e138d7bcd56b3d45288cab4250768a15804c525ee1",
+    "sol": "8c2452c5c6c1dcbbbcf5184d8bafbcbd92e0717b32f0a581a57a10f74b29ea70",
+    "res": "aa45ff49934bcf8aa4a4af7086aa989ec873486c10a48d3cdf1e12e24a712239",
+    "parts": "24ca7a57efb32bd70df79ceab1adae85d1ad38d8481972a65818f5aa5e88446b",
+    "k": "f24f8d3e5e641fcdc50e9b8329b4c452b8060bf1193ab3ed463d478de9a950be"
+   }
+  },
+  "alterna:3.1": {
+   "titulo": "Circuito RLC en serie",
+   "grupo": "serie",
+   "grupoNombre": "Simulación 3 · Circuito RLC en serie",
+   "huellaOriginal": "9fba17d2f38332c7e906a05a1251f0a13cbd66b286c6d2cdca25f51a10ed7c65",
+   "huella": "9fba17d2f38332c7e906a05a1251f0a13cbd66b286c6d2cdca25f51a10ed7c65",
+   "campos": {
+    "t": "1579a6867820d3e0bd4269db47c5bb642935d15ba03e96d1f97b93a93baf587a",
+    "enun": "6a7cc58a1c7542498ad42042364cbcfba27de5014aa06f2bdea69e9d962fc40a",
+    "sol": "036f7d28a201c4637435c032f3d755962b8f76e19a9a514d46c52e3ec1ff1e78",
+    "res": "9c2610a627f2b7d8576b80671f3e7d4247514dfe714f153c6fdd4a0f45d63b97",
+    "parts": "9e86d58d19dfbeaa312e762208cc15ff2c040df9e2825ae946962a1e907d8129",
+    "k": "c3a8bac8957112a33ba4a1fb68450ca0e994182c6e4b4b0412054f10065a9c31"
+   }
+  },
+  "alterna:3.2": {
+   "titulo": "Medida de una bobina real",
+   "grupo": "serie",
+   "grupoNombre": "Simulación 3 · Circuito RLC en serie",
+   "huellaOriginal": "876899525583323fad09b431295bb69a6c3f082e34ab4a65e75877a963a371d7",
+   "huella": "876899525583323fad09b431295bb69a6c3f082e34ab4a65e75877a963a371d7",
+   "campos": {
+    "t": "3f4414e5dff2de5ef3da92fc0ce52c5f691ad4f7033d54461c2c231ecea24d80",
+    "enun": "b9f9f828678439a34a6f89c1301289ba4a937f7dcfde03d0086e98d089c23565",
+    "sol": "a9231efbab4ebb0e612b95341d941289b15f8edfb0cca55508564394880c52dd",
+    "res": "4a7626192dbdbf33f072de7b220eb834d87499a5961baf1cb7914ca1b54bdbc5",
+    "parts": "1bc6b521158acef40eb6361cbb00fabe836ce75880e6a8f4d173369e59fd5414",
+    "k": "df4dd250a6a43a74c4d598e33119b0cc740271dbecfcf74cfda40d9196f615c1"
+   }
+  },
+  "alterna:3.3": {
+   "titulo": "Resonancia en serie",
+   "grupo": "serie",
+   "grupoNombre": "Simulación 3 · Circuito RLC en serie",
+   "huellaOriginal": "4e9902e2b8ea4d68f88400956aae2a7e6fae071d26b8ab19f96cfc259e67988b",
+   "huella": "4e9902e2b8ea4d68f88400956aae2a7e6fae071d26b8ab19f96cfc259e67988b",
+   "campos": {
+    "t": "05bf158dc36ec7399deb5de7a4ee793b096b653f494ea926f498446d884269fe",
+    "enun": "8d98ac272c79b3c81192e279b3aa1d2dd0f95fcaedbcf598c73e0fcef405fc83",
+    "sol": "3d0cb8893684883e95dd93cc2176a1213c70c3385d07dbbf66d1b1e510304caa",
+    "res": "d6bb37a45e352cf5f9352f369eca96c4d586a2a2b17bc55a0e562f38f0484ce6",
+    "parts": "e58cd10c5839ee4b891a209092f6c4493353b40b10cf11a45ff26c5f481ce9b9",
+    "k": "bc50062c372b4d8161822c07d1fc2d0da321d33bd96701b65cd0259c4ee7e2e4"
+   }
+  },
+  "alterna:4.1": {
+   "titulo": "Resistencia y bobina en paralelo",
+   "grupo": "paralelo",
+   "grupoNombre": "Simulación 4 · Paralelo y mixtos",
+   "huellaOriginal": "7295e9cbd1e7cd98ef946304d8c06fd31096d9e2780d680bac703efff0b183ed",
+   "huella": "7295e9cbd1e7cd98ef946304d8c06fd31096d9e2780d680bac703efff0b183ed",
+   "campos": {
+    "t": "29daa0c221fb2779e20ebaba09ae3a18ebe8e01d1945fb941b9b601ebfed3de3",
+    "enun": "baf91518921dca69f1f7968090a90acc1399c844bde3883d95358cac9d6a46e5",
+    "sol": "156b8a15dbc616bd237b9dd654ff186b708dcb7a5681b1df60e9d755cf544090",
+    "res": "52f4649553f6b672bb419ed01828228cfd3e4978be45d514bd77007bf7272a1b",
+    "parts": "962f0e05af773a7a0688da775887e09ff6b43b4b8673059e25922a054ad517b1",
+    "k": "1937072df9ec2ead531bd34ee50d724984cf00211ad3f5df7998c03452afbf31"
+   }
+  },
+  "alterna:4.2": {
+   "titulo": "Un motor con un condensador en paralelo",
+   "grupo": "paralelo",
+   "grupoNombre": "Simulación 4 · Paralelo y mixtos",
+   "huellaOriginal": "c2047f019d8478a0b1c75308a0ca768b9ddda83ece527048c30fb5fe2575a45f",
+   "huella": "c2047f019d8478a0b1c75308a0ca768b9ddda83ece527048c30fb5fe2575a45f",
+   "campos": {
+    "t": "934dce672c942edf50934a960aa073085298f8c18af18141d732108896dcc07c",
+    "enun": "d2d4cbfb21206f5f5f097d283a4ee4f5564a350d486aff8b92ea6b1e8438a838",
+    "sol": "f4bfbddbc0becd5e10ccb246b3f45d6400495de92612d4486e435f0c63759dba",
+    "res": "74dd824c943b89f433a420ef04f8885b8c5a40877253d5c2fd4f3cc59084aa46",
+    "parts": "e3fa45c495230d748cf1c3433ecbfa218c6a77bd081aa1a42edd8d29e0592316",
+    "k": "112c31b74b0a9bec458ac6a700963d278c49e1e43b61db5c5c7ecf55ee7f235a"
+   }
+  },
+  "alterna:4.3": {
+   "titulo": "Circuito mixto (ampliación)",
+   "grupo": "paralelo",
+   "grupoNombre": "Simulación 4 · Paralelo y mixtos",
+   "huellaOriginal": "48df0d77b62a7ed4b67cf8486b12bab158feb00854985dedbeeb242d70825eff",
+   "huella": "48df0d77b62a7ed4b67cf8486b12bab158feb00854985dedbeeb242d70825eff",
+   "campos": {
+    "t": "b66ba20408ff7602a7866e2bc7717aa92236c6dd1e6508d7e6d5819ee056d01d",
+    "enun": "d58b44f80d3bd9d74776747aca8c6e294cf5d35592fdd87491585955d32f6ebf",
+    "sol": "79c1eb10759f12f30a65f46acf645ad5f9f7ad2eef0cd56c50b513fe5a3b866b",
+    "res": "5fc75405b842beabde04a57e861d1ef6293dbad4202262593d8f5f73725af87f",
+    "parts": "1d1ab52600f42708a6cd278cab8362ed077268bab495f81d63ed2f528bd4e32d",
+    "k": "ab70ac5305c92d110b716824588a1981c4649869792226c6ef5b40cdeadecf5b"
+   }
+  },
+  "alterna:5.1": {
+   "titulo": "Un taller con tres receptores",
+   "grupo": "potencias",
+   "grupoNombre": "Simulación 5 · Potencias y factor de potencia",
+   "huellaOriginal": "215d30df35e56299dbec224dcfea025296640082878c0271f7b4201bebfc6f54",
+   "huella": "215d30df35e56299dbec224dcfea025296640082878c0271f7b4201bebfc6f54",
+   "campos": {
+    "t": "513dcbe63bebbc0fa6a4e183a5391169b0f914630c7bbb6b8543de96e229b6f6",
+    "enun": "5a4b1fedcca9e4c9877db24786000591a6e362474cbf4a0aec0e162bc4a9735e",
+    "sol": "4a971a9cc7ced425b25bc36be2df7fde6df13df5573a5d92bec83a411c6e7754",
+    "res": "5859d9b52aaf8600ff89f3981dde6abe9201bdd59aa3726e3e20b795182197bd",
+    "parts": "9cfc278933465a69122e6d9559dc2db57778c838cb6dd04b3141f58c344af1cd",
+    "k": "89b4b29229cae0fcbf9d8b6d988c87736a03fab3282cf035d16abe028eedea72"
+   }
+  },
+  "alterna:5.2": {
+   "titulo": "Mejora del factor de potencia",
+   "grupo": "potencias",
+   "grupoNombre": "Simulación 5 · Potencias y factor de potencia",
+   "huellaOriginal": "1b913d44b570fee62b64ef9876ad9efb06e73356cebb8f4f2e8ab3726ef0858e",
+   "huella": "1b913d44b570fee62b64ef9876ad9efb06e73356cebb8f4f2e8ab3726ef0858e",
+   "campos": {
+    "t": "a2cf2c038521c42a58f417c2503c0d89be3b2dcde8ef27fe4324c4467aec104c",
+    "enun": "e47bab073fe22d1000953d3d1a1b42c9ed0e59e52ff5671846e837e62e00bab1",
+    "sol": "be37abf544f7e50445f5024d08dac5abc1c1dc78cf96af8055917631580530c8",
+    "res": "35c0f67a719192140cf461a39a4e42b0ffe253f5d21d023386a3550b31fe258d",
+    "parts": "a1f501b97f15c82d26e881523a289e9c4ad27647c38bb0d7c7f7ab4e7853fc9e",
+    "k": "83bcbc1d077cfe710aa31dadf92afffaedbdf8775add61af6cd46b80768e53b4"
+   }
+  },
+  "alterna:5.3": {
+   "titulo": "Medidas con vatímetro, voltímetro y amperímetro",
+   "grupo": "potencias",
+   "grupoNombre": "Simulación 5 · Potencias y factor de potencia",
+   "huellaOriginal": "dc4b3a5881665b6c24b1d6083d22095dec37d12e04603718042246ce43ba582b",
+   "huella": "dc4b3a5881665b6c24b1d6083d22095dec37d12e04603718042246ce43ba582b",
+   "campos": {
+    "t": "5c51ffc2660551819e87c3801e517f46c3fa668bda4be6bcc451519addef5040",
+    "enun": "875ccd2be54d2abe4e3c4f4aade82837e14c6d74d86fd430d780cd1cf6dba729",
+    "sol": "c5d58839a81de4aba56504b775321c98528becb529d883856f998ae9cbf0483b",
+    "res": "4d3f7addf341c11ad3f2eb5b47cb82278734884555f4511e515827d0a31908ee",
+    "parts": "8aa196b6bb6f9b05eec48ab617325e88afb21dbc848f17675777ec173c771805",
+    "k": "3fc6ba3fe360f15972e24c9571573b00852759ba04e6968e62ce63362f1b231a"
+   }
+  },
+  "digital-combinacional:1.1": {
+   "titulo": "Conversiones de un registro",
+   "grupo": "numeracion",
+   "grupoNombre": "Simulación 1 · Sistemas de numeración",
+   "huellaOriginal": "e5ca5e80fe6f2d8c904660bf6e7492f5bed0c77c1d601991e42e00e2b5705c33",
+   "huella": "e5ca5e80fe6f2d8c904660bf6e7492f5bed0c77c1d601991e42e00e2b5705c33",
+   "campos": {
+    "t": "8c6ae0b8e5f4b2e3f05333cde7252d7493c6346be8c79e31531e21e7fcaeaacb",
+    "enun": "1c9a11c455e94a9979fd4c584218102ad3032dfe5aaee995d5c1ce87bad288f6",
+    "sol": "009478a5c55dc06e6ecce4c38d4bceaf990c3f5d6fee44ba11f562db7e41fb7a",
+    "res": "e0f46a39f88000c758b2c0cd5abc870eed7af30b1a7287b8d5ef138aabc8538a",
+    "parts": "a2fc03c44533a5e64bd67fa4b17d5d355a09937a9233425547f644ef8b9b491d",
+    "k": "367ac3f08979f5e08da428344b5a6d7ed1b8ce8cac0c9f6167830b9454355250"
+   }
+  },
+  "digital-combinacional:1.2": {
+   "titulo": "BCD y binario natural",
+   "grupo": "numeracion",
+   "grupoNombre": "Simulación 1 · Sistemas de numeración",
+   "huellaOriginal": "dafcb5b1867acdee50d89bdf20daa92d1b7ca3788cf6f2bbfa9942876b0607dc",
+   "huella": "dafcb5b1867acdee50d89bdf20daa92d1b7ca3788cf6f2bbfa9942876b0607dc",
+   "campos": {
+    "t": "70a2d5cf9b8805a7c5187b2a6cd3a3909d0474072d41c2db12449aaf198e43c0",
+    "enun": "5411607c814edcd6c0bb133e23b8f105818c1a2c77256f66a93fba84622ecea8",
+    "sol": "c9a276c05b6a5b8592906650ffc96688b6cab29df1daf91305b14d1f1b98e959",
+    "res": "8c08931cec34bf56c39b84ce63af1be82c070320b50bdd17cd8f0e739be9a046",
+    "parts": "c1029669a662edab5362790737ccc3cd914d7021640a28f226d41eabc2f41b23",
+    "k": "2f2fbfeb6e78ac52b6cea7fb81bfa0b0bd5d4cef29fd260cc927d0612f322b9f"
+   }
+  },
+  "digital-combinacional:1.3": {
+   "titulo": "Suma binaria y desbordamiento",
+   "grupo": "numeracion",
+   "grupoNombre": "Simulación 1 · Sistemas de numeración",
+   "huellaOriginal": "75a6bec7778650eea9d69abdd6ac2a2231dd319b3030e662fe6dbe8731bc1127",
+   "huella": "75a6bec7778650eea9d69abdd6ac2a2231dd319b3030e662fe6dbe8731bc1127",
+   "campos": {
+    "t": "d17f3820c7c6e12c7197f5a5bf78511cd041e78dc41b606cd4e78e8ee429e9cb",
+    "enun": "d83383f62560f30617bdf85bfbbfc5908c394c2a45793f2e91cd6b706702a7c2",
+    "sol": "139103cc27a9f3cbb2b00bf6a98fd49eed561849c7f43eab5a53c24416252fca",
+    "res": "c9e00f29f91fed9117aa5fd271b3c6ccab87e7ef3f6b3a3375349e8a9ffcba5a",
+    "parts": "811c7518c4724e559c515ef32e6d34b654684cff19bdb8281ffd458ec55717c2",
+    "k": "bcc1ce4b8d259de3ece6ac7ee7c9539630188ede712629491728cffa01c35eb3"
+   }
+  },
+  "digital-combinacional:2.1": {
+   "titulo": "Función de un circuito",
+   "grupo": "puertas",
+   "grupoNombre": "Simulación 2 · Puertas lógicas y álgebra de Boole",
+   "huellaOriginal": "f0d3533e0a4d5d248fc319e47ef728f046767b2d7e1bf9c2594853b7792e2f24",
+   "huella": "f0d3533e0a4d5d248fc319e47ef728f046767b2d7e1bf9c2594853b7792e2f24",
+   "campos": {
+    "t": "3d34cfbabd22b472d57a1a9d8cafdf03fa290854b26a32d068ba3bfb87bbcf2d",
+    "enun": "c78b0c165b35164b485b842bf122c31c24e1f7a085d87c1fcfc040fcfdd3a103",
+    "sol": "1aa1d7331ee3ea53ff40b1bc6f480094e1d0b83ac4bc15209d919613b0ed15c0",
+    "res": "62c9ce65cf0b244d9391a971b0fc934fa2b08f6692cf399ae93b76af004466bd",
+    "parts": "0000952afeee7ce1829c45f4f913bbf2fdf8c06a19237a3e847a0bac75fa2227",
+    "k": "d8b197c47c43e1ae9a22f2ea8e131cfa4ded67246b2d45242592507c0558bd7e"
+   }
+  },
+  "digital-combinacional:2.2": {
+   "titulo": "Simplificación con el álgebra de Boole",
+   "grupo": "puertas",
+   "grupoNombre": "Simulación 2 · Puertas lógicas y álgebra de Boole",
+   "huellaOriginal": "c289ae2edb1d01e36d9002156dd2ff0db99dc660781e854354d4d95fdfffee5e",
+   "huella": "c289ae2edb1d01e36d9002156dd2ff0db99dc660781e854354d4d95fdfffee5e",
+   "campos": {
+    "t": "5cbb400dabfeb03b09a68c0c1a80b8f66cafde31108e273c175ae29a298becd0",
+    "enun": "da9855c8cb2645eb21afdb33e5dce605dc58b6c78c9c5c73f473094060c76bd8",
+    "sol": "1aed3a751e3d2816c1fdb9dc7e30ee66bd2e2c89910c94d8836e6a9e651a046e",
+    "res": "2f5ccb33eb7abeeed229468373d7efa7802992c0e9464723d021a6a1fc739e1c",
+    "parts": "2cdcda1fd9484280018b763d33bcb55d485e5e8723d5fbc40a53de0ddd8bdc58",
+    "k": "583597a5311752dfce54de7fecd513fbd195e94d4c1b3439ce7ce82a1f3d24a5"
+   }
+  },
+  "digital-combinacional:2.3": {
+   "titulo": "Una NAND y una XOR",
+   "grupo": "puertas",
+   "grupoNombre": "Simulación 2 · Puertas lógicas y álgebra de Boole",
+   "huellaOriginal": "223e204f4695340a57192d7fe8bd12aa1e63c5913bc2fa62897ba4d30cd4aec5",
+   "huella": "223e204f4695340a57192d7fe8bd12aa1e63c5913bc2fa62897ba4d30cd4aec5",
+   "campos": {
+    "t": "4962033f3d63c1250838305e7f69d03883278be08ea54d5e384da37905ece292",
+    "enun": "efe13d52f01d5ec8ea1f21322a7b12a8a95018f599d6ef4d6eedb30f3b6f978c",
+    "sol": "a356fe135c1f902897ab76cd15e69598a5c06ae8462bf329b7a683a67627b59a",
+    "res": "98f4e1a91d111621b3bcb2b1116edd8dc10f8f1937801d04a22208d7eae25812",
+    "parts": "7c48b7f884f04aa043975ec6c060ed1c1c4e8170ed87dbb6fe709feb47274db9",
+    "k": "fe4f5afa9f545c2e89607a3914c59bfac2b10d07e89ac7246a9aa9bf80e15b0e"
+   }
+  },
+  "digital-combinacional:3.1": {
+   "titulo": "Votación de un jurado",
+   "grupo": "tabla",
+   "grupoNombre": "Simulación 3 · Del enunciado a la tabla",
+   "huellaOriginal": "fbd68748b7085bd452d34a2512a8f8a93edbc729f359c5491df268337432e8c6",
+   "huella": "fbd68748b7085bd452d34a2512a8f8a93edbc729f359c5491df268337432e8c6",
+   "campos": {
+    "t": "ed786e5c1817103ab4dfa692c3f4ffbf723b58e4d62fa3f42797ff2c2f8fc484",
+    "enun": "fed3b4eb6a23245dd53a280d6d746f7569f4b18399f953464989f816aa05413d",
+    "sol": "cf0de19fdce813b53b4c68be459cb41fff8188c4a3214ca41da25147a0890299",
+    "res": "424b520607627011fde788b02d230fbc7711f32c446ac141d7b0f9f09b848887",
+    "parts": "edda7815baece585309a64d693dcc7ac8cbe3a1e7b51d35c30e4fed312fce83c",
+    "k": "709b3225f95cf34fb6a9cadb27ff41a7695b89864a2b6432f3ac563853e51fed"
+   }
+  },
+  "digital-combinacional:3.2": {
+   "titulo": "Montacargas",
+   "grupo": "tabla",
+   "grupoNombre": "Simulación 3 · Del enunciado a la tabla",
+   "huellaOriginal": "488b44ce08e2f44828f896c09d6cb36b10cc17dfb461d60d9afe9ca7e84494b1",
+   "huella": "488b44ce08e2f44828f896c09d6cb36b10cc17dfb461d60d9afe9ca7e84494b1",
+   "campos": {
+    "t": "33da7363d8407f8c27fded7122c7c6619ff30ff8a4f40dc979b5c1d285e079ab",
+    "enun": "62f9efe18ecccc9283fef6804a1381cb9c9161a458eaff5e2662c16b88ead04b",
+    "sol": "61513de2002be2a6f4026d6680147b135038b37623226e65bc00d37f9fade04d",
+    "res": "369f6e293116748cfd51b7a27b27ad049d5826e71826591b519c4828f02c9084",
+    "parts": "6d28c3d782b5340978ed6032fa7eb7274ca91f26944e306df0d7f77b92193338",
+    "k": "17003dd17f8daefd43facc55fa52195cf11fe63cfa0b465542c3892e443bb3bf"
+   }
+  },
+  "digital-combinacional:3.3": {
+   "titulo": "Bomba de un depósito (con indiferencias)",
+   "grupo": "tabla",
+   "grupoNombre": "Simulación 3 · Del enunciado a la tabla",
+   "huellaOriginal": "87ff45629deff6f56b79959623aec862930b008f062be1f6226e639506bfd85d",
+   "huella": "87ff45629deff6f56b79959623aec862930b008f062be1f6226e639506bfd85d",
+   "campos": {
+    "t": "b03b6297702f922fc6f2b9619d8cc7e86db5799f3393bfb29fad5fd9a8139e57",
+    "enun": "68c16491a0460c7c63be369e07913cc6c1b70489d5008ce9c049c9f2066e4841",
+    "sol": "5955190aa07828a4f1591c117d68f7a913981300e43e8cd5181a498801876f3e",
+    "res": "32115ce354f09b6e710ad0e9198be761d64cfd09f2b6fa1f79bcfa4748e14d89",
+    "parts": "1c956a24ec8042acb4ba7880a1deac58303d104bf1d43fe1d5c9d5338db0f711",
+    "k": "d31ca946db306582b7f10d93e8b396d0b765ecb1e20f9c69223fbcb8f3fc8195"
+   }
+  },
+  "digital-combinacional:4.1": {
+   "titulo": "Las cuatro esquinas",
+   "grupo": "karnaugh",
+   "grupoNombre": "Simulación 4 · Mapas de Karnaugh",
+   "huellaOriginal": "73bf0d07f870bdcf90b7352c96e3760d0add98a98c9b133a2106dabb71769322",
+   "huella": "73bf0d07f870bdcf90b7352c96e3760d0add98a98c9b133a2106dabb71769322",
+   "campos": {
+    "t": "77de10d36f8276dee49ff2799e6b2b51e9de38f3f24db0ac213c7eeadf97843a",
+    "enun": "bb887ea413c8ebaed70bcfcde96d0bfe45515f39b4139292e000dcc995e1df7e",
+    "sol": "d59cc1bc4dd4aa6d6d14196f47e40b62e8d3826355dbaf31dbd5eb1317719b4d",
+    "res": "dc4af1ec3b4955e27a4b055868a0751b39ee6bc7531def4164266eafbbe27aaf",
+    "parts": "6030e3f23f74988a3ba08e37d73f2c4908294af2c7dc73344236cba762fca3a2",
+    "k": "72bed533fd9a44719fa33cb401d0678cee9b3dc0e7284b2b0bfa5d53111b5a23"
+   }
+  },
+  "digital-combinacional:4.2": {
+   "titulo": "Dígito BCD mayor o igual que 6",
+   "grupo": "karnaugh",
+   "grupoNombre": "Simulación 4 · Mapas de Karnaugh",
+   "huellaOriginal": "cc960a1389b1d1f0b4f99b0670b4ad769ccf9eac8ab20a779c7a8449d4c0097b",
+   "huella": "cc960a1389b1d1f0b4f99b0670b4ad769ccf9eac8ab20a779c7a8449d4c0097b",
+   "campos": {
+    "t": "c04b46d2bc6ec9cd56f20a2cb60d1afcb29871a0b908ca08ddfafcd026a3de2c",
+    "enun": "ea81cc067cbd1332b552cc3486d523a6a900385164b709baab3825140028819a",
+    "sol": "943835464a30e0402d0f290e87b3222895dd91eb5777cd2ad68dbc601d2fda10",
+    "res": "71984497e850e91a11c6f0e9de49d50ccaadcdc13dd13d5087116c07623dc69d",
+    "parts": "099342e3f4188da9389d87c66a0d808d9985e45f005ae9900446961e61dbbed1",
+    "k": "823910bc3de40fc2698b085829066f54abc2d231a9d19cce8b3a4979cde6213d"
+   }
+  },
+  "digital-combinacional:4.3": {
+   "titulo": "Comparador de dos números de dos bits",
+   "grupo": "karnaugh",
+   "grupoNombre": "Simulación 4 · Mapas de Karnaugh",
+   "huellaOriginal": "5ffa7df1478be06ee5cb41f4f1eaaf37b8273e1a9faf53a83cc4519c00383083",
+   "huella": "5ffa7df1478be06ee5cb41f4f1eaaf37b8273e1a9faf53a83cc4519c00383083",
+   "campos": {
+    "t": "88a9c366699fc282d18111e0edc71e40dda9e7e22ed85395544b08381e74d75b",
+    "enun": "6c2bbc65abc8a1b9f7362b3f068f7dc311c4f8257e65ab467788957548edf937",
+    "sol": "2682eb1e6e556666bfef48d847cb5246f3c4d9478b235bdd1490988cc9fa404f",
+    "res": "2f0dbcf8a892fcdac058e9d5e3aff0802f6e2d06e386a7be056fbd53a05d81d0",
+    "parts": "b8d25c32fe76dd4e8252fc7fe2a84548a667b4daa83d9efca50e18768dececc8",
+    "k": "860fa9ff2151412406e89a3ad8d462b71d911441c85273329fd8fe449b57c4f2"
+   }
+  },
+  "digital-combinacional:5.1": {
+   "titulo": "Alarma con puertas NAND",
+   "grupo": "diseno",
+   "grupoNombre": "Simulación 5 · Diseño con puertas",
+   "huellaOriginal": "4b051559122073596725f6740a1995b98dfed76cfb486ab693071bb71e1cfaa6",
+   "huella": "4b051559122073596725f6740a1995b98dfed76cfb486ab693071bb71e1cfaa6",
+   "campos": {
+    "t": "8558ccb11a17f8a8e860c110139025e5f9d45efe445c1a4ea2741615272047a3",
+    "enun": "c83bde9f9ef99599ffc77d2ba4d1512301b1b3474727852a5455b612ef6e5e02",
+    "sol": "4745224921bc5847063d890079a26706c86b9c1a3349e8db8fe162125dbb00cf",
+    "res": "6f106dbe237b4140e6cfbbf7bd29cb31692876bc09831c20b788a05265129472",
+    "parts": "ed3bc214d5b646ca1d4b1119e97a26a4d6dec553703bbaa75a2347285d681bd9",
+    "k": "64495d7e94af3d35c624c9a722258a0c77bd95fe99d03daf66ae95ef66f70ac7"
+   }
+  },
+  "digital-combinacional:5.2": {
+   "titulo": "Diseño con puertas de dos entradas",
+   "grupo": "diseno",
+   "grupoNombre": "Simulación 5 · Diseño con puertas",
+   "huellaOriginal": "9193d7aadbc945305336041bc7148327a65639c0b14da465bc3e0e42ebedb3b9",
+   "huella": "9193d7aadbc945305336041bc7148327a65639c0b14da465bc3e0e42ebedb3b9",
+   "campos": {
+    "t": "77815c5407b3ca6c8feca9998c0dbe1ba3f15f4616ed9f7c4c59f50b85785735",
+    "enun": "1a61906080bc69b031c8a5c7f67e4e521d575970a528f99b0cb818d8a20b341b",
+    "sol": "59753c9add14bf29cba540693b982cb94c9645606e34871dbdde6ed347b76899",
+    "res": "bfb52b3765a2bb4996c316059502e1f87dcea9aabb1acbff4dd8b249819a2921",
+    "parts": "9c0451dbd284f50fe756d4499fbbb15449d8cc80f03881b559c11e9128b0ed53",
+    "k": "9d752169d212d5bea1c0572b1c63309612bb11da3816fd18cc63e88bb4983a3c"
+   }
+  },
+  "digital-combinacional:5.3": {
+   "titulo": "Diseño solo con puertas NOR",
+   "grupo": "diseno",
+   "grupoNombre": "Simulación 5 · Diseño con puertas",
+   "huellaOriginal": "d9a96f29aadf0d2c9b7a7e7803620cbf888dbd36935c9af9be986f93c2415338",
+   "huella": "d9a96f29aadf0d2c9b7a7e7803620cbf888dbd36935c9af9be986f93c2415338",
+   "campos": {
+    "t": "06e83e2a9a466224cebfb4da13614c89a5baa50e589839d8758927478b034251",
+    "enun": "f7d0861926af707da1b25788c5799d40d0645955314f61a25bcb7df6ba8063f9",
+    "sol": "6c66f919cb8c0461bbdb518886fc9799833c793a378bb850ceedba99a1b69c1e",
+    "res": "b3924bcae3c71310558c14dcac04dcf9b820cdb130d9fd6134a5716f2a8f931c",
+    "parts": "3d8148e92350808bf12c37acd8a0905b1359678cda5898196b7abae5029000c0",
+    "k": "fed47becc1216715b918c470c166ef999583fcab616a11bd062db0ca3693d44e"
+   }
+  },
+  "digital-secuencial:1.1": {
+   "titulo": "Circuitos combinacionales y secuenciales",
+   "grupo": "biestables",
+   "grupoNombre": "Simulación 1 · Biestables",
+   "huellaOriginal": "fbef29aa9871692c42f651bccb2b816cf3e6ae812be555f09a7929941e6c9b7c",
+   "huella": "fbef29aa9871692c42f651bccb2b816cf3e6ae812be555f09a7929941e6c9b7c",
+   "campos": {
+    "t": "3b7d8d94d39abc69f51c5ac15824f96c4ac18bb47190175f058c020fa15f8803",
+    "enun": "d84958a2bac6aafe00b09839954b2954d66310cb9dcaa71f328156f5ed7cb9d2",
+    "sol": "12211ea9ea89fe668ee233dcc7c166bbf9fa9f1f117e2d64b7846cbc04c33ff0",
+    "res": "f93d4002fbfae0991359dfa02d47008bbd06fdc05157bdd1413d9a7ad4b10881",
+    "parts": "7040f336408ebe12f25c877233074d77606565f30769006a069e9e2c6ae913e5",
+    "k": "7b31b83fcef0f3fc441b38d9983ba7d35c791bd6e9ce319c8cb96d814b06e114"
+   }
+  },
+  "digital-secuencial:1.2": {
+   "titulo": "Biestable RS con puertas NOR",
+   "grupo": "biestables",
+   "grupoNombre": "Simulación 1 · Biestables",
+   "huellaOriginal": "f69197262ea1ac9b4e46d86737a74a19b4414c7768e4b884ce737852267270fb",
+   "huella": "f69197262ea1ac9b4e46d86737a74a19b4414c7768e4b884ce737852267270fb",
+   "campos": {
+    "t": "93a1f74c983366b0f6a0c9edbe297352b351b8d8620018435be9878d37c15bcf",
+    "enun": "5e2a696da55451be383def35ee281a593c2700f6dddfa4290bda343e060f1992",
+    "sol": "d8cf90a973518d49b93fec063ae34f465b1e633cfe4b6ba4b71761bf81de7bee",
+    "res": "379b3d818897ab1fe12ee901b14f170bd3bb2f0a35aebe78145b843edfce486f",
+    "parts": "b587f1dc2bf9995f5f66d38170bbe2560dfa1d89d578813fb4eda1b9b8d8eade",
+    "k": "54c55968dd34b58d6179ec2bd64e4ef2f12bfcd7fecc873a8d1c0a70534bc6d2"
+   }
+  },
+  "digital-secuencial:1.3": {
+   "titulo": "Biestables JK y T",
+   "grupo": "biestables",
+   "grupoNombre": "Simulación 1 · Biestables",
+   "huellaOriginal": "4c7e3d76767a5887b309b0909ac4e8f9f77386e8b92bdf022f23c725c2105e61",
+   "huella": "4c7e3d76767a5887b309b0909ac4e8f9f77386e8b92bdf022f23c725c2105e61",
+   "campos": {
+    "t": "2e620664606cfe29eba0c2959782a8485170674c22454b14a9e4dd6aa41086de",
+    "enun": "4fb50cc19180be19c98aba24594126b292e02eb55a84d5d66d7cdfea51050942",
+    "sol": "38cb5a824e05b7549cbc53843dd0d938011660e0138b1f6ffbad0b7578ee3d3e",
+    "res": "e47782bbad5594a9b1b371ca0dee044cfa117fad872016f03aa33a18489c7034",
+    "parts": "1eed776f2672dad202e0aa454959e5aa550f04500b6fc4cf97933fe0cb214a71",
+    "k": "c02537172a0fabca551f6d061a534b7a745b4a49f84120cd18d30e350eb89458"
+   }
+  },
+  "digital-secuencial:2.1": {
+   "titulo": "Cronograma de un biestable D",
+   "grupo": "cronogramas",
+   "grupoNombre": "Simulación 2 · Cronogramas",
+   "huellaOriginal": "19cf77e69d220dd3b3a6ae0fd4cf5eb10cdca5a0b6ee58e457741e484fc1586d",
+   "huella": "19cf77e69d220dd3b3a6ae0fd4cf5eb10cdca5a0b6ee58e457741e484fc1586d",
+   "campos": {
+    "t": "afe06477bb0d22d5a0062db48c26fb6fa3655e1e3857f5e8a419625b1c26f86d",
+    "enun": "e8dc0e2cd20a5da64d06f02f56765be4f5476f612c2e7654242b1e23f8d369bb",
+    "sol": "5746856cba03df90ee6bae51326eaf7abc1894ca931c309a5bac01ba402055b0",
+    "res": "f5ed88a27279f1eba876ac48c60c9abeccd7349b399b9eef1890ac7ef17aaeb9",
+    "parts": "a3189d6264d882375f782672b941ddd25422170dc82ef2e809e53712801da259",
+    "k": "06b296a3e81ad7ce437f46898893964dd86039c3040c06482ed4bf0519ed8ec6"
+   }
+  },
+  "digital-secuencial:2.2": {
+   "titulo": "Cronograma de un biestable JK",
+   "grupo": "cronogramas",
+   "grupoNombre": "Simulación 2 · Cronogramas",
+   "huellaOriginal": "1332d29e6549423f01d1033ca426966d3e7c49d00e79bf176c3b3a7cf9c71d62",
+   "huella": "1332d29e6549423f01d1033ca426966d3e7c49d00e79bf176c3b3a7cf9c71d62",
+   "campos": {
+    "t": "64ea64a3d23301a2b545ef213826032a5272d5bfcf6dc1e8d448635f35728788",
+    "enun": "839f9e13b76e323a10230a0d7fcd003e093db7ce6c61841fdf7f03deee4a6ab5",
+    "sol": "4839fb72d6ad4e8b1b051acf5658964ad3c0f9ece39c7cf4c45bdfd705f2f13d",
+    "res": "adafcf4b12b01d85b6eaefbfe9e776a6a2a9e01ad645eba01746f373cc8a7147",
+    "parts": "0bf7b4aac16452390a917f5365db85aac90112a639a92c59541db1d3534ad588",
+    "k": "237d469a2353926472bd15e9b7466adbedf011ade9624823d49d289e86eea708"
+   }
+  },
+  "digital-secuencial:2.3": {
+   "titulo": "Cronograma de un biestable T",
+   "grupo": "cronogramas",
+   "grupoNombre": "Simulación 2 · Cronogramas",
+   "huellaOriginal": "417817ac11dbc180a98e13bf4aa13507c4d93352e530b26247c7d8157feb5219",
+   "huella": "417817ac11dbc180a98e13bf4aa13507c4d93352e530b26247c7d8157feb5219",
+   "campos": {
+    "t": "a0a1ca1f25c36d3f284f5ef4f9376fab3b874c4c86d27efc0cdcb8d23e9f0b65",
+    "enun": "0603a9b1d30b68011f31b4d0561b527d6e53d3a384a82c8dc13ab73d42107f31",
+    "sol": "34379713ecd05206f854e8c11d3eedd0207abb07e0224e6f0a349e77c65c8247",
+    "res": "c6c2aae36a61c65260b51d57d8c965557631ec85e3c7f4af8eb7a2f418c040b6",
+    "parts": "698f84d8646aa76ba048e40d5d0b0611b2612ae19e66bb8de6fef18d21e6b7e0",
+    "k": "ac767934ed9ba232e07b06006366a5b62d2e1f6d8c5909bfca75785781318c9b"
+   }
+  },
+  "digital-secuencial:3.1": {
+   "titulo": "Contador asíncrono de 3 bits",
+   "grupo": "contadores",
+   "grupoNombre": "Simulación 3 · Contadores",
+   "huellaOriginal": "fb12d466aba977588a70a2e38d7f6d96a83f5ad7b19a389981ee1d6d21a2f8d6",
+   "huella": "fb12d466aba977588a70a2e38d7f6d96a83f5ad7b19a389981ee1d6d21a2f8d6",
+   "campos": {
+    "t": "258c558599b1fe576c6341e9c687a513edd53419451fc454c7f8099a25524b68",
+    "enun": "c6519050a2cf8e34e9f78af45732136cf25de4449feb673c6e2c3bfb91cae4ee",
+    "sol": "0ea17611f2342b8d6f2ad967c2e576c1c7a8bdab6941dc95ea0d2713b629349a",
+    "res": "8ffddf6405e9c6186003bc1c2ccbd556f5c5a96cc17aa9e613f35750251dcaa0",
+    "parts": "05f13b45bc40cc0697ea1361efdb648c2192399874df7dc8f04daac0305b9015",
+    "k": "4ffb2cb1328e4c25d59b693780a2edba640be0940131eef6f9d966e6091a85f2"
+   }
+  },
+  "digital-secuencial:3.2": {
+   "titulo": "Contador de décadas (módulo 10)",
+   "grupo": "contadores",
+   "grupoNombre": "Simulación 3 · Contadores",
+   "huellaOriginal": "c88cc2ca241227825363ee52df1aae8d07c2506b11987a9c3d1d52c6a6ab0eee",
+   "huella": "c88cc2ca241227825363ee52df1aae8d07c2506b11987a9c3d1d52c6a6ab0eee",
+   "campos": {
+    "t": "ee542f7e155cfad4cc175c8b01771db611749f480a3a650bd0bcc49409dc8a80",
+    "enun": "8b643dd708a86eb5927ce2cffd6589255ecb31723bba71e4079e25aabef94310",
+    "sol": "7f6ecb3a21b2bc064c704caa1b03ff67de738d7ce688080a45f52e1f959e30f5",
+    "res": "b0c04e96a9072d54097d15d72fead1057a8bce9027c16841dc0461fbae2883cc",
+    "parts": "be257746a599b7471110e2f769cff274d2de7b1d2fe666969ec121616386c037",
+    "k": "574c700ead1b0bf2c24a9408b605a30b989428cebcdbe4f8f4c2cd43f54f4a49"
+   }
+  },
+  "digital-secuencial:3.3": {
+   "titulo": "Contador síncrono de módulo 6",
+   "grupo": "contadores",
+   "grupoNombre": "Simulación 3 · Contadores",
+   "huellaOriginal": "467c27fd424ef7315533551aaab74ed47dedf44d1a597b91d10157dd339e852e",
+   "huella": "467c27fd424ef7315533551aaab74ed47dedf44d1a597b91d10157dd339e852e",
+   "campos": {
+    "t": "99b21378243388e858a6384c2c298ad4c0c43c1b94b19bd03831ea32baf8b118",
+    "enun": "91906b187eec0780a6b1b4f27a6859b3a941a51cabccbe3e0997641d4eb4d215",
+    "sol": "fa52e8db364648a1498ca8e18c8f51477bd416f78d7350ae27d381794c6bd691",
+    "res": "f374d55bcb765554ecc8a74954a1134e8f6065808db9799014e24389ae5e1147",
+    "parts": "f51def76c1ace93adbb632b98abede25edb913929485e001e62c375e15b47b34",
+    "k": "e1c1e77762e9c581d188bbcaf4d577e4fdd3e8e017beb8f5c92efe07348488d8"
+   }
+  },
+  "digital-secuencial:4.1": {
+   "titulo": "Registro serie-paralelo",
+   "grupo": "registros",
+   "grupoNombre": "Simulación 4 · Registros de desplazamiento",
+   "huellaOriginal": "e9fc407f3c2b08fd5b8f46eadf600397970f90ce590e6ab49423d0217a6fcf36",
+   "huella": "e9fc407f3c2b08fd5b8f46eadf600397970f90ce590e6ab49423d0217a6fcf36",
+   "campos": {
+    "t": "2b90c96e6c83e5ca43ad518de8d259dc7b1d3ed48573a15d162370da2f6b76e2",
+    "enun": "a83bd59c9eb8cb992709c53e45c67b57bf2a32a9c5c66d60e0a3d3266a1a7d1f",
+    "sol": "de40b62e0ff7d787167e0524268a8d67341114d37aaf1db73a98ca9de7339145",
+    "res": "9e85646ee258fd4e7779376305b3a6041d2cc825474a06bd83cbf9b33fb2f644",
+    "parts": "87c87bd164194743799db1efbe87cdcbb66f6c7cd7ea167169639aeaa18edd19",
+    "k": "e3e6b7bd48830c932f83449a4935ac83fde5860a5af8c91cfbf028be96e3b617"
+   }
+  },
+  "digital-secuencial:4.2": {
+   "titulo": "Contadores en anillo y Johnson",
+   "grupo": "registros",
+   "grupoNombre": "Simulación 4 · Registros de desplazamiento",
+   "huellaOriginal": "68ebf731ec90af59ffe5db3ddf3ee32a6e11efd58b515e47be5875314203c129",
+   "huella": "68ebf731ec90af59ffe5db3ddf3ee32a6e11efd58b515e47be5875314203c129",
+   "campos": {
+    "t": "284597e6c2d3f9395be1767273a24a2e3e4177dab5a8101f5db61c0c1ddb123f",
+    "enun": "b4c82fc650bea895d35277a50b6ee0e14d53fd858d1c3b289154c4a4c0664b46",
+    "sol": "58aa578e49a13104be7a3731a1835a7a94f5d3f04da364fbf2419c113c70ec7d",
+    "res": "8d0a6b77f900688df4adccdec9cf6a2851420d1f98b7991e3eb2704b7990eb40",
+    "parts": "aa285ba6c6ce1ef2ba5921b63479780fb3c4f928464da64989e86395df118185",
+    "k": "6e0dcea18ef2080023c5e852d4133dca90cf2a778b8560f0cded79b88843233b"
+   }
+  },
+  "digital-secuencial:4.3": {
+   "titulo": "Multiplicar y dividir por 2",
+   "grupo": "registros",
+   "grupoNombre": "Simulación 4 · Registros de desplazamiento",
+   "huellaOriginal": "6ec16805e34ebe91ae5fb62c64d49f3af49d6ecd39a79a067d437745441fa8a7",
+   "huella": "6ec16805e34ebe91ae5fb62c64d49f3af49d6ecd39a79a067d437745441fa8a7",
+   "campos": {
+    "t": "b12b29364f9fc903587bed0a7537f70413fbe0e69e69990f622fe1ccb4a017ee",
+    "enun": "d959e4e089b49c5fb1157127b109b7ca3f897d090045e6a165bf1d21d5589c49",
+    "sol": "c563f310978a32e9e958b8a0abc50b0cae325758a63d149c87f03e90d65cfbe1",
+    "res": "db19812c97f21e434021acffa9b369e3aac5a218b403f28f98b77947c122545b",
+    "parts": "6ce5fcb9124a13b4e154555d892cc58873fd9321fa786672604471ad0501515e",
+    "k": "3145e48e92ea8bc816b263aa692759130c5a08bd3b2e05338d992460f56459ea"
+   }
+  }
+ },
+ "correcciones": []
+}

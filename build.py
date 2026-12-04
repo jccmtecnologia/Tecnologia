@@ -12,7 +12,7 @@ import json, os, re, shutil, subprocess, hashlib, base64, html, zipfile, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(ROOT, 'tools'))
-from validar_pau import validate_pau, informe as informe_pau
+from validar_pau import validate_pau, config_predeterminada, informe as informe_pau
 SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
 CORE = os.path.join(SRC, 'core')
 
@@ -133,7 +133,7 @@ def pau_data(sdir):
 
 def build_pau(subj, sdir, data, mode):
     """Simulacro PAU completo (alumnado) y exámenes y hojas imprimibles (profesorado), con los bancos de los laboratorios."""
-    P = subj['pau']
+    P = config_predeterminada(subj)     # configuración v1 de la convocatoria predeterminada (D-02: 2025-26)
     up = '../../'
     base = '../' if mode == 'pwa' else (PLATFORM['url'] + subj['id'] + '/' if PLATFORM.get('url') else None)
     cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
@@ -268,8 +268,8 @@ def main():
                 cards.append(lab_card(subj, item, None, {}))
         if subj.get('pau'):
             data = pau_data(sdir)
-            # configuración del simulacro: los errores paran el build (tools/validar_pau.py, reglas v1)
-            errs, avisos = validate_pau(subj, json.loads(data))
+            # convocatorias, configuración y congelación histórica: los errores paran el build (tools/validar_pau.py)
+            errs, avisos = validate_pau(subj, json.loads(data), sdir=sdir)
             informe_pau(errs, avisos)
             if errs: sys.exit(f'validate_pau: {len(errs)} errores en la configuración del simulacro PAU de {sid}')
             wr(os.path.join(DIST, sid, 'pau', 'index.html'), build_pau(subj, sdir, data, 'pwa'))
