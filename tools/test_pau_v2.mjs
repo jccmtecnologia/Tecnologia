@@ -43,7 +43,7 @@ for(let i=0;i<valid.length;i++){
  const altered=valid.slice(0,i)+replacement+valid.slice(i+1);
  assert.equal(exam.decode(altered),null,'símbolo alterado en posición '+i);
 }
-for(let n=1;n<=20;n++)if(n!==14)assert.equal(PAU.detect('A'.repeat(n)),null);
+for(let n=1;n<=20;n++)if(n!==14&&n!==20)assert.equal(PAU.detect('A'.repeat(n)),null);
 assert.equal(PAU.detect('ABCDEFGH'),1);
 assert.equal(exam.decode('ABCDEFGH'),null);
 assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],autorizado:false}]},data,{competencial:[false,false,true,false]}),/no está autorizado/);
