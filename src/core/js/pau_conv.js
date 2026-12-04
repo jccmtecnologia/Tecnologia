@@ -133,11 +133,10 @@ function makeExamV2(conv,data,opts){
   const nUnique=template.filter(x=>x&&x.tipo==='unico').length;
   if(nOpt!==(rules.optativos===undefined?2:rules.optativos)||nOpt+nUnique!==template.length||
      template.some(x=>!x||!['optativo','unico'].includes(x.tipo)))throw new TypeError('PAU_CONV.makeExamV2: plantilla debe respetar optatividad y ejercicios únicos');
-  const blocks=opts.bloques||scenario.bloques;
-  if(!Array.isArray(blocks)||blocks.length!==template.length)throw new TypeError('PAU_CONV.makeExamV2: se requieren cuatro bloques, uno por ejercicio');
-  const competence=opts.competencial||scenario.competencialResuelto;
-  const resolved=template.map((e,i)=>e.competencial===null?(Array.isArray(competence)&&typeof competence[i]==='boolean'?competence[i]:null):e.competencial);
-  if(resolved.some(x=>typeof x!=='boolean'))throw new TypeError('PAU_CONV.makeExamV2: competencia null debe resolverse explícitamente');
+  const blocks=scenario.bloques;
+  if(!Array.isArray(blocks)||blocks.length!==template.length)throw new TypeError('PAU_CONV.makeExamV2: el escenario guardado debe asignar un bloque a cada ejercicio');
+  const resolved=template.map(e=>e.competencial);
+  if(resolved.some(x=>typeof x!=='boolean'))throw new TypeError('PAU_CONV.makeExamV2: competencial null debe resolverse y guardarse en el escenario antes de generar códigos');
   const nComp=template.reduce((n,e,i)=>n+(e.tipo==='unico'&&resolved[i]?1:0),0);
   if(nComp<(rules.competencialesMin===undefined?1:rules.competencialesMin))throw new TypeError('PAU_CONV.makeExamV2: faltan ejercicios únicos competenciales');
   if(rules.opcionesMismoBloque!==false&&template.some((e,i)=>e.tipo==='optativo'&&!blocks[i]))throw new TypeError('PAU_CONV.makeExamV2: un ejercicio optativo necesita un único bloque para sus dos opciones');
