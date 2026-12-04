@@ -232,9 +232,17 @@ function makeExamV2(conv,data,opts){
   return Object.freeze({id:conv.id||null,esquema:2,scenarioIndex,scenario:deepFreeze(clone(scenario)),bloques:Object.freeze(resolvedBlocks),
     conf:deepFreeze(clone(conv)),EX,SLOTS,P,MAX,encode,decode,draw,exam,rng:rnd,penalty});
 }
-function detect(code){
-  const n=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').length;
-  return n===8?1:(n===14||n===20)?2:null;
+function detect(code,convocatorias){
+  const s=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(s.length===8)return 1;
+  if(s.length!==14&&s.length!==20)return null;
+  let list=[];
+  if(Array.isArray(convocatorias))list=convocatorias;
+  else if(convocatorias&&convocatorias.convocatorias)list=Array.isArray(convocatorias.convocatorias)?convocatorias.convocatorias:Object.values(convocatorias.convocatorias);
+  else if(convocatorias&&convocatorias.codigo)list=[convocatorias];
+  const width=s.length===14?1:2;
+  return list.some(c=>c&&c.esquema===2&&c.codigo&&c.codigo.formato==='v2'&&
+    c.codigo.etiqueta===s.slice(0,2)&&(c.codigo.simbolosPorIndice||1)===width)?2:null;
 }
 function drawBlocksV2(blocks,count,rng){
   if(!blocks||typeof blocks!=='object'||!Number.isInteger(count)||count<1)throw new TypeError('PAU_CONV.drawBlocksV2: argumentos inválidos');
