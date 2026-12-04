@@ -1,0 +1,135 @@
+# Inventario de pruebas y matriz de activación
+
+**Referencia observada:** `main` en `aae5b6a14b6f7a6f1086fc8cd9dcb7fbf1cd8829` (4-12-2026, 19:26 UTC)  
+**Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados** (lectura del código y registros de CI); la sección 4 es una **propuesta** de activación que todavía no aplica ningún workflow.
+
+Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva: [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md).
+
+## 1. Cómo se ejecutan hoy las pruebas [Observado]
+
+- **Punto de entrada único:** `tools/test_all.sh`, llamado por `.github/workflows/pages.yml` en **cada push a cualquier rama** (y con `workflow_dispatch`), con `F2_GUARDA_ESTRICTA=1`, Python 3.12, Node 24, Playwright con el Chrome del runner (`/usr/bin/google-chrome`), `poppler-utils` (`pdfinfo`), `sympy`, `numpy` y `axe-core@4`.
+- **Orden de `test_all.sh`:**
+  1. `python3 build.py` → `dist/` y `out/`. El build ya valida y se detiene ante errores de `validar_pau.py` (configuración, convocatorias, congelación de 2025-26), `validar_curriculo.py` y `validar_correspondencias.py`.
+  2. `python3 tools/gen_claves_pau.py` → comprueba las claves de 174 problemas con las soluciones publicadas y **reescribe `src/tei2/pau_claves.json`** (archivo versionado).
+  3. 17 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_guarda_f2`, `test_profesorado`.
+  4. `test_backup`.
+  5. `test_equiv` solo si existe `/home/claude/work/glass/pwa9` (copia de referencia local): **nunca se ejecuta en CI**.
+  6. Sale con error si falla alguna (`FALLAN: …`); si no, `TODAS LAS PRUEBAS OK`.
+- Un fallo en el build o en `gen_claves_pau.py` detiene todo (`|| exit 1`); un fallo en una prueba no detiene las siguientes.
+- Una prueba de la lista cuyo archivo no exista se salta **sin aviso** (`[ -f "tools/$t.py" ] || continue`). Ver riesgo R5 en CI-OPT-01.
+- Publicación: solo en `main`, solo si el trabajo `build` termina bien (`upload-pages-artifact` + `deploy-pages`).
+
+## 2. Inventario [Observado]
+
+Duración y comprobaciones: run [47408399724](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47408399724) (push a `main`, `aae5b6a`; `build` y `deploy` correctos), medidas como intervalo entre los marcadores `=== prueba` del registro. Son aproximadas: la salida de cada prueba llega al registro al terminar. Paso «Generar y probar»: **26 min 53 s**; trabajo `build` completo: 27 min 37 s; 1104 `✔` y 0 `✘`. Como contraste, el run [47399232882](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47399232882) (`8dd9eca`, mismo contenido de pruebas) tardó 31 min 26 s en el mismo paso: la variación entre runs es de un 15–20 %.
+
+Leyenda de nivel: N1 específica · N2 regresión de módulo · N3 integración/contratos · N4 global (ver CI_POLICY §2).  
+Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright + Chrome) · **Nd** = node · **P** = `pdfinfo` · **G** = historia git con `main` · **T** = temporales propios (`tempfile`) · **R** = recompila en una copia temporal del repositorio.
+
+### 2.1 Laboratorios (módulo F1 · laboratorios)
+
+| Prueba | Scope / módulo | Nivel | Qué valida (resumen) | Requisitos | Puerto | s (CI) | ✔ |
+|---|---|---|---|---|---|---|---|
+| `test_func` | Máquinas térmicas + portal | N1/N3 | Portal raíz y de la asignatura, laboratorio, simulacro, tests, PDF por estilos, panel ⚙, sin conexión (service worker), versión de un solo archivo. | D O B P | 8782 | 44 | 40 |
+| `test_neumatica` | Neumática e hidráulica | N1 | Simulaciones, teoría, editor de circuitos y retos, simulacro del laboratorio, PDF. | D O B P | 8792 | 180 | 63 |
+| `test_automaticos` | Sistemas automáticos | N1 | Motor (contrastado con sympy), simulaciones, editor de bloques, simulacro, PDF. | D O B P Nd | 8793 | 109 | 63 |
+| `test_materiales` | Materiales y ensayos | N1 | Modelo, simulaciones, simulacro con unidades, PDF, móvil. | D O B P Nd | **8795** | 150 | 50 |
+| `test_alterna` | Corriente alterna | N1 | Modelo con complejos (contrastado con Python), simulaciones, retos, simulacro con unidades, PDF, móvil. | D O B P Nd | **8796** | 156 | 71 |
+| `test_digital` | Electrónica digital combinacional | N1 | Motor lógico (Quine-McCluskey contra fuerza bruta), editor y retos, simulacro, PDF, móvil. | D O B P Nd | **8797** | 147 | 67 |
+| `test_estructuras` | Estructuras | N1 | Vigas y celosías (contra numpy), simulaciones, retos, simulacro con unidades, PDF, móvil. | D O B P Nd | 8798 | 176 | 68 |
+| `test_secuencial` | Electrónica digital secuencial | N1 | Biestables, contadores, máquinas de estados (contra Python), editor y retos, simulacro, PDF, móvil. | D O B P Nd | **8795** | 153 | 66 |
+| `test_ligeros` | Bloques A, E y G (`proyectos`, `informaticos`, `sostenible`) | N1 | Motores (SHA-256, RSA, César, kNN, camino crítico…) contra Python, teoría, banco, retos, PDF, móvil. | D O B P | 8794 | 304 | 88 |
+| `test_equiv` | Máquinas térmicas frente a la v9 original | N1 | Paneles, teoría, ayudas, bancos, retos y PDF frente a la copia de referencia. | D B + copia local | 8780, 8781 | — | — |
+
+`test_equiv` es **solo local** y condicional: en CI no se ejecuta y su ausencia no es un PASS.
+
+### 2.2 Núcleo y simulacro PAU (módulo F1 · núcleo/PAU)
+
+| Prueba | Scope / módulo | Nivel | Qué valida (resumen) | Requisitos | Puerto | s (CI) | ✔ |
+|---|---|---|---|---|---|---|---|
+| `build.py` (validaciones internas) | Build + contratos PAU y F2 | N3 | `validate_pau` (config v1, convocatorias, congelación 2025-26, catálogo de unidades), catálogo curricular y correspondencias: el build se detiene ante errores. | Nd | — | ≈2* | — |
+| `gen_claves_pau.py` | Claves del simulacro en pantalla | N3 | Cada clave de los 174 problemas coincide con la solución publicada del banco; regenera `src/tei2/pau_claves.json`. | Nd | — | (incl.) | — |
+| `test_nucleo` | Núcleo transversal | N2/N3/N4 | Simulacro PAU completo (códigos, pantalla, bloque D, historial), modo profesorado (PDF), copia del progreso, buscador, SCORM, accesibilidad con axe-core en portales, simulacro y **todos** los laboratorios. | D O B P T | **8796 + 8797** (LMS de prueba) | 95 | 68 |
+| `test_validar_pau` | Validador PAU v1 (PR-03) | N2/N3 | Reglas v1 una a una, huella canónica, manifiesto, build en copia con referencia rota. | Nd T R | — | 1 | 60 |
+| `test_convocatorias` | Convocatorias y congelación (PR-05a/05b) | N2/N3 | Integridad de fixtures, convocatorias, D-02, congelación, D-14; builds en copias (E1–E5) y regresión `test_pau_v1` sobre la copia en E1. | Nd T R (+B en E1) | — (usa el de `test_pau_v1` en la copia: 8797) | 40 | 130 |
+| `test_pau_v1` | Regresión PAU 2025-26 (PR-01) | N3 | Configuración, estructura, pools, 500 códigos, corrección automática del **banco completo**, impresión, guardados, manifiesto de los 11 bancos; autoprueba de inyección de fallos. | D O B Nd | **8797** | 27 | 24 |
+| `test_makeexam` | `PAU_CONV.makeExam` (PR-04/05b) | N2/N3 | Pureza, RNG inyectable, sorteos de referencia, adaptador `window.__pau`, `PAU_CONVS` en la página. | D O B Nd T | 8799 | 9 | 89 |
+| `test_backup` | Copia del progreso (PR-02, D-18) | N2/N3 | El ejercicio extra en curso (`.xcur`) no se mezcla al restaurar; el arreglo está en todas las páginas y paquetes SCORM. | D O B | 8801 | 11 | 47 |
+
+\* El intervalo de 2 s es lo que muestra el registro de CI entre el inicio del paso y el primer marcador; debe tomarse con reserva (ver la medición local en la sección 5).
+
+### 2.3 F2 · Evaluación docente
+
+| Prueba | Scope / módulo | Nivel | Qué valida (resumen) | Requisitos | Puerto | s (CI) | ✔ |
+|---|---|---|---|---|---|---|---|
+| `test_curriculo` | Catálogo curricular F2.1 y correspondencias F2.2 | N1/N2 | 25 grupos de comprobaciones (C-01..12, R-01..13): recuentos, cotejo, 3.1 sin correspondencia, reglas de los validadores. Imprime una sola línea, sin `✔`. | — | — | 0 | (25 grupos) |
+| `test_guarda_f2` | Guarda F2/F1 | N3 | Clasificación pura y repositorios git temporales: F1, F2, mixtos, sin referencia de main, sin ancestro común, modo estricto. | T + git | — | 0 | 31 |
+| `test_profesorado` | Página del profesorado F2.3 | N1/N2/N3 | Guarda F2/F1 sobre la rama, build sin `src/tei2/f2` (copia), CSP, sin almacenamiento (trampas), filtros, CSV, impresión, axe-core, móvil, service worker. | D B G T R | 8811 | 11 | 79 |
+
+### 2.4 Pruebas en PR abiertas (no están en `main`) [Observado]
+
+| PR | Prueba | Cómo se añade a `test_all.sh` |
+|---|---|---|
+| #10 · PR-06 (borrador) | `tools/test_pau_store.mjs` (node) | Línea nueva tras el bloque de `test_equiv`, sin marcador `===`. |
+| #11 · PR-07 (borrador, sobre PR-06) | `tools/test_pau_v2.mjs` (node), `tools/test_pau_v2_validator.py` | Igual, sin marcador `===`. |
+
+Ambas PR **modifican `tools/test_all.sh`** y `tools/test_makeexam.py`: cualquier cambio de CI-OPT-01 sobre esos archivos tendría que coordinarse con ellas.
+
+### 2.5 Herramientas que no son pruebas
+
+`tools/shots_temas.py` (capturas de temas, uso manual), `tools/gen_banco_*.py` y `tools/banco_comun.py` (generadores que **reescriben** `src/tei2/<lab>/banco.js`; no se ejecutan en `test_all.sh`), `tools/congelar_pau.py` (congelación y correcciones D-14; lo usan `test_convocatorias` en copias), `tools/pau_conv_check.js` (lo llama `test_makeexam`), `tools/pau_data.js`, `tools/search_index.js` y `tools/stats.js` (los llama el build).
+
+## 3. Dependencias que condicionan la selección [Observado]
+
+1. **Todo pasa por un único build.** `build.py` genera todas las páginas, el portal, el buscador, el simulacro PAU, la página del profesorado, las descargas, los SCORM y `sw.js` (cuya versión es la huella de todo `dist/`). Un cambio en `build.py`, `src/platform.json`, `src/core/**` o `src/tei2/asignatura.json` afecta a todas las páginas.
+2. **Los bancos de los laboratorios son datos compartidos.** `tools/pau_data.js` reúne los bancos de todos los laboratorios para el simulacro PAU (los de A, E y G solo en el manifiesto y en el buscador, por `"simulacro": false`), y `gen_claves_pau.py`, `test_pau_v1` (corrección del banco completo y manifiesto de los 11 bancos), `test_convocatorias` y `test_validar_pau` los leen. Un cambio en el `banco.js` de un laboratorio activa, además de su prueba, los contratos PAU.
+3. **Enlaces simbólicos entre laboratorios:**
+
+   | Archivo de origen | Lo usan también |
+   |---|---|
+   | `digital-combinacional/util.js` | `digital-secuencial`, `informaticos`, `proyectos`, `sostenible` |
+   | `digital-combinacional/logic.js`, `dl.js` | `digital-secuencial` |
+   | `digital-combinacional/figs.js` | `digital-secuencial` (como `gates.js`) |
+   | `informaticos/kit.js`, `pauq.js`, `lab.css` | `proyectos`, `sostenible` |
+
+4. **F2 lee F1, F1 no lee F2.** `validar_correspondencias.py` y la página del profesorado leen `asignatura.json` y los `lab.json` (nombres y bloques); F1 no lee nada de F2. La guarda F2/F1 depende de la historia git (`fetch-depth: 0` en `pages.yml` desde `aae5b6a`).
+5. **Archivos que no entran en el build:** `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` (por inspección de `build.py` y de las herramientas que llama).
+
+## 4. Matriz de activación por archivos modificados [Propuesta]
+
+Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos modificados; build + `gen_claves_pau.py` se ejecutan siempre que se ejecute alguna prueba; ante un archivo no clasificado, **global**.
+
+| # | Archivos modificados | Pruebas que se activan | Nivel |
+|---|---|---|---|
+| A1 | `.github/workflows/**`, `tools/test_all.sh`, `build.py`, `src/platform.json`, `src/core/**` (incluidos `sw.template.js`, `LEEME.txt`, `css`, `fonts`, `icons`, `vendor`), `tools/pau_data.js`, `tools/search_index.js`, `tools/stats.js` | **Global** (`test_all.sh`) | N4 |
+| A2 | `src/tei2/asignatura.json` | **Global** (lista de laboratorios, configuración PAU, convocatorias; lo leen F1 y F2) | N4 |
+| A3 | `src/tei2/pau/**`, `src/tei2/pau_claves.json`, `tools/validar_pau.py`, `tools/congelar_pau.py`, `tools/gen_claves_pau.py`, `tools/pau_conv_check.js`, `tools/fixtures/**` | `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_backup`, `test_nucleo` | N2+N3 |
+| A4 | `src/tei2/maquinas-termicas/**` | `test_func` + contratos de banco (C) | N1+N3 |
+| A5 | `src/tei2/neumatica/**` | `test_neumatica` + C | N1+N3 |
+| A6 | `src/tei2/automaticos/**` | `test_automaticos` + C | N1+N3 |
+| A7 | `src/tei2/materiales/**` | `test_materiales` + C | N1+N3 |
+| A8 | `src/tei2/alterna/**` | `test_alterna` + C | N1+N3 |
+| A9 | `src/tei2/digital-combinacional/**` | `test_digital`, `test_secuencial`, `test_ligeros` (enlaces simbólicos) + C | N1+N2+N3 |
+| A10 | `src/tei2/digital-secuencial/**` (archivos propios) | `test_secuencial` + C | N1+N3 |
+| A11 | `src/tei2/estructuras/**` | `test_estructuras` + C | N1+N3 |
+| A12 | `src/tei2/informaticos/**`, `proyectos/**`, `sostenible/**`, `tools/gen_banco_informaticos.py`, `gen_banco_proyectos.py`, `gen_banco_sostenible.py`, `tools/banco_comun.py` | `test_ligeros` + C | N1+N3 |
+| A13 | `src/tei2/<lab>/lab.json` (cualquiera) | Lo de su laboratorio + C + `test_curriculo` + `test_profesorado` (F2 lee los `lab.json`) | N1+N3 |
+| A14 | `tools/gen_banco_<lab>.py` de A–G de F1 (máquinas, neumática, automáticos, materiales, alterna, digital, secuencial, estructuras) | La prueba de ese laboratorio + C (solo cambia el resultado si se regenera el banco) | N1+N3 |
+| A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py` | `test_curriculo`, `test_profesorado` | N1+N2 |
+| A16 | `src/f2/**` | `test_profesorado` | N1 |
+| A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
+| A18 | `tools/test_<x>.py` (una prueba) | Esa prueba | N1 |
+| A19 | `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` | Ninguna prueba de ejecución: validación documental (CI_POLICY §7.4). Resultado: `NO APLICA`, no PASS. | — |
+| A20 | Cualquier otra ruta | **Global** (regla de seguridad) | N4 |
+
+**C · contratos de banco** = `test_pau_v1`, `test_convocatorias`, `test_validar_pau`, `test_nucleo` (portal, buscador, simulacro y accesibilidad de todos los laboratorios).
+
+Notas:
+
+- En `main` y antes de solicitar la fusión de una PR que no sea solo documental, se ejecuta siempre la suite global (CI_POLICY §7.3).
+- La matriz debe revisarse cuando se fusionen PR-06 y PR-07 (añaden `src/core/js/pau_store.js` y pruebas node).
+- Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere una decisión aparte y pruebas de que el afinado no pierde fallos (ver «modo sombra» en CI-OPT-01).
+
+## 5. Validación local de referencia
+
+Ver la sección «Evidencias» de la PR que introduce este documento: ejecución local de `tools/test_all.sh` sobre `aae5b6a` (tiempos por prueba, recuentos y estado del árbol de trabajo después de la suite).
