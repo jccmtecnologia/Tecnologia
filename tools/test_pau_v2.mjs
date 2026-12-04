@@ -114,4 +114,91 @@ const counts={'1':0,'2':0,'3':0};
 for(let i=0;i<10000;i++)counts[PAU.drawBlocksV2(weights,1,seq(i))[0]]++;
 assert.ok(counts['3']>counts['1']&&counts['1']>counts['2']);
 assert.throws(()=>PAU.drawBlocksV2({'1':{peso:1,pool:{} }},1,seq(1)),/suficientes bloques/);
+
+// ---------------------------------------------------------------- C1: autorización y valores competenciales
+const conPlantilla=(f,extra={})=>({...base,escenarios:[{...base.escenarios[0],...extra,plantilla:base.escenarios[0].plantilla.map(f)}]});
+const pendiente=(x,i)=>i===3?{...x,competencial:null}:x;
+assert.throws(()=>PAU.makeExamV2(conPlantilla(pendiente),data,{rng:seq(1)}),/debe resolverse y guardarse/,'C1: autorizado con un valor pendiente → rechazado');
+assert.throws(()=>PAU.makeExamV2(conPlantilla((x,i)=>i>=2?{...x,competencial:null}:x),data,{rng:seq(1)}),/debe resolverse y guardarse/,'C1: autorizado con dos valores pendientes → rechazado');
+assert.equal(PAU.makeExamV2(base,data,{rng:seq(1)}).esquema,2,'C1: autorizado con todo resuelto → aceptado');
+assert.throws(()=>PAU.makeExamV2(conPlantilla(pendiente,{autorizado:false}),data,{rng:seq(1)}),/no está autorizado/,'C1: no autorizado con pendientes → no genera');
+assert.throws(()=>PAU.makeExamV2(conPlantilla(x=>x,{autorizado:false}),data,{rng:seq(1)}),/no está autorizado/,'C1: no autorizado aunque esté resuelto → no genera');
+assert.throws(()=>PAU.makeExamV2(conPlantilla(x=>x,{autorizado:'true'}),data,{rng:seq(1)}),/no está autorizado/,'C1: autorizado tiene que ser true, no un texto');
+
+// ---------------------------------------------------------------- C3: exactamente cuatro ejercicios (2 optativos y 2 únicos)
+const E3=[{tipo:'optativo',competencial:false},{tipo:'optativo',competencial:false},{tipo:'unico',competencial:true}];
+const E5=[...E3,{tipo:'unico',competencial:false},{tipo:'unico',competencial:false}];
+const conEj=(n,plantilla,bloques)=>({...base,reglas:{...base.reglas,ejercicios:n},escenarios:[{...base.escenarios[0],plantilla,bloques}]});
+assert.throws(()=>PAU.makeExamV2(conEj(3,E3,['1','2','3']),data),/exactamente 4 ejercicios \(reglas\.ejercicios\)/,'C3: 3 ejercicios → rechazado');
+assert.throws(()=>PAU.makeExamV2(conEj(5,E5,['1','2','3','1','2']),data),/exactamente 4 ejercicios \(reglas\.ejercicios\)/,'C3: 5 ejercicios → rechazado');
+for(const n of [3,5])assert.throws(()=>PAU.makeExamV2(conEj(n,base.escenarios[0].plantilla,base.escenarios[0].bloques),data),/exactamente 4 ejercicios \(reglas\.ejercicios\)/,'C3: reglas.ejercicios='+n+' con plantilla de 4 → rechazado');
+assert.throws(()=>PAU.makeExamV2({...conEj(5,E5,['1','2','3','1','2']),reglas:base.reglas},data),/plantilla tiene que tener exactamente 4/,'C3: plantilla de 5 aunque reglas diga 4 → rechazado');
+assert.throws(()=>PAU.makeExamV2({...conEj(3,E3,['1','2','3']),reglas:{...base.reglas,ejercicios:undefined}},data),/plantilla tiene que tener exactamente 4/,'C3: plantilla de 3 sin reglas.ejercicios → rechazado');
+assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],bloques:['1','2','3','1','2']}]},data),/asignar un bloque a cada uno de los 4/,'C3: 5 bloques para 4 ejercicios → rechazado');
+assert.throws(()=>PAU.makeExamV2({...base,reglas:{...base.reglas,optativos:3},escenarios:[{...base.escenarios[0],plantilla:base.escenarios[0].plantilla.map((x,i)=>i===3?{...x,tipo:'optativo'}:x)}]},data),/2 ejercicios optativos y 2 únicos/,'C3: 3 optativos → rechazado');
+assert.throws(()=>PAU.makeExamV2({...base,escenarios:[{...base.escenarios[0],plantilla:base.escenarios[0].plantilla.map((x,i)=>i===1?{...x,tipo:'unico'}:x)}]},data),/optatividad y ejercicios únicos/,'C3: 1 optativo y 3 únicos → rechazado');
+const e4=PAU.makeExamV2(conEj(4,base.escenarios[0].plantilla,['1','2','3','1']),data,{rng:seq(2)});
+assert.equal(e4.SLOTS.length,6,'C3: 4 ejercicios → aceptado, 6 huecos');
+assert.equal(e4.encode(e4.draw()).replaceAll('-','').length,14,'C3: código de 2+1+4+6+1 = 14 símbolos');
+
+// ---------------------------------------------------------------- C2: problemas distintos en todos los huecos
+// sorteo voraz anterior (una llamada a rng por hueco, entre los problemas libres): referencia de reproducibilidad
+const voraz=(E,rng)=>{const chosen=new Set(),out=[];E.SLOTS.forEach(slot=>{
+  const free=[...slot.pool].map((id,i)=>({id,i})).filter(x=>!chosen.has(x.id));
+  if(!free.length)throw new RangeError('voraz: sin problemas');
+  const pick=free[Math.floor(rng()*free.length)];chosen.add(pick.id);out.push(pick.i)});return out};
+const ids=(E,idx)=>[...idx].map((v,i)=>E.SLOTS[i].pool[v]);
+const distintos=(E,idx)=>new Set(ids(E,idx)).size===idx.length;
+const P4={a:mkLab('a','A',6),b:mkLab('b','B',6),c:mkLab('c','C',6),d:mkLab('d','D',6)};
+const conB=(bloques,asig=['1','2','3','4'])=>({...base,bloques,escenarios:[{...base.escenarios[0],bloques:asig}]});
+const B3={peso:1,pool:{c:['g']}};
+const casos={
+  disjuntos:conB({'1':{peso:1,pool:{a:['g']}},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{d:['g']}}}),
+  solapados:conB({'1':{peso:1,pool:{a:['1','2','3']}},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{a:['3','4']}}}),
+  trampaVoraz:conB({'1':{peso:1,pool:{a:['1','2','3']}},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{a:['1']}}}),
+};
+// disjuntos: 4+... huecos sin ids comunes; solapados: a:3 en el optativo 1 y en el único 4
+const ED=PAU.makeExamV2(casos.disjuntos,{labs:P4},{rng:seq(5)});
+assert.equal(new Set([...ED.SLOTS].flatMap(s=>[...s.pool])).size,6+6+1+6,'C2 disjuntos: pools sin ids comunes salvo las dos opciones de un optativo');
+const ES=PAU.makeExamV2(casos.solapados,{labs:P4},{rng:seq(5)});
+assert.deepEqual([...ES.SLOTS].map(s=>[...s.pool]),[['a:1','a:2','a:3'],['a:1','a:2','a:3'],['b:1','b:2','b:3','b:4','b:5','b:6'],['b:1','b:2','b:3','b:4','b:5','b:6'],['c:1'],['a:3','a:4']]);
+// trampa: el único del bloque 4 solo admite a:1; si un optativo se lleva a:1, el voraz falla aunque exista asignación
+const ET=PAU.makeExamV2(casos.trampaVoraz,{labs:P4},{rng:seq(5)});
+const cero=()=>0;
+assert.throws(()=>voraz(ET,cero),/voraz: sin problemas/,'C2 control: el sorteo voraz falla con rng = 0');
+const PC2=PAU.makeExamV2(casos.trampaVoraz,{labs:P4},{rng:cero});
+const tr=PC2.draw();
+assert.deepEqual(ids(PC2,tr),['a:2','a:3','b:1','b:2','c:1','a:1'],'C2: con rng = 0 el sorteo evita a:1 en los optativos y lo deja para el único del bloque 4');
+let fallosVoraz=0;
+for(const [nombre,cfg] of Object.entries(casos)){
+  for(let sd=0;sd<3000;sd++){
+    const E=PAU.makeExamV2(cfg,{labs:P4},{rng:seq(sd)}),idx=[...E.draw()];
+    assert.ok(distintos(E,idx),`C2 ${nombre}: semilla ${sd} sin problemas repetidos`);
+    assert.deepEqual([...E.decode(E.encode(idx)).indices],idx);
+    // reproducibilidad: misma semilla → mismo sorteo
+    assert.deepEqual([...PAU.makeExamV2(cfg,{labs:P4},{rng:seq(sd)}).draw()],idx,`C2 ${nombre}: semilla ${sd} reproducible`);
+    // sin candidatos que bloqueen a otros huecos (disjuntos y solapados), el sorteo es el mismo que el voraz anterior;
+    // en la trampa se descarta siempre a:1 para los optativos, así que no se compara: solo se cuenta cuándo falla el voraz
+    if(nombre!=='trampaVoraz')assert.deepEqual(voraz(E,seq(sd)),idx,`C2 ${nombre}: semilla ${sd} igual que el voraz`);
+    else try{voraz(E,seq(sd))}catch(e){if(e instanceof RangeError)fallosVoraz++;else throw e}
+  }
+}
+assert.ok(fallosVoraz>0,`C2 control: con las mismas 3000 semillas el voraz falla ${fallosVoraz} veces en la trampa; el nuevo sorteo, ninguna`);
+// fixture principal: 2000 semillas, mismas que el voraz (no hay callejones sin salida) y nunca repite
+for(let sd=0;sd<2000;sd++){const E=PAU.makeExamV2(base,data,{rng:seq(sd)}),idx=[...E.draw()];
+  assert.ok(distintos(E,idx));assert.deepEqual(voraz(E,seq(sd)),idx,'C2 fixture: el sorteo coincide con el voraz')}
+// imposibles: Hall (3 huecos para 2 problemas) y exclusiones que dejan un optativo con un solo problema
+const imposibles={
+  hall:conB({'1':{peso:1,pool:{a:['1','2']}},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{a:['1','2']}}}),
+  optativoDeUno:conB({'1':{peso:1,pool:{a:['1']}},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{d:['g']}}}),
+  exclusiones:conB({'1':{peso:1,pool:{a:['1','2','3']},excluir:['a:2','a:3']},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{d:['g']}}}),
+  exclusionesCruzadas:conB({'1':{peso:1,pool:{a:['1','2','3']},excluir:['a:3']},'2':{peso:1,pool:{b:['g']}},'3':B3,'4':{peso:1,pool:{a:['1','2']}}}),
+};
+for(const [nombre,cfg] of Object.entries(imposibles))
+  assert.throws(()=>PAU.makeExamV2(cfg,{labs:P4},{rng:seq(1)}),/no existe ninguna asignación de problemas distintos para los 6 huecos/,'C2 imposible: '+nombre);
+// las mismas configuraciones sin la exclusión sí admiten asignación
+const sinExcl=c=>({...c,bloques:Object.fromEntries(Object.entries(c.bloques).map(([k,v])=>[k,{peso:v.peso,pool:v.pool}]))});
+assert.ok(distintos(PAU.makeExamV2(sinExcl(imposibles.exclusiones),{labs:P4},{rng:seq(1)}),PAU.makeExamV2(sinExcl(imposibles.exclusiones),{labs:P4},{rng:seq(1)}).draw()));
+assert.ok(PAU.makeExamV2(sinExcl(imposibles.exclusionesCruzadas),{labs:P4},{rng:seq(1)}).draw().length===6,'C2: sin excluir a:3 la asignación existe');
+console.log('✔ PAU_CONV v2 · C1 autorización (pendientes rechazados, no autorizados sin examen) · C3 exactamente 4 ejercicios (3 y 5 rechazados) · C2 asignación sin repetir: disjuntos, solapados, trampa del voraz, 4 imposibles, 9000 sorteos sin repetir y reproducibles, iguales al voraz cuando ningún problema bloquea a otro hueco');
 console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, índices dentro de cada pool (encode y decode rechazan los de fuera), inválidos, índices dobles y sorteo ponderado');

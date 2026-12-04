@@ -305,6 +305,32 @@ def reglas_v1(P, data, err, avi, pre):
 
 # ---------------------------------------------------------------- reglas v2 de configuración
 AB_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+V2_EJERCICIOS, V2_OPTATIVOS = 4, 2     # C3: el código v2 guarda 4 bloques y 6 huecos (pau_conv.js: V2_EJERCICIOS)
+
+
+def huecos_sin_asignacion(huecos):
+    """huecos: lista de (nombre, conjunto de ids). Busca un emparejamiento que dé un problema distinto a cada hueco
+    (caminos de aumento, como emparejar() de pau_conv.js). Devuelve [] si existe; si no, los huecos de un
+    subconjunto que incumple la condición de Hall (más huecos que problemas entre todos ellos)."""
+    dueno = {}
+
+    def probar(h, vistos):
+        for pid in sorted(huecos[h][1]):
+            if pid in vistos:
+                continue
+            vistos.add(pid)
+            if pid not in dueno or probar(dueno[pid], vistos):
+                dueno[pid] = h
+                return True
+        return False
+
+    for h in range(len(huecos)):
+        vistos = set()
+        if not probar(h, vistos):
+            # testigo de Hall: los huecos alcanzables desde h por caminos alternos tienen menos problemas que huecos
+            alc = {h} | {dueno[p] for p in vistos if p in dueno}
+            return [huecos[i][0] for i in sorted(alc)]
+    return []
 
 
 def reglas_v2(P, data, err, avi, pre):
@@ -348,6 +374,13 @@ def reglas_v2(P, data, err, avi, pre):
     ne=reglas.get('ejercicios',4); no=reglas.get('optativos',2); nc=reglas.get('competencialesMin',1)
     if any(not isinstance(x,int) or isinstance(x,bool) or x<0 for x in (ne,no,nc)) or no>ne or nc>ne-no:
         err.append(f'{pre}.reglas: ejercicios, optativos y competencialesMin no son coherentes')
+    # C3: el código v2 guarda exactamente 4 bloques y 6 huecos (2 optativos con dos opciones y 2 únicos);
+    # PAU_CONV.makeExamV2 y decode() no admiten otro número
+    if ne != V2_EJERCICIOS:
+        err.append(f'{pre}.reglas.ejercicios: el esquema v2 exige exactamente {V2_EJERCICIOS} ejercicios (hay {ne})')
+    if no != V2_OPTATIVOS:
+        err.append(f'{pre}.reglas.optativos: el esquema v2 exige {V2_OPTATIVOS} optativos y {V2_EJERCICIOS - V2_OPTATIVOS} únicos (hay {no} optativos)')
+    ne, no = V2_EJERCICIOS, V2_OPTATIVOS
     if not isinstance(reglas.get('pts',2.5),(int,float)) or isinstance(reglas.get('pts',2.5),bool) or reglas.get('pts',2.5)<=0:
         err.append(f'{pre}.reglas.pts: tiene que ser positivo')
     if reglas.get('opcionesMismoBloque') is not True:
@@ -417,10 +450,23 @@ def reglas_v2(P, data, err, avi, pre):
         if tipos.count('optativo')!=no or tipos.count('unico')!=ne-no or any(x not in ('optativo','unico') for x in tipos):
             err.append(f'{d}.plantilla: se esperan {no} optativos y {ne-no} únicos')
         ncomp=sum(1 for x in T if isinstance(x,dict) and x.get('tipo')=='unico' and x.get('competencial') is True)
-        if ncomp<nc and not any(isinstance(x,dict) and x.get('tipo')=='unico' and x.get('competencial') is None for x in T):
+        pendientes=[j for j,x in enumerate(T) if isinstance(x,dict) and x.get('competencial') is None]
+        autorizado=s.get('autorizado') is True
+        # C1: un escenario autorizado genera exámenes, así que todos sus valores competenciales tienen que estar
+        # resueltos (true o false), como exige PAU_CONV.makeExamV2; uno no autorizado puede dejarlos pendientes (null)
+        if autorizado and pendientes:
+            err.append(f'{d}.plantilla: escenario autorizado con valores competenciales pendientes (null) en los ejercicios '
+                       f'{", ".join(str(j + 1) for j in pendientes)}; hay que resolverlos (true o false) antes de autorizarlo')
+        if ncomp<nc and (autorizado or not any(isinstance(x,dict) and x.get('tipo')=='unico' and x.get('competencial') is None for x in T)):
             err.append(f'{d}.plantilla: faltan ejercicios únicos competenciales')
         if any(not isinstance(x,dict) or x.get('competencial') not in (True,False,None) for x in T):
             err.append(f'{d}.plantilla: competencial debe ser true, false o null')
+        # puntos: PAU_CONV.makeExamV2 exige que los cuatro ejercicios sumen 10 (pts del ejercicio o reglas.pts)
+        pts=[x.get('pts',reglas.get('pts',2.5)) if isinstance(x,dict) else None for x in T]
+        if any(not isinstance(v,(int,float)) or isinstance(v,bool) or v<=0 for v in pts):
+            err.append(f'{d}.plantilla: los puntos de cada ejercicio tienen que ser positivos')
+        elif abs(sum(pts)-10)>1e-8:
+            err.append(f'{d}.plantilla: los puntos de los {len(T)} ejercicios suman {sum(pts):g}; tienen que sumar 10')
         bs=s.get('bloques')
         if not isinstance(bs,list) or len(bs)!=ne:
             err.append(f'{d}.bloques: tiene que asignar un bloque a cada ejercicio'); continue
@@ -431,6 +477,21 @@ def reglas_v2(P, data, err, avi, pre):
                 err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no tiene pool')
             elif isinstance(T[j],dict) and T[j].get('competencial') is True and not any(pid in comp for pid in pool_ids.get(str(bid),set())):
                 err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no contiene problemas marcados como competenciales')
+        # C2: tiene que existir una asignación de problemas distintos a los 6 huecos (condición de Hall, por
+        # emparejamiento). Solo se puede comprobar con todos los valores competenciales resueltos.
+        if not pendientes and all(str(b) in pool_ids for b in bs) and all(isinstance(x,dict) for x in T):
+            huecos=[]
+            for j,(x,bid) in enumerate(zip(T,bs)):
+                pool=pool_ids[str(bid)]
+                if x.get('competencial') is True:
+                    pool={pid for pid in pool if pid in comp}
+                huecos += [(f'{j + 1}{k}', pool) for k in (('a','b') if x.get('tipo')=='optativo' else ('',))]
+            sin=huecos_sin_asignacion(huecos)
+            if sin:
+                (err if autorizado else avi).append(
+                    f'{d}: no existe ninguna asignación de problemas distintos para los {len(huecos)} huecos '
+                    f'(los huecos {", ".join(sin)} comparten muy pocos problemas, contando exclusiones)'
+                    + ('' if autorizado else '; habrá que corregirlo antes de autorizarlo'))
     X=P.get('extra')
     if X is not None:
         if not isinstance(X,dict):

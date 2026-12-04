@@ -109,8 +109,20 @@ function makeExam(conv,data,opts){
 
 
 /* ===== Esquema v2: escenarios y códigos de convocatoria =====
-   Se mantiene makeExam (v1) intacto. makeExamV2 solo admite escenarios autorizados
-   con cuatro bloques resueltos; no activa por sí mismo ninguna convocatoria. */
+   Se mantiene makeExam (v1) intacto. makeExamV2 solo admite escenarios autorizados, con todos sus valores
+   competenciales resueltos (true o false), exactamente cuatro ejercicios (dos optativos y dos únicos: el código guarda
+   cuatro bloques y seis huecos) y una asignación posible de problemas distintos a los seis huecos; no activa por sí
+   mismo ninguna convocatoria. tools/validar_pau.py (reglas_v2) exige lo mismo antes de generar. */
+const V2_EJERCICIOS=4,V2_OPTATIVOS=2;
+/* Emparejamiento de huecos con problemas distintos (camino de aumento, Kuhn): devuelve un Map problema → hueco
+   que cubre todos los huecos de «huecos» sin usar los ids de «vetados», o null si no existe (condición de Hall). */
+function emparejar(SLOTS,huecos,vetados){
+  const dueno=new Map();
+  const probar=(h,vistos)=>{for(const id of SLOTS[h].pool){if(vetados.has(id)||vistos.has(id))continue;vistos.add(id);
+    const o=dueno.get(id);if(o===undefined||probar(o,vistos)){dueno.set(id,h);return true}}return false};
+  for(const h of huecos)if(!probar(h,new Set()))return null;
+  return dueno;
+}
 function makeExamV2(conv,data,opts){
   opts=opts||{};
   if(!conv||conv.esquema!==2)throw new TypeError('PAU_CONV.makeExamV2: se necesita esquema 2');
@@ -127,14 +139,16 @@ function makeExamV2(conv,data,opts){
   const scenario=scenarios[scenarioIndex];
   if(!scenario||scenario.autorizado!==true)throw new Error('PAU_CONV.makeExamV2: el escenario no está autorizado por el profesorado');
   const rules=conv.reglas||{};
+  if(rules.ejercicios!==undefined&&rules.ejercicios!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: el esquema v2 exige exactamente 4 ejercicios (reglas.ejercicios)');
+  if(rules.optativos!==undefined&&rules.optativos!==V2_OPTATIVOS)throw new TypeError('PAU_CONV.makeExamV2: el esquema v2 exige 2 ejercicios optativos y 2 únicos (reglas.optativos)');
   const template=scenario.plantilla;
-  if(!Array.isArray(template)||template.length!==(rules.ejercicios||4))throw new TypeError('PAU_CONV.makeExamV2: plantilla con número de ejercicios incorrecto');
+  if(!Array.isArray(template)||template.length!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: la plantilla tiene que tener exactamente 4 ejercicios');
   const nOpt=template.filter(x=>x&&x.tipo==='optativo').length;
   const nUnique=template.filter(x=>x&&x.tipo==='unico').length;
-  if(nOpt!==(rules.optativos===undefined?2:rules.optativos)||nOpt+nUnique!==template.length||
+  if(nOpt!==V2_OPTATIVOS||nOpt+nUnique!==template.length||
      template.some(x=>!x||!['optativo','unico'].includes(x.tipo)))throw new TypeError('PAU_CONV.makeExamV2: plantilla debe respetar optatividad y ejercicios únicos');
   const blocks=scenario.bloques;
-  if(!Array.isArray(blocks)||blocks.length!==template.length)throw new TypeError('PAU_CONV.makeExamV2: el escenario guardado debe asignar un bloque a cada ejercicio');
+  if(!Array.isArray(blocks)||blocks.length!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: el escenario guardado debe asignar un bloque a cada uno de los 4 ejercicios');
   const resolved=template.map(e=>e.competencial);
   if(resolved.some(x=>typeof x!=='boolean'))throw new TypeError('PAU_CONV.makeExamV2: competencial null debe resolverse y guardarse en el escenario antes de generar códigos');
   const nComp=template.reduce((n,e,i)=>n+(e.tipo==='unico'&&resolved[i]?1:0),0);
@@ -184,6 +198,8 @@ function makeExamV2(conv,data,opts){
     exercise.opts=Object.freeze(exercise.opts);EX.push(Object.freeze(exercise));
   });
   Object.freeze(SLOTS);Object.freeze(EX);
+  const TODOS=SLOTS.map((_,i)=>i);
+  if(!emparejar(SLOTS,TODOS,new Set()))throw new TypeError('PAU_CONV.makeExamV2: no existe ninguna asignación de problemas distintos para los '+SLOTS.length+' huecos (pools solapados o exclusiones)');
   const MAX=EX.reduce((a,e)=>a+e.pts,0);
   if(Math.abs(MAX-10)>1e-8)throw new TypeError('PAU_CONV.makeExamV2: los puntos deben sumar 10');
   const rng=opts.rng===undefined?cryptoRng:opts.rng;
@@ -214,11 +230,16 @@ function makeExamV2(conv,data,opts){
     }
     return Object.freeze({scenarioIndex:si,bloques:Object.freeze(bs.map(String)),indices:Object.freeze(ix)});
   };
+  /* Sorteo hueco a hueco, una llamada a rng por hueco. Solo son candidatos los problemas que dejan una asignación de
+     problemas distintos para los huecos que faltan (emparejamiento), así que una elección temprana nunca deja a otro
+     hueco sin problema. Cuando ningún candidato bloquea a los demás, el resultado es el mismo que el del sorteo voraz. */
   const draw=()=>{
     const chosen=new Set(),out=[];
-    SLOTS.forEach(slot=>{
-      const free=slot.pool.map((id,i)=>({id,i})).filter(x=>!chosen.has(x.id));
-      if(!free.length)throw new RangeError('PAU_CONV.makeExamV2: no quedan problemas distintos para todos los huecos');
+    SLOTS.forEach((slot,i)=>{
+      const resto=TODOS.slice(i+1),M=emparejar(SLOTS,resto,chosen),usados=new Set(M?M.keys():[]);
+      const vale=id=>!chosen.has(id)&&M!==null&&(!usados.has(id)||emparejar(SLOTS,resto,new Set([...chosen,id]))!==null);
+      const free=slot.pool.map((id,k)=>({id,i:k})).filter(x=>vale(x.id));
+      if(!free.length)throw new RangeError('PAU_CONV.makeExamV2: no existe asignación de problemas distintos para todos los huecos');
       const pick=free[Math.floor(rnd()*free.length)];
       chosen.add(pick.id);out.push(pick.i);
     });

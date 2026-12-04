@@ -107,7 +107,7 @@
         },
         {
           "tipo": "unico",
-          "competencial": null
+          "competencial": false
         }
       ]
     }
