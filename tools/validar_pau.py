@@ -348,7 +348,7 @@ def reglas_v2(P, data, err, avi, pre):
     ne=reglas.get('ejercicios',4); no=reglas.get('optativos',2); nc=reglas.get('competencialesMin',1)
     if any(not isinstance(x,int) or isinstance(x,bool) or x<0 for x in (ne,no,nc)) or no>ne or nc>ne-no:
         err.append(f'{pre}.reglas: ejercicios, optativos y competencialesMin no son coherentes')
-    if reglas.get('pts',2.5)<=0 or not isinstance(reglas.get('pts',2.5),(int,float)):
+    if not isinstance(reglas.get('pts',2.5),(int,float)) or isinstance(reglas.get('pts',2.5),bool) or reglas.get('pts',2.5)<=0:
         err.append(f'{pre}.reglas.pts: tiene que ser positivo')
     if reglas.get('opcionesMismoBloque') is not True:
         err.append(f'{pre}.reglas.opcionesMismoBloque: debe ser true')
