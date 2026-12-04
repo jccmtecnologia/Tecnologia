@@ -80,7 +80,7 @@ assert not err,err
 # Dos símbolos permiten pools de 40; el mismo pool no cabe con un símbolo.
 wide=copy.deepcopy(base)
 wide['codigo']['simbolosPorIndice']=2
-wide['bloques']['1']['pool']['a']=['g1','g2']
+wide['bloques']['1']['pool']['a']=['g','g2']
 err,_=check(wide)
 assert not err,err
 
