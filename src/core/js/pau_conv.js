@@ -200,7 +200,8 @@ function makeExamV2(conv,data,opts){
   };
   const decode=(raw)=>{
     const s=clean(raw);
-    if(s.length!==13+SLOTS.length*width||s.slice(0,2)!==code.etiqueta)return null;
+    // 2 etiqueta + 1 escenario + 4 bloques + índices + 1 checksum.
+    if(s.length!==8+SLOTS.length*width||s.slice(0,2)!==code.etiqueta)return null;
     const body=s.slice(0,-1);
     if(checksum(body)!==s.slice(-1))return null;
     const si=AB.indexOf(s[2]);if(si!==scenarioIndex)return null;
