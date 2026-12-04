@@ -1,25 +1,30 @@
 /* ===== PAU_CONV: generación pura de exámenes del simulacro PAU (esquema v1) =====
    PAU_CONV.makeExam(conv, data, {rng, id}) → objeto de examen inmutable, sin DOM, sin almacenamiento y sin estado
-   compartido entre instancias. pau.js lo crea una vez con (PAU_CFG, PAU_DATA) y se lo pasa a la pantalla.
+   compartido entre instancias. pau.js lo crea una vez con la convocatoria predeterminada y PAU_DATA.
 
-   conv  configuración v1 de una convocatoria: el bloque "pau" de asignatura.json (PAU_CFG). Se usan exercises y units;
-         el resto (textos, extra) lo usa la pantalla. Se copia y se congela: cambiar conv después no afecta al examen.
-   data  PAU_DATA (tools/pau_data.js): bancos de problemas por laboratorio, JSON puro. Solo se lee: makeExam copia en
-         profundidad data.labs y congela la copia, así que ningún objeto o array del examen (problemas, apartados,
-         laboratorios, grupos, pools, configuración, resultados de exam) es de data, de conv ni de otro examen, y cambiar
-         data después no afecta al examen. data no se congela ni se modifica.
+   conv  convocatoria v1: el bloque config de asignatura.json (PAU_CFG) más id y congelacion (de PAU_CONVS). Se usan
+         exercises, units, extra.labs, id y congelacion; el resto (textos) lo usa la pantalla. Se copia y se congela.
+         congelacion = {huecos: [{ejercicio, opcion, problemas: ["lab:id", …]}], fueraDelModelo: [{lab, problemas}]}:
+         las listas de src/<asignatura>/pau/<id>.json (D-19). Con ellas, los pools son exactamente esas listas en ese
+         orden (la posición es el índice que guarda el código), aunque los bancos cambien. Tienen que corresponder a conv
+         (un hueco por opción de cada ejercicio y los laboratorios de extra.labs, en orden; ids existentes, del
+         laboratorio del hueco, sin repetir, ≤ 32 por hueco); si no, TypeError (el build lo garantiza: validar_pau.py).
+         Sin congelacion (null o ausente), los pools se expanden desde los grupos de conv, como antes de PR-05b.
+   data  PAU_DATA (tools/pau_data.js), JSON puro. Solo se lee: makeExam copia en profundidad data.labs y congela la
+         copia, así que ningún objeto o array del examen es de data, de conv ni de otro examen. P lleva todos los
+         problemas del banco (la hoja de problemas del profesorado los usa), también los que no están congelados.
    rng   contrato: función sin argumentos que devuelve un número finito en [0, 1). Se llama una vez por hueco al sortear
-         (draw), en el orden de los huecos, como el código anterior. Si rng no es una función, makeExam lanza TypeError;
-         si una llamada devuelve otra cosa, draw lanza RangeError y no devuelve ningún examen. Por defecto, cryptoRng:
-         crypto.getRandomValues; si el entorno no tiene crypto lanza Error (nunca recurre a Math.random).
-   id    identificador de la convocatoria. En v1 todavía no existe (llega con convocatorias en PR-05): por defecto
-         conv.id si lo hay, o null.
+         (draw), en el orden de los huecos. Si rng no es una función, makeExam lanza TypeError; si una llamada devuelve
+         otra cosa, draw lanza RangeError y no devuelve ningún examen. Por defecto, cryptoRng: crypto.getRandomValues;
+         si el entorno no tiene crypto lanza Error (nunca recurre a Math.random).
+   id    identificador de la convocatoria: por defecto conv.id (en el simulacro, «2025-26»), o null.
 
    Aislamiento: cada examen tiene sus propios datos, congelados de forma recursiva; exam(idx) devuelve cada vez objetos
    nuevos y congelados que solo apuntan a datos congelados de ese examen.
 
-   El objeto devuelto conserva los nombres de window.__pau: EX, SLOTS, P, MAX, encode, decode, draw, exam, penalty,
-   y añade id, esquema (1), conf (la configuración congelada), rng y expand (para los pools de «Fuera del modelo»). */
+   El objeto devuelto conserva los nombres de window.__pau: EX, SLOTS, P, MAX, encode, decode, draw, exam, penalty y XL
+   («Fuera del modelo» con sus pools), y añade id, esquema (1), congelada (pools de la congelación), conf (la
+   convocatoria congelada), rng y expand (expansión de grupos de v1). */
 (function(G){
 'use strict';
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -49,8 +54,33 @@ function makeExam(conv,data,opts){
    if(g)g.p.forEach(p=>out.push(lab+':'+p.id));else if(P[lab+':'+r])out.push(lab+':'+r);else console.warn('PAU: no existe',lab,r)});
    return Object.freeze(out.filter((x,i)=>out.indexOf(x)===i))};
 
-  /* ejercicios y huecos (1a, 1b, 2a, 2b, 3a, 3b, 4) */
-  const EX=C.exercises.map(e=>Object.freeze(Object.assign({},e,{lab:LABS[e.lab],opts:Object.freeze(e.comp?[Object.freeze({k:'',pool:expand(e.lab,e.comp)})]:[Object.freeze({k:'a',pool:expand(e.lab,e.a)}),Object.freeze({k:'b',pool:expand(e.lab,e.b)})])})));
+  /* listas congeladas (D-19): se comprueban contra conv y data antes de usarlas; nunca un examen a medias */
+  const CG=C.congelacion==null?null:C.congelacion,XC=(C.extra&&C.extra.labs)||[];
+  let HP=null,XP=null;
+  if(CG!==null){
+    const mal=m=>{throw new TypeError('PAU_CONV.makeExam: la congelación no corresponde a la convocatoria: '+m)};
+    if(typeof CG!=='object'||!Array.isArray(CG.huecos)||!Array.isArray(CG.fueraDelModelo))mal('tiene que ser {huecos: [...], fueraDelModelo: [...]}');
+    const esp=[];C.exercises.forEach((e,i)=>(e.comp?['']:['a','b']).forEach(k=>esp.push([i+1,k,e.lab])));
+    if(CG.huecos.length!==esp.length)mal(CG.huecos.length+' huecos y la configuración tiene '+esp.length);
+    const vistos=new Set();
+    const lista=(L,lab,donde,max)=>{
+      if(!Array.isArray(L)||!L.length)mal(donde+': la lista de problemas falta o está vacía');
+      if(max&&L.length>max)mal(donde+': '+L.length+' problemas; el código v1 admite '+max);
+      L.forEach(x=>{if(typeof x!=='string'||!Object.prototype.hasOwnProperty.call(P,x))mal(donde+': «'+x+'» no existe en los bancos');
+        if(P[x].lab!==lab)mal(donde+': «'+x+'» no es de '+lab);
+        if(vistos.has(x))mal(donde+': «'+x+'» repetido');vistos.add(x)});
+      return L};
+    HP=CG.huecos.map((h,j)=>{const [ej,k,lab]=esp[j];
+      if(!h||h.ejercicio!==ej||(h.opcion||'')!==k)mal('el hueco '+(j+1)+' tiene que ser el '+ej+k);
+      return lista(h.problemas,lab,'hueco '+ej+k,AB.length)});
+    if(CG.fueraDelModelo.length!==XC.length||CG.fueraDelModelo.some((x,j)=>!x||x.lab!==XC[j].lab))
+      mal('los laboratorios de «Fuera del modelo» tienen que ser los de extra.labs ('+XC.map(l=>l.lab).join(', ')+')');
+    XP=CG.fueraDelModelo.map(x=>lista(x.problemas,x.lab,'Fuera del modelo '+x.lab,0));
+  }
+
+  /* ejercicios y huecos (1a, 1b, 2a, 2b, 3a, 3b, 4): pools congelados o, sin congelación, expandidos desde los grupos */
+  let h=0;const pool=(lab,refs)=>HP?HP[h++]:expand(lab,refs);
+  const EX=C.exercises.map(e=>Object.freeze(Object.assign({},e,{lab:LABS[e.lab],opts:Object.freeze(e.comp?[Object.freeze({k:'',pool:pool(e.lab,e.comp)})]:[Object.freeze({k:'a',pool:pool(e.lab,e.a)}),Object.freeze({k:'b',pool:pool(e.lab,e.b)})])})));
   const SLOTS=[];EX.forEach((e,i)=>e.opts.forEach(o=>SLOTS.push(Object.freeze({ex:i,k:o.k,pool:o.pool}))));
   Object.freeze(EX);Object.freeze(SLOTS);
   const MAX=EX.reduce((a,e)=>a+e.pts,0);
@@ -70,8 +100,12 @@ function makeExam(conv,data,opts){
   /* penalización por unidades (global en el examen) */
   const penalty=n=>{for(const [lim,v] of C.units)if(lim==null||n<=lim)return v;return 0};
 
+  /* «Fuera del modelo»: laboratorios de extra.labs con su pool (congelado o, sin congelación, como hacía pau.js) */
+  const XL=Object.freeze((XP?XC.map((l,j)=>Object.assign({},l,{pool:XP[j]}))
+   :XC.filter(l=>LABS[l.lab]).map(l=>Object.assign({},l,{pool:expand(l.lab,l.groups)})).filter(l=>l.pool.length)).map(Object.freeze));
+
   const id=opts.id!==undefined?opts.id:(C.id!==undefined?C.id:null);
-  return Object.freeze({id,esquema:1,conf:C,EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,rng:rnd,expand})}
+  return Object.freeze({id,esquema:1,congelada:CG!==null,conf:C,EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL,rng:rnd,expand})}
 
 G.PAU_CONV=Object.freeze({makeExam,cryptoRng,AB});
 })(typeof window!=='undefined'?window:globalThis);

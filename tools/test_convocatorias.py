@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Pruebas de PR-05a: convocatorias versionadas, congelación histórica de 2025-26 y su protección en el build.
+"""Pruebas de PR-05a y PR-05b: convocatorias versionadas, congelación histórica de 2025-26, su protección en el build y
+su uso en el simulacro (PR-05b: el motor lee las listas congeladas que el build inyecta en PAU_CONVS).
 
  1. Integridad de los fixtures históricos (tools/fixtures/pau_v1.sha256sums, SHA-256 independientes)
  2. Estructura y unicidad de las convocatorias            3. Convocatoria predeterminada (D-02)
@@ -10,10 +11,11 @@
 10b. Huellas individuales almacenadas (auditoría O1)      10c. Forma y cadena del registro D-14 (auditoría O2)
 11. Una convocatoria provisional nueva no cambia 2025-26  12. Reproducibilidad de la congelación
 E1-E5: build.py en copias temporales (problema nuevo en un grupo de 2025-26 y en otro grupo, orden de grupos, orden de
-laboratorios, unidad nueva, contenido cambiado). Además: PAU_CFG = el de la línea base y la hoja de problemas sigue
-mostrando el banco entero.
+laboratorios, unidad nueva, contenido cambiado). Además: PAU_CFG = el de la línea base, PAU_CONVS = las listas
+congeladas y la hoja de problemas sigue mostrando el banco entero. En E1 (problemas nuevos en grupos de 2025-26: desde
+PR-05b solo un aviso) se pasa además la regresión completa de 2025-26 (tools/test_pau_v1.py) sobre la copia.
 
-Uso: python3 tools/test_convocatorias.py   (necesita node y sympy; no necesita navegador ni dist/)
+Uso: python3 tools/test_convocatorias.py   (necesita node y sympy; para E1, Playwright con Chrome; no necesita dist/)
 """
 import copy, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -153,6 +155,14 @@ for nombre, mut, texto in [
     e, _ = val(cong=con(mut))
     ok(tiene(e, texto) and not tiene(e, 'error interno'), f'ids: {nombre} → error controlado' + ('' if tiene(e, texto) else f' · {e[:2]}'))
 
+for nombre, mut, texto in [
+        ('id de otro laboratorio en un hueco', lambda c: c['huecos'][0]['problemas'].append('estructuras:4.1'),
+         'hueco 1a: 1 id(s) de otro laboratorio (se espera maquinas-termicas): estructuras:4.1'),
+        ('id de otro laboratorio en Fuera del modelo', lambda c: c['fueraDelModelo'][1]['problemas'].append('estructuras:4.1'),
+         'Fuera del modelo alterna: 1 id(s) de otro laboratorio (se espera alterna): estructuras:4.1')]:
+    e, _ = val(cong=con(mut))
+    ok(tiene(e, texto) and not tiene(e, 'error interno'), f'ids: {nombre} → error (PAU_CONV.makeExam lo rechazaría)' + ('' if tiene(e, texto) else f' · {e[:2]}'))
+
 # ---------------------------------------------------------------- 5. duplicados
 for nombre, mut, texto in [
         ('en un mismo hueco', lambda c: c['huecos'][0]['problemas'].append('maquinas-termicas:4.1'), 'maquinas-termicas:4.1 en hueco 1a, hueco 1a'),
@@ -165,16 +175,17 @@ ok(tiene(e, 'ids repetidos: automaticos:3.1 en hueco 2a, hueco 2a'), 'duplicados
 
 # ---------------------------------------------------------------- 6. cambios de orden
 def swap(L, i, j): L[i], L[j] = L[j], L[i]
-e, _ = val(cong=con(lambda c: swap(c['huecos'][0]['problemas'], 0, 1)))
-ok(tiene(e, 'el núcleo de la congelación ha cambiado') and tiene(e, 'hueco 1a: los grupos de config ya no dan la lista congelada'),
-   'orden: dos ids intercambiados en un hueco congelado → error (núcleo y expansión)')
+e, a = val(cong=con(lambda c: swap(c['huecos'][0]['problemas'], 0, 1)))
+ok(tiene(e, 'el núcleo de la congelación ha cambiado') and not tiene(e, 'hueco 1a: los grupos de config')
+   and tiene(a, 'congelación 2025-26 · hueco 1a: los grupos de config dan otra lista que la congelada'),
+   'orden: dos ids intercambiados en un hueco congelado → error (núcleo); la diferencia con los grupos es solo un aviso')
 e, _ = val(cong=con(lambda c: c['huecos'].reverse()))
 ok(tiene(e, 'no coinciden con config.exercises'), 'orden: huecos en otro orden → error')
 e, _ = val(cong=con(lambda c: c['fueraDelModelo'].reverse()))
 ok(tiene(e, 'no son los de config.extra'), 'orden: laboratorios de Fuera del modelo en otro orden → error')
-e, _ = val(data=dat(lambda d: G(d, 'maquinas-termicas', 'frio')['p'].reverse()))
-ok(tiene(e, 'manifiesto de bancos: maquinas-termicas.frio') and tiene(e, 'hueco 1a: los grupos de config'),
-   'orden: problemas de un grupo del banco en otro orden → error (manifiesto y expansión)')
+e, a = val(data=dat(lambda d: G(d, 'maquinas-termicas', 'frio')['p'].reverse()))
+ok(tiene(e, 'manifiesto de bancos: maquinas-termicas.frio') and not tiene(e, 'hueco 1a: los grupos de config') and tiene(a, 'hueco 1a: los grupos de config dan otra lista'),
+   'orden: problemas de un grupo del banco en otro orden → error (manifiesto); la diferencia con los grupos es un aviso')
 e, _ = val(data=dat(lambda d: d['labs']['automaticos']['groups'].reverse()))
 ok(tiene(e, 'manifiesto de bancos: automaticos: los grupos'), 'orden: grupos de un banco en otro orden → error (manifiesto)')
 e, a = val(data=dat(lambda d: d.__setitem__('labs', dict(reversed(list(d['labs'].items()))))))
@@ -186,9 +197,9 @@ ok(tiene(e, 'huella v1: la configuración de 2025-26 ha cambiado') and tiene(e, 
    'configuración: minutes 90 → 91 → error (huella de PR-03 y de la congelación)')
 e, _ = val(sub(lambda s: cfg(s).__setitem__('unitsText', cfg(s)['unitsText'] + '.')))
 ok(tiene(e, 'congelación 2025-26: la configuración ha cambiado'), 'configuración: un cambio de texto → error')
-e, _ = val(sub(lambda s: cfg(s)['exercises'][0]['a'].reverse()))
-ok(tiene(e, 'la configuración ha cambiado') and tiene(e, 'hueco 1a: los grupos de config ya no dan la lista congelada'),
-   'configuración: grupos de un hueco en otro orden → error (huella y expansión)')
+e, a = val(sub(lambda s: cfg(s)['exercises'][0]['a'].reverse()))
+ok(tiene(e, 'la configuración ha cambiado') and not tiene(e, 'hueco 1a: los grupos de config') and tiene(a, 'hueco 1a: los grupos de config dan otra lista'),
+   'configuración: grupos de un hueco en otro orden → error (huella); la diferencia con las listas es un aviso')
 
 # ---------------------------------------------------------------- 8. contenido y metadatos
 for nombre, mut, texto in [
@@ -238,6 +249,17 @@ def pau_cfg(t):
     m = re.search(r'window\.PAU_CFG=(.*?);\nwindow\.PAU_DATA=(.*?);\n', pg, re.S)
     return json.loads(m.group(1).replace('<\\/', '</')), json.loads(m.group(2).replace('<\\/', '</'))
 
+def pau_convs(t):
+    """window.PAU_CONVS de la página del simulacro (PR-05b)."""
+    pg = open(os.path.join(t, 'dist', 'tei2', 'pau', 'index.html'), encoding='utf-8').read()
+    m = re.search(r'window\.PAU_DATA=.*?;\nwindow\.PAU_CONVS=(.*?);\n', pg, re.S)
+    return json.loads(m.group(1).replace('<\\/', '</')) if m else None
+
+# lo que tiene que inyectar el build: la predeterminada y las listas de la congelación, sin huellas ni registro
+CONVS_ESPERADO = {'predeterminada': '2025-26', 'convocatorias': [{'id': '2025-26', 'esquema': 1, 'estado': 'oficial', 'congelacion': {
+    'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in CONG['huecos']],
+    'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in CONG['fueraDelModelo']]}}]}
+
 SHA_CONG = sha_archivo(CONG_RUTA)
 NUEVO = "const g=LAB.banco.groups.find(g=>g.k==='{g}');g.p.push(Object.assign({{}},g.p[0],{{id:'{id}',t:'{t}'}}));"
 
@@ -248,23 +270,40 @@ try:
     ok(rc == 0 and V.canon(cfgp) == V.canon(EST['cfg']), 'build actual: PAU_CFG de la página = el de la línea base (estructura.json)')
     n = sum(len(g['p']) for L in datp['labs'].values() for g in L['groups']) if datp else 0
     ok(n == 141, f'hoja de problemas: la página lleva el banco entero ({n} problemas, no solo los 111 congelados)')
+    ok(rc == 0 and pau_convs(t) == CONVS_ESPERADO, 'build actual: PAU_CONVS de la página = predeterminada 2025-26 y las listas de 2025-26.json (sin huellas ni correcciones)')
     src_build = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
     ok('validate_pau(subj, json.loads(data), sdir=sdir)' in src_build and 'comprobar_congelacion' not in src_build,
        'build.py: valida con la congelación (no la desactiva)')
 finally:
     shutil.rmtree(t, ignore_errors=True)
 
-# E1: problema nuevo al final de grupos de 2025-26 (hueco 1a y Fuera del modelo)
+# E1: problemas nuevos al final de grupos de 2025-26 (huecos 1a y 3a y Fuera del modelo estructuras). Desde PR-05b el
+# simulacro usa las listas congeladas: el build sigue con un aviso y 2025-26 no cambia. Los problemas nuevos van sin
+# clave de corrección porque test_pau_v1 compara la corrección automática de todo el banco (correccion.json): uno con
+# clave añadiría una entrada nueva aunque 2025-26 no cambie (lo prueba en node tools/pau_conv_check.js, sección E1)
+NUEVO_SIN_CLAVE = "const g=LAB.banco.groups.find(g=>g.k==='{g}');const n=Object.assign({{}},g.p[0],{{id:'{id}',t:'{t}'}});delete n.k;g.p.push(n);"
 t = copia()
 try:
-    añadir_banco(t, 'maquinas-termicas', NUEVO.format(g='frio', id='4.9', t='Problema nuevo E1'))
-    añadir_banco(t, 'estructuras', NUEVO.format(g='esfuerzos', id='1.9', t='Problema nuevo E1'))
+    añadir_banco(t, 'maquinas-termicas', NUEVO_SIN_CLAVE.format(g='frio', id='4.9', t='Problema nuevo E1'))
+    añadir_banco(t, 'neumatica', NUEVO_SIN_CLAVE.format(g='valvulas', id='4.9', t='Problema nuevo E1'))
+    añadir_banco(t, 'estructuras', NUEVO_SIN_CLAVE.format(g='esfuerzos', id='1.9', t='Problema nuevo E1'))
     rc, out = build(t)
-    ok(rc == 1 and 'hueco 1a: los grupos de config ya no dan la lista congelada (problemas nuevos: maquinas-termicas:4.9)' in out
-       and 'Fuera del modelo estructuras' in out and 'Traceback' not in out
-       and sha_archivo(os.path.join(t, 'src', 'tei2', 'pau', '2025-26.json')) == SHA_CONG
-       and not os.path.exists(os.path.join(t, 'dist', 'tei2', 'pau', 'index.html')),
-       'E1: un problema nuevo en un grupo de 2025-26 para el build (hasta PR-05b) y no toca la congelación')
+    av = 'aviso PAU: congelación 2025-26 · {}: los grupos de config dan problemas que no están en la lista congelada ({}). 2025-26 sigue usando la lista congelada'
+    ok(rc == 0 and 'ERROR PAU' not in out and 'Traceback' not in out
+       and av.format('hueco 1a', 'maquinas-termicas:4.9') in out and av.format('hueco 3a', 'neumatica:4.9') in out
+       and av.format('Fuera del modelo estructuras', 'estructuras:1.9') in out
+       and sha_archivo(os.path.join(t, 'src', 'tei2', 'pau', '2025-26.json')) == SHA_CONG,
+       'E1: problemas nuevos en grupos de 2025-26 → el build sigue con un aviso por hueco y la congelación no cambia')
+    cfgp, datp = pau_cfg(t) if rc == 0 else (None, None)
+    nuevos = [(lab, g, i) for lab, g, i in (('maquinas-termicas', 'frio', '4.9'), ('neumatica', 'valvulas', '4.9'), ('estructuras', 'esfuerzos', '1.9'))
+              if datp and any(p['id'] == i for p in G(datp, lab, g)['p'])]
+    ok(rc == 0 and pau_convs(t) == CONVS_ESPERADO and V.canon(cfgp) == V.canon(EST['cfg']) and len(nuevos) == 3,
+       'E1: la página lleva las mismas listas congeladas (PAU_CONVS), el mismo PAU_CFG y el banco con los 3 problemas nuevos (hoja de problemas)')
+    r = subprocess.run([sys.executable, 'tools/test_pau_v1.py', '--sin-autoprueba'], cwd=t, capture_output=True, text=True) if rc == 0 else None
+    malos = [l for l in (r.stdout.splitlines() if r else []) if l.startswith('✘')]
+    ok(r is not None and r.returncode == 0 and 'RESULTADO: TODO OK' in r.stdout and not malos,
+       'E1: la regresión completa de 2025-26 (test_pau_v1: estructura, pools, 500 códigos, corrección, impresión, persistencia, '
+       'archivo único y manifiesto) pasa en la copia con los problemas nuevos' + (f' · {malos[:3]} {r.stderr[-300:] if r else ""}' if malos or not r or r.returncode else ''))
 finally:
     shutil.rmtree(t, ignore_errors=True)
 
@@ -481,5 +520,5 @@ for nombre, s, d, c in [('pau no es un objeto', sub(lambda s: s.__setitem__('pau
     e, _ = val(s, d, c)
     ok(e and not tiene(e, 'error interno'), f'errores controlados: {nombre} → mensaje propio, sin excepción' + ('' if e and not tiene(e, 'error interno') else f' · {e[:1]}'))
 
-print(f'\n{"FALLAN " + str(len(fails)) if fails else "OK"}: convocatorias y congelación (PR-05a)')
+print(f'\n{"FALLAN " + str(len(fails)) if fails else "OK"}: convocatorias y congelación (PR-05a y PR-05b)')
 sys.exit(1 if fails else 0)
