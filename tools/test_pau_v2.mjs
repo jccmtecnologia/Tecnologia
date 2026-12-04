@@ -10,6 +10,7 @@ const labs={a:mkLab('a','A',20),b:mkLab('b','B',20),c:mkLab('c','C',20)};
 const data={labs};
 const base={
  id:'2099-00',esquema:2,
+ units:[[1,0],[3,0.25],[5,0.5],[null,0.75]],
  codigo:{formato:'v2',etiqueta:'27',simbolosPorIndice:1},
  reglas:{ejercicios:4,pts:2.5,optativos:2,competencialesMin:1,opcionesMismoBloque:true},
  bloques:{
