@@ -1,0 +1,580 @@
+{
+  "esquema": "f2.curriculo.v1",
+  "id": "clm-d83-2022.ti",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "fuentes": [
+    {
+      "id": "d83-2022",
+      "norma": "Decreto 83/2022",
+      "boletin": "DOCM",
+      "numero": 134,
+      "fecha": "2022-07-14",
+      "paginas": [
+        25059,
+        25067
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+      "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
+      "estado": "pendiente-cotejo"
+    },
+    {
+      "id": "d19-2024",
+      "norma": "Decreto 19/2024",
+      "boletin": "DOCM",
+      "numero": 74,
+      "fecha": "2024-04-16",
+      "paginas": null,
+      "url": "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf",
+      "estado": "revisada"
+    },
+    {
+      "id": "rd243-2022",
+      "norma": "Real Decreto 243/2022",
+      "boletin": "BOE",
+      "numero": 82,
+      "fecha": "2022-04-06",
+      "paginas": null,
+      "url": null,
+      "estado": "no-consultada"
+    },
+    {
+      "id": "o187-2022",
+      "norma": "Orden 187/2022",
+      "boletin": "DOCM",
+      "numero": null,
+      "fecha": "2022",
+      "paginas": null,
+      "url": null,
+      "estado": "contexto"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "clm-d83-2022.ti.ce.1",
+      "tipo": "competencia",
+      "codigo": "1",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Coordinar y desarrollar proyectos de investigación con una actitud crítica y emprendedora, implementando estrategias y técnicas eficientes de resolución de problemas y comunicando los resultados de manera adecuada, para crear y mejorar productos y sistemas de manera continua."
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.2",
+      "tipo": "competencia",
+      "codigo": "2",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Seleccionar materiales y elaborar estudios de impacto, aplicando criterios técnicos y de sostenibilidad para fabricar productos de calidad que den respuesta a problemas y tareas planteados, desde un enfoque responsable y ético."
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.3",
+      "tipo": "competencia",
+      "codigo": "3",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Utilizar las herramientas digitales adecuadas, analizando sus posibilidades, configurándolas de acuerdo a sus necesidades y aplicando conocimientos interdisciplinares, para resolver tareas, así como para realizar la presentación de los resultados de una manera óptima."
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.4",
+      "tipo": "competencia",
+      "codigo": "4",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería."
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.5",
+      "tipo": "competencia",
+      "codigo": "5",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Diseñar, crear y evaluar sistemas tecnológicos y robóticos, aplicando conocimientos de programación informática, regulación automática y control, así como las posibilidades que ofrecen las tecnologías emergentes, para estudiar, controlar y automatizar tareas."
+    },
+    {
+      "id": "clm-d83-2022.ti.ce.6",
+      "tipo": "competencia",
+      "codigo": "6",
+      "padre": null,
+      "curso": "clm-d83-2022.ti",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25061,
+          25063
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Analizar y comprender sistemas tecnológicos de los distintos ámbitos de la ingeniería, estudiando sus características, consumo y eficiencia energética, para evaluar el uso responsable y sostenible que se hace de la tecnología."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.1",
+      "tipo": "criterio",
+      "codigo": "1.1",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Desarrollar proyectos de investigación e innovación con el fin de crear y mejorar productos de forma continua, utilizando modelos de gestión cooperativos y flexibles."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.2",
+      "tipo": "criterio",
+      "codigo": "1.2",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Comunicar y difundir de forma clara y comprensible proyectos elaborados y presentarlos con la documentación técnica necesaria."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.1.3",
+      "tipo": "criterio",
+      "codigo": "1.3",
+      "padre": "clm-d83-2022.ti.ce.1",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Perseverar en la consecución de objetivos en situaciones de incertidumbre, identificando y gestionando emociones, aceptando y aprendiendo de la crítica razonada y utilizando el error como parte del proceso de aprendizaje."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.2.1",
+      "tipo": "criterio",
+      "codigo": "2.1",
+      "padre": "clm-d83-2022.ti.ce.2",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Analizar la idoneidad de los materiales técnicos en la fabricación de productos sostenibles y de calidad, estudiando su estructura interna, propiedades, tratamientos de modificación y mejora de sus propiedades."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.2.2",
+      "tipo": "criterio",
+      "codigo": "2.2",
+      "padre": "clm-d83-2022.ti.ce.2",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Elaborar informes sencillos de evaluación de impacto ambiental, de manera fundamentada y estructurada."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.3.1",
+      "tipo": "criterio",
+      "codigo": "3.1",
+      "padre": "clm-d83-2022.ti.ce.3",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Resolver problemas asociados a las distintas fases del desarrollo y gestión de un proyecto (diseño, simulación y montaje y presentación), utilizando las herramientas adecuadas que proveen las aplicaciones digitales."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.1",
+      "tipo": "criterio",
+      "codigo": "4.1",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Calcular, montar o simular estructuras sencillas, estudiando los tipos de cargas a los que se puedan ver sometidas y su estabilidad."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.2",
+      "tipo": "criterio",
+      "codigo": "4.2",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Analizar las máquinas térmicas: máquinas frigoríficas, bombas de calor y motores térmicos, comprendiendo su funcionamiento y realizando simulaciones y cálculos básicos sobre su eficiencia."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.3",
+      "tipo": "criterio",
+      "codigo": "4.3",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Interpretar y solucionar circuitos de sistemas neumáticos e hidráulicos, a través de montajes o simulaciones, comprendiendo y documentando el funcionamiento de cada uno de sus elementos y del sistema en su totalidad."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.4",
+      "tipo": "criterio",
+      "codigo": "4.4",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Interpretar y resolver circuitos de corriente alterna, mediante montajes o simulaciones, identificando sus elementos y comprendiendo su funcionamiento."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.4.5",
+      "tipo": "criterio",
+      "codigo": "4.5",
+      "padre": "clm-d83-2022.ti.ce.4",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Experimentar y diseñar circuitos combinacionales y secuenciales físicos y simulados aplicando fundamentos de la electrónica digital, y comprendiendo su funcionamiento en el diseño de soluciones tecnológicas."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.5.1",
+      "tipo": "criterio",
+      "codigo": "5.1",
+      "padre": "clm-d83-2022.ti.ce.5",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Comprender y simular el funcionamiento de los procesos tecnológicos basados en sistemas automáticos de lazo abierto y cerrado, aplicando técnicas de simplificación y analizando su estabilidad."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.5.2",
+      "tipo": "criterio",
+      "codigo": "5.2",
+      "padre": "clm-d83-2022.ti.ce.5",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Conocer y evaluar sistemas informáticos emergentes y sus implicaciones en la seguridad de los datos, analizando modelos existentes."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.cr.6.1",
+      "tipo": "criterio",
+      "codigo": "6.1",
+      "padre": "clm-d83-2022.ti.ce.6",
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25065,
+          25066
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      },
+      "inicioLiteral": "Analizar los distintos sistemas de ingeniería desde el punto de vista de la responsabilidad social y la sostenibilidad, estudiando las características de eficiencia energética asociadas a los materiales y a los procesos de fabricación."
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.A",
+      "tipo": "bloque",
+      "codigo": "A",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Proyectos de investigación y desarrollo",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.B",
+      "tipo": "bloque",
+      "codigo": "B",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Materiales y fabricación",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.C",
+      "tipo": "bloque",
+      "codigo": "C",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas mecánicos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.D",
+      "tipo": "bloque",
+      "codigo": "D",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas eléctricos y electrónicos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.E",
+      "tipo": "bloque",
+      "codigo": "E",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas informáticos emergentes",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.F",
+      "tipo": "bloque",
+      "codigo": "F",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Sistemas automáticos",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    },
+    {
+      "id": "clm-d83-2022.ti.2.sb.G",
+      "tipo": "bloque",
+      "codigo": "G",
+      "padre": null,
+      "curso": "clm-d83-2022.ti.2",
+      "texto": null,
+      "resumen": "Tecnología sostenible",
+      "saberes": [],
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          25066,
+          25067
+        ]
+      },
+      "verificacion": {
+        "estado": "pendiente-cotejo"
+      }
+    }
+  ],
+  "pendientes": [
+    {
+      "elemento": "clm-d83-2022.ti.2.cr.3.1",
+      "motivo": "Sin actividades identificadas que justifiquen una correspondencia"
+    }
+  ]
+}
