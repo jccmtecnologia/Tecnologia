@@ -56,7 +56,7 @@ add(lambda x:(x['escenarios'][0]['plantilla'][2].update(competencial=False),x['e
 add(lambda x:x['escenarios'][0].update(bloques=['1','2','3']))
 add(lambda x:x['escenarios'][0].update(bloques=['1','2','8','1']))
 add(lambda x:x['codigo'].update(etiqueta='2'))
-add(lambda x:x['criteria'].update([{'texto':'Criterio sin referencia'}]))
+add(lambda x:x.update(criteria=[{'texto':'Criterio sin referencia'}]))
 for i,mutate in enumerate(mutations,1):
     bad=copy.deepcopy(base);mutate(bad)
     errors,_=check(bad)
