@@ -119,7 +119,7 @@ function makeExamV2(conv,data,opts){
   if(code.formato!=='v2'||typeof code.etiqueta!=='string'||code.etiqueta.length!==2||
      [...code.etiqueta].some(x=>!AB.includes(x)))throw new TypeError('PAU_CONV.makeExamV2: codigo.formato v2 y etiqueta de dos símbolos obligatorios');
   const width=code.simbolosPorIndice===undefined?1:code.simbolosPorIndice;
-  if(width!==1)throw new TypeError('PAU_CONV.makeExamV2: esta versión implementa simbolosPorIndice=1; pools >32 requieren ampliar el formato');
+  if(width!==1&&width!==2)throw new TypeError('PAU_CONV.makeExamV2: simbolosPorIndice tiene que ser 1 o 2');
   const scenarios=conv.escenarios;
   if(!Array.isArray(scenarios)||!scenarios.length||scenarios.length>AB.length)throw new TypeError('PAU_CONV.makeExamV2: escenarios tiene que ser una lista de 1 a 32 elementos');
   const scenarioIndex=opts.scenarioIndex===undefined?0:opts.scenarioIndex;
@@ -174,7 +174,8 @@ function makeExamV2(conv,data,opts){
       all.splice(0,all.length,...filtered);
     }
     if(!all.length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' sin problemas elegibles');
-    if(all.length>AB.length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' supera 32 problemas por hueco');
+    if(all.length>Math.pow(AB.length,width))throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' supera '+Math.pow(AB.length,width)+' problemas por hueco');
+    if(width===1&&all.length>AB.length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' supera 32 problemas; declara simbolosPorIndice=2');
     const labName=Object.keys(def.pool).join(', ');
     const optsFor=e.tipo==='optativo'?['a','b']:[''];
     const exercise={name:e.name||('Bloque '+bid),tipo:e.tipo,competencial:resolved[i],bloque:bid,pts:e.pts===undefined?(rules.pts||2.5):e.pts,lab:LABS[Object.keys(def.pool)[0]],opts:[]};
@@ -196,19 +197,23 @@ function makeExamV2(conv,data,opts){
   const encode=(indices)=>{
     if(!Array.isArray(indices)||indices.length!==SLOTS.length)throw new TypeError('PAU_CONV: índices v2 incorrectos');
     indices.forEach((v,i)=>{if(!Number.isInteger(v)||v<0||v>=SLOTS[i].pool.length)throw new RangeError('PAU_CONV: índice fuera del pool '+i)});
-    const s=code.etiqueta+AB[scenarioIndex]+resolvedBlocks.map(b=>AB[Number(b)-1]).join('')+indices.map(v=>AB[v]).join('');
+    const ix=indices.map(v=>width===1?AB[v]:AB[Math.floor(v/32)]+AB[v%32]).join('');
+    const s=code.etiqueta+AB[scenarioIndex]+resolvedBlocks.map(b=>AB[Number(b)-1]).join('')+ix;
     return (s+checksum(s)).replace(/(.{4})(?=.)/g,'$1-');
   };
   const decode=(raw)=>{
     const s=clean(raw);
-    if(s.length!==14||s.slice(0,2)!==code.etiqueta)return null;
+    if(s.length!==13+SLOTS.length*width||s.slice(0,2)!==code.etiqueta)return null;
     const body=s.slice(0,-1);
     if(checksum(body)!==s.slice(-1))return null;
     const si=AB.indexOf(s[2]);if(si!==scenarioIndex)return null;
     const bs=[...s.slice(3,7)].map(x=>AB.indexOf(x)+1);
     if(bs.some((b,i)=>b!==Number(resolvedBlocks[i])))return null;
-    const ix=[...s.slice(7,13)].map(x=>AB.indexOf(x));
-    if(ix.some((v,i)=>v<0||v>=SLOTS[i].pool.length))return null;
+    const ix=[];let pos=7;
+    for(let i=0;i<SLOTS.length;i++){
+      const v=width===1?AB.indexOf(s[pos++]):(AB.indexOf(s[pos++])*32+AB.indexOf(s[pos++]));
+      if(v<0||v>=SLOTS[i].pool.length)return null;ix.push(v);
+    }
     return Object.freeze({scenarioIndex:si,bloques:Object.freeze(bs.map(String)),indices:Object.freeze(ix)});
   };
   const draw=()=>{
@@ -230,7 +235,7 @@ function makeExamV2(conv,data,opts){
 }
 function detect(code){
   const n=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').length;
-  return n===8?1:n===14?2:null;
+  return n===8?1:(n===14||n===20)?2:null;
 }
 function drawBlocksV2(blocks,count,rng){
   if(!blocks||typeof blocks!=='object'||!Number.isInteger(count)||count<1)throw new TypeError('PAU_CONV.drawBlocksV2: argumentos inválidos');
