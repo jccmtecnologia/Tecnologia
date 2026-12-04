@@ -56,7 +56,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 | `test_makeexam` | `PAU_CONV.makeExam` (PR-04/05b) | N2/N3 | Pureza, RNG inyectable, sorteos de referencia, adaptador `window.__pau`, `PAU_CONVS` en la página. | D O B Nd T | 8799 | 9 | 89 |
 | `test_backup` | Copia del progreso (PR-02, D-18) | N2/N3 | El ejercicio extra en curso (`.xcur`) no se mezcla al restaurar; el arreglo está en todas las páginas y paquetes SCORM. | D O B | 8801 | 11 | 47 |
 
-\* El intervalo de 2 s es lo que muestra el registro de CI entre el inicio del paso y el primer marcador; debe tomarse con reserva (ver la medición local en la sección 5).
+\* Intervalo entre el inicio del paso y el primer marcador. La ejecución local de la sección 5 lo confirma (build + claves en 1–2 s).
 
 ### 2.3 F2 · Evaluación docente
 
@@ -130,6 +130,34 @@ Notas:
 - La matriz debe revisarse cuando se fusionen PR-06 y PR-07 (añaden `src/core/js/pau_store.js` y pruebas node).
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere una decisión aparte y pruebas de que el afinado no pierde fallos (ver «modo sombra» en CI-OPT-01).
 
-## 5. Validación local de referencia
+## 5. Validación local de referencia [Observado]
 
-Ver la sección «Evidencias» de la PR que introduce este documento: ejecución local de `tools/test_all.sh` sobre `aae5b6a` (tiempos por prueba, recuentos y estado del árbol de trabajo después de la suite).
+Ejecución de `sh tools/test_all.sh` en un árbol de trabajo limpio de `aae5b6a` (4-12-2026, 19:54:16 → 20:27:06 UTC, **32 min 50 s**), en el entorno de trabajo de Claude: Python 3.13, Node 22, Chrome del sistema, `axe-core@4`, `sympy`, `numpy` y `pdfinfo`. Difiere de la CI en las versiones de Python (3.12) y Node (24) y en que `F2_GUARDA_ESTRICTA` no estaba definida.
+
+| Prueba | s | ✔ | ✘ |
+|---|---|---|---|
+| build + `gen_claves_pau.py` (174 problemas, 543 resultados numéricos) | 1 | — | — |
+| `test_func` | 41 | 40 | 0 |
+| `test_neumatica` | 213 | 63 | 0 |
+| `test_automaticos` | 139 | 63 | 0 |
+| `test_materiales` | 181 | 50 | 0 |
+| `test_alterna` | 188 | 71 | 0 |
+| `test_digital` | 181 | 67 | 0 |
+| `test_estructuras` | 216 | 68 | 0 |
+| `test_secuencial` | 187 | 66 | 0 |
+| `test_ligeros` | 392 | 88 | 0 |
+| `test_nucleo` | 122 | 68 | 0 |
+| `test_validar_pau` | 1 | 60 | 0 |
+| `test_convocatorias` | 45 | 130 | 0 |
+| `test_pau_v1` | 30 | 24 | 0 |
+| `test_makeexam` | 9 | 89 | 0 |
+| `test_curriculo` | 0 | (25 grupos OK) | 0 |
+| `test_guarda_f2` | 0 | 31 | 0 |
+| `test_profesorado` | 12 | 79 | 0 |
+| `test_backup` | 12 | 47 | 0 |
+| **Total** | **1970** | **1104** | **0** |
+
+- Resultado final: «TODAS LAS PRUEBAS OK». `test_equiv` no se ejecutó (no existe la copia de referencia): **OMITIDA**, no PASS.
+- Guarda F2/F1 en `test_profesorado`: `PASS` «no aplica» (cambios desde el ancestro común con `origin/main`, `aae5b6a`).
+- `git status --short` después de la suite: vacío. `gen_claves_pau.py` reescribió `src/tei2/pau_claves.json` con el mismo contenido (riesgo R5 de CI-OPT-01 no materializado en este commit).
+- Los recuentos coinciden con el run de CI 47408399724 sobre el mismo commit (1104 `✔`, 0 `✘`).
