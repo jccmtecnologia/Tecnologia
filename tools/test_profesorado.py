@@ -15,7 +15,7 @@ CATP = os.path.join(D, 'src', 'curriculo', 'clm-d83-2022', 'ti.json')
 CORP = os.path.join(D, 'src', 'tei2', 'f2', 'correspondencias.json')
 SH = os.path.join(D, 'shots'); os.makedirs(SH, exist_ok=True)
 PORT = 8811
-fails = []
+fails, omitidas = [], []
 def ok(c, m):
     print(('✔ ' if c else '✘ ') + m)
     if not c: fails.append(m)
@@ -126,15 +126,16 @@ except Exception as e:
     ok(False, f'builds de comparación: {e}')
 finally:
     for t in tmp: shutil.rmtree(t, ignore_errors=True)
-# ficheros protegidos: si hay una referencia de main en el clon, no deben cambiar respecto a ella
-PROT = ['src/core', 'src/tei2/asignatura.json', 'src/tei2/pau', 'tools/fixtures', 'src/curriculo', 'src/tei2/f2'] + \
-       [f'src/tei2/{l["id"]}/lab.json' for l in ASIG['labs']]
-ref = next((r for r in ('origin/main', 'main') if subprocess.run(['git', 'rev-parse', '--verify', '-q', r], cwd=D, capture_output=True).returncode == 0), None)
-if ref:
-    r = subprocess.run(['git', 'diff', '--name-only', ref, '--'] + PROT, cwd=D, capture_output=True, text=True)
-    ok(r.returncode == 0 and not r.stdout.strip(), f'protegidos: sin cambios respecto a {ref} en núcleo, PAU, asignatura.json, lab.json, fixtures y JSON de F2 {r.stdout.split()[:4]}')
+# separación F2 / F1: la guarda (tools/guarda_f2.py) solo se aplica si la rama toca rutas de F2, y mide los cambios
+# propios de la rama desde el ancestro común con main. Sin referencia de main el resultado es OMITIDA, no PASS.
+sys.path.insert(0, os.path.join(D, 'tools'))
+import guarda_f2
+g_estado, g_msg, g_det, g_desc = guarda_f2.comprobar(D)
+if g_estado == 'OMITIDA':
+    omitidas.append('guarda F2/F1: ' + g_msg)
+    print('○ OMITIDA · guarda F2/F1: ' + g_msg)
 else:
-    print('· protegidos: no hay referencia de main en este clon; la comparación con main la hace la revisión de la PR')
+    ok(g_estado == 'PASS', f'guarda F2/F1 [{g_estado}]: {g_msg} · {g_desc} {g_det[:6]}')
 
 # ====================================================================== B. con navegador
 from playwright.sync_api import sync_playwright
@@ -321,5 +322,6 @@ except Exception as e:
     ok(False, f'pruebas con navegador: {type(e).__name__}: {e}')
 finally:
     S.terminate()
-print(f'\nF2.3 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
+print(f'\nF2.3 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}'
+      + (f' · {len(omitidas)} comprobación(es) OMITIDA(S), no validadas: ' + '; '.join(omitidas) if omitidas else ''))
 sys.exit(1 if fails else 0)
