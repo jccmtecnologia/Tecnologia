@@ -93,7 +93,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 
 ## 5. Limitaciones de este análisis
 
-- Tiempos tomados de tres registros de CI y de una ejecución local; los intervalos del registro de CI son aproximados (la salida de cada prueba llega al terminar).
+- Tiempos tomados de cuatro registros de CI y de una ejecución local; los intervalos del registro de CI son aproximados (la salida de cada prueba llega al terminar). La muestra reciente amplía el paso de pruebas observado hasta 49 min 15 s (run 47427596236), frente a 26 min 53 s en 47408399724. Por ello, la estimación de 11–14 min de la fase 3 es solo una proyección basada en los tiempos del run 47408399724, no una previsión fiable bajo la variabilidad más reciente. No se extrapola un nuevo intervalo sin medidas por grupo en runners aislados; la fase 3 deberá medirlo y compararlo con la duración real de la suite global en condiciones equivalentes.
 - La matriz de activación se ha deducido por lectura estática de `build.py`, `tools/*.py`, `tools/*.js` y de los enlaces simbólicos, no por instrumentación del build. El modo sombra (fase 1) existe precisamente para contrastarla.
 - No se ha estudiado el consumo de minutos de Actions ni los límites del plan de la cuenta.
 - PR-06 y PR-07 están abiertas: su incorporación cambiará el inventario y el mapa.
