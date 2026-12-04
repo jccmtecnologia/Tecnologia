@@ -147,12 +147,10 @@ function makeExamV2(conv,data,opts){
   const blockDefs=conv.bloques||{};
   const resolvedBlocks=blocks.map((b,i)=>{
     const id=String(b),def=blockDefs[id];
-    if(!def)throw new TypeError('PAU_CONV.makeExamV2: bloque '+id+' no definido');
+    if(!/^[1-8]$/.test(id)||!def)throw new TypeError('PAU_CONV.makeExamV2: bloque '+id+' no definido (rango 1-8)');
     if(!def.pool||!Object.keys(def.pool).length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+id+' no tiene pool');
     return id;
   });
-  const excluded=new Set();
-  Object.values(blockDefs).forEach(b=>(b.excluir||[]).forEach(x=>excluded.add(x)));
   const expand=(lab,refs)=>{
     const L=LABS[lab];if(!L||!Array.isArray(refs))throw new TypeError('PAU_CONV.makeExamV2: pool inválido para '+lab);
     const out=[];
@@ -167,7 +165,7 @@ function makeExamV2(conv,data,opts){
   const marked=conv.competenciales||{};
   const SLOTS=[],EX=[];
   template.forEach((e,i)=>{
-    const bid=resolvedBlocks[i],def=blockDefs[bid],all=[];
+    const bid=resolvedBlocks[i],def=blockDefs[bid],all=[],excluded=new Set(def.excluir||[]);
     Object.entries(def.pool).forEach(([lab,refs])=>expand(lab,refs).forEach(id=>{if(!excluded.has(id)&&!all.includes(id))all.push(id)}));
     if(resolved[i]) {
       const filtered=all.filter(id=>Object.prototype.hasOwnProperty.call(marked,id));
@@ -220,8 +218,8 @@ function makeExamV2(conv,data,opts){
     const chosen=new Set(),out=[];
     SLOTS.forEach(slot=>{
       const free=slot.pool.map((id,i)=>({id,i})).filter(x=>!chosen.has(x.id));
-      const pool=free.length?free:slot.pool.map((id,i)=>({id,i}));
-      const pick=pool[Math.floor(rnd()*pool.length)];
+      if(!free.length)throw new RangeError('PAU_CONV.makeExamV2: no quedan problemas distintos para todos los huecos');
+      const pick=free[Math.floor(rnd()*free.length)];
       chosen.add(pick.id);out.push(pick.i);
     });
     return out;
