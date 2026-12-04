@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validación de las convocatorias del simulacro PAU y de su congelación histórica (PR-03 + PR-05a).
+"""Validación de las convocatorias del simulacro PAU y de su congelación histórica (PR-03, PR-05a y PR-05b).
 
 build.py llama a validate_pau(subj, data, sdir=...) después de pau_data.js y antes de generar el simulacro:
   · los errores paran el build (sale con 1 y los lista)
@@ -33,8 +33,9 @@ Congelación (D-19, PR-05a):
   · cadena de correcciones completa: huella original → … → huella vigente; cada corrección con fecha real AAAA-MM-DD,
     campos (lista no vacía, sin repetidos, de los admitidos), huellas SHA-256 válidas y distintas, motivo y autorización
   · catálogo de unidades y distractores (units, wrong) = huella congelada (hasta PR-07)
-  · transitorio hasta PR-05b: el simulacro aún construye los pools desde los grupos, así que la expansión actual tiene
-    que dar exactamente las listas congeladas; un problema nuevo en un grupo de 2025-26 para el build
+  · cada id es del laboratorio de su hueco (el del ejercicio) o de su «Fuera del modelo» (PAU_CONV.makeExam lo exige)
+  · desde PR-05b el simulacro usa las listas congeladas (build.py → PAU_CONVS): si los grupos de config dan otra lista
+    (un problema nuevo en un grupo de 2025-26), solo hay un aviso; la convocatoria no cambia
 Manifiesto de bancos (PR-03): ids, títulos, grupos y posiciones de tools/fixtures/pau_v1/manifiesto.json.
 Avisos informativos: problemas nuevos del banco que no forman parte de ninguna congelación.
 
@@ -376,10 +377,16 @@ def reglas_congelacion(conv, cong, data, err, avi, nucleo_fijo, sdir, usados=Non
 
     # ---- ids: forma, existencia, repetidos, tamaño
     P = problemas(data)
-    pools = [(f'hueco {h.get("ejercicio")}{h.get("opcion") or ""}', h.get('problemas'), True) for h in H] + \
-            [(f'Fuera del modelo {x.get("lab")}', x.get('problemas'), False) for x in FM]
+    # laboratorio de cada hueco (el del ejercicio en la config) y de cada Fuera del modelo: PAU_CONV.makeExam lo exige
+    labs_ej = {}
+    for i, e in enumerate(config.get('exercises') or [], 1):
+        if isinstance(e, dict):
+            labs_ej[i] = e.get('lab')
+    pools = [(f'hueco {h.get("ejercicio")}{h.get("opcion") or ""}', h.get('problemas'), True, labs_ej.get(h.get('ejercicio')))
+             for h in H] + \
+            [(f'Fuera del modelo {x.get("lab")}', x.get('problemas'), False, x.get('lab')) for x in FM]
     vistos, todos = {}, []
-    for donde, L, hueco in pools:
+    for donde, L, hueco, lab_de in pools:
         if not isinstance(L, list) or not L:
             err.append(f'{pre} · {donde}: la lista de problemas falta o está vacía'); continue
         if hueco and len(L) > MAX_POOL:
@@ -391,6 +398,9 @@ def reglas_congelacion(conv, cong, data, err, avi, nucleo_fijo, sdir, usados=Non
         if faltan:
             err.append(f'{pre} · {donde}: {len(faltan)} id(s) que no existen en PAU_DATA: {", ".join(faltan[:6])}'
                        + (' …' if len(faltan) > 6 else ''))
+        ajenos = [x for x in L if isinstance(x, str) and x in P and lab_de is not None and x.split(':')[0] != lab_de]
+        if ajenos:
+            err.append(f'{pre} · {donde}: {len(ajenos)} id(s) de otro laboratorio (se espera {lab_de}): {", ".join(ajenos[:6])}')
         for x in L:
             if isinstance(x, str):
                 vistos.setdefault(x, []).append(donde)
@@ -496,29 +506,27 @@ def reglas_congelacion(conv, cong, data, err, avi, nucleo_fijo, sdir, usados=Non
                    f'({hu[:12]}… ≠ {str(cong.get("huellaUnidades"))[:12]}…). Cambia el desplegable y la corrección '
                    f'de {cid}; los catálogos por convocatoria llegan con PR-07')
 
-    # ---- transitorio hasta PR-05b: la expansión actual tiene que dar las listas congeladas
+    # ---- grupos de config frente a las listas congeladas (aviso desde PR-05b): el simulacro usa las listas
+    # congeladas, así que un problema nuevo en un grupo de la convocatoria no cambia sus códigos ni sus sorteos; solo se
+    # informa de que no entra en sus exámenes (sí en la hoja de problemas del profesorado)
     eh, ex = expansion_v1(config, data)
     if usados is not None:
         usados.update(todos)
         usados.update(x for _, _, pool in eh for x in pool)
         usados.update(x for _, pool in ex for x in pool)
-    cong_h = [(h.get('ejercicio'), h.get('opcion'), h.get('problemas')) for h in H]
-    cong_x = [(x.get('lab'), x.get('problemas')) for x in FM]
-    for (i, k, pool), c in zip(eh, cong_h):
-        if (i, k) == (c[0], c[1]) and pool != c[2]:
-            nuevos = [x for x in pool if x not in (c[2] or [])]
-            err.append(f'{pre} · hueco {i}{k}: los grupos de config ya no dan la lista congelada'
-                       + (f' (problemas nuevos: {", ".join(nuevos[:5])})' if nuevos else ' (orden o problemas distintos)')
-                       + '. Hasta PR-05b el simulacro construye los pools desde los grupos, así que esto cambiaría '
-                         'los códigos y los sorteos de ' + cid + '. Añade los problemas en grupos que no use o espera a PR-05b')
-    for (lab, pool), c in zip(ex, cong_x):
-        if lab == c[0] and pool != c[1]:
-            nuevos = [x for x in pool if x not in (c[1] or [])]
-            err.append(f'{pre} · Fuera del modelo {lab}: los grupos de config ya no dan la lista congelada'
-                       + (f' (problemas nuevos: {", ".join(nuevos[:5])})' if nuevos else '')
-                       + '. Hasta PR-05b «Fuera del modelo» se construye desde los grupos')
-    if len(ex) != len(cong_x):
-        err.append(f'{pre}: Fuera del modelo tendría {len(ex)} laboratorios en el simulacro y la congelación tiene {len(cong_x)}')
+    exp_h = {(i, k): pool for i, k, pool in eh}
+    exp_x = dict(ex)
+    diferencias = [(f'hueco {h.get("ejercicio")}{h.get("opcion") or ""}', exp_h.get((h.get('ejercicio'), h.get('opcion'))),
+                    h.get('problemas')) for h in H] + \
+                  [(f'Fuera del modelo {x.get("lab")}', exp_x.get(x.get('lab')), x.get('problemas')) for x in FM]
+    for donde, pool, L in diferencias:
+        if pool is None or not isinstance(L, list) or pool == L:
+            continue
+        nuevos = [x for x in pool if x not in L]
+        avi.append(f'{pre} · {donde}: los grupos de config dan '
+                   + (f'problemas que no están en la lista congelada ({", ".join(nuevos[:5])}' + (' …' if len(nuevos) > 5 else '') + ')'
+                      if nuevos else 'otra lista que la congelada')
+                   + f'. {cid} sigue usando la lista congelada: esos problemas no entran en sus exámenes ni cambian sus códigos')
 
 
 # ---------------------------------------------------------------- validación completa

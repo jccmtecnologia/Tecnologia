@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas de PR-04: PAU_CONV.makeExam puro con RNG inyectable y compatibilidad v1.
+"""Pruebas de PR-04 y PR-05b: PAU_CONV.makeExam puro con RNG inyectable, compatibilidad v1 y listas congeladas.
 
 1. Sin navegador (node, tools/pau_conv_check.js): compatibilidad con los fixtures de PR-01 (pools, 500 códigos,
    507 alterados, penalización), determinismo (sorteos de la línea base con RNG fijo, tools/fixtures/pau_v1/sorteos.json),
@@ -7,6 +7,8 @@
 2. En el navegador (dist/ y el HTML de un solo archivo): window.__pau conserva su API y es un adaptador del examen;
    makeExam no toca almacenamiento, DOM ni Math.random; el mismo RNG da los mismos sorteos que en node;
    el simulacro y el modo profesorado siguen generando exámenes con el examen recibido.
+3. PR-05b: la página recibe en window.PAU_CONVS exactamente las listas de src/tei2/pau/2025-26.json (sin huellas) y el
+   examen de la página (id «2025-26») usa esas listas para los huecos y para «Fuera del modelo» (XL).
 
 Uso: python3 tools/test_makeexam.py   (necesita dist/ y out/ de build.py, node y Playwright con Chrome)
 """
@@ -36,47 +38,65 @@ ok(r.returncode == 0 and 'OK: PAU_CONV.makeExam' in r.stdout, f'node · pau_conv
 src = open(os.path.join(D, 'src', 'core', 'js', 'pau.js'), encoding='utf-8').read()
 ok(not re.search(r'getRandomValues|Math\.random|const EX=|function draw|function encode|function decode|const AB=', src),
    'pau.js: no sortea ni codifica por su cuenta (sin getRandomValues, Math.random, EX, draw, encode, decode propios)')
-ok('mount(PAU_CONV.makeExam(C,D));' in src and 'function mount(X){' in src and 'const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,expand}=X,rnd=X.rng;' in src,
-   'pau.js: la pantalla es mount(X) y recibe el examen de PAU_CONV.makeExam')
+ok('mount(PAU_CONV.makeExam(Object.assign({},C,{id:CO.id,congelacion:CO.congelacion}),D));' in src and 'function mount(X){' in src
+   and 'const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL}=X,rnd=X.rng;' in src
+   and 'CO=CV.convocatorias.find(c=>c.id===CV.predeterminada)' in src,
+   'pau.js: la pantalla es mount(X) y recibe el examen de PAU_CONV.makeExam con la convocatoria predeterminada y sus listas congeladas')
+ok('expand' not in src and 'PAU_CONVS' in src,
+   'pau.js: ya no expande grupos (los pools de los huecos y de «Fuera del modelo» vienen del examen)')
 bp = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
 ok("core('pau_auto.js') + core('pau_conv.js') + core('pau.js')" in bp, 'build.py: pau_conv.js va antes de pau.js en el simulacro')
+ok("';\\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir))" in bp, 'build.py: inyecta window.PAU_CONVS después de PAU_DATA')
 
 SOR = json.load(open(os.path.join(FX, 'sorteos.json'), encoding='utf-8'))
 JS_MULBERRY = """s => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }"""
-JS_SORTEOS = """(n) => { const M = (%s); const out = {};
-  for (const s of %s) { const E = PAU_CONV.makeExam(PAU_CFG, PAU_DATA, {rng: M(s)}), cods = [], used = new Set();
+# la convocatoria que monta pau.js: PAU_CFG + id y listas congeladas de la predeterminada (PAU_CONVS)
+JS_CONV = """(() => { const CO = PAU_CONVS.convocatorias.find(c => c.id === PAU_CONVS.predeterminada);
+  return Object.assign({}, PAU_CFG, {id: CO.id, congelacion: CO.congelacion}); })()"""
+JS_SORTEOS = """(n) => { const M = (%s); const out = {}, CONV = %s;
+  for (const s of %s) { const E = PAU_CONV.makeExam(CONV, PAU_DATA, {rng: M(s)}), cods = [], used = new Set();
     for (let i = 0; i < n; i++) { const idx = i %% 2 ? E.draw(used) : E.draw(); if (i %% 2) idx.forEach((x, k) => used.add(E.SLOTS[k].pool[x])); cods.push(E.encode(idx)); }
-    out[s] = cods; } return out; }""" % (JS_MULBERRY, json.dumps(SOR['semillas']))
+    out[s] = cods; } return out; }""" % (JS_MULBERRY, JS_CONV, json.dumps(SOR['semillas']))
 JS_PUREZA = """async () => {
-  const n = {st: 0, rnd: 0, mut: 0}, SP = Storage.prototype, orig = {};
+  const n = {st: 0, rnd: 0, mut: 0}, SP = Storage.prototype, orig = {}, CONV = %s;
   for (const k of ['getItem', 'setItem', 'removeItem', 'clear', 'key']) { orig[k] = SP[k]; SP[k] = function () { n.st++; return orig[k].apply(this, arguments); }; }
   const mr = Math.random; Math.random = function () { n.rnd++; return mr(); };
   const mo = new MutationObserver(l => { n.mut += l.length; }); mo.observe(document, {subtree: true, childList: true, attributes: true, characterData: true});
   try {
-    for (let i = 0; i < 20; i++) { const E = PAU_CONV.makeExam(PAU_CFG, PAU_DATA);
+    for (let i = 0; i < 20; i++) { const E = PAU_CONV.makeExam(CONV, PAU_DATA);
       for (let j = 0; j < 10; j++) { const idx = E.draw(); E.exam(idx); E.decode(E.encode(idx)); E.penalty(j); } }
     await new Promise(r => setTimeout(r, 50));
   } finally { mo.disconnect(); Object.assign(SP, orig); Math.random = mr; }
-  n.mut += mo.takeRecords().length; return n; }"""
+  n.mut += mo.takeRecords().length; return n; }""" % JS_CONV
 CLAVES_V1 = ['EX', 'SLOTS', 'P', 'encode', 'decode', 'draw', 'exam', 'penalty', 'S', 'T', 'MAX', 'XL', 'xStart', 'XS']
 JS_API = """(claves) => { const p = __pau, X = p.examen;
   return {faltan: claves.filter(k => !(k in p)),
     tipos: Object.fromEntries(claves.map(k => [k, Array.isArray(p[k]) ? 'array' : (p[k] === null ? 'null' : typeof p[k])])),
     mismo: ['EX', 'SLOTS', 'P', 'MAX', 'encode', 'decode', 'draw', 'exam', 'penalty'].every(k => p[k] === X[k]),
     congelado: Object.isFrozen(X) && Object.isFrozen(X.EX) && Object.isFrozen(X.SLOTS),
-    id: X.id, esquema: X.esquema, conf: X.conf.title === PAU_CFG.title && X.conf !== PAU_CFG,
-    xl: Array.isArray(p.XL) && p.XL.every(l => JSON.stringify(l.pool) === JSON.stringify(X.expand(l.lab, l.groups)))}; }"""
+    id: X.id, esquema: X.esquema, congelada: X.congelada, conf: X.conf.title === PAU_CFG.title && X.conf !== PAU_CFG && X.conf.id === X.id,
+    pools: (() => { const CO = PAU_CONVS.convocatorias.find(c => c.id === PAU_CONVS.predeterminada);
+      return CO.id === X.id && JSON.stringify(X.SLOTS.map(s => s.pool)) === JSON.stringify(CO.congelacion.huecos.map(h => h.problemas))
+        && JSON.stringify(X.XL.map(l => [l.lab, l.pool])) === JSON.stringify(CO.congelacion.fueraDelModelo.map(x => [x.lab, x.problemas])); })(),
+    xl: p.XL === X.XL && Array.isArray(p.XL) && Object.isFrozen(p.XL) && p.XL.every(Object.isFrozen),
+    convs: JSON.parse(JSON.stringify(PAU_CONVS))}; }"""
 JS_PROFUNDO = """() => {
   const objetos = (...r) => { const v = new Set(), st = [...r]; while (st.length) { const o = st.pop(); if (!o || typeof o !== 'object' || v.has(o)) continue; v.add(o); for (const x of Object.values(o)) st.push(x); } return v; };
   const com = (a, b) => { let n = 0; for (const o of a) if (b.has(o)) n++; return n; };
-  const X = __pau.examen, idx = X.draw(), Y = PAU_CONV.makeExam(PAU_CFG, PAU_DATA);
-  const AX = objetos(X.EX, X.SLOTS, X.P, X.conf, X.exam(idx)), AY = objetos(Y.EX, Y.SLOTS, Y.P, Y.conf, Y.exam(idx)), AD = objetos(PAU_DATA, PAU_CFG);
-  const t = []; for (let i = 0; i < 10; i++) { const t0 = performance.now(); PAU_CONV.makeExam(PAU_CFG, PAU_DATA); t.push(performance.now() - t0); }
+  const CONV = %s, X = __pau.examen, idx = X.draw(), Y = PAU_CONV.makeExam(CONV, PAU_DATA);
+  const AX = objetos(X.EX, X.SLOTS, X.P, X.conf, X.XL, X.exam(idx)), AY = objetos(Y.EX, Y.SLOTS, Y.P, Y.conf, Y.XL, Y.exam(idx)), AD = objetos(PAU_DATA, PAU_CFG, PAU_CONVS, CONV);
+  const t = []; for (let i = 0; i < 10; i++) { const t0 = performance.now(); PAU_CONV.makeExam(CONV, PAU_DATA); t.push(performance.now() - t0); }
   t.sort((a, b) => a - b);
   return {n: AX.size, xy: com(AX, AY), xd: com(AX, AD), libres: [...AX].filter(o => !Object.isFrozen(o)).length,
-    dataLibre: !Object.isFrozen(PAU_DATA) && !Object.isFrozen(PAU_DATA.labs) && !Object.isFrozen(Object.values(PAU_DATA.labs)[0].groups[0].p[0].parts),
-    ms: Math.round(t[5] * 10) / 10}; }"""
+    dataLibre: !Object.isFrozen(PAU_DATA) && !Object.isFrozen(PAU_DATA.labs) && !Object.isFrozen(Object.values(PAU_DATA.labs)[0].groups[0].p[0].parts)
+      && !Object.isFrozen(PAU_CONVS) && !Object.isFrozen(PAU_CONVS.convocatorias[0].congelacion.huecos[0].problemas),
+    ms: Math.round(t[5] * 10) / 10}; }""" % JS_CONV
+# listas que tiene que llevar la página: las de la congelación de 2025-26, sin huellas ni registro
+CONG = json.load(open(os.path.join(D, 'src', 'tei2', 'pau', '2025-26.json'), encoding='utf-8'))
+CONVS_ESPERADO = {'predeterminada': '2025-26', 'convocatorias': [{'id': '2025-26', 'esquema': 1, 'estado': 'oficial', 'congelacion': {
+    'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in CONG['huecos']],
+    'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in CONG['fueraDelModelo']]}}]}
 TIPOS_V1 = {'EX': 'array', 'SLOTS': 'array', 'P': 'object', 'encode': 'function', 'decode': 'function', 'draw': 'function', 'exam': 'function',
             'penalty': 'function', 'T': 'object', 'MAX': 'number', 'XL': 'array', 'xStart': 'function'}
 
@@ -84,12 +104,15 @@ def comprobar_pagina(pg, donde):
     api = pg.evaluate(JS_API, CLAVES_V1)
     ok(not api['faltan'] and all(api['tipos'][k] == t for k, t in TIPOS_V1.items()),
        f'{donde} · window.__pau conserva sus 14 claves y sus tipos' + (f' · faltan {api["faltan"]}' if api['faltan'] else ''))
-    ok(api['mismo'] and api['congelado'] and api['id'] is None and api['esquema'] == 1 and api['conf'],
+    ok(api['mismo'] and api['congelado'] and api['esquema'] == 1 and api['conf'],
        f'{donde} · __pau es un adaptador de __pau.examen (mismos EX, SLOTS, P, MAX y funciones); el examen está congelado')
-    ok(api['xl'], f'{donde} · los pools de «Fuera del modelo» (XL) salen de examen.expand')
+    ok(api['convs'] == CONVS_ESPERADO, f'{donde} · window.PAU_CONVS = predeterminada 2025-26 y las listas de 2025-26.json (7 huecos y 4 laboratorios), sin huellas ni correcciones')
+    ok(api['id'] == '2025-26' and api['congelada'] is True and api['pools'],
+       f'{donde} · el examen de la página es el de 2025-26 (id «{api["id"]}», congelada={api["congelada"]}) y sus 7 huecos y «Fuera del modelo» son las listas de PAU_CONVS')
+    ok(api['xl'], f'{donde} · __pau.XL es el XL del examen (congelado)')
     pr = pg.evaluate(JS_PROFUNDO)
     ok(pr['xy'] == 0 and pr['xd'] == 0 and pr['libres'] == 0 and pr['dataLibre'],
-       f'{donde} · aislamiento profundo: los {pr["n"]} objetos del examen de la página (y de un resultado de exam) están congelados y ninguno es de PAU_DATA, PAU_CFG ni de otro examen; PAU_DATA sigue sin congelar ({pr})')
+       f'{donde} · aislamiento profundo: los {pr["n"]} objetos del examen de la página (con XL y un resultado de exam) están congelados y ninguno es de PAU_DATA, PAU_CFG, PAU_CONVS ni de otro examen; PAU_DATA y PAU_CONVS siguen sin congelar ({pr})')
     print(f'   {donde}: makeExam tarda {pr["ms"]} ms (mediana de 10)')
     n = pg.evaluate(JS_PUREZA)
     ok(n == {'st': 0, 'rnd': 0, 'mut': 0}, f'{donde} · 20 exámenes × 10 sorteos: 0 accesos a almacenamiento, 0 cambios del DOM, 0 Math.random ({n})')
@@ -124,7 +147,7 @@ try:
         ok(pg.evaluate("JSON.stringify(__pau.T.idx) === JSON.stringify(__pau.examen.decode(document.getElementById('tCode').textContent))"),
            'profesorado: el código mostrado corresponde al examen seleccionado')
         # un RNG inválido no rompe la página: el error queda en makeExam y no hay examen a medias
-        e = pg.evaluate("(() => { try { PAU_CONV.makeExam(PAU_CFG, PAU_DATA, {rng: () => 2}).draw(); return 'sin error'; } catch (e) { return e.name; } })()")
+        e = pg.evaluate("(() => { try { PAU_CONV.makeExam(%s, PAU_DATA, {rng: () => 2}).draw(); return 'sin error'; } catch (e) { return e.name; } })()" % JS_CONV)
         ok(e == 'RangeError', f'navegador: un RNG inválido inyectado lanza RangeError ({e})')
         ok(not errs, 'PWA: sin errores de JavaScript' + (f' · {errs[:2]}' if errs else ''))
         # HTML de un solo archivo (file://)

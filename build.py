@@ -12,7 +12,7 @@ import json, os, re, shutil, subprocess, hashlib, base64, html, zipfile, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(ROOT, 'tools'))
-from validar_pau import validate_pau, config_predeterminada, informe as informe_pau
+from validar_pau import validate_pau, config_predeterminada, informe as informe_pau, ruta_congelacion, leer_json
 SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
 CORE = os.path.join(SRC, 'core')
 
@@ -131,6 +131,20 @@ def pau_data(sdir):
     if r.returncode: sys.exit('pau_data.js falló:\n' + r.stderr)
     return r.stdout
 
+def pau_convs(subj, sdir):
+    """window.PAU_CONVS (PR-05b): la convocatoria predeterminada (D-02) con id, esquema, estado y las listas congeladas
+    de sus huecos y de «Fuera del modelo» (src/<asignatura>/pau/<id>.json), que son lo que usa PAU_CONV.makeExam.
+    Huellas, metadatos y correcciones se quedan en el build. Solo la predeterminada: hasta que haya selector de
+    convocatoria (PR-08), añadir otra (p. ej. una provisional) no cambia la página. Llamar tras validate_pau sin errores."""
+    P = subj['pau']
+    c = next(c for c in P['convocatorias'] if c.get('id') == P['predeterminada'])
+    cg = None
+    if c.get('congelacion'):
+        f = leer_json(ruta_congelacion(sdir, c))
+        cg = {'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in f['huecos']],
+              'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in f['fueraDelModelo']]}
+    return {'predeterminada': c['id'], 'convocatorias': [{'id': c['id'], 'esquema': c['esquema'], 'estado': c['estado'], 'congelacion': cg}]}
+
 def build_pau(subj, sdir, data, mode):
     """Simulacro PAU completo (alumnado) y exámenes y hojas imprimibles (profesorado), con los bancos de los laboratorios."""
     P = config_predeterminada(subj)     # configuración v1 de la convocatoria predeterminada (D-02: 2025-26)
@@ -154,7 +168,7 @@ def build_pau(subj, sdir, data, mode):
              f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}</footer>\n')
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
-              'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau.js'),
+              'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir)).replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau.js'),
               core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('pwa.js')]
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
