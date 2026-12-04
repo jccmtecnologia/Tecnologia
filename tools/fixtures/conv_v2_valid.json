@@ -1,0 +1,119 @@
+{
+  "title": "Fixture PAU v2",
+  "intro": "Configuración sintética para pruebas.",
+  "minutes": 90,
+  "instructions": "No es un modelo oficial.",
+  "units": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      0.25
+    ],
+    [
+      5,
+      0.5
+    ],
+    [
+      null,
+      0.75
+    ]
+  ],
+  "unitsText": "Tabla de unidades de prueba",
+  "criteria": [
+    {
+      "texto": "Cuatro ejercicios.",
+      "ref": "4.3.1, p. 7"
+    }
+  ],
+  "codigo": {
+    "formato": "v2",
+    "etiqueta": "27",
+    "simbolosPorIndice": 1
+  },
+  "correccion": {
+    "motor": "v2",
+    "prefijos": "error-de-unidad",
+    "equivalentes": "pendiente"
+  },
+  "reglas": {
+    "ejercicios": 4,
+    "pts": 2.5,
+    "optativos": 2,
+    "competencialesMin": 1,
+    "opcionesMismoBloque": true
+  },
+  "bloques": {
+    "1": {
+      "peso": 14,
+      "pool": {
+        "a": [
+          "g"
+        ]
+      }
+    },
+    "2": {
+      "peso": 12,
+      "pool": {
+        "b": [
+          "g"
+        ]
+      }
+    },
+    "3": {
+      "peso": 20,
+      "pool": {
+        "c": [
+          "g"
+        ]
+      }
+    }
+  },
+  "competenciales": {
+    "c:1": {
+      "ce": [
+        "CE1"
+      ],
+      "contexto": "Situación real de prueba.",
+      "apartadoCritico": "c"
+    }
+  },
+  "asignacion": null,
+  "escenarios": [
+    {
+      "id": "manual-prueba",
+      "autorizado": true,
+      "aviso": "Escenario sintético de pruebas; no es modelo UCLM.",
+      "bloques": [
+        "1",
+        "2",
+        "3",
+        "1"
+      ],
+      "plantilla": [
+        {
+          "tipo": "optativo",
+          "competencial": false
+        },
+        {
+          "tipo": "optativo",
+          "competencial": false
+        },
+        {
+          "tipo": "unico",
+          "competencial": true
+        },
+        {
+          "tipo": "unico",
+          "competencial": null
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "url": "https://example.invalid/f1-v2-test",
+    "verificacion": "fixture de pruebas; no fuente oficial"
+  }
+}
