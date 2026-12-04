@@ -55,6 +55,7 @@ add(lambda x:x['escenarios'][0]['plantilla'][0].update(tipo='doble'))
 add(lambda x:(x['escenarios'][0]['plantilla'][2].update(competencial=False),x['escenarios'][0]['plantilla'][3].update(competencial=False)))
 add(lambda x:x['escenarios'][0].update(bloques=['1','2','3']))
 add(lambda x:x['escenarios'][0].update(bloques=['1','2','8','1']))
+add(lambda x:x['escenarios'][0].update(bloques=['1','2','1','1']))
 add(lambda x:x['codigo'].update(etiqueta='2'))
 add(lambda x:x.update(criteria=[{'texto':'Criterio sin referencia'}]))
 for i,mutate in enumerate(mutations,1):
@@ -66,6 +67,7 @@ for i,mutate in enumerate(mutations,1):
 pending=copy.deepcopy(base)
 pending['escenarios'][0]['plantilla'][2]['competencial']=None
 pending['escenarios'][0]['plantilla'][3]['competencial']=True
+pending['competenciales']['a:1']={'ce':['CE1'],'contexto':'caso real','apartadoCritico':'c'}
 err,_=check(pending)
 assert not err,err
 
