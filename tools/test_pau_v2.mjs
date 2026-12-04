@@ -28,6 +28,7 @@ const exam=PAU.makeExamV2(base,data,{rng:seq(7),competencial:[false,false,true,f
 assert.equal(exam.esquema,2);
 assert.equal(exam.SLOTS.length,6);
 assert.equal(exam.MAX,10);
+assert.deepEqual([0,1,2,3,4,5,6,9].map(exam.penalty),[0,0,0.25,0.25,0.5,0.5,0.75,0.75]);
 assert.deepEqual([...exam.bloques],['1','2','3','1']);
 
 for(let i=0;i<10000;i++){
