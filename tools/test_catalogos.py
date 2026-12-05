@@ -48,8 +48,12 @@ def run():
     expect(not any(item.get("curso") == "clm-d82-2022.tecd.1" for item in loaded["TECD"]["elementos"]),
            "TECD: no deben inventarse criterios específicos de 1º ESO")
     expect(loaded["DASP"]["duracion"]["curriculoBasicoEstatalHoras"] == 30 and
-           loaded["DASP"]["duracion"]["asignacionCicloCLMHoras"] == 50,
+           loaded["DASP"]["duracion"]["asignacionCicloCLMHoras"] == 50 and
+           loaded["DASP"]["duracion"]["fuenteAsignacionCiclo"] == "d80-2024",
            "DASP: deben distinguirse las horas de currículo básico y la asignación del ciclo")
+    expect(any(item.get("codigo") == "1.1" and item.get("id", "").endswith(".cr.ce2.01")
+               for item in loaded["DESD"]["elementos"]),
+           "DESD: conservar el código literal duplicado del DOCM con ID técnico diferenciado")
     expect(len(loaded["DASP"]["elementos"]) == 51 and
            all(item.get("tipo") != "bloque" for item in loaded["DASP"]["elementos"]),
            "DASP: seis RA y sus criterios, sin inventar bloques de saberes")
