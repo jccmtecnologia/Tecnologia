@@ -77,7 +77,7 @@ def run():
     expect(any("Falta texto literal" in error for error in validate(broken)[0]), "N-04: texto vacío")
 
     broken = copy.deepcopy(base)
-    broken["elementos"][0]["verificacion"]["fecha"] = "ayer"
+    broken["elementos"][0]["verificacion"]["fecha"] = "2026-99-99"
     expect(any("fecha ISO" in error for error in validate(broken)[0]), "N-05: fecha de cotejo inválida")
 
     broken = copy.deepcopy(base)
@@ -86,7 +86,13 @@ def run():
     expect(any("no puede tener pendientes" in error for error in validate(broken)[0]),
            "N-06: no publicar con pendientes")
 
-    print("F2.1 catálogos: 5 catálogos y 6 pruebas negativas OK.")
+    broken = copy.deepcopy(base)
+    broken["estado"] = "publicado"
+    broken["fuentes"][1]["estado"] = "pendiente-revision-de-impacto"
+    expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
+           "N-07: no publicar con fuentes normativas pendientes")
+
+    print("F2.1 catálogos: 5 catálogos y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":
