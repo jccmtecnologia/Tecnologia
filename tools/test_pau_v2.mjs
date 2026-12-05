@@ -262,4 +262,57 @@ assert.equal(nS,3+1+1+6,'bloques solapados: 1a-1b (3), 1a-4 y 1b-4 (a:3), 2a-2b 
 // los sorteos válidos siguen codificándose y decodificándose: 2000 de cada examen
 for(const E of [exam,wideExam,ESol])for(let k=0;k<2000;k++){const idx=[...E.draw()];assert.deepEqual([...E.decode(E.encode(idx)).indices],idx)}
 console.log(`✔ PAU_CONV v2 · unicidad: encode lanza y decode devuelve null con un problema repetido (checksum correcto, pools solapados): ${n1} casos de un símbolo, ${n2} de dos símbolos y ${nS} de bloques solapados; 6000 sorteos válidos siguen yendo y volviendo`);
+// ---------------------------------------------------------------- alfabeto: ningún carácter fuera de AB forma parte de un índice
+// clean() admite A-Z y 0-9; I, O, 0 y 1 no están en el alfabeto. Con dos símbolos, antes se calculaba
+// indexOf(x)*32+indexOf(y), así que «B»+«I» daba 1*32-1 = 31, un índice dentro del pool. Códigos hechos a mano con el
+// checksum correcto (chkV2: los caracteres de fuera suman 0, igual que en pau_conv.js).
+const FUERA=['I','O','0','1'];
+const conSimbolos=(cab,syms)=>{const b=cab+syms.join('');return b+chkV2(b)};
+const simbolos=(idx,width)=>idx.map(v=>width===1?PAU.AB[v]:PAU.AB[Math.floor(v/32)]+PAU.AB[v%32]);
+// regresión: el código comunicado, en la fixture de dos símbolos (etiqueta 27, escenario 0, bloques 1-2-3-1, pools de 40)
+const REG='27AABCABIACADAEAAAFT';
+assert.equal(cab2,'27AABCA','la cabecera de la fixture de dos símbolos es la del código comunicado');
+assert.equal(chkV2(REG.slice(0,-1)),REG.slice(-1),'regresión: el checksum del código comunicado es correcto');
+assert.equal(wideExam.decode(REG),null,'regresión: 27AABCABIACADAEAAAFT («BI» en el hueco 0) → null');
+assert.equal(wideExam.decode('27aa-bcab-iaca-daea-aaft'),null,'regresión: también con guiones y minúsculas');
+// control: el mismo código con el índice 31 bien escrito («A9») es válido (en rango y sin repetir problemas)
+const CTL=conSimbolos(cab2,['A9','AC','AD','AE','AA','AF']);
+assert.deepEqual([...wideExam.decode(CTL).indices],[31,2,3,4,0,5],'control: «A9» = 31 se decodifica');
+assert.equal(wideExam.encode([31,2,3,4,0,5]).replaceAll('-',''),CTL,'control: encode da el mismo código');
+// casos pedidos, en el hueco 0
+const pedidos={'I en la primera posición':'IB','I en la segunda posición':'BI','O en ambas':'OO','0 en ambas':'00','1 en ambas':'11',
+  'O en la segunda':'BO','0 en la segunda':'B0','1 en la segunda':'B1','I en ambas':'II','mezcla':'0I'};
+const symsW=simbolos(WIDX,2);
+for(const [nombre,par] of Object.entries(pedidos)){
+  const c=conSimbolos(cab2,[par,...symsW.slice(1)]);
+  assert.equal(chkV2(c.slice(0,-1)),c.slice(-1));
+  assert.equal(wideExam.decode(c),null,'dos símbolos, '+nombre+' ('+par+') → null');
+  assert.equal(wideExam.decode(c.toLowerCase().replace(/(.{4})(?=.)/g,'$1-')),null,'dos símbolos, '+nombre+', con guiones y minúsculas → null');
+}
+// exhaustivo: en cada hueco, todos los pares con algún carácter de fuera (36×36 − 32×32 = 272); el resto de huecos, de
+// un código válido. Se cuentan los que la lectura anterior daba por índice válido (en rango y sin repetir problema).
+const TODOS_SIMB=[...PAU.AB,...FUERA];let probados=0,aparentes=0;
+for(let i=0;i<wideExam.SLOTS.length;i++)for(const x of TODOS_SIMB)for(const y of TODOS_SIMB){
+  if(PAU.AB.includes(x)&&PAU.AB.includes(y))continue;
+  const syms=[...symsW];syms[i]=x+y;
+  const c=conSimbolos(cab2,syms);
+  assert.equal(wideExam.decode(c),null,`hueco ${i}: «${x}${y}» → null`);
+  const antes=PAU.AB.indexOf(x)*32+PAU.AB.indexOf(y),idx=[...WIDX];idx[i]=antes;
+  if(antes>=0&&antes<wideExam.SLOTS[i].pool.length&&new Set(idx.map((v,k)=>wideExam.SLOTS[k].pool[v])).size===6)aparentes++;
+  probados++;
+}
+assert.equal(probados,6*272,'dos símbolos: 1632 pares con algún carácter fuera del alfabeto');
+assert.equal(aparentes,5*4,'dos símbolos: 20 de ellos parecían válidos con la lectura anterior («B»+I/O/0/1 = 31 en los 5 huecos de 40)');
+// un símbolo: un carácter de fuera nunca fue un índice válido (indexOf = -1); se comprueba igualmente en los 6 huecos
+const symsV=simbolos(IDX,1);let probados1=0;
+for(let i=0;i<exam.SLOTS.length;i++)for(const x of FUERA){
+  const syms=[...symsV];syms[i]=x;const c=conSimbolos(cab1,syms);
+  assert.equal(exam.decode(c),null,`un símbolo, hueco ${i}: «${x}» → null`);
+  assert.equal(exam.decode(c.toLowerCase()),null);probados1++;
+}
+// los códigos válidos de dos símbolos siguen decodificándose: WIDX, el control y 2000 sorteos
+assert.deepEqual([...wideExam.decode(wideValid).indices],WIDX);
+assert.deepEqual([...wideExam.decode(wideValid.toLowerCase().replace(/(.{4})(?=.)/g,'$1-')).indices],WIDX);
+for(let k=0;k<2000;k++){const idx=[...wideExam.draw()];assert.deepEqual([...wideExam.decode(wideExam.encode(idx)).indices],idx)}
+console.log(`✔ PAU_CONV v2 · alfabeto: el código comunicado (27AABCABIACADAEAAAFT) y ${probados} pares de dos símbolos con I, O, 0 o 1 (${aparentes} parecían válidos) → null con checksum correcto; ${probados1} casos de un símbolo; los códigos válidos de dos símbolos siguen decodificándose`);
 console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, índices dentro de cada pool (encode y decode rechazan los de fuera), inválidos, índices dobles y sorteo ponderado');

@@ -231,7 +231,9 @@ function makeExamV2(conv,data,opts){
     if(bs.some((b,i)=>b!==Number(resolvedBlocks[i])))return null;
     const ix=[];let pos=7;
     for(let i=0;i<SLOTS.length;i++){
-      const v=width===1?AB.indexOf(s[pos++]):(AB.indexOf(s[pos++])*32+AB.indexOf(s[pos++]));
+      let v;
+      if(width===1)v=AB.indexOf(s[pos++]);
+      else{const a=AB.indexOf(s[pos++]),b=AB.indexOf(s[pos++]);if(a<0||b<0)return null;v=a*32+b} // cada símbolo, del alfabeto
       if(v<0||v>=SLOTS[i].pool.length)return null;ix.push(v);
     }
     if(repetido(ix))return null;
