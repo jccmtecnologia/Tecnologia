@@ -20,3 +20,6 @@ El catálogo TEI II declara 6 competencias, 14 criterios, 7 bloques y 16 saberes
 
 ## Pruebas, privacidad y riesgos
 Esta auditoría documental no ejecuta pruebas. No confundir F2.3 con motor C2, ni relaciones propuestas con validadas, ni cotejo asistido con validación docente. Mantener separación F1/F2/PAU y no introducir datos personales ni persistencia centralizada. Para cada cambio futuro registrar rama, commit, archivos, pruebas ejecutadas/omitidas, resultado, duración y riesgos.
+
+## Actualización tras PR #18
+PR #18 incorpora cinco catálogos curriculares en estado `borrador`: DESD, DSDO, PROR, TECD y DASP. El catálogo TIN2 existente se mantiene sin cambios. Se añade `tools/validar_catalogos.py` y `tools/test_catalogos.py`, integrados en `tools/test_all.sh`; el validador específico de TIN2 no se sustituye. Los borradores requieren conformidad docente y el cotejo automatizado no acredita por sí mismo fidelidad jurídica. El inventario general de FP sigue siendo parcial. Esta actualización describe el estado documental/técnico tras la fusión y no constituye una nueva ejecución local de pruebas.
