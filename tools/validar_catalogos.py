@@ -14,7 +14,7 @@ CATALOG_PATHS = (
     "src/curriculo/clm-rd659-2023/dasp.json",
 )
 KINDS = {"competencia", "resultado-aprendizaje", "criterio", "bloque"}
-DATE_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
 
 def validate(data):
@@ -26,7 +26,7 @@ def validate(data):
         return ["id debe ser una cadena no vacía y sin espacios."], warnings
     if data.get("esquema") != "f2.curriculo.v1":
         errors.append("esquema debe ser f2.curriculo.v1.")
-    if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", str(data.get("version", ""))):
+    if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", str(data.get("version", ""))):
         errors.append("version debe seguir el formato semver.")
     if data.get("estado") not in {"borrador", "publicado"}:
         errors.append("estado debe ser borrador o publicado.")
