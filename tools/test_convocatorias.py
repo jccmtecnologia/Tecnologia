@@ -112,7 +112,7 @@ casos = [
     ('id 2025-2026', lambda s: C25(s).__setitem__('id', '2025-2026'), 'no es un curso válido'),
     ('id 2025-27 (años no consecutivos)', lambda s: C25(s).__setitem__('id', '2025-27'), 'no es un curso válido'),
     ('id numérico', lambda s: C25(s).__setitem__('id', 2025), 'no es un curso válido'),
-    ('esquema 2', lambda s: C25(s).__setitem__('esquema', 2), 'esquema 2 no admitido'),
+    ('esquema 2 con config v1', lambda s: C25(s).__setitem__('esquema', 2), 'config.codigo'),
     ('esquema "1" (texto)', lambda s: C25(s).__setitem__('esquema', '1'), "esquema '1' no admitido"),
     ('esquema true', lambda s: C25(s).__setitem__('esquema', True), 'no admitido'),
     ('estado «activa»', lambda s: C25(s).__setitem__('estado', 'activa'), "estado 'activa' no válido"),
@@ -481,7 +481,7 @@ try:
 finally:
     shutil.rmtree(t, ignore_errors=True)
 e, _ = val(sub(lambda s: nueva(s, esquema=2)))
-ok(tiene(e, '2026-27: esquema 2 no admitido'), 'provisional: con esquema 2 → error (llega con PR-07)')
+ok(tiene(e, '2026-27 · config.codigo'), 'provisional: esquema 2 con config v1 → error de esquema de configuración')
 e, _ = val(sub(lambda s: nueva(s)['config'].pop('title')))
 ok(tiene(e, '2026-27 · config.title') and not tiene(e, '2025-26'), 'provisional: un error en su config no afecta a 2025-26')
 e, _ = val(sub(lambda s: nueva(s, estado='oficial')))

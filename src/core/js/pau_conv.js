@@ -107,5 +107,189 @@ function makeExam(conv,data,opts){
   const id=opts.id!==undefined?opts.id:(C.id!==undefined?C.id:null);
   return Object.freeze({id,esquema:1,congelada:CG!==null,conf:C,EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL,rng:rnd,expand})}
 
-G.PAU_CONV=Object.freeze({makeExam,cryptoRng,AB});
+
+/* ===== Esquema v2: escenarios y códigos de convocatoria =====
+   Se mantiene makeExam (v1) intacto. makeExamV2 solo admite escenarios autorizados, con todos sus valores
+   competenciales resueltos (true o false), exactamente cuatro ejercicios (dos optativos y dos únicos: el código guarda
+   cuatro bloques y seis huecos) y una asignación posible de problemas distintos a los seis huecos; no activa por sí
+   mismo ninguna convocatoria. tools/validar_pau.py (reglas_v2) exige lo mismo antes de generar. */
+const V2_EJERCICIOS=4,V2_OPTATIVOS=2;
+/* Emparejamiento de huecos con problemas distintos (camino de aumento, Kuhn): devuelve un Map problema → hueco
+   que cubre todos los huecos de «huecos» sin usar los ids de «vetados», o null si no existe (condición de Hall). */
+function emparejar(SLOTS,huecos,vetados){
+  const dueno=new Map();
+  const probar=(h,vistos)=>{for(const id of SLOTS[h].pool){if(vetados.has(id)||vistos.has(id))continue;vistos.add(id);
+    const o=dueno.get(id);if(o===undefined||probar(o,vistos)){dueno.set(id,h);return true}}return false};
+  for(const h of huecos)if(!probar(h,new Set()))return null;
+  return dueno;
+}
+function makeExamV2(conv,data,opts){
+  opts=opts||{};
+  if(!conv||conv.esquema!==2)throw new TypeError('PAU_CONV.makeExamV2: se necesita esquema 2');
+  if(!data||!data.labs)throw new TypeError('PAU_CONV.makeExamV2: faltan los bancos');
+  const code=conv.codigo||{};
+  if(code.formato!=='v2'||typeof code.etiqueta!=='string'||code.etiqueta.length!==2||
+     [...code.etiqueta].some(x=>!AB.includes(x)))throw new TypeError('PAU_CONV.makeExamV2: codigo.formato v2 y etiqueta de dos símbolos obligatorios');
+  const width=code.simbolosPorIndice===undefined?1:code.simbolosPorIndice;
+  if(width!==1&&width!==2)throw new TypeError('PAU_CONV.makeExamV2: simbolosPorIndice tiene que ser 1 o 2');
+  const scenarios=conv.escenarios;
+  if(!Array.isArray(scenarios)||!scenarios.length||scenarios.length>AB.length)throw new TypeError('PAU_CONV.makeExamV2: escenarios tiene que ser una lista de 1 a 32 elementos');
+  const scenarioIndex=opts.scenarioIndex===undefined?0:opts.scenarioIndex;
+  if(!Number.isInteger(scenarioIndex)||scenarioIndex<0||scenarioIndex>=scenarios.length)throw new RangeError('PAU_CONV.makeExamV2: escenario fuera de rango');
+  const scenario=scenarios[scenarioIndex];
+  if(!scenario||scenario.autorizado!==true)throw new Error('PAU_CONV.makeExamV2: el escenario no está autorizado por el profesorado');
+  const rules=conv.reglas||{};
+  if(rules.ejercicios!==undefined&&rules.ejercicios!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: el esquema v2 exige exactamente 4 ejercicios (reglas.ejercicios)');
+  if(rules.optativos!==undefined&&rules.optativos!==V2_OPTATIVOS)throw new TypeError('PAU_CONV.makeExamV2: el esquema v2 exige 2 ejercicios optativos y 2 únicos (reglas.optativos)');
+  const template=scenario.plantilla;
+  if(!Array.isArray(template)||template.length!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: la plantilla tiene que tener exactamente 4 ejercicios');
+  const nOpt=template.filter(x=>x&&x.tipo==='optativo').length;
+  const nUnique=template.filter(x=>x&&x.tipo==='unico').length;
+  if(nOpt!==V2_OPTATIVOS||nOpt+nUnique!==template.length||
+     template.some(x=>!x||!['optativo','unico'].includes(x.tipo)))throw new TypeError('PAU_CONV.makeExamV2: plantilla debe respetar optatividad y ejercicios únicos');
+  const blocks=scenario.bloques;
+  if(!Array.isArray(blocks)||blocks.length!==V2_EJERCICIOS)throw new TypeError('PAU_CONV.makeExamV2: el escenario guardado debe asignar un bloque a cada uno de los 4 ejercicios');
+  const resolved=template.map(e=>e.competencial);
+  if(resolved.some(x=>typeof x!=='boolean'))throw new TypeError('PAU_CONV.makeExamV2: competencial null debe resolverse y guardarse en el escenario antes de generar códigos');
+  const nComp=template.reduce((n,e,i)=>n+(e.tipo==='unico'&&resolved[i]?1:0),0);
+  if(nComp<(rules.competencialesMin===undefined?1:rules.competencialesMin))throw new TypeError('PAU_CONV.makeExamV2: faltan ejercicios únicos competenciales');
+  if(rules.opcionesMismoBloque!==false&&template.some((e,i)=>e.tipo==='optativo'&&!blocks[i]))throw new TypeError('PAU_CONV.makeExamV2: un ejercicio optativo necesita un único bloque para sus dos opciones');
+  const LABS=deepFreeze(clone(data.labs)),P={};
+  Object.values(LABS).forEach(l=>l.groups.forEach(g=>g.p.forEach(p=>{P[l.id+':'+p.id]=deepFreeze(Object.assign({lab:l.id},p))})));
+  Object.freeze(P);
+  const blockDefs=conv.bloques||{};
+  const resolvedBlocks=blocks.map((b,i)=>{
+    const id=String(b),def=blockDefs[id];
+    if(!/^[1-8]$/.test(id)||!def)throw new TypeError('PAU_CONV.makeExamV2: bloque '+id+' no definido (rango 1-8)');
+    if(!def.pool||!Object.keys(def.pool).length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+id+' no tiene pool');
+    return id;
+  });
+  const expand=(lab,refs)=>{
+    const L=LABS[lab];if(!L||!Array.isArray(refs))throw new TypeError('PAU_CONV.makeExamV2: pool inválido para '+lab);
+    const out=[];
+    refs.forEach(ref=>{
+      const g=L.groups.find(x=>x.k===ref);
+      if(g)g.p.forEach(p=>out.push(lab+':'+p.id));
+      else if(P[lab+':'+ref])out.push(lab+':'+ref);
+      else throw new TypeError('PAU_CONV.makeExamV2: no existe '+lab+':'+ref);
+    });
+    return out;
+  };
+  const marked=conv.competenciales||{};
+  const SLOTS=[],EX=[];
+  template.forEach((e,i)=>{
+    const bid=resolvedBlocks[i],def=blockDefs[bid],all=[],excluded=new Set(def.excluir||[]);
+    Object.entries(def.pool).forEach(([lab,refs])=>expand(lab,refs).forEach(id=>{if(!excluded.has(id)&&!all.includes(id))all.push(id)}));
+    if(resolved[i]) {
+      const filtered=all.filter(id=>Object.prototype.hasOwnProperty.call(marked,id));
+      all.splice(0,all.length,...filtered);
+    }
+    if(!all.length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' sin problemas elegibles');
+    if(all.length>Math.pow(AB.length,width))throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' supera '+Math.pow(AB.length,width)+' problemas por hueco');
+    if(width===1&&all.length>AB.length)throw new TypeError('PAU_CONV.makeExamV2: bloque '+bid+' supera 32 problemas; declara simbolosPorIndice=2');
+    const labName=Object.keys(def.pool).join(', ');
+    const optsFor=e.tipo==='optativo'?['a','b']:[''];
+    const exercise={name:e.name||('Bloque '+bid),tipo:e.tipo,competencial:resolved[i],bloque:bid,pts:e.pts===undefined?(rules.pts||2.5):e.pts,lab:LABS[Object.keys(def.pool)[0]],opts:[]};
+    optsFor.forEach(k=>{
+      const pool=Object.freeze(all.slice());
+      const slot={ex:i,k,pool,bloque:bid};SLOTS.push(Object.freeze(slot));
+      exercise.opts.push(Object.freeze({k,pool}));
+    });
+    exercise.opts=Object.freeze(exercise.opts);EX.push(Object.freeze(exercise));
+  });
+  Object.freeze(SLOTS);Object.freeze(EX);
+  const TODOS=SLOTS.map((_,i)=>i);
+  if(!emparejar(SLOTS,TODOS,new Set()))throw new TypeError('PAU_CONV.makeExamV2: no existe ninguna asignación de problemas distintos para los '+SLOTS.length+' huecos (pools solapados o exclusiones)');
+  const MAX=EX.reduce((a,e)=>a+e.pts,0);
+  if(Math.abs(MAX-10)>1e-8)throw new TypeError('PAU_CONV.makeExamV2: los puntos deben sumar 10');
+  const rng=opts.rng===undefined?cryptoRng:opts.rng;
+  if(typeof rng!=='function')throw new TypeError('PAU_CONV.makeExamV2: rng tiene que ser función');
+  const rnd=()=>{const x=rng();if(typeof x!=='number'||!(x>=0&&x<1))throw new RangeError('PAU_CONV: rng fuera de [0,1)');return x};
+  const checksum=s=>AB[[...s].reduce((a,ch,i)=>a+(AB.indexOf(ch)+1)*(i+3),7)%32];
+  const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  /* un código v2 nunca representa dos veces el mismo problema: [hueco, hueco, id] de la primera repetición o null */
+  const repetido=indices=>{const visto=new Map();
+    for(let i=0;i<indices.length;i++){const id=SLOTS[i].pool[indices[i]];if(visto.has(id))return [visto.get(id),i,id];visto.set(id,i)}
+    return null};
+  const encode=(indices)=>{
+    if(!Array.isArray(indices)||indices.length!==SLOTS.length)throw new TypeError('PAU_CONV: índices v2 incorrectos');
+    indices.forEach((v,i)=>{if(!Number.isInteger(v)||v<0||v>=SLOTS[i].pool.length)throw new RangeError('PAU_CONV: índice fuera del pool '+i)});
+    const rep=repetido(indices);
+    if(rep)throw new RangeError('PAU_CONV: los huecos '+rep[0]+' y '+rep[1]+' repiten el problema '+rep[2]);
+    const ix=indices.map(v=>width===1?AB[v]:AB[Math.floor(v/32)]+AB[v%32]).join('');
+    const s=code.etiqueta+AB[scenarioIndex]+resolvedBlocks.map(b=>AB[Number(b)-1]).join('')+ix;
+    return (s+checksum(s)).replace(/(.{4})(?=.)/g,'$1-');
+  };
+  const decode=(raw)=>{
+    const s=clean(raw);
+    // 2 etiqueta + 1 escenario + 4 bloques + índices + 1 checksum.
+    if(s.length!==8+SLOTS.length*width||s.slice(0,2)!==code.etiqueta)return null;
+    const body=s.slice(0,-1);
+    if(checksum(body)!==s.slice(-1))return null;
+    const si=AB.indexOf(s[2]);if(si!==scenarioIndex)return null;
+    const bs=[...s.slice(3,7)].map(x=>AB.indexOf(x)+1);
+    if(bs.some((b,i)=>b!==Number(resolvedBlocks[i])))return null;
+    const ix=[];let pos=7;
+    for(let i=0;i<SLOTS.length;i++){
+      let v;
+      if(width===1)v=AB.indexOf(s[pos++]);
+      else{const a=AB.indexOf(s[pos++]),b=AB.indexOf(s[pos++]);if(a<0||b<0)return null;v=a*32+b} // cada símbolo, del alfabeto
+      if(v<0||v>=SLOTS[i].pool.length)return null;ix.push(v);
+    }
+    if(repetido(ix))return null;
+    return Object.freeze({scenarioIndex:si,bloques:Object.freeze(bs.map(String)),indices:Object.freeze(ix)});
+  };
+  /* Sorteo hueco a hueco, una llamada a rng por hueco. Solo son candidatos los problemas que dejan una asignación de
+     problemas distintos para los huecos que faltan (emparejamiento), así que una elección temprana nunca deja a otro
+     hueco sin problema. Cuando ningún candidato bloquea a los demás, el resultado es el mismo que el del sorteo voraz. */
+  const draw=()=>{
+    const chosen=new Set(),out=[];
+    SLOTS.forEach((slot,i)=>{
+      const resto=TODOS.slice(i+1),M=emparejar(SLOTS,resto,chosen),usados=new Set(M?M.keys():[]);
+      const vale=id=>!chosen.has(id)&&M!==null&&(!usados.has(id)||emparejar(SLOTS,resto,new Set([...chosen,id]))!==null);
+      const free=slot.pool.map((id,k)=>({id,i:k})).filter(x=>vale(x.id));
+      if(!free.length)throw new RangeError('PAU_CONV.makeExamV2: no existe asignación de problemas distintos para todos los huecos');
+      const pick=free[Math.floor(rnd()*free.length)];
+      chosen.add(pick.id);out.push(pick.i);
+    });
+    return out;
+  };
+  const exam=indices=>Object.freeze(EX.map((e,i)=>Object.freeze({e,opts:Object.freeze(e.opts.map(o=>{
+    const slotIndex=SLOTS.findIndex(s=>s.ex===i&&s.k===o.k),p=P[SLOTS[slotIndex].pool[indices[slotIndex]]];
+    return Object.freeze({k:o.k,p});
+  }))})));
+  const penalty=n=>{for(const [lim,v] of (conv.units||[]))if(lim==null||n<=lim)return v;return 0};
+  return Object.freeze({id:conv.id||null,esquema:2,scenarioIndex,scenario:deepFreeze(clone(scenario)),bloques:Object.freeze(resolvedBlocks),
+    conf:deepFreeze(clone(conv)),EX,SLOTS,P,MAX,encode,decode,draw,exam,rng:rnd,penalty});
+}
+function detect(code,convocatorias){
+  const s=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(s.length===8)return 1;
+  if(s.length!==14&&s.length!==20)return null;
+  let list=[];
+  if(Array.isArray(convocatorias))list=convocatorias;
+  else if(convocatorias&&convocatorias.convocatorias)list=Array.isArray(convocatorias.convocatorias)?convocatorias.convocatorias:Object.values(convocatorias.convocatorias);
+  else if(convocatorias&&convocatorias.codigo)list=[convocatorias];
+  const width=s.length===14?1:2;
+  return list.some(c=>c&&c.esquema===2&&c.codigo&&c.codigo.formato==='v2'&&
+    c.codigo.etiqueta===s.slice(0,2)&&(c.codigo.simbolosPorIndice||1)===width)?2:null;
+}
+function drawBlocksV2(blocks,count,rng){
+  if(!blocks||typeof blocks!=='object'||!Number.isInteger(count)||count<1)throw new TypeError('PAU_CONV.drawBlocksV2: argumentos inválidos');
+  rng=rng||cryptoRng;if(typeof rng!=='function')throw new TypeError('PAU_CONV.drawBlocksV2: rng inválido');
+  const candidates=Object.keys(blocks).map(id=>({id:String(id),weight:Number(blocks[id].peso),pool:blocks[id].pool}));
+  const eligible=candidates.filter(x=>Number.isFinite(x.weight)&&x.weight>0&&x.pool&&Object.keys(x.pool).length);
+  if(eligible.length<count)throw new RangeError('PAU_CONV.drawBlocksV2: no hay suficientes bloques con pool');
+  const out=[],left=eligible.slice();
+  while(out.length<count){
+    const total=left.reduce((s,x)=>s+x.weight,0),r=rng();
+    if(typeof r!=='number'||!(r>=0&&r<1))throw new RangeError('PAU_CONV.drawBlocksV2: rng fuera de [0, 1)');
+    let n=r*total,at=left.length-1;
+    for(let i=0;i<left.length;i++){n-=left[i].weight;if(n<0){at=i;break}}
+    out.push(left[at].id);left.splice(at,1);
+  }
+  return Object.freeze(out);
+}
+
+G.PAU_CONV=Object.freeze({makeExam,makeExamV2,detect,drawBlocksV2,cryptoRng,AB});
 })(typeof window!=='undefined'?window:globalThis);

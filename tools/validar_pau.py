@@ -52,7 +52,7 @@ NUCLEOS = os.path.join(ROOT, 'tools', 'fixtures', 'congelaciones')
 SDIR = os.path.join(ROOT, 'src', 'tei2')
 
 PREDETERMINADA_APROBADA = '2025-26'     # D-02: solo cambia con una PR autorizada
-ESQUEMAS = {1}                          # PR-05a: solo v1; el esquema 2 llega con PR-07
+ESQUEMAS = {1, 2}                      # PR-07: v2 validado con configuraciones de prueba
 ESTADOS = {'oficial', 'provisional'}
 CLAVES_PAU = {'predeterminada', 'convocatorias'}
 CLAVES_CONV = {'id', 'esquema', 'estado', 'config', 'congelacion'}
@@ -300,6 +300,225 @@ def reglas_v1(P, data, err, avi, pre):
                 for g in G:
                     if g not in grupos:
                         err.append(f'{d}.groups: «{g}» no es un grupo de {l["lab"]}')
+
+
+
+# ---------------------------------------------------------------- reglas v2 de configuración
+AB_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+V2_EJERCICIOS, V2_OPTATIVOS = 4, 2     # C3: el código v2 guarda 4 bloques y 6 huecos (pau_conv.js: V2_EJERCICIOS)
+
+
+def huecos_sin_asignacion(huecos):
+    """huecos: lista de (nombre, conjunto de ids). Busca un emparejamiento que dé un problema distinto a cada hueco
+    (caminos de aumento, como emparejar() de pau_conv.js). Devuelve [] si existe; si no, los huecos de un
+    subconjunto que incumple la condición de Hall (más huecos que problemas entre todos ellos)."""
+    dueno = {}
+
+    def probar(h, vistos):
+        for pid in sorted(huecos[h][1]):
+            if pid in vistos:
+                continue
+            vistos.add(pid)
+            if pid not in dueno or probar(dueno[pid], vistos):
+                dueno[pid] = h
+                return True
+        return False
+
+    for h in range(len(huecos)):
+        vistos = set()
+        if not probar(h, vistos):
+            # testigo de Hall: los huecos alcanzables desde h por caminos alternos tienen menos problemas que huecos
+            alc = {h} | {dueno[p] for p in vistos if p in dueno}
+            return [huecos[i][0] for i in sorted(alc)]
+    return []
+
+
+def reglas_v2(P, data, err, avi, pre):
+    """Valida una configuración v2 sin convertirla en convocatoria activa ni exigir un modelo oficial."""
+    if not isinstance(P, dict):
+        err.append(f'{pre}: falta o no es un objeto'); return
+    permitidas = {'title','intro','minutes','instructions','unitsText','units','extra','criteria','source',
+                  'fuente','codigo','correccion','reglas','bloques','competenciales','asignacion','escenarios'}
+    for k in sorted(set(P) - permitidas):
+        avi.append(f'{pre}.{k}: clave desconocida en el esquema v2 (no se usa)')
+    for k in ('title','intro','instructions'):
+        _texto(P,k,err,pre)
+    if not (isinstance(P.get('minutes'),int) and not isinstance(P.get('minutes'),bool) and P['minutes']>0):
+        err.append(f'{pre}.minutes: falta o no es un entero positivo')
+    if not (isinstance(P.get('criteria'),list) and P['criteria'] and all(
+        isinstance(x,str) and x.strip() or isinstance(x,dict) and isinstance(x.get('texto'),str) and x['texto'].strip()
+        and isinstance(x.get('ref'),str) and x['ref'].strip() for x in P.get('criteria',[]))):
+        err.append(f'{pre}.criteria: tiene que ser una lista de textos o de objetos {{texto, ref}}')
+    U=P.get('units')
+    if not (isinstance(U,list) and U and all(isinstance(x,list) and len(x)==2 for x in U)):
+        err.append(f'{pre}.units: falta o no es una lista de pares [límite, descuento]')
+    else:
+        lim=[x[0] for x in U]; des=[x[1] for x in U]
+        if lim[-1] is not None or any(not isinstance(x,int) or isinstance(x,bool) or x<0 for x in lim[:-1]) or any(b<=a for a,b in zip(lim[:-1],lim[1:-1])):
+            err.append(f'{pre}.units: límites enteros crecientes y último null')
+        if any(not isinstance(x,(int,float)) or isinstance(x,bool) or x<0 for x in des) or any(b<a for a,b in zip(des,des[1:])):
+            err.append(f'{pre}.units: descuentos numéricos no negativos y no decrecientes')
+    codigo=P.get('codigo')
+    if not isinstance(codigo,dict) or codigo.get('formato')!='v2' or not isinstance(codigo.get('etiqueta'),str) or len(codigo.get('etiqueta',''))!=2 or any(x not in AB_CODIGO for x in codigo.get('etiqueta','')):
+        err.append(f'{pre}.codigo: formato v2 y etiqueta de dos símbolos del alfabeto obligatorios')
+    width=codigo.get('simbolosPorIndice',1) if isinstance(codigo,dict) else 1
+    if width not in (1,2) or isinstance(width,bool):
+        err.append(f'{pre}.codigo.simbolosPorIndice: tiene que ser 1 o 2')
+        width=1
+    corr=P.get('correccion')
+    if not isinstance(corr,dict) or corr.get('motor')!='v2':
+        err.append(f'{pre}.correccion.motor: tiene que ser v2')
+    reglas=P.get('reglas')
+    if not isinstance(reglas,dict):
+        err.append(f'{pre}.reglas: falta el objeto de reglas'); reglas={}
+    ne=reglas.get('ejercicios',4); no=reglas.get('optativos',2); nc=reglas.get('competencialesMin',1)
+    if any(not isinstance(x,int) or isinstance(x,bool) or x<0 for x in (ne,no,nc)) or no>ne or nc>ne-no:
+        err.append(f'{pre}.reglas: ejercicios, optativos y competencialesMin no son coherentes')
+    # C3: el código v2 guarda exactamente 4 bloques y 6 huecos (2 optativos con dos opciones y 2 únicos);
+    # PAU_CONV.makeExamV2 y decode() no admiten otro número
+    if ne != V2_EJERCICIOS:
+        err.append(f'{pre}.reglas.ejercicios: el esquema v2 exige exactamente {V2_EJERCICIOS} ejercicios (hay {ne})')
+    if no != V2_OPTATIVOS:
+        err.append(f'{pre}.reglas.optativos: el esquema v2 exige {V2_OPTATIVOS} optativos y {V2_EJERCICIOS - V2_OPTATIVOS} únicos (hay {no} optativos)')
+    ne, no = V2_EJERCICIOS, V2_OPTATIVOS
+    if not isinstance(reglas.get('pts',2.5),(int,float)) or isinstance(reglas.get('pts',2.5),bool) or reglas.get('pts',2.5)<=0:
+        err.append(f'{pre}.reglas.pts: tiene que ser positivo')
+    if reglas.get('opcionesMismoBloque') is not True:
+        err.append(f'{pre}.reglas.opcionesMismoBloque: debe ser true')
+    bloques=P.get('bloques')
+    if not isinstance(bloques,dict) or not bloques:
+        err.append(f'{pre}.bloques: falta un objeto no vacío'); bloques={}
+    pool_ids={}
+    for bid,b in bloques.items():
+        d=f'{pre}.bloques.{bid}'
+        if bid not in {str(i) for i in range(1,9)}:
+            err.append(f'{d}: bloque fuera del rango 1-8')
+        if not isinstance(b,dict):
+            err.append(f'{d}: no es un objeto'); continue
+        w=b.get('peso')
+        if not isinstance(w,(int,float)) or isinstance(w,bool) or w<=0:
+            err.append(f'{d}.peso: tiene que ser positivo')
+        pool=b.get('pool')
+        if not isinstance(pool,dict) or not pool:
+            err.append(f'{d}.pool: falta un pool no vacío'); continue
+        all_ids=[]
+        for lab,refs in pool.items():
+            if lab not in data.get('labs',{}):
+                err.append(f'{d}.pool.{lab}: laboratorio desconocido'); continue
+            ids=_expand(data,lab,refs,f'{d}.pool.{lab}',err,avi)
+            all_ids.extend(f'{lab}:{x}' for x in ids)
+        if len(set(all_ids))!=len(all_ids):
+            err.append(f'{d}.pool: contiene problemas repetidos')
+        max_pool=32**width
+        if len(set(all_ids))>max_pool:
+            err.append(f'{d}.pool: {len(set(all_ids))} problemas; el código admite {max_pool}')
+        if width==1 and len(set(all_ids))>32:
+            err.append(f'{d}.pool: supera 32; declara codigo.simbolosPorIndice=2')
+        excl=b.get('excluir',[])
+        if not isinstance(excl,list):
+            err.append(f'{d}.excluir: tiene que ser una lista'); excl=[]
+        for x in excl:
+            if x not in all_ids:
+                err.append(f'{d}.excluir: «{x}» no pertenece al pool del bloque')
+        pool_ids[bid]=set(all_ids)-set(excl)
+    comp=P.get('competenciales',{})
+    if not isinstance(comp,dict):
+        err.append(f'{pre}.competenciales: tiene que ser un objeto'); comp={}
+    mapa=problemas(data)
+    for pid,meta in comp.items():
+        if pid not in mapa:
+            err.append(f'{pre}.competenciales: «{pid}» no existe en los bancos')
+        if not isinstance(meta,dict) or not isinstance(meta.get('ce'),list) or not meta.get('ce') or not isinstance(meta.get('contexto'),str) or not meta['contexto'].strip() or not isinstance(meta.get('apartadoCritico'),str) or not meta['apartadoCritico'].strip():
+            err.append(f'{pre}.competenciales.{pid}: se esperan ce, contexto y apartadoCritico')
+    escenarios=P.get('escenarios')
+    if not isinstance(escenarios,list) or not escenarios:
+        err.append(f'{pre}.escenarios: tiene que ser una lista no vacía'); escenarios=[]
+    if len(escenarios)>32:
+        err.append(f'{pre}.escenarios: máximo 32 escenarios (un símbolo en el código)')
+    for i,s in enumerate(escenarios):
+        d=f'{pre}.escenarios[{i}]'
+        if not isinstance(s,dict):
+            err.append(f'{d}: no es un objeto'); continue
+        if not isinstance(s.get('autorizado'),bool):
+            err.append(f'{d}.autorizado: tiene que ser booleano')
+        if not isinstance(s.get('id'),str) or not s['id'].strip():
+            err.append(f'{d}.id: falta identificador')
+        T=s.get('plantilla')
+        if not isinstance(T,list) or len(T)!=ne:
+            err.append(f'{d}.plantilla: tiene que contener {ne} ejercicios'); continue
+        tipos=[x.get('tipo') if isinstance(x,dict) else None for x in T]
+        if tipos.count('optativo')!=no or tipos.count('unico')!=ne-no or any(x not in ('optativo','unico') for x in tipos):
+            err.append(f'{d}.plantilla: se esperan {no} optativos y {ne-no} únicos')
+        ncomp=sum(1 for x in T if isinstance(x,dict) and x.get('tipo')=='unico' and x.get('competencial') is True)
+        pendientes=[j for j,x in enumerate(T) if isinstance(x,dict) and x.get('competencial') is None]
+        autorizado=s.get('autorizado') is True
+        # C1: un escenario autorizado genera exámenes, así que todos sus valores competenciales tienen que estar
+        # resueltos (true o false), como exige PAU_CONV.makeExamV2; uno no autorizado puede dejarlos pendientes (null)
+        if autorizado and pendientes:
+            err.append(f'{d}.plantilla: escenario autorizado con valores competenciales pendientes (null) en los ejercicios '
+                       f'{", ".join(str(j + 1) for j in pendientes)}; hay que resolverlos (true o false) antes de autorizarlo')
+        if ncomp<nc and (autorizado or not any(isinstance(x,dict) and x.get('tipo')=='unico' and x.get('competencial') is None for x in T)):
+            err.append(f'{d}.plantilla: faltan ejercicios únicos competenciales')
+        if any(not isinstance(x,dict) or x.get('competencial') not in (True,False,None) for x in T):
+            err.append(f'{d}.plantilla: competencial debe ser true, false o null')
+        # puntos: PAU_CONV.makeExamV2 exige que los cuatro ejercicios sumen 10 (pts del ejercicio o reglas.pts)
+        pts=[x.get('pts',reglas.get('pts',2.5)) if isinstance(x,dict) else None for x in T]
+        if any(not isinstance(v,(int,float)) or isinstance(v,bool) or v<=0 for v in pts):
+            err.append(f'{d}.plantilla: los puntos de cada ejercicio tienen que ser positivos')
+        elif abs(sum(pts)-10)>1e-8:
+            err.append(f'{d}.plantilla: los puntos de los {len(T)} ejercicios suman {sum(pts):g}; tienen que sumar 10')
+        bs=s.get('bloques')
+        if not isinstance(bs,list) or len(bs)!=ne:
+            err.append(f'{d}.bloques: tiene que asignar un bloque a cada ejercicio'); continue
+        for j,bid in enumerate(bs):
+            if str(bid) not in bloques:
+                err.append(f'{d}.bloques[{j}]: bloque «{bid}» no definido')
+            elif not isinstance(bloques[str(bid)],dict) or not isinstance(bloques[str(bid)].get('pool'),dict) or not bloques[str(bid)]['pool']:
+                err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no tiene pool')
+            elif isinstance(T[j],dict) and T[j].get('competencial') is True and not any(pid in comp for pid in pool_ids.get(str(bid),set())):
+                err.append(f'{d}.bloques[{j}]: el bloque «{bid}» no contiene problemas marcados como competenciales')
+        # C2: tiene que existir una asignación de problemas distintos a los 6 huecos (condición de Hall, por
+        # emparejamiento). Solo se puede comprobar con todos los valores competenciales resueltos.
+        if not pendientes and all(str(b) in pool_ids for b in bs) and all(isinstance(x,dict) for x in T):
+            huecos=[]
+            for j,(x,bid) in enumerate(zip(T,bs)):
+                pool=pool_ids[str(bid)]
+                if x.get('competencial') is True:
+                    pool={pid for pid in pool if pid in comp}
+                huecos += [(f'{j + 1}{k}', pool) for k in (('a','b') if x.get('tipo')=='optativo' else ('',))]
+            sin=huecos_sin_asignacion(huecos)
+            if sin:
+                (err if autorizado else avi).append(
+                    f'{d}: no existe ninguna asignación de problemas distintos para los {len(huecos)} huecos '
+                    f'(los huecos {", ".join(sin)} comparten muy pocos problemas, contando exclusiones)'
+                    + ('' if autorizado else '; habrá que corregirlo antes de autorizarlo'))
+    X=P.get('extra')
+    if X is not None:
+        if not isinstance(X,dict):
+            err.append(f'{pre}.extra: no es un objeto')
+        else:
+            for k in sorted(set(X)-CLAVES_EXTRA):
+                avi.append(f'{pre}.extra.{k}: clave desconocida en el esquema v2 (no se usa)')
+            if not isinstance(X.get('name'),str) or not X['name'].strip():
+                err.append(f'{pre}.extra.name: falta o no es un texto')
+            XL=X.get('labs')
+            if not isinstance(XL,list) or not XL:
+                err.append(f'{pre}.extra.labs: falta o está vacío'); XL=[]
+            for j,l in enumerate(XL,1):
+                d=f'{pre}.extra.labs[{j}]'
+                if not isinstance(l,dict):
+                    err.append(f'{d}: no es un objeto'); continue
+                if l.get('lab') not in data.get('labs',{}):
+                    err.append(f'{d}.lab: laboratorio desconocido'); continue
+                groups={g['k'] for g in data['labs'][l['lab']]['groups']}
+                if not isinstance(l.get('groups'),list) or not l['groups'] or any(g not in groups for g in l.get('groups',[])):
+                    err.append(f'{d}.groups: grupos inexistentes o lista vacía')
+    if P.get('asignacion') is not None and not isinstance(P.get('asignacion'),dict):
+        err.append(f'{pre}.asignacion: tiene que ser objeto o null')
+    if 'fuente' in P and not isinstance(P['fuente'],dict):
+        err.append(f'{pre}.fuente: tiene que ser un objeto')
+    if 'source' in P and not isinstance(P['source'],str):
+        err.append(f'{pre}.source: tiene que ser texto')
 
 
 # ---------------------------------------------------------------- congelación
@@ -603,7 +822,13 @@ def _validate(subj, data, huella_fija, manifiesto_fijo, sdir, congelaciones, nuc
     for c in convs:
         if c['esquema'] not in ESQUEMAS:
             continue
-        reglas_v1(c['config'], data, err, avi, f'{c["id"]} · config')
+        if c['esquema'] == 1:
+            reglas_v1(c['config'], data, err, avi, f'{c["id"]} · config')
+        else:
+            reglas_v2(c['config'], data, err, avi, f'{c["id"]} · config')
+            if c.get('congelacion') is not None:
+                err.append(f'{c["id"]}: esquema 2 no usa congelación v1; congelacion debe ser null')
+            continue
         if not comprobar_congelacion or c.get('congelacion') is None:
             continue
         if congelaciones is not None and c['id'] in congelaciones:

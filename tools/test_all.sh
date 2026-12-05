@@ -20,5 +20,7 @@ if [ -d /home/claude/work/glass/pwa9 ]; then
   python3 tools/test_equiv.py || fallos="$fallos test_equiv"
 fi
 node tools/test_pau_store.mjs || fallos="$fallos test_pau_store"
+node tools/test_pau_v2.mjs || fallos="$fallos test_pau_v2"
+python3 tools/test_pau_v2_validator.py || fallos="$fallos test_pau_v2_validator"
 if [ -n "$fallos" ]; then echo "FALLAN:$fallos"; exit 1; fi
 echo "TODAS LAS PRUEBAS OK"
