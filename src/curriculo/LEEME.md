@@ -46,7 +46,7 @@ Un identificador no se reutiliza con otro significado. Una modificación normati
 - `cotejado`: texto literal comparado con la fuente oficial; exige fecha, persona y referencia verificable.
 - `rechazado`: elemento no presente o incorrecto; se conserva por trazabilidad y no se muestra por defecto.
 - `borrador`: catálogo en preparación, incluso si sus elementos ya tienen cotejo documental, mientras queden revisiones normativas o conformidad docente pendientes.
-- `publicado`: solo cuando el cotejo normativo, las correcciones aplicables y la conformidad docente estén cerrados.
+- `publicado`: solo cuando todos los elementos y saberes estén cotejados y las correcciones normativas aplicables estén revisadas. La conformidad docente se registra por separado y no queda implícita por el estado `publicado`.
 
 Una versión publicada no se edita: cualquier corrección crea otra versión. El cotejo documental asistido no equivale a aprobación docente.
 
