@@ -42,7 +42,7 @@ Los códigos aportados se tratan como códigos locales de oferta/centro, no como
 ### Resultado
 - 7 entradas revisadas: 5 materias ESO/Bachillerato incluidas en el inventario preliminar, 1 módulo FP pendiente de inventario y 1 contexto organizativo que no es materia curricular.
 - 1 catálogo curricular existente: TIN2.
-- 5 materias identificadas sin catálogo propio: DSDO, DESD, PROR, TECD y la homónima Desarrollo Digital se mantiene separada por etapa.
+- 4 entradas de materia sin catálogo propio: DSDO, DESD, PROR y TECD; las dos entradas de Desarrollo Digital se mantienen separadas por etapa.
 - DASP requiere una línea FP específica.
 - TECNO/C-Reunión de Departamento no forma parte del catálogo curricular.
 
