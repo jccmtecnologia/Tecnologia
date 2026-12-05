@@ -28,7 +28,7 @@
         5141
       ],
       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
-      "estado": "pendiente-revision-de-impacto-en-desarrollo-digital"
+      "estado": "pendiente-revision-de-impacto"
     },
     {
       "id": "d19-2024",
@@ -1442,10 +1442,14 @@
       ]
     }
   ],
-  "pendientes": [
+  "pendientes": [],
+  "pendientesFuentes": [
     {
-      "elemento": "clm-d83-2022.dsdo.ce.4",
-      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores del Decreto 83/2022 sobre el apartado de Desarrollo Digital."
+      "fuente": "corr-d83-2024",
+      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores sobre las páginas del anexo curricular de Desarrollo Digital."
     }
+  ],
+  "pendientesDocentes": [
+    "Conformidad docente final del catálogo."
   ]
 }
