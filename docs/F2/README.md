@@ -5,10 +5,11 @@
 F2 agrupa capacidades de apoyo al trabajo docente. C2 identifica la línea de herramientas propias de evaluación y trabajo curricular. Debe ser independiente de F1 y útil aunque el docente no utilice los laboratorios. EducApp no es un sistema de gestión académica ni sustituye las plataformas oficiales.
 
 ## Situación existente
-- F2.1 dispone de un catálogo curricular inicial para Tecnología e Ingeniería II.
+- F2.1 dispone de seis catálogos curriculares: TIN2 (Tecnología e Ingeniería II, v0.2.0, `publicado`) y cinco catálogos nuevos en estado `borrador`: DESD, DSDO, PROR, TECD y DASP. Los cinco borradores están pendientes de conformidad docente; TIN2 también mantiene pendiente la conformidad docente final de su cotejo documental asistido.
 - F2.3 ya está implementado como página estática e independiente de consulta docente. Su alcance y límites están descritos en `docs/F2_PR03_ALCANCE.md`, `docs/F2_PR03_ESPECIFICACION.md` y `docs/F2_PR03_USO.md`.
 - F2.3 es consulta y orientación; no es cuaderno de evaluación, motor de cálculo, libro de calificaciones ni sistema de gestión docente.
 - Las correspondencias actuales entre laboratorios y criterios son propuestas, no relaciones validadas.
+- El validador específico de TIN2 (`tools/validar_curriculo.py`) se mantiene separado del validador estructural de los cinco catálogos nuevos (`tools/validar_catalogos.py`); sus pruebas específicas se ejecutan desde `tools/test_all.sh`.
 
 ## Líneas funcionales
 1. Catálogo curricular oficial, versionado y trazable.
