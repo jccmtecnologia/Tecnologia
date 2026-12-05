@@ -19,5 +19,6 @@ if [ -d /home/claude/work/glass/pwa9 ]; then
   echo "=== test_equiv"
   python3 tools/test_equiv.py || fallos="$fallos test_equiv"
 fi
+node tools/test_pau_store.mjs || fallos="$fallos test_pau_store"
 if [ -n "$fallos" ]; then echo "FALLAN:$fallos"; exit 1; fi
 echo "TODAS LAS PRUEBAS OK"
