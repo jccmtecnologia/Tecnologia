@@ -28,7 +28,7 @@
         5382
       ],
       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf",
-      "estado": "revisada-no-afecta-a-pror"
+      "estado": "pendiente-revision-de-impacto"
     },
     {
       "id": "d31-2024",
@@ -1258,5 +1258,14 @@
       ]
     }
   ],
-  "pendientes": []
+  "pendientes": [],
+  "pendientesFuentes": [
+    {
+      "fuente": "corr-d82-2024",
+      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores sobre el anexo curricular de Proyectos de Robótica."
+    }
+  ],
+  "pendientesDocentes": [
+    "Conformidad docente final del catálogo."
+  ]
 }
