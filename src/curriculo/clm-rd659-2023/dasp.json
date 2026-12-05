@@ -13,7 +13,8 @@
   "duracion": {
     "curriculoBasicoEstatalHoras": 30,
     "asignacionCicloCLMHoras": 50,
-    "nota": "Las 30 horas del Anexo VII del RD 659/2023 corresponden al currículo básico estatal. La ficha oficial vigente de Mecatrónica Industrial de JCCM muestra 50 horas para el módulo 1665 en el ciclo. Se registran por separado y no se infiere una equivalencia ni un reparto de las 20 horas restantes sin identificar el instrumento horario específico."
+    "nota": "Las 30 horas del Anexo VII del RD 659/2023 corresponden al currículo básico estatal. La ficha oficial vigente de Mecatrónica Industrial de JCCM muestra 50 horas para el módulo 1665 en el ciclo. Se registran por separado y no se infiere una equivalencia ni un reparto de las 20 horas restantes sin identificar el instrumento horario específico.",
+    "fuenteAsignacionCiclo": "jccm-mecatronica"
   },
   "fuentes": [
     {
@@ -1184,5 +1185,8 @@
       }
     }
   ],
-  "pendientes": []
+  "pendientes": [],
+  "pendientesDocentes": [
+    "Conformidad docente final del catálogo."
+  ]
 }
