@@ -52,9 +52,9 @@ Una versión publicada no se edita: cualquier corrección crea otra versión. El
 
 ## Fuentes normativas por catálogo
 
-- DESD, PROR y TECD: Decreto 82/2022, corrección de errores y Decreto 31/2024. Las correcciones de errores deben quedar revisadas por materia antes de publicar cada catálogo.
-- DSDO: Decreto 83/2022, corrección de errores y Decreto 19/2024. El Decreto 19/2024 modifica la ordenación de materias optativas; no se presume que cambie el texto de las competencias, criterios o saberes de Desarrollo Digital.
-- DASP: RD 659/2023, Anexo VII; RD 658/2024, que actualiza la identificación del módulo; y Decreto 80/2024, que incorpora al currículo autonómico los resultados de aprendizaje y criterios del Anexo VII. Las horas básicas estatales y la asignación del ciclo se documentan separadamente.
+- DESD, PROR y TECD: Decreto 82/2022, corrección de errores y Decreto 31/2024. La corrección de errores del Decreto 82/2022 se ha revisado para cada catálogo y se registra sin impacto en los elementos curriculares incorporados.
+- DSDO: Decreto 83/2022, corrección de errores y Decreto 19/2024. La corrección de errores del Decreto 83/2022 se ha revisado y se registra sin impacto en los elementos curriculares incorporados. El Decreto 19/2024 modifica la ordenación de materias optativas; no se presume que cambie el texto de las competencias, criterios o saberes de Desarrollo Digital.
+- DASP: RD 659/2023, Anexo VII (BOE, pp. 106430-106432); RD 658/2024, que actualiza la identificación del módulo; Decreto 80/2024, que incorpora al currículo autonómico los resultados de aprendizaje y criterios del Anexo VII; y corrección de errores del Decreto 80/2024 (DOCM n.º 31, 14-02-2025, p. 6099). Esta corrección afecta a una referencia de la disposición adicional segunda, no al Anexo IA-3.18 ni a las 50 horas del módulo 1665. Las horas básicas estatales y la asignación del ciclo se documentan separadamente.
 
 ## Validación
 
