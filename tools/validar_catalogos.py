@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATHS = (
@@ -15,6 +16,16 @@ CATALOG_PATHS = (
 )
 KINDS = {"competencia", "resultado-aprendizaje", "criterio", "bloque"}
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+
+
+def valid_iso_date(value):
+    if not isinstance(value, str) or not DATE_RE.fullmatch(value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
 
 
 def validate(data):
@@ -75,7 +86,7 @@ def validate(data):
         if not isinstance(verification, dict) or verification.get("estado") != "cotejado":
             errors.append("Elemento no cotejado: " + str(ident))
         else:
-            if not isinstance(verification.get("fecha"), str) or not DATE_RE.fullmatch(verification["fecha"]):
+            if not valid_iso_date(verification.get("fecha")):
                 errors.append("Cotejo sin fecha ISO válida: " + str(ident))
             if not isinstance(verification.get("persona"), str) or not verification["persona"].strip():
                 errors.append("Cotejo sin persona: " + str(ident))
@@ -156,6 +167,18 @@ def validate(data):
             errors.append("Un catálogo publicado no puede tener pendientes.")
         if any(item.get("verificacion", {}).get("estado") != "cotejado" for item in by_id.values()):
             errors.append("Un catálogo publicado solo puede contener elementos cotejados.")
+        pending_sources = [
+            source.get("id", "<sin-id>")
+            for source in sources
+            if isinstance(source, dict)
+            and isinstance(source.get("estado"), str)
+            and source["estado"].startswith("pendiente")
+        ]
+        if pending_sources:
+            errors.append(
+                "Un catálogo publicado no puede tener fuentes normativas pendientes de revisión: "
+                + ", ".join(pending_sources)
+            )
     return errors, warnings
 
 
