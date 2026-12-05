@@ -23,7 +23,10 @@
       "boletin": "BOE",
       "numero": 174,
       "fecha": "2023-07-22",
-      "paginas": null,
+      "paginas": [
+        106430,
+        106432
+      ],
       "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
       "estado": "cotejada"
     },
@@ -62,6 +65,20 @@
       "paginas": null,
       "url": "https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-mecatronica-industrial",
       "estado": "referencia-horaria-no-curricular"
+    },
+    {
+      "id": "corr-d80-2025",
+      "norma": "Corrección de errores del Decreto 80/2024, de 5 de noviembre",
+      "boletin": "DOCM",
+      "numero": 31,
+      "fecha": "2025-02-14",
+      "paginas": [
+        6099,
+        6099
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf",
+      "estado": "revisada",
+      "notaRevisionImpacto": "La corrección publicada en DOCM n.º 31, de 14-02-2025, p. 6099, rectifica una referencia de la disposición adicional segunda en la p. 38043 del Decreto 80/2024. No afecta al Anexo IA-3.18 ni a la asignación de 50 horas del módulo 1665 en la p. 38074."
     }
   ],
   "elementos": [
@@ -74,7 +91,10 @@
       "texto": "Analiza el concepto de digitalización y su repercusión en los sectores productivos teniendo en cuenta la actividad de la empresa e identificando entornos IT (Information Technology: tecnología de la información) y OT (Operation Technology: tecnología de operación) característicos.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -83,7 +103,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -96,7 +119,10 @@
       "texto": "Se ha descrito en qué consiste el concepto de digitalización.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -105,7 +131,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -118,7 +147,10 @@
       "texto": "Se ha relacionado la implantación de la tecnología digital con la organización de las empresas.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -127,7 +159,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -140,7 +175,10 @@
       "texto": "Se han establecido las diferencias y similitudes entre los entornos IT y OT.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -149,7 +187,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -162,7 +203,10 @@
       "texto": "Se han identificado los departamentos típicos de las empresas que pueden constituir entornos IT.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -171,7 +215,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -184,7 +231,10 @@
       "texto": "Se han seleccionado las tecnologías típicas de la digitalización en planta y en negocio.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -193,7 +243,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -206,7 +259,10 @@
       "texto": "Se ha analizado la importancia de la conexión entre entornos IT y OT.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -215,7 +271,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -228,7 +287,10 @@
       "texto": "Se han analizado las ventajas de digitalizar una empresa industrial de extremo a extremo.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -237,7 +299,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -250,7 +315,10 @@
       "texto": "Caracteriza las tecnologías habilitadoras digitales necesarias para la adecuación/transformación de las empresas a entornos digitales describiendo sus características y aplicaciones.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -259,7 +327,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -272,7 +343,10 @@
       "texto": "Se han identificado las principales tecnologías habilitadoras digitales.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -281,7 +355,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -294,7 +371,10 @@
       "texto": "Se han relacionado las THD con el desarrollo de productos y servicios.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -303,7 +383,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -316,7 +399,10 @@
       "texto": "Se ha relacionado la importancia de las THD con la economía sostenible y eficiente.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -325,7 +411,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -338,7 +427,10 @@
       "texto": "Se han identificado nuevos mercados generados por las THD.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -347,7 +439,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -360,7 +455,10 @@
       "texto": "Se ha analizado la implicación de THD tanto en la parte de negocio como en la parte de planta.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -369,7 +467,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -382,7 +483,10 @@
       "texto": "Se han identificado las mejoras producidas debido a la implantación de las tecnologías habilitadoras en relación con los entornos IT y OT.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -391,7 +495,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -404,7 +511,10 @@
       "texto": "Se ha elaborado un informe que relacione, las tecnologías con sus características y áreas de aplicación.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -413,7 +523,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -426,7 +539,10 @@
       "texto": "Identifica sistemas basados en cloud/nube y su influencia en el desarrollo de los sistemas digitales.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -435,7 +551,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -448,7 +567,10 @@
       "texto": "Se han identificado los diferentes niveles de la cloud/nube.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -457,7 +579,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -470,7 +595,10 @@
       "texto": "Se han identificado las principales funciones de la cloud/nube (procesamiento de datos, intercambio de información, ejecución de aplicaciones, entre otros).",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -479,7 +607,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -492,7 +623,10 @@
       "texto": "Se ha descrito el concepto de edge computing y su relación con la cloud/nube.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -501,7 +635,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -514,7 +651,10 @@
       "texto": "Se han definido los conceptos de fog y mist y sus zonas de aplicación en el conjunto.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -523,7 +663,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -536,7 +679,10 @@
       "texto": "Se han identificado las ventajas que proporciona la utilización de la cloud/nube en los sistemas conectados.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -545,7 +691,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -558,7 +707,10 @@
       "texto": "Identifica aplicaciones de la IA (inteligencia artificial) en entornos del sector donde está enmarcado el título describiendo las mejoras implícitas en su implementación.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -567,7 +719,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -580,7 +735,10 @@
       "texto": "Se ha identificado la importancia de la IA en la automatización de procesos y su optimización.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -589,7 +747,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -602,7 +763,10 @@
       "texto": "Se ha relacionado la IA con la recogida masiva de datos (Big Data) y su tratamiento (análisis) con la rentabilidad de las empresas.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -611,7 +775,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -624,7 +791,10 @@
       "texto": "Se ha valorado la importancia presente y futura de la IA.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -633,7 +803,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -646,7 +819,10 @@
       "texto": "Se han identificado los sectores con implantación más relevante de IA.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -655,7 +831,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -668,7 +847,10 @@
       "texto": "Se han identificado los lenguajes de programación en IA.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -677,7 +859,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -690,7 +875,10 @@
       "texto": "Se ha descrito como influye la IA en el sector del título.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -699,7 +887,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -712,7 +903,10 @@
       "texto": "Evalúa la importancia de los datos, así como su protección en una economía digital globalizada, definiendo sistemas de seguridad y ciberseguridad tanto a nivel de equipo/sistema, como globales.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -721,7 +915,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -734,7 +931,10 @@
       "texto": "Se ha establecido la diferencia entre dato e información.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -743,7 +943,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -756,7 +959,10 @@
       "texto": "Se ha descrito el ciclo de vida del dato.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -765,7 +971,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -778,7 +987,10 @@
       "texto": "Se ha identificado la relación entre Big Data, análisis de datos, machine/ deep learning e inteligencia artificial.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -787,7 +999,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -800,7 +1015,10 @@
       "texto": "Se han descrito las características que definen Big Data.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -809,7 +1027,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -822,7 +1043,10 @@
       "texto": "Se han descrito las etapas típicas de la ciencia de datos y su relación en el proceso.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -831,7 +1055,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -844,7 +1071,10 @@
       "texto": "Se han descrito los procedimientos de almacenaje de datos en la cloud/nube.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -853,7 +1083,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -866,7 +1099,10 @@
       "texto": "Se ha descrito la importancia del cloud computing.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -875,7 +1111,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -888,7 +1127,10 @@
       "texto": "Se han identificado los principales objetivos de la ciencia de datos en las diferentes empresas.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -897,7 +1139,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -910,7 +1155,10 @@
       "texto": "Se ha valorado la importancia de la seguridad y su regulación en relación con los datos.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -919,7 +1167,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -932,7 +1183,10 @@
       "texto": "Desarrolla un proyecto de transformación digital de una empresa de un sector relacionado con el título, teniendo en cuenta los cambios que se deben producir en función de los objetivos de la empresa.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -941,7 +1195,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -954,7 +1211,10 @@
       "texto": "Se han identificado los objetivos estratégicos de la empresa.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -963,7 +1223,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -976,7 +1239,10 @@
       "texto": "Se han identificado y alineado las áreas de producción/negocio y de comunicaciones.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -985,7 +1251,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -998,7 +1267,10 @@
       "texto": "Se han identificado las áreas susceptibles de ser digitalizadas.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1007,7 +1279,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1020,7 +1295,10 @@
       "texto": "Se ha analizado el encaje de AD (áreas digitalizadas) entre sí y con las que no lo están.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1029,7 +1307,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1042,7 +1323,10 @@
       "texto": "Se han tenido en cuenta las necesidades presentes y futuras de la empresa.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1051,7 +1335,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1064,7 +1351,10 @@
       "texto": "Se han relacionado cada una de las áreas con la implantación de las tecnologías.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1073,7 +1363,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1086,7 +1379,10 @@
       "texto": "Se han analizado las posibles brechas de seguridad en cada una de las áreas.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1095,7 +1391,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1108,7 +1407,10 @@
       "texto": "Se ha definido el tratamiento de los datos y su análisis.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1117,7 +1419,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1130,7 +1435,10 @@
       "texto": "Se ha tenido en cuenta la integración entre datos, aplicaciones, plataformas que los soportan, entre otros.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1139,7 +1447,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1152,7 +1463,10 @@
       "texto": "Se han documentado los cambios realizados en función de la estrategia.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1161,7 +1475,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     },
@@ -1174,7 +1491,10 @@
       "texto": "Se han tenido en cuenta la idoneidad de los recursos humanos.",
       "ref": {
         "fuente": "rd659-2023",
-        "paginas": null
+        "paginas": [
+          106430,
+          106432
+        ]
       },
       "verificacion": {
         "estado": "cotejado",
@@ -1183,7 +1503,10 @@
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
-          "paginasBOE": null
+          "paginasBOE": [
+            106430,
+            106432
+          ]
         }
       }
     }
