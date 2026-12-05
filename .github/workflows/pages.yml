@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v7
@@ -27,6 +29,8 @@ jobs:
           pip install playwright sympy numpy
           npm install --no-save axe-core@4
       - name: Generar y probar
+        env:
+          F2_GUARDA_ESTRICTA: "1"
         run: sh tools/test_all.sh
       - name: Capturas de las pruebas (solo si fallan)
         if: failure()

@@ -253,6 +253,67 @@ def scorm_zip(path, ident, title, page):
         z.writestr('imsmanifest.xml', MANIFEST.format(id=ident, title=html.escape(title)))
         z.writestr('index.html', page)
 
+# ------------------------------------------------------------------ F2.3: página de consulta para el profesorado
+def build_profesorado(subj, sdir):
+    """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
+    Embebe sin transformar el catálogo curricular (src/curriculo/<norma>/<materia>.json, deducido del id de los elementos)
+    y las correspondencias, validados antes con los validadores de F2.1/F2.2; de cada laboratorio solo toma nombre e icono
+    (lab.json) y bloque (asignatura.json), para mostrarlos y enlazarlos. No usa body_open(), skin.js ni ningún script del núcleo o de los laboratorios: no lee ni escribe el
+    almacenamiento del navegador. Devuelve el HTML o None."""
+    cp = os.path.join(sdir, 'f2', 'correspondencias.json')
+    if not os.path.exists(cp): return None
+    from validar_curriculo import validate as validar_catalogo
+    from validar_correspondencias import validate as validar_corr, load_labs
+    corr_b = open(cp, 'rb').read(); corr = json.loads(corr_b)
+    ids = {'.'.join(c['elemento'].split('.')[:2]) for c in corr['correspondencias']}   # clm-d83-2022.ti.2.cr.4.2 → clm-d83-2022.ti
+    if len(ids) != 1: sys.exit('F2.3: las correspondencias no apuntan a un único catálogo')
+    cat_id = ids.pop()
+    norma, materia = cat_id.split('.')
+    kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
+    cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
+    if cat.get('id') != cat_id: sys.exit(f'F2.3: {kp} no es el catálogo {cat_id}')
+    errs, _ = validar_catalogo(cat)
+    labs = load_labs(subj, sdir)
+    errs += validar_corr(corr, cat, subj, labs)
+    if errs: sys.exit('F2.3: datos curriculares no válidos:\n  ' + '\n  '.join(errs))
+    datos = {'catalogo': cat, 'correspondencias': corr,
+             'laboratorios': {i['id']: {'nombre': labs[i['id']]['short'], 'icono': labs[i['id']].get('icon', ''), 'bloque': i.get('block', '')}
+                              for i in subj['labs'] if i['id'] in labs},
+             'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'correspondenciasRuta': os.path.relpath(cp, ROOT).replace(os.sep, '/'),
+                      'huella': hashlib.sha256(cat_b + corr_b).hexdigest()[:12]}}
+    css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
+    sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
+    csp = (f"default-src 'none'; script-src {sha(code)}; style-src {sha(css)}; img-src 'self'; manifest-src 'self'; "
+           "connect-src 'none'; base-uri 'none'; form-action 'none'")
+    title = f'Profesorado · {subj["name"]}'
+    # licencia sin atributos style (la CSP de la página no admite estilos en línea)
+    lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
+    f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
+    return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
+                 'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n</head>\n<body>\n'
+            '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+            f'<header>\n<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
+            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n</header>\n'
+            '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
+            '<section class="tools no-print" aria-label="Filtros, impresión y exportación">\n<div class="filters">\n'
+            + f('f-criterio', 'Criterio', 'Todos los criterios') + f('f-bloque', 'Bloque', 'Todos los bloques') + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
+            + f('f-estado', 'Estado de la correspondencia', 'Todos los estados') +
+            '<label for="f-q">Buscar<input id="f-q" type="search" autocomplete="off" placeholder="Texto, código o identificador"></label>\n</div>\n'
+            '<div class="actions"><button class="btn" type="button" id="f-limpiar">Quitar filtros</button>'
+            '<button class="btn" type="button" id="imprimir">Imprimir la vista</button>'
+            '<button class="btn" type="button" data-csv="corr-filtradas">CSV · correspondencias (vista filtrada)</button>'
+            '<button class="btn" type="button" data-csv="corr-todas">CSV · todas las correspondencias</button>'
+            '<button class="btn" type="button" data-csv="curriculo">CSV · currículo</button>'
+            '<button class="btn" type="button" data-csv="scorm">CSV · SCORM</button></div>\n'
+            '<p class="status" id="estado" role="status" aria-live="polite"></p>\n</section>\n'
+            '<div id="tabs" role="tablist" aria-label="Vistas"></div>\n<div id="vistas"></div>\n</main>\n'
+            f'<footer>{esc(PLATFORM["name"])} · F2.3, consulta para el profesorado. Datos: <code>{esc(datos["meta"]["catalogoRuta"])}</code> y '
+            f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}</footer>\n'
+            '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
+            f'<script>{code}</script>\n</body></html>\n')
+
 # ------------------------------------------------------------------ build
 def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
@@ -294,6 +355,13 @@ def main():
             cards.insert(0, PAU_CARD)
             shortcuts.insert(0, {'name': 'Simulacro PAU', 'url': f'./{sid}/pau/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
             print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
+        # F2.3: página de consulta para el profesorado (solo si la asignatura tiene src/<asignatura>/f2/)
+        prof, prof_link = build_profesorado(subj, sdir), ''
+        if prof:
+            wr(os.path.join(DIST, sid, 'profesorado', 'index.html'), prof)
+            prof_link = ('<p><a href="profesorado/">👩‍🏫 Profesorado: mapa curricular de los laboratorios</a> · currículo y correspondencias '
+                         'propuestas entre criterios y laboratorios (no es un cuaderno de evaluación).</p>')
+            print(f'  {sid}/profesorado: {len(prof)//1024} KB')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''
@@ -318,7 +386,7 @@ def main():
                 '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
-                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
+                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p>' + prof_link + '</div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,

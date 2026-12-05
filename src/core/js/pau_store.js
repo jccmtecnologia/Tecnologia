@@ -14,8 +14,10 @@ function make(prefix){
 }
 function forConv(subject,id){
   const root=String(subject)+'.pau.';
-  const legacy=id==null||id===''||id==='2025-26';
-  return make(root+(legacy?'':String(id)+'.'));
+  const convId=id==null?'':String(id);
+  if(!convId.trim())throw new TypeError('PAU_STORE.forConv: falta el identificador de convocatoria');
+  const legacy=convId==='2025-26';
+  return make(root+(legacy?'':convId+'.'));
 }
 function shared(subject){return make(String(subject)+'.pau.')}
 G.PAU_STORE=Object.freeze({forConv,shared});

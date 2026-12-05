@@ -14,6 +14,9 @@ const localStorage = {
 };
 const window = {localStorage};
 vm.runInNewContext(readFileSync('src/core/js/pau_store.js','utf8'), {window, JSON});
+assert.throws(() => window.PAU_STORE.forConv('tei2',null), /falta el identificador de convocatoria/);
+assert.throws(() => window.PAU_STORE.forConv('tei2',''), /falta el identificador de convocatoria/);
+assert.throws(() => window.PAU_STORE.forConv('tei2','   '), /falta el identificador de convocatoria/);
 const v1=window.PAU_STORE.forConv('tei2','2025-26');
 assert.deepEqual(JSON.parse(JSON.stringify(v1.get('cur'))),{code:'V1-LEGACY'});
 assert.deepEqual(JSON.parse(JSON.stringify(v1.get('hist'))),[{n:7}]);
