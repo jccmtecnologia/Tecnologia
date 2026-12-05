@@ -1027,12 +1027,7 @@
       "texto": "El DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código normativo y se utiliza un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1."
     }
   ],
-  "pendientesFuentes": [
-    {
-      "fuente": "corr-d82-2024",
-      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores sobre el anexo curricular de Desarrollo Digital."
-    }
-  ],
+  "pendientesFuentes": [],
   "pendientesDocentes": [
     "Conformidad docente final del catálogo."
   ]
