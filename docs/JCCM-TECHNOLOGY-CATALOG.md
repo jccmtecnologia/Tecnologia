@@ -33,7 +33,7 @@ Los códigos aportados se tratan como códigos locales de oferta/centro, no como
 |---|---|---|---|---|
 | DSDO | Desarrollo Digital · 1.º Bachillerato (1BACCIETEC) | Sí: optativa de comunidad | No consta catálogo específico | Incluida; pendiente de cotejo y catálogo propio. Separada de Desarrollo Digital de ESO. |
 | DESD | Desarrollo Digital · 2.º ESO | Sí: optativa de ESO | No consta catálogo específico | Incluida; pendiente de cotejo y catálogo propio, distinto del de Bachillerato. |
-| DASP | Digitalización aplicada al sistema productivo · 1.º CFGS Mecatrónica Industrial | FP pendiente de inventario | No consta catálogo | Pendiente de incorporar a la línea FP; no excluida del proyecto. Requiere fuentes y currículo específico del ciclo/módulo. |
+| DASP | Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial | FP pendiente de inventario | No consta catálogo | Pendiente de incorporar a la línea FP; no excluida del proyecto. Requiere fuentes y currículo específico del ciclo/módulo. |
 | PROR | Proyectos de Robótica · 4.º ESO | Sí: optativa con currículo propio | No consta catálogo específico | Incluida; materia independiente, no fusionar con Tecnología y Digitalización ni con Tecnología de 4.º. |
 | TECNO | «C-Reunión de Departamento» | No es materia curricular identificada | No aplica | Fuera del catálogo curricular. Parece un contexto organizativo; cualquier herramienta para reuniones/departamento sería otro alcance funcional. |
 | TIN2 | Tecnología e Ingeniería II · 2.º Bachillerato | Sí | Sí: `src/curriculo/clm-d83-2022/ti.json`, v0.2.0, estado `publicado` | Única de la lista con catálogo existente. El cotejo asistido sigue pendiente de conformidad docente final. |
