@@ -1,0 +1,1518 @@
+{
+  "esquema": "f2.curriculo.v1",
+  "id": "clm-rd659-2023.dasp",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "alcance": {
+    "materia": "Digitalización aplicada a los sectores productivos (GS)",
+    "modulo": "1665",
+    "ciclo": "Técnico Superior en Mecatrónica Industrial",
+    "curso": "1º CFGS",
+    "familia": "Instalación y Mantenimiento"
+  },
+  "duracion": {
+    "curriculoBasicoEstatalHoras": 30,
+    "asignacionCicloCLMHoras": 50,
+    "nota": "El Anexo VII del RD 659/2023 fija 30 horas para el currículo básico estatal. El Anexo IA-3.18 del Decreto 80/2024 asigna 50 horas al módulo 1665 en el ciclo de Técnico Superior en Mecatrónica Industrial de Castilla-La Mancha. Son magnitudes de ámbitos normativos distintos y se conservan separadas; no se infiere un reparto de las 20 horas restantes como contenido curricular.",
+    "fuenteAsignacionCiclo": "d80-2024"
+  },
+  "fuentes": [
+    {
+      "id": "rd659-2023",
+      "norma": "Real Decreto 659/2023, de 18 de julio, Anexo VII",
+      "boletin": "BOE",
+      "numero": 174,
+      "fecha": "2023-07-22",
+      "paginas": [
+        106430,
+        106432
+      ],
+      "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+      "estado": "cotejada"
+    },
+    {
+      "id": "rd658-2024",
+      "norma": "Real Decreto 658/2024, de 9 de julio, art. 2.28",
+      "boletin": "BOE",
+      "numero": 166,
+      "fecha": "2024-07-10",
+      "paginas": [
+        86592,
+        86592
+      ],
+      "url": "https://www.boe.es/eli/es/rd/2024/07/09/658",
+      "estado": "revisada"
+    },
+    {
+      "id": "d80-2024",
+      "norma": "Decreto 80/2024, de 5 de noviembre",
+      "boletin": "DOCM",
+      "numero": 218,
+      "fecha": "2024-11-11",
+      "paginas": [
+        38074,
+        38074
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf#page=57",
+      "estado": "cotejada"
+    },
+    {
+      "id": "jccm-mecatronica",
+      "norma": "Ficha oficial JCCM del ciclo Técnico Superior en Mecatrónica Industrial",
+      "boletin": "JCCM",
+      "numero": null,
+      "fecha": null,
+      "paginas": null,
+      "url": "https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-mecatronica-industrial",
+      "estado": "referencia-horaria-no-curricular"
+    },
+    {
+      "id": "corr-d80-2025",
+      "norma": "Corrección de errores del Decreto 80/2024, de 5 de noviembre",
+      "boletin": "DOCM",
+      "numero": 31,
+      "fecha": "2025-02-14",
+      "paginas": [
+        6099,
+        6099
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf",
+      "estado": "revisada",
+      "notaRevisionImpacto": "La corrección publicada en DOCM n.º 31, de 14-02-2025, p. 6099, rectifica una referencia de la disposición adicional segunda en la p. 38043 del Decreto 80/2024. No afecta al Anexo IA-3.18 ni a la asignación de 50 horas del módulo 1665 en la p. 38074."
+    }
+  ],
+  "elementos": [
+    {
+      "id": "clm-rd659-2023.dasp.ra.1",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "1",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Analiza el concepto de digitalización y su repercusión en los sectores productivos teniendo en cuenta la actividad de la empresa e identificando entornos IT (Information Technology: tecnología de la información) y OT (Operation Technology: tecnología de operación) característicos.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha descrito en qué consiste el concepto de digitalización.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha relacionado la implantación de la tecnología digital con la organización de las empresas.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han establecido las diferencias y similitudes entre los entornos IT y OT.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los departamentos típicos de las empresas que pueden constituir entornos IT.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han seleccionado las tecnologías típicas de la digitalización en planta y en negocio.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.f",
+      "tipo": "criterio",
+      "codigo": "f",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha analizado la importancia de la conexión entre entornos IT y OT.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.1.cr.g",
+      "tipo": "criterio",
+      "codigo": "g",
+      "padre": "clm-rd659-2023.dasp.ra.1",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han analizado las ventajas de digitalizar una empresa industrial de extremo a extremo.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "2",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Caracteriza las tecnologías habilitadoras digitales necesarias para la adecuación/transformación de las empresas a entornos digitales describiendo sus características y aplicaciones.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado las principales tecnologías habilitadoras digitales.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han relacionado las THD con el desarrollo de productos y servicios.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha relacionado la importancia de las THD con la economía sostenible y eficiente.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado nuevos mercados generados por las THD.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha analizado la implicación de THD tanto en la parte de negocio como en la parte de planta.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.f",
+      "tipo": "criterio",
+      "codigo": "f",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado las mejoras producidas debido a la implantación de las tecnologías habilitadoras en relación con los entornos IT y OT.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.2.cr.g",
+      "tipo": "criterio",
+      "codigo": "g",
+      "padre": "clm-rd659-2023.dasp.ra.2",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha elaborado un informe que relacione, las tecnologías con sus características y áreas de aplicación.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "3",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Identifica sistemas basados en cloud/nube y su influencia en el desarrollo de los sistemas digitales.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.3",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los diferentes niveles de la cloud/nube.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.3",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado las principales funciones de la cloud/nube (procesamiento de datos, intercambio de información, ejecución de aplicaciones, entre otros).",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.3",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha descrito el concepto de edge computing y su relación con la cloud/nube.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.3",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han definido los conceptos de fog y mist y sus zonas de aplicación en el conjunto.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.3.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.3",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado las ventajas que proporciona la utilización de la cloud/nube en los sistemas conectados.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "4",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Identifica aplicaciones de la IA (inteligencia artificial) en entornos del sector donde está enmarcado el título describiendo las mejoras implícitas en su implementación.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha identificado la importancia de la IA en la automatización de procesos y su optimización.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha relacionado la IA con la recogida masiva de datos (Big Data) y su tratamiento (análisis) con la rentabilidad de las empresas.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha valorado la importancia presente y futura de la IA.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los sectores con implantación más relevante de IA.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los lenguajes de programación en IA.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.4.cr.f",
+      "tipo": "criterio",
+      "codigo": "f",
+      "padre": "clm-rd659-2023.dasp.ra.4",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha descrito como influye la IA en el sector del título.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "5",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Evalúa la importancia de los datos, así como su protección en una economía digital globalizada, definiendo sistemas de seguridad y ciberseguridad tanto a nivel de equipo/sistema, como globales.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha establecido la diferencia entre dato e información.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha descrito el ciclo de vida del dato.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha identificado la relación entre Big Data, análisis de datos, machine/ deep learning e inteligencia artificial.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han descrito las características que definen Big Data.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han descrito las etapas típicas de la ciencia de datos y su relación en el proceso.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.f",
+      "tipo": "criterio",
+      "codigo": "f",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han descrito los procedimientos de almacenaje de datos en la cloud/nube.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.g",
+      "tipo": "criterio",
+      "codigo": "g",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha descrito la importancia del cloud computing.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.h",
+      "tipo": "criterio",
+      "codigo": "h",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los principales objetivos de la ciencia de datos en las diferentes empresas.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.5.cr.i",
+      "tipo": "criterio",
+      "codigo": "i",
+      "padre": "clm-rd659-2023.dasp.ra.5",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha valorado la importancia de la seguridad y su regulación en relación con los datos.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6",
+      "tipo": "resultado-aprendizaje",
+      "codigo": "6",
+      "padre": null,
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Desarrolla un proyecto de transformación digital de una empresa de un sector relacionado con el título, teniendo en cuenta los cambios que se deben producir en función de los objetivos de la empresa.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.a",
+      "tipo": "criterio",
+      "codigo": "a",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado los objetivos estratégicos de la empresa.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.b",
+      "tipo": "criterio",
+      "codigo": "b",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado y alineado las áreas de producción/negocio y de comunicaciones.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.c",
+      "tipo": "criterio",
+      "codigo": "c",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han identificado las áreas susceptibles de ser digitalizadas.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.d",
+      "tipo": "criterio",
+      "codigo": "d",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha analizado el encaje de AD (áreas digitalizadas) entre sí y con las que no lo están.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.e",
+      "tipo": "criterio",
+      "codigo": "e",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han tenido en cuenta las necesidades presentes y futuras de la empresa.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.f",
+      "tipo": "criterio",
+      "codigo": "f",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han relacionado cada una de las áreas con la implantación de las tecnologías.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.g",
+      "tipo": "criterio",
+      "codigo": "g",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han analizado las posibles brechas de seguridad en cada una de las áreas.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.h",
+      "tipo": "criterio",
+      "codigo": "h",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha definido el tratamiento de los datos y su análisis.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.i",
+      "tipo": "criterio",
+      "codigo": "i",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se ha tenido en cuenta la integración entre datos, aplicaciones, plataformas que los soportan, entre otros.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.j",
+      "tipo": "criterio",
+      "codigo": "j",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han documentado los cambios realizados en función de la estrategia.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-rd659-2023.dasp.ra.6.cr.k",
+      "tipo": "criterio",
+      "codigo": "k",
+      "padre": "clm-rd659-2023.dasp.ra.6",
+      "curso": "clm-rd659-2023.dasp",
+      "texto": "Se han tenido en cuenta la idoneidad de los recursos humanos.",
+      "ref": {
+        "fuente": "rd659-2023",
+        "paginas": [
+          106430,
+          106432
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+          "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
+          "paginasBOE": [
+            106430,
+            106432
+          ]
+        }
+      }
+    }
+  ],
+  "pendientes": [],
+  "pendientesDocentes": [
+    "Conformidad docente final del catálogo."
+  ]
+}
