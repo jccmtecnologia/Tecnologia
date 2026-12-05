@@ -44,7 +44,6 @@ Los códigos DSDO, DESD, DASP, PROR y TECD se tratan como códigos locales de of
 - 4 materias ESO/Bachillerato sin catálogo propio: DSDO, DESD, PROR y TECD.
 - 1 módulo FP sin catálogo propio: DASP.
 - 5 catálogos pendientes de elaborar y cotejar.
-- «Reunión de Departamento» queda expresamente fuera del inventario y del alcance curricular.
 
 Esta matriz es una comprobación de alcance y localización de fuentes, no una declaración de que los cinco currículos pendientes estén ya cotejados ni de exhaustividad del inventario FP. Antes de publicar cada catálogo, cotejar todos sus elementos con la versión oficial vigente, registrar páginas/anexos y revisar modificaciones y correcciones. No derivar criterios, ponderaciones ni estructuras de códigos locales u hojas Excel de ejemplo.
 
