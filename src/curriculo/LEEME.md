@@ -64,3 +64,11 @@ Una versión publicada no se edita: cualquier corrección crea otra versión. El
 - `tools/test_all.sh` ejecuta la nueva prueba junto con las pruebas ya existentes. No se elimina ni sustituye ninguna prueba anterior.
 
 La validación estructural comprueba consistencia del JSON y sus relaciones internas; no sustituye la lectura y cotejo jurídico de las publicaciones oficiales ni la conformidad docente.
+
+## Compatibilidad del esquema e interpretación de la validación
+
+El patrón de identificadores consolidado es `<norma>.<materia>[.<curso>].<tipo>.<código>`. Ejemplos del catálogo TIN2 existente: `clm-d83-2022.ti`, `clm-d83-2022.ti.2`, `clm-d83-2022.ti.ce.4`, `clm-d83-2022.ti.2.cr.4.2` y `clm-d83-2022.ti.2.sb.C.03`. Los códigos curriculares pueden repetirse entre materias; la identidad técnica se obtiene del identificador completo, no del código aislado.
+
+El catálogo TIN2 v0.2.0 mantiene como referencias de su cotejo el Decreto 83/2022 (DOCM n.º 134, 14-7-2022, pp. 25059-25067), su corrección de errores (DOCM n.º 30, 12-2-2024, p. 5141), y el Decreto 19/2024 en el alcance que consta en sus registros. El RD 243/2022 y la Orden 187/2022 se conservan como referencias de contexto/no consultadas según cada registro. No extender el alcance de esas revisiones a otras materias sin evidencia específica.
+
+Las pruebas automáticas verifican estructura y consistencia interna, pero no demuestran por sí mismas la fidelidad literal ni la vigencia jurídica de los textos curriculares. Se requiere cotejo humano con las publicaciones oficiales. El inventario general de FP sigue siendo parcial, aunque DASP ya disponga de catálogo para el módulo y ciclo identificados en este scope.
