@@ -1,0 +1,1451 @@
+{
+  "esquema": "f2.curriculo.v1",
+  "id": "clm-d83-2022.dsdo",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "fuentes": [
+    {
+      "id": "d83-2022",
+      "norma": "Decreto 83/2022, de 12 de julio",
+      "boletin": "DOCM",
+      "numero": 134,
+      "fecha": "2022-07-14",
+      "paginas": [
+        24810,
+        24815
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+      "estado": "cotejada"
+    },
+    {
+      "id": "corr-d83-2024",
+      "norma": "Corrección de errores del Decreto 83/2022",
+      "boletin": "DOCM",
+      "numero": 30,
+      "fecha": "2024-02-12",
+      "paginas": [
+        5141,
+        5141
+      ],
+      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+      "estado": "pendiente-revision-de-impacto-en-desarrollo-digital"
+    },
+    {
+      "id": "d19-2024",
+      "norma": "Decreto 19/2024, de 9 de abril",
+      "boletin": "DOCM",
+      "numero": 74,
+      "fecha": "2024-04-16",
+      "paginas": null,
+      "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
+      "estado": "revisada"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "clm-d83-2022.dsdo.ce.1",
+      "tipo": "competencia",
+      "codigo": "1",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Instalar y configurar dispositivos, identificando, resolviendo los problemas técnicos sencillos que puedan surgir y aplicando los conocimientos digitales de hardware y software, para gestionar las herramientas e instalaciones informáticas del entorno personal de aprendizaje empleadas para comunicarse, trabajar colaborativamente y compartir información.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24810,
+          24810
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24810,
+            24810
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.ce.2",
+      "tipo": "competencia",
+      "codigo": "2",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Diseñar y configurar redes de equipos, comprendiendo el funcionamiento del flujo de información digital entre dispositivos y analizando las amenazas del entorno digital, para velar por la seguridad y la salud de las personas.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24810,
+          24811
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24810,
+            24811
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.ce.3",
+      "tipo": "competencia",
+      "codigo": "3",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Producir y utilizar contenidos digitales destinados a la expresión de ideas, al intercambio de información y comunicación, teniendo en cuenta las normas de uso de materiales y herramientas en la red, para fomentar la creatividad, la colaboración inclusiva, así como el uso responsable y ético de la tecnología.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24811,
+          24812
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24811,
+            24812
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.ce.4",
+      "tipo": "competencia",
+      "codigo": "4",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Crear soluciones tecnológicas innovadoras, desarrollando algoritmos con tecnologías digitales, de forma individual o colectiva, respetando las licencias de uso en la reutilización de código fuente, además de mostrar interés por el empleo y la evolución de las tecnologías digitales, para dar respuesta a necesidades concretas en diferentes contextos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24812,
+          24812
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24812,
+            24812
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.ce.5",
+      "tipo": "competencia",
+      "codigo": "5",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Evaluar los riesgos asociados a problemas de seguridad en las tecnologías digitales, analizando las amenazas existentes en el entorno digital y aplicando medidas de protección de dispositivos y datos personales, para promover un uso crítico, legal, seguro y saludable de dichas tecnologías.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24812,
+          24813
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24812,
+            24813
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.ce.6",
+      "tipo": "competencia",
+      "codigo": "6",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo",
+      "texto": "Ejercer una ciudadanía digital crítica, conociendo las distintas posibilidades legales existentes para la creación, el uso e intercambio de contenidos digitales en la red e identificando sus repercusiones, para hacer un uso activo, responsable, cívico, sostenible y reflexivo de la tecnología.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24813
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24813
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.1.1",
+      "tipo": "criterio",
+      "codigo": "1.1",
+      "padre": "clm-d83-2022.dsdo.ce.1",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Identificar y resolver problemas técnicos sencillos, analizando componentes y funciones de los dispositivos digitales, evaluando las soluciones de manera crítica y reformulando el procedimiento, en caso necesario.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.1.2",
+      "tipo": "criterio",
+      "codigo": "1.2",
+      "padre": "clm-d83-2022.dsdo.ce.1",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Conectar y gestionar dispositivos en línea, seleccionando las plataformas apropiadas para la publicación de información y datos, siguiendo las normas básicas de seguridad en la red.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.1.3",
+      "tipo": "criterio",
+      "codigo": "1.3",
+      "padre": "clm-d83-2022.dsdo.ce.1",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Instalar y mantener sistemas operativos, configurando sus características en función de sus necesidades personales.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.2.1",
+      "tipo": "criterio",
+      "codigo": "2.1",
+      "padre": "clm-d83-2022.dsdo.ce.2",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Diseñar y planificar redes locales, aplicando los conocimientos y procesos asociados a sistemas de comunicación alámbrica e inalámbrica, siguiendo las normas y valorando los riesgos de seguridad asociados.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.3.1",
+      "tipo": "criterio",
+      "codigo": "3.1",
+      "padre": "clm-d83-2022.dsdo.ce.3",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Buscar y seleccionar información en función de sus necesidades, respetando las condiciones y licencias de uso, con sentido crítico y siguiendo normas básicas de seguridad en la red.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.3.2",
+      "tipo": "criterio",
+      "codigo": "3.2",
+      "padre": "clm-d83-2022.dsdo.ce.3",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Crear contenidos digitales, de forma individual o colectiva, seleccionando las herramientas apropiadas para su producción, respetando los derechos de autor y las licencias de uso.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.3.3",
+      "tipo": "criterio",
+      "codigo": "3.3",
+      "padre": "clm-d83-2022.dsdo.ce.3",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Intercambiar información y productos digitales, a través de entornos colaborativos en línea, publicando contenidos digitales creativos, con una actitud proactiva y respetuosa.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.4.1",
+      "tipo": "criterio",
+      "codigo": "4.1",
+      "padre": "clm-d83-2022.dsdo.ce.4",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Seleccionar el entorno de programación adecuado, investigando su idoneidad entre distintas soluciones posibles para el desarrollo y depuración de programas, con actitud crítica y teniendo en cuenta criterios de rendimiento y adaptabilidad a los dispositivos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.4.2",
+      "tipo": "criterio",
+      "codigo": "4.2",
+      "padre": "clm-d83-2022.dsdo.ce.4",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Diseñar programas sencillos que resuelvan necesidades tecnológicas concretas, creando algoritmos específicos mediante entornos de programación, de manera individual o colectiva, proponiendo las licencias de uso y teniendo en cuenta criterios de accesibilidad y durabilidad.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.5.1",
+      "tipo": "criterio",
+      "codigo": "5.1",
+      "padre": "clm-d83-2022.dsdo.ce.5",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Aplicar medidas de seguridad preventivas y correctivas sobre los dispositivos digitales, instalando y configurando programas de protección.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.5.2",
+      "tipo": "criterio",
+      "codigo": "5.2",
+      "padre": "clm-d83-2022.dsdo.ce.5",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Proteger los datos personales y la huella digital generada en internet, configurando las condiciones del servicio de las redes sociales, buscadores y espacios virtuales de trabajo.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.5.3",
+      "tipo": "criterio",
+      "codigo": "5.3",
+      "padre": "clm-d83-2022.dsdo.ce.5",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Identificar los riesgos en la red y promover prácticas seguras en el uso de la tecnología digital, analizando las situaciones y entornos que representen amenazas para el bienestar físico y mental de las personas.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.6.1",
+      "tipo": "criterio",
+      "codigo": "6.1",
+      "padre": "clm-d83-2022.dsdo.ce.6",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Hacer un uso ético de las herramientas y contenidos digitales, respetando las licencias de uso y la propiedad intelectual, reconociendo las implicaciones legales en su uso y distribución, así como los sesgos asociados en el manejo de datos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.6.2",
+      "tipo": "criterio",
+      "codigo": "6.2",
+      "padre": "clm-d83-2022.dsdo.ce.6",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Reconocer las aportaciones de las tecnologías digitales en las gestiones administrativas y el comercio electrónico, analizando los métodos de acceso, uso e impacto psicosocial, siendo conscientes de la brecha digital y el aprovechamiento de dichas tecnologías para diversos colectivos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.cr.6.3",
+      "tipo": "criterio",
+      "codigo": "6.3",
+      "padre": "clm-d83-2022.dsdo.ce.6",
+      "curso": "clm-d83-2022.dsdo.1",
+      "texto": "Valorar la importancia de la libertad de expresión que ofrecen los medios digitales conectados, analizando, de forma crítica, los mensajes que se reciben y transmiten, teniendo en cuenta su objetividad, ideología, intencionalidad, sesgos y caducidad.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24813,
+          24814
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24813,
+            24814
+          ]
+        }
+      }
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.A",
+      "tipo": "bloque",
+      "codigo": "A",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "A. Dispositivos digitales y sistemas operativos",
+      "texto": "A. Dispositivos digitales y sistemas operativos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.A.01",
+          "codigo": "01",
+          "texto": "Arquitectura de ordenadores: elementos, montaje y resolución de problemas.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.A.02",
+          "codigo": "02",
+          "texto": "Dispositivos móviles y conectados (IoT): Elementos y aplicaciones.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.A.03",
+          "codigo": "03",
+          "texto": "Sistemas operativos: Tipos, instalación y configuración.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.B",
+      "tipo": "bloque",
+      "codigo": "B",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "B. Sistemas interconectados",
+      "texto": "B. Sistemas interconectados.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.B.01",
+          "codigo": "01",
+          "texto": "Fundamentos de internet y servicios en línea, como pueden ser: streaming de vídeo, correo web, medios sociales y aplicaciones.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.B.02",
+          "codigo": "02",
+          "texto": "Redes de dispositivos: configuración en el ámbito local y doméstico, tipos de conexiones y salida a internet.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.B.03",
+          "codigo": "03",
+          "texto": "Dispositivos IoT: Conexión, almacenamiento y monitorización de datos en internet.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.C",
+      "tipo": "bloque",
+      "codigo": "C",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "C. Producción digital de contenidos",
+      "texto": "C. Producción digital de contenidos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.C.01",
+          "codigo": "01",
+          "texto": "Selección de fuentes de información",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.C.02",
+          "codigo": "02",
+          "texto": "Edición de textos: hoja de cálculo y base de datos.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.C.03",
+          "codigo": "03",
+          "texto": "Edición multimedia: imagen, sonido y vídeo.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.C.04",
+          "codigo": "04",
+          "texto": "Modelado 3D y animación. Realidad virtual y aumentada.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.C.05",
+          "codigo": "05",
+          "texto": "Publicación de contenidos en plataformas en línea y redes sociales.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.D",
+      "tipo": "bloque",
+      "codigo": "D",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "D. Programación de dispositivos",
+      "texto": "D. Programación de dispositivos.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.D.01",
+          "codigo": "01",
+          "texto": "Herramientas para la creación de programas o aplicaciones.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.D.02",
+          "codigo": "02",
+          "texto": "Estructuras básicas de un lenguaje de programación.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.D.03",
+          "codigo": "03",
+          "texto": "Elementos de un programa: datos, variables, operaciones aritméticas y lógicas, funciones, bucles y condicionales.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.D.04",
+          "codigo": "04",
+          "texto": "Diagramas de flujo.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.D.05",
+          "codigo": "05",
+          "texto": "Algoritmos para la resolución de problemas, diseño de aplicaciones y depuración.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.E",
+      "tipo": "bloque",
+      "codigo": "E",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "E. Seguridad digital",
+      "texto": "E. Seguridad digital.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.E.01",
+          "codigo": "01",
+          "texto": "Seguridad en dispositivos. Medidas para hacer frente a amenazas y ataques a los dispositivos por parte de software malicioso.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.E.02",
+          "codigo": "02",
+          "texto": "Seguridad en la protección de la privacidad de los datos. Gestión de la identidad y la huella digital en internet. Medidas preventivas. Configuración de redes sociales.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.E.03",
+          "codigo": "03",
+          "texto": "Seguridad en las personas. Riesgos para la salud física y mental provocados por la hiperconexión. Reputación personal en redes sociales. Situaciones de violencia en la red.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clm-d83-2022.dsdo.1.sb.F",
+      "tipo": "bloque",
+      "codigo": "F",
+      "padre": null,
+      "curso": "clm-d83-2022.dsdo.1",
+      "resumen": "F. Ciudadanía digital",
+      "texto": "F. Ciudadanía digital.",
+      "ref": {
+        "fuente": "d83-2022",
+        "paginas": [
+          24814,
+          24815
+        ]
+      },
+      "verificacion": {
+        "estado": "cotejado",
+        "fecha": "2026-12-05",
+        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fuente": {
+          "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+          "documento": "DOCM n.º 134, 14-07-2022",
+          "paginasDOCM": [
+            24814,
+            24815
+          ]
+        }
+      },
+      "saberes": [
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.01",
+          "codigo": "01",
+          "texto": "Interacción social en la red: libertad de expresión y etiqueta digital. Uso crítico de la información y detección de noticias falsas.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.02",
+          "codigo": "02",
+          "texto": "Ética en el uso de materiales y herramientas digitales en la red: propiedad intelectual, licencias de uso, cesión de datos personales, principios del software libre, obsolescencia programada.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.03",
+          "codigo": "03",
+          "texto": "Inteligencia artificial: fundamentos y sesgos asociados al aprendizaje automático.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.04",
+          "codigo": "04",
+          "texto": "Gestiones administrativas: servicios públicos en línea, registros digitales y certificados oficiales.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.05",
+          "codigo": "05",
+          "texto": "Comercio electrónico: facturas digitales, sistemas de pago en línea y criptomonedas.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        },
+        {
+          "id": "clm-d83-2022.dsdo.1.sb.F.06",
+          "codigo": "06",
+          "texto": "Huella de carbono digital.",
+          "ref": {
+            "fuente": "d83-2022",
+            "paginas": [
+              24814,
+              24815
+            ]
+          },
+          "verificacion": {
+            "estado": "cotejado",
+            "fecha": "2026-12-05",
+            "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+            "fuente": {
+              "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+              "documento": "DOCM n.º 134, 14-07-2022",
+              "paginasDOCM": [
+                24814,
+                24815
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "elemento": "clm-d83-2022.dsdo.ce.4",
+      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores del Decreto 83/2022 sobre el apartado de Desarrollo Digital."
+    }
+  ]
+}
