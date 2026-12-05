@@ -207,9 +207,15 @@ function makeExamV2(conv,data,opts){
   const rnd=()=>{const x=rng();if(typeof x!=='number'||!(x>=0&&x<1))throw new RangeError('PAU_CONV: rng fuera de [0,1)');return x};
   const checksum=s=>AB[[...s].reduce((a,ch,i)=>a+(AB.indexOf(ch)+1)*(i+3),7)%32];
   const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  /* un código v2 nunca representa dos veces el mismo problema: [hueco, hueco, id] de la primera repetición o null */
+  const repetido=indices=>{const visto=new Map();
+    for(let i=0;i<indices.length;i++){const id=SLOTS[i].pool[indices[i]];if(visto.has(id))return [visto.get(id),i,id];visto.set(id,i)}
+    return null};
   const encode=(indices)=>{
     if(!Array.isArray(indices)||indices.length!==SLOTS.length)throw new TypeError('PAU_CONV: índices v2 incorrectos');
     indices.forEach((v,i)=>{if(!Number.isInteger(v)||v<0||v>=SLOTS[i].pool.length)throw new RangeError('PAU_CONV: índice fuera del pool '+i)});
+    const rep=repetido(indices);
+    if(rep)throw new RangeError('PAU_CONV: los huecos '+rep[0]+' y '+rep[1]+' repiten el problema '+rep[2]);
     const ix=indices.map(v=>width===1?AB[v]:AB[Math.floor(v/32)]+AB[v%32]).join('');
     const s=code.etiqueta+AB[scenarioIndex]+resolvedBlocks.map(b=>AB[Number(b)-1]).join('')+ix;
     return (s+checksum(s)).replace(/(.{4})(?=.)/g,'$1-');
@@ -228,6 +234,7 @@ function makeExamV2(conv,data,opts){
       const v=width===1?AB.indexOf(s[pos++]):(AB.indexOf(s[pos++])*32+AB.indexOf(s[pos++]));
       if(v<0||v>=SLOTS[i].pool.length)return null;ix.push(v);
     }
+    if(repetido(ix))return null;
     return Object.freeze({scenarioIndex:si,bloques:Object.freeze(bs.map(String)),indices:Object.freeze(ix)});
   };
   /* Sorteo hueco a hueco, una llamada a rng por hueco. Solo son candidatos los problemas que dejan una asignación de

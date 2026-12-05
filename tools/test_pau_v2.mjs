@@ -201,4 +201,65 @@ const sinExcl=c=>({...c,bloques:Object.fromEntries(Object.entries(c.bloques).map
 assert.ok(distintos(PAU.makeExamV2(sinExcl(imposibles.exclusiones),{labs:P4},{rng:seq(1)}),PAU.makeExamV2(sinExcl(imposibles.exclusiones),{labs:P4},{rng:seq(1)}).draw()));
 assert.ok(PAU.makeExamV2(sinExcl(imposibles.exclusionesCruzadas),{labs:P4},{rng:seq(1)}).draw().length===6,'C2: sin excluir a:3 la asignación existe');
 console.log('✔ PAU_CONV v2 · C1 autorización (pendientes rechazados, no autorizados sin examen) · C3 exactamente 4 ejercicios (3 y 5 rechazados) · C2 asignación sin repetir: disjuntos, solapados, trampa del voraz, 4 imposibles, 9000 sorteos sin repetir y reproducibles, iguales al voraz cuando ningún problema bloquea a otro hueco');
+// ---------------------------------------------------------------- unicidad: un código v2 nunca repite problema
+// Códigos construidos a mano con checksum correcto: réplica del checksum v2 de pau_conv.js, que no se exporta.
+const chkV2=b=>PAU.AB[[...b].reduce((a,ch,i)=>a+(PAU.AB.indexOf(ch)+1)*(i+3),7)%32];
+assert.equal(chkV2(valid.slice(0,-1)),valid.slice(-1),'réplica del checksum: coincide con un código válido de un símbolo');
+assert.equal(chkV2(wideValid.slice(0,-1)),wideValid.slice(-1),'réplica del checksum: coincide con un código válido de dos símbolos');
+// cabecera (etiqueta, escenario y bloques) de un código válido + índices dados + checksum correcto
+const aMano=(cab,idx,width)=>{const b=cab+idx.map(v=>width===1?PAU.AB[v]:PAU.AB[Math.floor(v/32)]+PAU.AB[v%32]).join('');return b+chkV2(b)};
+const idsDe=(E,idx)=>idx.map((v,i)=>E.SLOTS[i].pool[v]);
+// pares de huecos con pools solapados: un problema común repetido → encode lanza y decode devuelve null aunque el
+// checksum sea correcto; el control (mismo par, problemas distintos) se codifica y decodifica bien
+const repetidos=(E,cab,width,ok,nombre)=>{
+  const n=E.SLOTS.length;let casos=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const comunes=[...E.SLOTS[i].pool].filter(id=>E.SLOTS[j].pool.includes(id));
+    for(const id of comunes){
+      const idx=[...ok];idx[i]=E.SLOTS[i].pool.indexOf(id);idx[j]=E.SLOTS[j].pool.indexOf(id);
+      // el resto de huecos, con problemas distintos de id y entre sí
+      const usados=new Set([id]);
+      for(let k=0;k<n;k++){if(k===i||k===j)continue;
+        const libre=[...E.SLOTS[k].pool].findIndex(x=>!usados.has(x));assert.ok(libre>=0);idx[k]=libre;usados.add(E.SLOTS[k].pool[libre])}
+      assert.equal(new Set(idsDe(E,idx)).size,n-1,`${nombre}: ${id} solo se repite en ${i} y ${j}`);
+      assert.throws(()=>E.encode(idx),new RegExp(`los huecos ${i} y ${j} repiten el problema ${id.replace('.','\\.')}$`),`${nombre}: encode rechaza ${id} en ${i} y ${j}`);
+      const c=aMano(cab,idx,width);
+      assert.equal(c.length,8+n*width);assert.equal(chkV2(c.slice(0,-1)),c.slice(-1),'checksum correcto');
+      assert.equal(E.decode(c),null,`${nombre}: decode rechaza ${id} en ${i} y ${j} con checksum correcto`);
+      assert.equal(E.decode(c.replace(/(.{4})(?=.)/g,'$1-').toLowerCase()),null,`${nombre}: también con guiones y minúsculas`);
+      casos++;
+    }
+  }
+  return casos;
+};
+// fixture de un símbolo: 1a, 1b y 4 comparten el bloque 1 (a:1-20) y 2a, 2b el bloque 2 (b:1-20)
+assert.throws(()=>exam.encode([0,0,0,3,0,5]),/los huecos 0 y 1 repiten el problema a:1$/);
+assert.throws(()=>exam.encode([5,1,0,3,0,5]),/los huecos 0 y 5 repiten el problema a:6$/);
+assert.throws(()=>exam.encode([0,1,2,2,0,5]),/los huecos 2 y 3 repiten el problema b:3$/);
+assert.throws(()=>exam.encode([0,0,0,3,0,0]),/los huecos 0 y 1 repiten el problema a:1$/,'triple repetición: se informa de la primera');
+assert.throws(()=>exam.encode([0,0,0,3,1,5]),/índice fuera del pool 4/,'el rango se comprueba antes que la repetición');
+const cab1=valid.slice(0,7),n1=repetidos(exam,cab1,1,IDX,'un símbolo');
+assert.equal(n1,3*20+20,'un símbolo: 80 repeticiones posibles (3 pares × 20 en el bloque 1 y 20 en el bloque 2)');
+const ctl1=aMano(cab1,IDX,1);
+assert.equal(ctl1,valid,'control: el código hecho a mano sin repetir es el mismo que da encode');
+assert.deepEqual([...exam.decode(ctl1).indices],IDX);
+// índices de dos símbolos: pools de 40
+const cab2=wideValid.slice(0,7);
+assert.throws(()=>wideExam.encode([39,39,37,36,0,34]),/los huecos 0 y 1 repiten el problema a:40$/);
+assert.throws(()=>wideExam.encode([34,38,37,36,0,34]),/los huecos 0 y 5 repiten el problema a:35$/);
+const n2=repetidos(wideExam,cab2,2,WIDX,'dos símbolos');
+assert.equal(n2,3*40+40,'dos símbolos: 160 repeticiones posibles (3 pares × 40 en el bloque 1 y 40 en el bloque 2)');
+assert.equal(aMano(cab2,WIDX,2),wideValid,'control: el código de dos símbolos hecho a mano sin repetir es el de encode');
+assert.deepEqual([...wideExam.decode(aMano(cab2,WIDX,2)).indices],WIDX);
+// pools parcialmente solapados de bloques distintos (C2): a:3 en el optativo 1 (bloque 1) y en el único 4 (bloque 4)
+const ESol=PAU.makeExamV2(casos.solapados,{labs:P4},{rng:seq(5)});
+const okSol=[0,1,0,1,0,1];
+assert.equal(new Set(idsDe(ESol,okSol)).size,6);
+const cabS=ESol.encode(okSol).replaceAll('-','').slice(0,7);
+assert.throws(()=>ESol.encode([2,1,0,1,0,0]),/los huecos 0 y 5 repiten el problema a:3$/);
+const nS=repetidos(ESol,cabS,1,okSol,'bloques solapados');
+assert.equal(nS,3+1+1+6,'bloques solapados: 1a-1b (3), 1a-4 y 1b-4 (a:3), 2a-2b (6)');
+// los sorteos válidos siguen codificándose y decodificándose: 2000 de cada examen
+for(const E of [exam,wideExam,ESol])for(let k=0;k<2000;k++){const idx=[...E.draw()];assert.deepEqual([...E.decode(E.encode(idx)).indices],idx)}
+console.log(`✔ PAU_CONV v2 · unicidad: encode lanza y decode devuelve null con un problema repetido (checksum correcto, pools solapados): ${n1} casos de un símbolo, ${n2} de dos símbolos y ${nS} de bloques solapados; 6000 sorteos válidos siguen yendo y volviendo`);
 console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, índices dentro de cada pool (encode y decode rechazan los de fuera), inválidos, índices dobles y sorteo ponderado');
