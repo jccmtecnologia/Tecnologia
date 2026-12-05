@@ -170,6 +170,7 @@ Reglas para mantenerlo:
 - **Fuera del modelo (extra):** pestaña aparte con un ejercicio suelto de los temas que el modelo de examen no trae (estructuras, corriente alterna y electrónica combinacional y secuencial, sin los problemas de ampliación), en pantalla o en papel, con su rúbrica y un historial propio que no se mezcla con el de los simulacros. Se configura en `pau.extra` (nombre y etiqueta de la pestaña, laboratorios y grupos).
 - **Profesorado:** examen con portada de instrucciones, hasta 4 versiones, solucionario con rúbrica y figuras en blanco para ahorrar tinta; y hojas de problemas de cualquier laboratorio, con las soluciones al final, debajo de cada problema o sin ellas.
 - **Código del examen** (p. ej. `K7P2-QX9A`): guarda qué problema va en cada hueco y lleva una letra de control. El mismo código abre el mismo examen en el simulacro: el profesorado reparte el examen impreso y el alumnado lo corrige en su móvil. Para que los códigos antiguos sigan valiendo, **los problemas nuevos se añaden al final** de cada banco y de cada lista de `pau`.
+- **Motor PAU v2 (en desarrollo):** el alcance, las salvaguardas y los límites estadísticos del sorteo se describen en [docs/PAU_V2_SORTEO.md](docs/PAU_V2_SORTEO.md). La selección garantiza factibilidad y ausencia de repeticiones, no uniformidad entre todas las asignaciones completas válidas.
 
 ## Aula virtual (EducamosCLM y otros Moodle)
 
