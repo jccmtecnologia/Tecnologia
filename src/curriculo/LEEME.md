@@ -1,37 +1,66 @@
-# Catálogo curricular F2
+# Catálogos curriculares F2
 
-## Alcance
-Catálogos versionados e independientes de los metadatos PAU. Los textos normativos solo se presentan como oficiales cuando se cotejan literalmente con la publicación oficial.
+## Alcance y fuentes
 
-## Identificadores
-Formato: `<norma>.<materia>[.<curso>].<tipo>.<código>`.
-- Materia: `clm-d83-2022.ti`
-- Curso: `clm-d83-2022.ti.2`
-- Competencia: `clm-d83-2022.ti.ce.4`
-- Criterio: `clm-d83-2022.ti.2.cr.4.2`
-- Bloque: `clm-d83-2022.ti.2.sb.C`
-- Saber: `clm-d83-2022.ti.2.sb.C.03` (posición original dentro del bloque)
+Los catálogos representan los elementos curriculares publicados en las normas oficiales aplicables. La fuente curricular es la normativa estatal y autonómica vigente; las fichas informativas oficiales pueden ayudar a contrastar datos de oferta u horario, pero no sustituyen a la norma.
 
-Un identificador no se reutiliza con otro significado. Una modificación normativa crea un prefijo de norma nuevo.
+Los documentos Excel aportados como ejemplos no son fuente curricular, no definen competencias, criterios, saberes, porcentajes ni relaciones y no se usan como plantilla.
 
-## Estados
-- `pendiente-cotejo`: texto aún no comparado con el DOCM; `texto` debe ser null.
-- `cotejado`: texto literal comparado con el DOCM oficial; exige fecha, persona y URL oficial.
+Los catálogos se mantienen independientes por materia y norma. No se fusionan materias con nombres similares ni se crean criterios por curso si la norma no los diferencia.
+
+## Catálogos incluidos
+
+| Materia | Archivo | Alcance curricular |
+|---|---|---|
+| Desarrollo Digital, 2.º ESO (DESD) | `clm-d82-2022/desd.json` | Currículo de la materia ofertada en 2.º ESO. |
+| Desarrollo Digital, 1.º Bachillerato (DSDO) | `clm-d83-2022/dsdo.json` | Currículo de la materia de 1.º Bachillerato. |
+| Proyectos de Robótica, 4.º ESO (PROR) | `clm-d82-2022/pror.json` | Currículo de la materia optativa de 4.º ESO. |
+| Tecnología y Digitalización, 1.º ESO (TECD) | `clm-d82-2022/tecd.json` | Currículo de materia de etapa; se aplica en los cursos que determina la norma. No se inventa una versión de criterios exclusiva de 1.º ESO. |
+| Digitalización aplicada a los sectores productivos, GS (DASP) | `clm-rd659-2023/dasp.json` | Módulo 1665, 1.º CFGS Mecatrónica Industrial; resultados de aprendizaje y criterios del currículo básico estatal incorporados por la normativa autonómica. |
+| Tecnología e Ingeniería II, 2.º Bachillerato (TIN2) | `clm-d83-2022/ti.json` | Catálogo existente, mantenido sin cambios en este scope. |
+
+## Identificadores y estructura
+
+El identificador raíz combina norma y materia. Los elementos añaden su tipo y código, con el curso cuando procede.
+
+- Competencia: `clm-d82-2022.desd.ce.1`.
+- Criterio: `clm-d82-2022.desd.2.cr.1.1`.
+- Bloque: `clm-d82-2022.desd.2.sb.A`.
+- Saber: `clm-d82-2022.desd.2.sb.A.01`.
+- Resultado de aprendizaje de FP: `clm-rd659-2023.dasp.ra.1`.
+- Criterio de FP: `clm-rd659-2023.dasp.ra.1.cr.a`.
+
+Tipos admitidos: `competencia`, `resultado-aprendizaje`, `criterio` y `bloque`. Los saberes se conservan anidados en su bloque y mantienen su orden original. En FP, el currículo básico de DASP se estructura mediante resultados de aprendizaje y criterios; no se inventan bloques de saberes que no figuran en el anexo.
+
+Un identificador no se reutiliza con otro significado. Una modificación normativa crea una versión nueva con trazabilidad de la fuente.
+
+### Anomalías y alcance
+
+- DESD: el DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código de la fuente y se usa un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1.
+- TECD: el currículo publicado es de materia para la etapa. La oferta en 1.º y 3.º ESO no crea dos catálogos ni dos conjuntos de criterios.
+- DASP: el Anexo VII del RD 659/2023 fija 30 horas de currículo básico estatal. La información oficial del ciclo de Mecatrónica Industrial en JCCM asigna 50 horas al módulo 1665. Ambos datos se registran por separado y no se infiere un reparto horario adicional sin su instrumento específico.
+
+## Estados y cotejo
+
+- `pendiente-cotejo`: texto aún no comparado con la publicación oficial; el campo `texto` debe ser null.
+- `cotejado`: texto literal comparado con la fuente oficial; exige fecha, persona y referencia verificable.
 - `rechazado`: elemento no presente o incorrecto; se conserva por trazabilidad y no se muestra por defecto.
+- `borrador`: catálogo en preparación, incluso si sus elementos ya tienen cotejo documental, mientras queden revisiones normativas o conformidad docente pendientes.
+- `publicado`: solo cuando el cotejo normativo, las correcciones aplicables y la conformidad docente estén cerrados.
 
-El catálogo solo pasa a `publicado` cuando todos los elementos y saberes están cotejados. Una versión publicada no se edita: cualquier corrección crea otra versión.
+Una versión publicada no se edita: cualquier corrección crea otra versión. El cotejo documental asistido no equivale a aprobación docente.
 
-## Fuentes TEI2
-- Decreto 83/2022, DOCM n.º 134, 14-7-2022, pp. 25059-25067. PDF oficial: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf
-- Corrección de errores del Decreto 83/2022, DOCM n.º 30, 12-2-2024, p. 5141. Se ha revisado y sus rectificaciones no afectan a las páginas 25059-25067 ni al currículo de Tecnología e Ingeniería II: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf
-- Decreto 19/2024, DOCM n.º 74, 16-4-2024. Su modificación se refiere a disposiciones generales de Bachillerato; no altera el anexo curricular de Tecnología e Ingeniería II.
-- Real Decreto 243/2022 y Orden 187/2022 se conservan como referencias de contexto, no como fuente de los elementos autonómicos.
+## Fuentes normativas por catálogo
 
-## Cotejo de la versión 0.2.0
-- 6 competencias específicas: pp. 25061-25063.
-- 14 criterios de evaluación de Tecnología e Ingeniería II: pp. 25065-25066.
-- 7 bloques y 16 saberes básicos, conservados en el orden del DOCM: pp. 25066-25067.
-- Las entradas se marcan como cotejo documental asistido; la conformidad docente final queda explícitamente identificada en el campo `persona`.
+- DESD, PROR y TECD: Decreto 82/2022, corrección de errores y Decreto 31/2024. Las correcciones de errores deben quedar revisadas por materia antes de publicar cada catálogo.
+- DSDO: Decreto 83/2022, corrección de errores y Decreto 19/2024. El Decreto 19/2024 modifica la ordenación de materias optativas; no se presume que cambie el texto de las competencias, criterios o saberes de Desarrollo Digital.
+- DASP: RD 659/2023, Anexo VII; RD 658/2024, que actualiza la identificación del módulo; y Decreto 80/2024, que incorpora al currículo autonómico los resultados de aprendizaje y criterios del Anexo VII. Las horas básicas estatales y la asignación del ciclo se documentan separadamente.
 
 ## Validación
-Ejecutar `python3 tools/validar_curriculo.py`. El validador comprueba estructura, identificadores, jerarquía, recuentos, orden de saberes, estado de cotejo y referencias oficiales.
+
+- `python3 tools/validar_curriculo.py`: validador específico del catálogo TIN2 existente. No es un validador genérico.
+- `python3 tools/validar_catalogos.py`: validador estructural de los cinco catálogos nuevos.
+- `python3 tools/test_catalogos.py`: pruebas específicas de recuentos, estructura, jerarquía, referencias y anomalías.
+- `tools/test_all.sh` ejecuta la nueva prueba junto con las pruebas ya existentes. No se elimina ni sustituye ninguna prueba anterior.
+
+La validación estructural comprueba consistencia del JSON y sus relaciones internas; no sustituye la lectura y cotejo jurídico de las publicaciones oficiales ni la conformidad docente.
