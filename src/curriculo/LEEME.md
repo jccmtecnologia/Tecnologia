@@ -38,7 +38,7 @@ Un identificador no se reutiliza con otro significado. Una modificación normati
 
 - DESD: el DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código de la fuente y se usa un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1.
 - TECD: el currículo publicado es de materia para la etapa. La oferta en 1.º y 3.º ESO no crea dos catálogos ni dos conjuntos de criterios.
-- DASP: el Anexo VII del RD 659/2023 fija 30 horas de currículo básico estatal. La información oficial del ciclo de Mecatrónica Industrial en JCCM asigna 50 horas al módulo 1665. Ambos datos se registran por separado y no se infiere un reparto horario adicional sin su instrumento específico.
+- DASP: el Anexo VII del RD 659/2023 fija 30 horas de currículo básico estatal. El Anexo IA-3.18 del Decreto 80/2024 asigna 50 horas al módulo 1665 en Mecatrónica Industrial. Ambos datos corresponden a ámbitos normativos distintos y se registran por separado.
 
 ## Estados y cotejo
 
