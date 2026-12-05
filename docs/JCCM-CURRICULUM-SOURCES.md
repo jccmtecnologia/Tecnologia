@@ -1,28 +1,57 @@
 # Registro inicial de fuentes curriculares — JCCM
 
-**Estado:** borrador; requiere verificación de vigencia y cotejo antes de publicar catálogos.
+**Estado:** registro de fuentes oficiales localizadas para el alcance actual; no equivale a un cotejo completo de todos los elementos curriculares.
 
-| Norma | Ámbito | Estado/observación |
+## ESO
+| Fuente | Aplicación en este alcance | Estado de revisión |
 |---|---|---|
-| Decreto 82/2022 y corrección | ESO | Norma curricular base; revisar texto consolidado y correcciones |
-| Decreto 31/2024 | ESO | Aplicar modificaciones pertinentes |
-| Decreto 83/2022 y corrección | Bachillerato | Norma curricular base; revisar correcciones pertinentes |
-| Decreto 19/2024 | Bachillerato | Aplicar modificaciones pertinentes |
-| RD 243/2022 | Bachillerato | Marco estatal; no confundir con fuente autonómica cotejada |
-| Orden 187/2022 | Bachillerato | Referencia contextual en el catálogo TEI II; no atribuir contenido sin verificar |
-| Orden 179/2025 | Optativas de centro ESO | Régimen de optativas definidas por centros |
-| Resolución DOCM 26-06-2026 | Optativas autorizadas | Registrar autorización y ámbito concretos |
+| Decreto 82/2022, de 12 de julio | Currículo ESO, anexo II: Desarrollo Digital, Tecnología y Digitalización y Proyectos de Robótica | Fuente base localizada |
+| Corrección de errores del Decreto 82/2022 (DOCM 13-02-2024) | Rectificaciones puntuales; revisar su alcance antes de cerrar cada catálogo | Localizada; no asumir que afecta o no afecta sin revisar el elemento concreto |
+| Decreto 31/2024, de 25 de junio | Modifica estructura por cursos, optativas y artículos de ESO; fija Tecnología y Digitalización en 1.º y 3.º, Desarrollo Digital como optativa de 2.º y Proyectos de Robótica como optativa de 4.º | Localizado y cotejado para la estructura/adscripción de las materias |
+| Orden 179/2025, de 9 de diciembre | Regula oferta de optativas definidas por centros y enumera optativas ESO, entre ellas Desarrollo Digital en 2.º y Proyectos de Robótica en 4.º | Localizada; aplicar solo a las condiciones de oferta que regula |
 
-Registro no exhaustivo. FP requiere un inventario normativo específico por familia, ciclo y módulo. Verificar consolidación, anexos, disposiciones transitorias, modificaciones y normas específicas antes de publicar.
+## Bachillerato
+| Fuente | Aplicación en este alcance | Estado de revisión |
+|---|---|---|
+| Decreto 83/2022, de 12 de julio | Currículo Bachillerato, anexo II: Desarrollo Digital y Tecnología e Ingeniería II | Fuente base localizada |
+| Corrección de errores del Decreto 83/2022 (DOCM 12-02-2024) | Rectificaciones puntuales del decreto | Localizada; revisar alcance concreto por páginas y elementos |
+| Decreto 19/2024, de 9 de abril | Modifica el Decreto 83/2022, incluido el régimen de optativas; confirma Desarrollo Digital en 1.º e Investigación y Desarrollo Científico en 2.º | Localizado y cotejado para la adscripción de optativas |
+| Real Decreto 243/2022, de 5 de abril | Enseñanzas mínimas estatales de Bachillerato | Marco estatal; cotejo por elemento pendiente cuando proceda |
 
-## Localizadores oficiales de partida
-- Decreto 82/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf
-- Corrección Decreto 82/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf
+## Formación Profesional — Mecatrónica Industrial
+| Fuente | Aplicación en este alcance | Estado de revisión |
+|---|---|---|
+| Ley Orgánica 3/2022, de 31 de marzo | Marco general del nuevo sistema de FP | Referencia marco |
+| Real Decreto 659/2023, de 18 de julio, art. 99 y anexo VII | Currículo básico del módulo 1665, Digitalización aplicada al sistema productivo (GS); 30 horas en el anexo estatal | Fuente estatal localizada |
+| Documento curricular de JCCM «Módulo GS — Digitalización aplicada a los sectores productivos» | Resultados de aprendizaje y criterios del módulo 1665 publicados por el portal educativo autonómico | Documento curricular autonómico localizado; falta cerrar su encaje formal con el acto de aprobación y el ciclo |
+| Decreto 61/2013, de 3 de septiembre | Currículo autonómico original del CFGS Mecatrónica Industrial | Fuente de origen del ciclo; debe leerse con sus modificaciones |
+| Decreto 80/2024, de 5 de noviembre | Modifica, entre otros, el Decreto 61/2013; incluye Mecatrónica Industrial y actualiza la distribución horaria | Fuente autonómica localizada |
+| Ficha oficial JCCM «Técnico superior en Mecatrónica Industrial» | Distribución actual: módulo 1665, 50 horas totales y 2 horas semanales en 1.º | Fuente administrativa autonómica localizada; revisar su correspondencia con el currículo consolidado |
+
+**Cautela FP:** el anexo VII del RD 659/2023 indica 30 horas para el currículo básico de grado superior, mientras que la ficha autonómica de Mecatrónica Industrial muestra 50 horas totales. No son datos intercambiables. Antes de publicar el catálogo DASP hay que identificar y documentar el instrumento autonómico que explica la duración aplicable, sin descartar ninguna fuente ni asumir una ampliación sin evidencia.
+
+## Localizadores oficiales
+- Decreto 82/2022 (ESO): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf
+- Corrección de errores Decreto 82/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf
 - Decreto 31/2024: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf
-- Decreto 83/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf
-- Corrección Decreto 83/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf
-- Decreto 19/2024: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm
 - Orden 179/2025: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2025%2F12%2F12%2Fhtml%2F2025_9522.html&tipo=rutaDocm
-- Resolución DOCM 26-06-2026: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026%2F06%2F26%2Fhtml%2F2026_4872.html&tipo=rutaDocm
+- Resolución de 23/06/2026 de optativas definidas por centros ESO: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026%2F06%2F26%2Fhtml%2F2026_4872.html&tipo=rutaDocm
+- Decreto 83/2022 (Bachillerato): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf
+- Corrección de errores Decreto 83/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf
+- Decreto 19/2024: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm
+- Real Decreto 243/2022: https://www.boe.es/eli/es/rd/2022/04/05/243
+- Real Decreto 659/2023: https://www.boe.es/eli/es/rd/2023/07/18/659
+- Documento curricular JCCM módulo GS 1665: https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf
+- Decreto 80/2024 (CFGS, incluido Mecatrónica Industrial): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf
+- Ficha oficial CFGS Mecatrónica Industrial: https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-mecatronica-industrial
 
-Estados de trabajo: identificada, cotejo-en-curso, cotejada, revisada-modificaciones, validada-docente, sustituida, no-aplicable. El cotejo asistido no equivale a validación docente ni a dictamen jurídico. Conservar norma base y registrar modificaciones; no inferir lagunas.
+## Estados de trabajo
+- `identificada`: fuente localizada.
+- `cotejo-en-curso`: cotejo de texto/alcance en progreso.
+- `cotejada`: texto o adscripción concreta contrastada con la publicación oficial, con fecha, persona y localizador.
+- `revisada-modificaciones`: se han revisado las modificaciones aplicables al elemento concreto.
+- `validada-docente`: conformidad docente registrada.
+- `sustituida`: norma o fuente sustituida, conservada por trazabilidad.
+- `no-aplicable`: fuente revisada y justificación de no aplicabilidad registrada.
+
+El cotejo asistido no equivale a validación docente ni a dictamen jurídico. Una norma puede estar identificada sin que todos sus anexos hayan sido cotejados. Conservar norma base y registrar modificaciones; no inferir lagunas. El registro no es exhaustivo para FP: la revisión debe ampliarse por familia, ciclo y módulo conforme se incorporen asignaturas.
