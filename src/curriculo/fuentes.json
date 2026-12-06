@@ -1,0 +1,588 @@
+{
+  "schema": "educapp.f2.fuentes.v1",
+  "version": "1.0.0",
+  "nota": "Registro inicial de fuentes heredadas de los seis catálogos. No certifica vigencia jurídica ni aplicabilidad. Los datos legacy se conservan para el adaptador de compatibilidad.",
+  "fuentes": [
+    {
+      "id": "d82-2022",
+      "tipo": "norma",
+      "titulo": "Decreto 82/2022, de 12 de julio",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 134,
+        "fecha": "2022-07-14"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "cotejada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-d82-2022.desd",
+          "id": "d82-2022",
+          "legacy": {
+            "norma": "Decreto 82/2022, de 12 de julio",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              24462,
+              24700
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
+            "estado": "cotejada",
+            "id": "d82-2022"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.pror",
+          "id": "d82-2022",
+          "legacy": {
+            "norma": "Decreto 82/2022, de 12 de julio",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              24670,
+              24674
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
+            "estado": "cotejada",
+            "id": "d82-2022"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.tecd",
+          "id": "d82-2022",
+          "legacy": {
+            "norma": "Decreto 82/2022, de 12 de julio",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              24700,
+              24707
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
+            "estado": "cotejada",
+            "id": "d82-2022"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corr-d82-2024",
+      "tipo": "correccion",
+      "titulo": "Corrección de errores del Decreto 82/2022",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 31,
+        "fecha": "2024-02-13"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-d82-2022.desd",
+          "id": "corr-d82-2024",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 82/2022",
+            "boletin": "DOCM",
+            "numero": 31,
+            "fecha": "2024-02-13",
+            "paginas": [
+              5381,
+              5382
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisada: la corrección de errores del Decreto 82/2022 no altera las competencias, criterios ni saberes incorporados en este catálogo.",
+            "id": "corr-d82-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.pror",
+          "id": "corr-d82-2024",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 82/2022",
+            "boletin": "DOCM",
+            "numero": 31,
+            "fecha": "2024-02-13",
+            "paginas": [
+              5381,
+              5382
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisada: la corrección de errores del Decreto 82/2022 no altera las competencias, criterios ni saberes incorporados en este catálogo.",
+            "id": "corr-d82-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.tecd",
+          "id": "corr-d82-2024",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 82/2022",
+            "boletin": "DOCM",
+            "numero": 31,
+            "fecha": "2024-02-13",
+            "paginas": [
+              5381,
+              5382
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisada: la corrección de errores del Decreto 82/2022 no altera las competencias, criterios ni saberes incorporados en este catálogo.",
+            "id": "corr-d82-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d31-2024",
+      "tipo": "norma",
+      "titulo": "Decreto 31/2024, de 25 de junio",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 126,
+        "fecha": "2024-07-02"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-d82-2022.desd",
+          "id": "d31-2024",
+          "legacy": {
+            "norma": "Decreto 31/2024, de 25 de junio",
+            "boletin": "DOCM",
+            "numero": 126,
+            "fecha": "2024-07-02",
+            "paginas": [
+              20763,
+              20769
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+            "estado": "revisada",
+            "id": "d31-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.pror",
+          "id": "d31-2024",
+          "legacy": {
+            "norma": "Decreto 31/2024, de 25 de junio",
+            "boletin": "DOCM",
+            "numero": 126,
+            "fecha": "2024-07-02",
+            "paginas": [
+              20763,
+              20769
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+            "estado": "revisada",
+            "id": "d31-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d82-2022.tecd",
+          "id": "d31-2024",
+          "legacy": {
+            "norma": "Decreto 31/2024, de 25 de junio",
+            "boletin": "DOCM",
+            "numero": 126,
+            "fecha": "2024-07-02",
+            "paginas": [
+              20763,
+              20769
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+            "estado": "revisada",
+            "id": "d31-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d83-2022",
+      "tipo": "norma",
+      "titulo": "Decreto 83/2022, de 12 de julio",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 134,
+        "fecha": "2022-07-14"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "cotejada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-d83-2022.dsdo",
+          "id": "d83-2022",
+          "legacy": {
+            "norma": "Decreto 83/2022, de 12 de julio",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              24810,
+              24815
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+            "estado": "cotejada",
+            "id": "d83-2022"
+          }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti",
+          "id": "d83-2022",
+          "legacy": {
+            "norma": "Decreto 83/2022",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              25059,
+              25067
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+            "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
+            "estado": "cotejada",
+            "id": "d83-2022"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corr-d83-2024",
+      "tipo": "correccion",
+      "titulo": "Corrección de errores del Decreto 83/2022",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 30,
+        "fecha": "2024-02-12"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-d83-2022.dsdo",
+          "id": "corr-d83-2024",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 83/2022",
+            "boletin": "DOCM",
+            "numero": 30,
+            "fecha": "2024-02-12",
+            "paginas": [
+              5141,
+              5141
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisada: la corrección de errores del Decreto 83/2022 no altera las competencias, criterios ni saberes incorporados en este catálogo.",
+            "id": "corr-d83-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti",
+          "id": "errata-d83-2024",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 83/2022",
+            "boletin": "DOCM",
+            "numero": 30,
+            "fecha": "2024-02-12",
+            "paginas": [
+              5141,
+              5141
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+            "estado": "revisada-no-afecta-a-tei",
+            "id": "errata-d83-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d19-2024-dsdo",
+      "tipo": "norma",
+      "titulo": "Decreto 19/2024, de 9 de abril",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 74,
+        "fecha": "2024-04-16"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
+      "aliases": [
+        {
+          "catalogo": "clm-d83-2022.dsdo",
+          "id": "d19-2024",
+          "legacy": {
+            "norma": "Decreto 19/2024, de 9 de abril",
+            "boletin": "DOCM",
+            "numero": 74,
+            "fecha": "2024-04-16",
+            "paginas": null,
+            "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
+            "estado": "revisada",
+            "id": "d19-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti",
+          "id": "d19-2024",
+          "legacy": {
+            "norma": "Decreto 19/2024",
+            "boletin": "DOCM",
+            "numero": 74,
+            "fecha": "2024-04-16",
+            "paginas": null,
+            "url": "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf",
+            "estado": "revisada",
+            "id": "d19-2024"
+          }
+        }
+      ],
+      "urlOficialAlternativas": [
+        "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf"
+      ]
+    },
+    {
+      "id": "rd659-2023",
+      "tipo": "norma",
+      "titulo": "Real Decreto 659/2023, de 18 de julio, Anexo VII",
+      "jurisdiccion": "estatal",
+      "publicacion": {
+        "boletin": "BOE",
+        "numero": 174,
+        "fecha": "2023-07-22"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "cotejada",
+      "urlOficial": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-rd659-2023.dasp",
+          "id": "rd659-2023",
+          "legacy": {
+            "norma": "Real Decreto 659/2023, de 18 de julio, Anexo VII",
+            "boletin": "BOE",
+            "numero": 174,
+            "fecha": "2023-07-22",
+            "paginas": [
+              106430,
+              106432
+            ],
+            "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
+            "estado": "cotejada",
+            "id": "rd659-2023"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rd658-2024",
+      "tipo": "norma",
+      "titulo": "Real Decreto 658/2024, de 9 de julio, art. 2.28",
+      "jurisdiccion": "estatal",
+      "publicacion": {
+        "boletin": "BOE",
+        "numero": 166,
+        "fecha": "2024-07-10"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://www.boe.es/eli/es/rd/2024/07/09/658",
+      "aliases": [
+        {
+          "catalogo": "clm-rd659-2023.dasp",
+          "id": "rd658-2024",
+          "legacy": {
+            "norma": "Real Decreto 658/2024, de 9 de julio, art. 2.28",
+            "boletin": "BOE",
+            "numero": 166,
+            "fecha": "2024-07-10",
+            "paginas": [
+              86592,
+              86592
+            ],
+            "url": "https://www.boe.es/eli/es/rd/2024/07/09/658",
+            "estado": "revisada",
+            "id": "rd658-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d80-2024",
+      "tipo": "norma",
+      "titulo": "Decreto 80/2024, de 5 de noviembre",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 218,
+        "fecha": "2024-11-11"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "cotejada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf#page=57",
+      "aliases": [
+        {
+          "catalogo": "clm-rd659-2023.dasp",
+          "id": "d80-2024",
+          "legacy": {
+            "norma": "Decreto 80/2024, de 5 de noviembre",
+            "boletin": "DOCM",
+            "numero": 218,
+            "fecha": "2024-11-11",
+            "paginas": [
+              38074,
+              38074
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf#page=57",
+            "estado": "cotejada",
+            "id": "d80-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jccm-mecatronica",
+      "tipo": "ficha-oficial",
+      "titulo": "Ficha oficial JCCM del ciclo Técnico Superior en Mecatrónica Industrial",
+      "jurisdiccion": "autonomica-clm",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-mecatronica-industrial",
+      "aliases": [
+        {
+          "catalogo": "clm-rd659-2023.dasp",
+          "id": "jccm-mecatronica",
+          "legacy": {
+            "norma": "Ficha oficial JCCM del ciclo Técnico Superior en Mecatrónica Industrial",
+            "boletin": "JCCM",
+            "numero": null,
+            "fecha": null,
+            "paginas": null,
+            "url": "https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-mecatronica-industrial",
+            "estado": "referencia-horaria-no-curricular",
+            "id": "jccm-mecatronica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corr-d80-2025",
+      "tipo": "correccion",
+      "titulo": "Corrección de errores del Decreto 80/2024, de 5 de noviembre",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 31,
+        "fecha": "2025-02-14"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "revisada-modificaciones",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf",
+      "aliases": [
+        {
+          "catalogo": "clm-rd659-2023.dasp",
+          "id": "corr-d80-2025",
+          "legacy": {
+            "norma": "Corrección de errores del Decreto 80/2024, de 5 de noviembre",
+            "boletin": "DOCM",
+            "numero": 31,
+            "fecha": "2025-02-14",
+            "paginas": [
+              6099,
+              6099
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "La corrección publicada en DOCM n.º 31, de 14-02-2025, p. 6099, rectifica una referencia de la disposición adicional segunda en la p. 38043 del Decreto 80/2024. No afecta al Anexo IA-3.18 ni a la asignación de 50 horas del módulo 1665 en la p. 38074.",
+            "id": "corr-d80-2025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rd243-2022",
+      "tipo": "norma",
+      "titulo": "Real Decreto 243/2022",
+      "jurisdiccion": "estatal",
+      "publicacion": {
+        "boletin": "BOE",
+        "numero": 82,
+        "fecha": "2022-04-06"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "no-consultada",
+      "aliases": [
+        {
+          "catalogo": "clm-d83-2022.ti",
+          "id": "rd243-2022",
+          "legacy": {
+            "norma": "Real Decreto 243/2022",
+            "boletin": "BOE",
+            "numero": 82,
+            "fecha": "2022-04-06",
+            "paginas": null,
+            "url": null,
+            "estado": "no-consultada",
+            "id": "rd243-2022"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o187-2022",
+      "tipo": "norma",
+      "titulo": "Orden 187/2022",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "fecha": "2022"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "no-consultada",
+      "aliases": [
+        {
+          "catalogo": "clm-d83-2022.ti",
+          "id": "o187-2022",
+          "legacy": {
+            "norma": "Orden 187/2022",
+            "boletin": "DOCM",
+            "numero": null,
+            "fecha": "2022",
+            "paginas": null,
+            "url": null,
+            "estado": "contexto",
+            "id": "o187-2022"
+          }
+        }
+      ]
+    }
+  ],
+  "bibliografia": []
+}
