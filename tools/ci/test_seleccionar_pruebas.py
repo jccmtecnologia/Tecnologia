@@ -46,8 +46,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A18": "tools/test_func.py",
             "A19": "docs/engineering/nota.md",
             "A20": "unclassified/component.ts",
+            "A21": "src/tei2/consulta.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 21)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 22)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -77,13 +78,13 @@ class SelectorRulesTests(unittest.TestCase):
 
     def test_f2_catalogue_change_does_not_select_f1(self):
         p = self.plan(["src/curriculo/clm-d83-2022/ti.json"])
-        self.assertEqual(set(p["selected_tests"]), {"test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"})
+        self.assertEqual(set(p["selected_tests"]), {"test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado", "test_fuentes_enlaces"})
         self.assertFalse(any(x.startswith("test_neumatica") for x in p["selected_tests"]))
 
     def test_f2_source_validator_selects_f2_contracts(self):
         p = self.plan(["tools/validar_fuentes.py"])
         self.assertEqual(set(p["selected_tests"]), {
-            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
+            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado", "test_fuentes_enlaces"
         })
         self.assertEqual(p["scopes"], ["F2"])
 
@@ -93,6 +94,15 @@ class SelectorRulesTests(unittest.TestCase):
         self.assertEqual(set(p["selected_tests"]), {
             "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
         })
+
+    def test_consulta_json_and_link_helpers_select_shared_contracts(self):
+        for path in ("src/tei2/consulta.json", "src/tei2/alterna/consulta.json", "tools/fuentes_enlaces.py"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
+                self.assertEqual(set(p["selected_tests"]), {"test_fuentes_enlaces", "test_nucleo"})
+                self.assertEqual(p["scopes"], ["compartido"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A21")
 
     def test_lab_json_is_shared_and_includes_f1_and_f2_contracts(self):
         p = self.plan(["src/tei2/neumatica/lab.json"])

@@ -20,6 +20,7 @@
     "test_curriculo",
     "test_catalogos",
     "test_fuentes",
+    "test_fuentes_enlaces",
     "test_guarda_f2",
     "test_profesorado",
     "test_backup",
@@ -144,6 +145,13 @@
       "id": "test_fuentes",
       "path": "tools/test_fuentes.py",
       "scope": "F2 · registro común de fuentes",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_fuentes_enlaces",
+      "path": "tools/test_fuentes_enlaces.py",
+      "scope": "Compartido · fuentes oficiales y fuentes de consulta",
       "required": true,
       "dependencies": []
     },
@@ -456,7 +464,8 @@
         "test_curriculo",
         "test_catalogos",
         "test_fuentes",
-        "test_profesorado"
+        "test_profesorado",
+        "test_fuentes_enlaces"
       ]
     },
     {
@@ -505,6 +514,18 @@
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
       "global": true
+    },
+    {
+      "id": "A21",
+      "description": "Fuentes de consulta por asignatura/laboratorio y funciones comunes de enlaces",
+      "exact": [
+        "tools/fuentes_enlaces.py"
+      ],
+      "pattern_regex": "^src/[^/]+/(?:[^/]+/)?consulta\\.json$",
+      "tests": [
+        "test_fuentes_enlaces",
+        "test_nucleo"
+      ]
     }
   ],
   "prerequisites": [

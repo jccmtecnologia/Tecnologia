@@ -26,21 +26,25 @@ Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md),
 
 | [#22](https://github.com/jccmtecnologia/Tecnologia/pull/22) | F2 · diseño de fuentes oficiales y bibliografía | Fusionada | Diseño documental integrado mediante merge commit `1a2dbd98a913a6f6dfa59b60584c3b0380f68207`; no implementa por sí mismo el registro. |
 | [#23](https://github.com/jccmtecnologia/Tecnologia/pull/23) | F2 · registro común inicial de fuentes | Fusionada | Merge commit `ab9c8a71a23f4eada50c1fdea884310536500835`; añade `test_fuentes` y el adaptador compatible del build. |
-| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · revisión lista | Rama `ci/ci-opt-01-shadow-selector`; HEAD `cecc929`; sincronizada con `main` (`ab9c8a7`); run #292 PASS, 29 tests del selector y suite global 23/23 PASS. |
-| [#25](https://github.com/jccmtecnologia/Tecnologia/pull/25) | Sincronización de `main` en rama CI-OPT-01 | Fusionada en rama de trabajo | Merge commit `26e5f95c921e68f4549cfe99cdbccf4e29c538ae`; no se integró en `main`. |
+| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · Draft | Rama `ci/ci-opt-01-shadow-selector`; sincronizada con `main` tras PR #26 (`04f06ad`); pendiente CI final de 24 pruebas y revisión A21. |
+| [#25](https://github.com/jccmtecnologia/Tecnologia/pull/25) | Sincronización inicial de `main` en rama CI-OPT-01 | Fusionada en rama de trabajo | Merge commit `26e5f95c921e68f4549cfe99cdbccf4e29c538ae`; no se integró en `main`. |
+| [#26](https://github.com/jccmtecnologia/Tecnologia/pull/26) | F2 · ventanas Fuentes oficiales y Fuentes de consulta (PR-A) | Fusionada | Merge commit `04f06add55d520889c475edeb778db552849e4e6`; incorpora `test_fuentes_enlaces` a la suite global. |
+| [#27](https://github.com/jccmtecnologia/Tecnologia/pull/27) | Sincronización de PR #26 en rama CI-OPT-01 | Fusionada en rama de trabajo | Merge commit `d0dfa1a3cf99692bab474e320b468e5376453093`; no se integró en `main`. |
 
 PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`. PR #21 se fusionó en `7741a10eeb80997e0b4f4e141811daedb7ae0941`.
 
 ## 2. Estado de `main` y CI [Observado]
 
-- **HEAD de `main` observado:** `ab9c8a71a23f4eada50c1fdea884310536500835` (fusión de PR #23; incluye PR #22 de diseño y PR #23 de implementación F2).
+- **HEAD de `main` observado:** `04f06add55d520889c475edeb778db552849e4e6` (merge de PR #26; incluye el registro F2 y las ventanas comunes de fuentes).
 - **CI de `main` tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
 - **CI del HEAD final de PR #20:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), #220, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED (rama de PR).
 - **CI previo de PR #21:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), #219, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED. Corresponde al HEAD anterior a la sincronización con PR #20 y a esta actualización; no sustituye al CI del nuevo HEAD.
 - **CI de `main` tras PR #21:** run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; la suite global terminó correctamente.
 - **Ejecución posterior de `main`:** run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231, `build CANCELLED`; no cuenta como validación superada.
-- **CI final de PR #24:** run [47678720033](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47678720033), #292, HEAD `cecc929851e598b923fac994aad2a59702388cd0`, base `ab9c8a71a23f4eada50c1fdea884310536500835`: `build SUCCESS`; 29 pruebas específicas PASS (0,095 s); selección sombra `GLOBAL` con 23 pruebas; suite global real `PASS` (23/23, ninguna fallida); comparación 23/23 `SELECCIONADA_Y_EJECUTADA`; `test_equiv` `OMITIDA_CONDICIONAL` (no pertenece a CI). Artefacto `ci-opt-01-shadow-47678720033` descargado y revisado. Duración observada de la suite global: ≈27 min 26 s. `deploy` SKIPPED por tratarse de una PR.
-- `tools/test_all.sh` ejecuta build, generación de claves, 19 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
+- **CI histórico de PR #24:** run [47684015484](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47684015484), #294, HEAD `1ecccea9828b31909f864cbb9207e40ceebef22b`, base `ab9c8a7`: 29 pruebas selector PASS; suite y comparación 23/23 PASS; artefacto descargado y revisado. Es anterior a PR #26 y no valida la suite vigente.
+- **CI de `main` tras PR #26:** run [47705988145](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47705988145), #296, HEAD `04f06add55d520889c475edeb778db552849e4e6`: `build SUCCESS`, suite global vigente correcta y `deploy SUCCESS`.
+- **CI de la rama CI-OPT-01 sincronizada:** pendiente de la actualización del mapa A21 y los 24 tests obligatorios.
+- `tools/test_all.sh` ejecuta build, generación de claves, 20 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
 
 ## 3. Dependencias funcionales entre líneas [Observado]
 
@@ -87,7 +91,7 @@ PR #16 se cerró sin fusionar y su rama histórica se conserva. El contenido doc
 
 ## 6. Próximos pasos [Propuesta]
 
-1. PR #24 lista para revisión técnica; no fusionar hasta la aceptación explícita. El CI final #292 valida el HEAD sincronizado y la suite vigente de 23 pruebas.
+1. PR #24 lista para revisión técnica; no fusionar hasta la aceptación explícita. La validación final de 24 pruebas y la regla A21 queda pendiente tras sincronizar PR #26.
 2. Mantener PR #22 independiente, sin mezclar sus cambios con CI-OPT-01.
 3. Observar el selector en modo sombra durante un periodo acordado (referencia inicial: 15–20 ejecuciones) y registrar discrepancias antes de proponer la fase 2.
 4. No activar ejecución selectiva efectiva ni paralelización sin una decisión y autorización específicas.
