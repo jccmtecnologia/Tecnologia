@@ -116,7 +116,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 |---|---|---|---|
 | A1 | `.github/workflows/**`, `tools/test_all.sh`, `build.py`, `src/platform.json`, `src/core/**` (incluidos `sw.template.js`, `LEEME.txt`, `css`, `fonts`, `icons`, `vendor`), `tools/pau_data.js`, `tools/search_index.js`, `tools/stats.js` | **Global** (`test_all.sh`) | N4 |
 | A2 | `src/tei2/asignatura.json` | **Global** (lista de laboratorios, configuración PAU, convocatorias; lo leen F1 y F2) | N4 |
-| A3 | `src/tei2/pau/**`, `src/tei2/pau_claves.json`, `tools/validar_pau.py`, `tools/congelar_pau.py`, `tools/gen_claves_pau.py`, `tools/pau_conv_check.js`, `tools/fixtures/**` | `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_backup`, `test_nucleo` | N2+N3 |
+| A3 | `src/tei2/pau/**`, `src/tei2/pau_claves.json`, `tools/validar_pau.py`, `tools/congelar_pau.py`, `tools/gen_claves_pau.py`, `tools/pau_conv_check.js`, `tools/fixtures/**` | `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_backup`, `test_nucleo`, `test_pau_store.mjs`, `test_pau_v2.mjs`, `test_pau_v2_validator.py` | N2+N3 |
 | A4 | `src/tei2/maquinas-termicas/**` | `test_func` + contratos de banco (C) | N1+N3 |
 | A5 | `src/tei2/neumatica/**` | `test_neumatica` + C | N1+N3 |
 | A6 | `src/tei2/automaticos/**` | `test_automaticos` + C | N1+N3 |
@@ -131,7 +131,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 | A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py` | `test_curriculo`, `test_profesorado` | N1+N2 |
 | A16 | `src/f2/**` | `test_profesorado` | N1 |
 | A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
-| A18 | `tools/test_<x>.py` (una prueba) | Esa prueba | N1 |
+| A18 | `tools/test_<x>.py` o `tools/test_<x>.mjs` (una prueba) | Esa prueba; comprobar también sus dependencias declaradas | N1 |
 | A19 | `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` | Ninguna prueba de ejecución: validación documental (CI_POLICY §7.4). Resultado: `NO APLICA`, no PASS. | — |
 | A20 | Cualquier otra ruta | **Global** (regla de seguridad) | N4 |
 
