@@ -1506,12 +1506,7 @@
     }
   ],
   "pendientes": [],
-  "pendientesFuentes": [
-    {
-      "fuente": "corr-d82-2024",
-      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores sobre el anexo curricular de Tecnología y Digitalización."
-    }
-  ],
+  "pendientesFuentes": [],
   "pendientesDocentes": [
     "Conformidad docente final del catálogo."
   ]

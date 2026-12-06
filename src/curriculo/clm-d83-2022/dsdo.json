@@ -1444,12 +1444,7 @@
     }
   ],
   "pendientes": [],
-  "pendientesFuentes": [
-    {
-      "fuente": "corr-d83-2024",
-      "motivo": "Pendiente de cerrar el cotejo de impacto de la corrección de errores sobre las páginas del anexo curricular de Desarrollo Digital."
-    }
-  ],
+  "pendientesFuentes": [],
   "pendientesDocentes": [
     "Conformidad docente final del catálogo."
   ]
