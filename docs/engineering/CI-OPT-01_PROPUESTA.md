@@ -1,6 +1,6 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
-**Estado:** **Fase 1 implementada en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24), actualmente Draft y pendiente de CI/revisión.** La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
+**Estado:** **Fase 1 implementada y validada por CI en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) (Draft; revisión final pendiente).** La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
 **Referencia observada:** `main` en `7741a10eeb80997e0b4f4e141811daedb7ae0941` (6-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
@@ -46,7 +46,8 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 - Prueba propia `tools/ci/test_seleccionar_pruebas.py`: **27 casos** sobre las 20 reglas A1–A20, rutas F1/F2/compartidas, dependencias PAU y enlaces simbólicos, rutas mixtas/desconocidas, renombres, referencias ausentes/inválidas/no ancestrales/sin ancestro común, cobertura de las pruebas de `test_all.sh` y comparación real. Verifica los 22 tests obligatorios y sus archivos; `test_equiv` queda explícitamente como condicional fuera de CI.
 - `pages.yml` añade el paso de pruebas del selector, calcula e informa el plan y captura el log xtrace de la suite global para comparar los comandos realmente ejecutados. El informe JSON se conserva como artefacto y el resumen se publica en `GITHUB_STEP_SUMMARY`.
 - **La suite global sigue ejecutándose completa en todas las ramas y en `main`.** `tools/test_all.sh`, las pruebas existentes, los triggers, los filtros de rutas y la política de publicación no se han modificado. `sh -x` añade trazabilidad de comandos, sin cambiar el conjunto de pruebas.
-- La fase 1 se considera técnicamente implementada en esta rama, pero su aceptación queda pendiente de CI real y revisión del diff en la PR. El paso a fase 2 requerirá observar un periodo acordado (p. ej. 15–20 runs) y demostrar que todo fallo detectado por la suite global está dentro del conjunto propuesto; cualquier excepción corrige el mapa antes de avanzar.
+- **Evidencia CI de fase 1:** run [#47656683750](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47656683750), sobre HEAD `6c0f1c5fe8277f9fe0890e3175bbfd50f0b50764` y base `7741a10eeb80997e0b4f4e141811daedb7ae0941`: 27 pruebas específicas del selector `PASS`; selección sombra `GLOBAL` con 22 pruebas; suite global real `PASS` (22 ejecutadas, 22 seleccionadas y ejecutadas, 0 fallidas); `test_equiv` figura como `OMITIDA_CONDICIONAL`, nunca PASS. Duración observada de la suite global: ≈38 min 05 s; job `build`: ≈38 min 34 s. El artefacto JSON del run quedó publicado. `deploy` se omitió por tratarse de una PR.
+- La fase 1 queda validada técnicamente por este run; la revisión final del diff en la PR sigue pendiente. El paso a fase 2 requerirá observar un periodo acordado (p. ej. 15–20 runs) y demostrar que todo fallo detectado por la suite global está dentro del conjunto propuesto; cualquier excepción corrige el mapa antes de avanzar.
 
 ### Fase 2 · Ejecución selectiva en ramas de trabajo
 
