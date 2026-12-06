@@ -85,6 +85,14 @@ class SelectorRulesTests(unittest.TestCase):
         self.assertEqual(set(p["selected_tests"]), {
             "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
         })
+        self.assertEqual(p["scopes"], ["F2"])
+
+    def test_f2_source_validator_is_classified_as_f2(self):
+        p = self.plan(["tools/validar_fuentes.py"])
+        self.assertEqual(p["scopes"], ["F2"])
+        self.assertEqual(set(p["selected_tests"]), {
+            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
+        })
 
     def test_lab_json_is_shared_and_includes_f1_and_f2_contracts(self):
         p = self.plan(["src/tei2/neumatica/lab.json"])
