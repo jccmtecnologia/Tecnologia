@@ -264,6 +264,7 @@ def build_profesorado(subj, sdir):
     if not os.path.exists(cp): return None
     from validar_curriculo import validate as validar_catalogo
     from validar_correspondencias import validate as validar_corr, load_labs
+    from validar_fuentes import load_registry, validate as validar_fuentes, legacy_sources
     corr_b = open(cp, 'rb').read(); corr = json.loads(corr_b)
     ids = {'.'.join(c['elemento'].split('.')[:2]) for c in corr['correspondencias']}   # clm-d83-2022.ti.2.cr.4.2 → clm-d83-2022.ti
     if len(ids) != 1: sys.exit('F2.3: las correspondencias no apuntan a un único catálogo')
@@ -273,6 +274,10 @@ def build_profesorado(subj, sdir):
     cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
     if cat.get('id') != cat_id: sys.exit(f'F2.3: {kp} no es el catálogo {cat_id}')
     errs, _ = validar_catalogo(cat)
+    registro = load_registry(ROOT)
+    errs += validar_fuentes(registro)
+    if errs: sys.exit('F2.3: datos curriculares/fuentes no válidos:\n  ' + '\n  '.join(errs))
+    cat['fuentes'] = legacy_sources(registro, cat_id, cat['fuentes'])
     labs = load_labs(subj, sdir)
     errs += validar_corr(corr, cat, subj, labs)
     if errs: sys.exit('F2.3: datos curriculares no válidos:\n  ' + '\n  '.join(errs))
