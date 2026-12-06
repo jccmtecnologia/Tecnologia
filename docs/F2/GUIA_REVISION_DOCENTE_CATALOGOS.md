@@ -71,7 +71,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 
 **Punto específico de revisión:** confirmar el alcance de la materia optativa en 1.º de Bachillerato y que la incorporación de los elementos curriculares se limita al texto normativo correspondiente. El Decreto 19/2024 debe interpretarse en su ámbito de ordenación de materias; no atribuirle modificaciones de competencias, criterios o saberes si no aparecen en la norma.
 
-**Situación normativa:** el main de referencia mantiene pendiente cerrar el impacto de la corrección de errores del Decreto 83/2022 sobre las páginas del anexo. PR #19 documenta el cotejo y tiene CI satisfactorio, pero sigue sin fusionar.
+**Situación normativa:** el impacto de las correcciones de errores del Decreto 82/2022 y del Decreto 83/2022 quedó revisado y documentado en PR #19, fusionada en `main` mediante el commit `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. La revisión no modifica el contenido curricular ni sustituye la conformidad docente.
 
 ### 4.3 PROR — Proyectos de Robótica, 4.º ESO
 
@@ -84,7 +84,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 
 **Punto específico de revisión:** confirmar que el catálogo corresponde a Proyectos de Robótica como materia optativa de 4.º ESO y que no se han mezclado elementos de Tecnología y Digitalización ni de Tecnología. Revisar la integridad de sus cinco competencias y la jerarquía de sus doce criterios.
 
-**Situación normativa:** el main de referencia mantiene pendiente cerrar el impacto de la corrección de errores del Decreto 82/2022. PR #19 documenta el cotejo y tiene CI satisfactorio, pero sigue sin fusionar.
+**Situación normativa:** el impacto de las correcciones de errores del Decreto 82/2022 quedó revisado y documentado en PR #19, fusionada en `main` mediante el commit `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. La revisión no modifica el contenido curricular ni sustituye la conformidad docente.
 
 ### 4.4 TECD — Tecnología y Digitalización
 
@@ -97,7 +97,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 
 **Punto específico de revisión:** el catálogo es el currículo de la materia para la etapa, no un currículo independiente inventado para 1.º ESO. La oferta indicada por la normativa corresponde a 1.º y 3.º ESO; no se deben crear dos catálogos ni separar criterios por curso si la norma no lo hace.
 
-**Situación normativa:** el main de referencia mantiene pendiente cerrar el impacto de la corrección de errores del Decreto 82/2022. PR #19 documenta el cotejo y tiene CI satisfactorio, pero sigue sin fusionar.
+**Situación normativa:** el impacto de las correcciones de errores del Decreto 82/2022 quedó revisado y documentado en PR #19, fusionada en `main` mediante el commit `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. La revisión no modifica el contenido curricular ni sustituye la conformidad docente.
 
 ### 4.5 DASP — Digitalización aplicada a los sectores productivos (GS)
 
