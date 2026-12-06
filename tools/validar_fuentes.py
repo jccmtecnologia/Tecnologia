@@ -98,7 +98,7 @@ def validate(registry, catalogs=None):
                 errors.append("Alias duplicado: " + "/".join(key))
             aliases[key] = alias
             legacy = alias.get("legacy")
-            if not isinstance(legacy, dict) or legacy.get("id") not in (None, alias["id"]):
+            if not isinstance(legacy, dict) or legacy.get("id") != alias["id"]:
                 errors.append("El alias debe conservar el objeto legacy: " + "/".join(key))
                 continue
             legacy_url = legacy.get("url")
