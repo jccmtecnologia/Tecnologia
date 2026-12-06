@@ -11,7 +11,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 - **Orden de `test_all.sh`:**
   1. `python3 build.py` → `dist/` y `out/`. El build ya valida y se detiene ante errores de `validar_pau.py` (configuración, convocatorias, congelación de 2025-26), `validar_curriculo.py` y `validar_correspondencias.py`.
   2. `python3 tools/gen_claves_pau.py` → comprueba las claves de 174 problemas con las soluciones publicadas y **reescribe `src/tei2/pau_claves.json`** (archivo versionado).
-  3. 19 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`, `test_fuentes`.
+  3. 20 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`, `test_fuentes`, `test_fuentes_enlaces` (esta última añadida por la rama `feat/fuentes-enlaces-nucleo`, PR-A; `test_catalogos`, `test_fuentes` y `test_fuentes_enlaces` son obligatorias: si falta su archivo, `test_all.sh` falla).
   4. `test_backup`.
   5. `test_equiv` solo si existe `/home/claude/work/glass/pwa9` (copia de referencia local): **nunca se ejecuta en CI**.
   6. Sale con error si falla alguna (`FALLAN: …`); si no, `TODAS LAS PRUEBAS OK`.
@@ -71,6 +71,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 | `test_pau_v1` | Regresión PAU 2025-26 (PR-01) | N3 | Configuración, estructura, pools, 500 códigos, corrección automática del **banco completo**, impresión, guardados, manifiesto de los 11 bancos; autoprueba de inyección de fallos. | D O B Nd | **8797** | 27 | 24 |
 | `test_makeexam` | `PAU_CONV.makeExam` (PR-04/05b) | N2/N3 | Pureza, RNG inyectable, sorteos de referencia, adaptador `window.__pau`, `PAU_CONVS` en la página. | D O B Nd T | 8799 | 9 | 89 |
 | `test_backup` | Copia del progreso (PR-02, D-18) | N2/N3 | El ejercicio extra en curso (`.xcur`) no se mezcla al restaurar; el arreglo está en todas las páginas y paquetes SCORM. | D O B | 8801 | 11 | 47 |
+| `test_fuentes_enlaces` | Ventanas «Fuentes oficiales» y «Fuentes de consulta» (PR-A, transversal) | N1/N2/N3 | Filas oficiales desde el registro común sin afirmar vigencia; validación de `consulta.json` (11 negativas); presencia y unicidad en las 50 páginas, archivos únicos y SCORM; conjunto oficial idéntico en todas; builds en copia con referencias de prueba (sin mezcla, escapado) y builds que deben fallar; navegador: modal, foco, Esc, fondo, teclado, independencia, sin escrituras en el almacenamiento (con control negativo), axe-core en estilo oscuro y claros, móvil y archivo único sin conexión. | D O B T R | **8831 + 8832** | — | 66 |
 
 \* Intervalo entre el inicio del paso y el primer marcador. La ejecución local de la sección 5 lo confirma (build + claves en 1–2 s).
 
@@ -134,12 +135,13 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 | A12 | `src/tei2/informaticos/**`, `proyectos/**`, `sostenible/**`, `tools/gen_banco_informaticos.py`, `gen_banco_proyectos.py`, `gen_banco_sostenible.py`, `tools/banco_comun.py` | `test_ligeros` + C | N1+N3 |
 | A13 | `src/tei2/<lab>/lab.json` (cualquiera) | Lo de su laboratorio + C + `test_curriculo` + `test_profesorado` (F2 lee los `lab.json`) | N1+N3 |
 | A14 | `tools/gen_banco_<lab>.py` de A–G de F1 (máquinas, neumática, automáticos, materiales, alterna, digital, secuencial, estructuras) | La prueba de ese laboratorio + C (solo cambia el resultado si se regenera el banco) | N1+N3 |
-| A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py`, `tools/validar_fuentes.py` | `test_curriculo`, `test_catalogos`, `test_fuentes`, `test_profesorado` | N1+N2+N3 |
+| A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py`, `tools/validar_fuentes.py` | `test_curriculo`, `test_catalogos`, `test_fuentes`, `test_profesorado`, `test_fuentes_enlaces` (el registro común alimenta la ventana de fuentes oficiales de todas las páginas) | N1+N2+N3 |
 | A16 | `src/f2/**` | `test_profesorado` | N1 |
 | A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
 | A18 | `tools/test_<x>.py` o `tools/test_<x>.mjs` (una prueba) | Esa prueba; comprobar también sus dependencias declaradas | N1 |
 | A19 | `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` | Ninguna prueba de ejecución: validación documental (CI_POLICY §7.4). Resultado: `NO APLICA`, no PASS. | — |
 | A20 | Cualquier otra ruta | **Global** (regla de seguridad) | N4 |
+| A21 | `src/<asignatura>/consulta.json`, `src/<asignatura>/<lab>/consulta.json`, `tools/fuentes_enlaces.py` | `test_fuentes_enlaces`, `test_nucleo` (accesibilidad de portales y laboratorios) | N1+N3 |
 
 **C · contratos de banco** = `test_pau_v1`, `test_convocatorias`, `test_validar_pau`, `test_nucleo` (portal, buscador, simulacro y accesibilidad de todos los laboratorios).
 
