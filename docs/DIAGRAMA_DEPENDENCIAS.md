@@ -22,6 +22,7 @@ Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md),
 | [#19](https://github.com/jccmtecnologia/Tecnologia/pull/19) | F2.1 correcciones curriculares | Fusionada | Cierra el cotejo de impacto de correcciones en DESD, DSDO, PROR y TECD; no acredita conformidad docente. |
 | [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI | Abierta · Draft | Rama antigua, 5 commits por delante y 105 por detrás de `main`; requiere saneamiento y reconciliación, no fusión directa. |
 | [#20](https://github.com/jccmtecnologia/Tecnologia/pull/20) | F2.1 guía docente | Abierta · Draft | Rama actualizada sobre PR #19; diff efectivo frente a `main` contiene la guía. CI del HEAD actualizado en curso. |
+| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Abierta · Draft | Sustituye el contenido útil de PR #16 desde el `main` actual; CI pendiente sobre el HEAD de la rama. |
 
 PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 incorpora un commit de actualización de referencias y un commit de integración de la nueva base; su diff funcional frente al `main` actual es un único archivo documental.
 
@@ -77,7 +78,7 @@ Se cerró como supersedida después de comparar sus cinco documentos con las ver
 - La rama `docs/ci-policy-educapp` parte de `aae5b6a`, tiene cinco commits propios y está 105 commits por detrás del `main` de referencia.
 - Sus aportaciones aprovechables son la política CI (secciones 1–6 alineadas con los criterios aprobados), el inventario de pruebas, la propuesta CI-OPT-01 y el diagrama.
 - La documentación original contiene hechos desactualizados: `main`/PR de referencia, estado de PR #10/#11, lista de pruebas, duración y mapa de dependencias.
-- El saneamiento se está realizando en una rama nueva basada en el `main` actual, sin fusionar PR #16 ni reescribir su historia. La matriz y CI-OPT-01 siguen marcadas como propuestas no implementadas.
+- El saneamiento se realiza en la rama nueva `docs/ci-docs-reconciled` y PR #21, basada en el `main` actual, sin fusionar PR #16 ni reescribir su historia. La matriz y CI-OPT-01 siguen marcadas como propuestas no implementadas.
 
 ## 6. Próximos pasos [Propuesta]
 
