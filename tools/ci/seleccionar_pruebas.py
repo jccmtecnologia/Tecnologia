@@ -26,6 +26,9 @@ def changed_paths(repo, base=None, base_ref="origin/main", head="HEAD"):
         b = resolve(repo, base)
         if not b:
             return None, {"status":"INDETERMINADO","reason":f"Referencia base inexistente o inválida: {base}"}
+        mb = git(repo, "merge-base", b, h)
+        if mb.returncode or mb.stdout.strip() != b:
+            return None, {"status":"INDETERMINADO","reason":f"La referencia base {base} no es ancestro verificable de {head}"}
         label = base
     else:
         b = resolve(repo, base_ref)
