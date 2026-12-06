@@ -1,6 +1,6 @@
 # Inventario de pruebas y matriz de activación
 
-**Referencia observada:** `main` en `600ad161473aea2bfdbe7e2a0bd6b6694122d195` (6-12-2026, 08:29 UTC)  
+**Referencia observada:** `main` en `35c4810aeef870081e4bcd1ba39658302ab94fcc` (6-12-2026, 11:11 UTC)  
 **Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados** (lectura del código y registros de CI); la sección 4 es una **propuesta** de activación que todavía no aplica ningún workflow.
 
 Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva: [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md).
@@ -21,7 +21,12 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 
 ## 2. Inventario [Observado]
 
-**Ejecución completa reciente (observada):** run [47580864848](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47580864848), workflow run #205, HEAD `75c051112622de7b42b35fea674f9021d2354047` (rama documental de PR #20). El paso «Generar y probar» se ejecutó de 23:10:09 a 23:39:37 UTC (**29 min 27 s**); el trabajo build terminó correctamente y el deploy se omitió. El log termina en «TODAS LAS PRUEBAS OK». Se observaron las 18 pruebas Python del bucle, `test_backup`, `test_pau_store.mjs`, `test_pau_v2.mjs` y `test_pau_v2_validator.py`. `test_equiv` no se ejecutó en CI: depende de una copia local en `/home/claude/work/glass/pwa9` y no forma parte de la suite acreditada por ese run. Esta ejecución no valida el commit actual de `main` tras PR #19; el run de `main` #206 sobre `600ad16` estaba en curso al preparar esta actualización.
+**Ejecuciones completas recientes (observadas):**
+- **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
+- **PR #21, HEAD previo a sincronización:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), workflow run #219, commit `20595ada81bacc0e6728232e298c1b60fbc7b67e`. `build` SUCCESS y «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED. No valida el HEAD sincronizado y actualizado actual de PR #21.
+- **main tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
+  
+En los logs de #219 y #220 se observan las 18 pruebas Python de `tools/test_all.sh`, `test_backup` y las tres pruebas PAU v2 adicionales (`test_pau_store.mjs`, `test_pau_v2.mjs`, `test_pau_v2_validator.py`). `test_equiv` no se ejecuta en CI: depende de una copia local en `/home/claude/work/glass/pwa9`; su omisión no equivale a PASS.
 
 Duración y comprobaciones: los tiempos de CI se toman del paso «Generar y probar» de cada run; son aproximados porque la salida de cada prueba llega al registro al terminar. Referencias observadas:
 
