@@ -11,7 +11,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 - **Orden de `test_all.sh`:**
   1. `python3 build.py` → `dist/` y `out/`. El build ya valida y se detiene ante errores de `validar_pau.py` (configuración, convocatorias, congelación de 2025-26), `validar_curriculo.py` y `validar_correspondencias.py`.
   2. `python3 tools/gen_claves_pau.py` → comprueba las claves de 174 problemas con las soluciones publicadas y **reescribe `src/tei2/pau_claves.json`** (archivo versionado).
-  3. 18 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`.
+  3. 19 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`, `test_fuentes`.
   4. `test_backup`.
   5. `test_equiv` solo si existe `/home/claude/work/glass/pwa9` (copia de referencia local): **nunca se ejecuta en CI**.
   6. Sale con error si falla alguna (`FALLAN: …`); si no, `TODAS LAS PRUEBAS OK`.
@@ -80,6 +80,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 |---|---|---|---|---|---|---|---|
 | `test_curriculo` | Catálogo TIN2 F2.1 y correspondencias F2.2 | N1/N2 | Reglas específicas del catálogo TEI II y las correspondencias propuestas: recuentos, cotejo, criterio 3.1 sin correspondencia y coherencia de los validadores. | — | — | — | — |
 | `test_catalogos` | Cinco catálogos nuevos F2.1 (DESD, DSDO, PROR, TECD, DASP) | N1/N2 | Estructura, recuentos, IDs, fuentes, jerarquía, literalidad, estados y siete casos negativos; distingue 30 h estatales / 50 h autonómicas en DASP y conserva la anomalía de código de DESD. | — | — | — | 5 catálogos / 7 negativas |
+| `test_fuentes` | Registro común F2 de fuentes | N1/N2/N3 | Valida 13 fuentes normalizadas, 22 aliases de los seis catálogos, estados separados, URLs HTTPS, equivalencia exacta y proyección legacy sin alterar el contrato `f2.curriculo.v1`. | — | — | — | 12 grupos |
 | `test_guarda_f2` | Guarda F2/F1 | N3 | Clasificación pura y repositorios git temporales: F1, F2, mixtos, sin referencia de main, sin ancestro común, modo estricto. | T + git | — | 0 | 31 |
 | `test_profesorado` | Página del profesorado F2.3 | N1/N2/N3 | Guarda F2/F1 sobre la rama, build sin `src/tei2/f2` (copia), CSP, sin almacenamiento (trampas), filtros, CSV, impresión, axe-core, móvil, service worker. | D B G T R | 8811 | 11 | 79 |
 
@@ -133,7 +134,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 | A12 | `src/tei2/informaticos/**`, `proyectos/**`, `sostenible/**`, `tools/gen_banco_informaticos.py`, `gen_banco_proyectos.py`, `gen_banco_sostenible.py`, `tools/banco_comun.py` | `test_ligeros` + C | N1+N3 |
 | A13 | `src/tei2/<lab>/lab.json` (cualquiera) | Lo de su laboratorio + C + `test_curriculo` + `test_profesorado` (F2 lee los `lab.json`) | N1+N3 |
 | A14 | `tools/gen_banco_<lab>.py` de A–G de F1 (máquinas, neumática, automáticos, materiales, alterna, digital, secuencial, estructuras) | La prueba de ese laboratorio + C (solo cambia el resultado si se regenera el banco) | N1+N3 |
-| A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py` | `test_curriculo`, `test_profesorado` | N1+N2 |
+| A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py`, `tools/validar_fuentes.py` | `test_curriculo`, `test_catalogos`, `test_fuentes`, `test_profesorado` | N1+N2+N3 |
 | A16 | `src/f2/**` | `test_profesorado` | N1 |
 | A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
 | A18 | `tools/test_<x>.py` o `tools/test_<x>.mjs` (una prueba) | Esa prueba; comprobar también sus dependencias declaradas | N1 |
