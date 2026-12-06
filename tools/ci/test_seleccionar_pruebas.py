@@ -77,8 +77,14 @@ class SelectorRulesTests(unittest.TestCase):
 
     def test_f2_catalogue_change_does_not_select_f1(self):
         p = self.plan(["src/curriculo/clm-d83-2022/ti.json"])
-        self.assertEqual(set(p["selected_tests"]), {"test_curriculo", "test_profesorado"})
+        self.assertEqual(set(p["selected_tests"]), {"test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"})
         self.assertFalse(any(x.startswith("test_neumatica") for x in p["selected_tests"]))
+
+    def test_f2_source_validator_selects_f2_contracts(self):
+        p = self.plan(["tools/validar_fuentes.py"])
+        self.assertEqual(set(p["selected_tests"]), {
+            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
+        })
 
     def test_lab_json_is_shared_and_includes_f1_and_f2_contracts(self):
         p = self.plan(["src/tei2/neumatica/lab.json"])
