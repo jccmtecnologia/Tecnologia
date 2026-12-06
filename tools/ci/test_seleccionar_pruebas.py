@@ -9,7 +9,7 @@ from pathlib import Path
 
 from seleccionar_pruebas import (
     DEFAULT_MAP, build_plan, changed_paths, check_suite_coverage, compare_plan,
-    load_map, parse_actual_log,
+    load_map, match_rule, parse_actual_log,
 )
 
 DATA = load_map(DEFAULT_MAP)
@@ -23,6 +23,45 @@ class SelectorRulesTests(unittest.TestCase):
         repo_root = DEFAULT_MAP.parents[2]
         ok, missing, stale, missing_files = check_suite_coverage(repo_root / "tools" / "test_all.sh", DATA)
         self.assertTrue(ok, f"no mapeadas={missing}; obsoletas={stale}; archivos ausentes={missing_files}")
+
+    def test_every_matrix_rule_has_a_route_fixture(self):
+        fixtures = {
+            "A1": ".github/workflows/pages.yml",
+            "A2": "src/tei2/asignatura.json",
+            "A3": "src/tei2/pau/config.json",
+            "A4": "src/tei2/maquinas-termicas/index.html",
+            "A5": "src/tei2/neumatica/index.html",
+            "A6": "src/tei2/automaticos/index.html",
+            "A7": "src/tei2/materiales/index.html",
+            "A8": "src/tei2/alterna/index.html",
+            "A9": "src/tei2/digital-combinacional/logic.js",
+            "A10": "src/tei2/digital-secuencial/index.html",
+            "A11": "src/tei2/estructuras/index.html",
+            "A12": "src/tei2/informaticos/index.html",
+            "A13": "src/tei2/neumatica/lab.json",
+            "A14": "tools/gen_banco_maquinas_termicas.py",
+            "A15": "src/curriculo/plan.json",
+            "A16": "src/f2/profesorado.js",
+            "A17": "tools/guarda_f2.py",
+            "A18": "tools/test_func.py",
+            "A19": "docs/engineering/nota.md",
+            "A20": "unclassified/component.ts",
+        }
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 21)})
+        for expected, path in fixtures.items():
+            with self.subTest(rule=expected):
+                rule, tests, unknown = match_rule(path, DATA)
+                self.assertEqual(rule["id"], expected)
+                if expected == "A20":
+                    self.assertTrue(unknown)
+                else:
+                    self.assertFalse(unknown)
+                    self.assertTrue(tests or rule.get("global") or rule.get("no_tests"))
+
+    def test_assignment_config_is_global(self):
+        p = self.plan(["src/tei2/asignatura.json"])
+        self.assertEqual(p["status"], "GLOBAL")
+        self.assertEqual(p["selected_tests"], DATA["global_test_set"])
 
     def test_documentation_only_selects_no_executable_test(self):
         p = self.plan(["docs/engineering/NOTA.md", "README.md"])
