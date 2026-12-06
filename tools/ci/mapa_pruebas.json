@@ -139,7 +139,7 @@
       "required": true,
       "dependencies": []
     },
-     {
+    {
       "id": "test_guarda_f2",
       "path": "tools/test_guarda_f2.py",
       "scope": "Transversal » contrato F2/F1",
@@ -160,7 +160,7 @@
       "required": true,
       "dependencies": []
     },
-     {
+    {
       "id": "test_pau_store",
       "path": "tools/test_pau_store.mjs",
       "scope": "F1 · almacén PAU",
@@ -346,7 +346,7 @@
         "test_neumatica"
       ]
     },
-     {
+    {
       "id": "A6",
       "description": "Sistemas automáticos",
       "patterns": [
@@ -376,7 +376,7 @@
         "test_alterna"
       ]
     },
-     {
+    {
       "id": "A9",
       "description": "Digital combinacional y enlaces simbólicos",
       "patterns": [
@@ -388,7 +388,7 @@
         "test_ligeros"
       ]
     },
-     {
+    {
       "id": "A10",
       "description": "Digital secuencial",
       "patterns": [
@@ -398,7 +398,7 @@
         "test_secuencial"
       ]
     },
-     {
+    {
       "id": "A11",
       "description": "Estructuras",
       "patterns": [
@@ -429,7 +429,8 @@
     {
       "id": "A14",
       "description": "Generadores de bancos de laboratorios F1",
-      "dynamic": "generator_tests"
+      "dynamic": "generator_tests",
+      "pattern_regex": "^tools/gen_banco_[A-Za-z0-9_]+\\.py$"
     },
     {
       "id": "A15",
@@ -447,7 +448,7 @@
         "test_profesorado"
       ]
     },
-     {
+    {
       "id": "A16",
       "description": "Página F2 del profesorado",
       "patterns": [
@@ -457,7 +458,7 @@
         "test_profesorado"
       ]
     },
-     {
+    {
       "id": "A17",
       "description": "Guarda F2/F1",
       "exact": [
@@ -475,7 +476,7 @@
       "pattern_regex": "^tools/(test_[A-Za-z0-9_]+)\\.(py|mjs)$",
       "dynamic": "test_file"
     },
-     {
+    {
       "id": "A19",
       "description": "Documentación sin código ejecutable",
       "patterns": [
