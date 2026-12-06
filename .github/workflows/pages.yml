@@ -1,5 +1,6 @@
 name: Pruebas y publicación en GitHub Pages
 # En cada push se genera la plataforma con build.py y se pasan todas las pruebas (tools/test_all.sh).
+# El selector CI-OPT-01 solo informa; nunca decide qué ejecuta esta suite.
 # Solo en main, y solo si las pruebas pasan, se publica dist/ en GitHub Pages.
 on:
   push:
@@ -28,10 +29,79 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           pip install playwright sympy numpy
           npm install --no-save axe-core@4
-      - name: Generar y probar
+      - name: Pruebas específicas del selector CI-OPT-01
+        id: selector_tests
+        continue-on-error: true
+        run: python3 tools/ci/test_seleccionar_pruebas.py
+      - name: Calcular selección propuesta (modo sombra)
+        id: shadow_plan
+        continue-on-error: true
+        env:
+          CI_EVENT_NAME: ${{ github.event_name }}
+          CI_REF: ${{ github.ref }}
+          CI_BEFORE: ${{ github.event.before || '' }}
+        run: |
+          PLAN="$RUNNER_TEMP/ci-opt-01-shadow.json"
+          if [ "$CI_EVENT_NAME" = "push" ] && [ "$CI_REF" = "refs/heads/main" ]; then
+            python3 tools/ci/seleccionar_pruebas.py --base "$CI_BEFORE" --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python3 tools/ci/seleccionar_pruebas.py --base-ref origin/main --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Generar y probar (suite global completa, sin selección)
+        id: full_suite
         env:
           F2_GUARDA_ESTRICTA: "1"
-        run: sh tools/test_all.sh
+        run: |
+          LOG="$RUNNER_TEMP/ci-opt-01-test-all.log"
+          set +e
+          sh -x tools/test_all.sh > "$LOG" 2>&1
+          RESULT=$?
+          cat "$LOG"
+          echo "exit_code=$RESULT" >> "$GITHUB_OUTPUT"
+          exit "$RESULT"
+      - name: Comparar selección propuesta con ejecución real
+        if: always()
+        env:
+          PLAN: ${{ runner.temp }}/ci-opt-01-shadow.json
+          LOG: ${{ runner.temp }}/ci-opt-01-test-all.log
+          SUITE_EXIT_CODE: ${{ steps.full_suite.outputs.exit_code || '1' }}
+        run: |
+          if [ ! -f "$PLAN" ]; then
+            echo "ERROR: no existe el informe del selector; no se puede comparar la ejecución." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python3 tools/ci/seleccionar_pruebas.py --compare-log "$LOG" --suite-exit-code "$SUITE_EXIT_CODE" --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Guardar informe del modo sombra
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-opt-01-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/ci-opt-01-shadow.json
+          if-no-files-found: warn
+      - name: Verificar integridad del selector y su informe
+        if: always()
+        env:
+          SELECTOR_TEST_OUTCOME: ${{ steps.selector_tests.outcome }}
+          PLAN: ${{ runner.temp }}/ci-opt-01-shadow.json
+        run: |
+          if [ "$SELECTOR_TEST_OUTCOME" != "success" ]; then
+            echo "ERROR: las pruebas específicas del selector no han superado la validación."
+            exit 1
+          fi
+          python3 - "$PLAN" <<'PY'
+          import json, sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          if not path.is_file():
+              raise SystemExit("ERROR: falta el informe JSON del selector.")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          required = {"status", "git", "selected_tests", "global_required", "changed_paths"}
+          if not required.issubset(report):
+              raise SystemExit("ERROR: el informe del selector está incompleto.")
+          if report["status"] == "INDETERMINADO" and not report["global_required"]:
+              raise SystemExit("ERROR: clasificación indeterminada sin selección global conservadora.")
+          print("Informe del selector estructuralmente válido.")
+          PY
       - name: Capturas de las pruebas (solo si fallan)
         if: failure()
         uses: actions/upload-artifact@v7
