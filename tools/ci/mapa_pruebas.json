@@ -383,6 +383,18 @@
       ]
     },
     {
+      "id": "A21",
+      "description": "Fuentes de consulta por asignatura/laboratorio y funciones comunes de enlaces",
+      "exact": [
+        "tools/fuentes_enlaces.py"
+      ],
+      "pattern_regex": "^src/[^/]+/(?:[^/]+/)?consulta\\.json$",
+      "tests": [
+        "test_fuentes_enlaces",
+        "test_nucleo"
+      ]
+    },
+    {
       "id": "A8",
       "description": "Corriente alterna",
       "patterns": [
@@ -514,18 +526,6 @@
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
       "global": true
-    },
-    {
-      "id": "A21",
-      "description": "Fuentes de consulta por asignatura/laboratorio y funciones comunes de enlaces",
-      "exact": [
-        "tools/fuentes_enlaces.py"
-      ],
-      "pattern_regex": "^src/[^/]+/(?:[^/]+/)?consulta\\.json$",
-      "tests": [
-        "test_fuentes_enlaces",
-        "test_nucleo"
-      ]
     }
   ],
   "prerequisites": [
