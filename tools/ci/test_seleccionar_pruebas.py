@@ -137,6 +137,16 @@ class GitReferenceTests(unittest.TestCase):
         self.assertIsNone(paths)
         self.assertEqual(info["status"], "INDETERMINADO")
 
+    def test_valid_but_unrelated_explicit_base_is_indeterminate(self):
+        base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.repo, text=True).strip()
+        subprocess.run(["git", "checkout", "--orphan", "unrelated"], cwd=self.repo, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        (self.repo / "unrelated.txt").write_text("other\\n")
+        self.commit("unrelated")
+        paths, info = changed_paths(self.repo, base=base)
+        self.assertIsNone(paths)
+        self.assertEqual(info["status"], "INDETERMINADO")
+        self.assertIn("no es ancestro", info["reason"])
+
     def test_missing_base_ref_is_indeterminate(self):
         paths, info = changed_paths(self.repo, base_ref="origin/main")
         self.assertIsNone(paths)
