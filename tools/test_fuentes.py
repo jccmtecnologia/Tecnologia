@@ -52,7 +52,7 @@ def run():
            "F-08: estado de cotejo no aceptado como situación normativa")
 
     broken = copy.deepcopy(registry)
-    broken["fuentes"][0]["aliases"].pop()
+    broken["fuentes"][0]["aliases"] = []
     expect(any("sin alias" in error or "Fuente local sin alias" in error for error in validate(broken, catalogs)),
            "F-09: alias requerido para cada fuente local")
 
