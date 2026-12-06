@@ -22,7 +22,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 ## 2. Inventario [Observado]
 
 **Ejecuciones completas recientes (observadas):**
-- **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
+- **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El paso «Generar y probar» duró **36 min 48 s** (10:24:08–11:00:57 UTC); el trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
 - **PR #21, HEAD previo a sincronización:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), workflow run #219, commit `20595ada81bacc0e6728232e298c1b60fbc7b67e`. `build` SUCCESS y «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED. No valida el HEAD sincronizado y actualizado actual de PR #21.
 - **main tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
   
