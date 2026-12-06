@@ -56,6 +56,7 @@ Cuatro niveles:
 - Evitar duplicidades.
 - No eliminar pruebas sin justificar qué riesgos cubren.
 - **Conservar la suite global antes de publicar.**
+- **Ejecutar también la suite global periódicamente**, en los hitos de validación establecidos para el proyecto.
 - **Una prueba omitida nunca es un PASS.**
 
 Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. No hay todavía detección de cambios ni paralelización; la propuesta para introducirlas es [CI-OPT-01](CI-OPT-01_PROPUESTA.md).
