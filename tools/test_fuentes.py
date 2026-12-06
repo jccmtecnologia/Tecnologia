@@ -25,7 +25,7 @@ def run():
     catalogs = [(path, read(path)) for path in CATALOG_PATHS]
     errors = validate(registry, catalogs)
     expect(not errors, "F-01: " + str(errors))
-    expect(len(registry["fuentes"]) == 14, "F-02: 14 fuentes normalizadas iniciales")
+    expect(len(registry["fuentes"]) == 13, "F-02: 13 fuentes normalizadas iniciales")
     alias_count = sum(len(source["aliases"]) for source in registry["fuentes"])
     expect(alias_count == 22, "F-03: 22 entradas locales preservadas como aliases")
 
@@ -71,7 +71,7 @@ def run():
     expect(any("Aplicabilidad" in error for error in validate(broken, catalogs)),
            "F-12: separación de aplicabilidad y situación normativa")
 
-    print("F2 fuentes: 6 catálogos, 14 fuentes, 22 aliases y 12 grupos de comprobación OK.")
+    print("F2 fuentes: 6 catálogos, 13 fuentes, 22 aliases y 12 grupos de comprobación OK.")
 
 
 if __name__ == "__main__":
