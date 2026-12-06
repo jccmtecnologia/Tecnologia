@@ -88,7 +88,7 @@ Campos propuestos:
 | `urlConsolidada` | No | Texto consolidado informativo, separado de la publicación original. |
 | `notaAlcance` | No | Qué regula y para qué materias/ciclos resulta relevante. |
 | `fechaConsulta` | Sí al cotejar | Fecha en que se consultó el recurso. |
-| `estadoCotejo` | Sí | `identificada`, `cotejo-en-curso`, `cotejada`, `revisada-modificaciones`, `no-consultada`, `no-aplicable`. |
+
 
 Los campos ausentes deben omitirse o ser explícitamente nulos según el contrato que finalmente se apruebe. No inventar número, páginas, fecha de entrada en vigor, autoría o estado jurídico. `situacionNormativa`, `aplicabilidad` y `estadoCotejo` son dimensiones independientes: una norma puede estar jurídicamente vigente y pendiente de cotejo; una fuente cotejada no queda automáticamente declarada vigente ni aplicable a todos los elementos. Las fuentes administrativas y bibliográficas no reciben una situación normativa por defecto.
 
