@@ -119,7 +119,9 @@ for k, h in paginas.items():
 ok(REF_OF is not None and not mal_pie, f'criterio 1: «Fuentes oficiales» en el pie de las {len(paginas)} páginas, una sola vez {mal_pie[:3]}')
 ok(REF_OF is not None and not mal_of, f'criterio 6: la ventana de fuentes oficiales es idéntica en todas las páginas (un único conjunto) {mal_of[:3]}')
 ok(not mal_ctx, f'criterio 2: «Fuentes de consulta» en la cabecera del portal de la asignatura y de cada laboratorio, con su nombre, y en ninguna otra página {mal_ctx[:3]}')
-ok(all('fx-' not in rd(os.path.join(DIST, p)) for p in F2), 'profesorado F2: sin cambios en esta PR (su integración es PR-B)')
+ok(bool(F2) and all(dialogo(h, 'fx-oficiales') == [REF_OF] and h.count('data-fx="fx-oficiales"') == 1 and 'fx-consulta' not in h
+                    for h in (rd(os.path.join(DIST, p)) for p in F2)),
+   'profesorado F2 (PR-B): la misma ventana de fuentes oficiales, un solo botón y sin fuentes de consulta (detalle en test_profesorado)')
 if REF_OF:
     ok(re.findall(r'<th scope="col">(.*?)</th>', REF_OF) == ['Link', 'Descripción'], 'criterio 4: cabeceras exactamente «Link» y «Descripción»')
     fh = filas_html(REF_OF)

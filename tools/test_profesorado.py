@@ -6,6 +6,8 @@ A. Sin navegador: procedencia de los datos embebidos, ausencia de catálogos dup
 B. Con navegador (Playwright + Chrome): trampas en localStorage, sessionStorage, indexedDB, cookieStore y document.cookie
    instaladas antes de cualquier script (cualquier acceso, lectura o escritura, hace fallar la prueba), vistas, estados y
    alcances, «Sin correspondencia registrada», SCORM, filtros, CSV, impresión, accesibilidad (axe-core) y móvil.
+C. Fuentes oficiales (PR-B): la misma ventana y el mismo componente común de PR-A (src/core/js/fuentes.js y
+   src/core/css/fuentes.css, autorizados en la CSP por su huella), con las fuentes del registro común; sin «Fuentes de consulta».
 Usa dist/ generado por build.py (tools/test_all.sh lo genera antes)."""
 import base64, copy, csv, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,20 +61,63 @@ ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copia
 ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) == ['profesorado.css', 'profesorado.js'], 'datos: src/f2/ solo contiene el JS y el CSS de la página (sin copias de datos)')
 # A3 · análisis estático: sin almacenamiento, sin red, sin runtime del alumnado
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
-ok(len(scripts) == 2 and 'application/json' in scripts[0][0] and scripts[1][0].strip() == '', f'estático: solo dos <script>: datos JSON y el código propio, sin src ({len(scripts)})')
+FXJS = rd(os.path.join(D, 'src', 'core', 'js', 'fuentes.js'))
+FXCSS = rd(os.path.join(D, 'src', 'core', 'css', 'fuentes.css'))
+ok(len(scripts) == 3 and 'application/json' in scripts[0][0] and all(x[0].strip() == '' for x in scripts[1:]),
+   f'estático: solo tres <script>: datos JSON, el código propio y el componente común de fuentes, sin src ({len(scripts)})')
+ok(len(scripts) == 3 and scripts[1][1] == rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) and scripts[2][1] == FXJS,
+   'estático: el segundo script es src/f2/profesorado.js y el tercero src/core/js/fuentes.js, sin cambios (componente de PR-A reutilizado)')
 ok(not re.search(r'<script[^>]+src=', HTML) and not re.search(r'<link[^>]+stylesheet', HTML), 'estático: no carga scripts ni hojas de estilo externas')
-code = scripts[1][1] if len(scripts) == 2 else ''
-code_sin_coment = re.sub(r'/\*.*?\*/', '', code, flags=re.S)   # los comentarios pueden nombrar lo que el código no usa
+code = scripts[1][1] if len(scripts) == 3 else ''
+code_sin_coment = re.sub(r'/\*.*?\*/', '', code + (scripts[2][1] if len(scripts) == 3 else ''), flags=re.S)   # los comentarios pueden nombrar lo que el código no usa
 PROH = ['localStorage', 'sessionStorage', 'indexedDB', 'IDBFactory', 'cookie', 'cookieStore', 'caches', 'serviceWorker', 'fetch(', 'XMLHttpRequest',
         'sendBeacon', 'WebSocket', 'EventSource', 'importScripts', 'PLAT', 'LAB.', 'plat.js', 'skin', 'history.pushState', 'location.hash']
 hall = [w for w in PROH if w in code_sin_coment]
-ok(not hall, f'estático: el código de la página no menciona APIs de almacenamiento, red ni el runtime de la plataforma {hall}')
+ok(not hall, f'estático: el código de la página y el componente de fuentes no mencionan APIs de almacenamiento, red ni el runtime de la plataforma {hall}')
 ok(not any(w in HTML for w in ('PLATSKIN', 'PLAT.store', 'PLAT.cfg', 'window.PLAT')), 'estático: la página no incluye skin.js, plat.js ni la configuración del alumnado')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 cspv = csp.group(1) if csp else ''
 h = "'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'"
 ok("connect-src 'none'" in cspv and "default-src 'none'" in cspv and h in cspv, 'estático: CSP sin red (connect-src none) y solo el script propio por su huella')
 ok(not re.search(r'\bstyle="', HTML), 'estático: sin estilos en línea (la CSP no los admite)')
+huella = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode('utf-8')).digest()).decode() + "'"
+directiva = lambda n: (re.search(rf'(?:^|;)\s*{n}\s+([^;]*)', cspv) or [None, ''])[1].split()
+estilos = re.findall(r'<style\b([^>]*)>(.*?)</style>', HTML, re.S)
+ok(directiva('script-src') == [huella(x[1]) for x in scripts[1:]] and len(scripts) == 3,
+   'CSP: script-src autoriza exactamente las huellas de los dos scripts de la página, en orden (el JSON de datos no se ejecuta)')
+ok(len(estilos) == 2 and not any(x[0].strip() for x in estilos) and directiva('style-src') == [huella(x[1]) for x in estilos],
+   f'CSP: style-src autoriza exactamente las huellas de los dos bloques <style> ({len(estilos)})')
+ok(len(estilos) == 2 and estilos[0][1] == rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) and estilos[1][1] == FXCSS + '.fx-dlg{--cyan:#8fd3ff}\n',
+   'CSP: los estilos son profesorado.css y fuentes.css sin cambios, más solo el color de enlace de la página para la ventana')
+ok(not any(t in cspv for t in ("'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", "'strict-dynamic'", 'http:', 'https:', 'data:', '*'))
+   and directiva('default-src') == ["'none'"] and directiva('connect-src') == ["'none'"],
+   "CSP: sin 'unsafe-inline', comodines ni orígenes externos; default-src y connect-src 'none'")
+ok(not re.search(r'\son[a-z]+\s*=', re.sub(r'<script\b.*?</script>', '', HTML, flags=re.S)), 'estático: sin manejadores de eventos en línea (onclick…)')
+# C · fuentes oficiales (PR-B): mismo componente, mismos datos y misma ventana que en el resto de páginas (PR-A)
+sys.path.insert(0, os.path.join(D, 'tools'))
+from fuentes_enlaces import filas_oficiales
+from validar_fuentes import load_registry
+import html as H
+FILAS = filas_oficiales(load_registry(D))
+dlg = re.findall(r'<dialog class="fx-dlg" id="fx-oficiales".*?</dialog>', HTML, re.S)
+foot = re.findall(r'<footer>.*?</footer>', HTML, re.S)
+ok(len(dlg) == 1 and HTML.count('data-fx="fx-oficiales"') == 1 and len(foot) == 1 and 'data-fx="fx-oficiales"' in foot[0]
+   and len(re.findall(r'<dialog\b', re.sub(r'<script\b.*?</script>', '', HTML, flags=re.S))) == 1,
+   'fuentes: un único botón «Fuentes oficiales», en el pie, y un único diálogo (fuera de los scripts)')
+REF = re.findall(r'<dialog class="fx-dlg" id="fx-oficiales".*?</dialog>', rd(os.path.join(DIST, 'index.html')), re.S)
+ok(len(dlg) == 1 and dlg == REF, 'fuentes: la ventana es idéntica a la del portal raíz (mismo título, tabla, enlaces, descripciones y aviso de PR-A)')
+pie = re.findall(r'<button[^>]*data-fx="fx-oficiales"[^>]*>.*?</button>', HTML)
+ok(pie == re.findall(r'<button[^>]*data-fx="fx-oficiales"[^>]*>.*?</button>', rd(os.path.join(DIST, 'index.html'))), 'fuentes: el botón del pie es el mismo que en el resto de páginas')
+filas = re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', dlg[0] if dlg else '', re.S)
+nombres = [H.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<span class="fx-(?:sr|pend)">.*?</span>', '', a))).strip() for a, _ in filas]
+hrefs = [H.unescape(m.group(1)) if (m := re.search(r'<a href="([^"]*)"', a)) else None for a, _ in filas]
+ok(len(filas) == len(FILAS) == 13 and nombres == [f['nombre'] for f in FILAS], f'fuentes: las {len(filas)} filas son las fuentes oficiales del registro común, en su orden')
+ok(hrefs == [f['url'] for f in FILAS] and all(u is None or u.startswith('https://') for u in hrefs), 'fuentes: cada enlace es la urlOficial registrada (HTTPS) o ninguno')
+ok([H.unescape(d) for _, d in filas] == [f['descripcion'] for f in FILAS], 'fuentes: las descripciones coinciden con las del componente común')
+ok(re.findall(r'<th scope="col">(.*?)</th>', dlg[0] if dlg else '') == ['Link', 'Descripción'] and '<h2 id="fx-oficiales-t">Fuentes oficiales</h2>' in (dlg[0] if dlg else ''),
+   'fuentes: título «Fuentes oficiales» y tabla de dos columnas Link | Descripción')
+ok(all(re.search(r'<a href="[^"]*" target="_blank" rel="noopener noreferrer">', a) for a, _ in filas if '<a ' in a), 'fuentes: los enlaces se abren en otra pestaña con rel="noopener noreferrer"')
+ok('fx-consulta' not in HTML and 'Fuentes de consulta' not in HTML, 'fuentes: la página del profesorado no tiene «Fuentes de consulta»')
 # A4 · service worker: la página está en el inventario y la versión depende de su contenido
 sw = rd(os.path.join(DIST, 'sw.js'))
 assets = json.loads(re.search(r'const ASSETS = (\[.*?\]);', sw, re.S).group(1))
@@ -280,6 +325,25 @@ try:
         pg.focus('#t-criterios'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(100)
         ok(pg.evaluate("document.activeElement.id") == 't-laboratorios' and pg.get_attribute('#t-laboratorios', 'aria-selected') == 'true', 'accesibilidad: las pestañas se manejan con el teclado')
         ok(pg.evaluate("[...document.querySelectorAll('select,input')].every(e=>e.labels&&e.labels.length)"), 'accesibilidad: todos los controles tienen etiqueta')
+        # ---------- fuentes oficiales (PR-B): abrir y cerrar con la CSP activa y las trampas de almacenamiento
+        abiertos = "[...document.querySelectorAll('dialog')].filter(d=>d.open).map(d=>d.id)"
+        bt = 'footer [data-fx="fx-oficiales"]'
+        pg.locator(bt).click(); pg.wait_for_timeout(120)
+        f1 = [pg.evaluate(abiertos) == ['fx-oficiales'], pg.evaluate("document.getElementById('fx-oficiales').matches(':modal')"),
+              pg.evaluate("document.activeElement.hasAttribute('data-fx-close')"),
+              pg.evaluate("document.querySelectorAll('#fx-oficiales tbody tr').length") == len(FILAS)]
+        for _ in range(16): pg.keyboard.press('Tab')
+        f1.append(pg.evaluate("(a=>a===document.body||!!a.closest('#fx-oficiales'))(document.activeElement)"))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+        f1 += [pg.evaluate(abiertos) == [], pg.evaluate(f"document.activeElement===document.querySelector('{bt}')")]
+        pg.locator(bt).click(); pg.wait_for_timeout(100); pg.locator('#fx-oficiales [data-fx-close]').click(); pg.wait_for_timeout(100)
+        f1.append(pg.evaluate(abiertos) == [])
+        pg.locator(bt).click(); pg.wait_for_timeout(100); pg.mouse.click(4, 4); pg.wait_for_timeout(100)
+        f1.append(pg.evaluate(abiertos) == [])
+        pg.locator(bt).focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+        f1.append(pg.evaluate(abiertos) == ['fx-oficiales']); pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+        ok(all(f1), f'fuentes: la ventana se abre como modal (ratón e Intro), con foco en «Cerrar», Tab no llega a la página, y se cierra con Esc, «Cerrar» y clic fuera devolviendo el foco {f1}')
+        ok(pg.evaluate("[...document.querySelectorAll('#fx-oficiales a')].map(a=>a.href)") == [f['url'] for f in FILAS if f['url']], 'fuentes: los enlaces del navegador apuntan a los destinos registrados (no se visitan)')
         # ---------- almacenamiento, red y runtime del alumnado (después de todo lo anterior)
         a = acc()
         ok(a == [], f'almacenamiento: 0 accesos a localStorage, sessionStorage, indexedDB, cookieStore, caches o cookies tras recorrer vistas, filtros, CSV e impresión {a[:3]}')
@@ -301,6 +365,10 @@ try:
                 r = pg.evaluate("axe.run(document).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes.length))")
                 if r: malos[v] = r
             ok(not malos, f'accesibilidad: axe-core sin fallos graves en las 5 vistas {malos}')
+            pg.locator('footer [data-fx="fx-oficiales"]').click(); pg.wait_for_timeout(150); pg.add_script_tag(content=axe)
+            r = pg.evaluate("axe.run(document).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes.length))")
+            ok(not r, f'accesibilidad: axe-core sin fallos graves con la ventana de fuentes oficiales abierta {r}')
+            pg.keyboard.press('Escape')
             ok(pg.evaluate('window.__f2acc.length') == 0, 'accesibilidad: 0 accesos al almacenamiento durante la revisión')
             ctx.close()
         else:
