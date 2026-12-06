@@ -1,6 +1,6 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
-**Estado:** **Fase 1 autorizada e implementada en la rama `ci/ci-opt-01-shadow-selector`; pendiente de CI y revisión mediante PR independiente.** La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
+**Estado:** **Fase 1 implementada en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24), actualmente Draft y pendiente de CI/revisión.** La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
 **Referencia observada:** `main` en `7741a10eeb80997e0b4f4e141811daedb7ae0941` (6-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
