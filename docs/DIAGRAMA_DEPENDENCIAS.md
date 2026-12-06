@@ -25,7 +25,7 @@ Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md),
 | [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Fusionada | Integra el saneamiento documental; merge commit `7741a10`. |
 
 | [#22](https://github.com/jccmtecnologia/Tecnologia/pull/22) | F2 · fuentes oficiales y bibliografía | Abierta · Draft | Scope independiente; no forma parte de CI-OPT-01. |
-| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · Draft | Rama `ci/ci-opt-01-shadow-selector`; run [#47656683750](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47656683750) SUCCESS sobre HEAD `6c0f1c5`; 27 pruebas del selector y suite global 22/22 PASS. |
+| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · Draft | Rama `ci/ci-opt-01-shadow-selector`; HEAD `6912e5f`; run [#47663497636](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47663497636) SUCCESS; 27 pruebas del selector y suite global 22/22 PASS. |
 
 PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`. PR #21 se fusionó en `7741a10eeb80997e0b4f4e141811daedb7ae0941`.
 
@@ -37,7 +37,7 @@ PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`
 - **CI previo de PR #21:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), #219, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED. Corresponde al HEAD anterior a la sincronización con PR #20 y a esta actualización; no sustituye al CI del nuevo HEAD.
 - **CI de `main` tras PR #21:** run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; la suite global terminó correctamente.
 - **Ejecución posterior de `main`:** run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231, `build CANCELLED`; no cuenta como validación superada.
-- **CI de PR #24:** run [47656683750](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47656683750), HEAD `6c0f1c5fe8277f9fe0890e3175bbfd50f0b50764`: `build SUCCESS`; 27 pruebas específicas PASS; selección sombra `GLOBAL` (22); suite global real `PASS` (22/22, ninguna fallida); comparación 22/22 `SELECCIONADA_Y_EJECUTADA`; `test_equiv` `OMITIDA_CONDICIONAL` (no pertenece a CI). Artefacto `ci-opt-01-shadow-47656683750` conservado. Duración observada: suite global ≈38 min 05 s; job `build` ≈38 min 34 s. `deploy` SKIPPED por ser una PR.
+- **CI de PR #24:** run [47663497636](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47663497636), #274, HEAD `6912e5fe36bf8b94a2aa2252b97677ac82d8dc8e`: `build SUCCESS`; 27 pruebas específicas PASS (0,14 s); selección sombra `GLOBAL` (22); suite global real `PASS` (22/22, ninguna fallida); comparación 22/22 `SELECCIONADA_Y_EJECUTADA`; `test_equiv` `OMITIDA_CONDICIONAL` (no pertenece a CI). Artefacto `ci-opt-01-shadow-47663497636` conservado. Duración observada: suite global ≈31 min 22 s; job `build` ≈31 min 46 s. `deploy` SKIPPED por ser una PR.
 - `tools/test_all.sh` ejecuta build, generación de claves, 18 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
 
 ## 3. Dependencias funcionales entre líneas [Observado]
