@@ -2,79 +2,93 @@
 
 **Repositorio:** `jccmtecnologia/Tecnologia`  
 **Rama de referencia:** `main`  
-**SHA de referencia:** `d6f88a855b60575fe56695be232f8bc17b338822`  
-**Fecha de revisión:** 4 de diciembre de 2026 (UTC)
+**SHA de referencia:** `35c4810aeef870081e4bcd1ba39658302ab94fcc`  
+**Fecha de revisión:** 6 de diciembre de 2026 (UTC)
 
-Este documento registra las dependencias entre las PR de la línea F1/PAU y separa la línea de trabajo F2. Es una fotografía del estado observado en GitHub en la fecha indicada; debe actualizarse cuando cambien `main`, las PR o sus dependencias.
+Este documento registra una fotografía del estado observado de las PR, CI y dependencias de módulos. No sustituye a la consulta del estado actual de GitHub: antes de cada actuación se deben volver a comprobar rama, commits, PR y CI.
 
-## 1. Estado de las Pull Requests
+Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md), [`engineering/INVENTARIO_PRUEBAS.md`](engineering/INVENTARIO_PRUEBAS.md), [`engineering/CI-OPT-01_PROPUESTA.md`](engineering/CI-OPT-01_PROPUESTA.md), [`F2/README.md`](F2/README.md), [`EDUCAPP-ARCHITECTURE.md`](EDUCAPP-ARCHITECTURE.md).
 
-| PR | Identificador | Título resumido | Estado observado |
+## 1. Estado de las PR relevantes [Observado]
+
+| PR | Línea | Estado observado al 6-12-2026 | Resultado / relación |
 |---|---|---|---|
-| [#1](https://github.com/jccmtecnologia/Tecnologia/pull/1) | PR-01 | Fixtures y regresión PAU 2025-26 | Fusionada |
-| [#2](https://github.com/jccmtecnologia/Tecnologia/pull/2) | PR-03 | Validador v1, huella canónica y manifiesto | Fusionada |
-| [#3](https://github.com/jccmtecnologia/Tecnologia/pull/3) | PR-04 | `makeExam` puro, RNG inyectable y compatibilidad v1 | Fusionada |
-| [#4](https://github.com/jccmtecnologia/Tecnologia/pull/4) | PR-05a | Convocatorias versionadas y congelación en build | Fusionada |
-| [#5](https://github.com/jccmtecnologia/Tecnologia/pull/5) | PR-02 | Corrección de persistencia del estado `.xcur` | Fusionada |
-| [#6](https://github.com/jccmtecnologia/Tecnologia/pull/6) | F2.0 | Auditoría y diseño del módulo docente | Abierta · Draft |
-| [#7](https://github.com/jccmtecnologia/Tecnologia/pull/7) | PR-05b | Uso de listas congeladas en el motor del simulacro | Fusionada |
+| [#6](https://github.com/jccmtecnologia/Tecnologia/pull/6) | F2.0 documentación inicial | Cerrada, no fusionada | Supersedida por la documentación F2 posterior integrada en `main`; rama conservada. |
+| [#10](https://github.com/jccmtecnologia/Tecnologia/pull/10) | F1 · PAU store por convocatoria | Fusionada | Añade `test_pau_store.mjs` y aislamiento/compatibilidad de claves. |
+| [#11](https://github.com/jccmtecnologia/Tecnologia/pull/11) | F1 · motor PAU v2 | Fusionada | Añade motor, validador, fixtures y pruebas PAU v2; no activa un escenario real. |
+| [#15](https://github.com/jccmtecnologia/Tecnologia/pull/15) | Infraestructura F1/F2 de pruebas | Fusionada | Introduce guarda F2/F1 y checkout completo (`fetch-depth: 0`) en CI. |
+| [#17](https://github.com/jccmtecnologia/Tecnologia/pull/17) | Documentación transversal / F2 | Fusionada | Incorpora arquitectura, alcance, inventario de materias y fuentes oficiales. |
+| [#18](https://github.com/jccmtecnologia/Tecnologia/pull/18) | F2.1 catálogos | Fusionada | Incorpora DESD, DSDO, PROR, TECD y DASP; conserva TIN2. |
+| [#19](https://github.com/jccmtecnologia/Tecnologia/pull/19) | F2.1 correcciones curriculares | Fusionada | Cierra el cotejo de impacto de correcciones en DESD, DSDO, PROR y TECD; no acredita conformidad docente. |
+| [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI | Abierta · Draft · supersedida pendiente de cierre | Rama antigua, 5 commits propios y 106 por detrás de `main`; no fusionar directamente. |
+| [#20](https://github.com/jccmtecnologia/Tecnologia/pull/20) | F2.1 guía docente | Fusionada | Añade la guía de revisión docente; no cambia estados ni contenido curricular. |
+| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Abierta · Draft | Reconciliada con `main` tras PR #20; CI debe repetirse sobre el HEAD sincronizado y los documentos actualizados. |
 
-Los números de PR son los asignados por GitHub; los identificadores PR-xx son los nombres funcionales utilizados en el trabajo. Por ello, el orden numérico de GitHub no coincide necesariamente con el orden funcional.
+PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`.
 
-## 2. Dependencias funcionales
+## 2. Estado de `main` y CI [Observado]
+
+- **HEAD de `main` observado:** `35c4810aeef870081e4bcd1ba39658302ab94fcc` (fusión de PR #20).
+- **CI de `main` tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
+- **CI del HEAD final de PR #20:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), #220, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED (rama de PR).
+- **CI previo de PR #21:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), #219, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED. Corresponde al HEAD anterior a la sincronización con PR #20 y a esta actualización; no sustituye al CI del nuevo HEAD.
+- **CI de `main` tras PR #20:** run [47642435214](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47642435214), #221, estaba en ejecución al preparar esta fotografía; no se declara PASS.
+- `tools/test_all.sh` ejecuta build, generación de claves, 18 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
+
+## 3. Dependencias funcionales entre líneas [Observado]
 
 ```mermaid
 flowchart TD
-    P1["PR #1 · PR-01<br/>Fixtures PAU 2025-26<br/>MERGED"]
-    P2["PR #2 · PR-03<br/>Validador v1<br/>MERGED"]
-    P3["PR #3 · PR-04<br/>makeExam puro<br/>MERGED"]
-    P5["PR #5 · PR-02<br/>Corrección .xcur<br/>MERGED"]
-    P4["PR #4 · PR-05a<br/>Convocatorias y congelación en build<br/>MERGED"]
-    P7["PR #7 · PR-05b<br/>Listas congeladas en motor<br/>MERGED"]
-    MAIN["main · d6f88a8"]
-
-    P1 --> P2 --> P3 --> P5 --> P4 --> P7 --> MAIN
-
-    subgraph F2["Línea independiente F2"]
-      F2PR["PR #6 · F2.0<br/>Auditoría y diseño docente<br/>OPEN · DRAFT"]
-    end
-    BASE["Base declarada de PR #6<br/>136187d · main tras PR-05a"]
-    BASE -.-> F2PR
+  subgraph F1["F1 · núcleo, laboratorios y PAU"]
+    LABS["Laboratorios TEI2"] --> BANKS["Bancos y metadatos"]
+    BANKS --> PAU["Simulacro PAU / motor v1 y v2"]
+    PAU --> SCORM["Paquetes SCORM"]
+    STORE["Almacenamiento PAU por convocatoria"] --> PAU
+  end
+  subgraph F2["F2/C2 · currículo y herramientas docentes"]
+    CUR["Catálogos curriculares oficiales"] --> TEACH["Consulta docente F2.3"]
+    CORR["Correspondencias propuestas F1 ↔ currículo"] --> TEACH
+    METHOD["Método propio C2 · pendiente de caso de uso"]
+  end
+  BANKS -. "lectura limitada: nombres / bloques" .-> CORR
+  BANKS -. "lectura para consulta" .-> TEACH
 ```
 
-La cadena representa el orden de integración observado en la línea F1/PAU. PR-05a incorporó la corrección de PR-02 y los cambios previos de la línea. PR-05b se construyó sobre el resultado de PR-05a.
+- F1 y F2 son ámbitos funcionales independientes. F2 debe poder funcionar sin F1; la consulta docente existente puede leer metadatos de laboratorios para presentar las correspondencias propuestas.
+- F1 no consume los catálogos ni las páginas F2. La guarda `tools/guarda_f2.py` comprueba las rutas mixtas prohibidas en las ramas de F2.
+- Las 14 correspondencias actuales de TIN2 continúan en estado `propuesta`; no son relaciones validadas ni evidencias curriculares aceptadas.
+- La página F2.3 existente es una consulta estática; no es un portal independiente completo, cuaderno de evaluación ni motor C2.
+- PAU y SCORM permanecen en F1. SCORM no constituye una API genérica de evidencias F2.
 
-F2 no forma parte de esa cadena funcional: PR #6 añade documentación de diseño y auditoría en `docs/F2/`, sin implementar funcionalidad ni modificar PAU.
+## 4. Dependencias de build y pruebas [Observado]
 
-## 3. Estado de main y CI
+- `build.py` mantiene un build común para portal, laboratorios, PAU, consulta docente, descargas y SCORM; no se ha separado en `build_f1` y `build_f2`.
+- `tools/test_all.sh` es la entrada única de la suite global y se ejecuta en cada push a cualquier rama. El workflow solo despliega desde `main` cuando el trabajo `build` termina correctamente.
+- La suite se ejecuta en serie. Hay puertos compartidos entre pruebas que impiden asumir paralelización segura dentro de un mismo runner.
+- `gen_claves_pau.py` reescribe `src/tei2/pau_claves.json` después del build; debe conservarse el orden build → claves → pruebas.
+- La matriz de activación de `INVENTARIO_PRUEBAS.md` y CI-OPT-01 son propuestas documentales; no están conectadas al workflow y no autorizan CI selectiva.
 
-- **HEAD de main:** `d6f88a855b60575fe56695be232f8bc17b338822`.
-- **Última integración:** PR #7 (PR-05b), fusionada el 4-12-2026 a las 08:55:24 UTC.
-- **GitHub Actions:** ejecución [#47301773201](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47301773201), evento `push` sobre ese SHA.
-- **Resultado:** `build` correcto y `deploy` correcto; ejecución completada a las 09:28 UTC.
-- **Protección de main:** en la consulta realizada, `protected: false`.
+## 5. Saneamiento de PR #6 y #16 [Observado / Pendiente]
 
-El resultado de Actions confirma la ejecución del workflow y el despliegue. No se atribuye a este documento una ejecución local de `tools/test_all.sh`.
+### PR #6
 
-## 4. Situación de F2
+Se cerró como supersedida después de comparar sus cinco documentos con las versiones posteriores ya integradas en `docs/F2/`. No se fusionó ni se borró su rama. Las ideas antiguas de Evidence API universal, motor directo/inverso, persistencia general y exportaciones complejas no se trasladan como decisiones aprobadas: el roadmap actual las aplaza hasta disponer de un caso de uso concreto.
 
-PR #6 (`f2/evaluacion-docente-bidireccional`) permanece abierta y en borrador, con destino `main`. Su base declarada es `136187d`, correspondiente a `main` tras PR-05a.
+### PR #16
 
-En la comparación consultada con el HEAD actual de `main`:
+- La rama `docs/ci-policy-educapp` parte de `aae5b6a`, tiene cinco commits propios y está 106 commits por detrás del `main` de referencia.
+- Sus aportaciones aprovechables son la política CI (secciones 1–6 alineadas con los criterios aprobados), el inventario de pruebas, la propuesta CI-OPT-01 y el diagrama.
+- La documentación original contiene hechos desactualizados: `main`/PR de referencia, estado de PR #10/#11, lista de pruebas, duración y mapa de dependencias.
+- El saneamiento se realiza en `docs/ci-docs-reconciled` y PR #21. La rama se sincronizó con el commit de `main` `35c4810` mediante un commit de merge no destructivo; PR #16 no se fusiona ni se reescribe. La matriz y CI-OPT-01 siguen siendo propuestas no implementadas.
 
-- La rama F2 está **5 commits por delante** y **2 por detrás**.
-- Los cinco archivos añadidos están bajo `docs/F2/`.
-- GitHub indicaba `mergeable: true` en la consulta de PR; esto no sustituye una actualización de base ni la revisión del contenido.
+## 6. Próximos pasos [Propuesta]
 
-No se ha actualizado ni modificado la rama F2 al preparar este documento.
+1. Esperar y comprobar CI #221 de `main` tras la fusión de PR #20.
+2. Actualizar y revisar PR #21 sobre el nuevo HEAD: referencias de PR/CI, inventario de pruebas, enlaces y separación entre hechos y propuestas; exigir CI satisfactorio sobre su HEAD final.
+3. Tras fusionar PR #21, cerrar PR #16 como supersedida, conservando su rama e historial.
+4. No implementar CI selectiva ni paralelización hasta aprobar explícitamente una fase, sus criterios de salida y sus pruebas de seguridad.
+5. Mantener la suite global obligatoria antes de publicar en producción y no convertir ninguna prueba omitida en PASS.
 
-## 5. Próximo paso recomendado
+## 7. Mantenimiento
 
-1. Revisar esta documentación y aprobar la PR documental.
-2. Una vez integrada, actualizar la rama F2 con el `main` vigente mediante una integración explícita (merge, sin reescribir historia) y volver a revisar su diff.
-3. Continuar la revisión de F2.0 sin fusionarla hasta que se apruebe expresamente.
-4. Mantener la línea F1/PAU separada; cualquier siguiente cambio funcional debe partir del `main` actualizado y contar con sus propias pruebas y PR.
-
-## 6. Mantenimiento
-
-Actualizar este documento cuando se fusione o cierre una PR relevante, cambie el HEAD de `main`, se altere una dependencia entre líneas o cambie el estado de CI/protección. Distinguir siempre entre estado observado, propuesta y trabajo pendiente.
+Actualizar esta fotografía cuando cambie `main`, se fusione o cierre una PR relevante, se alteren dependencias entre módulos o cambie la ejecución de CI. Indicar SHA y fecha de cada actualización.
