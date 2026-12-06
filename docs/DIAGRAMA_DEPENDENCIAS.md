@@ -20,19 +20,24 @@ Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md),
 | [#17](https://github.com/jccmtecnologia/Tecnologia/pull/17) | Documentación transversal / F2 | Fusionada | Incorpora arquitectura, alcance, inventario de materias y fuentes oficiales. |
 | [#18](https://github.com/jccmtecnologia/Tecnologia/pull/18) | F2.1 catálogos | Fusionada | Incorpora DESD, DSDO, PROR, TECD y DASP; conserva TIN2. |
 | [#19](https://github.com/jccmtecnologia/Tecnologia/pull/19) | F2.1 correcciones curriculares | Fusionada | Cierra el cotejo de impacto de correcciones en DESD, DSDO, PROR y TECD; no acredita conformidad docente. |
-| [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI | Abierta · Draft · supersedida pendiente de cierre | Rama antigua, 5 commits propios y 106 por detrás de `main`; no fusionar directamente. |
+| [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI antigua | Cerrada, no fusionada | Supersedida; rama e historial conservados. |
 | [#20](https://github.com/jccmtecnologia/Tecnologia/pull/20) | F2.1 guía docente | Fusionada | Añade la guía de revisión docente; no cambia estados ni contenido curricular. |
-| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Abierta · Draft | Reconciliada con `main` tras PR #20; CI debe repetirse sobre el HEAD sincronizado y los documentos actualizados. |
+| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Fusionada | Integra el saneamiento documental; merge commit `7741a10`. |
 
-PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`.
+| [#22](https://github.com/jccmtecnologia/Tecnologia/pull/22) | F2 · fuentes oficiales y bibliografía | Abierta · Draft | Scope independiente; no forma parte de CI-OPT-01. |
+| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · Draft | Rama `ci/ci-opt-01-shadow-selector`; suite global intacta, CI en ejecución. |
+
+PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`. PR #21 se fusionó en `7741a10eeb80997e0b4f4e141811daedb7ae0941`.
 
 ## 2. Estado de `main` y CI [Observado]
 
-- **HEAD de `main` observado:** `35c4810aeef870081e4bcd1ba39658302ab94fcc` (fusión de PR #20).
+- **HEAD de `main` observado:** `7741a10eeb80997e0b4f4e141811daedb7ae0941` (fusión de PR #21).
 - **CI de `main` tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
 - **CI del HEAD final de PR #20:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), #220, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED (rama de PR).
 - **CI previo de PR #21:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), #219, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED. Corresponde al HEAD anterior a la sincronización con PR #20 y a esta actualización; no sustituye al CI del nuevo HEAD.
-- **CI de `main` tras PR #20:** run [47642435214](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47642435214), #221, estaba en ejecución al preparar esta fotografía; no se declara PASS.
+- **CI de `main` tras PR #21:** run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; la suite global terminó correctamente.
+- **Ejecución posterior de `main`:** run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231, `build CANCELLED`; no cuenta como validación superada.
+- **CI de PR #24:** run [47656034657](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47656034657), en ejecución al actualizar esta fotografía; todavía no se declara PASS.
 - `tools/test_all.sh` ejecuta build, generación de claves, 18 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
 
 ## 3. Dependencias funcionales entre líneas [Observado]
@@ -83,10 +88,10 @@ Se cerró como supersedida después de comparar sus cinco documentos con las ver
 
 ## 6. Próximos pasos [Propuesta]
 
-1. Esperar y comprobar CI #221 de `main` tras la fusión de PR #20.
-2. Actualizar y revisar PR #21 sobre el nuevo HEAD: referencias de PR/CI, inventario de pruebas, enlaces y separación entre hechos y propuestas; exigir CI satisfactorio sobre su HEAD final.
-3. Tras fusionar PR #21, cerrar PR #16 como supersedida, conservando su rama e historial.
-4. No implementar CI selectiva ni paralelización hasta aprobar explícitamente una fase, sus criterios de salida y sus pruebas de seguridad.
+1. Completar y revisar CI de PR #24 sobre su HEAD actual; comprobar el artefacto de modo sombra y la comparación entre selección propuesta y suite global real.
+2. Mantener PR #22 independiente, sin mezclar sus cambios con CI-OPT-01.
+3. Cerrar la observación de la fase 1 con un periodo acordado (referencia inicial: 15–20 ejecuciones) antes de proponer la fase 2.
+4. No activar ejecución selectiva efectiva ni paralelización sin una decisión y autorización específicas.
 5. Mantener la suite global obligatoria antes de publicar en producción y no convertir ninguna prueba omitida en PASS.
 
 ## 7. Mantenimiento
