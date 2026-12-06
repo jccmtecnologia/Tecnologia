@@ -59,7 +59,7 @@ Cuatro niveles:
 - **Ejecutar también la suite global periódicamente**, en los hitos de validación establecidos para el proyecto.
 - **Una prueba omitida nunca es un PASS.**
 
-Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. No hay todavía detección de cambios ni paralelización; la propuesta para introducirlas es [CI-OPT-01](CI-OPT-01_PROPUESTA.md).
+Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. CI-OPT-01 fase 1 ya detecta y clasifica cambios y calcula una selección propuesta en modo sombra, comparándola con la suite global real. No hay ejecución selectiva efectiva ni paralelización; ambas siguen sujetas a fases y autorizaciones independientes.
 
 ## 4. Disciplina de trabajo [Aprobado]
 
