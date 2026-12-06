@@ -13,6 +13,8 @@ import json, os, re, shutil, subprocess, hashlib, base64, html, zipfile, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(ROOT, 'tools'))
 from validar_pau import validate_pau, config_predeterminada, informe as informe_pau, ruta_congelacion, leer_json
+from validar_fuentes import load_registry, validate as validar_fuentes
+from fuentes_enlaces import filas_oficiales, cargar_consulta
 SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
 CORE = os.path.join(SRC, 'core')
 
@@ -26,9 +28,9 @@ esc = lambda s: html.escape(s, quote=True)
 
 PLATFORM = json.loads(rd(SRC, 'platform.json'))
 SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css', 'st-rough.css')  # paletas y estilos (⚙)
-CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN)
-CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css') + SKIN)
-CSS_PAU = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css') + SKIN + ('pau.css',))
+CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css', 'fuentes.css') + SKIN)
+CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css', 'fuentes.css') + SKIN)
+CSS_PAU = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css', 'fuentes.css') + SKIN + ('pau.css',))
 FONTS = {'Short Stack': 'short-stack.woff2', 'Neucha': 'neucha.woff2', 'Patrick Hand SC': 'patrick-hand-sc.woff2', 'Patrick Hand': 'patrick-hand.woff2', 'Kalam': 'kalam.woff2', 'Kalam:700': 'kalam-700.woff2'}
 def fonts_css(mode, up):
     """Letras manuscritas de los estilos claros (OFL, en src/core/fonts). En la PWA son archivos aparte que solo se descargan
@@ -87,6 +89,46 @@ def a11y(h):
     return h
 SKIP = '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
 
+# ------------------------------------------------------------------ fuentes oficiales y fuentes de consulta (ventanas comunes)
+# «Fuentes oficiales»: botón en el pie de todas las páginas; un único conjunto, proyectado del registro común
+# src/curriculo/fuentes.json (tools/fuentes_enlaces.py). «Fuentes de consulta»: botón en la cabecera del portal de cada
+# asignatura y de cada laboratorio, con las referencias de su propio consulta.json. Las dos ventanas son <dialog> con la misma
+# tabla Link | Descripción, escrita aquí y escapada; src/core/js/fuentes.js solo las abre y las cierra.
+FX_OFICIALES = ''   # HTML de la ventana de fuentes oficiales: lo calcula main() una vez, tras validar el registro
+FX_PIE = '<br><button type="button" class="fx-foot" data-fx="fx-oficiales" aria-haspopup="dialog">Fuentes oficiales</button>'
+FX_CTX = ('<p class="fx-ctx"><button type="button" class="btn fx-btn" data-fx="fx-consulta" aria-haspopup="dialog">'
+          '<span aria-hidden="true">📚</span> Fuentes de consulta</button></p>\n')
+def fx_dialogo(ident, titulo, filas, vacio, nota=''):
+    """Ventana <dialog> con la tabla Link | Descripción, o con el aviso de pendientes si no hay filas."""
+    if filas:
+        cel = lambda f: (f'<a href="{esc(f["url"])}" target="_blank" rel="noopener noreferrer">{esc(f["nombre"])}'
+                         '<span class="fx-sr"> (se abre en otra pestaña)</span></a>' if f['url'] else
+                         f'{esc(f["nombre"])} <span class="fx-pend">(enlace pendiente)</span>')
+        cuerpo = ('<table class="fx-tab"><thead><tr><th scope="col">Link</th><th scope="col">Descripción</th></tr></thead><tbody>'
+                  + ''.join(f'<tr><td>{cel(f)}</td><td>{esc(f["descripcion"])}</td></tr>' for f in filas) + '</tbody></table>'
+                  + (f'<p>{esc(nota)}</p>' if nota else ''))
+    else:
+        cuerpo = f'<p class="fx-vacio">{esc(vacio)}</p>'
+    return (f'<dialog class="fx-dlg" id="{ident}" aria-labelledby="{ident}-t"><div class="fx-in"><div class="fx-head">'
+            f'<h2 id="{ident}-t">{esc(titulo)}</h2><button type="button" class="btn fx-close" data-fx-close>Cerrar</button></div>'
+            f'{cuerpo}</div></dialog>\n')
+def fx_consulta(nombre, ruta):
+    """Ventana de fuentes de consulta de un contenido (asignatura o laboratorio) a partir de su consulta.json."""
+    filas, errs = cargar_consulta(ruta)
+    if errs: sys.exit('Fuentes de consulta no válidas:\n  ' + '\n  '.join(errs))
+    return fx_dialogo('fx-consulta', f'Fuentes de consulta · {nombre}', filas,
+                      'Las fuentes de consulta de este contenido están pendientes de incorporación.')
+def fx_preparar():
+    """Valida el registro común (tools/validar_fuentes.py) y escribe una sola vez la ventana de fuentes oficiales."""
+    global FX_OFICIALES
+    registro = load_registry(ROOT)
+    errs = validar_fuentes(registro)
+    if errs: sys.exit('Registro de fuentes no válido:\n  ' + '\n  '.join(errs))
+    FX_OFICIALES = fx_dialogo('fx-oficiales', 'Fuentes oficiales', filas_oficiales(registro),
+                              'Las fuentes oficiales están pendientes de incorporación.',
+                              'Relación de fuentes registradas. No acredita su vigencia ni su aplicabilidad a cada contenido: '
+                              'consulte la publicación oficial.')
+
 def build_lab(subj, lab_dir, mode):
     """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
     m = json.loads(rd(lab_dir, 'lab.json'))
@@ -95,7 +137,7 @@ def build_lab(subj, lab_dir, mode):
     page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
-    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
+    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
     page += ''.join(f'<button{" class=\"active\"" if i == 0 else ""} data-tab="{t["id"]}">{t["label"]}</button>\n' for i, t in enumerate(m['tabs']))
     page += '</nav>\n\n'
     secs = re.split(r'(?=<section class="panel)', a11y(rd(lab_dir, 'panels.html')))
@@ -104,7 +146,7 @@ def build_lab(subj, lab_dir, mode):
     teoria = f'<section class="panel" id="teoria">\n<h2>{tp["h2"]}</h2>\n<p>{tp["p"]}</p>\n<div id="teoriaApp"></div>\n</section>\n\n'
     retos = f'<section class="panel" id="retos">\n<h2>{rp["h2"]}</h2>\n<p>{rp["p"]}</p>\n<div id="retosApp"></div>\n</section>\n'
     page += secs[0] + teoria + ''.join(secs[1:]) + retos
-    page += f'</main>\n<footer>{m["footer"]}<br>{LICENSE_HTML}</footer>\n'
+    page += f'</main>\n<footer>{m["footer"]}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES + fx_consulta(m['short'], os.path.join(lab_dir, 'consulta.json'))
     cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode,
            'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None,
            'portal': '../' if mode == 'pwa' else None,
@@ -118,6 +160,7 @@ def build_lab(subj, lab_dir, mode):
         L('quiz_bank.js') + '\n' + L('quiz.js') + core('quiz.js'),
         L('help.js') + core('help.js'),
         core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'),
+        core('fuentes.js'),
         core('pwa.js'),
     ]
     for b in blocks:
@@ -165,11 +208,11 @@ def build_pau(subj, sdir, data, mode):
              + (f'<section class="panel" id="extra"><h2>{esc(P["extra"]["name"])}</h2><div id="extraApp"></div></section>\n' if P.get('extra') else '') +
              '<section class="panel" id="prof"><h2>Modo profesorado</h2><p>Genera exámenes tipo PAU y hojas de problemas listos para imprimir o guardar en PDF, con su solucionario.</p><div id="profApp"></div></section>\n'
              '<section class="panel" id="crit"><h2>Estructura y criterios</h2><div id="critApp"></div></section>\n'
-             f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}</footer>\n')
+             f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES)
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
               'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir)).replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau_store.js') + core('pau.js'),
-              core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('pwa.js')]
+              core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('fuentes.js'), core('pwa.js')]
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
     return page + '</body></html>\n'
@@ -213,11 +256,13 @@ PORTAL_JS = r"""
 })();
 """
 
-def portal_page(title, desc, up, h1, lead, body, crumb='', extra=''):
+def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta=''):
+    """consulta: ventana de fuentes de consulta (fx_consulta) del portal de una asignatura; el portal raíz no la lleva."""
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
-            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + INSTALL + THEME +
+            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + (FX_CTX if consulta else '') + INSTALL + THEME +
             '</header>\n<main id="contenido" tabindex="-1">\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
-            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + '</footer>\n<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + '</script>\n' + extra + '</body></html>\n')
+            '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + FX_PIE + '</footer>\n' + FX_OFICIALES + consulta
+            + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + '</script>\n' + extra + '</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -321,6 +366,7 @@ def build_profesorado(subj, sdir):
 
 # ------------------------------------------------------------------ build
 def main():
+    fx_preparar()
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(OUT, exist_ok=True)
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
@@ -395,7 +441,8 @@ def main():
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
-                       f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra))
+                       f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra,
+                       fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json'))))
         subjects.append((subj, avail))
         shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
