@@ -176,7 +176,8 @@ def check_suite_coverage(path,d):
 def summary(r):
     q=chr(96)
     lines=["## CI-OPT-01 · Selector en modo sombra",f"- **Estado:** {q}{r['status']}{q}",
-           f"- **Referencia:** {q}{r['git'].get('reason',r['git'].get('base_label','no disponible'))}{q}",
+           f"- **Base:** {q}{r['git'].get('base',r['git'].get('base_label','no disponible'))}{q}",
+           f"- **Referencia:** {r['git'].get('reason','no disponible')}",
            f"- **HEAD:** {q}{r['git'].get('head','no disponible')}{q}",
            f"- **Ámbitos:** {', '.join(r['scopes']) or 'ninguno'}",
            f"- **Archivos:** {len(r.get('changed_paths') or [])}",
@@ -185,7 +186,8 @@ def summary(r):
            f"- **NO APLICA:** {len(r['no_aplica_tests'])} pruebas",
            "- La suite global real se ejecuta siempre; el selector no controla su ejecución."]
     if r.get("changed_paths"): lines += ["","### Rutas"]+[f"- {q}{x['path']}{q} → **{x['rule']}** ({x['scope']}): {x['description']}" for x in r["path_decisions"]]
-    lines += ["","### Selección"]+[f"- {q}{x}{q}" for x in r["selected_tests"]] or ["- Ninguna"]
+    lines += ["","### Selección"]
+    lines += [f"- {q}{x}{q}" for x in r["selected_tests"]] or ["- Ninguna"]
     if "actual_execution" in r:
         a=r["actual_execution"]
         lines += ["","### Comparación real",f"- **Suite:** {q}{a['suite_status']}{q} (exit {a['suite_exit_code']})",
