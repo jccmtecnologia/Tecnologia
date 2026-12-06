@@ -28,7 +28,7 @@ No se pretende emitir dictamen jurídico. La clasificación de vigencia y aplica
 - Rama base: `main`.
 - HEAD comprobado: `7741a10eeb80997e0b4f4e141811daedb7ae0941`.
 - PR abiertas en el momento de la inspección: ninguna.
-- CI de push asociado al HEAD: run #230, `completed / success`.
+- CI de push asociado al HEAD de diseño: run [#232](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646612404), evento `push` sobre `b9a853b884de6a80c073a51747b70a352676bea9`, `build` SUCCESS y paso «Generar y probar» SUCCESS; `deploy` OMITIDO por tratarse de una rama distinta de `main`. No se localizó un run con evento `pull_request` para ese SHA.
 - No se ejecutaron pruebas locales para este documento de diseño.
 
 ### 2.2 Catálogos actuales
@@ -80,7 +80,9 @@ Campos propuestos:
 | `publicacion` | Para publicaciones | Boletín, número y fecha de publicación. |
 | `fechaPublicacion` | Cuando conste | Fecha ISO 8601. |
 | `fechaEntradaVigor` | Cuando conste | Fecha ISO; no deducirla de la publicación. |
-| `vigencia` | Sí | Estado documental: `vigente`, `modificada`, `derogada`, `sustituida`, `pendiente-verificacion`, `no-aplicable`. |
+| `situacionNormativa` | Sí para normas | Situación jurídica conocida: `vigente`, `modificada`, `derogada`, `sustituida` o `desconocida`. No inferirla del estado del catálogo. |
+| `aplicabilidad` | Sí | Relación de la fuente con el ámbito/elemento: `aplicable`, `no-aplicable` o `pendiente-determinar`. Es independiente de la situación jurídica. |
+| `estadoCotejo` | Sí | Estado del trabajo de verificación: `identificada`, `cotejo-en-curso`, `cotejada`, `revisada-modificaciones` o `no-consultada`. No es un estado jurídico. |
 | `relaciones` | No | Relaciones explícitas: modifica, corrige, desarrolla, deroga, sustituye o complementa. |
 | `urlOficial` | Sí cuando exista | URL de publicación oficial, no una copia de terceros. |
 | `urlConsolidada` | No | Texto consolidado informativo, separado de la publicación original. |
@@ -88,7 +90,7 @@ Campos propuestos:
 | `fechaConsulta` | Sí al cotejar | Fecha en que se consultó el recurso. |
 | `estadoCotejo` | Sí | `identificada`, `cotejo-en-curso`, `cotejada`, `revisada-modificaciones`, `no-consultada`, `no-aplicable`. |
 
-Los campos ausentes deben omitirse o ser explícitamente nulos según el contrato que finalmente se apruebe. No inventar número, páginas, fecha de vigencia, autoría o estado jurídico. El estado de vigencia de la norma y el estado de cotejo del equipo son dimensiones distintas y no deben colapsarse.
+Los campos ausentes deben omitirse o ser explícitamente nulos según el contrato que finalmente se apruebe. No inventar número, páginas, fecha de entrada en vigor, autoría o estado jurídico. `situacionNormativa`, `aplicabilidad` y `estadoCotejo` son dimensiones independientes: una norma puede estar jurídicamente vigente y pendiente de cotejo; una fuente cotejada no queda automáticamente declarada vigente ni aplicable a todos los elementos. Las fuentes administrativas y bibliográficas no reciben una situación normativa por defecto.
 
 ### 3.2 Localizador
 
