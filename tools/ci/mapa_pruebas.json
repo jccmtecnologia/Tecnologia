@@ -19,6 +19,7 @@
     "test_makeexam",
     "test_curriculo",
     "test_catalogos",
+    "test_fuentes",
     "test_guarda_f2",
     "test_profesorado",
     "test_backup",
@@ -136,6 +137,13 @@
       "id": "test_catalogos",
       "path": "tools/test_catalogos.py",
       "scope": "F2 · catálogos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_fuentes",
+      "path": "tools/test_fuentes.py",
+      "scope": "F2 · registro común de fuentes",
       "required": true,
       "dependencies": []
     },
@@ -437,7 +445,8 @@
       "description": "Datos y validadores curriculares F2",
       "patterns": [
         "src/curriculo/",
-        "src/tei2/f2/"
+        "src/tei2/f2/",
+        "tools/validar_fuentes.py"
       ],
       "exact": [
         "tools/validar_curriculo.py",
@@ -445,6 +454,8 @@
       ],
       "tests": [
         "test_curriculo",
+        "test_catalogos",
+        "test_fuentes",
         "test_profesorado"
       ]
     },
