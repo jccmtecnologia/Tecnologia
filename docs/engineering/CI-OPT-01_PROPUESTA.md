@@ -1,7 +1,7 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
 **Estado:** **propuesta, no implementada.** Este documento no modifica `pages.yml`, `test_all.sh`, pruebas ni código. Cualquier implementación requiere revisión y autorización expresa del usuario, en una PR propia.  
-**Referencia observada:** `main` en `600ad161473aea2bfdbe7e2a0bd6b6694122d195` (6-12-2026).  
+**Referencia observada:** `main` en `35c4810aeef870081e4bcd1ba39658302ab94fcc` (6-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
 ## 1. Problema [Observado]
