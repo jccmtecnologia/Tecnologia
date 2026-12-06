@@ -276,7 +276,7 @@ def build_profesorado(subj, sdir):
     errs, _ = validar_catalogo(cat)
     registro = load_registry(ROOT)
     errs += validar_fuentes(registro)
-    if errs: sys.exit('F2.3: datos curriculares/fuentes no válidos:\\n  ' + '\\n  '.join(errs))
+    if errs: sys.exit('F2.3: datos curriculares/fuentes no válidos:\n  ' + '\n  '.join(errs))
     cat['fuentes'] = legacy_sources(registro, cat_id, cat['fuentes'])
     labs = load_labs(subj, sdir)
     errs += validar_corr(corr, cat, subj, labs)
