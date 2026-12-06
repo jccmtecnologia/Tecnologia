@@ -2,7 +2,7 @@
 
 **Repositorio:** `jccmtecnologia/Tecnologia`  
 **Rama de referencia:** `main`  
-**SHA de referencia:** `7741a10eeb80997e0b4f4e141811daedb7ae0941`  
+**SHA de referencia:** `ab9c8a71a23f4eada50c1fdea884310536500835`  
 **Fecha de revisión:** 6 de diciembre de 2026 (UTC)
 
 Este documento registra una fotografía del estado observado de las PR, CI y dependencias de módulos. No sustituye a la consulta del estado actual de GitHub: antes de cada actuación se deben volver a comprobar rama, commits, PR y CI.
@@ -71,7 +71,7 @@ flowchart TD
 - `tools/test_all.sh` es la entrada única de la suite global y se ejecuta en cada push a cualquier rama. El workflow solo despliega desde `main` cuando el trabajo `build` termina correctamente.
 - La suite se ejecuta en serie. Hay puertos compartidos entre pruebas que impiden asumir paralelización segura dentro de un mismo runner.
 - `gen_claves_pau.py` reescribe `src/tei2/pau_claves.json` después del build; debe conservarse el orden build → claves → pruebas.
-- La matriz de activación de `INVENTARIO_PRUEBAS.md` y CI-OPT-01 son propuestas documentales; no están conectadas al workflow y no autorizan CI selectiva.
+- La matriz de activación de `INVENTARIO_PRUEBAS.md` conserva carácter experimental/propuesta. CI-OPT-01 fase 1 sí está conectada al workflow exclusivamente en modo sombra: informa la selección y la compara con la suite global, sin decidir qué pruebas se ejecutan ni autorizar CI selectiva.
 
 ## 5. Saneamiento de PR #6 y #16 [Observado / Pendiente]
 
@@ -81,7 +81,7 @@ Se cerró como supersedida después de comparar sus cinco documentos con las ver
 
 ### PR #16
 
-PR #16 se cerró sin fusionar y su rama histórica se conserva. El contenido documental aprovechable se saneó en una rama independiente y llegó a `main` mediante PR #21 (merge commit `7741a10eeb80997e0b4f4e141811daedb7ae0941`). No se reutiliza ni se integra directamente la rama antigua de PR #16. La matriz de activación y CI-OPT-01 siguen siendo propuestas; la fase 1 de CI-OPT-01 está ahora implementada en la PR #24, exclusivamente en modo sombra.
+PR #16 se cerró sin fusionar y su rama histórica se conserva. El contenido documental aprovechable se saneó en una rama independiente y llegó a `main` mediante PR #21 (merge commit `7741a10eeb80997e0b4f4e141811daedb7ae0941`). No se reutiliza ni se integra directamente la rama antigua de PR #16. La matriz de activación y CI-OPT-01 siguen siendo propuestas; la fase 1 de CI-OPT-01 está implementada en la PR #24, exclusivamente en modo sombra, pendiente de validación final contra el `main` actualizado tras PR #23.
 
 ## 6. Próximos pasos [Propuesta]
 
