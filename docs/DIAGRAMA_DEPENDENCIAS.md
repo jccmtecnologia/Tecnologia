@@ -2,7 +2,7 @@
 
 **Repositorio:** `jccmtecnologia/Tecnologia`  
 **Rama de referencia:** `main`  
-**SHA de referencia:** `35c4810aeef870081e4bcd1ba39658302ab94fcc`  
+**SHA de referencia:** `7741a10eeb80997e0b4f4e141811daedb7ae0941`  
 **Fecha de revisión:** 6 de diciembre de 2026 (UTC)
 
 Este documento registra una fotografía del estado observado de las PR, CI y dependencias de módulos. No sustituye a la consulta del estado actual de GitHub: antes de cada actuación se deben volver a comprobar rama, commits, PR y CI.
@@ -20,19 +20,24 @@ Documentos relacionados: [`engineering/CI_POLICY.md`](engineering/CI_POLICY.md),
 | [#17](https://github.com/jccmtecnologia/Tecnologia/pull/17) | Documentación transversal / F2 | Fusionada | Incorpora arquitectura, alcance, inventario de materias y fuentes oficiales. |
 | [#18](https://github.com/jccmtecnologia/Tecnologia/pull/18) | F2.1 catálogos | Fusionada | Incorpora DESD, DSDO, PROR, TECD y DASP; conserva TIN2. |
 | [#19](https://github.com/jccmtecnologia/Tecnologia/pull/19) | F2.1 correcciones curriculares | Fusionada | Cierra el cotejo de impacto de correcciones en DESD, DSDO, PROR y TECD; no acredita conformidad docente. |
-| [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI | Abierta · Draft · supersedida pendiente de cierre | Rama antigua, 5 commits propios y 106 por detrás de `main`; no fusionar directamente. |
+| [#16](https://github.com/jccmtecnologia/Tecnologia/pull/16) | Documentación CI antigua | Cerrada, no fusionada | Supersedida; rama e historial conservados. |
 | [#20](https://github.com/jccmtecnologia/Tecnologia/pull/20) | F2.1 guía docente | Fusionada | Añade la guía de revisión docente; no cambia estados ni contenido curricular. |
-| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Abierta · Draft | Reconciliada con `main` tras PR #20; CI debe repetirse sobre el HEAD sincronizado y los documentos actualizados. |
+| [#21](https://github.com/jccmtecnologia/Tecnologia/pull/21) | Saneamiento documental CI | Fusionada | Integra el saneamiento documental; merge commit `7741a10`. |
 
-PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`.
+| [#22](https://github.com/jccmtecnologia/Tecnologia/pull/22) | F2 · fuentes oficiales y bibliografía | Abierta · Draft | Scope independiente; no forma parte de CI-OPT-01. |
+| [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) | CI-OPT-01 · selector sombra (fase 1) | Abierta · Draft | Rama `ci/ci-opt-01-shadow-selector`; HEAD `6912e5f`; run [#47663497636](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47663497636) SUCCESS; 27 pruebas del selector y suite global 22/22 PASS. |
+
+PR #19 se fusionó mediante squash en `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. PR #20 se fusionó mediante squash en `35c4810aeef870081e4bcd1ba39658302ab94fcc`. PR #21 se fusionó en `7741a10eeb80997e0b4f4e141811daedb7ae0941`.
 
 ## 2. Estado de `main` y CI [Observado]
 
-- **HEAD de `main` observado:** `35c4810aeef870081e4bcd1ba39658302ab94fcc` (fusión de PR #20).
+- **HEAD de `main` observado:** `7741a10eeb80997e0b4f4e141811daedb7ae0941` (fusión de PR #21).
 - **CI de `main` tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
 - **CI del HEAD final de PR #20:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), #220, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED (rama de PR).
 - **CI previo de PR #21:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), #219, `build` SUCCESS, «TODAS LAS PRUEBAS OK» y `deploy` SKIPPED. Corresponde al HEAD anterior a la sincronización con PR #20 y a esta actualización; no sustituye al CI del nuevo HEAD.
-- **CI de `main` tras PR #20:** run [47642435214](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47642435214), #221, estaba en ejecución al preparar esta fotografía; no se declara PASS.
+- **CI de `main` tras PR #21:** run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; la suite global terminó correctamente.
+- **Ejecución posterior de `main`:** run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231, `build CANCELLED`; no cuenta como validación superada.
+- **CI de PR #24:** run [47663497636](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47663497636), #274, HEAD `6912e5fe36bf8b94a2aa2252b97677ac82d8dc8e`: `build SUCCESS`; 27 pruebas específicas PASS (0,14 s); selección sombra `GLOBAL` (22); suite global real `PASS` (22/22, ninguna fallida); comparación 22/22 `SELECCIONADA_Y_EJECUTADA`; `test_equiv` `OMITIDA_CONDICIONAL` (no pertenece a CI). Artefacto `ci-opt-01-shadow-47663497636` conservado. Duración observada: suite global ≈31 min 22 s; job `build` ≈31 min 46 s. `deploy` SKIPPED por ser una PR.
 - `tools/test_all.sh` ejecuta build, generación de claves, 18 pruebas Python, `test_backup` y tres pruebas PAU v2 adicionales (dos Node y una Python). `test_equiv` depende de una copia local y no forma parte de la suite acreditada por CI.
 
 ## 3. Dependencias funcionales entre líneas [Observado]
@@ -76,17 +81,14 @@ Se cerró como supersedida después de comparar sus cinco documentos con las ver
 
 ### PR #16
 
-- La rama `docs/ci-policy-educapp` parte de `aae5b6a`, tiene cinco commits propios y está 106 commits por detrás del `main` de referencia.
-- Sus aportaciones aprovechables son la política CI (secciones 1–6 alineadas con los criterios aprobados), el inventario de pruebas, la propuesta CI-OPT-01 y el diagrama.
-- La documentación original contiene hechos desactualizados: `main`/PR de referencia, estado de PR #10/#11, lista de pruebas, duración y mapa de dependencias.
-- El saneamiento se realiza en `docs/ci-docs-reconciled` y PR #21. La rama se sincronizó con el commit de `main` `35c4810` mediante un commit de merge no destructivo; PR #16 no se fusiona ni se reescribe. La matriz y CI-OPT-01 siguen siendo propuestas no implementadas.
+PR #16 se cerró sin fusionar y su rama histórica se conserva. El contenido documental aprovechable se saneó en una rama independiente y llegó a `main` mediante PR #21 (merge commit `7741a10eeb80997e0b4f4e141811daedb7ae0941`). No se reutiliza ni se integra directamente la rama antigua de PR #16. La matriz de activación y CI-OPT-01 siguen siendo propuestas; la fase 1 de CI-OPT-01 está ahora implementada en la PR #24, exclusivamente en modo sombra.
 
 ## 6. Próximos pasos [Propuesta]
 
-1. Esperar y comprobar CI #221 de `main` tras la fusión de PR #20.
-2. Actualizar y revisar PR #21 sobre el nuevo HEAD: referencias de PR/CI, inventario de pruebas, enlaces y separación entre hechos y propuestas; exigir CI satisfactorio sobre su HEAD final.
-3. Tras fusionar PR #21, cerrar PR #16 como supersedida, conservando su rama e historial.
-4. No implementar CI selectiva ni paralelización hasta aprobar explícitamente una fase, sus criterios de salida y sus pruebas de seguridad.
+1. CI de la fase 1 completado satisfactoriamente en PR #24; revisar el diff final y mantener la PR en Draft hasta la revisión/aceptación correspondiente.
+2. Mantener PR #22 independiente, sin mezclar sus cambios con CI-OPT-01.
+3. Observar el selector en modo sombra durante un periodo acordado (referencia inicial: 15–20 ejecuciones) y registrar discrepancias antes de proponer la fase 2.
+4. No activar ejecución selectiva efectiva ni paralelización sin una decisión y autorización específicas.
 5. Mantener la suite global obligatoria antes de publicar en producción y no convertir ninguna prueba omitida en PASS.
 
 ## 7. Mantenimiento

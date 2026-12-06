@@ -1,7 +1,7 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
-**Estado:** **propuesta, no implementada.** Este documento no modifica `pages.yml`, `test_all.sh`, pruebas ni código. Cualquier implementación requiere revisión y autorización expresa del usuario, en una PR propia.  
-**Referencia observada:** `main` en `35c4810aeef870081e4bcd1ba39658302ab94fcc` (6-12-2026).  
+**Estado:** **Fase 1 implementada y validada por CI en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24) (Draft; revisión final pendiente).** La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
+**Referencia observada:** `main` en `7741a10eeb80997e0b4f4e141811daedb7ae0941` (6-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
 ## 1. Problema [Observado]
@@ -40,14 +40,14 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 
 ### Fase 1 · Selector en modo sombra (sin cambiar qué se ejecuta)
 
-- Archivo de mapa versionado (p. ej. `tools/ci/mapa_pruebas.json`) con las reglas A1–A20 del inventario y la lista explícita de pruebas conocidas.
-- Script `tools/ci/seleccionar_pruebas.py`:
-  - Entrada: rutas cambiadas desde el ancestro común con `origin/main` (misma técnica que `guarda_f2.py`, con `--no-renames` para ver origen y destino).
-  - Salida: lista de pruebas, nivel y **motivo** de cada una, y lista de pruebas `NO APLICA` con la regla aplicada.
-  - Sin referencia de `main` o con una ruta no clasificada: **global**. Nunca una lista vacía por error.
-  - Con prueba propia (`tools/ci/test_seleccionar_pruebas.py`): casos de cada regla, enlaces simbólicos, uniones, rutas desconocidas, renombres, ausencia de `main`, y comprobación de que **toda** prueba de `test_all.sh` aparece en el mapa (detecta pruebas nuevas no mapeadas).
-- En `pages.yml`, un paso que solo **imprime** el plan en el resumen del trabajo; la suite global sigue ejecutándose igual.
-- Criterio para pasar a la fase 2: durante un periodo acordado (p. ej. 15–20 runs en ramas de trabajo), todo fallo detectado por la suite global debe estar dentro del conjunto que el selector habría elegido. Cualquier excepción corrige el mapa antes de seguir.
+- Mapa versionado `tools/ci/mapa_pruebas.json`, derivado de A1–A20. Su estado es experimental: no convierte la matriz propuesta en política aprobada ni gobierna la ejecución real.
+- Motor `tools/ci/seleccionar_pruebas.py`: calcula rutas con `git diff --name-status -z --no-renames`; en ramas usa el ancestro común con `origin/main`, y en push a `main` usa el SHA anterior del evento. Una referencia inválida, una base que no sea ancestro del HEAD, ausencia de ancestro común, ruta no clasificada o regla dinámica sin correspondencia produce `INDETERMINADO` y selección global conservadora.
+- La salida diferencia selección propuesta, `NO APLICA`, `OMITIDA`, `INDETERMINADO` y ejecución real. Los prerrequisitos `build.py` y `tools/gen_claves_pau.py` se muestran cuando hay pruebas seleccionadas.
+- Prueba propia `tools/ci/test_seleccionar_pruebas.py`: **27 casos** sobre las 20 reglas A1–A20, rutas F1/F2/compartidas, dependencias PAU y enlaces simbólicos, rutas mixtas/desconocidas, renombres, referencias ausentes/inválidas/no ancestrales/sin ancestro común, cobertura de las pruebas de `test_all.sh` y comparación real. Verifica los 22 tests obligatorios y sus archivos; `test_equiv` queda explícitamente como condicional fuera de CI.
+- `pages.yml` añade el paso de pruebas del selector, calcula e informa el plan y captura el log xtrace de la suite global para comparar los comandos realmente ejecutados. El informe JSON se conserva como artefacto y el resumen se publica en `GITHUB_STEP_SUMMARY`.
+- **La suite global sigue ejecutándose completa en todas las ramas y en `main`.** `tools/test_all.sh`, las pruebas existentes, los triggers, los filtros de rutas y la política de publicación no se han modificado. `sh -x` añade trazabilidad de comandos, sin cambiar el conjunto de pruebas.
+- **Evidencia CI de fase 1 (HEAD documental actual):** run [#47663497636](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47663497636), #274, sobre HEAD `6912e5fe36bf8b94a2aa2252b97677ac82d8dc8e` y base `7741a10eeb80997e0b4f4e141811daedb7ae0941`: 27 pruebas específicas del selector `PASS` (0,14 s); selección sombra `GLOBAL` con 22 pruebas; suite global real `PASS` (22 ejecutadas, 22 seleccionadas y ejecutadas, 0 fallidas); `test_equiv` figura como `OMITIDA_CONDICIONAL`, nunca PASS. Duración observada de la suite global: ≈31 min 22 s; job `build`: ≈31 min 46 s. El artefacto `ci-opt-01-shadow-47663497636` quedó publicado. `deploy` se omitió por tratarse de una PR.
+- La fase 1 queda validada técnicamente por este run; la revisión final del diff en la PR sigue pendiente. El paso a fase 2 requerirá observar un periodo acordado (p. ej. 15–20 runs) y demostrar que todo fallo detectado por la suite global está dentro del conjunto propuesto; cualquier excepción corrige el mapa antes de avanzar.
 
 ### Fase 2 · Ejecución selectiva en ramas de trabajo
 
@@ -98,10 +98,10 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 - No se ha estudiado el consumo de minutos de Actions ni los límites del plan de la cuenta.
 - PR #10 y #11 (PR-06/PR-07) están fusionadas. Sus pruebas `test_pau_store.mjs`, `test_pau_v2.mjs` y `test_pau_v2_validator.py` ya están incorporadas al inventario y a `tools/test_all.sh`.
 
-## 6. Pendiente de decisión del usuario
+## 6. Próximas decisiones y límites
 
-1. Aprobar o corregir `CI_POLICY.md` (apartado 7 en especial) y la matriz de activación.
-2. Autorizar o no la fase 1 (modo sombra) y fijar sus criterios de salida.
-3. Fijar el periodo y el criterio de salida del modo sombra.
-4. Decidir si `cancel-in-progress` debe dejar de aplicarse a `main` (R12).
-5. Decidir si se abre una línea aparte para corregir R1–R3, R6 y R7 en las pruebas.
+1. Completar CI y revisión de la PR de fase 1; verificar el informe sombra y la comparación con la suite global real.
+2. Acordar el periodo de observación y el criterio de salida (referencia inicial: 15–20 ejecuciones de ramas de trabajo).
+3. Decidir por separado si se autoriza la fase 2. La implementación actual no omite ni sustituye pruebas.
+4. Decidir por separado si `cancel-in-progress` debe dejar de aplicarse a `main` (R12).
+5. Valorar en un scope independiente las correcciones R1–R3, R6 y R7; no forman parte de esta fase.
