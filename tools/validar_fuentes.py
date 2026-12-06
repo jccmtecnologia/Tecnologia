@@ -82,6 +82,9 @@ def validate(registry, catalogs=None):
         url = source.get("urlOficial")
         if url is not None and (not isinstance(url, str) or not url.startswith("https://")):
             errors.append("urlOficial debe ser HTTPS o estar ausente: " + sid)
+        alternatives = source.get("urlOficialAlternativas", [])
+        if not isinstance(alternatives, list) or any(not isinstance(item, str) or not item.startswith("https://") for item in alternatives):
+            errors.append("urlOficialAlternativas solo admite URLs HTTPS: " + sid)
         source_aliases = source.get("aliases")
         if not isinstance(source_aliases, list) or not source_aliases:
             errors.append("Cada fuente inicial debe conservar al menos un alias: " + sid)
