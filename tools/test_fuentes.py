@@ -62,16 +62,21 @@ def run():
            "F-10: rechazo de URL insegura")
 
     broken = copy.deepcopy(registry)
+    broken["fuentes"][0]["aliases"][0]["legacy"].pop("id")
+    expect(any("objeto legacy" in error for error in validate(broken, catalogs)),
+           "F-11: identificador legacy obligatorio")
+
+    broken = copy.deepcopy(registry)
     broken["fuentes"][0]["aliases"][0]["legacy"]["norma"] = "Texto alterado"
     expect(any("no equivalente" in error for error in validate(broken, catalogs)),
-           "F-11: equivalencia legacy exacta")
+           "F-12: equivalencia legacy exacta")
 
     broken = copy.deepcopy(registry)
     broken["fuentes"][0]["aplicabilidad"] = "vigente"
     expect(any("Aplicabilidad" in error for error in validate(broken, catalogs)),
-           "F-12: separación de aplicabilidad y situación normativa")
+           "F-13: separación de aplicabilidad y situación normativa")
 
-    print("F2 fuentes: 6 catálogos, 13 fuentes, 22 aliases y 12 grupos de comprobación OK.")
+    print("F2 fuentes: 6 catálogos, 13 fuentes, 22 aliases y 13 grupos de comprobación OK.")
 
 
 if __name__ == "__main__":
