@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "status": "experimental-shadow-only",
+  "description": "Matriz experimental derivada de INVENTARIO_PRUEBAS.md §4. No constituye política aprobada ni controla la ejecución de CI.",
+  "global_test_set": [
+    "test_func",
+    "test_neumatica",
+    "test_automaticos",
+    "test_materiales",
+    "test_alterna",
+    "test_digital",
+    "test_estructuras",
+    "test_secuencial",
+    "test_ligeros",
+    "test_nucleo",
+    "test_validar_pau",
+    "test_convocatorias",
+    "test_pau_v1",
+    "test_makeexam",
+    "test_curriculo",
+    "test_catalogos",
+    "test_guarda_f2",
+    "test_profesorado",
+    "test_backup",
+    "test_pau_store",
+    "test_pau_v2",
+    "test_pau_v2_validator"
+  ],
+  "suite_tests": [
+    {
+      "id": "test_func",
+      "path": "tools/test_func.py",
+      "scope": "F1 · portal y máquinas térmicas",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_neumatica",
+      "path": "tools/test_neumatica.py",
+      "scope": "F1 · neumática",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_automaticos",
+      "path": "tools/test_automaticos.py",
+      "scope": "F1 · sistemas automáticos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_materiales",
+      "path": "tools/test_materiales.py",
+      "scope": "F1 · materiales",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_alterna",
+      "path": "tools/test_alterna.py",
+      "scope": "F1 · corriente alterna",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_digital",
+      "path": "tools/test_digital.py",
+      "scope": "F1 · electrónica digital combinacional",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_estructuras",
+      "path": "tools/test_estructuras.py",
+      "scope": "F1 · estructuras",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_secuencial",
+      "path": "tools/test_secuencial.py",
+      "scope": "F1 · electrónica digital secuencial",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_ligeros",
+      "path": "tools/test_ligeros.py",
+      "scope": "F1 · laboratorios ligeros A/E/G",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_nucleo",
+      "path": "tools/test_nucleo.py",
+      "scope": "F1 · núcleo y contratos transversales",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_validar_pau",
+      "path": "tools/test_validar_pau.py",
+      "scope": "F1 · validador PAU",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_convocatorias",
+      "path": "tools/test_convocatorias.py",
+      "scope": "F1 · convocatorias PAU",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pau_v1",
+      "path": "tools/test_pau_v1.py",
+      "scope": "F1 · regresión PAU v1",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_makeexam",
+      "path": "tools/test_makeexam.py",
+      "scope": "F1 · motor de examen",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_curriculo",
+      "path": "tools/test_curriculo.py",
+      "scope": "F2 · currículo y correspondencias",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_catalogos",
+      "path": "tools/test_catalogos.py",
+      "scope": "F2 · catálogos",
+      "required": true,
+      "dependencies": []
+    },
+     {
+      "id": "test_guarda_f2",
+      "path": "tools/test_guarda_f2.py",
+      "scope": "Transversal » contrato F2/F1",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_profesorado",
+      "path": "tools/test_profesorado.py",
+      "scope": "F2 · página del profesorado",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_backup",
+      "path": "tools/test_backup.py",
+      "scope": "F1 · copia del progreso",
+      "required": true,
+      "dependencies": []
+    },
+     {
+      "id": "test_pau_store",
+      "path": "tools/test_pau_store.mjs",
+      "scope": "F1 · almacén PAU",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pau_v2",
+      "path": "tools/test_pau_v2.mjs",
+      "scope": "F1 · motor PAU v2",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pau_v2_validator",
+      "path": "tools/test_pau_v2_validator.py",
+      "scope": "F1 · validador PAU v2",
+      "required": true,
+      "dependencies": []
+    }
+  ],
+  "optional_tests": [
+    {
+      "id": "test_equiv",
+      "path": "tools/test_equiv.py",
+      "reason": "Solo se ejecuta si existe una copia local externa; no forma parte de GitHub Actions y nunca se considera PASS por su ausencia.",
+      "runs_in_ci": false,
+      "conditional": true
+    }
+  ],
+  "bank_contract_tests": [
+    "test_pau_v1",
+    "test_convocatorias",
+    "test_validar_pau",
+    "test_nucleo"
+  ],
+  "lab_tests": {
+    "maquinas-termicas": [
+      "test_func"
+    ],
+    "neumatica": [
+      "test_neumatica"
+    ],
+    "automaticos": [
+      "test_automaticos"
+    ],
+    "materiales": [
+      "test_materiales"
+    ],
+    "alterna": [
+      "test_alterna"
+    ],
+    "digital-combinacional": [
+      "test_digital",
+      "test_secuencial",
+      "test_ligeros"
+    ],
+    "digital-secuencial": [
+      "test_secuencial"
+    ],
+    "estructuras": [
+      "test_estructuras"
+    ],
+    "informaticos": [
+      "test_ligeros"
+    ],
+    "proyectos": [
+      "test_ligeros"
+    ],
+    "sostenible": [
+      "test_ligeros"
+    ]
+  },
+  "generator_tests": {
+    "tools/gen_banco_maquinas_termicas.py": [
+      "test_func"
+    ],
+    "tools/gen_banco_neumatica.py": [
+      "test_neumatica"
+    ],
+    "tools/gen_banco_automaticos.py": [
+      "test_automaticos"
+    ],
+    "tools/gen_banco_materiales.py": [
+      "test_materiales"
+    ],
+    "tools/gen_banco_alterna.py": [
+      "test_alterna"
+    ],
+    "tools/gen_banco_digital.py": [
+      "test_digital"
+    ],
+    "tools/gen_banco_secuencial.py": [
+      "test_secuencial"
+    ],
+    "tools/gen_banco_estructuras.py": [
+      "test_estructuras"
+    ],
+    "tools/gen_banco_informaticos.py": [
+      "test_ligeros"
+    ],
+    "tools/gen_banco_proyectos.py": [
+      "test_ligeros"
+    ],
+    "tools/gen_banco_sostenible.py": [
+      "test_ligeros"
+    ]
+  },
+  "rules": [
+    {
+      "id": "A1",
+      "description": "Infraestructura global, workflow, build o selector CI",
+      "patterns": [
+        ".github/workflows/",
+        "tools/test_all.sh",
+        "tools/ci/",
+        "build.py",
+        "src/platform.json",
+        "src/core/",
+        "tools/pau_data.js",
+        "tools/search_index.js",
+        "tools/stats.js"
+      ],
+      "global": true
+    },
+    {
+      "id": "A2",
+      "description": "Configuración compartida de asignaturas",
+      "exact": [
+        "src/tei2/asignatura.json"
+      ],
+      "global": true
+    },
+    {
+      "id": "A3",
+      "description": "Núcleo y datos PAU",
+      "patterns": [
+        "src/tei2/pau/",
+        "tools/fixtures/"
+      ],
+      "exact": [
+        "src/tei2/pau_claves.json",
+        "tools/validar_pau.py",
+        "tools/congelar_pau.py",
+        "tools/gen_claves_pau.py",
+        "tools/pau_conv_check.js"
+      ],
+      "tests": [
+        "test_validar_pau",
+        "test_convocatorias",
+        "test_pau_v1",
+        "test_makeexam",
+        "test_backup",
+        "test_nucleo",
+        "test_pau_store",
+        "test_pau_v2",
+        "test_pau_v2_validator"
+      ]
+    },
+    {
+      "id": "A13",
+      "description": "Metadatos lab.json leiídos también por F2",
+      "pattern_regex": "^src/tei2/[^/]+/lab\\.json$",
+      "dynamic": "lab_tests"
+    },
+    {
+      "id": "A4",
+      "description": "Máquinas térmicas",
+      "patterns": [
+        "src/tei2/maquinas-termicas/"
+      ],
+      "tests": [
+        "test_func"
+      ]
+    },
+    {
+      "id": "A5",
+      "description": "Neumática",
+      "patterns": [
+        "src/tei2/neumatica/"
+      ],
+      "tests": [
+        "test_neumatica"
+      ]
+    },
+     {
+      "id": "A6",
+      "description": "Sistemas automáticos",
+      "patterns": [
+        "src/tei2/automaticos/"
+      ],
+      "tests": [
+        "test_automaticos"
+      ]
+    },
+    {
+      "id": "A7",
+      "description": "Materiales",
+      "patterns": [
+        "src/tei2/materiales/"
+      ],
+      "tests": [
+        "test_materiales"
+      ]
+    },
+    {
+      "id": "A8",
+      "description": "Corriente alterna",
+      "patterns": [
+        "src/tei2/alterna/"
+      ],
+      "tests": [
+        "test_alterna"
+      ]
+    },
+     {
+      "id": "A9",
+      "description": "Digital combinacional y enlaces simbólicos",
+      "patterns": [
+        "src/tei2/digital-combinacional/"
+      ],
+      "tests": [
+        "test_digital",
+        "test_secuencial",
+        "test_ligeros"
+      ]
+    },
+     {
+      "id": "A10",
+      "description": "Digital secuencial",
+      "patterns": [
+        "src/tei2/digital-secuencial/"
+      ],
+      "tests": [
+        "test_secuencial"
+      ]
+    },
+     {
+      "id": "A11",
+      "description": "Estructuras",
+      "patterns": [
+        "src/tei2/estructuras/"
+      ],
+      "tests": [
+        "test_estructuras"
+      ]
+    },
+    {
+      "id": "A12",
+      "description": "Bloques ligeros y generadores compartidos",
+      "patterns": [
+        "src/tei2/informaticos/",
+        "src/tei2/proyectos/",
+        "src/tei2/sostenible/",
+        "tools/banco_comun.py"
+      ],
+      "exact": [
+        "tools/gen_banco_informaticos.py",
+        "tools/gen_banco_proyectos.py",
+        "tools/gen_banco_sostenible.py"
+      ],
+      "tests": [
+        "test_ligeros"
+      ]
+    },
+    {
+      "id": "A14",
+      "description": "Generadores de bancos de laboratorios F1",
+      "dynamic": "generator_tests"
+    },
+    {
+      "id": "A15",
+      "description": "Datos y validadores curriculares F2",
+      "patterns": [
+        "src/curriculo/",
+        "src/tei2/f2/"
+      ],
+      "exact": [
+        "tools/validar_curriculo.py",
+        "tools/validar_correspondencias.py"
+      ],
+      "tests": [
+        "test_curriculo",
+        "test_profesorado"
+      ]
+    },
+     {
+      "id": "A16",
+      "description": "Página F2 del profesorado",
+      "patterns": [
+        "src/f2/"
+      ],
+      "tests": [
+        "test_profesorado"
+      ]
+    },
+     {
+      "id": "A17",
+      "description": "Guarda F2/F1",
+      "exact": [
+        "tools/guarda_f2.py",
+        "tools/test_guarda_f2.py"
+      ],
+      "tests": [
+        "test_guarda_f2",
+        "test_profesorado"
+      ]
+    },
+    {
+      "id": "A18",
+      "description": "Modificación de una prueba de la suite",
+      "pattern_regex": "^tools/(test_[A-Za-z0-9_]+)\\.(py|mjs)$",
+      "dynamic": "test_file"
+    },
+     {
+      "id": "A19",
+      "description": "Documentación sin código ejecutable",
+      "patterns": [
+        "docs/"
+      ],
+      "exact": [
+        "README.md",
+        "PROTOCOLO_TRABAJO_EDUCAPP.md",
+        "LICENSE"
+      ],
+      "no_tests": true
+    },
+    {
+      "id": "A20",
+      "description": "Ruta no clasificada; regla conservadora global",
+      "fallback": true,
+      "global": true
+    }
+  ],
+  "prerequisites": [
+    "build.py",
+    "tools/gen_claves_pau.py"
+  ]
+}
