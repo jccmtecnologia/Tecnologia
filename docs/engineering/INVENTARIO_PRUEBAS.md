@@ -1,7 +1,7 @@
 # Inventario de pruebas y matriz de activación
 
-**Referencia observada:** `main` en `35c4810aeef870081e4bcd1ba39658302ab94fcc` (6-12-2026, 11:11 UTC)  
-**Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados** (lectura del código y registros de CI); la sección 4 es una **propuesta** de activación que todavía no aplica ningún workflow.
+**Referencia observada:** `main` en `7741a10eeb80997e0b4f4e141811daedb7ae0941` (6-12-2026)  
+**Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados**; la sección 4 es una matriz **experimental/propuesta** usada únicamente para calcular la selección sombra de CI-OPT-01. No controla ni reduce la ejecución real del workflow.
 
 Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva: [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md).
 
@@ -22,6 +22,8 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 ## 2. Inventario [Observado]
 
 **Ejecuciones completas recientes (observadas):**
+
+- **HEAD actual de `main`:** `7741a10eeb80997e0b4f4e141811daedb7ae0941`. Run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; suite global completada. Run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231: `build CANCELLED`; no cuenta como validación superada.
 - **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El paso «Generar y probar» duró **36 min 48 s** (10:24:08–11:00:57 UTC); el trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
 - **PR #21, HEAD previo a sincronización:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), workflow run #219, commit `20595ada81bacc0e6728232e298c1b60fbc7b67e`. `build` SUCCESS y «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED. No valida el HEAD sincronizado y actualizado actual de PR #21.
 - **main tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
@@ -119,7 +121,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 
 | # | Archivos modificados | Pruebas que se activan | Nivel |
 |---|---|---|---|
-| A1 | `.github/workflows/**`, `tools/test_all.sh`, `build.py`, `src/platform.json`, `src/core/**` (incluidos `sw.template.js`, `LEEME.txt`, `css`, `fonts`, `icons`, `vendor`), `tools/pau_data.js`, `tools/search_index.js`, `tools/stats.js` | **Global** (`test_all.sh`) | N4 |
+| A1 | `.github/workflows/**`, `tools/ci/**` (selector e infraestructura sombra), `tools/test_all.sh`, `build.py`, `src/platform.json`, `src/core/**` (incluidos `sw.template.js`, `LEEME.txt`, `css`, `fonts`, `icons`, `vendor`), `tools/pau_data.js`, `tools/search_index.js`, `tools/stats.js` | **Global** (`test_all.sh`) | N4 |
 | A2 | `src/tei2/asignatura.json` | **Global** (lista de laboratorios, configuración PAU, convocatorias; lo leen F1 y F2) | N4 |
 | A3 | `src/tei2/pau/**`, `src/tei2/pau_claves.json`, `tools/validar_pau.py`, `tools/congelar_pau.py`, `tools/gen_claves_pau.py`, `tools/pau_conv_check.js`, `tools/fixtures/**` | `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_backup`, `test_nucleo`, `test_pau_store.mjs`, `test_pau_v2.mjs`, `test_pau_v2_validator.py` | N2+N3 |
 | A4 | `src/tei2/maquinas-termicas/**` | `test_func` + contratos de banco (C) | N1+N3 |
@@ -144,9 +146,11 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 
 Notas:
 
-- En `main` se ejecuta siempre la suite global. Antes de solicitar la fusión de una PR se exige la validación que corresponda a su riesgo y dependencias, y la suite global solo en los casos de CI_POLICY §7.3.
-- La matriz se debe recalibrar porque PR #10 y #11 ya están fusionadas: se han incorporado las pruebas de almacén PAU y motor/validador v2, además de `test_catalogos`. La matriz sigue siendo propuesta y no se utiliza para seleccionar CI.
-- Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere una decisión aparte y pruebas de que el afinado no pierde fallos (ver «modo sombra» en CI-OPT-01).
+- En `main` se ejecuta siempre la suite global. El selector de CI-OPT-01 solo calcula e informa una propuesta; no omite ni sustituye pruebas.
+- La matriz se recalibró tras PR #10 y #11: incluye almacén PAU, motor/validador v2 y `test_catalogos`. Su uso actual es exclusivamente experimental en modo sombra; el apartado 7 de `CI_POLICY.md` conserva su estado de propuesta.
+- El mapa de `tools/ci/mapa_pruebas.json` incluye 22 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
+- La regla A1 incorpora `tools/ci/**`: cualquier cambio en el propio selector, su mapa o sus pruebas exige selección global en el informe sombra.
+- Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere evidencia de que no se pierden fallos.
 
 ## 5. Validación local de referencia [Observado]
 
