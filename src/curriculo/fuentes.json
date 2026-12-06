@@ -328,24 +328,7 @@
             "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
             "estado": "revisada"
           }
-        }
-      ]
-    },
-    {
-      "id": "d19-2024-ti",
-      "tipo": "norma",
-      "titulo": "Decreto 19/2024, de 9 de abril",
-      "jurisdiccion": "autonomica-clm",
-      "publicacion": {
-        "boletin": "DOCM",
-        "numero": 74,
-        "fecha": "2024-04-16"
-      },
-      "situacionNormativa": "desconocida",
-      "aplicabilidad": "pendiente-determinar",
-      "estadoCotejo": "revisada-modificaciones",
-      "urlOficial": "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf",
-      "aliases": [
+        },
         {
           "catalogo": "clm-d83-2022.ti",
           "id": "d19-2024",
@@ -359,6 +342,9 @@
             "estado": "revisada"
           }
         }
+      ],
+      "urlOficialAlternativas": [
+        "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf"
       ]
     },
     {
