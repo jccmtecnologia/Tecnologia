@@ -129,14 +129,14 @@ def validate(registry, catalogs=None):
     return errors
 
 
-def legacy_sources(registry, catalog):
-    """Proyecta los metadatos históricos sin cambiar el contrato f2.curriculo.v1."""
+def legacy_sources(registry, catalog, local_sources):
+    """Proyecta metadatos históricos en el orden original, sin cambiar f2.curriculo.v1."""
     aliases = {}
     for source in registry["fuentes"]:
         for alias in source["aliases"]:
             if alias["catalogo"] == catalog:
                 aliases[alias["id"]] = alias["legacy"]
-    return aliases
+    return [aliases[item["id"]] for item in local_sources]
 
 
 def load_registry(root=ROOT):
