@@ -149,7 +149,7 @@ Notas:
 
 - En `main` se ejecuta siempre la suite global. El selector de CI-OPT-01 solo calcula e informa una propuesta; no omite ni sustituye pruebas.
 - La matriz se recalibró tras PR #10 y #11: incluye almacén PAU, motor/validador v2 y `test_catalogos`. Su uso actual es exclusivamente experimental en modo sombra; el apartado 7 de `CI_POLICY.md` conserva su estado de propuesta.
-- El mapa de `tools/ci/mapa_pruebas.json` incluye 22 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
+- El mapa de `tools/ci/mapa_pruebas.json` incluye 23 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
 - La regla A1 incorpora `tools/ci/**`: cualquier cambio en el propio selector, su mapa o sus pruebas exige selección global en el informe sombra.
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere evidencia de que no se pierden fallos.
 
