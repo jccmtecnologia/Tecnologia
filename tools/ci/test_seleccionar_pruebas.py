@@ -92,7 +92,7 @@ class SelectorRulesTests(unittest.TestCase):
         p = self.plan(["tools/validar_fuentes.py"])
         self.assertEqual(p["scopes"], ["F2"])
         self.assertEqual(set(p["selected_tests"]), {
-            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado"
+            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado", "test_fuentes_enlaces"
         })
 
     def test_consulta_json_and_link_helpers_select_shared_contracts(self):
