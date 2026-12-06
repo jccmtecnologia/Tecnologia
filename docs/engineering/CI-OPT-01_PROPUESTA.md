@@ -35,7 +35,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 
 ### Fase 0 · Prerrequisitos (decisión del usuario, sin código)
 
-- Aprobar `CI_POLICY.md` y la matriz de activación del inventario.
+- Revisar y, si procede, aprobar las concreciones operativas del apartado 7 de `CI_POLICY.md` y la matriz de activación del inventario. Los apartados 1–6 trasladan la política ya aprobada.
 - PR #10 y #11 ya están fusionadas. Cualquier cambio futuro de CI debe partir del `main` actual y mantener las tres pruebas PAU v2 integradas; no modificar `test_all.sh` ni pruebas sin un scope y validación propios.
 
 ### Fase 1 · Selector en modo sombra (sin cambiar qué se ejecuta)
