@@ -6,8 +6,8 @@
 
 ## 1. Problema [Observado]
 
-- Cada push a cualquier rama ejecuta la suite global completa, en serie: **27–31 min** según el run ([47408399724](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47408399724), `main` `aae5b6a`: 26 min 53 s en el paso de pruebas y 27 min 37 s el trabajo `build`; [47399232882](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47399232882), `8dd9eca`: 31 min 26 s en el paso de pruebas).
-- Las ocho pruebas de laboratorio con navegador suman unos **21–24 min** de ese tiempo (`test_ligeros` sola, 5–6 min).
+- Cada push a cualquier rama ejecuta la suite global completa, en serie. Las medidas de 26–31 min citadas abajo son históricas (runs 47408399724 y 47399232882). Una ejecución posterior, run [47580864848](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47580864848), midió 29 min 27 s en «Generar y probar» sobre una rama documental con las 22 pruebas obligatorias actuales; los tiempos varían según el runner y el contexto.
+- En la medición histórica del run 47408399724, las ocho pruebas de laboratorio con navegador sumaban unos **21–24 min** (`test_ligeros` sola, 5–6 min); no es una medición individual actualizada.
 - Un cambio solo documental (p. ej. PR #8 o #14) consume la misma media hora.
 - `concurrency: cancel-in-progress: true` también actúa en `main`: el run [47364361478](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47364361478) de `519140d` (PR #14, documental) quedó cancelado por el push de `dc6765e` (PR #13). Ese caso no tuvo consecuencias, pero el mecanismo puede dejar un commit de `main` sin validar si el siguiente push no lo cubre.
 
