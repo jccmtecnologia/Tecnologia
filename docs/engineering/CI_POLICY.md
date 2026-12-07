@@ -1,14 +1,14 @@
 # Política de ingeniería, validación y CI de EducApp
 
 **Versión:** 1.0 · **Estado:** traslado documental; apartados 1–6 aprobados, apartado 7 propuesto para revisión  
-**Repositorio:** `jccmtecnologia/Tecnologia` · **Referencia observada:** `main` en `35c4810aeef870081e4bcd1ba39658302ab94fcc` (6-12-2026)  
+**Repositorio:** `jccmtecnologia/Tecnologia` · **Referencia observada:** `main` en `3c2746766bbc7d5a117445e9e60ccc341c73bacf` (7-12-2026)  
 **Origen:** política transversal aprobada por el usuario e incorporada a las instrucciones de los proyectos de ChatGPT y Claude («EducApp — metodología de trabajo y validación»). Este documento la traslada al repositorio y la concreta para su estructura real.
 
 Documentos relacionados:
 
 - [`PROTOCOLO_TRABAJO_EDUCAPP.md`](../../PROTOCOLO_TRABAJO_EDUCAPP.md): roles, autoridad de las decisiones, autorizaciones y flujo de trabajo. Esta política **no lo sustituye**: lo complementa en lo técnico (cómo se valida y cómo se usa la CI).
 - [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md): inventario de pruebas, clasificación y matriz de activación por archivos modificados.
-- [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md): riesgos de paralelización y diseño propuesto (no implementado) de CI selectiva.
+- [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md): riesgos de paralelización y estado de la fase 1 en modo sombra; las fases de ejecución selectiva y paralelización siguen pendientes.
 - [`../DIAGRAMA_DEPENDENCIAS.md`](../DIAGRAMA_DEPENDENCIAS.md): ramas, PR, módulos y dependencias.
 
 ## 0. Cómo leer este documento
@@ -59,7 +59,7 @@ Cuatro niveles:
 - **Ejecutar también la suite global periódicamente**, en los hitos de validación establecidos para el proyecto.
 - **Una prueba omitida nunca es un PASS.**
 
-Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. No hay todavía detección de cambios ni paralelización; la propuesta para introducirlas es [CI-OPT-01](CI-OPT-01_PROPUESTA.md).
+Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. CI-OPT-01 fase 1 ya detecta y clasifica cambios y calcula una selección propuesta en modo sombra, comparándola con la suite global real. No hay ejecución selectiva efectiva ni paralelización; ambas siguen sujetas a fases y autorizaciones independientes.
 
 ## 4. Disciplina de trabajo [Aprobado]
 
@@ -129,9 +129,11 @@ La suite global (N4) es obligatoria solo en estos casos:
 3. Cambios de arquitectura, build o infraestructura global: el build, el núcleo, `asignatura.json`, la infraestructura de pruebas o el workflow.
 4. Cuando el análisis de impacto del cambio lo requiera.
 
+**Límite actual de CI-OPT-01:** la fase 1 calcula una selección propuesta en modo sombra y la compara con la suite global realmente ejecutada. Hasta que la fase 2 se autorice e integre expresamente, esa propuesta no sustituye el análisis de impacto ni puede justificar omitir pruebas; `pages.yml` sigue ejecutando la suite global completa.
+
 ### 7.4 Cambios solo documentales
 
-Un cambio limitado a `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md` o `LICENSE` no altera la salida del build (por inspección de `build.py`: no lee esos archivos). Su validación es: diff limitado a esas rutas, enlaces relativos existentes y revisión del contenido. Mientras CI-OPT-01 no esté implementada, la CI seguirá ejecutando la suite global también en estas ramas; su resultado se informa como evidencia adicional, no como requisito del cambio documental.
+Un cambio limitado a `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md` o `LICENSE` no altera la salida del build (por inspección de `build.py`: no lee esos archivos). Su validación es: diff limitado a esas rutas, enlaces relativos existentes y revisión del contenido. Con la fase 1 de CI-OPT-01 en modo sombra, la CI sigue ejecutando la suite global completa también en estas ramas. El selector puede informar `NO APLICA` para pruebas funcionales, pero ese estado solo describe la propuesta y no convierte la suite real ni las pruebas no ejecutadas en PASS.
 
 ### 7.5 Pruebas nuevas
 
