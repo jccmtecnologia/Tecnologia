@@ -72,7 +72,7 @@ def classify_scope(p):
     if starts(p,["docs/"]) or p in {"README.md","PROTOCOLO_TRABAJO_EDUCAPP.md","LICENSE"}: return "documentación"
     if starts(p,[".github/workflows/","tools/ci/","tools/test_all.sh","build.py","src/platform.json","src/core/","tools/pau_data.js","tools/search_index.js","tools/stats.js"]): return "CI/build/dependencias"
     if p in {"src/tei2/asignatura.json","src/tei1/asignatura.json"} or p in {"tools/guarda_f2.py","tools/test_guarda_f2.py","tools/fuentes_enlaces.py"} or re.match(r"^src/tei2/[^/]+/(lab\.json|banco\.js)$",p) or re.match(r"^src/[^/]+/(?:[^/]+/)?consulta\.json$",p): return "compartido"
-    if starts(p,["src/curriculo/","src/tei2/f2/","src/f2/"]) or p in {"tools/validar_curriculo.py","tools/validar_correspondencias.py","tools/validar_fuentes.py"}: return "F2"
+    if starts(p,["src/curriculo/","src/tei2/f2/","src/f2/"]) or p in {"tools/validar_curriculo.py","tools/validar_correspondencias.py","tools/validar_fuentes.py","tools/validar_catalogos.py"}: return "F2"
     if p.startswith("tools/test_"): return "CI/build/dependencias"
     if starts(p,["src/tei2/","src/tei1/","tools/"]) or p=="build.py": return "F1"
     return "otros"

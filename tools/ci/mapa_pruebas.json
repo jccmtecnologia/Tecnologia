@@ -324,6 +324,9 @@
         "tools/search_index.js",
         "tools/stats.js"
       ],
+      "exact": [
+        ".gitignore"
+      ],
       "global": true
     },
     {
@@ -482,7 +485,8 @@
       ],
       "exact": [
         "tools/validar_curriculo.py",
-        "tools/validar_correspondencias.py"
+        "tools/validar_correspondencias.py",
+        "tools/validar_catalogos.py"
       ],
       "tests": [
         "test_curriculo",

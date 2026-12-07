@@ -90,6 +90,22 @@ class SelectorRulesTests(unittest.TestCase):
         })
         self.assertEqual(p["scopes"], ["F2"])
 
+    def test_catalog_validator_is_classified_and_selects_f2_contracts(self):
+        # antes caía en A20 (indeterminada) y ponía en rojo el paso de comparación del CI
+        p = self.plan(["tools/validar_catalogos.py"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A15")
+        self.assertNotEqual(p["status"], "INDETERMINADO")
+        self.assertEqual(p["scopes"], ["F2"])
+        self.assertEqual(set(p["selected_tests"]), {
+            "test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado", "test_fuentes_enlaces"
+        })
+
+    def test_gitignore_is_global_not_indeterminate(self):
+        p = self.plan([".gitignore"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A1")
+        self.assertEqual(p["status"], "GLOBAL")
+        self.assertEqual(p["selected_tests"], DATA["global_test_set"])
+
     def test_f2_source_validator_is_classified_as_f2(self):
         p = self.plan(["tools/validar_fuentes.py"])
         self.assertEqual(p["scopes"], ["F2"])
@@ -250,8 +266,8 @@ class SelectorRulesTests(unittest.TestCase):
         for path in ("build.py", "tools/search_index.js", "tools/test_all.sh"):
             with self.subTest(path=path):
                 self.assertEqual(self.plan([path])["status"], "GLOBAL")
-        # .gitignore no está clasificado: regla conservadora global, no selección
-        self.assertEqual(self.plan([".gitignore"])["status"], "INDETERMINADO")
+        # .gitignore está clasificado como global (A1) desde la PR #37
+        self.assertEqual(self.plan([".gitignore"])["status"], "GLOBAL")
 
     def test_coverage_check_detects_a_test_missing_from_the_map(self):
         # control negativo de check_suite_coverage con un mapa sin las pruebas de TI I
