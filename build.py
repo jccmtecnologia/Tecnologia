@@ -333,7 +333,7 @@ def build_profesorado(subj, sdir):
     # Sistema visual común: seis estilos, siete paletas y selector compartido; sin runtime funcional del alumnado.
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
     theme_css = fonts_css('pwa', '../../') + CSS_PORTAL + css + rd(SRC, 'f2', 'profesorado-temas.css')
-    skin_code = 'window.PLAT_ROUGH_SRC="../../vendor/rough.js";\\n' + rd(CORE, 'js', 'skin.js').rstrip('\\n') + '\\n'
+    skin_code = 'window.PLAT_ROUGH_SRC="../../vendor/rough.js";\n' + rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n'
     settings_code = rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js')
     sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
     csp = (f"default-src 'none'; script-src {sha(skin_code)} {sha(code)} {sha(settings_code)} 'self'; "
@@ -347,7 +347,7 @@ def build_profesorado(subj, sdir):
     f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
     return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
                  'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
-            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
             f'<header>\n{theme_widget}<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
