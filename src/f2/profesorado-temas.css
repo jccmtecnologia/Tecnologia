@@ -27,10 +27,10 @@ body.lt .empty{color:var(--lt-acc)}
 body.glass{background:var(--g-base);color:var(--ink)}
 body.st-classic{background:var(--bg-grad);color:var(--ink)}
 body.lt{background:var(--paper);color:var(--ink)}
-body.st-paper{background:#fbf8f1;color:#28241f}
-body.st-doodle{background:#fff;color:#3c3c3c}
-body.st-sketch{background:#fff;color:var(--pen)}
-body.st-rough{background:#fffef9;color:#1e1e1e}
+body.st-paper{background:#fbf8f1;color:#28241f;font-family:"Neucha","Patrick Hand","Comic Sans MS",cursive;font-size:17px}
+body.st-doodle{background:#fff;color:#3c3c3c;font-family:"Short Stack","Comic Sans MS",cursive;font-size:16px}
+body.st-sketch{background:#fff;color:var(--pen);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:17px}
+body.st-rough{background:#fffef9;color:#1e1e1e;font-family:"Kalam","Comic Sans MS",cursive;font-size:17px;line-height:1.55}
 body.glass header{background:linear-gradient(120deg,rgba(var(--hi),.13),rgba(var(--hi),.04));-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-bottom:1px solid var(--line);box-shadow:var(--gl-hi),0 10px 40px -20px #000a}
 body.lt header{background:transparent;border-bottom:2px solid var(--ink)}
 body.st-paper header{background:transparent;border-bottom:3px solid #41403e}
