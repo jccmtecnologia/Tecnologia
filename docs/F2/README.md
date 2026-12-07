@@ -29,5 +29,6 @@ Sin identidades, expedientes, grupos, matrículas, horarios, actas, calificacion
 - [Propuesta funcional](PROPUESTA_FUNCIONAL.md)
 - [Especificación técnica](ESPECIFICACION_TECNICA.md)
 - [Roadmap y decisiones](ROADMAP_Y_DECISIONES.md)
+- [Motor de evaluación bidireccional · especificación (borrador)](MOTOR_BIDIRECCIONAL.md)
 
 El protocolo `PROTOCOLO_TRABAJO_EDUCAPP.md` sigue siendo la referencia para roles, autorizaciones y coordinación; esta carpeta no lo duplica.
