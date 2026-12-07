@@ -27,7 +27,7 @@ def run():
     expect(not errors, "F-01: " + str(errors))
     expect(len(registry["fuentes"]) == 13, "F-02: 13 fuentes normalizadas iniciales")
     alias_count = sum(len(source["aliases"]) for source in registry["fuentes"])
-    expect(alias_count == 22, "F-03: 22 entradas locales preservadas como aliases")
+    expect(alias_count == 25, "F-03: 25 entradas locales preservadas como aliases")
 
     # Adaptador: mismos objetos legacy y mismo orden de cada catálogo.
     for _, catalog in catalogs:
@@ -76,7 +76,7 @@ def run():
     expect(any("Aplicabilidad" in error for error in validate(broken, catalogs)),
            "F-13: separación de aplicabilidad y situación normativa")
 
-    print("F2 fuentes: 6 catálogos, 13 fuentes, 22 aliases y 13 grupos de comprobación OK.")
+    print(f"F2 fuentes: {len(CATALOG_PATHS)} catálogos, 13 fuentes, 25 aliases y 13 grupos de comprobación OK.")
 
 
 if __name__ == "__main__":

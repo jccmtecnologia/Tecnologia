@@ -259,6 +259,24 @@
             "estado": "cotejada",
             "id": "d83-2022"
           }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti1",
+          "id": "d83-2022",
+          "legacy": {
+            "norma": "Decreto 83/2022",
+            "boletin": "DOCM",
+            "numero": 134,
+            "fecha": "2022-07-14",
+            "paginas": [
+              25059,
+              25065
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+            "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
+            "estado": "cotejada",
+            "id": "d83-2022"
+          }
         }
       ]
     },
@@ -311,6 +329,24 @@
             "estado": "revisada-no-afecta-a-tei",
             "id": "errata-d83-2024"
           }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti1",
+          "id": "corr-d83-2024",
+          "legacy": {
+            "id": "corr-d83-2024",
+            "norma": "Corrección de errores del Decreto 83/2022",
+            "boletin": "DOCM",
+            "numero": 30,
+            "fecha": "2024-02-12",
+            "paginas": [
+              5141,
+              5141
+            ],
+            "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisión asistida (7-12-2026): las correcciones afectan a las páginas 24785-24920 del DOCM n.º 134 (códigos de descriptores y mayúsculas), fuera de la sección de Tecnología e Ingeniería (25059-25065); no se ha detectado cambio en competencias, criterios ni saberes de TI I. Pendiente de conformidad docente."
+          }
         }
       ]
     },
@@ -355,6 +391,21 @@
             "url": "https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf",
             "estado": "revisada",
             "id": "d19-2024"
+          }
+        },
+        {
+          "catalogo": "clm-d83-2022.ti1",
+          "id": "d19-2024",
+          "legacy": {
+            "id": "d19-2024",
+            "norma": "Decreto 19/2024, de 9 de abril",
+            "boletin": "DOCM",
+            "numero": 74,
+            "fecha": "2024-04-16",
+            "paginas": null,
+            "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
+            "estado": "revisada",
+            "notaRevisionImpacto": "Revisión asistida (7-12-2026): modifica la ordenación de materias y sustituye el anexo IV (horario), donde figura TI I; no se ha detectado cambio en el texto curricular de TI I del anexo II. Pendiente de conformidad docente."
           }
         }
       ],

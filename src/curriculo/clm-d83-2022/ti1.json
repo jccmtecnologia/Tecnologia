@@ -1,0 +1,1469 @@
+{
+ "esquema": "f2.curriculo.v1",
+ "id": "clm-d83-2022.ti1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "alcance": "Tecnología e Ingeniería I · 1.º Bachillerato. Competencias específicas compartidas con TI II; criterios y saberes propios de TI I (anexo II del Decreto 83/2022).",
+ "fuentes": [
+  {
+   "id": "d83-2022",
+   "norma": "Decreto 83/2022",
+   "boletin": "DOCM",
+   "numero": 134,
+   "fecha": "2022-07-14",
+   "paginas": [
+    25059,
+    25065
+   ],
+   "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+   "urlCopia": "https://master-fps.web.uah.es/documentos_pdf/legislacion/JCLM_decreto_83_bach_2022_6706.pdf",
+   "estado": "cotejada"
+  },
+  {
+   "id": "corr-d83-2024",
+   "norma": "Corrección de errores del Decreto 83/2022",
+   "boletin": "DOCM",
+   "numero": 30,
+   "fecha": "2024-02-12",
+   "paginas": [
+    5141,
+    5141
+   ],
+   "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf",
+   "estado": "revisada",
+   "notaRevisionImpacto": "Revisión asistida (7-12-2026): las correcciones afectan a las páginas 24785-24920 del DOCM n.º 134 (códigos de descriptores y mayúsculas), fuera de la sección de Tecnología e Ingeniería (25059-25065); no se ha detectado cambio en competencias, criterios ni saberes de TI I. Pendiente de conformidad docente."
+  },
+  {
+   "id": "d19-2024",
+   "norma": "Decreto 19/2024, de 9 de abril",
+   "boletin": "DOCM",
+   "numero": 74,
+   "fecha": "2024-04-16",
+   "paginas": null,
+   "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
+   "estado": "revisada",
+   "notaRevisionImpacto": "Revisión asistida (7-12-2026): modifica la ordenación de materias y sustituye el anexo IV (horario), donde figura TI I; no se ha detectado cambio en el texto curricular de TI I del anexo II. Pendiente de conformidad docente."
+  }
+ ],
+ "elementos": [
+  {
+   "id": "clm-d83-2022.ti1.ce.1",
+   "tipo": "competencia",
+   "codigo": "1",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Coordinar y desarrollar proyectos de investigación con una actitud crítica y emprendedora, implementando estrategias y técnicas eficientes de resolución de problemas y comunicando los resultados de manera adecuada, para crear y mejorar productos y sistemas de manera continua.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.ce.2",
+   "tipo": "competencia",
+   "codigo": "2",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Seleccionar materiales y elaborar estudios de impacto, aplicando criterios técnicos y de sostenibilidad para fabricar productos de calidad que den respuesta a problemas y tareas planteados, desde un enfoque responsable y ético.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.ce.3",
+   "tipo": "competencia",
+   "codigo": "3",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Utilizar las herramientas digitales adecuadas, analizando sus posibilidades, configurándolas de acuerdo a sus necesidades y aplicando conocimientos interdisciplinares, para resolver tareas, así como para realizar la presentación de los resultados de una manera óptima.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.ce.4",
+   "tipo": "competencia",
+   "codigo": "4",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de la ingeniería.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.ce.5",
+   "tipo": "competencia",
+   "codigo": "5",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Diseñar, crear y evaluar sistemas tecnológicos y robóticos, aplicando conocimientos de programación informática, regulación automática y control, así como las posibilidades que ofrecen las tecnologías emergentes, para estudiar, controlar y automatizar tareas.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.ce.6",
+   "tipo": "competencia",
+   "codigo": "6",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1",
+   "texto": "Analizar y comprender sistemas tecnológicos de los distintos ámbitos de la ingeniería, estudiando sus características, consumo y eficiencia energética, para evaluar el uso responsable y sostenible que se hace de la tecnología.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25061,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25061,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.1.1",
+   "tipo": "criterio",
+   "codigo": "1.1",
+   "padre": "clm-d83-2022.ti1.ce.1",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Investigar y diseñar proyectos que muestren de forma gráfica la creación y mejora de un producto, seleccionando, referenciando e interpretando información relacionada.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.1.2",
+   "tipo": "criterio",
+   "codigo": "1.2",
+   "padre": "clm-d83-2022.ti1.ce.1",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Participar en el desarrollo, gestión y coordinación de proyectos de creación y mejora continua de productos viables y socialmente responsables, identificando mejoras y creando prototipos mediante un proceso iterativo, con actitud crítica, creativa y emprendedora.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.1.3",
+   "tipo": "criterio",
+   "codigo": "1.3",
+   "padre": "clm-d83-2022.ti1.ce.1",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Colaborar en tareas tecnológicas, escuchando el razonamiento de los demás, aportando al equipo a través del rol asignado y fomentando el bienestar grupal y las relaciones saludables e inclusivas.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.1.4",
+   "tipo": "criterio",
+   "codigo": "1.4",
+   "padre": "clm-d83-2022.ti1.ce.1",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Elaborar documentación técnica con precisión y rigor, generando diagramas funcionales y utilizando medios manuales y aplicaciones digitales.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.1.5",
+   "tipo": "criterio",
+   "codigo": "1.5",
+   "padre": "clm-d83-2022.ti1.ce.1",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Comunicar de manera eficaz y organizada las ideas y soluciones tecnológicas, empleando el soporte, la terminología y el rigor apropiados.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.2.1",
+   "tipo": "criterio",
+   "codigo": "2.1",
+   "padre": "clm-d83-2022.ti1.ce.2",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Determinar el ciclo de vida de un producto, planificando y aplicando medidas de control de calidad en sus distintas etapas, desde el diseño a la comercialización, teniendo en consideración estrategias de mejora continua.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.2.2",
+   "tipo": "criterio",
+   "codigo": "2.2",
+   "padre": "clm-d83-2022.ti1.ce.2",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Seleccionar los materiales, tradicionales o de nueva generación, adecuados para la fabricación de productos de calidad basándose en sus características técnicas y atendiendo a criterios de sostenibilidad de manera responsable y ética.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.2.3",
+   "tipo": "criterio",
+   "codigo": "2.3",
+   "padre": "clm-d83-2022.ti1.ce.2",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Fabricar modelos o prototipos empleando las técnicas de fabricación más adecuadas y aplicando los criterios técnicos y de sostenibilidad necesarios.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.3.1",
+   "tipo": "criterio",
+   "codigo": "3.1",
+   "padre": "clm-d83-2022.ti1.ce.3",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Resolver tareas propuestas y funciones asignadas, mediante el uso y configuración de diferentes herramientas digitales de manera óptima y autónoma.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25063,
+     25063
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25063,
+      25063
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.3.2",
+   "tipo": "criterio",
+   "codigo": "3.2",
+   "padre": "clm-d83-2022.ti1.ce.3",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Realizar la presentación de proyectos empleando herramientas digitales adecuadas.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.4.1",
+   "tipo": "criterio",
+   "codigo": "4.1",
+   "padre": "clm-d83-2022.ti1.ce.4",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Resolver problemas asociados a sistemas e instalaciones mecánicas, aplicando fundamentos de mecanismos de transmisión y transformación de movimientos, soporte y unión al desarrollo de montajes o simulaciones.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.4.2",
+   "tipo": "criterio",
+   "codigo": "4.2",
+   "padre": "clm-d83-2022.ti1.ce.4",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Resolver problemas asociados a sistemas e instalaciones eléctricas y electrónicas, aplicando fundamentos de corriente continua y máquinas eléctricas al desarrollo de montajes o simulaciones.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.5.1",
+   "tipo": "criterio",
+   "codigo": "5.1",
+   "padre": "clm-d83-2022.ti1.ce.5",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Controlar el funcionamiento de sistemas tecnológicos y robóticos, utilizando lenguajes de programación informática y aplicando las posibilidades que ofrecen las tecnologías emergentes, tales como inteligencia artificial, internet de las cosas, big data.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.5.2",
+   "tipo": "criterio",
+   "codigo": "5.2",
+   "padre": "clm-d83-2022.ti1.ce.5",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Automatizar, programar y evaluar movimientos de robots, mediante la modelización, la aplicación de algoritmos sencillos y el uso de herramientas informáticas.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.5.3",
+   "tipo": "criterio",
+   "codigo": "5.3",
+   "padre": "clm-d83-2022.ti1.ce.5",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Conocer y comprender conceptos básicos de programación textual, mostrando el progreso paso a paso de la ejecución de un programa a partir de un estado inicial y prediciendo su estado final tras la ejecución.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.6.1",
+   "tipo": "criterio",
+   "codigo": "6.1",
+   "padre": "clm-d83-2022.ti1.ce.6",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Evaluar los distintos sistemas de generación de energía eléctrica y mercados energéticos, estudiando sus características, calculando sus magnitudes y valorando su eficiencia.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.cr.6.2",
+   "tipo": "criterio",
+   "codigo": "6.2",
+   "padre": "clm-d83-2022.ti1.ce.6",
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Analizar las diferentes instalaciones de una vivienda desde el punto de vista de su eficiencia energética, buscando aquellas opciones más comprometidas con la sostenibilidad y fomentando un uso responsable de las mismas.",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   }
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.A",
+   "tipo": "bloque",
+   "codigo": "A",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Proyectos de investigación y desarrollo.",
+   "resumen": "Proyectos de investigación y desarrollo",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.A.01",
+     "codigo": "01",
+     "texto": "Estrategias de gestión y desarrollo de proyectos: diagramas de Gantt, metodologías Agile. Técnicas de investigación e ideación: Design Thinking. Técnicas de trabajo en equipo.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.A.02",
+     "codigo": "02",
+     "texto": "Productos: Ciclo de vida. Estrategias de mejora continua. Planificación y desarrollo de diseño y comercialización. Logística, transporte y distribución. Metrología y normalización. Control de calidad.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.A.03",
+     "codigo": "03",
+     "texto": "Expresión gráfica. Aplicaciones CAD-CAE-CAM. Diagramas funcionales, esquemas y croquis.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.A.04",
+     "codigo": "04",
+     "texto": "Emprendimiento, resiliencia, perseverancia y creatividad para abordar problemas desde una perspectiva interdisciplinar.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.A.05",
+     "codigo": "05",
+     "texto": "Autoconfianza e iniciativa. Identificación y gestión de emociones. El error y la reevaluación como parte del proceso de aprendizaje.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.B",
+   "tipo": "bloque",
+   "codigo": "B",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Materiales y fabricación.",
+   "resumen": "Materiales y fabricación",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.B.01",
+     "codigo": "01",
+     "texto": "Materiales técnicos y nuevos materiales. Clasificación y criterios de sostenibilidad.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.B.02",
+     "codigo": "02",
+     "texto": "Selección y aplicaciones características.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.B.03",
+     "codigo": "03",
+     "texto": "Técnicas de fabricación: Prototipado rápido y bajo demanda. Fabricación digital aplicada a proyectos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.B.04",
+     "codigo": "04",
+     "texto": "Normas de seguridad e higiene en el trabajo.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.C",
+   "tipo": "bloque",
+   "codigo": "C",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Sistemas mecánicos.",
+   "resumen": "Sistemas mecánicos",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.C.01",
+     "codigo": "01",
+     "texto": "Mecanismos de transmisión y transformación de movimientos. Soportes y unión de elementos mecánicos. Diseño, cálculo, montaje y experimentación física o simulada. Aplicación práctica a proyectos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.D",
+   "tipo": "bloque",
+   "codigo": "D",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Sistemas eléctricos y electrónicos.",
+   "resumen": "Sistemas eléctricos y electrónicos",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25064,
+     25064
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25064,
+      25064
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.D.01",
+     "codigo": "01",
+     "texto": "Circuitos y máquinas eléctricas de corriente continua. Interpretación y representación esquematizada de circuitos, cálculo, montaje y experimentación física o simulada. Aplicación práctica a proyectos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25064,
+       25064
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25064,
+        25064
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.E",
+   "tipo": "bloque",
+   "codigo": "E",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Sistemas informáticos. Programación.",
+   "resumen": "Sistemas informáticos. Programación",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25065,
+     25065
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25065,
+      25065
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.E.01",
+     "codigo": "01",
+     "texto": "Fundamentos de la programación textual. Características, elementos y lenguajes.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.E.02",
+     "codigo": "02",
+     "texto": "Proceso de desarrollo: edición, compilación o interpretación, ejecución, pruebas y depuración. Creación de programas para la resolución de problemas. Modularización.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.E.03",
+     "codigo": "03",
+     "texto": "Tecnologías emergentes: internet de las cosas. Aplicación a proyectos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.E.04",
+     "codigo": "04",
+     "texto": "Protocolos de comunicación de redes de dispositivos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.F",
+   "tipo": "bloque",
+   "codigo": "F",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Sistemas automáticos.",
+   "resumen": "Sistemas automáticos",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25065,
+     25065
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25065,
+      25065
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.F.01",
+     "codigo": "01",
+     "texto": "Sistemas de control. Conceptos y elementos. Modelización de sistemas sencillos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.F.02",
+     "codigo": "02",
+     "texto": "Automatización programada de procesos. Diseño, programación, construcción y simulación o montaje.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.F.03",
+     "codigo": "03",
+     "texto": "Sistemas de supervisión (SCADA). Telemetría y monitorización.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.F.04",
+     "codigo": "04",
+     "texto": "Aplicación de las tecnologías emergentes a los sistemas de control.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.F.05",
+     "codigo": "05",
+     "texto": "Robótica. Modelización de movimientos y acciones mecánicas.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "clm-d83-2022.ti1.1.sb.G",
+   "tipo": "bloque",
+   "codigo": "G",
+   "padre": null,
+   "curso": "clm-d83-2022.ti1.1",
+   "texto": "Tecnología sostenible.",
+   "resumen": "Tecnología sostenible",
+   "ref": {
+    "fuente": "d83-2022",
+    "paginas": [
+     25065,
+     25065
+    ]
+   },
+   "verificacion": {
+    "estado": "cotejado",
+    "fecha": "2026-12-07",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "fuente": {
+     "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+     "documento": "DOCM n.º 134, 14-07-2022",
+     "paginasDOCM": [
+      25065,
+      25065
+     ]
+    }
+   },
+   "saberes": [
+    {
+     "id": "clm-d83-2022.ti1.1.sb.G.01",
+     "codigo": "01",
+     "texto": "Sistemas y mercados energéticos. Consumo energético sostenible, técnicas y criterios de ahorro. Suministros domésticos.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    },
+    {
+     "id": "clm-d83-2022.ti1.1.sb.G.02",
+     "codigo": "02",
+     "texto": "Instalaciones en viviendas: eléctricas, de agua y climatización, de comunicación y domóticas. Energías renovables, eficiencia energética y sostenibilidad.",
+     "ref": {
+      "fuente": "d83-2022",
+      "paginas": [
+       25065,
+       25065
+      ]
+     },
+     "verificacion": {
+      "estado": "cotejado",
+      "fecha": "2026-12-07",
+      "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+      "fuente": {
+       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
+       "documento": "DOCM n.º 134, 14-07-2022",
+       "paginasDOCM": [
+        25065,
+        25065
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "pendientes": [],
+ "pendientesFuentes": [],
+ "pendientesDocentes": [
+  "Conformidad docente final del catálogo.",
+  "Cotejo docente del texto literal de las 6 competencias, 17 criterios y 22 saberes: la transcripción procede de una extracción automática y de una comparación asistida, que no sustituyen al cotejo humano.",
+  "Confirmar las páginas DOCM de referencia de cada criterio (la comparación asistida dio resultados de paginación no concordantes para los criterios: 25062-25063 frente a 25063-25064).",
+  "Decidir si las competencias de la materia, que este catálogo duplica deliberadamente para ser independiente de clm-d83-2022.ti (TI II), deben compartirse en una revisión futura de F2."
+ ]
+}
