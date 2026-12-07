@@ -303,8 +303,7 @@ def build_profesorado(subj, sdir):
     """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
     Embebe sin transformar el catálogo curricular (src/curriculo/<norma>/<materia>.json, deducido del id de los elementos)
     y las correspondencias, validados antes con los validadores de F2.1/F2.2; de cada laboratorio solo toma nombre e icono
-    (lab.json) y bloque (asignatura.json), para mostrarlos y enlazarlos. No usa body_open(), skin.js ni ningún script del núcleo o de los laboratorios: no lee ni escribe el
-    almacenamiento del navegador. Devuelve el HTML o None."""
+    (lab.json) y bloque (asignatura.json), para mostrarlos y enlazarlos. Reutiliza únicamente el sistema visual común (skin.js, settings.js y sketchy.js); skin.js persiste exclusivamente plat.style y plat.palette. No carga plat.js, PLAT.store ni lógica funcional del alumnado. Devuelve el HTML o None."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
     from validar_curriculo import validate as validar_catalogo
@@ -331,19 +330,26 @@ def build_profesorado(subj, sdir):
                               for i in subj['labs'] if i['id'] in labs},
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'correspondenciasRuta': os.path.relpath(cp, ROOT).replace(os.sep, '/'),
                       'huella': hashlib.sha256(cat_b + corr_b).hexdigest()[:12]}}
+    # Sistema visual común: seis estilos, siete paletas y selector compartido; sin runtime funcional del alumnado.
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
+    theme_css = fonts_css('pwa', '../../') + CSS_PORTAL + css + rd(SRC, 'f2', 'profesorado-temas.css')
+    skin_code = 'window.PLAT_ROUGH_SRC="../../vendor/rough.js";\\n' + rd(CORE, 'js', 'skin.js').rstrip('\\n') + '\\n'
+    settings_code = rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js')
     sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
-    csp = (f"default-src 'none'; script-src {sha(code)}; style-src {sha(css)}; img-src 'self'; manifest-src 'self'; "
+    csp = (f"default-src 'none'; script-src {sha(skin_code)} {sha(code)} {sha(settings_code)} 'self'; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
+    theme_body = body_open(mode='pwa', up='../../')
+    theme_widget = re.sub(r' data-keys="[^"]*"', ' data-keys=""', THEME)
     title = f'Profesorado · {subj["name"]}'
     # licencia sin atributos style (la CSP de la página no admite estilos en línea)
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
     f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
     return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
                  'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
-            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n</head>\n<body>\n'
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
-            f'<header>\n<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
             'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
@@ -362,7 +368,7 @@ def build_profesorado(subj, sdir):
             f'<footer>{esc(PLATFORM["name"])} · F2.3, consulta para el profesorado. Datos: <code>{esc(datos["meta"]["catalogoRuta"])}</code> y '
             f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}</footer>\n'
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{code}</script>\n</body></html>\n')
+            f'<script>{code}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ build
 def main():
