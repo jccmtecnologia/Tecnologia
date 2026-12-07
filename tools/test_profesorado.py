@@ -69,8 +69,7 @@ hall = [w for w in PROH if w in code_sin_coment]
 ok(not hall, f'estático: el código funcional de F2.3 no accede al almacenamiento, red ni runtime del alumnado {hall}')
 ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: solo se incorpora el motor visual, nunca plat.js ni PLAT.store')
 ok('localStorage' in skin_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las preferencias visuales comunes')
-ok(not re.search(r'\\bstyle\\s*=', settings_code), 'estático: el selector común no genera atributos style en línea')
-ok(all(f'data-pal={p}' in styles[0][1] for p in ['actual','dark','violet','ocean','mint','sunset','peach']) if 'styles' in locals() else True, 'estático: las siete muestras de paleta tienen CSS propio')
+ok(not re.search(r'\bstyle\s*=', settings_code), 'estático: el selector común no genera atributos style en línea')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 cspv = csp.group(1) if csp else ''
 hash = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
@@ -78,6 +77,7 @@ scripts_allowed = re.search(r'(?:^|;)\s*script-src\s+([^;]+)', cspv)
 style_allowed = re.search(r'(?:^|;)\s*style-src\s+([^;]+)', cspv)
 ok(scripts_allowed and all(hash(s) in scripts_allowed.group(1).split() for s in (skin_code,code,settings_code)) and "'self'" in scripts_allowed.group(1), 'CSP: huellas exactas de skin, F2.3 y selector; solo scripts locales adicionales para Rough')
 styles = re.findall(r'<style\b([^>]*)>(.*?)</style>', HTML, re.S)
+ok(all(f'data-pal={p}' in styles[0][1] for p in ['actual','dark','violet','ocean','mint','sunset','peach']) if styles else False, 'estático: las siete muestras de paleta tienen CSS propio')
 ok(len(styles) == 1 and not styles[0][0].strip() and style_allowed and hash(styles[0][1]) in style_allowed.group(1), 'CSP: una hoja embebida autorizada por su huella')
 ok("font-src 'self'" in cspv and "img-src 'self' data:" in cspv and "connect-src 'none'" in cspv and "default-src 'none'" in cspv, 'CSP: fuentes e imágenes solo locales/datos, sin conexiones ni recursos por defecto')
 ok(not re.search(r'\bstyle="', HTML), 'estático: sin atributos style en línea')
