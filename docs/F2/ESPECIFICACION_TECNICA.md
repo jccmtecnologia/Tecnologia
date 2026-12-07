@@ -23,4 +23,6 @@ No crear adaptadores generales aún. Un piloto debe especificar ID/versión de l
 Validar estructura/IDs/fuentes del catálogo, aislamiento entre currículo y configuración, importación/exportación implementada, entradas inválidas y regresión del módulo afectado. Contrato F1/C2 solo si se modifica una integración. El cotejo humano de la norma no se sustituye con pruebas automáticas.
 
 ## 7. Decisiones aplazadas
-Motor general, motor inverso, Evidence API universal, persistencia multidispositivo, PDF/XLSX complejos y sincronización externa requieren caso de uso y análisis propios.
+Motor general, Evidence API universal, persistencia multidispositivo, PDF/XLSX complejos y sincronización externa requieren caso de uso y análisis propios.
+
+El motor de evaluación bidireccional (directo e inverso) ya tiene caso de uso y especificación en borrador: [MOTOR_BIDIRECCIONAL.md](MOTOR_BIDIRECCIONAL.md). Esa especificación no autoriza su implementación.
