@@ -1,0 +1,293 @@
+"""Aislamiento de laboratorios, asignaturas, almacenamiento y publicación (TI I junto a TI II).
+
+Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni out/ del repositorio):
+  A. Laboratorios: un laboratorio que no compila no deja artefactos a medias, no cambia los de los demás (tampoco los de otro
+     laboratorio de su misma asignatura), se nombra en el error, y sin --tolerante el build falla sin sustituir la
+     distribución anterior. Los recursos declarados en lab.json son los que existen y los que se incrustan en la página.
+  B. Asignaturas: los artefactos funcionales de TI II son idénticos byte a byte con y sin TI I (build completo y selectivo);
+     cambian solo los artefactos compartidos que se enumeran. Las claves de almacenamiento no se cruzan (comprobado en el
+     navegador con PLAT.store y la copia del progreso). Una asignatura mal configurada se diagnostica antes de escribir nada.
+     Un build selectivo o tolerante es de validación: no puede escribir en dist/ ni out/ y queda marcado como no publicable.
+  C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado.
+  D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
+  E. Navegador: un error que solo aparece al ejecutar el laboratorio no lo detecta el build; lo detecta la carga en el navegador.
+Requiere node, Playwright y Google Chrome (como el resto de pruebas de navegador)."""
+import os, sys, shutil, subprocess, tempfile, hashlib, json, re, zipfile, time, threading, functools, http.server
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = tempfile.mkdtemp(prefix='aislamiento-')
+fails, t0 = [], time.time()
+def ok(c, m):
+    print(('✔ ' if c else '✘ ') + m)
+    if not c: fails.append(m)
+    return c
+
+def copia(nombre):
+    dst = os.path.join(T, nombre)
+    shutil.copytree(D, dst, ignore=shutil.ignore_patterns('dist', 'out', 'node_modules', '.git', 'shots', '__pycache__', '*.construyendo'))
+    return dst
+def build(root, *args, env=None):
+    e = dict(os.environ); e.pop('BUILD_TOLERANTE', None); e.update(env or {})
+    return subprocess.run([sys.executable, os.path.join(root, 'build.py'), *args], capture_output=True, text=True, env=e, cwd=root)
+def salida(nombre): return ['--dist', os.path.join(T, nombre, 'dist'), '--out', os.path.join(T, nombre, 'out')]
+def contenido(p):
+    """hash del contenido; en los zip, de sus entradas (la fecha de cada entrada cambia en cada ejecución)."""
+    if p.endswith('.zip'):
+        with zipfile.ZipFile(p) as z: return hashlib.sha256(repr([(n, z.read(n)) for n in sorted(z.namelist())]).encode()).hexdigest()
+    with open(p, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()
+def huellas(base):
+    """{ruta relativa: hash} de dist/ y out/ de una salida; {} si no existe."""
+    h = {}
+    for top in ('dist', 'out'):
+        for dp, _, fs in os.walk(os.path.join(base, top)):
+            for f in fs:
+                p = os.path.join(dp, f); h[os.path.relpath(p, base).replace(os.sep, '/')] = contenido(p)
+    return h
+def de(h, sid):
+    """artefactos funcionales de una asignatura: dist/<sid>/…, descargas y out/ con el prefijo <SID>_."""
+    S = sid.upper() + '_'
+    return {k: v for k, v in h.items() if k.startswith(f'dist/{sid}/') or k.startswith('dist/descargas/' + S) or k.startswith('out/' + S)}
+def esperados(sid, root=D):
+    """artefactos funcionales que debe tener la asignatura según sus fuentes (para que una comparación vacía no pase)."""
+    subj = json.load(open(os.path.join(root, 'src', sid, 'asignatura.json'), encoding='utf-8')); S = sid.upper()
+    e = {f'dist/{sid}/index.html'}
+    nombres = [l['id'] for l in subj['labs'] if os.path.exists(os.path.join(root, 'src', sid, l['id'], 'lab.json'))]
+    for lid in nombres: e.add(f'dist/{sid}/{lid}/index.html')
+    if subj.get('pau'): e.add(f'dist/{sid}/pau/index.html'); nombres.append('simulacro_PAU')
+    for n in nombres:
+        e |= {f'dist/descargas/{S}_{n}_un_archivo.html', f'dist/descargas/{S}_{n}_SCORM.zip', f'out/{S}_{n}_un_archivo.html', f'out/{S}_{n}_SCORM.zip'}
+    if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'correspondencias.json')): e.add(f'dist/{sid}/profesorado/index.html')
+    return e
+def leer(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+def cargar(p): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+def romper(root, rel, texto='\n}}} esto no es JavaScript válido (((\n'):
+    with open(os.path.join(root, rel), 'a', encoding='utf-8') as f: f.write(texto)
+COMPARTIDOS = {'dist/index.html', 'dist/manifest.webmanifest', 'dist/sw.js', 'dist/LEEME.txt', 'out/Plataforma_Laboratorios_PWA.zip', 'dist/BUILD_VALIDACION.json'}
+
+try:
+    # ---------------------------------------------------------------- D. requisitos explícitos (nada se omite en silencio)
+    print('— D. Requisitos de la prueba')
+    req = ['src/tei1/asignatura.json', 'src/tei1/corriente-continua/lab.json', 'src/tei1/corriente-continua/theory.js',
+           'src/tei1/corriente-continua/sims_ohm.js', 'src/tei2/asignatura.json', 'src/tei2/alterna/lab.json', 'src/tei2/alterna/theory.js',
+           'tools/test_all.sh', '.github/workflows/pages.yml', 'tools/search_index.js', 'tools/stats.js']
+    falta = [r for r in req if not os.path.exists(os.path.join(D, r))]
+    if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
+        raise SystemExit(1)
+    ta = leer(os.path.join(D, 'tools/test_all.sh'))
+    for t in ('test_aislamiento', 'test_tei1_cc'):
+        ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
+           f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
+
+    # ---------------------------------------------------------------- C/B. builds de referencia sin el catálogo de F2
+    print('— B/C. TI II con y sin TI I')
+    R = copia('proyecto')
+    cat = os.path.join(R, 'src/curriculo/clm-d83-2022/ti1.json')
+    habia_catalogo = os.path.exists(cat)   # el catálogo de TI I (F2, PR-T1a) puede estar o no en esta rama
+    rf = build(R, *salida('completo')); rs = build(R, '--subjects', 'tei2', *salida('solo2')); ra = build(R, '--subjects', 'tei2,tei1', *salida('ambas'))
+    ok(rf.returncode == 0 and rs.returncode == 0 and ra.returncode == 0,
+       f'builds completo, solo TI II y TI II + TI I correctos {[r.stderr[-300:] for r in (rf, rs, ra) if r.returncode]}')
+    hf, hs, ha = (huellas(os.path.join(T, n)) for n in ('completo', 'solo2', 'ambas'))
+    e2, e1 = esperados('tei2', R), esperados('tei1', R)
+    ok(set(de(hf, 'tei2')) == e2 and len(e2) >= 50, f'el build completo genera exactamente los {len(e2)} artefactos funcionales esperados de TI II')
+    ok(de(hs, 'tei2') == de(hf, 'tei2') == de(ha, 'tei2'),
+       f'TI II idéntica byte a byte en el build completo, solo TI II y TI II + TI I ({len(de(hf, "tei2"))} artefactos)')
+    ok(set(de(hf, 'tei1')) == e1 and de(hf, 'tei1') == de(ha, 'tei1') and not de(hs, 'tei1'),
+       f'TI I ({len(e1)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo')
+    otros = {k for k in set(hf) | set(hs) if k not in de(hf, 'tei2') and k not in de(hf, 'tei1') and k not in de(hs, 'tei2')}
+    dif = {k for k in otros if hf.get(k) != hs.get(k)}
+    ok(dif <= COMPARTIDOS and {'dist/index.html', 'dist/sw.js'} <= dif and 'dist/manifest.webmanifest' not in dif,
+       f'al añadir TI I solo cambian artefactos compartidos identificados (el manifiesto no cambia: TI I no añade accesos directos): {sorted(dif)}')
+    ok(not [k for k in otros if k not in COMPARTIDOS and hf.get(k) != hs.get(k)], 'iconos, fuentes y librerías comunes idénticos con y sin TI I')
+    mf, ms, ma = (cargar(os.path.join(T, n, 'dist/manifest.webmanifest')) for n in ('completo', 'solo2', 'ambas'))
+    ok(mf.get('shortcuts') and mf['shortcuts'] == ms['shortcuts'] == ma['shortcuts'] and not any('/tei1/' in x['url'] for x in mf['shortcuts']),
+       f'accesos directos de la PWA: los de TI II sin cambios ({len(mf.get("shortcuts", []))}) y TI I no aporta ninguno (decisión pendiente)')
+    ok({k: v for k, v in mf.items() if k != 'shortcuts'} == {k: v for k, v in ms.items() if k != 'shortcuts'}, 'el resto del manifiesto es idéntico con y sin TI I')
+    if habia_catalogo:
+        # con el catálogo presente: cambiar su contenido curricular no cambia ningún artefacto de TI I ni de TI II
+        c = json.load(open(cat, encoding='utf-8'))
+        for el in c['elementos']: el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
+        json.dump(c, open(cat, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        rc_ = build(R, *salida('catalogo_alterado')); hc = huellas(os.path.join(T, 'catalogo_alterado'))
+        ok(rc_.returncode == 0 and de(hc, 'tei1') == de(hf, 'tei1') and de(hc, 'tei2') == de(hf, 'tei2'),
+           'el laboratorio de TI I no consume el catálogo curricular de F2: alterar ti1.json no cambia ningún artefacto de TI I ni de TI II')
+        shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/ti1.json'), cat)
+    else:
+        ok(rf.returncode == 0 and set(de(hf, 'tei1')) == e1, 'TI I se compila completa sin el catálogo curricular de F2 (clm-d83-2022/ti1.json no está en esta rama)')
+    ok(not os.path.exists(os.path.join(T, 'completo/dist/tei1/profesorado')), 'TI I no genera página de profesorado (F2) ni depende de ella')
+    # marca de validación
+    bv = lambda n: os.path.join(T, n, 'dist', 'BUILD_VALIDACION.json')
+    ok(not os.path.exists(bv('completo')), 'el build completo no lleva marca de validación')
+    m_s = cargar(bv('solo2'))
+    ok(m_s.get('publicable') is False and m_s.get('asignaturas') == ['tei2'] and m_s.get('tolerante') is False,
+       'el build selectivo queda marcado como no publicable, con sus asignaturas')
+    zp = os.path.join(T, 'solo2/out/Plataforma_Laboratorios_PWA.zip')
+    ok(os.path.exists(zp) and 'BUILD_VALIDACION.json' in zipfile.ZipFile(zp).namelist(), 'la marca de validación viaja también dentro del zip de la PWA selectiva')
+
+    # ---------------------------------------------------------------- B. claves de almacenamiento (estático)
+    print('— B. Claves de almacenamiento')
+    dist = os.path.join(T, 'completo', 'dist'); malos = []
+    paginas = [os.path.join(dp, f) for dp, _, fs in os.walk(dist) for f in fs if f == 'index.html']
+    claves_ok = {'tei1': 'tei1.,plat.', 'tei2': 'tei2.,plat.,mt_'}
+    revisadas = 0
+    for p in paginas:
+        rel = os.path.relpath(p, dist).replace(os.sep, '/'); sid = rel.split('/')[0]; h = leer(p)
+        if sid not in claves_ok: continue
+        if sid in claves_ok and rel != f'{sid}/profesorado/index.html':
+            revisadas += 1
+            dk = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', h)
+            if dk != [claves_ok[sid]]: malos.append((rel, dk))
+            for cfg in re.findall(r'window\.PLAT=\{cfg:(\{.*?\})\};', h):
+                if json.loads(cfg).get('subject') != sid: malos.append((rel, 'subject', cfg[:80]))
+    for sid, fn in (('tei1', 'TEI1_corriente-continua_un_archivo.html'), ('tei2', 'TEI2_alterna_un_archivo.html')):
+        dk = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', leer(os.path.join(T, 'completo', 'out', fn)))
+        revisadas += 1
+        if dk != [claves_ok[sid]]: malos.append((fn, dk))
+    ok(not malos and revisadas >= 16, f'{revisadas} páginas: cada una guarda en su asignatura (PLAT.cfg.subject) y su copia del progreso solo abarca sus prefijos {malos[:3]}')
+    raiz = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', leer(os.path.join(dist, 'index.html')))
+    ok(raiz == ['tei2.,tei1.,plat.,mt_'], f'el portal raíz gestiona las claves de todas las asignaturas {raiz}')
+
+    # ---------------------------------------------------------------- B. claves de almacenamiento (navegador)
+    from playwright.sync_api import sync_playwright
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=dist)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    URL = f'http://127.0.0.1:{srv.server_address[1]}/'
+    with sync_playwright() as p:
+        br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = br.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(URL + 'tei2/alterna/'); pg.wait_for_timeout(500)
+        semilla = {'tei2.alterna.best': '{"teoria":8}', 'tei2.alterna.theory': '{"onda":true}', 'tei2.pau.2025-26.hist': '[1]', 'mt_best': '{"motor":5}', 'mt_theory': '{"a":true}'}
+        pg.evaluate('s=>Object.entries(s).forEach(([k,v])=>localStorage.setItem(k,v))', semilla)
+        ajenas = lambda: pg.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('tei1.')&&!k.startsWith('plat.'))o[k]=localStorage.getItem(k)}return o}")
+        antes = ajenas()
+        pg.goto(URL + 'tei1/corriente-continua/'); pg.wait_for_timeout(700)
+        ok(pg.evaluate("()=>PLAT.store.get('best','SIN-DATOS')") == 'SIN-DATOS' and pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')") is None,
+           'TI I no hereda las claves antiguas mt_* de TI II (lab.json → legacy vacío)')
+        pg.evaluate("()=>{PLAT.store.set('best',{teoria:9});PLAT.store.set('theory',{ohm:true})}")
+        for t in ('ohm', 'asoc', 'calculos', 'teoria', 'retos', 'inicio'):
+            pg.evaluate(f"document.querySelector('nav button[data-tab=\"{t}\"]').click()"); pg.wait_for_timeout(60)
+        ok(pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')") == '{"teoria":9}', 'TI I guarda su progreso con el prefijo tei1.corriente-continua.')
+        col = pg.evaluate('()=>Object.keys(__backup.collect().keys)')
+        ok(col and all(k.startswith(('tei1.', 'plat.')) for k in col) and 'tei1.corriente-continua.best' in col,
+           f'la copia del progreso hecha en TI I solo contiene claves de TI I y de apariencia ({len(col)} claves)')
+        n = pg.evaluate("""()=>__backup.restore({app:'labs-tecnologia-clm',v:1,keys:{'tei2.alterna.best':'{"teoria":1,"otra":2}','mt_best':'{"x":1}',
+            'tei2.nueva.best':'{"a":1}','tei1.corriente-continua.theory':'{"potencia":true}'}})""")
+        ok(n == 1, f'restaurar desde TI I una copia con claves de TI II solo escribe la de TI I ({n} escrita)')
+        ok(ajenas() == antes, 'tras una sesión en TI I (guardar, navegar y restaurar) ninguna clave de TI II ni mt_* ha cambiado ni aparecido')
+        pg.goto(URL + 'tei2/alterna/'); pg.wait_for_timeout(500)
+        col2 = pg.evaluate('()=>Object.keys(__backup.collect().keys)')
+        ok(col2 and not any(k.startswith('tei1.') for k in col2) and 'tei2.alterna.best' in col2, 'la copia del progreso hecha en TI II no contiene claves de TI I')
+        antes1 = pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')")
+        n2 = pg.evaluate("""()=>__backup.restore({app:'labs-tecnologia-clm',v:1,keys:{'tei1.corriente-continua.best':'{"teoria":0}','tei2.alterna.best':'{"teoria":7}'}})""")
+        ok(n2 == 1 and pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')") == antes1, 'restaurar desde TI II no escribe claves de TI I')
+        ok(not errs, f'sin errores de página en la prueba de almacenamiento {errs[:2]}')
+        br.close()
+    srv.shutdown()
+
+    # ---------------------------------------------------------------- A. fallo de compilación de un laboratorio
+    print('— A. Laboratorio que no compila')
+    previo = huellas(os.path.join(T, 'completo'))
+    romper(R, 'src/tei1/corriente-continua/theory.js')
+    r1 = build(R, *salida('completo'))
+    ok(r1.returncode == 1 and 'tei1/corriente-continua' in r1.stderr, 'sin --tolerante, el build falla y nombra el laboratorio')
+    ok(huellas(os.path.join(T, 'completo')) == previo, 'la distribución anterior queda intacta: el build fallido no escribe nada a medias')
+    ok(not [x for x in os.listdir(os.path.join(T, 'completo')) if x.endswith('.construyendo')], 'no quedan carpetas temporales del build fallido')
+    r2 = build(R, *salida('completo'), env={'BUILD_TOLERANTE': '1'})
+    ok(r2.returncode == 1, 'una variable de entorno no activa el modo tolerante')
+    rt = build(R, '--tolerante', *salida('tolerante'))
+    ok(rt.returncode == 0 and 'tei1/corriente-continua' in rt.stderr, f'con --tolerante termina, avisa y nombra el laboratorio {rt.stderr[-200:] if rt.returncode else ""}')
+    ht = huellas(os.path.join(T, 'tolerante'))
+    ok(de(ht, 'tei2') and de(ht, 'tei2') == de(hf, 'tei2'), f'con un laboratorio de TI I roto, los {len(de(ht, "tei2"))} artefactos de TI II siguen idénticos')
+    ok(not [k for k in ht if 'corriente-continua' in k], 'del laboratorio roto no se publica nada: ni página, ni archivo único, ni SCORM')
+    pt = os.path.join(T, 'tolerante/dist/tei1/index.html')
+    ok(os.path.exists(pt) and 'no disponible' in leer(pt).lower(), 'el portal de TI I lo marca como no disponible')
+    mv = cargar(os.path.join(T, 'tolerante/dist/BUILD_VALIDACION.json'))
+    ok(mv.get('publicable') is False and mv.get('tolerante') is True and [x['laboratorio'] for x in mv.get('laboratoriosConError', [])] == ['tei1/corriente-continua'],
+       'la distribución tolerante queda marcada como no publicable y enumera el laboratorio con error')
+    shutil.copy(os.path.join(D, 'src/tei1/corriente-continua/theory.js'), os.path.join(R, 'src/tei1/corriente-continua/theory.js'))
+
+    # un segundo laboratorio en la misma asignatura: romper uno no cambia los artefactos del otro
+    R2 = copia('dos_labs')
+    shutil.copytree(os.path.join(R2, 'src/tei1/corriente-continua'), os.path.join(R2, 'src/tei1/cc-copia'))
+    lj = os.path.join(R2, 'src/tei1/cc-copia/lab.json'); m = json.load(open(lj, encoding='utf-8')); m['id'] = 'cc-copia'
+    json.dump(m, open(lj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    aj = os.path.join(R2, 'src/tei1/asignatura.json'); s = json.load(open(aj, encoding='utf-8')); s['labs'].insert(1, {'id': 'cc-copia', 'block': 'D'})
+    json.dump(s, open(aj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    rl = build(R2, '--subjects', 'tei1', *salida('dos_ok')); romper(R2, 'src/tei1/cc-copia/theory.js')
+    rb = build(R2, '--subjects', 'tei1', '--tolerante', *salida('dos_roto'))
+    h_ok, h_ro = huellas(os.path.join(T, 'dos_ok')), huellas(os.path.join(T, 'dos_roto'))
+    cc = lambda h: {k: v for k, v in h.items() if 'corriente-continua' in k}
+    ok(rl.returncode == 0 and rb.returncode == 0 and len(cc(h_ok)) == 5 and cc(h_ok) == cc(h_ro) and not [k for k in h_ro if 'cc-copia' in k],
+       f'romper cc-copia no cambia ninguno de los {len(cc(h_ok))} artefactos de corriente-continua de la misma asignatura y no publica cc-copia')
+    si = subprocess.run(['node', os.path.join(R2, 'tools/search_index.js'), os.path.join(R2, 'src/tei1')], capture_output=True, text=True)
+    docs = {d['l'] for d in json.loads(si.stdout or '{}').get('docs', [])} if si.returncode == 0 else set()
+    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {'corriente-continua'},
+       'el buscador indexa los laboratorios sanos y declara el roto (SEARCH_INDEX_ERROR) en vez de omitirlo en silencio')
+
+    # recursos declarados = recursos existentes = recursos incrustados
+    CONV = {'lab.json', 'panels.html', 'lab.css', 'consulta.json', 'banco.js', 'figs.js', 'theory.js', 'print.js', 'quiz_bank.js', 'quiz.js', 'help.js'}
+    malos, n_labs = [], 0
+    for sid in ('tei1', 'tei2'):
+        for item in json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8'))['labs']:
+            ldir = os.path.join(D, 'src', sid, item['id'])
+            if not os.path.exists(os.path.join(ldir, 'lab.json')): continue
+            n_labs += 1; m = json.load(open(os.path.join(ldir, 'lab.json'), encoding='utf-8')); fs = set(os.listdir(ldir))
+            if fs - (CONV | set(m['scripts'])): malos.append((sid, item['id'], 'no declarados', sorted(fs - (CONV | set(m['scripts'])))))
+            if set(m['scripts']) - fs: malos.append((sid, item['id'], 'declarados y ausentes', sorted(set(m['scripts']) - fs)))
+            if set(m.get('libs', [])) - set(m['scripts']): malos.append((sid, item['id'], 'libs fuera de scripts', m['libs']))
+            page = leer(os.path.join(dist, sid, item['id'], 'index.html'))
+            for f in sorted((set(m['scripts']) | CONV) & fs):
+                if f.endswith(('.js', '.css')) and leer(os.path.join(ldir, f)).rstrip('\n') not in page: malos.append((sid, item['id'], 'no incrustado', f))
+    ok(not malos and n_labs >= 12, f'{n_labs} laboratorios: lo declarado en lab.json existe, se usa y se incrusta; nada sin declarar {malos[:3]}')
+
+    # ---------------------------------------------------------------- B. configuración de asignatura dañada
+    print('— B. Asignatura mal configurada')
+    R3 = copia('config')
+    rok = build(R3, *salida('config_salida')); previo = huellas(os.path.join(T, 'config_salida'))
+    aj = os.path.join(R3, 'src/tei1/asignatura.json'); bueno = leer(aj)
+    casos = [('JSON no válido', bueno[:-20]), ('id distinto de la carpeta', bueno.replace('"id": "tei1"', '"id": "tei9"', 1)),
+             ('laboratorio repetido', bueno.replace('"id": "mecanismos"', '"id": "corriente-continua"', 1)), ('sin labs', re.sub(r'"labs":\s*\[', '"labsX": [', bueno, count=1))]
+    for nombre, texto in casos:
+        open(aj, 'w', encoding='utf-8').write(texto)
+        r = build(R3, *salida('config_salida'))
+        ok(rok.returncode == 0 and len(previo) > 60 and r.returncode == 2 and 'tei1:' in r.stderr and 'no se ha escrito nada' in r.stderr and huellas(os.path.join(T, 'config_salida')) == previo,
+           f'asignatura.json con {nombre}: diagnóstico con el nombre de la asignatura, sin escribir nada {r.stderr.strip()[-160:] if r.returncode != 2 else ""}')
+    open(aj, 'w', encoding='utf-8').write(bueno[:-20])
+    r = build(R3, '--subjects', 'tei2', *salida('config_tei2'))
+    ok(r.returncode == 0 and de(huellas(os.path.join(T, 'config_tei2')), 'tei2') == de(hf, 'tei2'),
+       'con TI I mal configurada, TI II se sigue generando sola e idéntica')
+
+    # ---------------------------------------------------------------- B. builds selectivos y publicación
+    print('— B. Builds selectivos y publicación')
+    R4 = copia('publicacion')
+    r = build(R4); pub = huellas(R4)
+    ok(r.returncode == 0 and not os.path.exists(os.path.join(R4, 'dist', 'BUILD_VALIDACION.json')) and set(de(pub, 'tei2')) == e2 and set(de(pub, 'tei1')) == e1,
+       'sin opciones: distribución completa y publicable en dist/ y out/')
+    intentos = [('--subjects', 'tei2'), ('--tolerante',), ('--subjects', 'tei2', '--dist', os.path.join(R4, 'dist'), '--out', os.path.join(T, 'x', 'out')),
+                ('--tolerante', '--dist', os.path.join(T, 'x', 'dist'), '--out', os.path.join(R4, 'out')), ('--subjects', 'tei9', *salida('x')),
+                ('--subjects', 'tei2,tei2', *salida('x')), ('--subjects', '', *salida('x')), ('--dist', os.path.join(T, 'x', 'mismo'), '--out', os.path.join(T, 'x', 'mismo'))]
+    rechazos = [(a, build(R4, *a)) for a in intentos]
+    ok(all(r.returncode != 0 for _, r in rechazos), f'se rechazan los builds selectivos/tolerantes sobre dist/ u out/ y las opciones no válidas {[a for a, r in rechazos if r.returncode == 0]}')
+    ok(huellas(R4) == pub, 'ningún intento rechazado modifica la distribución publicable')
+    wf, ta = leer(os.path.join(D, '.github/workflows/pages.yml')), leer(os.path.join(D, 'tools/test_all.sh'))
+    builds = re.findall(r'^\s*python3 build\.py[^\n]*', ta, re.M)
+    ok(builds == ['python3 build.py || exit 1'] and re.search(r'sh (-x )?tools/test_all\.sh', wf) and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf),
+       'el CI publica dist/ tras tools/test_all.sh, cuyo único build es el completo sin opciones')
+
+    # ---------------------------------------------------------------- E. errores que solo aparecen en el navegador
+    print('— E. Errores de ejecución en el navegador')
+    R5 = copia('ejecucion')
+    romper(R5, 'src/tei1/corriente-continua/sims_ohm.js', "\nthrow new Error('fallo-en-ejecucion');\n")
+    re_ = build(R5, '--subjects', 'tei1', *salida('ejecucion_salida'))
+    ok(re_.returncode == 0, f'límite conocido: un error que solo se produce al ejecutar el laboratorio no lo detecta el build {re_.stderr[-300:] if re_.returncode else ""}')
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = br.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto('file://' + os.path.join(T, 'ejecucion_salida', 'out', 'TEI1_corriente-continua_un_archivo.html')); pg.wait_for_timeout(600)
+        ok(any('fallo-en-ejecucion' in e for e in errs), 'la carga en el navegador sí lo detecta (por eso test_tei1_cc y las pruebas de cada laboratorio son obligatorias antes de publicar)')
+        br.close()
+finally:
+    shutil.rmtree(T, ignore_errors=True)
+print(f'\n{time.time() - t0:.0f} s')
+print('Todo correcto: aislamiento' if not fails else 'FALLOS:\n - ' + '\n - '.join(fails))
+sys.exit(1 if fails else 0)
