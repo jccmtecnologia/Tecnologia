@@ -55,10 +55,14 @@ ok(all(labs[l['id']]['bloque'] == l['block'] for l in ASIG['labs']), 'datos: el 
 textos = [e['texto'] for e in EL if e.get('texto')] + [s['texto'] for s in SAB] + [x['justificacion'] for x in CS] + \
          [t for x in CS for t in x['trabaja']] + [n['componente'] for x in CS for n in x['noTrabaja']]
 fuera = HTML.replace(m.group(0), '') if m else HTML
-codigo = rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
+MOTOR_DIR = os.path.join(D, 'src', 'f2', 'motor')   # motor de evaluación bidireccional (PR-M1): código, no datos
+codigo = (rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
+          + (''.join(rd(os.path.join(MOTOR_DIR, f)) for f in sorted(os.listdir(MOTOR_DIR))) if os.path.isdir(MOTOR_DIR) else ''))
 dup = [t for t in textos if len(t) >= 20 and (t in fuera or t in codigo)]
 ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copiado fuera de los JSON ({len(textos)} textos comprobados) {dup[:2]}')
-ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) == ['profesorado.css', 'profesorado.js'], 'datos: src/f2/ solo contiene el JS y el CSS de la página (sin copias de datos)')
+ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado.css', 'profesorado.js'], ['motor', 'profesorado.css', 'profesorado.js'])
+   and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) == ['evaluacion.js']),
+   'datos: src/f2/ solo contiene el JS y el CSS de la página y, en motor/, el motor de evaluación (sin copias de datos)')
 # A3 · análisis estático: sin almacenamiento, sin red, sin runtime del alumnado
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
 FXJS = rd(os.path.join(D, 'src', 'core', 'js', 'fuentes.js'))
