@@ -171,6 +171,23 @@ try:
         pg.on('request', lambda r: reqs.append(r.url))
         pg.goto(U + 'tei2/profesorado/'); pg.wait_for_timeout(500)
         acc = lambda: pg.evaluate('window.__f2acc.slice()')
+        # ---------- contrato visual común: 6 estilos x 7 paletas, sin alterar datos ni vistas
+        pg.locator('#setBtn').click(); pg.wait_for_timeout(80)
+        estilos = ['glass','classic','paper','doodle','sketch','rough']
+        paletas = ['actual','dark','violet','ocean','mint','sunset','peach']
+        ok(pg.locator('#setPanel input[name=setSty]').count() == 6 and pg.locator('#setPanel input[name=setPal]').count() == 7, 'tema: el selector ofrece exactamente seis estilos y siete paletas comunes')
+        combinaciones = []
+        for estilo in estilos:
+            pg.locator(f'#setPanel input[name=setSty][value="{estilo}"]').check(force=True)
+            for paleta in paletas:
+                pg.locator(f'#setPanel input[name=setPal][value="{paleta}"]').check(force=True)
+                estado = pg.evaluate('({style:document.documentElement.dataset.style,palette:document.documentElement.dataset.pal,body:document.body.className})')
+                combinaciones.append(estado['style'] == estilo and estado['palette'] == paleta and ('st-'+estilo) in estado['body'])
+        ok(len(combinaciones) == 42 and all(combinaciones), f'tema: las 42 combinaciones se aplican correctamente ({sum(combinaciones)}/42)')
+        pg.locator('#setPanel input[name=setSty][value="glass"]').check(force=True)
+        pg.locator('#setPanel input[name=setPal][value="actual"]').check(force=True)
+        pg.locator('#setBtn').click(); pg.wait_for_timeout(80)
+        ok(pg.evaluate('window.__f2bad.slice()') == [] and set(x.split(':',1)[1] for x in pg.evaluate('window.__f2style.slice()')) <= {'plat.style','plat.palette'}, 'tema: el selector solo lee/escribe plat.style y plat.palette; ninguna otra clave de almacenamiento')
         ok(pg.evaluate("document.documentElement.lang") == 'es', 'página: lang="es"')
         txt = lambda sel: pg.locator(sel).inner_text()
         # ---------- resumen
@@ -291,15 +308,15 @@ try:
         ok(pg.evaluate("[...document.querySelectorAll('select,input')].every(e=>e.labels&&e.labels.length)"), 'accesibilidad: todos los controles tienen etiqueta')
         # ---------- almacenamiento, red y runtime del alumnado (después de todo lo anterior)
         a = acc()
-        ok(a == [], f'almacenamiento: 0 accesos a localStorage, sessionStorage, indexedDB, cookieStore, caches o cookies tras recorrer vistas, filtros, CSV e impresión {a[:3]}')
+        ok(a == [] and pg.evaluate('window.__f2bad.slice()') == [], f'almacenamiento: sin accesos funcionales; solo se permiten plat.style y plat.palette {a[:3]}')
         ok(not errs, f'página: sin errores en consola ni avisos de CSP {errs[:3]}')
         ok(all(u.startswith(U) for u in reqs), 'red: ninguna petición a otro origen')
         ok(not [u for u in reqs if re.search(r'\.js($|\?)|/core/|plat|skin|backup|settings|pwa|nav\.js', u)], f'red: no se carga ningún script de la plataforma ni de los laboratorios {[u for u in reqs if u.endswith(".js")]}')
         pg.screenshot(path=os.path.join(SH, 'f2_profesorado.png'), full_page=False)
         # control negativo: la trampa detecta un acceso real (si no, la prueba anterior no demostraría nada)
-        pg.evaluate("try{localStorage.length}catch(e){}"); pg.evaluate("try{document.cookie}catch(e){}")
+        pg.evaluate("try{localStorage.getItem('unexpected.functional.key')}catch(e){}"); pg.evaluate("try{document.cookie}catch(e){}")
         a2 = acc()
-        ok(any(x.startswith('localStorage:get') for x in a2) and any(x.startswith('document.cookie:get') for x in a2), 'almacenamiento (control): la trampa detecta un acceso deliberado')
+        ok(any(x.startswith('localStorage.getItem:unexpected.functional.key') for x in pg.evaluate('window.__f2bad.slice()')) and any(x.startswith('document.cookie:get') for x in a2), 'almacenamiento (control): se bloquea una clave funcional y el acceso a cookies')
         ctx.close()
         # ---------- accesibilidad con axe-core (contexto aparte: la CSP de la página no deja inyectar axe, así que este contexto la omite)
         if os.path.exists(AXE):
