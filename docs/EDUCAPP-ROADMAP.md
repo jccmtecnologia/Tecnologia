@@ -43,6 +43,8 @@ Se recupera como funcionalidad futura aprobada de EducApp el motor que permite e
 
 Antes de implementar habrá que concretar las reglas matemáticas de cálculo de horquillas, tratamiento de criterios sin ponderación, restricciones derivadas de valores fijados, límites, incompatibilidades y redondeos. No se presupone una fórmula única ni un reparto uniforme.
 
+Propuesta de especificación (borrador, PR-M0): [`docs/F2/MOTOR_BIDIRECCIONAL.md`](F2/MOTOR_BIDIRECCIONAL.md).
+
 Esta capacidad queda fuera del alcance de F2.1-F2.3. Su aprobación no modifica ese alcance ni autoriza cambios técnicos; las fases y dependencias futuras deberán definirse mediante una especificación propia.
 
 Cada fase debe declarar alcance, exclusiones, módulos, dependencias, aceptación y pruebas. La suite global se reserva para los hitos establecidos por la política de CI, incluida la publicación de producción.
