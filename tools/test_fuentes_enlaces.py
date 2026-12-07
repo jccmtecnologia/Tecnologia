@@ -109,8 +109,8 @@ for k, h in paginas.items():
     foot = re.findall(r'<footer>.*?</footer>', h, re.S)
     if len(foot) != 1 or foot[0].count('data-fx="fx-oficiales"') != 1 or h.count('data-fx="fx-oficiales"') != 1: mal_pie.append(k)
     if dialogo(h, 'fx-oficiales') != [REF_OF]: mal_of.append(k)
-    lab = re.search(r'_([a-z-]+)_(?:un_archivo\.html|SCORM\.zip)', k)
-    clave = k[5:] if k.startswith('dist/') and k[5:] in esperadas else (f'tei2/{lab.group(1)}/index.html' if lab else '')
+    lab = re.search(r'(?:^|/)([A-Z0-9]+)_([a-z-]+)_(?:un_archivo\.html|SCORM\.zip)', k)   # <ASIGNATURA>_<laboratorio>_…: de cualquier asignatura
+    clave = k[5:] if k.startswith('dist/') and k[5:] in esperadas else (f'{lab.group(1).lower()}/{lab.group(2)}/index.html' if lab else '')
     nombre = consulta_esp.get(clave)
     d = dialogo(h, 'fx-consulta')
     if nombre:

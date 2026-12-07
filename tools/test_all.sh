@@ -5,28 +5,35 @@ cd "$(dirname "$0")/.."
 python3 build.py || exit 1
 # claves del simulacro en pantalla: cada resultado tiene que coincidir con la solución publicada del banco
 python3 tools/gen_claves_pau.py || exit 1
-# Esta prueba es obligatoria: su ausencia debe fallar, no quedar omitida por el bucle.
-[ -f tools/test_catalogos.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_catalogos.py"; exit 1; }
-[ -f tools/test_fuentes.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_fuentes.py"; exit 1; }
-[ -f tools/test_fuentes_enlaces.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_fuentes_enlaces.py"; exit 1; }
-[ -f tools/test_motor_evaluacion.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_motor_evaluacion.py"; exit 1; }
-[ -f tools/test_calculadora.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_calculadora.py"; exit 1; }
-fallos=""
-for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_fuentes test_fuentes_enlaces test_motor_evaluacion test_calculadora; do
-  [ -f "tools/$t.py" ] || continue
+# Reglas de ejecución (política de EducApp: una prueba omitida nunca es un PASS):
+#  - Todas las pruebas del bucle son OBLIGATORIAS. Si falta el archivo de una, es un FALLO explícito (no se salta en silencio).
+#  - Solo puede omitirse una prueba declarada como opcional (test_equiv: necesita una copia local de referencia, no se usa en CI).
+#    Toda omisión se escribe como «OMITIDA <prueba>: <motivo>» y no cuenta como PASS.
+fallos=""; omitidas=""; pasan=0
+for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_fuentes test_fuentes_enlaces test_tei1_cc test_aislamiento test_build_seguro test_motor_evaluacion test_calculadora; do
   echo "=== $t"
-  python3 "tools/$t.py" || fallos="$fallos $t"
+  if [ ! -f "tools/$t.py" ]; then
+    echo "FALLO $t: falta la prueba obligatoria tools/$t.py (una prueba obligatoria ausente no se omite)"
+    fallos="$fallos $t"; continue
+  fi
+  if python3 "tools/$t.py"; then pasan=$((pasan+1)); else fallos="$fallos $t"; fi
 done
 # copia del progreso: el ejercicio extra en curso (.xcur) no se mezcla al restaurar (PR-02, D-18)
 echo "=== test_backup"
-python3 tools/test_backup.py || fallos="$fallos test_backup"
-# Comparación con la v9 original de Máquinas térmicas: solo si está la copia de referencia (fase 0, uso local).
+if python3 tools/test_backup.py; then pasan=$((pasan+1)); else fallos="$fallos test_backup"; fi
+# Comparación con la v9 original de Máquinas térmicas: OPCIONAL, solo si está la copia de referencia (fase 0, uso local).
 if [ -d /home/claude/work/glass/pwa9 ]; then
   echo "=== test_equiv"
-  python3 tools/test_equiv.py || fallos="$fallos test_equiv"
+  if python3 tools/test_equiv.py; then pasan=$((pasan+1)); else fallos="$fallos test_equiv"; fi
+else
+  echo "OMITIDA test_equiv: prueba opcional; no existe la copia local de referencia /home/claude/work/glass/pwa9 (no cuenta como PASS)"
+  omitidas="$omitidas test_equiv"
 fi
-node tools/test_pau_store.mjs || fallos="$fallos test_pau_store"
-node tools/test_pau_v2.mjs || fallos="$fallos test_pau_v2"
-python3 tools/test_pau_v2_validator.py || fallos="$fallos test_pau_v2_validator"
+if node tools/test_pau_store.mjs; then pasan=$((pasan+1)); else fallos="$fallos test_pau_store"; fi
+if node tools/test_pau_v2.mjs; then pasan=$((pasan+1)); else fallos="$fallos test_pau_v2"; fi
+if python3 tools/test_pau_v2_validator.py; then pasan=$((pasan+1)); else fallos="$fallos test_pau_v2_validator"; fi
+nfallan=0; for f in $fallos; do nfallan=$((nfallan+1)); done
+nomit=0; for f in $omitidas; do nomit=$((nomit+1)); done
+echo "RESUMEN: PASS=$pasan FAIL=$nfallan OMITIDAS=$nomit${omitidas:+ ($omitidas; las omitidas no cuentan como PASS)}"
 if [ -n "$fallos" ]; then echo "FALLAN:$fallos"; exit 1; fi
 echo "TODAS LAS PRUEBAS OK"

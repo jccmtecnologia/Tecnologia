@@ -1,0 +1,40 @@
+{
+ "id": "tei1",
+ "name": "Tecnología e Ingeniería I",
+ "course": "1.º Bachillerato",
+ "region": "Castilla-La Mancha",
+ "icon": "🔧",
+ "accesosDirectos": false,
+ "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022). Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "A": "Proyectos de investigación y desarrollo",
+  "B": "Materiales y fabricación",
+  "C": "Sistemas mecánicos",
+  "D": "Sistemas eléctricos y electrónicos",
+  "E": "Sistemas informáticos. Programación",
+  "F": "Sistemas automáticos",
+  "G": "Tecnología sostenible"
+ },
+ "labs": [
+  {
+   "id": "corriente-continua",
+   "block": "D"
+  },
+  {
+   "id": "mecanismos",
+   "block": "C",
+   "icon": "⚙️",
+   "title": "Mecanismos de transmisión y transformación del movimiento",
+   "card": "Poleas, engranajes, tornillo sin fin y mecanismos de transformación del movimiento (criterio 4.1).",
+   "status": "próximamente"
+  },
+  {
+   "id": "programacion",
+   "block": "E",
+   "icon": "💻",
+   "title": "Programación textual",
+   "card": "Fundamentos de la programación textual, desarrollo, pruebas y depuración (criterio 5.3).",
+   "status": "próximamente"
+  }
+ ]
+}

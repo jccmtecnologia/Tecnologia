@@ -15,6 +15,8 @@ No gestionar identidades, expedientes, grupos, matrículas, horarios, actas, cal
 ## Principios
 Modularidad; independencia F1/F2 demostrada con contratos; integración opcional; interoperabilidad; minimización de datos; trazabilidad normativa; cambios pequeños y reversibles; validación proporcional.
 
+La concreción técnica de la modularidad (independencia de laboratorios, de asignaturas y F1/F2, reutilización frente a duplicación, contratos del núcleo, builds selectivos, límites de publicación, garantías demostradas y limitaciones) está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md), que es su referencia canónica.
+
 ## Fuente curricular y método
 La normativa oficial vigente aplicable de JCCM, dentro del marco estatal correspondiente, es la fuente curricular de referencia. Los Excel aportados son ejemplos funcionales: no acreditan vigencia o aplicabilidad y no determinan elementos curriculares, ponderaciones, descriptores, relaciones o estructuras. El método de evaluación se diseñará desde cero a partir del currículo oficial verificado.
 
