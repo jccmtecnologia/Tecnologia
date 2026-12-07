@@ -11,7 +11,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 - **Orden de `test_all.sh`:**
   1. `python3 build.py` → `dist/` y `out/`. El build ya valida y se detiene ante errores de `validar_pau.py` (configuración, convocatorias, congelación de 2025-26), `validar_curriculo.py` y `validar_correspondencias.py`.
   2. `python3 tools/gen_claves_pau.py` → comprueba las claves de 174 problemas con las soluciones publicadas y **reescribe `src/tei2/pau_claves.json`** (archivo versionado).
-  3. 20 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`, `test_fuentes`, `test_fuentes_enlaces` (esta última añadida por la rama `feat/fuentes-enlaces-nucleo`, PR-A; `test_catalogos`, `test_fuentes` y `test_fuentes_enlaces` son obligatorias: si falta su archivo, `test_all.sh` falla).
+  3. 21 pruebas Python en serie, en este orden: `test_func`, `test_neumatica`, `test_automaticos`, `test_materiales`, `test_alterna`, `test_digital`, `test_estructuras`, `test_secuencial`, `test_ligeros`, `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_curriculo`, `test_catalogos`, `test_guarda_f2`, `test_profesorado`, `test_fuentes`, `test_fuentes_enlaces`, `test_motor_evaluacion` (`test_fuentes_enlaces` añadida por la rama `feat/fuentes-enlaces-nucleo`, PR-A; `test_motor_evaluacion` por PR-M1; `test_catalogos`, `test_fuentes`, `test_fuentes_enlaces` y `test_motor_evaluacion` son obligatorias: si falta su archivo, `test_all.sh` falla).
   4. `test_backup`.
   5. `test_equiv` solo si existe `/home/claude/work/glass/pwa9` (copia de referencia local): **nunca se ejecuta en CI**.
   6. Sale con error si falla alguna (`FALLAN: …`); si no, `TODAS LAS PRUEBAS OK`.
@@ -87,6 +87,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 | `test_fuentes` | Registro común F2 de fuentes | N1/N2/N3 | Valida 13 fuentes normalizadas, 22 aliases de los seis catálogos, estados separados, URLs HTTPS, equivalencia exacta y proyección legacy sin alterar el contrato `f2.curriculo.v1`. | — | — | — | 12 grupos |
 | `test_guarda_f2` | Guarda F2/F1 | N3 | Clasificación pura y repositorios git temporales: F1, F2, mixtos, sin referencia de main, sin ancestro común, modo estricto. | T + git | — | 0 | 31 |
 | `test_profesorado` | Página del profesorado F2.3 | N1/N2/N3 | Guarda F2/F1 sobre la rama, build sin `src/tei2/f2` (copia), CSP, sin almacenamiento (trampas), filtros, CSV, impresión, axe-core, móvil, service worker. | D B G T R | 8811 | 11 | 79 |
+| `test_motor_evaluacion` | Motor de evaluación bidireccional (PR-M1, `src/f2/motor/evaluacion.js`) | N1 | Estático (sin DOM, almacenamiento, red, reloj ni azar; fuera de `build.py`); pureza en node con contexto aislado (entradas congeladas sin escrituras, resultado congelado, determinismo); ejemplo de referencia §4.8; 16 entradas inválidas; contraste con referencia exacta en fracciones en 1.500 casos con semilla fija; horquillas ajustadas y correctas. | Nd | — | ≈1 | 35 |
 
 ### 2.4 Pruebas incorporadas por PR fusionadas [Observado]
 
@@ -152,7 +153,8 @@ Notas:
 
 - En `main` se ejecuta siempre la suite global. El selector de CI-OPT-01 solo calcula e informa una propuesta; no omite ni sustituye pruebas.
 - La matriz se recalibró tras PR #10, #11 y #23: incluye almacén PAU, motor/validador v2, `test_catalogos` y el registro F2 de fuentes (`test_fuentes`). Su uso actual es exclusivamente experimental en modo sombra; el apartado 7 de `CI_POLICY.md` conserva su estado de propuesta.
-- El mapa de `tools/ci/mapa_pruebas.json` incluye 24 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
+- El mapa de `tools/ci/mapa_pruebas.json` incluye 25 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
+- Pendiente (PR-M1): A16 cubre `src/f2/**` con `test_profesorado` y aún no selecciona `test_motor_evaluacion` para `src/f2/motor/**`. Afinar las reglas queda para una PR del mapa de CI-OPT-01; mientras tanto la suite global, que se ejecuta siempre, incluye la prueba.
 - La regla A1 incorpora `tools/ci/**`: cualquier cambio en el propio selector, su mapa o sus pruebas exige selección global en el informe sombra.
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere evidencia de que no se pierden fallos.
 
