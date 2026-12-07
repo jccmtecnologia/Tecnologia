@@ -178,14 +178,18 @@ try:
         estilos = ['glass','classic','paper','doodle','sketch','rough']
         paletas = ['actual','dark','violet','ocean','mint','sunset','peach']
         ok(pg.locator('#setPanel input[name=setSty]').count() == 6 and pg.locator('#setPanel input[name=setPal]').count() == 7, 'tema: el selector ofrece exactamente seis estilos y siete paletas comunes')
-        combinaciones = []
+        combinaciones = []; fuentes_estilo = []
+        esperadas = {'paper':'Neucha','doodle':'Short Stack','sketch':'Patrick Hand','rough':'Kalam'}
         for estilo in estilos:
             pg.locator(f'#setPanel input[name=setSty][value="{estilo}"]').check(force=True)
+            familia = pg.evaluate('getComputedStyle(document.body).fontFamily')
+            fuentes_estilo.append(estilo not in esperadas or esperadas[estilo] in familia)
             for paleta in paletas:
                 pg.locator(f'#setPanel input[name=setPal][value="{paleta}"]').check(force=True)
                 estado = pg.evaluate('({style:document.documentElement.dataset.style,palette:document.documentElement.dataset.pal,body:document.body.className})')
                 combinaciones.append(estado['style'] == estilo and estado['palette'] == paleta and ('st-'+estilo) in estado['body'])
         ok(len(combinaciones) == 42 and all(combinaciones), f'tema: las 42 combinaciones se aplican correctamente ({sum(combinaciones)}/42)')
+        ok(all(fuentes_estilo), f'tema: las tipografías de Papel, Doodle, Boceto y Rough se aplican {fuentes_estilo}');
         pg.locator('#setPanel input[name=setSty][value="glass"]').check(force=True)
         pg.locator('#setPanel input[name=setPal][value="actual"]').check(force=True)
         pg.locator('#setBtn').click(); pg.wait_for_timeout(80)
