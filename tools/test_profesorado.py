@@ -59,15 +59,15 @@ ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copia
 ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) == ['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], 'datos: src/f2/ contiene solo CSS de presentación y JS funcional, sin copias de datos')
 # A3 · análisis estático: sin almacenamiento, sin red, sin runtime del alumnado
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
-ok(len(scripts) == 4 and 'application/json' in scripts[1][0] and all(x[0].strip() == '' for i,x in enumerate(scripts) if i != 1), f'estático: skin, datos JSON, código F2.3 y selector común; sin scripts externos ({len(scripts)})')
+ok(len(scripts) == 5 and 'application/json' in scripts[2][0] and all(x[0].strip() == '' for i,x in enumerate(scripts) if i != 2), f'estático: skin, Rough, datos JSON, código F2.3 y selector común; sin scripts externos ({len(scripts)})')
 ok(not re.search(r'<script[^>]+src=', HTML) and not re.search(r'<link[^>]+stylesheet', HTML), 'estático: scripts y hojas de estilo embebidos')
-skin_code, data_code, code, settings_code = (scripts[i][1] for i in (0,1,2,3))
+skin_code, rough_code, data_code, code, settings_code = (scripts[i][1] for i in (0,1,2,3,4))
 code_sin_coment = re.sub(r'/\*.*?\*/', '', code, flags=re.S)
 PROH = ['localStorage', 'sessionStorage', 'indexedDB', 'IDBFactory', 'cookie', 'cookieStore', 'caches', 'serviceWorker', 'fetch(', 'XMLHttpRequest',
         'sendBeacon', 'WebSocket', 'EventSource', 'importScripts', 'PLAT.store', 'PLAT.cfg', 'plat.js', 'history.pushState', 'location.hash']
 hall = [w for w in PROH if w in code_sin_coment]
 ok(not hall, f'estático: el código funcional de F2.3 no accede al almacenamiento, red ni runtime del alumnado {hall}')
-ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: solo se incorpora el motor visual, nunca plat.js ni PLAT.store')
+ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'rough' in rough_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: motor visual y Rough, nunca plat.js ni PLAT.store')
 ok('localStorage' in skin_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las preferencias visuales comunes')
 ok(not re.search(r'\bstyle\s*=', settings_code), 'estático: el selector común no genera atributos style en línea')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
@@ -75,7 +75,7 @@ cspv = csp.group(1) if csp else ''
 hash = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
 scripts_allowed = re.search(r'(?:^|;)\s*script-src\s+([^;]+)', cspv)
 style_allowed = re.search(r'(?:^|;)\s*style-src\s+([^;]+)', cspv)
-ok(scripts_allowed and all(hash(s) in scripts_allowed.group(1).split() for s in (skin_code,code,settings_code)) and "'self'" in scripts_allowed.group(1), 'CSP: huellas exactas de skin, F2.3 y selector; solo scripts locales adicionales para Rough')
+ok(scripts_allowed and all(hash(s) in scripts_allowed.group(1).split() for s in (skin_code,rough_code,code,settings_code)) and "'self'" not in scripts_allowed.group(1), 'CSP: hashes exactos de skin, Rough, F2.3 y selector; sin permitir scripts por origen')
 styles = re.findall(r'<style\b([^>]*)>(.*?)</style>', HTML, re.S)
 ok(all(f'data-pal={p}' in styles[0][1] for p in ['actual','dark','violet','ocean','mint','sunset','peach']) if styles else False, 'estático: las siete muestras de paleta tienen CSS propio')
 ok(len(styles) == 1 and not styles[0][0].strip() and style_allowed and hash(styles[0][1]) in style_allowed.group(1), 'CSP: una hoja embebida autorizada por su huella')
@@ -313,7 +313,7 @@ try:
         ok(a == [] and pg.evaluate('window.__f2bad.slice()') == [], f'almacenamiento: sin accesos funcionales; solo se permiten plat.style y plat.palette {a[:3]}')
         ok(not errs, f'página: sin errores en consola ni avisos de CSP {errs[:3]}')
         ok(all(u.startswith(U) for u in reqs), 'red: ninguna petición a otro origen')
-        ok(not [u for u in reqs if re.search(r'\.js($|\?)', u) and not u.endswith('/vendor/rough.js')], f'red: solo se permite cargar vendor/rough.js al seleccionar Rough {[u for u in reqs if u.endswith(".js")]}')
+        ok(not [u for u in reqs if re.search(r'\.js($|\?)', u)], f'red: no se solicitan scripts externos; Rough está embebido y autorizado por hash {[u for u in reqs if u.endswith(".js")]}')
         pg.screenshot(path=os.path.join(SH, 'f2_profesorado.png'), full_page=False)
         # control negativo: la trampa detecta un acceso real (si no, la prueba anterior no demostraría nada)
         pg.evaluate("try{localStorage.getItem('unexpected.functional.key')}catch(e){}"); pg.evaluate("try{document.cookie}catch(e){}")
