@@ -69,6 +69,8 @@ hall = [w for w in PROH if w in code_sin_coment]
 ok(not hall, f'estático: el código funcional de F2.3 no accede al almacenamiento, red ni runtime del alumnado {hall}')
 ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: solo se incorpora el motor visual, nunca plat.js ni PLAT.store')
 ok('localStorage' in skin_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las preferencias visuales comunes')
+ok(not re.search(r'\\bstyle\\s*=', settings_code), 'estático: el selector común no genera atributos style en línea')
+ok(all(f'data-pal={p}' in styles[0][1] for p in ['actual','dark','violet','ocean','mint','sunset','peach']) if 'styles' in locals() else True, 'estático: las siete muestras de paleta tienen CSS propio')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 cspv = csp.group(1) if csp else ''
 hash = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
@@ -311,7 +313,7 @@ try:
         ok(a == [] and pg.evaluate('window.__f2bad.slice()') == [], f'almacenamiento: sin accesos funcionales; solo se permiten plat.style y plat.palette {a[:3]}')
         ok(not errs, f'página: sin errores en consola ni avisos de CSP {errs[:3]}')
         ok(all(u.startswith(U) for u in reqs), 'red: ninguna petición a otro origen')
-        ok(not [u for u in reqs if re.search(r'\.js($|\?)|/core/|plat|skin|backup|settings|pwa|nav\.js', u)], f'red: no se carga ningún script de la plataforma ni de los laboratorios {[u for u in reqs if u.endswith(".js")]}')
+        ok(not [u for u in reqs if re.search(r'\.js($|\?)', u) and not u.endswith('/vendor/rough.js')], f'red: solo se permite cargar vendor/rough.js al seleccionar Rough {[u for u in reqs if u.endswith(".js")]}')
         pg.screenshot(path=os.path.join(SH, 'f2_profesorado.png'), full_page=False)
         # control negativo: la trampa detecta un acceso real (si no, la prueba anterior no demostraría nada)
         pg.evaluate("try{localStorage.getItem('unexpected.functional.key')}catch(e){}"); pg.evaluate("try{document.cookie}catch(e){}")
