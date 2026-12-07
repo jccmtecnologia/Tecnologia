@@ -333,13 +333,14 @@ def build_profesorado(subj, sdir):
     # Sistema visual común: seis estilos, siete paletas y selector compartido; sin runtime funcional del alumnado.
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
     theme_css = fonts_css('pwa', '../../') + CSS_PORTAL + css + rd(SRC, 'f2', 'profesorado-temas.css')
-    skin_code = 'window.PLAT_ROUGH_SRC="../../vendor/rough.js";\n' + rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n'
+    skin_code = rd(CORE, 'js', 'skin.js').rstrip('\n') + '\n'
+    rough_code = rd(CORE, 'vendor', 'rough.js').rstrip('\n') + '\n'
     settings_code = rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js')
     sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
-    csp = (f"default-src 'none'; script-src {sha(skin_code)} {sha(code)} {sha(settings_code)} 'self'; "
+    csp = (f"default-src 'none'; script-src {sha(skin_code)} {sha(rough_code)} {sha(code)} {sha(settings_code)}; "
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
-    theme_body = body_open(mode='pwa', up='../../')
+    theme_body = body_open(mode='single')
     theme_widget = re.sub(r' data-keys="[^"]*"', ' data-keys=""', THEME)
     title = f'Profesorado · {subj["name"]}'
     # licencia sin atributos style (la CSP de la página no admite estilos en línea)
