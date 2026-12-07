@@ -2,7 +2,7 @@
    Datos: el bloque <script type="application/json" id="f2-datos"> que genera build.py a partir de
      src/curriculo/<norma>/<materia>.json (catálogo) y src/<asignatura>/f2/correspondencias.json,
    sin transformarlos, más el nombre y el icono de cada laboratorio (de su lab.json) para mostrarlos.
-   Reglas: no guarda nada (ni almacenamiento del navegador, ni cookies, ni red); filtros solo en memoria;
+   Reglas: la lógica funcional no guarda datos ni usa cookies o red; los filtros solo viven en memoria. La capa visual común conserva únicamente plat.style y plat.palette;
    todo el texto de los datos se pinta con textContent; no calcula notas, pesos ni logros. */
 (function(){
 'use strict';
