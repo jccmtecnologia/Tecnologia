@@ -158,7 +158,10 @@ Reglas para mantenerlo:
 2. Rellena `lab.json` (en `scripts` van las simulaciones en orden) y `panels.html`: el primer panel es Inicio; los paneles de Teoría y de Retos los añade el build.
 3. Escribe los datos (`help.js`, `quiz_bank.js`, `quiz.js`, `figs.js`, `theory.js`, `banco.js`, `print.js`). Los motores del núcleo los leen desde `LAB`. Opcional: `LAB.quizExtra = {mount(el)}` añade un bloque propio al Simulacro PAU. En `lab.json`, `printHead` cambia la cabecera de las páginas del PDF.
 4. En `asignatura.json`, el laboratorio con ese `id` pasa solo a «Disponible» en cuanto existe su `lab.json`.
-5. `python3 build.py` y las pruebas.
+5. Declara en `lab.json` todo lo que usa: `scripts` (cargados en ese orden) y, en `libs`, los motores propios que deben cargar también `tools/stats.js` y `tools/search_index.js`. Ningún archivo de la carpeta queda sin declarar (`tools/test_aislamiento.py`).
+6. `python3 build.py` y las pruebas. Para probar solo una asignatura: `python3 build.py --subjects tei1 --dist /tmp/v/dist --out /tmp/v/out` (distribución de validación, no publicable).
+
+Las garantías de aislamiento entre laboratorios, asignaturas y F1/F2, y lo que todavía no se garantiza, están en [docs/ARQUITECTURA_MODULAR.md](docs/ARQUITECTURA_MODULAR.md).
 
 ## Simulacro PAU y modo profesorado
 
@@ -178,9 +181,9 @@ Cada laboratorio y el simulacro se generan también como paquete SCORM 1.2 (`*_S
 
 ## Progreso del alumnado
 
-Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`; el simulacro usa `<asignatura>.pau.hist` y `.cur`, y «Fuera del modelo», `.xhist` y `.xcur`), y la configuración visual en `plat.style` y `plat.palette`. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez.
+Se guarda en el dispositivo con claves `<asignatura>.<laboratorio>.<dato>` (`best`, `theory`, `saberes`; el simulacro usa `<asignatura>.pau.hist` y `.cur`, y «Fuera del modelo», `.xhist` y `.xcur`), y la configuración visual en `plat.style` y `plat.palette`, común a todas las asignaturas. Las claves antiguas del laboratorio de Máquinas térmicas (`mt_*`) se migran solas la primera vez; solo las ve TI II.
 
-**Copia del progreso** (⚙ → Tu progreso): descarga un archivo JSON o copia un texto (`LABSCLM1.…`) para pasarlo a otro dispositivo. Al restaurar se combina con lo que ya hay: en las notas se queda la mejor, las casillas de teoría marcadas en cualquiera de las dos copias quedan marcadas y los historiales se juntan sin repetir. Lo que está a medias (un simulacro, `.cur`, o un ejercicio de «Fuera del modelo», `.xcur`) no se combina nunca: se conserva entero el de este dispositivo, y el de la copia solo se trae si aquí no hay ninguno (`tools/test_backup.py`). No hay cuentas ni seguimiento: todo queda en el dispositivo.
+**Copia del progreso** (⚙ → Tu progreso): en un laboratorio o portal de una asignatura abarca solo sus claves y las de apariencia; en el portal raíz, las de todas. Descarga un archivo JSON o copia un texto (`LABSCLM1.…`) para pasarlo a otro dispositivo. Al restaurar se combina con lo que ya hay: en las notas se queda la mejor, las casillas de teoría marcadas en cualquiera de las dos copias quedan marcadas y los historiales se juntan sin repetir. Lo que está a medias (un simulacro, `.cur`, o un ejercicio de «Fuera del modelo», `.xcur`) no se combina nunca: se conserva entero el de este dispositivo, y el de la copia solo se trae si aquí no hay ninguno (`tools/test_backup.py`). No hay cuentas ni seguimiento: todo queda en el dispositivo.
 
 ## Accesibilidad
 
@@ -189,3 +192,15 @@ Enlace «Saltar al contenido», foco visible, etiquetas asociadas a todos los ca
 ## Versiones
 
 El build calcula la versión del service worker a partir del contenido: cada publicación nueva se descarga sola en los dispositivos.
+
+## Tecnología e Ingeniería I
+
+Asignatura nueva (`src/tei1/`) con un laboratorio disponible, corriente continua (bloque D, criterio 4.2), y dos anunciados (mecanismos y programación). Qué garantiza y qué no, en [docs/TEI1_AISLAMIENTO.md](docs/TEI1_AISLAMIENTO.md); la política común, en [docs/ARQUITECTURA_MODULAR.md](docs/ARQUITECTURA_MODULAR.md).
+
+## Build: completo y de validación
+
+- `python3 build.py`: distribución **completa y publicable** en `dist/` y `out/`. Es la única que usan `tools/test_all.sh` y el CI.
+- `--subjects a,b` (solo esas asignaturas) y `--tolerante` (un laboratorio que no compila se marca «no disponible» y el resto se genera) producen una distribución **de validación**: exigen `--dist` y `--out` propios, **fuera del repositorio** (se rechazan `docs/`, `tools/`, subcarpetas de `dist/` u `out/`, el propio repositorio y sus carpetas madre), no pueden escribir en `dist/` ni `out/` y dejan `BUILD_VALIDACION.json` (`"publicable": false`) dentro de la distribución y de su zip. El modo tolerante solo se activa con la opción, nunca por una variable de entorno.
+- Todo se genera en carpetas temporales (`*.construyendo`) que solo sustituyen a las de destino si el build termina bien: un build fallido deja intacta la distribución anterior. `dist/` y `out/` se sustituyen juntos con respaldo (`*.previa`) y, si falla un paso, se restauran los dos anteriores; no es atómico ante una interrupción brusca (límites en [docs/ARQUITECTURA_MODULAR.md](docs/ARQUITECTURA_MODULAR.md), §7 y §9). Una `asignatura.json` mal formada se diagnostica antes de escribir nada.
+- Un laboratorio cuya indexación para el buscador falla se trata como un laboratorio roto: no queda «disponible» ni en modo normal ni en tolerante.
+- `tools/test_all.sh`: toda prueba del bucle es obligatoria (si falta, falla); solo `test_equiv` es opcional y, si no se ejecuta, se escribe `OMITIDA` y no cuenta como PASS.
