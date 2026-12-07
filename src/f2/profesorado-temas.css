@@ -1,0 +1,24 @@
+/* F2.3 · Adaptador de sus componentes al sistema visual común.
+   Solo cambia presentación: no añade lógica, datos ni persistencia funcional. */
+body{--ok:var(--green);--warn:var(--orange);--warn-bg:color-mix(in srgb,var(--orange) 14%,var(--panel));--info-bg:var(--panel2);--focus:var(--blue)}
+body.glass :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:linear-gradient(145deg,rgba(var(--hi),.115),rgba(var(--hi),.04));
+ border-color:var(--line);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+ box-shadow:var(--gl-hi);color:var(--ink)}
+body.st-classic :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:var(--panel);border-color:var(--line);box-shadow:none;color:var(--ink)}
+body.lt :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
+body.st-paper :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:#fff;border:2px solid #41403e;border-radius:var(--wob2);box-shadow:var(--sh);color:#41403e}
+body.st-paper :is([role=tab],.btn){font-family:inherit;color:#41403e;background:#fff;border:2px solid #41403e;border-radius:var(--wob);box-shadow:var(--sh)}
+body.st-doodle :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:#fff;border:7px solid;border-image:var(--dd-box) 10 10 10 10 stretch stretch;color:#3c3c3c}
+body.st-doodle :is([role=tab],.btn){font-family:inherit;color:#3c3c3c;background:#fff;border:7px solid;border-image:var(--dd-btn) 10 10 10 10 stretch stretch}
+body.st-sketch :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){
+ background:#fff;border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl);color:var(--pen)}
+body.st-sketch :is([role=tab],.btn){font-family:inherit;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough);box-shadow:var(--dbl)}
+body.st-rough :is([role=tab],.btn){font-family:inherit;color:#1e1e1e;background:transparent;border:2px solid transparent}
+body.st-rough :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){background:transparent;color:#1e1e1e;border-color:transparent;box-shadow:none}
+body.lt .empty{color:var(--lt-acc)}
+@media print{body.st-rough :is(.tools,[role=tabpanel],.stat,.corr,.note,.warn,.tag){background:#fff}}
