@@ -8,7 +8,7 @@
  const STY={glass:['✨','Cristal','Vidrio translúcido sobre fondo de color'],classic:['🌓','Clásico','Paneles opacos y sobrios'],
   paper:['📄','Papel','Hoja de papel con bordes hechos a mano'],doodle:['✏️','Doodle','Dibujo a bolígrafo'],sketch:['📐','Boceto','Esquema a lápiz sobre papel cuadriculado'],rough:['🖍️','Rough','Trazo a mano alzada dibujado con Rough.js, con gráficas de progreso']};
  pn.innerHTML=`<div class="set-h"><b id="setTitle">Configuración</b><button type="button" class="set-x" aria-label="Cerrar">×</button></div>
-<fieldset class="set-pal"><legend>Paleta de colores</legend><div class="set-sw">${K.P.map(id=>`<label title="${PAL[id][0]}"><input type="radio" name="setPal" value="${id}"><i style="--s1:${PAL[id][1]};--s2:${PAL[id][2]}"></i><span>${PAL[id][0]}</span></label>`).join('')}</div>
+<fieldset class="set-pal"><legend>Paleta de colores</legend><div class="set-sw">${K.P.map(id=>`<label title="${PAL[id][0]}"><input type="radio" name="setPal" value="${id}"><i data-pal="${id}"></i><span>${PAL[id][0]}</span></label>`).join('')}</div>
 <p class="set-note" id="setPalNote" hidden>En los estilos claros la paleta cambia el color de la tinta y de los resaltados.</p></fieldset>
 <fieldset class="set-sty"><legend>Estilo visual</legend>${K.S.map(id=>`<label><input type="radio" name="setSty" value="${id}"><span class="set-ic" aria-hidden="true">${STY[id][0]}</span><span><b>${STY[id][1]}</b><small>${STY[id][2]}</small></span></label>`).join('')}</fieldset>
 <p class="set-note">Se guarda en este dispositivo. Las simulaciones conservan su pantalla oscura en todos los estilos.</p>`;
