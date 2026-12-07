@@ -1,6 +1,6 @@
 # Inventario de pruebas y matriz de activación
 
-**Referencia observada:** `main` en `04f06add55d520889c475edeb778db552849e4e6` (7-12-2026)  
+**Referencia observada:** `main` en `3c2746766bbc7d5a117445e9e60ccc341c73bacf` (7-12-2026)  
 **Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados**; la sección 4 es una matriz **experimental/propuesta** usada únicamente para calcular la selección sombra de CI-OPT-01. No controla ni reduce la ejecución real del workflow.
 
 Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva: [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md).
@@ -23,7 +23,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 
 **Ejecuciones completas recientes (observadas):**
 
-- **HEAD actual de `main` (referencia):** `04f06add55d520889c475edeb778db552849e4e6`, incorporado mediante PR #26. Run [47705988145](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47705988145), #296: `build SUCCESS`, suite global vigente completada y `deploy SUCCESS`. Los runs #230 y #231 se conservan como histórico del HEAD anterior.
+- **HEAD actual de `main` (referencia):** `3c2746766bbc7d5a117445e9e60ccc341c73bacf`, con PR #26 y la actualización F2 PR-B integradas. Run [47793250488](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47793250488), #338: `build SUCCESS`; suite global completada correctamente y `deploy SUCCESS`. Los runs #230 y #231 se conservan como histórico del HEAD anterior.
 - **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El paso «Generar y probar» duró **36 min 48 s** (10:24:08–11:00:57 UTC); el trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
 - **PR #21, HEAD previo a sincronización:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), workflow run #219, commit `20595ada81bacc0e6728232e298c1b60fbc7b67e`. `build` SUCCESS y «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED. No valida el HEAD sincronizado y actualizado actual de PR #21.
 - **main tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.

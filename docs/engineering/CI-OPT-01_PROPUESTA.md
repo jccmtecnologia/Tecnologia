@@ -1,7 +1,7 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
-**Estado:** **Fase 1 implementada y validada por CI #336** en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24), que permanece abierta y en Draft, sin fusionar. La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar. La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
-**Referencia observada:** `main` en `04f06add55d520889c475edeb778db552849e4e6` (7-12-2026).  
+**Estado:** **Fase 1 implementada y validada por CI #336 y revalidada tras sincronizar con `main` por CI #339** en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24), que permanece abierta y en Draft, sin fusionar. La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
+**Referencia observada:** `main` en `3c2746766bbc7d5a117445e9e60ccc341c73bacf` (7-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
 ## 1. Problema [Observado]
@@ -47,6 +47,9 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 - `pages.yml` añade el paso de pruebas del selector, calcula e informa el plan y captura el log xtrace de la suite global para comparar los comandos realmente ejecutados. El informe JSON se conserva como artefacto y el resumen se publica en `GITHUB_STEP_SUMMARY`.
 - **La suite global sigue ejecutándose completa en todas las ramas y en `main`.** `tools/test_all.sh`, las pruebas existentes, los triggers, los filtros de rutas y la política de publicación no se han modificado. `sh -x` añade trazabilidad de comandos, sin cambiar el conjunto de pruebas.
 - **Evidencia CI final de fase 1:** run [#47786326878](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47786326878), #336, sobre HEAD `b4af9050e3a9ddd856695d5cab260ed01b20244f` y base `04f06add55d520889c475edeb778db552849e4e6`: 30/30 pruebas específicas del selector `PASS` (0,178 s); selección sombra `GLOBAL`; suite global real `PASS` (24/24 pruebas obligatorias ejecutadas, 0 fallidas); comparación propuesta/real completa (24 `SELECCIONADA_Y_EJECUTADA`); verificación de integridad del informe `PASS`. `test_equiv` figura como `OMITIDA_CONDICIONAL`, fuera de CI y nunca PASS. La suite global tardó aproximadamente 34 min 30 s y el run completo 35 min 01 s. El artefacto `ci-opt-01-shadow-47786326878` se descargó y revisó; `deploy` se omitió correctamente por tratarse de una PR.
+- **Revalidación tras sincronización con `main`:** run [#47800538683](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47800538683), #339, sobre HEAD `c7ef1aba41a5424ae17cb18d6caf28d943b39091` y base `3c2746766bbc7d5a117445e9e60ccc341c73bacf`: 30/30 pruebas específicas del selector `PASS` (0,168 s); plan sombra `GLOBAL`; suite global real `PASS` (24/24 obligatorias, 0 fallidas); comparación completa (24 `SELECCIONADA_Y_EJECUTADA`); integridad del informe `PASS`; artefacto `ci-opt-01-shadow-47800538683` descargado y revisado. `test_equiv` figura como `OMITIDA_CONDICIONAL`, nunca PASS. Duración aproximada: 37 min 18 s para la suite y 37 min 49 s para el job. Deploy omitido correctamente en PR.
+- **CI de `main` tras la integración F2 PR-B:** run [#47793250488](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47793250488), #338, sobre HEAD `3c2746766bbc7d5a117445e9e60ccc341c73bacf`: `build SUCCESS`.
+- La rama se sincronizó con el nuevo `main` mediante PR #31, fusionada exclusivamente en `ci/ci-opt-01-shadow-selector`; no se integró en `main`. PR #24 conserva ocho archivos de alcance y queda `behind_by: 0`.
 - Los runs #299 (`47713312710`) y #305 (`47780787640`) no cuentan como PASS: detectaron respectivamente el solapamiento A8/A21 y la primera corrección incompleta (29/30 tests del selector); en ambos la suite global completó 24/24 sin fallos, pero el selector bloqueó correctamente el workflow. El arreglo de prioridad A21 y conservación de coberturas solapadas se valida en #336. Los runs #274 y #287 siguen siendo evidencia histórica de iteraciones anteriores, no de la versión final. El paso a fase 2 requerirá observar 15–20 ejecuciones de ramas de trabajo después de integrar esta fase y demostrar que todo fallo de la suite global queda cubierto por la selección propuesta; cualquier excepción obliga a corregir el mapa antes de avanzar.
 
 ### Fase 2 · Ejecución selectiva en ramas de trabajo
@@ -100,7 +103,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 
 ## 6. Próximas decisiones y límites
 
-1. CI de la fase 1 validado en el HEAD actual de la PR #24 mediante #336: 30/30 tests del selector, suite global 24/24, comparación e integridad PASS. La PR sigue en Draft y sin fusionar; la observación de 15–20 ejecuciones comenzará únicamente después de integrar esta fase.
+1. Fase 1 revalidada en el HEAD sincronizado de la PR #24 mediante #339: 30/30 tests del selector, suite global 24/24, comparación e integridad PASS; el artefacto fue descargado y revisado. La PR sigue en Draft y sin fusionar; la observación de 15–20 ejecuciones comenzará únicamente después de integrar esta fase.
 2. Acordar el periodo de observación y el criterio de salida (referencia inicial: 15–20 ejecuciones de ramas de trabajo).
 3. Decidir por separado si se autoriza la fase 2. La implementación actual no omite ni sustituye pruebas. La observación de 15–20 ejecuciones debe comenzar tras integrar esta fase.
 4. Decidir por separado si `cancel-in-progress` debe dejar de aplicarse a `main` (R12).
