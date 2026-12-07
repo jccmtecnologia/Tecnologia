@@ -17,4 +17,32 @@ CSV versionado, previsualización, validación y errores explícitos. Otros form
 ## R4 — Integración F1/C2
 Piloto opcional con contrato explícito, origen, versión, significado del resultado y revisión docente. Preferir importación/exportación si evita acoplamiento.
 
+## Capacidad futura aprobada — Motor de evaluación bidireccional
+
+Se recupera como funcionalidad futura aprobada de EducApp el motor que permite explorar la relación entre la calificación final y los valores de los criterios de evaluación. Esta aprobación funcional no fija todavía una fase o numeración concreta del roadmap ni autoriza su implementación.
+
+### Funcionamiento previsto
+
+- **Cálculo directo:** a partir de los valores introducidos para los criterios, calcular la calificación resultante conforme a las ponderaciones configuradas.
+- **Cálculo inverso:** el docente introduce una calificación final objetivo y la herramienta propone horquillas o valores compatibles para los criterios.
+- **Recalculo dinámico:** al fijar o modificar el valor de un criterio ya evaluado, actualizar las horquillas posibles de los criterios pendientes.
+- **Configuración docente:** utilizar ponderaciones explícitas y configurables; no presuponer reparto uniforme.
+- **Explicabilidad:** mostrar cómo se obtienen los resultados, las restricciones aplicadas y cuándo un objetivo no es compatible con los valores fijados.
+- **Ajuste manual:** permitir al docente modificar las propuestas y explorar escenarios.
+
+### Límites y garantías
+
+- El docente conserva siempre la decisión final.
+- Las propuestas no son calificaciones oficiales y el sistema no asigna notas automáticamente.
+- Los criterios proceden del catálogo curricular correspondiente a la materia y su versión.
+- El motor es independiente del motor de corrección PAU.
+- Debe contemplar criterios pendientes, valores ya fijados, ponderaciones, límites de valoración y objetivos incompatibles.
+- La integración futura debe apoyarse en los contratos del catálogo curricular y de las correspondencias, sin exigir rehacerlos.
+
+### Pendiente de especificación
+
+Antes de implementar habrá que concretar las reglas matemáticas de cálculo de horquillas, tratamiento de criterios sin ponderación, restricciones derivadas de valores fijados, límites, incompatibilidades y redondeos. No se presupone una fórmula única ni un reparto uniforme.
+
+Esta capacidad queda fuera del alcance de F2.1-F2.3. Su aprobación no modifica ese alcance ni autoriza cambios técnicos; las fases y dependencias futuras deberán definirse mediante una especificación propia.
+
 Cada fase debe declarar alcance, exclusiones, módulos, dependencias, aceptación y pruebas. La suite global se reserva para los hitos establecidos por la política de CI, incluida la publicación de producción.
