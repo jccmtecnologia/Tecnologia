@@ -42,3 +42,12 @@ body.st-classic :is(.btn,[role=tab]){background:var(--panel2);border:1px solid v
 body.lt :is(.btn,[role=tab]){background:#fff;border:1px solid var(--line);color:var(--ink)}
 body.st-paper a,body.st-sketch a,body.st-rough a{color:var(--lt-acc)}
 body.st-doodle a{color:#1c1c1c}
+
+/* Controles propios de F2.3: conservan la forma de cada estilo, además de su paleta. */
+body.glass :is(select,input[type=search]){background:rgba(var(--sink),.42);color:var(--ink);border:1px solid rgba(var(--hi),.2);border-radius:11px}
+body.st-classic :is(select,input[type=search]){background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+body.lt :is(select,input[type=search]){background:#fff;color:var(--ink);border-color:var(--line)}
+body.st-paper :is(select,input[type=search]){font-family:inherit;color:#41403e;background:#fff;border:2px solid #41403e;border-radius:var(--wob2)}
+body.st-doodle :is(select,input[type=search]){font-family:inherit;color:#3c3c3c;background:#fff;border:8px solid;border-image:var(--dd-btn) 10 10 10 10 stretch stretch;border-radius:0}
+body.st-sketch :is(select,input[type=search]){font-family:inherit;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl)}
+body.st-rough :is(select,input[type=search]){font-family:inherit;color:#1e1e1e;background:transparent;border:2px solid transparent;border-radius:0}
