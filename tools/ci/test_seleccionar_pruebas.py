@@ -47,8 +47,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A19": "docs/engineering/nota.md",
             "A20": "unclassified/component.ts",
             "A21": "src/tei2/consulta.json",
+            "A22": "src/tei1/asignatura.json",
+            "A23": "src/tei1/corriente-continua/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 22)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 24)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -173,6 +175,93 @@ class SelectorRulesTests(unittest.TestCase):
         p = self.plan(None, status="INDETERMINADO")
         self.assertEqual(p["status"], "INDETERMINADO")
         self.assertEqual(p["selected_tests"], DATA["global_test_set"])
+
+    # ---- TI I (PR independiente de CI-OPT-01; no toca la corrección A21/A8 de la PR #29) ----
+    TI1_TESTS = ["test_tei1_cc", "test_aislamiento", "test_build_seguro"]
+
+    def test_ti1_tests_are_required_and_in_the_global_set(self):
+        by_id = {x["id"]: x for x in DATA["suite_tests"]}
+        for tid in self.TI1_TESTS:
+            with self.subTest(test=tid):
+                self.assertIn(tid, DATA["global_test_set"])
+                self.assertTrue(by_id[tid]["required"])
+                self.assertEqual(by_id[tid]["path"], f"tools/{tid}.py")
+                self.assertTrue((DEFAULT_MAP.parents[2] / by_id[tid]["path"]).is_file())
+        self.assertEqual(DATA["global_test_set"], [x["id"] for x in DATA["suite_tests"]])
+        self.assertEqual(len(DATA["global_test_set"]), len(set(DATA["global_test_set"])))
+
+    def test_every_test_file_in_tools_is_mapped_or_optional(self):
+        # una prueba nueva sin declarar no puede quedar fuera del mapa en silencio
+        tools = DEFAULT_MAP.parents[1]
+        archivos = {p.stem for p in tools.glob("test_*.py")} | {p.stem for p in tools.glob("test_*.mjs")}
+        declaradas = set(DATA["global_test_set"]) | {x["id"] for x in DATA["optional_tests"]}
+        self.assertEqual(sorted(archivos - declaradas), [])
+        self.assertEqual(sorted(x for x in declaradas if x not in archivos), [])
+
+    def test_ti1_assignment_config_is_global(self):
+        p = self.plan(["src/tei1/asignatura.json"])
+        self.assertEqual(p["status"], "GLOBAL")
+        self.assertEqual(p["selected_tests"], DATA["global_test_set"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A22")
+        self.assertEqual(p["scopes"], ["compartido"])
+
+    def test_ti1_lab_change_selects_ti1_tests_only(self):
+        for path in ("src/tei1/corriente-continua/theory.js", "src/tei1/corriente-continua/lab.json", "src/tei1/corriente-continua/banco.js"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
+                self.assertEqual(set(p["selected_tests"]), set(self.TI1_TESTS))
+                self.assertEqual(p["path_decisions"][0]["rule"], "A23")
+                self.assertEqual(p["scopes"], ["F1"])
+                self.assertFalse(p["global_required"])
+
+    def test_ti1_lab_consulta_keeps_shared_contract_and_ti1_coverage(self):
+        p = self.plan(["src/tei1/corriente-continua/consulta.json"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A21")
+        self.assertEqual(set(p["selected_tests"]), {"test_fuentes_enlaces", "test_nucleo", *self.TI1_TESTS})
+
+    def test_unknown_ti1_route_falls_back_to_global(self):
+        for path in ("src/tei1/nuevo-lab/lab.json", "src/tei1/nuevo-lab/theory.js", "src/tei1/otro.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(p["status"], "INDETERMINADO")
+                self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+                self.assertEqual(p["selected_tests"], DATA["global_test_set"])
+
+    def test_ti1_tests_when_modified_select_themselves(self):
+        for tid in self.TI1_TESTS:
+            with self.subTest(test=tid):
+                p = self.plan([f"tools/{tid}.py"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A18")
+                self.assertEqual(p["selected_tests"], [tid])
+                self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
+
+    def test_ti1_does_not_widen_f1_f2_or_docs_rules(self):
+        # el cambio de TI I no altera la cobertura de otros ámbitos
+        self.assertEqual(set(self.plan(["src/tei2/neumatica/teoria.html"])["selected_tests"]),
+                         {"test_neumatica", *DATA["bank_contract_tests"]})
+        self.assertEqual(set(self.plan(["src/curriculo/clm-d83-2022/ti1.json"])["selected_tests"]),
+                         {"test_curriculo", "test_catalogos", "test_fuentes", "test_profesorado", "test_fuentes_enlaces"})
+        d = self.plan(["docs/TEI1_AISLAMIENTO.md", "docs/ARQUITECTURA_MODULAR.md"])
+        self.assertEqual(d["status"], "NO_APLICA")
+        self.assertEqual(d["selected_tests"], [])
+
+    def test_shared_build_files_touched_by_ti1_stay_global(self):
+        for path in ("build.py", "tools/search_index.js", "tools/test_all.sh"):
+            with self.subTest(path=path):
+                self.assertEqual(self.plan([path])["status"], "GLOBAL")
+        # .gitignore no está clasificado: regla conservadora global, no selección
+        self.assertEqual(self.plan([".gitignore"])["status"], "INDETERMINADO")
+
+    def test_coverage_check_detects_a_test_missing_from_the_map(self):
+        # control negativo de check_suite_coverage con un mapa sin las pruebas de TI I
+        d = json.loads(json.dumps(DATA))
+        d["suite_tests"] = [x for x in d["suite_tests"] if x["id"] not in self.TI1_TESTS]
+        d["global_test_set"] = [x["id"] for x in d["suite_tests"]]
+        ok, missing, stale, missing_files = check_suite_coverage(DEFAULT_MAP.parents[2] / "tools" / "test_all.sh", d)
+        self.assertFalse(ok)
+        self.assertEqual(sorted(missing), sorted(self.TI1_TESTS))
+        self.assertEqual(stale, [])
 
 
 class GitReferenceTests(unittest.TestCase):

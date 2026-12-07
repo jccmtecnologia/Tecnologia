@@ -26,7 +26,10 @@
     "test_backup",
     "test_pau_store",
     "test_pau_v2",
-    "test_pau_v2_validator"
+    "test_pau_v2_validator",
+    "test_tei1_cc",
+    "test_aislamiento",
+    "test_build_seguro"
   ],
   "suite_tests": [
     {
@@ -194,6 +197,27 @@
       "id": "test_pau_v2_validator",
       "path": "tools/test_pau_v2_validator.py",
       "scope": "F1 · validador PAU v2",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_cc",
+      "path": "tools/test_tei1_cc.py",
+      "scope": "TI I · laboratorio de corriente continua",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_aislamiento",
+      "path": "tools/test_aislamiento.py",
+      "scope": "TI I/TI II · aislamiento de laboratorios, asignaturas y almacenamiento",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_build_seguro",
+      "path": "tools/test_build_seguro.py",
+      "scope": "Build · rutas de salida, sustitución con rollback, indexación y ejecutor sin omisiones",
       "required": true,
       "dependencies": []
     }
@@ -508,6 +532,26 @@
         "LICENSE"
       ],
       "no_tests": true
+    },
+    {
+      "id": "A22",
+      "description": "Configuración compartida de TI I (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/tei1/asignatura.json"
+      ],
+      "global": true
+    },
+    {
+      "id": "A23",
+      "description": "Laboratorio de corriente continua de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/corriente-continua/"
+      ],
+      "tests": [
+        "test_tei1_cc",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
     },
     {
       "id": "A20",
