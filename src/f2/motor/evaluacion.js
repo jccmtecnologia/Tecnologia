@@ -167,8 +167,10 @@ function calcular(entrada){
   }
   const vacias=P.filter(c=>res.horquillas[c.id].vaciaAlRedondear).map(c=>c.id);
   if(vacias.length)avisos.push({codigo:'redondeo-vacia-horquilla',mensaje:'Al redondear, alguna horquilla quedaría vacía: se muestra sin redondear.',ids:vacias});
-  if(obj.maxAbierto&&Rmax<=b*WP+EPS)
-    avisos.push({codigo:'extremo-abierto',mensaje:'El máximo de las horquillas corresponde al extremo abierto del objetivo: ese valor exacto ya no lo cumple.'});
+  /* aviso solo si el máximo de alguna horquilla viene del extremo abierto (no del tope de la escala): ese valor exacto ya no cumple */
+  const abiertos=obj.maxAbierto&&Rmax<=b*WP+EPS?P.filter(c=>(hi-a*(WP-c.peso))/c.peso<=b+EPS).map(c=>c.id):[];
+  if(abiertos.length)
+    avisos.push({codigo:'extremo-abierto',mensaje:'El máximo de la horquilla corresponde al extremo abierto del objetivo: ese valor exacto ya no lo cumple.',ids:abiertos});
 
   /* propuesta común (§4.5): el valor más próximo al nominal dentro de [Rlo/WP, Rhi/WP] */
   const uMin=lo/WP, uMax=hi/WP, uNom=(obj.nominal*W-SF)/WP;

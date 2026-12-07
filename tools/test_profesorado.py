@@ -57,12 +57,14 @@ textos = [e['texto'] for e in EL if e.get('texto')] + [s['texto'] for s in SAB] 
 fuera = HTML.replace(m.group(0), '') if m else HTML
 MOTOR_DIR = os.path.join(D, 'src', 'f2', 'motor')   # motor de evaluación bidireccional (PR-M1): código, no datos
 codigo = (rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
+          + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css') if os.path.exists(os.path.join(D, 'src', 'f2', f)))
           + (''.join(rd(os.path.join(MOTOR_DIR, f)) for f in sorted(os.listdir(MOTOR_DIR))) if os.path.isdir(MOTOR_DIR) else ''))
 dup = [t for t in textos if len(t) >= 20 and (t in fuera or t in codigo)]
 ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copiado fuera de los JSON ({len(textos)} textos comprobados) {dup[:2]}')
-ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado.css', 'profesorado.js'], ['motor', 'profesorado.css', 'profesorado.js'])
+ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado.css', 'profesorado.js'], ['motor', 'profesorado.css', 'profesorado.js'],
+                                                    ['calculadora.css', 'calculadora.js', 'motor', 'profesorado.css', 'profesorado.js'])
    and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) == ['evaluacion.js']),
-   'datos: src/f2/ solo contiene el JS y el CSS de la página y, en motor/, el motor de evaluación (sin copias de datos)')
+   'datos: src/f2/ solo contiene el JS y el CSS de la página, los de la calculadora y, en motor/, el motor de evaluación (sin copias de datos)')
 # A3 · análisis estático: sin almacenamiento, sin red, sin runtime del alumnado
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
 FXJS = rd(os.path.join(D, 'src', 'core', 'js', 'fuentes.js'))
@@ -166,10 +168,13 @@ try:
     # A5 · no regresión: un build sin src/tei2/f2 produce las mismas salidas salvo las previstas
     t0 = build_copia(lambda t: shutil.rmtree(os.path.join(t, 'src', 'tei2', 'f2'))); tmp.append(t0)
     a, b = huellas(t0), huellas(D)
-    PREV = {'dist/tei2/index.html', 'dist/sw.js', 'dist/LEEME.txt', 'dist/tei2/profesorado/index.html', 'out/Plataforma_Laboratorios_PWA.zip'}
+    PREV = {'dist/tei2/index.html', 'dist/sw.js', 'dist/LEEME.txt', 'dist/tei2/profesorado/index.html',
+            'dist/tei2/profesorado/calculadora/index.html', 'out/Plataforma_Laboratorios_PWA.zip'}
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
     ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
-    ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b, 'no regresión: sin src/tei2/f2 la página no se genera')
+    ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
+       and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b,
+       'no regresión: sin src/tei2/f2 no se generan ni la página del profesorado ni la calculadora')
     p0, p1 = rd(os.path.join(t0, 'dist', 'tei2', 'index.html')), rd(os.path.join(DIST, 'tei2', 'index.html'))
     link = re.search(r'<p><a href="profesorado/">.*?</p>', p1)
     ok(bool(link) and p1.replace(link.group(0), '') == p0, 'no regresión: el portal de TEI II solo cambia en el enlace a la página del profesorado')

@@ -86,7 +86,9 @@ for s, sj in SUBJ.items():
         if os.path.exists(lj):
             esperadas[f'{s}/{it["id"]}/index.html'] = None; consulta_esp[f'{s}/{it["id"]}/index.html'] = json.loads(rd(lj))['short']
     if sj.get('pau'): esperadas[f'{s}/pau/index.html'] = None
-F2 = {f'{s}/profesorado/index.html' for s in SUBJ if os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))}
+# F2: página del profesorado y calculadora del motor de evaluación (PR-M2), ambas solo si la asignatura tiene F2
+F2 = {f'{s}/profesorado/{pag}index.html' for s in SUBJ if os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))
+      for pag in ('', 'calculadora/')}
 reales = {os.path.relpath(p, DIST).replace(os.sep, '/') for p in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True)}
 ok(len(esperadas) >= 13 and reales == set(esperadas) | F2,
    f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas nuevas sin revisar) {sorted(reales ^ (set(esperadas) | F2))[:4]}')
