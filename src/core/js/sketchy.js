@@ -8,9 +8,9 @@
  const SEL={
   panel:'.panel',
   stage:'.stage,.cw,.svgstage',
-  card:'.card,.pt-card,.kcard,.stbox,.chal,.quizq,.qfb,.vcard,.step,.readout>div,.pr-bar,.tr-idx,.pt-blocks>div,.setpanel,.hbox,.pop,.formula,.bdfinal,'+
+  card:'.panel,.tools,[role=tabpanel],.stat,.corr,.tag,.note,.warn,.card,.pt-card,.kcard,.stbox,.chal,.quizq,.qfb,.vcard,.step,.readout>div,.pr-bar,.tr-idx,.pt-blocks>div,.setpanel,.hbox,.pop,.formula,.bdfinal,'+
    '.tr-body .eqb,.hbody .eqb,.tr-body .tip,.tr-body .warn,.tr-body .evaubox,.hbody .tip,.hbody .warn,.tr-body details,.rchart',
-  btn:'nav button,.btn,.qopt,.labsel button,.htabs button,.edpal button,.set-sty label,.quizq button,.pt-chip',
+  btn:'nav button,[role=tab],.btn,.qopt,.labsel button,.htabs button,.edpal button,.set-sty label,.quizq button,.pt-chip',
   round:'.setbtn,.set-x,.hclose',
   field:'input[type=number],input[type=text],select,.seg',
   bar:'.pt-bar,.qbar,.tr-prog',

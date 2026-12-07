@@ -41,3 +41,11 @@ body.st-classic .setpanel{background:var(--panel2);border-color:var(--line)}
 .set-bkt textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:rgba(var(--sink),.5);border:1px solid rgba(var(--hi),.25);border-radius:8px;padding:6px;resize:vertical}
 .set-bkt button{margin-top:6px;width:100%}
 .set-bkmsg:empty{display:none}
+/* Muestras de paleta: CSS estático para mantener CSP sin atributos style. */
+.set-sw [data-pal=actual]{--s1:#38bdf8;--s2:#a855f7}
+.set-sw [data-pal=dark]{--s1:#3f3f46;--s2:#a1a1aa}
+.set-sw [data-pal=violet]{--s1:#7c3aed;--s2:#ec4899}
+.set-sw [data-pal=ocean]{--s1:#0369a1;--s2:#22d3ee}
+.set-sw [data-pal=mint]{--s1:#059669;--s2:#a7f3d0}
+.set-sw [data-pal=sunset]{--s1:#f43f5e;--s2:#fb923c}
+.set-sw [data-pal=peach]{--s1:#fb8f67;--s2:#fbcfe8}
