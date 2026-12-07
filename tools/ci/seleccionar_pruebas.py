@@ -79,7 +79,10 @@ def classify_scope(p):
 
 
 def match_rule(p,d):
-    for r in d["rules"]:
+    # A21 es un contrato transversal y debe evaluarse antes de reglas de laboratorio
+    # como A8; después se agregan las coberturas solapadas en el bloque inferior.
+    ordered_rules = sorted(d["rules"], key=lambda rule: rule["id"] != "A21")
+    for r in ordered_rules:
         if r.get("fallback"): continue
         hit = p in r.get("exact",[]) or starts(p,r.get("patterns",[]))
         if not hit and r.get("pattern_regex"): hit = re.match(r["pattern_regex"],p) is not None
