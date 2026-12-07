@@ -2,9 +2,9 @@
 """Pruebas de F2.3 (PR-03): página de consulta para el profesorado, tei2/profesorado/.
 
 A. Sin navegador: procedencia de los datos embebidos, ausencia de catálogos duplicados, análisis estático del código
-   de la página, inventario y versión del service worker, y no regresión (un build sin F2 da las mismas salidas).
-B. Con navegador (Playwright + Chrome): trampas en localStorage, sessionStorage, indexedDB, cookieStore y document.cookie
-   instaladas antes de cualquier script (cualquier acceso, lectura o escritura, hace fallar la prueba), vistas, estados y
+   de la página, sistema visual común, CSP, inventario y versión del service worker, y no regresión.
+B. Con navegador (Playwright + Chrome): se permite exclusivamente la persistencia visual plat.style y plat.palette;
+   se bloquea el almacenamiento funcional, cookies y red. Se comprueban las 42 combinaciones de tema/paleta, vistas, estados y
    alcances, «Sin correspondencia registrada», SCORM, filtros, CSV, impresión, accesibilidad (axe-core) y móvil.
 Usa dist/ generado por build.py (tools/test_all.sh lo genera antes)."""
 import base64, copy, csv, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
@@ -56,23 +56,29 @@ fuera = HTML.replace(m.group(0), '') if m else HTML
 codigo = rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
 dup = [t for t in textos if len(t) >= 20 and (t in fuera or t in codigo)]
 ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copiado fuera de los JSON ({len(textos)} textos comprobados) {dup[:2]}')
-ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) == ['profesorado.css', 'profesorado.js'], 'datos: src/f2/ solo contiene el JS y el CSS de la página (sin copias de datos)')
+ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) == ['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], 'datos: src/f2/ contiene solo CSS de presentación y JS funcional, sin copias de datos')
 # A3 · análisis estático: sin almacenamiento, sin red, sin runtime del alumnado
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
-ok(len(scripts) == 2 and 'application/json' in scripts[0][0] and scripts[1][0].strip() == '', f'estático: solo dos <script>: datos JSON y el código propio, sin src ({len(scripts)})')
-ok(not re.search(r'<script[^>]+src=', HTML) and not re.search(r'<link[^>]+stylesheet', HTML), 'estático: no carga scripts ni hojas de estilo externas')
-code = scripts[1][1] if len(scripts) == 2 else ''
-code_sin_coment = re.sub(r'/\*.*?\*/', '', code, flags=re.S)   # los comentarios pueden nombrar lo que el código no usa
+ok(len(scripts) == 4 and 'application/json' in scripts[1][0] and all(x[0].strip() == '' for i,x in enumerate(scripts) if i != 1), f'estático: skin, datos JSON, código F2.3 y selector común; sin scripts externos ({len(scripts)})')
+ok(not re.search(r'<script[^>]+src=', HTML) and not re.search(r'<link[^>]+stylesheet', HTML), 'estático: scripts y hojas de estilo embebidos')
+skin_code, data_code, code, settings_code = (scripts[i][1] for i in (0,1,2,3))
+code_sin_coment = re.sub(r'/\*.*?\*/', '', code, flags=re.S)
 PROH = ['localStorage', 'sessionStorage', 'indexedDB', 'IDBFactory', 'cookie', 'cookieStore', 'caches', 'serviceWorker', 'fetch(', 'XMLHttpRequest',
-        'sendBeacon', 'WebSocket', 'EventSource', 'importScripts', 'PLAT', 'LAB.', 'plat.js', 'skin', 'history.pushState', 'location.hash']
+        'sendBeacon', 'WebSocket', 'EventSource', 'importScripts', 'PLAT.store', 'PLAT.cfg', 'plat.js', 'history.pushState', 'location.hash']
 hall = [w for w in PROH if w in code_sin_coment]
-ok(not hall, f'estático: el código de la página no menciona APIs de almacenamiento, red ni el runtime de la plataforma {hall}')
-ok(not any(w in HTML for w in ('PLATSKIN', 'PLAT.store', 'PLAT.cfg', 'window.PLAT')), 'estático: la página no incluye skin.js, plat.js ni la configuración del alumnado')
+ok(not hall, f'estático: el código funcional de F2.3 no accede al almacenamiento, red ni runtime del alumnado {hall}')
+ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: solo se incorpora el motor visual, nunca plat.js ni PLAT.store')
+ok('localStorage' in settings_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las dos preferencias visuales comunes')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 cspv = csp.group(1) if csp else ''
-h = "'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'"
-ok("connect-src 'none'" in cspv and "default-src 'none'" in cspv and h in cspv, 'estático: CSP sin red (connect-src none) y solo el script propio por su huella')
-ok(not re.search(r'\bstyle="', HTML), 'estático: sin estilos en línea (la CSP no los admite)')
+hash = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
+scripts_allowed = re.search(r'(?:^|;)\s*script-src\s+([^;]+)', cspv)
+style_allowed = re.search(r'(?:^|;)\s*style-src\s+([^;]+)', cspv)
+ok(scripts_allowed and all(hash(s) in scripts_allowed.group(1).split() for s in (skin_code,code,settings_code)) and "'self'" in scripts_allowed.group(1), 'CSP: huellas exactas de skin, F2.3 y selector; solo scripts locales adicionales para Rough')
+styles = re.findall(r'<style\b([^>]*)>(.*?)</style>', HTML, re.S)
+ok(len(styles) == 1 and not styles[0][0].strip() and style_allowed and hash(styles[0][1]) in style_allowed.group(1), 'CSP: una hoja embebida autorizada por su huella')
+ok("font-src 'self'" in cspv and "img-src 'self' data:" in cspv and "connect-src 'none'" in cspv and "default-src 'none'" in cspv, 'CSP: fuentes e imágenes solo locales/datos, sin conexiones ni recursos por defecto')
+ok(not re.search(r'\bstyle="', HTML), 'estático: sin atributos style en línea')
 # A4 · service worker: la página está en el inventario y la versión depende de su contenido
 sw = rd(os.path.join(DIST, 'sw.js'))
 assets = json.loads(re.search(r'const ASSETS = (\[.*?\]);', sw, re.S).group(1))
