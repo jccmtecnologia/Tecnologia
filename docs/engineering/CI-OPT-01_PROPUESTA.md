@@ -1,6 +1,6 @@
 # CI-OPT-01 · CI selectiva y paralela — riesgos y diseño propuesto
 
-**Estado:** **Fase 1 implementada y validada por CI #336, revalidada tras sincronizar con `main` por CI #339 y confirmada en el HEAD documental final por CI #340** en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24), que permanece abierta y en Draft, sin fusionar. La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
+**Estado:** **Fase 1 implementada y validada por CI #336, revalidada tras sincronizar con `main` por CI #339 y confirmada sobre el HEAD funcional `59a1bea` por CI #340** en la PR [#24](https://github.com/jccmtecnologia/Tecnologia/pull/24). El cierre documental posterior está en `92534febde5f7f267cd281028798ceb1818f01b7`, cuya CI #341 está pendiente. La PR permanece abierta y en Draft, sin fusionar. La fase 2 (ejecución selectiva efectiva) y la fase 3 (paralelización) siguen sin implementar ni autorizar.  
 **Referencia observada:** `main` en `3c2746766bbc7d5a117445e9e60ccc341c73bacf` (7-12-2026).  
 **Base:** [`CI_POLICY.md`](CI_POLICY.md) e [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md).
 
@@ -104,7 +104,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 
 ## 6. Próximas decisiones y límites
 
-1. Fase 1 revalidada en el HEAD de PR #24 mediante CI #340: 30/30 tests del selector, suite global 24/24, comparación e integridad PASS; artefacto descargado y revisado. La PR sigue en Draft y sin fusionar; la observación de 15–20 ejecuciones comenzará únicamente después de integrar esta fase.
+1. Fase 1 revalidada sobre el HEAD funcional `59a1bea` de PR #24 mediante CI #340: 30/30 tests del selector, suite global 24/24, comparación e integridad PASS; artefacto descargado y revisado. El commit documental actual es `92534feb`; su CI #341 debe terminar correctamente antes de solicitar la integración. La PR sigue en Draft y sin fusionar; la observación de 15–20 ejecuciones comenzará únicamente después de integrar esta fase.
 2. Acordar el periodo de observación y el criterio de salida (referencia inicial: 15–20 ejecuciones de ramas de trabajo).
 3. Decidir por separado si se autoriza la fase 2. La implementación actual no omite ni sustituye pruebas. La observación de 15–20 ejecuciones debe comenzar tras integrar esta fase.
 4. Decidir por separado si `cancel-in-progress` debe dejar de aplicarse a `main` (R12).
