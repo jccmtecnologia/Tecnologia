@@ -12,7 +12,9 @@ try:
   # 1. migración de progreso antiguo (claves mt_*)
   pg.goto('http://localhost:8782/');pg.evaluate("""localStorage.setItem('mt_best',JSON.stringify({motor:8,carnot:9.5}));localStorage.setItem('mt_theory',JSON.stringify({inicio:true,magnitudes:true,sistema:true}));localStorage.setItem('mt_theme','glass')""")
   pg.goto('http://localhost:8782/');pg.wait_for_timeout(500);pg.screenshot(path=f'{D}/shots/portal_raiz.png',full_page=True)
-  ok(pg.locator('.pt-card').count()==1,'portal raíz: 1 asignatura')
+  import json as _j;_subj=_j.load(open(f'{D}/src/platform.json',encoding='utf-8'))['subjects']   # una tarjeta por asignatura de platform.json, en su orden
+  _nom=[_j.load(open(f'{D}/src/{s}/asignatura.json',encoding='utf-8'))['name'] for s in _subj]
+  ok(pg.locator('.pt-card').count()==len(_subj) and [pg.locator('.pt-card h3').nth(i).inner_text().strip().endswith(n) for i,n in enumerate(_nom)]==[True]*len(_nom),f'portal raíz: {len(_subj)} asignaturas ({", ".join(_nom)})')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card:not(.pt-pau)').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
   ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==11,'11 laboratorios disponibles')

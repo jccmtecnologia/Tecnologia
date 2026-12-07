@@ -2,7 +2,10 @@
 /* Índice del buscador del portal: apartados de teoría y problemas de todos los laboratorios de una asignatura.
    Uso: node tools/search_index.js src/<asignatura> → JSON por la salida estándar.
    Cada entrada guarda el título, un extracto y las palabras distintas del texto (sin tildes, en minúsculas),
-   para buscar sin conexión sin cargar los laboratorios. */
+   para buscar sin conexión sin cargar los laboratorios.
+   Cada laboratorio se indexa por separado: si uno falla, se escribe en la salida de error una línea
+   «SEARCH_INDEX_ERROR<TAB>laboratorio<TAB>motivo» (build.py la trata como un fallo de ese laboratorio) y se indexan los demás.
+   Los motores propios de un laboratorio se declaran en lab.json → libs y se cargan antes de figs.js. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const CORE = path.join(__dirname, '..', 'src', 'core');
 const sdir = path.resolve(process.argv[2]);
@@ -13,7 +16,7 @@ const plain = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const words = s => [...new Set(norm(s).split(/[^a-z0-9ñ]+/).filter(w => w.length > 1 && !STOP.has(w)))].join(' ');
 const out = [];
-for (const item of subj.labs) {
+for (const item of subj.labs) try {
   const ldir = path.join(sdir, item.id);
   if (!fs.existsSync(path.join(ldir, 'lab.json'))) continue;
   const meta = JSON.parse(fs.readFileSync(path.join(ldir, 'lab.json'), 'utf8'));
@@ -21,7 +24,8 @@ for (const item of subj.labs) {
   const ctx = {LAB: {}, PLAT: {cfg: {}}, document: stub, console, setTimeout() {}, addEventListener() {}};
   ctx.window = ctx; vm.createContext(ctx);
   let code = fs.readFileSync(path.join(CORE, 'js', 'svg.js'), 'utf8') + '\n';
-  for (const f of LIBS) if (fs.existsSync(path.join(ldir, f))) code += fs.readFileSync(path.join(ldir, f), 'utf8') + '\n;\n';
+  const libs = Array.isArray(meta.libs) ? meta.libs : [], i = LIBS.indexOf('figs.js');
+  for (const f of [...LIBS.slice(0, i), ...libs.filter(f => !LIBS.includes(f)), ...LIBS.slice(i)]) if (fs.existsSync(path.join(ldir, f))) code += fs.readFileSync(path.join(ldir, f), 'utf8') + '\n;\n';
   vm.runInContext(code, ctx, {filename: item.id});
   const id = x => x, h = {eq: id, tip: id, warn: id, ev: id, det: (t, b) => t + ' ' + b, fig: (s, c) => c,
     tbl: (hd, rows) => hd.join(' ') + ' ' + rows.map(r => r.join(' ')).join(' ')};
@@ -39,5 +43,7 @@ for (const item of subj.labs) {
   }
   out.labs = out.labs || {};
   out.labs[item.id] = {short: meta.short, icon: meta.icon};
+} catch (e) {
+  process.stderr.write('SEARCH_INDEX_ERROR\t' + item.id + '\t' + String(e && e.message || e).replace(/\s+/g, ' ').slice(0, 300) + '\n');
 }
 process.stdout.write(JSON.stringify({labs: out.labs, docs: out.slice()}));

@@ -9,8 +9,10 @@ python3 tools/gen_claves_pau.py || exit 1
 [ -f tools/test_catalogos.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_catalogos.py"; exit 1; }
 [ -f tools/test_fuentes.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_fuentes.py"; exit 1; }
 [ -f tools/test_fuentes_enlaces.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_fuentes_enlaces.py"; exit 1; }
+[ -f tools/test_tei1_cc.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_tei1_cc.py"; exit 1; }
+[ -f tools/test_aislamiento.py ] || { echo "ERROR: falta la prueba obligatoria tools/test_aislamiento.py"; exit 1; }
 fallos=""
-for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_fuentes test_fuentes_enlaces; do
+for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_fuentes test_fuentes_enlaces test_tei1_cc test_aislamiento; do
   [ -f "tools/$t.py" ] || continue
   echo "=== $t"
   python3 "tools/$t.py" || fallos="$fallos $t"

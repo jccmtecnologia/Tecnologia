@@ -1,0 +1,144 @@
+"""Pruebas del laboratorio de corriente continua de Tecnología e Ingeniería I (src/tei1/corriente-continua):
+motor frente a modelos independientes en Python, simulaciones, calculadora, teoría, banco de problemas, ayudas, tests, retos,
+versión de un solo archivo y vista móvil. Requiere dist/ generado con `python3 build.py`."""
+import subprocess, time, re, os, sys, random, math
+from playwright.sync_api import sync_playwright
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8795
+S = subprocess.Popen(['python3', '-m', 'http.server', str(PORT), '-d', f'{D}/dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+fails = []
+def ok(c, m):
+    print(('✔ ' if c else '✘ ') + m)
+    if not c: fails.append(m)
+BAD = re.compile(r'NaN|undefined|\[object|Infinity')
+URL = f'http://localhost:{PORT}/tei1/corriente-continua/'
+random.seed(11)
+# ---------------- modelos independientes ----------------
+def par(*r): return 1 / sum(1 / x for x in r)
+def red(t, V, a, b, c):
+    if t == 'serie': Re = a + b + c; I = V / Re; return Re, I, [(a, I * a), (b, I * b), (c, I * c)]
+    if t == 'paralelo': Re = par(a, b, c); return Re, V / Re, [(a, V), (b, V), (c, V)]
+    if t == 'mixta1': Re = a + par(b, c); I = V / Re; Vp = I * par(b, c); return Re, I, [(a, I * a), (b, Vp), (c, Vp)]
+    Re = par(a, b) + c; I = V / Re; Vp = I * par(a, b); return Re, I, [(a, Vp), (b, Vp), (c, I * c)]
+def num(s):
+    s = s.replace('\u202f', '').replace('\xa0', '').strip()
+    m = re.search(r'-?\d[\d.]*(?:,\d+)?', s)
+    v = float(m.group(0).replace('.', '').replace(',', '.'))
+    if re.search(r'\bm[AW]\b', s): v /= 1e3
+    elif re.search(r'\bk[AWΩ]\b', s): v *= 1e3
+    return v
+def close(a, b, tol=0.006): return abs(a - b) <= tol * max(abs(b), 1e-9) + 1e-9
+def kv(pg, id): return [num(x) for x in pg.locator(f'#{id} .kv').all_inner_texts()]
+def setv(pg, id, v): pg.evaluate(f"(()=>{{const e=document.getElementById('{id}');e.value='{v}';e.dispatchEvent(new Event('input',{{bubbles:true}}))}})()")
+def tab(pg, t): pg.evaluate(f"document.querySelector('nav button[data-tab=\"{t}\"]').click()"); pg.wait_for_timeout(120)
+with sync_playwright() as p:
+    br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = br.new_page(viewport={'width': 1200, 'height': 900})
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    pg.goto(URL); pg.wait_for_timeout(900)
+    ok(not errs, f'carga sin errores de consola {errs[:2]}')
+    # ---- simulación 1
+    tab(pg, 'ohm'); bad = []
+    for _ in range(25):
+        V = random.choice([0, 1.5, 3, 4.5, 9, 12, 24]); R = random.choice([1, 10, 47, 100, 220, 470, 999])
+        setv(pg, 'ohV', V); setv(pg, 'ohR', R); k = kv(pg, 'ohKp'); I = V / R
+        exp = [I, V * I, V * I, R * I * I * 60]
+        if not all(close(a, b, .06) or abs(a - b) < 1e-3 for a, b in zip(k, exp)): bad.append((V, R, k, exp))
+    ok(not bad and not BAD.search(pg.locator('#ohm').inner_text()), f'simulación 1: 25 combinaciones frente al modelo {bad[:1]}')
+    ok(pg.locator('#ohFig svg').count() == 1 and pg.locator('#ohRec svg').count() == 1, 'simulación 1: esquema y recta V-I dibujados')
+    # ---- simulación 2
+    tab(pg, 'asoc'); bad = []
+    for t in ['serie', 'paralelo', 'mixta1', 'mixta2']:
+        for _ in range(8):
+            V = random.choice([1, 5, 9, 12, 24]); a, b, c = (random.choice(range(10, 1001, 10)) for _ in range(3))
+            pg.select_option('#asTopo', t)
+            for id, v in (('asV', V), ('asR1', a), ('asR2', b), ('asR3', c)): setv(pg, id, v)
+            Re, I, br_ = red(t, V, a, b, c); k = kv(pg, 'asKp')
+            rows = [[num(x) for x in r.locator('td').all_inner_texts()[1:]] for r in pg.locator('#asTab tbody tr').all()]
+            okk = close(k[0], Re) and close(k[1], I, .06) and close(k[2], V * I, .06) and close(k[3], V * I, .06)
+            for r, (R_, v_) in zip(rows, br_): okk = okk and close(r[1], v_, .06) and close(r[2] if False else r[2], v_ / R_, .06)
+            if not okk: bad.append((t, V, a, b, c, k, Re, I))
+    ok(not bad and not BAD.search(pg.locator('#asoc').inner_text()), f'simulación 2: 4 conexiones × 8 combinaciones, incluida la conservación de la potencia {bad[:1]}')
+    # ---- calculadora
+    tab(pg, 'calculos'); bad = []
+    def setc(id, v): pg.fill('#' + id, v); pg.wait_for_timeout(20)
+    def out(id): return pg.locator('#' + id).inner_text()
+    def bolds(id): return [num(x) for x in pg.locator(f'#{id} b').all_inner_texts()]
+    for _ in range(10):
+        V = random.choice([3, 9, 12]); R = random.choice([47, 100, 330])
+        setc('c1v', str(V)); setc('c1i', ''); setc('c1r', str(R)); a = bolds('c1o')[0]; bad += [] if close(a, V / R, .01) else [('c1I', a)]
+        setc('c1v', ''); setc('c1i', '0,25'); setc('c1r', str(R)); a = bolds('c1o')[0]; bad += [] if close(a, .25 * R, .01) else [('c1V', a)]
+        setc('c1v', str(V)); setc('c1i', '0,02'); setc('c1r', ''); a = bolds('c1o')[0]; bad += [] if close(a, V / .02, .01) else [('c1R', a)]
+    setc('c1v', '12'); setc('c1i', '1'); setc('c1r', '5'); bad += [] if 'Revisa' in out('c1o') else ['c1 tres datos']
+    for m, rho in (('cobre', .0172), ('aluminio', .0282), ('oro', .0244), ('hierro', .10)):
+        pg.select_option('#c2m', m); setc('c2l', '37,5'); setc('c2s', '2,5'); a = bolds('c2o')[0]; bad += [] if close(a, rho * 37.5 / 2.5, .01) else [('c2', m, a)]
+    setc('c3p', '60'); setc('c3h', '5'); setc('c3d', '30'); setc('c3e', '0,15'); b3 = bolds('c3o'); bad += [] if close(b3[0], 9) and close(b3[1], 1.35) else [('c3', b3)]
+    setc('c4v', '9'); setc('c4a', '1000'); setc('c4b', '2000'); bad += [] if close(bolds('c4o')[0], 6) else ['c4']
+    setc('c5l', '100; 220; 330'); b5 = bolds('c5o'); bad += [] if close(b5[0], 650) and close(b5[1], par(100, 220, 330), .01) else [('c5', b5)]
+    for k_, v_ in (('c6v', '24'), ('c6i', '5'), ('c6r', '0,8'), ('c6m', '6'), ('c6n', '1500')): setc(k_, v_)
+    b6 = bolds('c6o'); w = 2 * math.pi * 1500 / 60; ex = [20, 120, 78.33, 94 / w]
+    bad += [] if all(close(a, b, .01) for a, b in zip(b6, ex)) else [('c6', b6, ex)]
+    setc('c6i', '50'); bad += [] if 'pérdidas' in out('c6o') else ['c6 pérdidas']
+    setc('c1v', '-3'); bad += [] if 'Revisa' in out('c1o') else ['c1 negativo']
+    ok(not bad and not BAD.search(pg.locator('#calculos').inner_text()), f'calculadora: seis tarjetas frente al modelo y entradas no válidas {bad[:2]}')
+    # ---- teoría y banco
+    tab(pg, 'teoria'); secs = pg.evaluate('window.__theory.SEC.map(s=>s.id)'); figs = 0; bad = []
+    ok(len(secs) == 11 and secs[0] == 'inicio', f'teoría: {len(secs)} apartados')
+    for s in secs:
+        pg.evaluate(f"window.__goTheory('{s}')"); pg.wait_for_timeout(30); figs += pg.locator('#teoriaApp svg').count()
+        if BAD.search(pg.locator('#teoriaApp').inner_text()): bad.append(s)
+    ok(not bad and figs >= 6, f'teoría sin NaN ni undefined y con {figs} figuras {bad}')
+    pg.evaluate("window.__goTheory('banco')"); pg.wait_for_timeout(100)
+    ok(pg.locator('[data-bp]').count() == 6, 'banco: 6 problemas')
+    txt = pg.locator('#teoriaApp').inner_text()
+    R = .0172 * 20 / 1.5; w = 2 * math.pi * 3000 / 60; Pu = 24 - 2 - 1
+    exp = [f'{R:.3f}'.replace('.', ','), f'{R*5:.3f}'.replace('.', ','), f'{R*25:.2f}'.replace('.', ','), '87,5', f'{w:.1f}'.replace('.', ','), f'{Pu/w:.4f}'.replace('.', ','), '350', '17,9', '18,46', '160', '75 mA']
+    miss = [e for e in exp if e not in txt.replace('\u202f', '')]
+    pg.evaluate("document.querySelectorAll('[data-bp]').forEach(d=>d.open=true)"); txt = pg.locator('#teoriaApp').inner_text()
+    miss = [e for e in exp if e not in txt]
+    ok(not miss, f'banco: resultados del solucionario coinciden con el modelo {miss}')
+    # ---- ayudas, tests, retos
+    bad = []
+    for k in ['ohm', 'asoc', 'calculos', 'teoria', 'retos']:
+        for t in ['intro', 'vars', 'tech']:
+            pg.evaluate(f"window.__help.open('{k}','{t}')")
+            if BAD.search(pg.locator('#hBody').inner_text()): bad.append(k + t)
+    pg.evaluate("document.querySelector('.hclose').click()")
+    ok(not bad and pg.locator('.helpbtn').count() == 5, f'ayudas: {pg.locator(".helpbtn").count()} paneles sin errores {bad}')
+    bad = []
+    for q in ['teoria', 'ohm', 'asoc', 'calculos', 'general']:
+        pg.evaluate(f"window.__goQuiz('{q}')"); pg.wait_for_timeout(120); pg.click('#startQ')
+        for _ in range(40):
+            if pg.locator('.qopt').count() == 0: break
+            pg.locator('.qopt').first.click(); pg.wait_for_timeout(10)
+            nx = pg.locator('#qfb button')
+            if nx.count(): nx.first.click()
+        if pg.locator('.score').count() != 1: bad.append(q)
+    ok(not bad, f'tests de 4 apartados y prueba general completados {bad}')
+    nn = 0; bad = []
+    for q in ['ohm', 'asoc', 'calculos']:
+        pg.evaluate(f"window.__goQuiz('{q}')"); pg.wait_for_timeout(150); n = pg.locator('.chal').count(); nn += n
+        for rep in range(8):
+            for i in range(n):
+                pg.evaluate(f"""(i=>{{const c=window.__quiz.solved['{q}'+i].c;document.querySelectorAll('.chal[data-i="'+i+'"] input').forEach((x,j)=>{{x.value=String(c.f[j].a)}})}})({i})"""); pg.click(f'#retosApp [data-chk="{i}"]')
+            if pg.locator('.chal.done').count() != n or BAD.search(pg.locator('#retosApp').inner_text()): bad.append(f'{q}{rep}')
+            for i in range(n): pg.click(f'#retosApp [data-new="{i}"]')
+    ok(not bad and nn == 9, f'retos: {nn} generadores × 8 rondas correctos {bad[:3]}')
+    ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
+    # ---- portal: tarjeta disponible y las dos próximas
+    pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
+    ok(pg.locator('.pt-card:not(.off)').count() == 1 and pg.locator('.pt-card.off').count() == 2 and 'problemas resueltos' in pg.locator('.pt-card').first.inner_text(), 'portal de TI I: 1 laboratorio y 2 próximos')
+    pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500)
+    ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')
+    # ---- móvil y un solo archivo
+    m = br.new_page(viewport={'width': 360, 'height': 740}); m.goto(URL); m.wait_for_timeout(700)
+    for t in ['inicio', 'ohm', 'asoc', 'calculos']:
+        m.evaluate(f"document.querySelector('nav button[data-tab=\"{t}\"]').click()"); m.wait_for_timeout(100)
+        ok(m.evaluate('document.documentElement.scrollWidth') <= 362, f'móvil 360 px sin desbordamiento horizontal en {t}')
+    f = br.new_page(); ferr = []; f.on('pageerror', lambda e: ferr.append(str(e)))
+    f.goto('file://' + os.path.join(D, 'out', 'TEI1_corriente-continua_un_archivo.html')); f.wait_for_timeout(800)
+    f.evaluate("document.querySelector('nav button[data-tab=\"ohm\"]').click()"); f.wait_for_timeout(100)
+    ok(not ferr and f.locator('#ohKp .kv').count() == 4, f'archivo único funciona sin servidor {ferr[:1]}')
+    br.close()
+S.terminate()
+print('\nFALLOS:' if fails else '\nTodo correcto: laboratorio de corriente continua de TI I'); [print(' -', x) for x in fails]
+sys.exit(1 if fails else 0)

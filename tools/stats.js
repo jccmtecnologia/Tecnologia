@@ -3,7 +3,11 @@ const vm=require('vm'),fs=require('fs'),path=require('path');
 const dir=process.argv[2];
 const ctx={LAB:{},PLAT:{svg:{C:{},defs:'',T:()=>'',AR:()=>'',axes:()=>'',poly:()=>''}},window:{},document:{}};vm.createContext(ctx);
 const load=f=>{const p=path.join(dir,f);if(fs.existsSync(p))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:f})};
-['simbolos.js','control.js','util.js','bloques.js','est.js','logic.js','gates.js','seq.js','kit.js','emer.js','proy.js','sost.js','figs.js','theory.js','quiz_bank.js','quiz.js','banco.js','help.js'].forEach(load);
+// Motores propios del laboratorio declarados en lab.json → libs (se cargan antes de figs.js). Un lab.json ilegible es un error del laboratorio.
+const meta=JSON.parse(fs.readFileSync(path.join(dir,'lab.json'),'utf8'));
+const BASE=['simbolos.js','control.js','util.js','bloques.js','est.js','logic.js','gates.js','seq.js','kit.js','emer.js','proy.js','sost.js'];
+const libs=(Array.isArray(meta.libs)?meta.libs:[]).filter(f=>!BASE.includes(f));
+[...BASE,...libs,'figs.js','theory.js','quiz_bank.js','quiz.js','banco.js','help.js'].forEach(load);
 const id=x=>x, h={eq:id,tip:id,warn:id,ev:id,tbl:()=>'',fig:()=>'',det:()=>''};
 const out={};
 if(ctx.LAB.theory){const t=ctx.LAB.theory(h);out.sections=t.SEC.length;out.saberes=t.SABERES.length}

@@ -3,7 +3,8 @@
  "short": "Labs Tecnología",
  "description": "Laboratorios interactivos de Tecnología e Ingeniería para Bachillerato en Castilla-La Mancha: simulaciones, teoría adaptada a la PAU, tests, retos y apuntes imprimibles.",
  "subjects": [
-  "tei2"
+  "tei2",
+  "tei1"
  ],
  "hosting": "GitHub Pages · https://github.com/jccmtecnologia/Tecnologia",
  "license": {

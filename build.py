@@ -77,9 +77,30 @@ GEAR = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
         'a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 '
         '2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33'
         'l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>')
-THEME = (f'<button class="setbtn" id="setBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="setPanel" '
-         f'title="Configuración: paleta y estilo" aria-label="Configuración: paleta de colores y estilo visual">{GEAR}</button>\n'
-         f'<div class="setpanel" id="setPanel" role="dialog" hidden data-keys="{",".join([s + "." for s in PLATFORM["subjects"]] + ["plat.", "mt_"])}"></div>\n')
+LEGACY_RE = re.compile(r'^([A-Za-z]+_)')
+def prefijos_legacy(sid):
+    """Prefijos de las claves antiguas que migra PLAT.store en los laboratorios de la asignatura (lab.json → legacy, p. ej. mt_best → mt_).
+    Solo los declara quien los usa: una asignatura sin claves antiguas no puede copiar ni restaurar las de otra. Un lab.json ilegible se
+    ignora aquí: su error lo notifica build_lab al compilar ese laboratorio."""
+    pre, sdir = set(), os.path.join(SRC, sid)
+    try: labs = json.loads(rd(sdir, 'asignatura.json')).get('labs', [])
+    except (OSError, ValueError): return []
+    for item in labs:
+        try: legacy = json.loads(rd(sdir, item['id'], 'lab.json')).get('legacy') or {}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError): continue
+        pre.update(m[1] for v in legacy.values() if isinstance(v, str) for m in [LEGACY_RE.match(v)] if m)
+    return sorted(pre)
+
+def theme(sid=None):
+    """Botón ⚙ y su panel. data-keys = prefijos de las claves que «Tu progreso» copia y restaura (backup.js): en una página de una
+    asignatura, solo las suyas (sid.), las comunes de apariencia (plat.) y sus claves antiguas; el portal raíz, las de todas."""
+    sids = [sid] if sid else PLATFORM['subjects']
+    claves = [s + '.' for s in sids] + ['plat.'] + sorted({p for s in sids for p in prefijos_legacy(s)})
+    return (f'<button class="setbtn" id="setBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="setPanel" '
+            f'title="Configuración: paleta y estilo" aria-label="Configuración: paleta de colores y estilo visual">{GEAR}</button>\n'
+            f'<div class="setpanel" id="setPanel" role="dialog" hidden data-keys="{",".join(claves)}"></div>\n')
+# Compatibilidad: el panel con las claves de todas las asignaturas (el del portal raíz). Las páginas de asignatura usan theme(sid).
+THEME = theme()
 
 LABEL_RE = re.compile(r'<label>((?:(?!</label>).)*)</label>(\s*)<(input|select|textarea)\b([^>]*?)\sid="([^"]+)"', re.S)
 def a11y(h):
@@ -137,7 +158,7 @@ def build_lab(subj, lab_dir, mode):
     page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
-    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
+    page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
     page += ''.join(f'<button{" class=\"active\"" if i == 0 else ""} data-tab="{t["id"]}">{t["label"]}</button>\n' for i, t in enumerate(m['tabs']))
     page += '</nav>\n\n'
     secs = re.split(r'(?=<section class="panel)', a11y(rd(lab_dir, 'panels.html')))
@@ -201,7 +222,7 @@ def build_pau(subj, sdir, data, mode):
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
              'corrección por apartados y, para el profesorado, exámenes y hojas de problemas imprimibles con solucionario.</p>\n'
-             + (INSTALL if mode == 'pwa' else '') + THEME + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
+             + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
              '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{P["extra"].get("icon", "⚡")} {esc(P["extra"].get("tab", "Bloque D"))}</button>\n' if P.get('extra') else '') +
              '<button data-tab="prof">🧑‍🏫 Profesorado</button>\n<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
              '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
@@ -224,9 +245,12 @@ PAU_CARD = ('<article class="pt-card pt-pau"><h3><span class="pt-ic">📝</span>
 
 # ------------------------------------------------------------------ índice del buscador y estadísticas para el portal
 def search_index(sdir):
+    """Devuelve (índice JSON, [(laboratorio, motivo)]). Un laboratorio que no se puede indexar no impide indexar los demás,
+    pero se devuelve como fallo: el build lo trata igual que un laboratorio que no compila."""
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'search_index.js'), sdir], capture_output=True, text=True)
     if r.returncode: sys.exit('search_index.js falló:\n' + r.stderr)
-    return r.stdout
+    errores = [tuple(l.split('\t', 2)[1:]) for l in r.stderr.splitlines() if l.startswith('SEARCH_INDEX_ERROR\t') and l.count('\t') >= 2]
+    return r.stdout, errores
 
 def stats(lab_dir):
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'stats.js'), lab_dir], capture_output=True, text=True)
@@ -256,10 +280,11 @@ PORTAL_JS = r"""
 })();
 """
 
-def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta=''):
-    """consulta: ventana de fuentes de consulta (fx_consulta) del portal de una asignatura; el portal raíz no la lleva."""
+def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta='', sid=None):
+    """consulta: ventana de fuentes de consulta (fx_consulta) del portal de una asignatura; el portal raíz no la lleva.
+    sid: asignatura del portal (None en el portal raíz, que gestiona las claves de todas)."""
     return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
-            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + (FX_CTX if consulta else '') + INSTALL + THEME +
+            + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + (FX_CTX if consulta else '') + INSTALL + theme(sid) +
             '</header>\n<main id="contenido" tabindex="-1">\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
             '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + FX_PIE + '</footer>\n' + FX_OFICIALES + consulta
             + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + '</script>\n' + extra + '</body></html>\n')
@@ -271,7 +296,7 @@ def lab_card(subj, item, m, st):
         chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
                  f'<span class="pt-chip">Criterio {m.get("criterio", "")}</span>')
         facts = (f'{st.get("sections", 0)} apartados de teoría · {st.get("questions", 0)} preguntas · {st.get("challenges", 0)} retos · '
-                 f'{st.get("problems", 0)} problemas tipo PAU')
+                 f'{st.get("problems", 0)} problemas ' + ('tipo PAU' if subj.get('pau') else 'resueltos'))
         return (f'<article class="pt-card"><h3><span class="pt-ic">{m["icon"]}</span>{esc(m["short"])}</h3><div class="pt-chips">{chips}</div>'
                 f'<p>{esc(m["card"])}</p><p class="muted" style="font-size:13px">{facts}</p>'
                 f'<div class="pt-prog" data-prog=\'{esc(js(prog))}\'></div>'
@@ -280,7 +305,7 @@ def lab_card(subj, item, m, st):
     st_ = item.get('status', 'próximamente')
     chips = (f'<span class="pt-chip {"prep" if st_ == "en preparación" else ""}">{esc(st_.capitalize())}</span>'
              f'<span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
-    return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item["title"])}</h3>'
+    return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item.get("title") or item.get("short") or item["id"])}</h3>'
             f'<div class="pt-chips">{chips}</div><p>{esc(item.get("card", ""))}</p></article>')
 
 # ------------------------------------------------------------------ descargas para el aula virtual (SCORM 1.2)
@@ -372,29 +397,134 @@ def build_profesorado(subj, sdir):
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
             f'<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
 
+# ------------------------------------------------------------------ opciones, comprobación previa y distribución
+DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
+ID_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+CAMPOS_ASIGNATURA = {'id': str, 'name': str, 'course': str, 'region': str, 'icon': str, 'intro': str, 'blocks': dict, 'labs': list}
+
+def opciones(argv):
+    """python3 build.py [--subjects a,b] [--dist DIR --out DIR] [--tolerante]
+
+    Sin opciones: distribución completa y publicable en dist/ y out/ (la que usa tools/test_all.sh y publica el CI).
+    --subjects o --tolerante generan una distribución de VALIDACIÓN, no publicable: exigen --dist y --out propios, distintos
+    de dist/ y out/, y dejan BUILD_VALIDACION.json en la raíz de la distribución. El modo tolerante solo se activa con
+    --tolerante (nunca por variables de entorno): un laboratorio que falla se marca «no disponible» y el build termina con 0."""
+    o = {'subjects': None, 'dist': None, 'out': None, 'tolerante': False}
+    it = iter(argv)
+    for a in it:
+        if a == '--tolerante': o['tolerante'] = True
+        elif a in ('--subjects', '--dist', '--out'):
+            v = next(it, None)
+            if not v or v.startswith('--'): sys.exit(f'{a} necesita un valor')
+            if a == '--subjects':
+                ids = [x.strip() for x in v.split(',')]
+                if any(not x for x in ids) or len(set(ids)) != len(ids): sys.exit(f'--subjects no válido: {v!r} (lista separada por comas, sin vacíos ni repetidos)')
+                o['subjects'] = ids
+            else: o[a[2:]] = os.path.abspath(v)
+        else: sys.exit(f'Opción desconocida: {a}')
+    for sid in o['subjects'] or []:
+        if sid not in PLATFORM['subjects']: sys.exit(f'Asignatura desconocida: {sid} (platform.json: {", ".join(PLATFORM["subjects"])})')
+    o['validacion'] = bool(o['subjects']) or o['tolerante']
+    real = lambda p: os.path.realpath(p) if p else None
+    if o['validacion']:
+        motivo = '--subjects' if o['subjects'] else '--tolerante'
+        if not (o['dist'] and o['out']):
+            sys.exit(f'{motivo} genera una distribución de validación (no publicable): indica --dist y --out propios, distintos de dist/ y out/')
+        if {real(o['dist']), real(o['out'])} & {real(DIST_PUBLICABLE), real(OUT_PUBLICABLE)}:
+            sys.exit(f'{motivo} no puede escribir en dist/ ni en out/: son la distribución completa y publicable')
+    if o['dist'] and o['out'] and real(o['dist']) == real(o['out']): sys.exit('--dist y --out deben ser carpetas distintas')
+    for p in (o['dist'], o['out']):
+        if p and (real(p) in (real(ROOT), real(SRC)) or real(p).startswith(real(SRC) + os.sep)): sys.exit(f'Carpeta de salida no permitida: {p}')
+    return o
+
+def validar_asignatura(sid):
+    """Comprobación previa de src/<sid>/asignatura.json antes de escribir nada. Devuelve la lista de errores."""
+    ruta = os.path.join(SRC, sid, 'asignatura.json')
+    try: subj = json.loads(rd(ruta))
+    except FileNotFoundError: return [f'falta {os.path.relpath(ruta, ROOT)}']
+    except (OSError, ValueError) as e: return [f'{os.path.relpath(ruta, ROOT)} no es JSON válido: {e}']
+    if not isinstance(subj, dict): return ['asignatura.json debe ser un objeto JSON']
+    errs = [f'falta «{k}» o no es {t.__name__}' for k, t in CAMPOS_ASIGNATURA.items() if not isinstance(subj.get(k), t)]
+    if isinstance(subj.get('id'), str) and subj['id'] != sid: errs.append(f'«id» = {subj["id"]!r} no coincide con la carpeta {sid!r}')
+    labs = subj.get('labs') if isinstance(subj.get('labs'), list) else []
+    if isinstance(subj.get('labs'), list) and not labs: errs.append('«labs» está vacío')
+    vistos = set()
+    for i, item in enumerate(labs):
+        lid = item.get('id') if isinstance(item, dict) else None
+        if not isinstance(lid, str) or not ID_RE.match(lid): errs.append(f'labs[{i}]: «id» no válido ({lid!r}); solo minúsculas, cifras y guiones'); continue
+        if lid in vistos: errs.append(f'labs[{i}]: «id» repetido ({lid})')
+        vistos.add(lid)
+    return errs
+
+def comprobacion_previa(sids):
+    """Todas las asignaturas pedidas se comprueban antes de tocar ninguna carpeta de salida: un error de configuración
+    se diagnostica con el nombre de la asignatura y no deja efectos sobre las demás ni sobre la distribución anterior."""
+    malas = [(sid, e) for sid in sids for e in validar_asignatura(sid)]
+    if malas:
+        print('\nCONFIGURACIÓN DE ASIGNATURA NO VÁLIDA (no se ha escrito nada):', *[f'  {sid}: {e}' for sid, e in malas], sep='\n', file=sys.stderr)
+        sys.exit(2)
+
 # ------------------------------------------------------------------ build
-def main():
+def main(argv=()):
+    global DIST, OUT
+    opts = opciones(list(argv))
+    sids = opts['subjects'] or PLATFORM['subjects']
+    comprobacion_previa(sids)
+    destino_dist, destino_out = opts['dist'] or DIST_PUBLICABLE, opts['out'] or OUT_PUBLICABLE
+    if opts['validacion']:
+        print(f'BUILD DE VALIDACIÓN (no publicable) · asignaturas: {", ".join(sids)} · tolerante: {"sí" if opts["tolerante"] else "no"} '
+              f'· dist: {destino_dist} · out: {destino_out}')
+    # Todo se genera en carpetas temporales hermanas y solo sustituye a dist/ y out/ si el build termina bien:
+    # un build que falla deja intacta la distribución anterior y no deja artefactos a medias.
+    DIST, OUT = destino_dist + '.construyendo', destino_out + '.construyendo'
+    try:
+        fallos = construir(sids, opts)
+        if fallos and not opts['tolerante']:
+            sys.exit(1)
+        for tmp, final in ((DIST, destino_dist), (OUT, destino_out)):
+            if os.path.exists(final): shutil.rmtree(final)
+            os.replace(tmp, final)
+    finally:
+        for tmp in (DIST, OUT):
+            if os.path.exists(tmp): shutil.rmtree(tmp, ignore_errors=True)
+        DIST, OUT = destino_dist, destino_out
+
+def construir(sids, opts):
+    """Genera la distribución en DIST y OUT (carpetas temporales). Devuelve los fallos [(asignatura/laboratorio, motivo)]."""
+    fallos = []   # un laboratorio roto se anota con su motivo y no se lleva por delante al resto
+    def fallo(quien, motivo):
+        motivo = ' '.join(l.strip() for l in str(motivo).strip().splitlines() if l.strip())[:300] or 'error'
+        fallos.append((quien, motivo)); print(f'  ERROR {quien}: {motivo}', file=sys.stderr)
     fx_preparar()
-    if os.path.exists(DIST): shutil.rmtree(DIST)
-    os.makedirs(OUT, exist_ok=True)
+    for tmp in (DIST, OUT):
+        if os.path.exists(tmp): shutil.rmtree(tmp)
+    os.makedirs(OUT)
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
     subjects, shortcuts, singles = [], [], []
-    for sid in PLATFORM['subjects']:
+    for sid in sids:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
-        cards, avail, downloads = [], 0, []
+        cards, avail, downloads, rotos = [], 0, [], set()
         for item in subj['labs']:
             ldir = os.path.join(sdir, item['id'])
             if os.path.exists(os.path.join(ldir, 'lab.json')):
-                m, page = build_lab(subj, ldir, 'pwa')
+                try:   # todo el laboratorio se construye en memoria y solo se escribe si compila entero (PWA, un archivo y estadísticas)
+                    m, page = build_lab(subj, ldir, 'pwa')
+                    _, single = build_lab(subj, ldir, 'single')
+                    st = stats(ldir)
+                    if m.get('id') != item['id']: raise ValueError(f'lab.json declara id {m.get("id")!r} en la carpeta {item["id"]!r}')
+                except (Exception, SystemExit) as e:
+                    fallo(f'{sid}/{item["id"]}', str(e) if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}')
+                    rotos.add(item['id'])
+                    cards.append(lab_card(subj, dict(item, status='no disponible', card='Este laboratorio no se ha podido generar; el resto de la asignatura no se ve afectado.'), None, {}))
+                    continue
                 wr(os.path.join(DIST, sid, m['id'], 'index.html'), page)
-                _, single = build_lab(subj, ldir, 'single')
                 fn = f'{subj["id"].upper()}_{m["id"]}_un_archivo.html'
                 wr(os.path.join(OUT, fn), single); singles.append(fn)
                 downloads.append((subj['id'] + '-' + m['id'], f'{m["icon"]} {m["short"]}', m['title'] if 'title' in m else m['short'], fn, single))
-                st = stats(ldir); avail += 1
+                avail += 1
                 cards.append(lab_card(subj, item, m, st))
                 shortcuts.append({'name': m['short'], 'url': f'./{sid}/{m["id"]}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
                 print(f'  {sid}/{m["id"]}: {len(page)//1024} KB · {st}')
@@ -437,7 +567,9 @@ def main():
               'para aulas virtuales Moodle, como las de EducamosCLM: en el curso, <i>Añadir una actividad o un recurso → Paquete SCORM</i> y sube el .zip <b>sin descomprimirlo</b>. '
               'La actividad queda completada al abrirla y la nota de la prueba general (o del simulacro PAU) pasa al calificador.</p>'
               f'<table class="pt-dlt"><thead><tr><th>Material</th><th>Sin conexión</th><th>Aula virtual</th></tr></thead><tbody>{dl_rows}</tbody></table></details>')
-        idx = search_index(sdir)
+        idx, err_idx = search_index(sdir)
+        for lab, motivo in err_idx:
+            if lab not in rotos: fallo(f'{sid}/{lab} (buscador)', motivo)
         srch = ('<form class="srch" role="search" onsubmit="return false"><label for="srchIn">🔎 Buscar en la teoría y los problemas de todos los laboratorios</label>'
                 '<input id="srchIn" type="search" autocomplete="off" placeholder="Ej.: Carnot, válvula 5/2, Brinell, rango de K…"></form><div id="srchOut" aria-live="polite"></div>')
         extra = '<script>\nwindow.SEARCH_INDEX=' + idx.replace('</', '<\\/') + ';\n' + core('search.js') + '</script>\n'
@@ -450,7 +582,7 @@ def main():
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
                        f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra,
-                       fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json'))))
+                       fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json')), sid))
         subjects.append((subj, avail))
         shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
@@ -467,6 +599,11 @@ def main():
                           {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
                 'shortcuts': shortcuts[:4]}
     wr(os.path.join(DIST, 'manifest.webmanifest'), json.dumps(manifest, ensure_ascii=False, indent=1))
+    if opts['validacion']:   # marca visible dentro de la propia distribución (y de su zip): no es la distribución completa
+        wr(os.path.join(DIST, 'BUILD_VALIDACION.json'), json.dumps({
+            'publicable': False, 'asignaturas': sids, 'asignaturasPlataforma': PLATFORM['subjects'],
+            'tolerante': opts['tolerante'], 'laboratoriosConError': [{'laboratorio': a, 'motivo': b} for a, b in fallos],
+            'nota': 'Distribución de validación generada con --subjects o --tolerante. No debe publicarse.'}, ensure_ascii=False, indent=1))
     files = sorted(os.path.relpath(os.path.join(d, f), DIST).replace(os.sep, '/') for d, _, fs in os.walk(DIST) for f in fs)
     h = hashlib.sha256(b''.join(open(os.path.join(DIST, f), 'rb').read() for f in files)).hexdigest()[:10]
     assets = ['./'] + ['./' + (f[:-len('index.html')] if f.endswith('index.html') else f) for f in files if not f.startswith('descargas/')]
@@ -477,6 +614,10 @@ def main():
         for d, _, fs in os.walk(DIST):
             for f in fs: z.write(os.path.join(d, f), os.path.relpath(os.path.join(d, f), DIST))
     print('dist/ ·', len(files) + 2, 'archivos · versión', h, '·', os.path.basename(zp), os.path.getsize(zp) // 1024, 'KB ·', ', '.join(singles))
+    if fallos:
+        print('\nLABORATORIOS CON ERRORES' + (' (modo tolerante: el resto se ha generado; distribución no publicable)' if opts['tolerante'] else ' (el build falla y no sustituye la distribución anterior)') + ':',
+              *[f'  {a}: {b}' for a, b in fallos], sep='\n', file=sys.stderr)
+    return fallos
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])
