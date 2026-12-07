@@ -145,14 +145,17 @@ else:
 
 # ====================================================================== B. con navegador
 from playwright.sync_api import sync_playwright
-TRAP = r"""(()=>{const log=[];Object.defineProperty(window,'__f2acc',{value:log});
-const trap=(obj,name,label)=>{const d=Object.getOwnPropertyDescriptor(obj,name);if(!d){log.push('sin-descriptor:'+label);return}
- Object.defineProperty(obj,name,{configurable:false,enumerable:d.enumerable,
-  get(){log.push(label+':get '+(new Error().stack||'').split('\n').slice(2,3).join(''));throw new Error('F2: acceso prohibido a '+label)},
-  set(v){log.push(label+':set');throw new Error('F2: acceso prohibido a '+label)}})};
-for(const n of ['localStorage','sessionStorage','indexedDB','cookieStore','caches']){const o=Object.prototype.hasOwnProperty.call(window,n)?window:Window.prototype;if(n in window)trap(o,n,n)}
-trap(Document.prototype,'cookie','document.cookie');
-if(navigator.serviceWorker){const r=navigator.serviceWorker.register.bind(navigator.serviceWorker);navigator.serviceWorker.register=(...a)=>{log.push('serviceWorker.register');return r(...a)}}
+TRAP = r"""(()=>{const log=[],bad=[],keys=[];Object.defineProperty(window,"__f2acc",{value:log});Object.defineProperty(window,"__f2bad",{value:bad});Object.defineProperty(window,"__f2style",{value:keys});
+const ls=window.localStorage,proto=Storage.prototype,get=proto.getItem,set=proto.setItem,remove=proto.removeItem;
+const allowed=new Set(["plat.style","plat.palette"]);
+proto.getItem=function(k){if(this===ls&&allowed.has(String(k))){keys.push("get:"+k);return get.call(this,k)}bad.push("localStorage.getItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.setItem=function(k,v){if(this===ls&&allowed.has(String(k))){keys.push("set:"+k);return set.call(this,k,v)}bad.push("localStorage.setItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.removeItem=function(k){if(this===ls&&allowed.has(String(k))){keys.push("remove:"+k);return remove.call(this,k)}bad.push("localStorage.removeItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.clear=function(){bad.push("localStorage.clear");throw new Error("F2: clear de almacenamiento no permitido")};
+const trap=(obj,name,label)=>{const d=Object.getOwnPropertyDescriptor(obj,name);if(!d){log.push("sin-descriptor:"+label);return}Object.defineProperty(obj,name,{configurable:false,enumerable:d.enumerable,get(){log.push(label+":get");throw new Error("F2: acceso prohibido a "+label)},set(){log.push(label+":set");throw new Error("F2: acceso prohibido a "+label)}})};
+for(const n of ["sessionStorage","indexedDB","cookieStore","caches"]){const o=Object.prototype.hasOwnProperty.call(window,n)?window:Window.prototype;if(n in window)trap(o,n,n)}
+trap(Document.prototype,"cookie","document.cookie");
+if(navigator.serviceWorker){const r=navigator.serviceWorker.register.bind(navigator.serviceWorker);navigator.serviceWorker.register=(...a)=>{log.push("serviceWorker.register");return r(...a)}}
 })();"""
 AXE = os.path.join(D, 'node_modules', 'axe-core', 'axe.min.js')
 S = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', DIST], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
