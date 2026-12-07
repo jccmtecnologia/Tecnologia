@@ -144,7 +144,7 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 
 **Dónde y cómo (propuesta).**
 - `localStorage`, con todas las claves bajo el prefijo propio `educapp.f2.motor.` y una clave índice con la versión de esquema (`educapp.f2.motor.v1`). Si el volumen lo exigiera, IndexedDB con el mismo espacio de nombres (decisión técnica de PR-M4).
-- El módulo no lee ni escribe claves de la plataforma (`plat.*`), del simulacro PAU ni de los laboratorios, y no carga scripts del núcleo que escriban en el almacenamiento (`skin.js`, `plat.js`) salvo decisión expresa.
+- El módulo no lee ni escribe claves de la plataforma (`plat.*`), del simulacro PAU ni de los laboratorios, y no carga scripts del núcleo que escriban en el almacenamiento salvo decisión expresa (`plat.js` no; `skin.js` solo para las preferencias de apariencia `plat.style` y `plat.palette`, ver `docs/ARQUITECTURA_VISUAL.md`).
 - Guardado automático tras cada cambio confirmado, con indicador visible de «guardado».
 - Esquema versionado con migraciones explícitas. Un dato corrupto o de versión desconocida no se borra: se informa y se ofrece exportarlo tal cual.
 - Si el almacenamiento no está disponible (navegación privada, cuota llena, bloqueo), el módulo funciona solo en memoria y lo avisa. Todo acceso va en `try/catch`.

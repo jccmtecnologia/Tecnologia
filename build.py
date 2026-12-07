@@ -332,12 +332,25 @@ def scorm_zip(path, ident, title, page):
         z.writestr('index.html', page)
 
 # ------------------------------------------------------------------ F2.3: página de consulta para el profesorado
+def tema_f2(css_pagina, up):
+    """Sistema visual común para las páginas estáticas de F2 (profesorado y calculadora): seis estilos, siete paletas y el selector
+    compartido (skin.js, rough.js, settings.js y sketchy.js, incluidos en la página; sin plat.js, PLAT.store ni lógica del alumnado).
+    skin.js solo persiste plat.style y plat.palette. Devuelve (css, apertura de <body>, widget del selector, script del selector, directivas CSP):
+    cada huella se calcula sobre el texto emitido de cada bloque, así que no puede divergir de él."""
+    css = fonts_css('pwa', up) + CSS_PORTAL + css_pagina + rd(SRC, 'f2', 'profesorado-temas.css')
+    body = body_open(mode='single')
+    ajustes = rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'sketchy.js')
+    widget = re.sub(r' data-keys="[^"]*"', ' data-keys=""', THEME)   # sin copia de «Tu progreso»: estas páginas no guardan datos funcionales
+    sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
+    scripts = re.findall(r'<script>(.*?)</script>', body, re.S)
+    return css, body, widget, ajustes, scripts, sha
+
 def build_profesorado(subj, sdir):
     """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
     Embebe sin transformar el catálogo curricular (src/curriculo/<norma>/<materia>.json, deducido del id de los elementos)
     y las correspondencias, validados antes con los validadores de F2.1/F2.2; de cada laboratorio solo toma nombre e icono
-    (lab.json) y bloque (asignatura.json), para mostrarlos y enlazarlos. No usa body_open(), skin.js ni ningún script del núcleo o de los laboratorios: no lee ni escribe el
-    almacenamiento del navegador. Devuelve el HTML o None."""
+    (lab.json) y bloque (asignatura.json), para mostrarlos y enlazarlos. Reutiliza solo el sistema visual común (skin.js, settings.js y sketchy.js; skin.js persiste únicamente
+    plat.style y plat.palette); no carga plat.js ni PLAT.store ni lógica funcional del alumnado. Devuelve el HTML o None."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
     from validar_curriculo import validate as validar_catalogo
@@ -365,16 +378,14 @@ def build_profesorado(subj, sdir):
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'correspondenciasRuta': os.path.relpath(cp, ROOT).replace(os.sep, '/'),
                       'huella': hashlib.sha256(cat_b + corr_b).hexdigest()[:12]}}
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
-    # Fuentes oficiales (PR-B): la misma ventana que el resto de páginas (FX_OFICIALES y FX_PIE, escritos y escapados por
-    # fx_preparar() a partir del registro común) y el mismo componente común, incluido tal cual: src/core/css/fuentes.css y
-    # src/core/js/fuentes.js (solo abre y cierra el <dialog>; sin almacenamiento ni red). Cada bloque se autoriza en la CSP por
-    # su huella. La única regla añadida da a los enlaces de la ventana el color de enlace de esta página (profesorado.css,
-    # a{color:#8fd3ff}), porque profesorado.css no define la variable --cyan que usa fuentes.css. Sin «Fuentes de consulta»:
-    # esta página no es una asignatura ni un laboratorio.
+    # Fuentes oficiales (PR-B): la misma ventana y el mismo componente común (src/core/css/fuentes.css, ya dentro de CSS_PORTAL, y
+    # src/core/js/fuentes.js: solo abre y cierra el <dialog>, sin almacenamiento ni red). Sin «Fuentes de consulta»: esta página no
+    # es una asignatura ni un laboratorio.
     if not FX_OFICIALES: sys.exit('F2.3: falta la ventana de fuentes oficiales (fx_preparar)')
-    fx_css, fx_js = rd(CORE, 'css', 'fuentes.css') + '.fx-dlg{--cyan:#8fd3ff}\n', rd(CORE, 'js', 'fuentes.js')
-    sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
-    csp = (f"default-src 'none'; script-src {sha(code)} {sha(fx_js)}; style-src {sha(css)} {sha(fx_css)}; img-src 'self'; manifest-src 'self'; "
+    fx_js = rd(CORE, 'js', 'fuentes.js')
+    theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../')
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     title = f'Profesorado · {subj["name"]}'
     # licencia sin atributos style (la CSP de la página no admite estilos en línea)
@@ -382,11 +393,11 @@ def build_profesorado(subj, sdir):
     f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
     return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
                  'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
-            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n<style>{fx_css}</style>\n</head>\n<body>\n'
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
-            f'<header>\n<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
-            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n'
+            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. No guarda datos funcionales ni envía información; solo conserva en este dispositivo tus preferencias de apariencia.</p>\n'
             '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
             'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
@@ -405,14 +416,14 @@ def build_profesorado(subj, sdir):
             f'<footer>{esc(PLATFORM["name"])} · F2.3, consulta para el profesorado. Datos: <code>{esc(datos["meta"]["catalogoRuta"])}</code> y '
             f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
+            f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 def build_calculadora(subj, sdir):
     """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
     (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
     correspondencias). Del catálogo, validado antes, toma sin transformar el id, código, padre y texto de competencias y
-    criterios. Como F2.3, no usa body_open(), skin.js ni scripts del núcleo o de los laboratorios: no lee ni escribe el
-    almacenamiento del navegador (todo el estado vive en memoria) y no tiene red. Devuelve el HTML o None."""
+    criterios. Como F2.3, reutiliza solo el sistema visual común (skin.js, settings.js, sketchy.js): únicamente se persisten plat.style y
+    plat.palette; el resto del estado vive en memoria y no hay red. Devuelve el HTML o None."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
     from validar_curriculo import validate as validar_catalogo
@@ -431,12 +442,13 @@ def build_calculadora(subj, sdir):
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
     if not datos['criterios']: sys.exit(f'Calculadora F2: el catálogo {cat_id} no tiene criterios')
     css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
-    # Fuentes oficiales: la misma ventana y el mismo componente común que F2.3, con la misma regla de color de enlace.
+    # Fuentes oficiales y sistema visual común: igual que F2.3.
     if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
-    fx_css, fx_js = rd(CORE, 'css', 'fuentes.css') + '.fx-dlg{--cyan:#8fd3ff}\n', rd(CORE, 'js', 'fuentes.js')
-    sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
-    csp = (f"default-src 'none'; script-src {sha(motor)} {sha(code)} {sha(fx_js)}; style-src {sha(css)} {sha(fx_css)}; img-src 'self'; "
-           "manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    fx_js = rd(CORE, 'js', 'fuentes.js')
+    theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
+           "connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
     estado = datos['catalogo']['estado']
     aviso_cat = ('' if estado == 'publicado' else
@@ -444,18 +456,18 @@ def build_calculadora(subj, sdir):
     return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: '
                  'nota a partir de los criterios de evaluación y horquillas por criterio para una nota objetivo. No es un cuaderno de evaluación.',
                  'pwa', '../../../', 'Calculadora')
-            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n<style>{fx_css}</style>\n</head>\n<body>\n'
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
-            f'<header>\n<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Calculadora de evaluación por criterios</h1>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Calculadora de evaluación por criterios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Calcula la nota a partir de los criterios de evaluación o, '
             'a partir de la nota que consideras que ha alcanzado el alumno, las horquillas compatibles para los criterios pendientes, que se '
-            'actualizan al ir fijando valores. Las propuestas no son calificaciones oficiales: decides tú. Esta página no guarda ni envía datos; '
-            'al cerrarla se pierde lo escrito.</p>\n</header>\n'
+            'actualizan al ir fijando valores. Las propuestas no son calificaciones oficiales: decides tú. No guarda datos funcionales ni envía información '
+            '(al cerrarla se pierde lo escrito); solo conserva en este dispositivo tus preferencias de apariencia.</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n' + aviso_cat +
             '<div class="note"><p><strong>Pesos iniciales iguales.</strong> Son un punto de partida: ajústalos a los criterios de calificación de '
             'tu programación didáctica. Un criterio con peso 0 no interviene.</p></div>\n'
-            '<section class="panel" aria-labelledby="h-config"><h2 id="h-config">Nota objetivo y presentación</h2><div id="config"></div></section>\n'
-            '<section class="panel" aria-labelledby="h-res"><h2 id="h-res">Resultado</h2>\n<p class="estado" id="r-estado"></p>\n'
+            '<section class="panel active" aria-labelledby="h-config"><h2 id="h-config">Nota objetivo y presentación</h2><div id="config"></div></section>\n'
+            '<section class="panel active" aria-labelledby="h-res"><h2 id="h-res">Resultado</h2>\n<p class="estado" id="r-estado"></p>\n'
             '<p class="sr-only" id="estado-sr" role="status" aria-live="polite"></p>\n<div class="cifras" id="r-cifras"></div>\n'
             '<div id="r-avisos-w" hidden><h3>Avisos</h3><ul class="avisos" id="r-avisos"></ul></div>\n'
             '<details class="como"><summary>Cómo se calcula</summary><p>La nota es la media de los valores de los criterios ponderada por sus pesos. '
@@ -463,7 +475,7 @@ def build_calculadora(subj, sdir):
             'alcanzable si los demás pendientes se ajustan entre 0 y 10. Las horquillas no se pueden usar todas a la vez en su extremo: al fijar '
             'un criterio se recalculan las demás. La propuesta común es el mismo valor para todos los pendientes que acerca la nota al objetivo.</p>'
             '<p>Especificación: <code>docs/F2/MOTOR_BIDIRECCIONAL.md</code>.</p></details>\n</section>\n'
-            '<section class="panel" aria-labelledby="h-crit"><h2 id="h-crit">Criterios de evaluación</h2>\n'
+            '<section class="panel active" aria-labelledby="h-crit"><h2 id="h-crit">Criterios de evaluación</h2>\n'
             '<table class="tabla"><caption>Peso de cada criterio, valor fijado (de 0 a 10; vacío si está pendiente) y horquilla compatible.</caption>'
             '<thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Valor fijado</th><th scope="col">Horquilla</th>'
             '<th scope="col">Situación</th></tr></thead><tbody id="t-criterios"></tbody></table>\n</section>\n</main>\n'
@@ -471,7 +483,7 @@ def build_calculadora(subj, sdir):
             f'<code>{esc(datos["meta"]["catalogoRuta"])}</code>, versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
             + FX_OFICIALES +
             '<script type="application/json" id="f2-calc">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
+            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT

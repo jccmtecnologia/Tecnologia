@@ -276,7 +276,13 @@ try:
             ok(not errs, 'D sin errores de JavaScript con la variante ' + str(errs[:3]))
             # ---------- E. plataforma generada
             html = glob.glob(os.path.join(D, 'dist', '**', '*.html'), recursive=True) + glob.glob(os.path.join(D, 'out', '*.html'))
-            con = [h for h in html if 'id="setPanel"' in open(h, encoding='utf-8').read()]
+            con_panel = [h for h in html if 'id="setPanel"' in open(h, encoding='utf-8').read()]
+            # Las páginas estáticas de F2 (profesorado y calculadora) llevan el selector de apariencia con data-keys vacío: no copian ni restauran
+            # datos («Tu progreso» no tiene nada que copiar), así que el arreglo de la copia no se les aplica. Se exige que sean exactamente esas dos.
+            sin_copia = sorted(os.path.relpath(h, D).replace(os.sep, '/') for h in con_panel if 'data-keys=""' in open(h, encoding='utf-8').read())
+            ok(sin_copia == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/index.html'],
+               f'E solo las dos páginas F2 llevan el selector sin claves que copiar (data-keys vacío) {sin_copia}')
+            con = [h for h in con_panel if 'data-keys=""' not in open(h, encoding='utf-8').read()]
             mal = [os.path.relpath(h, D) for h in con if LISTA not in open(h, encoding='utf-8').read() or '/\\.cur$/.test(k)' in open(h, encoding='utf-8').read()]
             ok(len(con) >= 20 and not mal, f'E el arreglo está en las {len(con)} páginas generadas con el panel ⚙ (dist/ y out/) {mal}')
             zips = glob.glob(os.path.join(D, 'out', '*_SCORM.zip')); malz = []
