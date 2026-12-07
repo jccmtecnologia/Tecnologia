@@ -98,6 +98,22 @@ def match_rule(p,d):
         if r["id"] in {f"A{i}" for i in range(4,15)}:
             tests = list(dict.fromkeys(tests+d["bank_contract_tests"]))
         if r["id"]=="A13": tests = list(dict.fromkeys(tests+["test_curriculo","test_profesorado"]))
+        # Una ruta puede pertenecer a un contrato transversal y, a la vez, a un
+        # laboratorio F1 (p. ej. src/tei2/alterna/consulta.json). Conserva ambas
+        # coberturas: la regla específica A21 no debe ocultar la regresión del lab.
+        if r["id"]=="A21":
+            for related in d["rules"]:
+                if related is r or related.get("fallback"): continue
+                related_hit = p in related.get("exact",[]) or starts(p,related.get("patterns",[]))
+                if not related_hit and related.get("pattern_regex"):
+                    related_hit = re.match(related["pattern_regex"],p) is not None
+                if not related_hit: continue
+                tests.extend(related.get("tests",[]))
+                if related["id"] in {f"A{i}" for i in range(4,15)}:
+                    tests.extend(d["bank_contract_tests"])
+                if related["id"]=="A13":
+                    tests.extend(["test_curriculo","test_profesorado"])
+        tests = list(dict.fromkeys(tests))
         return r,tests,unknown
     return next(x for x in d["rules"] if x.get("fallback")),[],True
 

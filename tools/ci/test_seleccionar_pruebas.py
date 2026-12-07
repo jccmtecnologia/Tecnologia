@@ -96,11 +96,19 @@ class SelectorRulesTests(unittest.TestCase):
         })
 
     def test_consulta_json_and_link_helpers_select_shared_contracts(self):
-        for path in ("src/tei2/consulta.json", "src/tei2/alterna/consulta.json", "tools/fuentes_enlaces.py"):
+        expected_by_path = {
+            "src/tei2/consulta.json": {"test_fuentes_enlaces", "test_nucleo"},
+            "src/tei2/alterna/consulta.json": {
+                "test_fuentes_enlaces", "test_nucleo", "test_alterna",
+                *DATA["bank_contract_tests"],
+            },
+            "tools/fuentes_enlaces.py": {"test_fuentes_enlaces", "test_nucleo"},
+        }
+        for path, expected in expected_by_path.items():
             with self.subTest(path=path):
                 p = self.plan([path])
                 self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
-                self.assertEqual(set(p["selected_tests"]), {"test_fuentes_enlaces", "test_nucleo"})
+                self.assertEqual(set(p["selected_tests"]), expected)
                 self.assertEqual(p["scopes"], ["compartido"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A21")
 
