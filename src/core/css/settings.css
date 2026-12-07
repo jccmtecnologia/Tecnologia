@@ -42,10 +42,10 @@ body.st-classic .setpanel{background:var(--panel2);border-color:var(--line)}
 .set-bkt button{margin-top:6px;width:100%}
 .set-bkmsg:empty{display:none}
 /* Muestras de paleta: CSS estático para mantener CSP sin atributos style. */
-.set-sw i[data-pal=actual] i{--s1:#38bdf8;--s2:#a855f7}
-.set-sw i[data-pal=dark] i{--s1:#3f3f46;--s2:#a1a1aa}
-.set-sw i[data-pal=violet] i{--s1:#7c3aed;--s2:#ec4899}
-.set-sw i[data-pal=ocean] i{--s1:#0369a1;--s2:#22d3ee}
-.set-sw i[data-pal=mint] i{--s1:#059669;--s2:#a7f3d0}
-.set-sw i[data-pal=sunset] i{--s1:#f43f5e;--s2:#fb923c}
-.set-sw i[data-pal=peach] i{--s1:#fb8f67;--s2:#fbcfe8}
+.set-sw [data-pal=actual]{--s1:#38bdf8;--s2:#a855f7}
+.set-sw [data-pal=dark]{--s1:#3f3f46;--s2:#a1a1aa}
+.set-sw [data-pal=violet]{--s1:#7c3aed;--s2:#ec4899}
+.set-sw [data-pal=ocean]{--s1:#0369a1;--s2:#22d3ee}
+.set-sw [data-pal=mint]{--s1:#059669;--s2:#a7f3d0}
+.set-sw [data-pal=sunset]{--s1:#f43f5e;--s2:#fb923c}
+.set-sw [data-pal=peach]{--s1:#fb8f67;--s2:#fbcfe8}
