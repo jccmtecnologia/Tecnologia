@@ -1,7 +1,7 @@
 # Política de ingeniería, validación y CI de EducApp
 
 **Versión:** 1.0 · **Estado:** traslado documental; apartados 1–6 aprobados, apartado 7 propuesto para revisión  
-**Repositorio:** `jccmtecnologia/Tecnologia` · **Referencia observada:** `main` en `7741a10eeb80997e0b4f4e141811daedb7ae0941` (6-12-2026)  
+**Repositorio:** `jccmtecnologia/Tecnologia` · **Referencia observada:** `main` en `04f06add55d520889c475edeb778db552849e4e6` (7-12-2026)  
 **Origen:** política transversal aprobada por el usuario e incorporada a las instrucciones de los proyectos de ChatGPT y Claude («EducApp — metodología de trabajo y validación»). Este documento la traslada al repositorio y la concreta para su estructura real.
 
 Documentos relacionados:

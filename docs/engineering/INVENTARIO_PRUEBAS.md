@@ -1,6 +1,6 @@
 # Inventario de pruebas y matriz de activación
 
-**Referencia observada:** `main` en `ab9c8a71a23f4eada50c1fdea884310536500835` (6-12-2026)  
+**Referencia observada:** `main` en `04f06add55d520889c475edeb778db552849e4e6` (7-12-2026)  
 **Estado:** documento descriptivo. Las secciones 1–3 son **hechos observados**; la sección 4 es una matriz **experimental/propuesta** usada únicamente para calcular la selección sombra de CI-OPT-01. No controla ni reduce la ejecución real del workflow.
 
 Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva: [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md).
@@ -23,7 +23,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 
 **Ejecuciones completas recientes (observadas):**
 
-- **HEAD actual de `main`:** `7741a10eeb80997e0b4f4e141811daedb7ae0941`. Run [47643199388](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47643199388), #230: `build SUCCESS` y `deploy SUCCESS`; suite global completada. Run [47646569682](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47646569682), #231: `build CANCELLED`; no cuenta como validación superada.
+- **HEAD actual de `main` (referencia):** `04f06add55d520889c475edeb778db552849e4e6`, incorporado mediante PR #26. Run [47705988145](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47705988145), #296: `build SUCCESS`, suite global vigente completada y `deploy SUCCESS`. Los runs #230 y #231 se conservan como histórico del HEAD anterior.
 - **PR #20, HEAD final:** run [47638182751](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47638182751), workflow run #220, commit `074d05692be497fd734cfd4f19821b49f12e4d55`. El paso «Generar y probar» duró **36 min 48 s** (10:24:08–11:00:57 UTC); el trabajo `build` terminó SUCCESS y el log termina en «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED por ser una rama de PR.
 - **PR #21, HEAD previo a sincronización:** run [47629438057](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47629438057), workflow run #219, commit `20595ada81bacc0e6728232e298c1b60fbc7b67e`. `build` SUCCESS y «TODAS LAS PRUEBAS OK»; `deploy` SKIPPED. No valida el HEAD sincronizado y actualizado actual de PR #21.
 - **main tras PR #19:** run [47628136285](https://github.com/jccmtecnologia/Tecnologia/actions/runs/47628136285), #206, `build` SUCCESS y `deploy` SUCCESS.
@@ -151,7 +151,7 @@ Notas:
 
 - En `main` se ejecuta siempre la suite global. El selector de CI-OPT-01 solo calcula e informa una propuesta; no omite ni sustituye pruebas.
 - La matriz se recalibró tras PR #10, #11 y #23: incluye almacén PAU, motor/validador v2, `test_catalogos` y el registro F2 de fuentes (`test_fuentes`). Su uso actual es exclusivamente experimental en modo sombra; el apartado 7 de `CI_POLICY.md` conserva su estado de propuesta.
-- El mapa de `tools/ci/mapa_pruebas.json` incluye 23 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
+- El mapa de `tools/ci/mapa_pruebas.json` incluye 24 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
 - La regla A1 incorpora `tools/ci/**`: cualquier cambio en el propio selector, su mapa o sus pruebas exige selección global en el informe sombra.
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere evidencia de que no se pierden fallos.
 
