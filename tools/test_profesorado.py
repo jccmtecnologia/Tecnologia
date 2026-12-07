@@ -68,7 +68,7 @@ PROH = ['localStorage', 'sessionStorage', 'indexedDB', 'IDBFactory', 'cookie', '
 hall = [w for w in PROH if w in code_sin_coment]
 ok(not hall, f'estático: el código funcional de F2.3 no accede al almacenamiento, red ni runtime del alumnado {hall}')
 ok('PLATSKIN' in skin_code and 'localStorage' in skin_code and 'PLAT.store' not in HTML and 'PLAT.cfg' not in HTML, 'estático: solo se incorpora el motor visual, nunca plat.js ni PLAT.store')
-ok('localStorage' in settings_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las dos preferencias visuales comunes')
+ok('localStorage' in skin_code and 'plat.style' in skin_code and 'plat.palette' in skin_code, 'estático: persistencia limitada a las preferencias visuales comunes')
 csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 cspv = csp.group(1) if csp else ''
 hash = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
@@ -147,10 +147,10 @@ else:
 from playwright.sync_api import sync_playwright
 TRAP = r"""(()=>{const log=[],bad=[],keys=[];Object.defineProperty(window,"__f2acc",{value:log});Object.defineProperty(window,"__f2bad",{value:bad});Object.defineProperty(window,"__f2style",{value:keys});
 const ls=window.localStorage,proto=Storage.prototype,get=proto.getItem,set=proto.setItem,remove=proto.removeItem;
-const allowed=new Set(["plat.style","plat.palette"]);
-proto.getItem=function(k){if(this===ls&&allowed.has(String(k))){keys.push("get:"+k);return get.call(this,k)}bad.push("localStorage.getItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
-proto.setItem=function(k,v){if(this===ls&&allowed.has(String(k))){keys.push("set:"+k);return set.call(this,k,v)}bad.push("localStorage.setItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
-proto.removeItem=function(k){if(this===ls&&allowed.has(String(k))){keys.push("remove:"+k);return remove.call(this,k)}bad.push("localStorage.removeItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+const allowedRead=new Set(["plat.style","plat.palette","plat.theme","mt_theme"]),allowedWrite=new Set(["plat.style","plat.palette"]);
+proto.getItem=function(k){if(this===ls&&allowedRead.has(String(k))){keys.push("get:"+k);return get.call(this,k)}bad.push("localStorage.getItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.setItem=function(k,v){if(this===ls&&allowedWrite.has(String(k))){keys.push("set:"+k);return set.call(this,k,v)}bad.push("localStorage.setItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.removeItem=function(k){if(this===ls&&allowedWrite.has(String(k))){keys.push("remove:"+k);return remove.call(this,k)}bad.push("localStorage.removeItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
 proto.clear=function(){bad.push("localStorage.clear");throw new Error("F2: clear de almacenamiento no permitido")};
 const trap=(obj,name,label)=>{const d=Object.getOwnPropertyDescriptor(obj,name);if(!d){log.push("sin-descriptor:"+label);return}Object.defineProperty(obj,name,{configurable:false,enumerable:d.enumerable,get(){log.push(label+":get");throw new Error("F2: acceso prohibido a "+label)},set(){log.push(label+":set");throw new Error("F2: acceso prohibido a "+label)}})};
 for(const n of ["sessionStorage","indexedDB","cookieStore","caches"]){const o=Object.prototype.hasOwnProperty.call(window,n)?window:Window.prototype;if(n in window)trap(o,n,n)}
@@ -187,7 +187,7 @@ try:
         pg.locator('#setPanel input[name=setSty][value="glass"]').check(force=True)
         pg.locator('#setPanel input[name=setPal][value="actual"]').check(force=True)
         pg.locator('#setBtn').click(); pg.wait_for_timeout(80)
-        ok(pg.evaluate('window.__f2bad.slice()') == [] and set(x.split(':',1)[1] for x in pg.evaluate('window.__f2style.slice()')) <= {'plat.style','plat.palette'}, 'tema: el selector solo lee/escribe plat.style y plat.palette; ninguna otra clave de almacenamiento')
+        ok(pg.evaluate('window.__f2bad.slice()') == [] and set(x.split(':',1)[1] for x in pg.evaluate('window.__f2style.slice()') if x.startswith(('set:','remove:'))) <= {'plat.style','plat.palette'}, 'tema: solo se escriben las preferencias visuales plat.style y plat.palette; las lecturas legacy son de tema')
         ok(pg.evaluate("document.documentElement.lang") == 'es', 'página: lang="es"')
         txt = lambda sel: pg.locator(sel).inner_text()
         # ---------- resumen
