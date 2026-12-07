@@ -17,6 +17,7 @@ Los catálogos se mantienen independientes por materia y norma. No se fusionan m
 | Proyectos de Robótica, 4.º ESO (PROR) | `clm-d82-2022/pror.json` | Currículo de la materia optativa de 4.º ESO. |
 | Tecnología y Digitalización, 1.º ESO (TECD) | `clm-d82-2022/tecd.json` | Currículo de materia de etapa; se aplica en los cursos que determina la norma. No se inventa una versión de criterios exclusiva de 1.º ESO. |
 | Digitalización aplicada a los sectores productivos, GS (DASP) | `clm-rd659-2023/dasp.json` | Módulo 1665, 1.º CFGS Mecatrónica Industrial; resultados de aprendizaje y criterios del currículo básico estatal incorporados por la normativa autonómica. |
+| Tecnología e Ingeniería I, 1.º Bachillerato (TIN1) | `clm-d83-2022/ti1.json` | Borrador v0.1.0 (6 competencias, 17 criterios, 7 bloques, 22 saberes) obtenido por extracción automática del DOCM y comparación literal asistida; pendiente de cotejo y conformidad docente. Catálogo propio, independiente del de TIN2. |
 | Tecnología e Ingeniería II, 2.º Bachillerato (TIN2) | `clm-d83-2022/ti.json` | Catálogo existente, mantenido sin cambios en este scope. |
 
 ## Identificadores y estructura
@@ -54,12 +55,13 @@ Una versión publicada no se edita: cualquier corrección crea otra versión. El
 
 - DESD, PROR y TECD: Decreto 82/2022, corrección de errores y Decreto 31/2024. La corrección de errores del Decreto 82/2022 se ha revisado para cada catálogo y se registra sin impacto en los elementos curriculares incorporados.
 - DSDO: Decreto 83/2022, corrección de errores y Decreto 19/2024. La corrección de errores del Decreto 83/2022 se ha revisado y se registra sin impacto en los elementos curriculares incorporados. El Decreto 19/2024 modifica la ordenación de materias optativas; no se presume que cambie el texto de las competencias, criterios o saberes de Desarrollo Digital.
+- TIN1: Decreto 83/2022 (DOCM n.º 134, pp. 25059-25065), corrección de errores y Decreto 19/2024. Revisión asistida del 7-12-2026: la corrección de errores afecta a páginas ajenas a Tecnología e Ingeniería y el Decreto 19/2024 solo sustituye el anexo IV (horario); ninguno cambia el texto curricular de TI I. Pendiente de conformidad docente (ver `docs/F2/GUIA_REVISION_DOCENTE_CATALOGOS.md`, ficha 4.7).
 - DASP: RD 659/2023, Anexo VII (BOE, pp. 106430-106432); RD 658/2024, que actualiza la identificación del módulo; Decreto 80/2024, que incorpora al currículo autonómico los resultados de aprendizaje y criterios del Anexo VII; y corrección de errores del Decreto 80/2024 (DOCM n.º 31, 14-02-2025, p. 6099). Esta corrección afecta a una referencia de la disposición adicional segunda, no al Anexo IA-3.18 ni a las 50 horas del módulo 1665. Las horas básicas estatales y la asignación del ciclo se documentan separadamente.
 
 ## Validación
 
 - `python3 tools/validar_curriculo.py`: validador específico del catálogo TIN2 existente. No es un validador genérico.
-- `python3 tools/validar_catalogos.py`: validador estructural de los cinco catálogos nuevos.
+- `python3 tools/validar_catalogos.py`: validador estructural de los catálogos en borrador (los cinco iniciales y TIN1).
 - `python3 tools/test_catalogos.py`: pruebas específicas de recuentos, estructura, jerarquía, referencias y anomalías.
 - `tools/test_all.sh` ejecuta la nueva prueba junto con las pruebas ya existentes. No se elimina ni sustituye ninguna prueba anterior.
 

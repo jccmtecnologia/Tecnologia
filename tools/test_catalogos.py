@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas específicas de los cinco catálogos curriculares nuevos de F2.1."""
+"""Pruebas específicas de los catálogos curriculares de F2.1 en estado borrador (los cinco iniciales y TI I)."""
 import copy
 import json
 import os
@@ -12,6 +12,7 @@ from validar_catalogos import validate
 CATALOGS = {
     "DESD": ("src/curriculo/clm-d82-2022/desd.json", {"competencia": 4, "criterio": 12, "bloque": 4, "resultado-aprendizaje": 0, "saberes": 16}),
     "DSDO": ("src/curriculo/clm-d83-2022/dsdo.json", {"competencia": 6, "criterio": 15, "bloque": 6, "resultado-aprendizaje": 0, "saberes": 25}),
+    "TIN1": ("src/curriculo/clm-d83-2022/ti1.json", {"competencia": 6, "criterio": 17, "bloque": 7, "resultado-aprendizaje": 0, "saberes": 22}),
     "PROR": ("src/curriculo/clm-d82-2022/pror.json", {"competencia": 5, "criterio": 12, "bloque": 6, "resultado-aprendizaje": 0, "saberes": 22}),
     "TECD": ("src/curriculo/clm-d82-2022/tecd.json", {"competencia": 7, "criterio": 16, "bloque": 5, "resultado-aprendizaje": 0, "saberes": 26}),
     "DASP": ("src/curriculo/clm-rd659-2023/dasp.json", {"competencia": 0, "criterio": 45, "bloque": 0, "resultado-aprendizaje": 6, "saberes": 0}),
@@ -40,7 +41,7 @@ def run():
                   for kind in ("competencia", "criterio", "bloque", "resultado-aprendizaje")}
         actual["saberes"] = sum(len(item.get("saberes", [])) for item in data["elementos"] if item.get("tipo") == "bloque")
         expect(actual == expected, f"{name}: recuentos {actual}; esperados {expected}")
-        expect(data["estado"] == "borrador", f"{name}: los cinco catálogos se mantienen en borrador durante esta fase de preparación")
+        expect(data["estado"] == "borrador", f"{name}: los catálogos de esta fase se mantienen en borrador hasta la conformidad docente")
         expect(all(item.get("verificacion", {}).get("estado") == "cotejado" for item in data["elementos"]),
                f"{name}: hay elementos sin cotejo documental")
     expect(loaded["TECD"].get("alcance", {}).get("cursosDeOferta") == ["1º ESO", "3º ESO"],
@@ -57,6 +58,26 @@ def run():
     expect(len(loaded["DASP"]["elementos"]) == 51 and
            all(item.get("tipo") != "bloque" for item in loaded["DASP"]["elementos"]),
            "DASP: seis RA y sus criterios, sin inventar bloques de saberes")
+
+    # TI I (TIN1): borrador hasta la conformidad docente, independiente del catálogo publicado de TI II
+    tin1 = loaded["TIN1"]
+    tin2 = read("src/curriculo/clm-d83-2022/ti.json")
+    expect(tin1["id"] == "clm-d83-2022.ti1" and tin2["id"] == "clm-d83-2022.ti",
+           "TIN1: catálogo propio, distinto del de TI II")
+    expect(tin1["pendientesDocentes"] and "Conformidad docente final del catálogo." in tin1["pendientesDocentes"],
+           "TIN1: debe constar la conformidad docente pendiente")
+    personas = [item["verificacion"]["persona"] for item in tin1["elementos"]] + \
+               [s["verificacion"]["persona"] for item in tin1["elementos"] for s in item.get("saberes", [])]
+    expect(len(personas) == 6 + 17 + 7 + 22 and all("pendiente de conformidad docente" in p for p in personas),
+           "TIN1: cada elemento declara que el cotejo está pendiente de conformidad docente")
+    ids2 = {item["id"] for item in tin2["elementos"]}
+    expect(not ids2 & {item["id"] for item in tin1["elementos"]}, "TIN1: sin identificadores compartidos con TI II")
+    criterios = sorted(item["codigo"] for item in tin1["elementos"] if item["tipo"] == "criterio")
+    expect(criterios == ["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.2", "2.3", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "5.3", "6.1", "6.2"],
+           f"TIN1: criterios del DOCM 1.1-6.2 sin huecos ni añadidos ({criterios})")
+    expect([item["codigo"] for item in tin1["elementos"] if item["tipo"] == "bloque"] == list("ABCDEFG"), "TIN1: bloques A-G")
+    expect({f["id"]: f["estado"] for f in tin1["fuentes"]} == {"d83-2022": "cotejada", "corr-d83-2024": "revisada", "d19-2024": "revisada"},
+           "TIN1: fuentes normativas con su estado de revisión")
 
     base = loaded["DESD"]
     broken = copy.deepcopy(base)
@@ -92,7 +113,7 @@ def run():
     expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
            "N-07: no publicar con fuentes normativas pendientes")
 
-    print("F2.1 catálogos: 5 catálogos y 7 pruebas negativas OK.")
+    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos en borrador (incluido TI I) y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":

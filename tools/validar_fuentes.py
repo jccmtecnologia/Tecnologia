@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida el registro común F2 y su compatibilidad con los seis catálogos heredados."""
+"""Valida el registro común F2 y su compatibilidad con los catálogos de CATALOG_PATHS."""
 import json
 import os
 import re
@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATHS = (
     "src/curriculo/clm-d82-2022/desd.json",
     "src/curriculo/clm-d83-2022/dsdo.json",
+    "src/curriculo/clm-d83-2022/ti1.json",
     "src/curriculo/clm-d82-2022/pror.json",
     "src/curriculo/clm-d82-2022/tecd.json",
     "src/curriculo/clm-rd659-2023/dasp.json",
@@ -152,4 +153,4 @@ if __name__ == "__main__":
     problems = validate(data)
     if problems:
         raise SystemExit("Registro de fuentes inválido:\n  " + "\n  ".join(problems))
-    print("F2 fuentes: registro válido y aliases compatibles con los seis catálogos.")
+    print(f"F2 fuentes: registro válido y aliases compatibles con los {len(CATALOG_PATHS)} catálogos.")

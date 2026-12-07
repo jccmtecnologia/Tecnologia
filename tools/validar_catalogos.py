@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATHS = (
     "src/curriculo/clm-d82-2022/desd.json",
     "src/curriculo/clm-d83-2022/dsdo.json",
+    "src/curriculo/clm-d83-2022/ti1.json",
     "src/curriculo/clm-d82-2022/pror.json",
     "src/curriculo/clm-d82-2022/tecd.json",
     "src/curriculo/clm-rd659-2023/dasp.json",
