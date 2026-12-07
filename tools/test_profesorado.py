@@ -89,8 +89,8 @@ ok(len(estilos) == 2 and not any(x[0].strip() for x in estilos) and directiva('s
    f'CSP: style-src autoriza exactamente las huellas de los dos bloques <style> ({len(estilos)})')
 ok(len(estilos) == 2 and estilos[0][1] == rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) and estilos[1][1] == FXCSS + '.fx-dlg{--cyan:#8fd3ff}\n',
    'CSP: los estilos son profesorado.css y fuentes.css sin cambios, más solo el color de enlace de la página para la ventana')
-color_pagina = re.search(r'(?:^|})\\s*a\\s*\\{\\s*color\\s*:\\s*(#[0-9a-fA-F]{3,8})\\s*;?\\s*\\}', estilos[0][1]) if len(estilos) == 2 else None
-color_dialogo = re.search(r'\\.fx-dlg\\s*\\{\\s*--cyan\\s*:\\s*(#[0-9a-fA-F]{3,8})\\s*;?\\s*\\}', estilos[1][1]) if len(estilos) == 2 else None
+color_pagina = re.search(r'(?:^|})\s*a\s*\{\s*color\s*:\s*(#[0-9a-fA-F]{3,8})\s*;?\s*\}', estilos[0][1]) if len(estilos) == 2 else None
+color_dialogo = re.search(r'\.fx-dlg\s*\{\s*--cyan\s*:\s*(#[0-9a-fA-F]{3,8})\s*;?\s*\}', estilos[1][1]) if len(estilos) == 2 else None
 ok(bool(color_pagina and color_dialogo) and color_pagina.group(1).lower() == color_dialogo.group(1).lower(),
    f'CSP/estilos: --cyan de la ventana coincide con el color de los enlaces de profesorado.css ({color_pagina.group(1) if color_pagina else "no encontrado"} / {color_dialogo.group(1) if color_dialogo else "no encontrado"})')
 ok(not any(t in cspv for t in ("'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", "'strict-dynamic'", 'http:', 'https:', 'data:', '*'))
