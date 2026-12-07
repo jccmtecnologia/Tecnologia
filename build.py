@@ -332,8 +332,16 @@ def build_profesorado(subj, sdir):
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'correspondenciasRuta': os.path.relpath(cp, ROOT).replace(os.sep, '/'),
                       'huella': hashlib.sha256(cat_b + corr_b).hexdigest()[:12]}}
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
+    # Fuentes oficiales (PR-B): la misma ventana que el resto de páginas (FX_OFICIALES y FX_PIE, escritos y escapados por
+    # fx_preparar() a partir del registro común) y el mismo componente común, incluido tal cual: src/core/css/fuentes.css y
+    # src/core/js/fuentes.js (solo abre y cierra el <dialog>; sin almacenamiento ni red). Cada bloque se autoriza en la CSP por
+    # su huella. La única regla añadida da a los enlaces de la ventana el color de enlace de esta página (profesorado.css,
+    # a{color:#8fd3ff}), porque profesorado.css no define la variable --cyan que usa fuentes.css. Sin «Fuentes de consulta»:
+    # esta página no es una asignatura ni un laboratorio.
+    if not FX_OFICIALES: sys.exit('F2.3: falta la ventana de fuentes oficiales (fx_preparar)')
+    fx_css, fx_js = rd(CORE, 'css', 'fuentes.css') + '.fx-dlg{--cyan:#8fd3ff}\n', rd(CORE, 'js', 'fuentes.js')
     sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
-    csp = (f"default-src 'none'; script-src {sha(code)}; style-src {sha(css)}; img-src 'self'; manifest-src 'self'; "
+    csp = (f"default-src 'none'; script-src {sha(code)} {sha(fx_js)}; style-src {sha(css)} {sha(fx_css)}; img-src 'self'; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     title = f'Profesorado · {subj["name"]}'
     # licencia sin atributos style (la CSP de la página no admite estilos en línea)
@@ -341,7 +349,7 @@ def build_profesorado(subj, sdir):
     f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
     return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
                  'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
-            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n</head>\n<body>\n'
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n<style>{fx_css}</style>\n</head>\n<body>\n'
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
             f'<header>\n<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
@@ -360,9 +368,9 @@ def build_profesorado(subj, sdir):
             '<p class="status" id="estado" role="status" aria-live="polite"></p>\n</section>\n'
             '<div id="tabs" role="tablist" aria-label="Vistas"></div>\n<div id="vistas"></div>\n</main>\n'
             f'<footer>{esc(PLATFORM["name"])} · F2.3, consulta para el profesorado. Datos: <code>{esc(datos["meta"]["catalogoRuta"])}</code> y '
-            f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}</footer>\n'
+            f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{code}</script>\n</body></html>\n')
+            f'<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ build
 def main():
