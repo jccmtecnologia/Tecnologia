@@ -386,7 +386,9 @@ def build_profesorado(subj, sdir):
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
             f'<header>\n<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
-            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n</header>\n'
+            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n'
+            '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
+            'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
             '<section class="tools no-print" aria-label="Filtros, impresión y exportación">\n<div class="filters">\n'
             + f('f-criterio', 'Criterio', 'Todos los criterios') + f('f-bloque', 'Bloque', 'Todos los bloques') + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
@@ -404,6 +406,72 @@ def build_profesorado(subj, sdir):
             f'<code>{esc(datos["meta"]["correspondenciasRuta"])}</code>.<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
             f'<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
+
+def build_calculadora(subj, sdir):
+    """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
+    (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
+    correspondencias). Del catálogo, validado antes, toma sin transformar el id, código, padre y texto de competencias y
+    criterios. Como F2.3, no usa body_open(), skin.js ni scripts del núcleo o de los laboratorios: no lee ni escribe el
+    almacenamiento del navegador (todo el estado vive en memoria) y no tiene red. Devuelve el HTML o None."""
+    cp = os.path.join(sdir, 'f2', 'correspondencias.json')
+    if not os.path.exists(cp): return None
+    from validar_curriculo import validate as validar_catalogo
+    ids = {'.'.join(c['elemento'].split('.')[:2]) for c in json.loads(rd(cp))['correspondencias']}
+    if len(ids) != 1: sys.exit('Calculadora F2: las correspondencias no apuntan a un único catálogo')
+    cat_id = ids.pop(); norma, materia = cat_id.split('.')
+    kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
+    cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
+    if cat.get('id') != cat_id: sys.exit(f'Calculadora F2: {kp} no es el catálogo {cat_id}')
+    errs, _ = validar_catalogo(cat)
+    if errs: sys.exit('Calculadora F2: catálogo no válido:\n  ' + '\n  '.join(errs))
+    campos = lambda e: {k: e.get(k) for k in ('id', 'codigo', 'padre', 'texto')}
+    datos = {'catalogo': {'id': cat['id'], 'version': cat['version'], 'estado': cat['estado']},
+             'competencias': [campos(e) for e in cat['elementos'] if e['tipo'] == 'competencia'],
+             'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
+             'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
+    if not datos['criterios']: sys.exit(f'Calculadora F2: el catálogo {cat_id} no tiene criterios')
+    css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
+    # Fuentes oficiales: la misma ventana y el mismo componente común que F2.3, con la misma regla de color de enlace.
+    if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
+    fx_css, fx_js = rd(CORE, 'css', 'fuentes.css') + '.fx-dlg{--cyan:#8fd3ff}\n', rd(CORE, 'js', 'fuentes.js')
+    sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
+    csp = (f"default-src 'none'; script-src {sha(motor)} {sha(code)} {sha(fx_js)}; style-src {sha(css)} {sha(fx_css)}; img-src 'self'; "
+           "manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
+    estado = datos['catalogo']['estado']
+    aviso_cat = ('' if estado == 'publicado' else
+                 f'<div class="warn"><p><strong>Catálogo en estado «{esc(estado)}».</strong> Sus elementos pueden cambiar hasta su publicación.</p></div>\n')
+    return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: '
+                 'nota a partir de los criterios de evaluación y horquillas por criterio para una nota objetivo. No es un cuaderno de evaluación.',
+                 'pwa', '../../../', 'Calculadora')
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{css}</style>\n<style>{fx_css}</style>\n</head>\n<body>\n'
+            '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+            f'<header>\n<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Calculadora de evaluación por criterios</h1>\n'
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Calcula la nota a partir de los criterios de evaluación o, '
+            'a partir de la nota que consideras que ha alcanzado el alumno, las horquillas compatibles para los criterios pendientes, que se '
+            'actualizan al ir fijando valores. Las propuestas no son calificaciones oficiales: decides tú. Esta página no guarda ni envía datos; '
+            'al cerrarla se pierde lo escrito.</p>\n</header>\n'
+            '<main id="contenido" tabindex="-1">\n' + aviso_cat +
+            '<div class="note"><p><strong>Pesos iniciales iguales.</strong> Son un punto de partida: ajústalos a los criterios de calificación de '
+            'tu programación didáctica. Un criterio con peso 0 no interviene.</p></div>\n'
+            '<section class="panel" aria-labelledby="h-config"><h2 id="h-config">Nota objetivo y presentación</h2><div id="config"></div></section>\n'
+            '<section class="panel" aria-labelledby="h-res"><h2 id="h-res">Resultado</h2>\n<p class="estado" id="r-estado"></p>\n'
+            '<p class="sr-only" id="estado-sr" role="status" aria-live="polite"></p>\n<div class="cifras" id="r-cifras"></div>\n'
+            '<div id="r-avisos-w" hidden><h3>Avisos</h3><ul class="avisos" id="r-avisos"></ul></div>\n'
+            '<details class="como"><summary>Cómo se calcula</summary><p>La nota es la media de los valores de los criterios ponderada por sus pesos. '
+            'Para una nota objetivo, la horquilla de cada criterio pendiente es el intervalo de valores con el que el objetivo sigue siendo '
+            'alcanzable si los demás pendientes se ajustan entre 0 y 10. Las horquillas no se pueden usar todas a la vez en su extremo: al fijar '
+            'un criterio se recalculan las demás. La propuesta común es el mismo valor para todos los pendientes que acerca la nota al objetivo.</p>'
+            '<p>Especificación: <code>docs/F2/MOTOR_BIDIRECCIONAL.md</code>.</p></details>\n</section>\n'
+            '<section class="panel" aria-labelledby="h-crit"><h2 id="h-crit">Criterios de evaluación</h2>\n'
+            '<table class="tabla"><caption>Peso de cada criterio, valor fijado (de 0 a 10; vacío si está pendiente) y horquilla compatible.</caption>'
+            '<thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Valor fijado</th><th scope="col">Horquilla</th>'
+            '<th scope="col">Situación</th></tr></thead><tbody id="t-criterios"></tbody></table>\n</section>\n</main>\n'
+            f'<footer>{esc(PLATFORM["name"])} · F2, calculadora del motor de evaluación bidireccional (piloto). Criterios: '
+            f'<code>{esc(datos["meta"]["catalogoRuta"])}</code>, versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
+            + FX_OFICIALES +
+            '<script type="application/json" id="f2-calc">' + js(datos).replace('<', '\\u003c') + '</script>\n'
+            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
@@ -679,6 +747,11 @@ def construir(sids, opts):
             prof_link = ('<p><a href="profesorado/">👩‍🏫 Profesorado: mapa curricular de los laboratorios</a> · currículo y correspondencias '
                          'propuestas entre criterios y laboratorios (no es un cuaderno de evaluación).</p>')
             print(f'  {sid}/profesorado: {len(prof)//1024} KB')
+            # PR-M2: calculadora del motor de evaluación bidireccional, enlazada desde la página del profesorado
+            calc = build_calculadora(subj, sdir)
+            if calc:
+                wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc)
+                print(f'  {sid}/profesorado/calculadora: {len(calc)//1024} KB')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''

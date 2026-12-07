@@ -3,8 +3,8 @@
 
 Especificación: docs/F2/MOTOR_BIDIRECCIONAL.md. Sin navegador ni build: solo node y Python.
 
-1. Estático: el motor no usa DOM, almacenamiento, red, reloj ni azar; build.py no lo incluye en ninguna página
-   (PR-M1 no tiene interfaz).
+1. Estático: el motor no usa DOM, almacenamiento, red, reloj ni azar; build.py solo lo incluye en la página de la
+   calculadora (PR-M2) y ninguna otra página de dist/ ni de out/ lo contiene.
 2. Pureza (node, contexto vm sin window, document ni localStorage; Math.random lanza; sin Date): API congelada,
    entradas congeladas en profundidad sin escrituras, resultado congelado y determinista.
 3. Ejemplo de referencia de la especificación (§4.8), exacto.
@@ -34,7 +34,17 @@ prohibidos = ['localStorage', 'sessionStorage', 'indexedDB', 'document', 'fetch'
 usados = [p for p in prohibidos if p in codigo]
 ok(not usados, 'estático: el motor no usa DOM, almacenamiento, red, reloj, azar ni carga de módulos' + (f' (usa: {usados})' if usados else ''))
 build = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
-ok('f2/motor' not in build and "'motor'" not in build and 'evaluacion.js' not in build and 'F2_MOTOR' not in build, 'estático: build.py no incluye el motor en ninguna página (PR-M1 sin interfaz)')
+fn_calc = re.search(r'\ndef build_calculadora\(.*?(?=\n(?:def |# -))', build, re.S)
+fuera_calc = build.replace(fn_calc.group(0), '') if fn_calc else build
+ok(bool(fn_calc) and "'evaluacion.js'" in fn_calc.group(0) and 'evaluacion.js' not in fuera_calc and 'F2_MOTOR' not in fuera_calc,
+   'estático: build.py solo incluye el motor en la página de la calculadora (build_calculadora, PR-M2)')
+DIST = os.path.join(D, 'dist')
+if os.path.isdir(DIST):
+    con = sorted(os.path.relpath(os.path.join(dd, f), D).replace(os.sep, '/') for raiz in (DIST, os.path.join(D, 'out'))
+                 for dd, _, fs in os.walk(raiz) for f in fs if f.endswith('.html') and 'G.F2_MOTOR=' in open(os.path.join(dd, f), encoding='utf-8', errors='ignore').read())
+    ok(con == ['dist/tei2/profesorado/calculadora/index.html'], f'build: el motor solo está en la página de la calculadora {con[:4]}')
+else:
+    print('· build: no hay dist/ (se genera con build.py); se omite la comprobación de páginas')
 
 # ---------------------------------------------------------------- casos
 CAT = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']
@@ -188,7 +198,8 @@ iv = R['intervalo']
 ok(iv['objetivo']['min'] == 5 and iv['objetivo']['max'] == 6 and close(iv['propuesta']['valor'], 5.5),
    '§4.2: intervalo [5; 6] → propuesta en el centro (5,5)')
 ok('extremo-abierto' in codigos('extremo-abierto', 'avisos') and close(R['extremo-abierto']['horquillas']['c2']['min'], 8) and close(R['extremo-abierto']['horquillas']['c2']['max'], 10)
-   and 'extremo-abierto' not in codigos('ej1', 'avisos'), '§4.2: aviso cuando el máximo de la horquilla coincide con el extremo abierto (y no en modo exacto)')
+   and 'extremo-abierto' not in codigos('ej1', 'avisos') and 'extremo-abierto' not in codigos('ej3', 'avisos'),
+   '§4.2: aviso cuando el máximo de la horquilla coincide con el extremo abierto (no en modo exacto ni cuando el tope de la escala lo corta antes)')
 pc = R['peso-cero']
 ok(pc['estado'] == 'compatible' and 'peso-cero' in codigos('peso-cero', 'avisos') and 'valor-peso-cero' in codigos('peso-cero', 'avisos')
    and 'c2' not in pc['horquillas'] and pc['entradas']['pesos'][1]['porcentaje'] == 0 and close(pc['entradas']['pesos'][0]['porcentaje'], 50),

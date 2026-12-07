@@ -55,7 +55,8 @@ def esperados(sid, root=D):
     if subj.get('pau'): e.add(f'dist/{sid}/pau/index.html'); nombres.append('simulacro_PAU')
     for n in nombres:
         e |= {f'dist/descargas/{S}_{n}_un_archivo.html', f'dist/descargas/{S}_{n}_SCORM.zip', f'out/{S}_{n}_un_archivo.html', f'out/{S}_{n}_SCORM.zip'}
-    if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'correspondencias.json')): e.add(f'dist/{sid}/profesorado/index.html')
+    if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'correspondencias.json')):   # F2: profesorado y calculadora (PR-M2)
+        e |= {f'dist/{sid}/profesorado/index.html', f'dist/{sid}/profesorado/calculadora/index.html'}
     return e
 def leer(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 def cargar(p): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
@@ -131,7 +132,8 @@ try:
     for p in paginas:
         rel = os.path.relpath(p, dist).replace(os.sep, '/'); sid = rel.split('/')[0]; h = leer(p)
         if sid not in claves_ok: continue
-        if sid in claves_ok and rel != f'{sid}/profesorado/index.html':
+        # las páginas F2 (profesorado y su calculadora) no tienen panel de ajustes ni guardan nada (lo prueban test_profesorado y test_calculadora)
+        if sid in claves_ok and rel not in (f'{sid}/profesorado/index.html', f'{sid}/profesorado/calculadora/index.html'):
             revisadas += 1
             dk = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', h)
             if dk != [claves_ok[sid]]: malos.append((rel, dk))
