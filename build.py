@@ -252,6 +252,14 @@ def search_index(sdir):
     errores = [tuple(l.split('\t', 2)[1:]) for l in r.stderr.splitlines() if l.startswith('SEARCH_INDEX_ERROR\t') and l.count('\t') >= 2]
     return r.stdout, errores
 
+def filtrar_indice(idx, excluir):
+    """Quita del índice del buscador (JSON) los laboratorios excluidos; sin exclusiones devuelve el texto tal cual (artefactos idénticos)."""
+    if not excluir: return idx
+    d = json.loads(idx)
+    d['labs'] = {k: v for k, v in (d.get('labs') or {}).items() if k not in excluir}
+    d['docs'] = [x for x in d.get('docs', []) if x.get('l') not in excluir]
+    return json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+
 def stats(lab_dir):
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'stats.js'), lab_dir], capture_output=True, text=True)
     if r.returncode: sys.exit('stats.js falló:\n' + r.stderr)
@@ -402,12 +410,77 @@ DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
 ID_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 CAMPOS_ASIGNATURA = {'id': str, 'name': str, 'course': str, 'region': str, 'icon': str, 'intro': str, 'blocks': dict, 'labs': list}
 
+SUFIJOS_TEMPORALES = ('.construyendo', '.previa')   # carpetas hermanas de cada destino: construcción y respaldo de la distribución anterior
+FIRMA_DIST, FIRMA_OUT = ('sw.js', 'manifest.webmanifest'), ('Plataforma_Laboratorios_PWA.zip',)
+
+def _absoluta(p):
+    """Ruta absoluta SIN colapsar «..» (abspath lo haría de forma léxica, y «enlace/../x» no significa lo mismo para el sistema de archivos)."""
+    p = p.rstrip('/' + os.sep) or p
+    return p if os.path.isabs(p) else os.path.join(os.getcwd(), p)
+def _norm(p): return os.path.normcase(os.path.realpath(p))
+def _dentro(p, base):
+    """p es base o está dentro de base (rutas ya normalizadas: sin «..», sin enlaces, sin barras finales)."""
+    return p == base or p.startswith(base.rstrip(os.sep) + os.sep)
+def _mismo(a, b):
+    try: return os.path.samefile(a, b)
+    except OSError: return False
+def _dentro_real(p, base):
+    """Igual que _dentro pero por identidad de archivo: detecta equivalencias que la comparación de texto no ve
+    (sistemas de archivos que no distinguen mayúsculas, montajes enlazados). Solo puede afirmar sobre rutas que existen."""
+    q = os.path.realpath(p)
+    while True:
+        if os.path.exists(q) and os.path.exists(base) and _mismo(q, base): return True
+        padre = os.path.dirname(q)
+        if padre == q: return False
+        q = padre
+def solapan(a, b):
+    """True si a y b son la misma carpeta, una está dentro de la otra o son equivalentes tras normalizar."""
+    na, nb = _norm(a), _norm(b)
+    return _dentro(na, nb) or _dentro(nb, na) or _dentro_real(a, b) or _dentro_real(b, a)
+
+def comprobar_destinos(dist, out, validacion, root=None, pub_dist=None, pub_out=None):
+    """Motivos por los que los destinos de --dist y --out no son seguros ([] si lo son). Se comprueba ANTES de escribir o borrar nada,
+    porque la sustitución elimina el destino anterior.
+    Reglas: (1) un build de validación escribe solo fuera del repositorio; (2) un build completo solo puede usar dist/ y out/ (cada uno
+    para su función) o carpetas fuera del repositorio; (3) ningún destino es el repositorio, está dentro de él ni lo contiene (así se
+    rechazan docs/, tools/, src/, subcarpetas de dist/ u out/ y cualquier carpeta madre del repositorio); (4) dist y out, y sus carpetas
+    temporales (.construyendo, .previa), no pueden solaparse; (5) un destino existente y no vacío debe ser una distribución ya generada;
+    (6) un destino no puede ser un enlace simbólico. Las rutas se comparan normalizadas (.., enlaces, barras) y por identidad de archivo."""
+    root = root or ROOT
+    pub = {'--dist': pub_dist or DIST_PUBLICABLE, '--out': pub_out or OUT_PUBLICABLE}
+    firma = {'--dist': FIRMA_DIST, '--out': FIRMA_OUT}
+    efectivos = {'--dist': dist or pub['--dist'], '--out': out or pub['--out']}
+    errs = []
+    for nombre, ruta in efectivos.items():
+        bruta = _absoluta(ruta)
+        if os.path.islink(bruta): errs.append(f'{nombre} {ruta}: es un enlace simbólico'); continue
+        es_publicable = not validacion and _norm(ruta) == _norm(pub[nombre])
+        if not es_publicable and (solapan(ruta, root)):
+            donde = ('es la carpeta del repositorio' if _norm(ruta) == _norm(root) else
+                     'contiene el repositorio' if _dentro(_norm(root), _norm(ruta)) else 'está dentro del repositorio')
+            errs.append(f'{nombre} {ruta}: {donde}' + ('; un build de validación no puede escribir ahí' if validacion else
+                        f'; solo se admite {os.path.relpath(pub[nombre], root)}/ o una carpeta fuera del repositorio'))
+            continue
+        if os.path.lexists(bruta) and not es_publicable:
+            if not os.path.isdir(bruta): errs.append(f'{nombre} {ruta}: existe y no es una carpeta'); continue
+            if os.listdir(bruta) and not all(os.path.isfile(os.path.join(bruta, f)) for f in firma[nombre]):
+                errs.append(f'{nombre} {ruta}: es una carpeta con contenido que no parece una distribución generada por este build '
+                            f'(falta {", ".join(firma[nombre])}); no se sustituye')
+    familias = [(f'{n} {r}{suf}', _norm(r) + suf) for n, r in efectivos.items() for suf in ('',) + SUFIJOS_TEMPORALES]
+    for i, (na, a) in enumerate(familias):
+        for nb, b in familias[i + 1:]:
+            if solapan(a, b): errs.append(f'{na} y {nb} se solapan')
+    for n, r in efectivos.items():
+        for suf in SUFIJOS_TEMPORALES:
+            if os.path.islink(_norm(r) + suf): errs.append(f'{n} {r}{suf}: es un enlace simbólico')
+    return errs
+
 def opciones(argv):
     """python3 build.py [--subjects a,b] [--dist DIR --out DIR] [--tolerante]
 
     Sin opciones: distribución completa y publicable en dist/ y out/ (la que usa tools/test_all.sh y publica el CI).
-    --subjects o --tolerante generan una distribución de VALIDACIÓN, no publicable: exigen --dist y --out propios, distintos
-    de dist/ y out/, y dejan BUILD_VALIDACION.json en la raíz de la distribución. El modo tolerante solo se activa con
+    --subjects o --tolerante generan una distribución de VALIDACIÓN, no publicable: exigen --dist y --out propios, FUERA del
+    repositorio (comprobar_destinos), y dejan BUILD_VALIDACION.json en la raíz de la distribución. El modo tolerante solo se activa con
     --tolerante (nunca por variables de entorno): un laboratorio que falla se marca «no disponible» y el build termina con 0."""
     o = {'subjects': None, 'dist': None, 'out': None, 'tolerante': False}
     it = iter(argv)
@@ -420,21 +493,19 @@ def opciones(argv):
                 ids = [x.strip() for x in v.split(',')]
                 if any(not x for x in ids) or len(set(ids)) != len(ids): sys.exit(f'--subjects no válido: {v!r} (lista separada por comas, sin vacíos ni repetidos)')
                 o['subjects'] = ids
-            else: o[a[2:]] = os.path.abspath(v)
+            else: o[a[2:]] = _absoluta(v)
         else: sys.exit(f'Opción desconocida: {a}')
     for sid in o['subjects'] or []:
         if sid not in PLATFORM['subjects']: sys.exit(f'Asignatura desconocida: {sid} (platform.json: {", ".join(PLATFORM["subjects"])})')
     o['validacion'] = bool(o['subjects']) or o['tolerante']
-    real = lambda p: os.path.realpath(p) if p else None
     if o['validacion']:
         motivo = '--subjects' if o['subjects'] else '--tolerante'
         if not (o['dist'] and o['out']):
-            sys.exit(f'{motivo} genera una distribución de validación (no publicable): indica --dist y --out propios, distintos de dist/ y out/')
-        if {real(o['dist']), real(o['out'])} & {real(DIST_PUBLICABLE), real(OUT_PUBLICABLE)}:
-            sys.exit(f'{motivo} no puede escribir en dist/ ni en out/: son la distribución completa y publicable')
-    if o['dist'] and o['out'] and real(o['dist']) == real(o['out']): sys.exit('--dist y --out deben ser carpetas distintas')
-    for p in (o['dist'], o['out']):
-        if p and (real(p) in (real(ROOT), real(SRC)) or real(p).startswith(real(SRC) + os.sep)): sys.exit(f'Carpeta de salida no permitida: {p}')
+            sys.exit(f'{motivo} genera una distribución de validación (no publicable): indica --dist y --out propios, fuera del repositorio')
+    errs = comprobar_destinos(o['dist'], o['out'], o['validacion'])
+    if errs: sys.exit('Carpetas de salida no permitidas (no se ha escrito ni borrado nada):\n  ' + '\n  '.join(errs))
+    for k in ('dist', 'out'):   # se opera sobre la ruta canónica que se ha comprobado, nunca sobre otra equivalente
+        if o[k]: o[k] = os.path.realpath(o[k])
     return o
 
 def validar_asignatura(sid):
@@ -445,6 +516,7 @@ def validar_asignatura(sid):
     except (OSError, ValueError) as e: return [f'{os.path.relpath(ruta, ROOT)} no es JSON válido: {e}']
     if not isinstance(subj, dict): return ['asignatura.json debe ser un objeto JSON']
     errs = [f'falta «{k}» o no es {t.__name__}' for k, t in CAMPOS_ASIGNATURA.items() if not isinstance(subj.get(k), t)]
+    if 'accesosDirectos' in subj and not isinstance(subj['accesosDirectos'], bool): errs.append('«accesosDirectos» debe ser true o false')
     if isinstance(subj.get('id'), str) and subj['id'] != sid: errs.append(f'«id» = {subj["id"]!r} no coincide con la carpeta {sid!r}')
     labs = subj.get('labs') if isinstance(subj.get('labs'), list) else []
     if isinstance(subj.get('labs'), list) and not labs: errs.append('«labs» está vacío')
@@ -464,13 +536,63 @@ def comprobacion_previa(sids):
         print('\nCONFIGURACIÓN DE ASIGNATURA NO VÁLIDA (no se ha escrito nada):', *[f'  {sid}: {e}' for sid, e in malas], sep='\n', file=sys.stderr)
         sys.exit(2)
 
+class SustitucionError(Exception): pass
+class ErrorBuscador(Exception): pass
+
+def previas_pendientes(*finales):
+    """Respaldos de una sustitución interrumpida (.previa): contienen la última distribución buena y no se borran en silencio."""
+    return [f + '.previa' for f in finales if os.path.lexists(f + '.previa')]
+
+def sustituir_juntos(pares, renombrar=None, borrar=None):
+    """Sustituye dist/ y out/ como un solo cambio: pares = [(nueva, final), ...] con la carpeta nueva ya completa y hermana de la final
+    (misma carpeta madre, mismo sistema de archivos). Pasos: 1) cada destino anterior se aparta a <final>.previa; 2) cada carpeta nueva
+    ocupa su sitio; 3) solo entonces se borran los respaldos. Si falla un paso, se devuelve cada carpeta nueva a su sitio temporal y se
+    restauran todos los destinos anteriores: nunca queda una distribución nueva junto a una salida antigua.
+    Garantía real: cada renombrado es atómico en el sistema de archivos, pero el conjunto no lo es. Una excepción se revierte; una
+    interrupción brusca (kill, corte de luz) puede dejar <final>.previa, y el siguiente build se niega a continuar hasta que se resuelva."""
+    renombrar, borrar = renombrar or os.replace, borrar or shutil.rmtree   # se resuelven al llamar (las pruebas pueden sustituirlos)
+    previas = {final: final + '.previa' for _, final in pares}
+    pendientes = [p for p in previas.values() if os.path.lexists(p)]
+    if pendientes:
+        raise SustitucionError('hay respaldos de una sustitución anterior interrumpida: ' + ', '.join(pendientes) +
+                               '. Contienen la última distribución buena; restáurala (renombrándola) o bórrala y repite el build.')
+    apartados, instalados = [], []
+    try:
+        for _, final in pares:
+            if os.path.lexists(final):
+                renombrar(final, previas[final]); apartados.append(final)
+        for nueva, final in pares:
+            renombrar(nueva, final); instalados.append((nueva, final))
+    except BaseException as e:
+        sin_restaurar = []
+        for nueva, final in reversed(instalados):
+            try: renombrar(final, nueva)
+            except OSError as x: sin_restaurar.append(f'no se pudo retirar la nueva {final}: {x}')
+        for final in reversed(apartados):
+            try: renombrar(previas[final], final)
+            except OSError as x: sin_restaurar.append(f'no se pudo restaurar {final} desde {previas[final]}: {x}')
+        if sin_restaurar:
+            raise SustitucionError('la sustitución falló (' + str(e) + ') y la restauración está INCOMPLETA: ' + '; '.join(sin_restaurar) +
+                                   '. La distribución anterior sigue en las carpetas .previa.') from e
+        raise
+    avisos = []
+    for final in previas:
+        if os.path.lexists(previas[final]):
+            try: borrar(previas[final])
+            except OSError as x: avisos.append(f'no se pudo borrar el respaldo {previas[final]}: {x}')
+    if avisos: print('AVISO: la distribución nueva está instalada, pero ' + '; '.join(avisos) + '. Bórralo antes del próximo build.', file=sys.stderr)
+
 # ------------------------------------------------------------------ build
 def main(argv=()):
     global DIST, OUT
+    dist_ini, out_ini = DIST, OUT
     opts = opciones(list(argv))
     sids = opts['subjects'] or PLATFORM['subjects']
     comprobacion_previa(sids)
     destino_dist, destino_out = opts['dist'] or DIST_PUBLICABLE, opts['out'] or OUT_PUBLICABLE
+    if previas_pendientes(destino_dist, destino_out):
+        sys.exit('Hay respaldos de una sustitución anterior interrumpida: ' + ', '.join(previas_pendientes(destino_dist, destino_out)) +
+                 '. Contienen la última distribución buena; restáurala o bórrala y repite el build.')
     if opts['validacion']:
         print(f'BUILD DE VALIDACIÓN (no publicable) · asignaturas: {", ".join(sids)} · tolerante: {"sí" if opts["tolerante"] else "no"} '
               f'· dist: {destino_dist} · out: {destino_out}')
@@ -481,16 +603,16 @@ def main(argv=()):
         fallos = construir(sids, opts)
         if fallos and not opts['tolerante']:
             sys.exit(1)
-        for tmp, final in ((DIST, destino_dist), (OUT, destino_out)):
-            if os.path.exists(final): shutil.rmtree(final)
-            os.replace(tmp, final)
+        try: sustituir_juntos([(DIST, destino_dist), (OUT, destino_out)])
+        except (SustitucionError, OSError) as e: sys.exit(f'No se ha podido sustituir la distribución (se han restaurado los destinos anteriores salvo que se indique lo contrario): {e}')
     finally:
         for tmp in (DIST, OUT):
             if os.path.exists(tmp): shutil.rmtree(tmp, ignore_errors=True)
-        DIST, OUT = destino_dist, destino_out
+        DIST, OUT = dist_ini, out_ini
 
 def construir(sids, opts):
     """Genera la distribución en DIST y OUT (carpetas temporales). Devuelve los fallos [(asignatura/laboratorio, motivo)]."""
+    generados = []   # «asignatura/laboratorio» realmente generados (para BUILD_VALIDACION.json)
     fallos = []   # un laboratorio roto se anota con su motivo y no se lleva por delante al resto
     def fallo(quien, motivo):
         motivo = ' '.join(l.strip() for l in str(motivo).strip().splitlines() if l.strip())[:300] or 'error'
@@ -506,7 +628,12 @@ def construir(sids, opts):
     for sid in sids:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
+        accesos = subj.get('accesosDirectos', True)   # false: la asignatura no aporta accesos directos al manifiesto de la PWA (decisión de producto)
         cards, avail, downloads, rotos = [], 0, [], set()
+        # El índice del buscador se calcula antes de generar nada: un laboratorio que no se puede indexar se trata igual que uno que
+        # no compila (no se escribe, su tarjeta dice «no disponible», cuenta como error y el build falla salvo en modo tolerante).
+        idx, err_idx = search_index(sdir)
+        err_idx = dict(err_idx)
         for item in subj['labs']:
             ldir = os.path.join(sdir, item['id'])
             if os.path.exists(os.path.join(ldir, 'lab.json')):
@@ -514,6 +641,7 @@ def construir(sids, opts):
                     m, page = build_lab(subj, ldir, 'pwa')
                     _, single = build_lab(subj, ldir, 'single')
                     st = stats(ldir)
+                    if item['id'] in err_idx: raise ErrorBuscador('no se pudo indexar para el buscador: ' + err_idx[item['id']])
                     if m.get('id') != item['id']: raise ValueError(f'lab.json declara id {m.get("id")!r} en la carpeta {item["id"]!r}')
                 except (Exception, SystemExit) as e:
                     fallo(f'{sid}/{item["id"]}', str(e) if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}')
@@ -524,9 +652,9 @@ def construir(sids, opts):
                 fn = f'{subj["id"].upper()}_{m["id"]}_un_archivo.html'
                 wr(os.path.join(OUT, fn), single); singles.append(fn)
                 downloads.append((subj['id'] + '-' + m['id'], f'{m["icon"]} {m["short"]}', m['title'] if 'title' in m else m['short'], fn, single))
-                avail += 1
+                avail += 1; generados.append(f'{sid}/{m["id"]}')
                 cards.append(lab_card(subj, item, m, st))
-                shortcuts.append({'name': m['short'], 'url': f'./{sid}/{m["id"]}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+                if accesos: shortcuts.append({'name': m['short'], 'url': f'./{sid}/{m["id"]}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
                 print(f'  {sid}/{m["id"]}: {len(page)//1024} KB · {st}')
             else:
                 cards.append(lab_card(subj, item, None, {}))
@@ -542,7 +670,7 @@ def construir(sids, opts):
             wr(os.path.join(OUT, fn), pau_single); singles.append(fn)
             downloads.append((subj['id'] + '-pau', '📝 Simulacro PAU', f'Simulacro PAU · {subj["name"]}', fn, pau_single))
             cards.insert(0, PAU_CARD)
-            shortcuts.insert(0, {'name': 'Simulacro PAU', 'url': f'./{sid}/pau/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+            if accesos: shortcuts.insert(0, {'name': 'Simulacro PAU', 'url': f'./{sid}/pau/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
             print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
         # F2.3: página de consulta para el profesorado (solo si la asignatura tiene src/<asignatura>/f2/)
         prof, prof_link = build_profesorado(subj, sdir), ''
@@ -567,9 +695,7 @@ def construir(sids, opts):
               'para aulas virtuales Moodle, como las de EducamosCLM: en el curso, <i>Añadir una actividad o un recurso → Paquete SCORM</i> y sube el .zip <b>sin descomprimirlo</b>. '
               'La actividad queda completada al abrirla y la nota de la prueba general (o del simulacro PAU) pasa al calificador.</p>'
               f'<table class="pt-dlt"><thead><tr><th>Material</th><th>Sin conexión</th><th>Aula virtual</th></tr></thead><tbody>{dl_rows}</tbody></table></details>')
-        idx, err_idx = search_index(sdir)
-        for lab, motivo in err_idx:
-            if lab not in rotos: fallo(f'{sid}/{lab} (buscador)', motivo)
+        idx = filtrar_indice(idx, rotos)   # el buscador no ofrece enlaces a laboratorios que no se han generado
         srch = ('<form class="srch" role="search" onsubmit="return false"><label for="srchIn">🔎 Buscar en la teoría y los problemas de todos los laboratorios</label>'
                 '<input id="srchIn" type="search" autocomplete="off" placeholder="Ej.: Carnot, válvula 5/2, Brinell, rango de K…"></form><div id="srchOut" aria-live="polite"></div>')
         extra = '<script>\nwindow.SEARCH_INDEX=' + idx.replace('</', '<\\/') + ';\n' + core('search.js') + '</script>\n'
@@ -584,7 +710,7 @@ def construir(sids, opts):
                        f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra,
                        fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json')), sid))
         subjects.append((subj, avail))
-        shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
+        if accesos: shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
                     f'<div class="pt-chips"><span class="pt-chip">{esc(s["course"])}</span><span class="pt-chip ok">{n} {"laboratorio" if n==1 else "laboratorios"}</span></div>'
                     f'<p>{esc(s["intro"])}</p><div class="pt-act"><a class="btn primary" href="{s["id"]}/">Entrar</a></div></article>' for s, n in subjects)
@@ -602,7 +728,7 @@ def construir(sids, opts):
     if opts['validacion']:   # marca visible dentro de la propia distribución (y de su zip): no es la distribución completa
         wr(os.path.join(DIST, 'BUILD_VALIDACION.json'), json.dumps({
             'publicable': False, 'asignaturas': sids, 'asignaturasPlataforma': PLATFORM['subjects'],
-            'tolerante': opts['tolerante'], 'laboratoriosConError': [{'laboratorio': a, 'motivo': b} for a, b in fallos],
+            'tolerante': opts['tolerante'], 'laboratoriosGenerados': generados, 'laboratoriosConError': [{'laboratorio': a, 'motivo': b} for a, b in fallos],
             'nota': 'Distribución de validación generada con --subjects o --tolerante. No debe publicarse.'}, ensure_ascii=False, indent=1))
     files = sorted(os.path.relpath(os.path.join(d, f), DIST).replace(os.sep, '/') for d, _, fs in os.walk(DIST) for f in fs)
     h = hashlib.sha256(b''.join(open(os.path.join(DIST, f), 'rb').read() for f in files)).hexdigest()[:10]

@@ -4,6 +4,7 @@
  "course": "1.º Bachillerato",
  "region": "Castilla-La Mancha",
  "icon": "🔧",
+ "accesosDirectos": false,
  "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022). Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
  "blocks": {
   "A": "Proyectos de investigación y desarrollo",

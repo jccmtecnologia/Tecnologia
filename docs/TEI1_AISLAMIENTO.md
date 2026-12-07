@@ -23,7 +23,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Comprobación previa de `asignatura.json`.
   - Tarjetas «no disponible» para los laboratorios rotos.
 - `tools/stats.js` y `tools/search_index.js` cargan los `libs` de `lab.json` (en TI I, `cc.js`). El buscador declara los laboratorios que no puede indexar.
-- `tools/test_tei1_cc.py` y `tools/test_aislamiento.py`, ambas obligatorias en `tools/test_all.sh`.
+- `tools/test_tei1_cc.py`, `tools/test_aislamiento.py` y `tools/test_build_seguro.py`, las tres obligatorias en `tools/test_all.sh`.
 
 ## Independencias
 
@@ -40,11 +40,15 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 | TI I y TI II no cruzan claves de almacenamiento, ni al copiar ni al restaurar el progreso; TI I no hereda `mt_*` | `test_aislamiento` B (navegador) |
 | Un fallo de compilación de TI I no publica nada a medias y nombra el laboratorio | `test_aislamiento` A |
 | Sin `--tolerante`, un fallo de compilación deja intacta la distribución anterior | `test_aislamiento` A |
+| Un laboratorio que no se puede indexar no queda disponible (modo normal y tolerante) y los metadatos de publicación lo reflejan | `test_build_seguro` I |
+| Los builds de validación no pueden escribir en `docs/`, `tools/`, `dist/`, `out/` ni en el repositorio; los datos preexistentes no cambian | `test_build_seguro` R |
+| Si falla la sustitución de `dist/` u `out/`, se restauran los dos destinos anteriores | `test_build_seguro` S |
+| El manifiesto de la PWA y sus accesos directos son idénticos a los de `main` | `test_aislamiento` B (comparación con `main` en el informe de T1b) |
 | TI I no consume el catálogo de F2: compila sin él y, si está presente, alterarlo no cambia ningún artefacto | `test_aislamiento` C |
 
 ## Pendiente
 
 - **Conformidad docente** del catálogo de TI I (PR-T1a) y de los contenidos del laboratorio.
 - **Los dos laboratorios anunciados.**
-- **Accesos directos del manifiesto.** TI I ocupa el primer acceso directo de la PWA (limitación 2 de la política). Falta decidir si se mantiene.
+- **Accesos directos del manifiesto.** TI I no aporta ninguno (`"accesosDirectos": false`) hasta que haya una decisión expresa (limitación 2 de la política); incluirlo desplazaría a «Neumática e hidráulica».
 - **Errores en ejecución.** Uno que solo aparezca en el navegador no lo detecta el build, sino `test_tei1_cc`.

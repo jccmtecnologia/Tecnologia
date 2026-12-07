@@ -74,8 +74,8 @@ try:
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
     for t in ('test_aislamiento', 'test_tei1_cc'):
-        ok(f'[ -f tools/{t}.py ] || {{' in ta and re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None,
-           f'{t} es obligatoria en tools/test_all.sh: su ausencia falla y se ejecuta en el bucle')
+        ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
+           f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
     # ---------------------------------------------------------------- C/B. builds de referencia sin el catálogo de F2
     print('— B/C. TI II con y sin TI I')
@@ -94,9 +94,13 @@ try:
        f'TI I ({len(e1)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo')
     otros = {k for k in set(hf) | set(hs) if k not in de(hf, 'tei2') and k not in de(hf, 'tei1') and k not in de(hs, 'tei2')}
     dif = {k for k in otros if hf.get(k) != hs.get(k)}
-    ok(dif <= COMPARTIDOS and {'dist/index.html', 'dist/manifest.webmanifest', 'dist/sw.js'} <= dif,
-       f'al añadir TI I solo cambian artefactos compartidos identificados: {sorted(dif)}')
+    ok(dif <= COMPARTIDOS and {'dist/index.html', 'dist/sw.js'} <= dif and 'dist/manifest.webmanifest' not in dif,
+       f'al añadir TI I solo cambian artefactos compartidos identificados (el manifiesto no cambia: TI I no añade accesos directos): {sorted(dif)}')
     ok(not [k for k in otros if k not in COMPARTIDOS and hf.get(k) != hs.get(k)], 'iconos, fuentes y librerías comunes idénticos con y sin TI I')
+    mf, ms, ma = (cargar(os.path.join(T, n, 'dist/manifest.webmanifest')) for n in ('completo', 'solo2', 'ambas'))
+    ok(mf.get('shortcuts') and mf['shortcuts'] == ms['shortcuts'] == ma['shortcuts'] and not any('/tei1/' in x['url'] for x in mf['shortcuts']),
+       f'accesos directos de la PWA: los de TI II sin cambios ({len(mf.get("shortcuts", []))}) y TI I no aporta ninguno (decisión pendiente)')
+    ok({k: v for k, v in mf.items() if k != 'shortcuts'} == {k: v for k, v in ms.items() if k != 'shortcuts'}, 'el resto del manifiesto es idéntico con y sin TI I')
     if habia_catalogo:
         # con el catálogo presente: cambiar su contenido curricular no cambia ningún artefacto de TI I ni de TI II
         c = json.load(open(cat, encoding='utf-8'))
@@ -266,7 +270,7 @@ try:
     ok(huellas(R4) == pub, 'ningún intento rechazado modifica la distribución publicable')
     wf, ta = leer(os.path.join(D, '.github/workflows/pages.yml')), leer(os.path.join(D, 'tools/test_all.sh'))
     builds = re.findall(r'^\s*python3 build\.py[^\n]*', ta, re.M)
-    ok(builds == ['python3 build.py || exit 1'] and re.search(r'run: sh tools/test_all\.sh', wf) and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf),
+    ok(builds == ['python3 build.py || exit 1'] and re.search(r'sh (-x )?tools/test_all\.sh', wf) and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf),
        'el CI publica dist/ tras tools/test_all.sh, cuyo único build es el completo sin opciones')
 
     # ---------------------------------------------------------------- E. errores que solo aparecen en el navegador

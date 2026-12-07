@@ -29,18 +29,20 @@ for (const item of subj.labs) try {
   vm.runInContext(code, ctx, {filename: item.id});
   const id = x => x, h = {eq: id, tip: id, warn: id, ev: id, det: (t, b) => t + ' ' + b, fig: (s, c) => c,
     tbl: (hd, rows) => hd.join(' ') + ' ' + rows.map(r => r.join(' ')).join(' ')};
+  const local = [];   // las entradas del laboratorio solo pasan al índice si se indexa entero: un fallo a medias no deja entradas parciales
   const T = ctx.LAB.theory(h);
   for (const s of T.SEC) {
     if (s.id === 'banco') continue;
     let html = ''; try { html = typeof s.html === 'function' ? s.html() : (s.html || ''); } catch (e) { html = ''; }
     const txt = plain(html);
-    out.push({l: item.id, ty: 't', id: s.id, t: s.t, k: s.k || '', x: txt.slice(0, 150), w: words(s.t + ' ' + (s.k || '') + ' ' + txt)});
+    local.push({l: item.id, ty: 't', id: s.id, t: s.t, k: s.k || '', x: txt.slice(0, 150), w: words(s.t + ' ' + (s.k || '') + ' ' + txt)});
   }
   for (const g of ctx.LAB.banco.groups) for (const p of g.p) {
     let html = ''; try { html = typeof p.html === 'function' ? p.html() : p.html; } catch (e) { html = ''; }
     const enun = plain(html.split('<h4>Solución</h4>')[0].replace(/<summary>[\s\S]*?<\/summary>/, '')).replace(/^Enunciado\.\s*/, '');
-    out.push({l: item.id, ty: 'p', id: p.id, t: p.t, k: g.n, x: enun.slice(0, 150), w: words(p.t + ' ' + g.n + ' ' + plain(html))});
+    local.push({l: item.id, ty: 'p', id: p.id, t: p.t, k: g.n, x: enun.slice(0, 150), w: words(p.t + ' ' + g.n + ' ' + plain(html))});
   }
+  for (const e of local) out.push(e);
   out.labs = out.labs || {};
   out.labs[item.id] = {short: meta.short, icon: meta.icon};
 } catch (e) {
