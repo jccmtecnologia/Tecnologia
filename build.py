@@ -351,7 +351,7 @@ def build_profesorado(subj, sdir):
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
             f'<header>\n{theme_widget}<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
-            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. Esta página no guarda ni envía datos.</p>\n</header>\n'
+            'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. No guarda datos funcionales ni envía información; solo conserva localmente las preferencias de apariencia.</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
             '<section class="tools no-print" aria-label="Filtros, impresión y exportación">\n<div class="filters">\n'
             + f('f-criterio', 'Criterio', 'Todos los criterios') + f('f-bloque', 'Bloque', 'Todos los bloques') + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
