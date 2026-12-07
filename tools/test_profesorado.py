@@ -189,7 +189,7 @@ try:
         pg.locator('#setPanel input[name=setSty][value="glass"]').check(force=True)
         pg.locator('#setPanel input[name=setPal][value="actual"]').check(force=True)
         pg.locator('#setBtn').click(); pg.wait_for_timeout(80)
-        ok(pg.evaluate('window.__f2bad.slice()') == [] and set(x.split(':',1)[1] for x in pg.evaluate('window.__f2style.slice()') if x.startswith(('set:','remove:'))) <= {'plat.style','plat.palette'}, 'tema: solo se escriben las preferencias visuales plat.style y plat.palette; las lecturas legacy son de tema')
+        ok(pg.evaluate('window.__f2bad.slice()') == [] and set(x.split(':',1)[1] for x in pg.evaluate('window.__f2style.slice()') if x.startswith('set:')) == {'plat.style','plat.palette'}, 'tema: solo se escriben las preferencias visuales plat.style y plat.palette; las lecturas legacy son de tema')
         ok(pg.evaluate("document.documentElement.lang") == 'es', 'página: lang="es"')
         txt = lambda sel: pg.locator(sel).inner_text()
         # ---------- resumen
