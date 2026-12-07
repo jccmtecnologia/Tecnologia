@@ -1,7 +1,7 @@
 {
  "esquema": "f2.curriculo.v1",
  "id": "clm-d83-2022.ti1",
- "version": "0.1.0",
+ "version": "0.1.1",
  "estado": "borrador",
  "alcance": "Tecnología e Ingeniería I · 1.º Bachillerato. Competencias específicas compartidas con TI II; criterios y saberes propios de TI I (anexo II del Decreto 83/2022).",
  "fuentes": [
@@ -136,7 +136,7 @@
    "codigo": "4",
    "padre": null,
    "curso": "clm-d83-2022.ti1",
-   "texto": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de la ingeniería.",
+   "texto": "Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería.",
    "ref": {
     "fuente": "d83-2022",
     "paginas": [
@@ -147,7 +147,7 @@
    "verificacion": {
     "estado": "cotejado",
     "fecha": "2026-12-07",
-    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente",
+    "persona": "Extracción automática del texto del DOCM (Perplexity Computer) y comparación literal asistida (Claude, 7-12-2026); pendiente de conformidad docente. 08-12-2026: el docente revisor indica que el artículo «la» de «ámbitos de ingeniería» estaba añadido; se corrige según su registro. Dos comparaciones asistidas del 07-12-2026 leyeron «de la ingeniería»: verificar contra el PDF antes de fusionar",
     "fuente": {
      "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",
      "documento": "DOCM n.º 134, 14-07-2022",
