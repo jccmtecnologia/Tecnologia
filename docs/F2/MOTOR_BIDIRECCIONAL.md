@@ -100,7 +100,7 @@ Valor común `u` para todos los pendientes: el más próximo al valor nominal de
 Al fijar o cambiar `x_j`, el criterio pasa de P a F y se repiten §4.3-4.5. Al borrarlo, vuelve a P.
 
 ### 4.7 Redondeo de la presentación
-Los cálculos se hacen sin redondear. Para mostrar: `mín` se redondea hacia arriba y `máx` hacia abajo a `precision`, para que todo valor mostrado sea compatible. Si con ello la horquilla queda vacía, se muestra el valor sin redondear y un aviso.
+Los cálculos se hacen sin redondear. Para mostrar: `mín` se redondea hacia arriba y `máx` hacia abajo a `precision`, para que todo valor mostrado sea compatible. Si con ello la horquilla queda vacía, se muestra el valor sin redondear y un aviso. La propuesta común se muestra en el múltiplo de `precision` más próximo dentro de su rango compatible; si ninguno cae dentro (p. ej. modo `exacto`, cuyo rango es un solo punto), se muestra el más próximo marcado como aproximado y con aviso.
 
 ### 4.8 Ejemplo de referencia (para las pruebas de PR-M1)
 Pesos 30/30/20/20, escala 0-10, modo `exacto`, objetivo 7.
@@ -114,7 +114,7 @@ Comprobación previa de las fórmulas (fuera del repositorio, no es una prueba d
 ## 5. Salida y explicabilidad
 Para cada cálculo, el motor devuelve:
 - entradas usadas (catálogo y versión, pesos normalizados en %, valores fijados, modo e intervalo del objetivo);
-- estado: `compatible`, `incompatible` o `error`, con el motivo;
+- estado: `compatible`, `incompatible` o `error`, con el motivo; `calculado` cuando no se indica objetivo (solo cálculo directo);
 - rango alcanzable, horquilla por pendiente y propuesta común;
 - avisos: criterios con peso 0, extremos abiertos, redondeos que vacían una horquilla;
 - versión del motor y del esquema.
@@ -162,7 +162,7 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 ## 7. Plan de PR (propuesta; cada una requiere autorización)
 
 1. **PR-M0** · esta especificación y la reconciliación de `ROADMAP_Y_DECISIONES.md` y `ESPECIFICACION_TECNICA.md`. Solo `docs/`.
-2. **PR-M1** · motor puro y sus pruebas (ejemplos de §4.8, casos límite de §3.2 y §4.3, redondeos de §4.7).
+2. **PR-M1** · motor puro y sus pruebas (ejemplos de §4.8, casos límite de §3.2 y §4.3, redondeos de §4.7): `src/f2/motor/evaluacion.js` (`F2_MOTOR.calcular`) y `tools/test_motor_evaluacion.py`.
 3. **PR-M2** · calculadora web piloto con el catálogo de TI II.
 4. **PR-M3** · plantilla de hoja de cálculo por materia.
 5. **PR-M4** · módulo F2: configuraciones, escenarios y etiquetas con exportar/importar y persistencia local propia (§6.1).

@@ -23,6 +23,7 @@
     "test_fuentes_enlaces",
     "test_guarda_f2",
     "test_profesorado",
+    "test_motor_evaluacion",
     "test_backup",
     "test_pau_store",
     "test_pau_v2",
@@ -166,6 +167,13 @@
       "id": "test_profesorado",
       "path": "tools/test_profesorado.py",
       "scope": "F2 · página del profesorado",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_motor_evaluacion",
+      "path": "tools/test_motor_evaluacion.py",
+      "scope": "F2 · motor de evaluación bidireccional",
       "required": true,
       "dependencies": []
     },
