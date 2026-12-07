@@ -80,6 +80,7 @@ styles = re.findall(r'<style\b([^>]*)>(.*?)</style>', HTML, re.S)
 ok(all(f'data-pal={p}' in styles[0][1] for p in ['actual','dark','violet','ocean','mint','sunset','peach']) if styles else False, 'estático: las siete muestras de paleta tienen CSS propio')
 ok(len(styles) == 1 and not styles[0][0].strip() and style_allowed and hash(styles[0][1]) in style_allowed.group(1), 'CSP: una hoja embebida autorizada por su huella')
 ok("font-src 'self'" in cspv and "img-src 'self' data:" in cspv and "connect-src 'none'" in cspv and "default-src 'none'" in cspv, 'CSP: fuentes e imágenes solo locales/datos, sin conexiones ni recursos por defecto')
+ok(not any(x in cspv for x in ("'unsafe-inline'", "'unsafe-eval'", "http:", "https:", '*')), 'CSP: sin unsafe-inline, unsafe-eval, comodines ni orígenes externos')
 ok(not re.search(r'\bstyle="', HTML), 'estático: sin atributos style en línea')
 # A4 · service worker: la página está en el inventario y la versión depende de su contenido
 sw = rd(os.path.join(DIST, 'sw.js'))
