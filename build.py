@@ -412,7 +412,9 @@ def build_calculadora(subj, sdir):
     (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
     correspondencias). Del catálogo, validado antes, toma sin transformar el id, código, padre y texto de competencias y
     criterios. Como F2.3, no usa body_open(), skin.js ni scripts del núcleo o de los laboratorios: no lee ni escribe el
-    almacenamiento del navegador (todo el estado vive en memoria) y no tiene red. Devuelve el HTML o None."""
+    almacenamiento del navegador (todo el estado vive en memoria) y no tiene red.
+    PR-M3: con los mismos datos genera la plantilla .xlsx (tools/plantilla_xlsx.py), que la página enlaza en descargas/.
+    Devuelve (html, nombre_xlsx, bytes_xlsx) o None."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
     from validar_curriculo import validate as validar_catalogo
@@ -430,6 +432,9 @@ def build_calculadora(subj, sdir):
              'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
     if not datos['criterios']: sys.exit(f'Calculadora F2: el catálogo {cat_id} no tiene criterios')
+    from plantilla_xlsx import generar as generar_plantilla, NOMBRE as NOMBRE_PLANTILLA
+    xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_plantilla(datos)
+    xlsx_kb = max(1, len(xlsx) // 1024)
     css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
     # Fuentes oficiales: la misma ventana y el mismo componente común que F2.3, con la misma regla de color de enlace.
     if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
@@ -466,12 +471,17 @@ def build_calculadora(subj, sdir):
             '<section class="panel" aria-labelledby="h-crit"><h2 id="h-crit">Criterios de evaluación</h2>\n'
             '<table class="tabla"><caption>Peso de cada criterio, valor fijado (de 0 a 10; vacío si está pendiente) y horquilla compatible.</caption>'
             '<thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Valor fijado</th><th scope="col">Horquilla</th>'
-            '<th scope="col">Situación</th></tr></thead><tbody id="t-criterios"></tbody></table>\n</section>\n</main>\n'
+            '<th scope="col">Situación</th></tr></thead><tbody id="t-criterios"></tbody></table>\n</section>\n'
+            '<section class="panel" aria-labelledby="h-xlsx"><h2 id="h-xlsx">Plantilla de hoja de cálculo</h2>\n'
+            '<p>Las mismas reglas en un archivo .xlsx (Excel, LibreOffice Calc o Google Sheets), con los criterios de este catálogo: hojas '
+            '<strong>Configuración</strong> (pesos e interpretación de la nota), <strong>Grupo</strong> (una fila por alumno o alumna) y '
+            '<strong>Alumno</strong> (nota objetivo y horquillas). Los datos que escribas se quedan en tu archivo.</p>\n'
+            f'<p><a href="../../../descargas/{xlsx_nombre}" download id="plantilla-xlsx">⬇ Descargar la plantilla (.xlsx, {xlsx_kb} KB)</a></p>\n</section>\n</main>\n'
             f'<footer>{esc(PLATFORM["name"])} · F2, calculadora del motor de evaluación bidireccional (piloto). Criterios: '
             f'<code>{esc(datos["meta"]["catalogoRuta"])}</code>, versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
             + FX_OFICIALES +
             '<script type="application/json" id="f2-calc">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n')
+            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n</body></html>\n'), xlsx_nombre, xlsx
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
@@ -750,8 +760,12 @@ def construir(sids, opts):
             # PR-M2: calculadora del motor de evaluación bidireccional, enlazada desde la página del profesorado
             calc = build_calculadora(subj, sdir)
             if calc:
-                wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc)
-                print(f'  {sid}/profesorado/calculadora: {len(calc)//1024} KB')
+                calc_html, xlsx_nombre, xlsx = calc
+                wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc_html)
+                # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker)
+                os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
+                with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
+                print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · descargas/{xlsx_nombre}: {len(xlsx)//1024} KB')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''
