@@ -1,52 +1,86 @@
-# Inventario preliminar de materias tecnológicas y relacionadas — JCCM
+# Matriz de materias y catálogos curriculares — Castilla-La Mancha
 
-**Estado:** inventario de alcance revisado con fuentes oficiales localizadas. Cinco catálogos nuevos se han incorporado como borradores, y después TIN1 (Tecnología e Ingeniería I), también en borrador; queda pendiente la conformidad docente y la ampliación del inventario general de FP.
+**Estado:** matriz de referencia cerrada para las materias y catálogos identificados en el alcance actual de EducApp.  
+**Corte de revisión:** 8 de diciembre de 2026.  
+**Alcance:** inventario de las materias tecnológicas y relacionadas revisadas, y estado verificable de los siete catálogos curriculares incorporados al repositorio. No constituye un inventario exhaustivo de toda la oferta educativa de Castilla-La Mancha, especialmente en Formación Profesional.
 
-## ESO
-| Materia | Curso | Observación |
-|---|---:|---|
-| Tecnología y Digitalización | 1.º y 3.º | Materia común en esos cursos según Decreto 31/2024 |
-| Desarrollo Digital | 2.º | Optativa autonómica para el curso sin Tecnología y Digitalización |
-| Digitalización | 4.º | Materia de elección |
-| Tecnología | 4.º | Materia de elección, distinta de Digitalización |
-| Proyectos de Robótica | 4.º | Optativa autonómica con currículo propio |
+## 1. Criterios de lectura
 
-No mezclar Tecnología y Digitalización con las materias diferenciadas de 4.º. Proyectos de Robótica es independiente. El currículo de Tecnología y Digitalización se establece para la materia en la etapa; la concreción por cursos corresponde al centro dentro del marco normativo. No inventar criterios exclusivos de 1.º.
+- **Materia/módulo** identifica la unidad curricular oficial. Los códigos DESD, DSDO, DASP, PROR y TECD son códigos locales de EducApp, no identificadores oficiales.
+- **Catálogo en repositorio** indica si existe un JSON curricular independiente y cuál es su estado técnico.
+- **Publicado** significa que el catálogo ha alcanzado el estado técnico definido por el esquema; no equivale por sí solo a conformidad docente ni a una certificación jurídica.
+- **Desplegado en PWA** se refiere exclusivamente a las materias declaradas en `src/platform.json`. La presencia de un catálogo en el repositorio no implica que esté desplegado ni que disponga de laboratorios.
+- Los catálogos se mantienen independientes por materia y versión. No se fusionan materias con nombres similares ni se inventan criterios diferenciados por curso cuando la norma define un currículo de etapa.
 
-## Bachillerato
-| Materia | Curso | Observación |
-|---|---:|---|
-| Tecnología e Ingeniería I | 1.º | Materia específica de modalidad Ciencias y Tecnología |
-| Tecnología e Ingeniería II | 2.º | Materia específica de modalidad Ciencias y Tecnología |
-| Desarrollo Digital | 1.º | Optativa autonómica de primer curso; catálogo separado del de ESO |
-| Investigación y Desarrollo Científico | 2.º | Optativa autonómica de segundo curso, ámbito STEM interdisciplinar |
+## 2. Matriz de materias y catálogos
 
-Los dos currículos llamados Desarrollo Digital requieren IDs y ficheros distintos. Investigación y Desarrollo Científico no es exclusivamente tecnológica.
+| Código local | Materia / módulo | Etapa, curso y naturaleza | Referencia curricular principal | Catálogo en el repositorio | Contenido registrado | Estado técnico | PWA |
+|---|---|---|---|---|---:|---|---|
+| DESD | Desarrollo Digital | 2.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/desd.json` | 4 competencias, 12 criterios, 4 bloques, 16 saberes | `borrador` v0.1.0 | No |
+| PROR | Proyectos de Robótica | 4.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/pror.json` | 5 competencias, 12 criterios, 6 bloques, 22 saberes | `borrador` v0.1.0 | No |
+| TECD | Tecnología y Digitalización | ESO; materia de etapa ofertada en 1.º y 3.º | Decreto 82/2022, anexo II; corrección de errores; Decreto 31/2024 | `src/curriculo/clm-d82-2022/tecd.json` | 7 competencias, 16 criterios, 5 bloques, 26 saberes | `borrador` v0.1.0 | No |
+| DSDO | Desarrollo Digital | 1.º Bachillerato; optativa autonómica | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/dsdo.json` | 6 competencias, 15 criterios, 6 bloques, 25 saberes | `borrador` v0.1.0 | No |
+| TIN1 | Tecnología e Ingeniería I | 1.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/ti1.json` | 6 competencias, 17 criterios, 7 bloques, 22 saberes | `borrador` v0.1.0 | Sí |
+| TIN2 | Tecnología e Ingeniería II | 2.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; Decreto 19/2024; marco estatal RD 243/2022 | `src/curriculo/clm-d83-2022/ti.json` | 6 competencias, 14 criterios, 7 bloques, 16 saberes | `publicado` v0.2.0 | Sí |
+| DASP | Digitalización aplicada a los sectores productivos (GS), módulo 1665 | 1.º CFGS Mecatrónica Industrial; módulo profesional | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y corrección | `src/curriculo/clm-rd659-2023/dasp.json` | 6 resultados de aprendizaje, 45 criterios | `borrador` v0.1.0 | No |
 
-## FP
-La Formación Profesional se incorpora al inventario por ciclos y módulos, no como una lista genérica de asignaturas. Para Mecatrónica Industrial, el módulo 1665 aparece en la ficha oficial autonómica con 50 horas totales y 2 horas semanales en primer curso. El currículo básico estatal del módulo GS indica 30 horas. Se conservan ambos datos con su procedencia y queda pendiente verificar formalmente cómo se articula la ampliación autonómica; no se debe sustituir uno por otro ni ocultar la diferencia.
+**Lectura del estado:** TIN2 es el único catálogo en estado técnico `publicado`. Los otros seis permanecen en `borrador`; no se promocionan por el mero hecho de estar incorporados o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
 
-## Comprobación de las entradas solicitadas (seis iniciales y TIN1)
-Los códigos DSDO, DESD, DASP, PROR y TECD se tratan como códigos locales de oferta/centro, no como identificadores curriculares oficiales. «Incluida en inventario» no significa que el currículo esté transcrito, cotejado o publicado en el repositorio.
+## 3. Materias identificadas aún sin catálogo propio en este alcance
 
-| Código | Materia y curso | Inclusión en alcance | Fuente curricular principal localizada | Catálogo en el repositorio | Situación |
-|---|---|---|---|---|---|
-| DSDO | Desarrollo Digital · 1.º Bachillerato (1BACCIETEC) | Sí | Decreto 83/2022, anexo II; optativa autonómica confirmada por Decreto 19/2024, art. 15 | Sí: `src/curriculo/clm-d83-2022/dsdo.json` | Catálogo incorporado en estado `borrador`; pendiente conformidad docente. Independiente de DESD. |
-| DESD | Desarrollo Digital · 2.º ESO | Sí | Decreto 82/2022, anexo II; Decreto 31/2024, art. 9; Orden 179/2025 | Sí: `src/curriculo/clm-d82-2022/desd.json` | Catálogo incorporado en estado `borrador`; pendiente conformidad docente. No fusionar con DSDO. |
-| DASP | Digitalización aplicada al sector productivo (GS), módulo 1665 · 1.º CFGS Mecatrónica Industrial | Sí | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y su corrección; documento curricular JCCM | Sí: `src/curriculo/clm-rd659-2023/dasp.json` | Catálogo incorporado en estado `borrador`. Registra por separado las 30 h del currículo básico estatal y las 50 h asignadas al módulo 1665 en Mecatrónica Industrial; no se infieren 20 h de contenido curricular adicional. Pendiente conformidad docente. |
-| PROR | Proyectos de Robótica · 4.º ESO | Sí | Decreto 82/2022, anexo II; Decreto 31/2024, art. 10; Orden 179/2025 | Sí: `src/curriculo/clm-d82-2022/pror.json` | Catálogo incorporado en estado `borrador`; pendiente conformidad docente. |
-| TIN1 | Tecnología e Ingeniería I · 1.º Bachillerato | Sí | Decreto 83/2022, anexo II; corrección de errores y Decreto 19/2024 revisados sin impacto (revisión asistida) | Sí: `src/curriculo/clm-d83-2022/ti1.json`, v0.1.0, estado `borrador` | 6 competencias, 17 criterios, 7 bloques y 22 saberes: extracción automática del DOCM y comparación literal asistida. Pendiente de cotejo y conformidad docente. |
-| TIN2 | Tecnología e Ingeniería II · 2.º Bachillerato | Sí | Decreto 83/2022, anexo II; Decreto 19/2024 y corrección aplicable | Sí: `src/curriculo/clm-d83-2022/ti.json`, v0.2.0, estado `publicado` | Única de las seis con catálogo existente. Cotejo documental asistido pendiente de conformidad docente final. |
-| TECD | Tecnología y Digitalización · 1.º ESO | Sí | Decreto 82/2022, anexo II y corrección; Decreto 31/2024, art. 9 | Sí: `src/curriculo/clm-d82-2022/tecd.json` | Catálogo incorporado en estado `borrador`; conserva el currículo de materia de etapa. No crear criterios distintos para 1.º sin base normativa. |
+| Materia | Ámbito | Situación |
+|---|---|---|
+| Tecnología | 4.º ESO; materia de elección | Identificada en el inventario normativo, sin catálogo propio incorporado en este alcance. No confundir con Tecnología y Digitalización. |
+| Digitalización | 4.º ESO; materia de elección | Identificada en el inventario normativo, sin catálogo propio incorporado en este alcance. |
+| Investigación y Desarrollo Científico | 2.º Bachillerato; optativa autonómica de ámbito STEM interdisciplinar | Identificada en el Decreto 19/2024, sin catálogo propio incorporado en este alcance. No clasificarla como exclusivamente tecnológica. |
 
-### Resultado
-- 6 entradas revisadas inicialmente y TIN1 añadida el 7-12-2026; las siete forman parte del alcance curricular de EducApp.
-- 7 catálogos curriculares en el repositorio: TIN2, cinco catálogos nuevos (DSDO, DESD, PROR, TECD y DASP) y TIN1.
-- TIN2 conserva la versión 0.2.0 y el estado `publicado`; su cotejo documental asistido sigue pendiente de conformidad docente final.
-- Los cinco catálogos nuevos y TIN1 permanecen en estado `borrador`, pendientes de conformidad docente.
-- La revisión de las correcciones de errores de los Decretos 82/2022 y 83/2022 se registra sin impacto en los elementos incorporados. En DASP también se registra la corrección del Decreto 80/2024, sin impacto sobre el módulo 1665 ni su asignación horaria.
+La ausencia de catálogo en esta matriz no significa que la materia carezca de currículo oficial; significa únicamente que no se ha incorporado un catálogo independiente a este conjunto de trabajo.
 
-Esta matriz es una comprobación de alcance y localización de fuentes, no una declaración de conformidad docente ni de exhaustividad del inventario FP. Los cinco catálogos nuevos y TIN1 están en borrador y no deben pasar a `publicado` hasta completar las revisiones y aprobaciones exigidas. El inventario FP sigue siendo parcial. No derivar criterios, ponderaciones ni estructuras de códigos locales u hojas Excel de ejemplo.
+## 4. Particularidades normativas que deben conservarse
 
-## Modelo
-Un fichero por materia/módulo y versión, con ID, etapa/tipo de oferta, curso cuando proceda, naturaleza, fuentes, modificaciones, texto literal, localizadores y estado de cotejo. El índice general será solo de descubrimiento. Para FP se conservarán además el código oficial del módulo, el ciclo asociado, el curso de impartición y las horas según cada fuente, sin confundir duración básica estatal con distribución autonómica.
+### ESO
+
+- **Tecnología y Digitalización (TECD):** el catálogo representa el currículo de la materia para la etapa. Su oferta en 1.º y 3.º ESO no crea dos catálogos ni dos conjuntos de criterios.
+- **Desarrollo Digital (DESD):** materia distinta de Desarrollo Digital de Bachillerato; su oferta identificada corresponde a 2.º ESO.
+- **Proyectos de Robótica (PROR):** materia optativa propia de 4.º ESO, independiente de Tecnología y Digitalización y de Tecnología.
+- **Tecnología** y **Digitalización** de 4.º ESO son materias diferenciadas; no se deben mezclar con TECD.
+
+### Bachillerato
+
+- **Tecnología e Ingeniería I (TIN1)** y **Tecnología e Ingeniería II (TIN2)** son catálogos independientes por curso y materia.
+- **Desarrollo Digital (DSDO)** es una materia optativa de 1.º Bachillerato y no comparte catálogo con DESD.
+- **Investigación y Desarrollo Científico** es una optativa de 2.º Bachillerato de ámbito STEM interdisciplinar; no se presupone que sea una materia exclusivamente tecnológica.
+- El RD 243/2022 establece el marco estatal de enseñanzas mínimas; el Decreto 83/2022 concreta el currículo autonómico. La Orden 187/2022 regula la evaluación en Bachillerato y no debe confundirse con una fuente curricular de competencias o saberes.
+
+### Formación Profesional — DASP
+
+- El catálogo corresponde al módulo profesional **1665** del CFGS de Mecatrónica Industrial, no a todo el ciclo.
+- El Anexo VII del RD 659/2023 recoge **30 horas** de currículo básico estatal; el Anexo IA-3.18 del Decreto 80/2024 asigna **50 horas** al módulo 1665 en Mecatrónica Industrial. Se mantienen ambos datos con su procedencia y ámbito normativo; no se infieren 20 horas de contenidos curriculares adicionales.
+- La ficha informativa oficial de JCCM es una referencia administrativa de oferta/horario, no sustituye a la norma curricular.
+- El inventario de FP sigue siendo parcial y debe ampliarse por familia, ciclo y módulo cuando se incorporen nuevos ámbitos.
+
+## 5. Despliegue actual de la PWA
+
+En el corte de esta matriz, `src/platform.json` declara únicamente `tei1` y `tei2`. Por tanto:
+
+- TIN1 y TIN2 son las únicas materias de esta matriz declaradas en la PWA.
+- La declaración de TIN1/TIN2 no implica que ambas dispongan de las mismas funcionalidades F2: la generación de profesorado/calculadora depende de que exista el contrato de correspondencias de la materia.
+- DESD, DSDO, DASP, PROR y TECD existen como catálogos curriculares en el repositorio, pero no están declarados como materias de la PWA en este corte.
+- Los laboratorios son unidades didácticas o de aprendizaje; no son materias ni catálogos curriculares independientes.
+
+## 6. Fuentes, validación y límites
+
+El registro común está en `src/curriculo/fuentes.json`; el inventario de fuentes se amplía en [Registro de fuentes curriculares](JCCM-CURRICULUM-SOURCES.md). Los estados de cotejo, situación normativa y aplicabilidad son dimensiones distintas y no deben confundirse.
+
+Validaciones técnicas relacionadas:
+
+- `python3 tools/validar_fuentes.py`: coherencia del registro común y equivalencia de aliases con los siete catálogos.
+- `python3 tools/validar_catalogos.py`: estructura de los seis catálogos en borrador incorporados mediante el esquema de catálogos.
+- `python3 tools/validar_curriculo.py`: validación específica del catálogo TIN2; no es un validador genérico.
+- `python3 tools/test_catalogos.py`, `tools/test_fuentes.py` y `tools/test_fuentes_enlaces.py`: pruebas de estructura, trazabilidad y presentación de fuentes.
+
+Estas pruebas demuestran consistencia técnica y estructural, no vigencia jurídica, aplicabilidad legal exhaustiva ni conformidad docente. El estado curricular de cada catálogo debe mantenerse explícito y no puede deducirse solo de un PASS automatizado.
+
+## 7. Decisión de alcance
+
+Esta matriz queda cerrada como **referencia de alcance y estado del conjunto actual de EducApp**. No declara cerrado el inventario completo de materias de Castilla-La Mancha ni el de FP. Cualquier nueva materia, módulo o versión normativa deberá incorporarse mediante una actualización trazable de esta matriz y de su catálogo independiente, con fuente oficial y validaciones proporcionadas.
