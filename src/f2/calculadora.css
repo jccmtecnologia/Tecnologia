@@ -61,3 +61,6 @@ footer code{color:var(--ink)}
  .tabla td input{max-width:none}
 }
 @media print{.no-print{display:none!important}body{background:#fff;color:#000}header,.panel,.cifra{background:#fff;color:#000}}
+/* PR-M4a: el botón «Guardar en Mis evaluaciones» es un enlace con aspecto de botón */
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+a.btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
