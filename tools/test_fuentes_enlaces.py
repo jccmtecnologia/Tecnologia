@@ -40,7 +40,7 @@ ok(grupos == sorted(grupos) and grupos[-1] == 3, f'oficiales: orden normativa es
 ok(not [f for f in FILAS if any(w in f['descripcion'].lower() for w in PROHIBIDAS)], 'oficiales: ninguna descripción afirma vigencia, aplicabilidad, cotejo ni validación')
 by_t = {s['titulo']: s for s in REG['fuentes']}
 ok(all(f['url'] == by_t[f['nombre']].get('urlOficial') for f in FILAS), 'oficiales: cada enlace es exactamente la urlOficial registrada (o ninguno)')
-ok(sorted(f['nombre'] for f in FILAS if not f['url']) == ['Orden 187/2022', 'Real Decreto 243/2022'], 'oficiales: las dos fuentes sin urlOficial quedan sin enlace')
+ok(not [f['nombre'] for f in FILAS if not f['url']], 'oficiales: todas las fuentes normativas identificadas con URL oficial HTTPS')
 ok(next(f for f in FILAS if f['nombre'].startswith('Ficha oficial'))['descripcion'].startswith('Documentación oficial no normativa'), 'oficiales: la ficha JCCM se describe como no normativa')
 r2 = copy.deepcopy(REG); r2['fuentes'].append({'id': 'x', 'tipo': 'bibliografia-complementaria', 'titulo': 'Libro', 'urlOficial': 'https://e.es'})
 r2['fuentes'][0]['urlOficial'] = 'javascript:alert(1)'
