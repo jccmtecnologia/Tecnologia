@@ -1,8 +1,8 @@
 # F2.1 — Guía de revisión docente de catálogos curriculares
 
 **Estado:** instrumento de revisión; no constituye aprobación curricular ni autoriza a cambiar estados de catálogo.  
-**Base técnica actualizada:** `main` en `600ad161473aea2bfdbe7e2a0bd6b6694122d195` (2026-12-06), tras la fusión de PR #19.  
-**Ámbito:** revisión docente de los seis catálogos curriculares actualmente incorporados a F2.1.
+**Base técnica actualizada:** `main` en `9c37b2f9bfe5a391b76b0794f8c58f1347cf4c5f` (2026-12-08), tras la fusión de PR #41.  
+**Ámbito:** revisión docente de los siete catálogos curriculares actualmente incorporados a F2.1.
 
 ## 1. Finalidad y límites
 
@@ -211,8 +211,7 @@ La aprobación docente de un catálogo no valida automáticamente correspondenci
 
 ## 8. Estado técnico al preparar esta guía
 
-- Los cuatro catálogos DESD, DSDO, PROR y TECD permanecen en `borrador`, con conformidad docente pendiente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
-- DASP permanece en `borrador`, con conformidad docente pendiente.
+- Los seis catálogos DESD, DSDO, PROR, TECD, DASP y TIN1 permanecen en `borrador`, con conformidad docente pendiente. TIN2 conserva su estado técnico `publicado`; esto no sustituye la conformidad docente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
 - TIN2 permanece en `publicado`; la revisión docente debe registrarse separadamente. El criterio sin actividad asociada no debe confundirse con un criterio curricular ausente.
 - PR #19 (`F2.1: cerrar revisión de impacto de correcciones curriculares`) está fusionada en `main`. Su integración no equivale a conformidad docente de los catálogos.
 - Esta guía no modifica catálogos, no crea relaciones F1, no define el método C2 y no autoriza publicación.

@@ -33,7 +33,7 @@ El motor visual puede leer `plat.style` y `plat.palette` y escribir exclusivamen
 
 ## Páginas estáticas de F2
 
-El profesorado (`tei2/profesorado/`) y su calculadora (`tei2/profesorado/calculadora/`) aplican este contrato con `tema_f2()` de `build.py`: `body_open(mode='single')`, `CSS_PORTAL`, `THEME` con `data-keys=""` (sin copia ni restauración de datos), `settings.js` y `sketchy.js`. Cada hoja propia (`profesorado.css`, `calculadora.css`) define solo estructura y consume las variables comunes; `profesorado-temas.css` adapta sus componentes a los seis estilos. Las huellas de la CSP se calculan sobre el texto emitido de cada bloque. Las clases de la página no pueden coincidir con las comunes (por ejemplo `.panel` oculta su contenido salvo con `.active`).
+El profesorado (`tei2/profesorado/`), su calculadora (`tei2/profesorado/calculadora/`) y «Mis evaluaciones» (`tei2/profesorado/evaluaciones/`, PR-M4a) aplican este contrato con `tema_f2()` de `build.py`: `body_open(mode='single')`, `CSS_PORTAL`, `THEME` con `data-keys=""` (sin copia ni restauración de datos), `settings.js` y `sketchy.js`. Cada hoja propia (`profesorado.css`, `calculadora.css`, `evaluaciones.css`) define solo estructura y consume las variables comunes; `profesorado-temas.css` adapta sus componentes a los seis estilos. Las huellas de la CSP se calculan sobre el texto emitido de cada bloque. Las clases de la página no pueden coincidir con las comunes (por ejemplo `.panel` oculta su contenido salvo con `.active`). Mis evaluaciones es la única de las tres que guarda datos funcionales, solo bajo `educapp.f2.motor.*` (ver `docs/F2/MOTOR_BIDIRECCIONAL.md` §6.1); el selector de apariencia sigue escribiendo solo `plat.style` y `plat.palette`.
 
 ## Validación
 

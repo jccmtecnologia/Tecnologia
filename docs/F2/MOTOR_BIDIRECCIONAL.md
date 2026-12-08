@@ -12,7 +12,8 @@
 | Orden | Especificación → motor puro → calculadora web → hoja de cálculo → módulo F2 → EducamosCLM. |
 | Asignatura piloto | Tecnología e Ingeniería II (`clm-d83-2022/ti.json`, único catálogo `publicado`). |
 | Interpretación de la nota objetivo | Configurable por el docente (§4.2). |
-| Persistencia del módulo F2 | Exportar/importar archivo **y**, además, guardar en el navegador del docente todo el contenido del módulo: configuraciones, escenarios y etiquetas (§6.1). Sustituye a la decisión inicial del mismo día («solo exportar/importar»). La calculadora web (PR-M2) y la página del profesorado (F2.3) siguen sin almacenamiento. |
+| Persistencia del módulo F2 | Exportar/importar archivo **y**, además, guardar en el navegador del docente todo el contenido del módulo: configuraciones, escenarios y etiquetas (§6.1). Sustituye a la decisión inicial del mismo día («solo exportar/importar»). La calculadora web (PR-M2) y la página del profesorado (F2.3) siguen sin almacenamiento de datos funcionales. |
+| Mis evaluaciones (PR-M4, 8-12-2026) | Página propia, `tei2/profesorado/evaluaciones/`, que gestiona configuraciones, escenarios y etiquetas. La calculadora la alimenta con un botón «Guardar en Mis evaluaciones» que pasa el caso por el fragmento de la URL (la calculadora no escribe nada). Almacenamiento en `localStorage` detrás de un adaptador asíncrono, preparado para IndexedDB. Exportación en JSON y CSV de escenarios. Dos PR: M4a (página, almacén, enlace desde la calculadora) y M4b (exportar/importar y copia de seguridad). |
 | Perfil de competencias clave (descriptores operativos) | Fase posterior, separada del motor (§9). |
 | Calculadora web (PR-M2) | Página propia, `tei2/profesorado/calculadora/`, enlazada desde la página del profesorado; pesos iniciales iguales y editables, con aviso visible. |
 | Plantilla de hoja de cálculo (PR-M3, 8-12-2026) | `.xlsx` con hojas Configuración, Grupo y Alumno; solo TI II; generada en el build sin dependencias y probada en la CI con LibreOffice Calc. |
@@ -136,7 +137,7 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 
 ### 6.1 Persistencia en el navegador (módulo F2)
 
-**Ámbito.** Solo las páginas del módulo F2 del motor (PR-M4). No se extiende a la página del profesorado (F2.3), a la calculadora web (PR-M2) ni a F1. Es una excepción acotada a la regla de F2 «sin escrituras en el almacenamiento del navegador», aprobada por el profesor para este módulo.
+**Ámbito.** Solo la página «Mis evaluaciones» del módulo F2 del motor (PR-M4a, `tei2/profesorado/evaluaciones/`). No se extiende a la página del profesorado (F2.3), a la calculadora web (PR-M2) ni a F1. Es una excepción acotada a la regla de F2 «sin escrituras en el almacenamiento del navegador», aprobada por el profesor para este módulo.
 
 **Qué se guarda.** Todo el contenido del módulo:
 - configuraciones del método (`educapp.metodo.v1`), varias y por materia;
@@ -149,6 +150,10 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 - Guardado automático tras cada cambio confirmado, con indicador visible de «guardado».
 - Esquema versionado con migraciones explícitas. Un dato corrupto o de versión desconocida no se borra: se informa y se ofrece exportarlo tal cual.
 - Si el almacenamiento no está disponible (navegación privada, cuota llena, bloqueo), el módulo funciona solo en memoria y lo avisa. Todo acceso va en `try/catch`.
+
+**Intercambio con la calculadora (PR-M4a).** La calculadora no escribe nada: el botón «Guardar en Mis evaluaciones» abre `../evaluaciones/#caso=<base64url del JSON>` (formato `educapp.caso.v1`, `src/f2/motor/caso.js`: pesos, valores fijados, nota objetivo e interpretación, sin datos del alumnado). El fragmento (`#`) no se envía a ningún servidor. Mis evaluaciones valida el caso (esquema, catálogo, criterios, rangos, campos desconocidos), muestra una previsualización recalculada con el motor y solo guarda tras confirmar con un nombre; después limpia el fragmento. El mismo formato sirve para «Abrir en la calculadora», que lo valida antes de cargarlo y también limpia el fragmento.
+
+**Almacén (PR-M4a).** `src/f2/motor/almacen.js`: API asíncrona sobre un soporte intercambiable (`localStorage` hoy; IndexedDB solo requiere otro soporte con el mismo contrato). Claves: índice `educapp.f2.motor.v1` (versión del esquema e ids), `educapp.f2.motor.cfg.<id>` y `educapp.f2.motor.esc.<id>`. Escrituras primero del elemento y después del índice; borrado primero del índice. Límites: nombre 80 caracteres, nota 500, 200 configuraciones y 500 escenarios. Un índice dañado o de otra versión deja la página en solo lectura sin modificar nada; un elemento ilegible o suelto se lista aparte sin tocarse; «Borrar todo» elimina solo claves `educapp.f2.motor.*`. Si el navegador no permite almacenar, la página funciona solo en memoria y lo avisa.
 
 **Control del docente.**
 - Ver qué hay guardado y cuánto ocupa.
@@ -167,7 +172,9 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 2. **PR-M1** · motor puro y sus pruebas (ejemplos de §4.8, casos límite de §3.2 y §4.3, redondeos de §4.7): `src/f2/motor/evaluacion.js` (`F2_MOTOR.calcular`) y `tools/test_motor_evaluacion.py`.
 3. **PR-M2** · calculadora web piloto con el catálogo de TI II: `tei2/profesorado/calculadora/` y `tools/test_calculadora.py`.
 4. **PR-M3** · plantilla de hoja de cálculo (.xlsx, piloto TI II): `tools/plantilla_xlsx.py` y `tools/test_plantilla.py` (LibreOffice recalcula escenarios y se comparan con el motor web).
-5. **PR-M4** · módulo F2: configuraciones, escenarios y etiquetas con exportar/importar y persistencia local propia (§6.1).
+5. **PR-M4** · módulo F2 «Mis evaluaciones», en dos PR (§6.1):
+   - **PR-M4a** · página `tei2/profesorado/evaluaciones/`, formato del caso (`src/f2/motor/caso.js`), almacén en el navegador (`src/f2/motor/almacen.js`), botón «Guardar en Mis evaluaciones» y «Abrir en la calculadora»; `tools/test_evaluaciones.py`.
+   - **PR-M4b** · exportar/importar (JSON de copia de seguridad y CSV de escenarios), previsualización de importación y migración de esquema.
 6. **PR-M5** · exportación para EducamosCLM (tras verificar el formato).
 
 Ampliar a otras materias consiste en usar su catálogo: el motor no cambia. Los catálogos en `borrador` (TECD, DESD, PROR, DSDO, DASP, TI I) pueden usarse con aviso visible de su estado; decisión abierta (§10).

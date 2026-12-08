@@ -418,6 +418,29 @@ def build_profesorado(subj, sdir):
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
             f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
+def datos_motor(subj, sdir, etq):
+    """Datos del catálogo para las páginas del motor de evaluación (calculadora y Mis evaluaciones). El catálogo, deducido de las
+    correspondencias de F2.3 y validado antes, aporta sin transformar id, código, padre y texto de competencias y criterios.
+    etq: prefijo de los mensajes de error. Devuelve None si la asignatura no tiene src/<asignatura>/f2/."""
+    cp = os.path.join(sdir, 'f2', 'correspondencias.json')
+    if not os.path.exists(cp): return None
+    from validar_curriculo import validate as validar_catalogo
+    ids = {'.'.join(c['elemento'].split('.')[:2]) for c in json.loads(rd(cp))['correspondencias']}
+    if len(ids) != 1: sys.exit(f'{etq}: las correspondencias no apuntan a un único catálogo')
+    cat_id = ids.pop(); norma, materia = cat_id.split('.')
+    kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
+    cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
+    if cat.get('id') != cat_id: sys.exit(f'{etq}: {kp} no es el catálogo {cat_id}')
+    errs, _ = validar_catalogo(cat)
+    if errs: sys.exit(f'{etq}: catálogo no válido:\n  ' + '\n  '.join(errs))
+    campos = lambda e: {k: e.get(k) for k in ('id', 'codigo', 'padre', 'texto')}
+    datos = {'catalogo': {'id': cat['id'], 'version': cat['version'], 'estado': cat['estado']},
+             'competencias': [campos(e) for e in cat['elementos'] if e['tipo'] == 'competencia'],
+             'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
+             'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
+    if not datos['criterios']: sys.exit(f'{etq}: el catálogo {cat_id} no tiene criterios')
+    return datos
+
 def build_calculadora(subj, sdir):
     """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
     (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
@@ -426,32 +449,18 @@ def build_calculadora(subj, sdir):
     plat.palette; el resto del estado vive en memoria y no hay red.
     PR-M3: con los mismos datos genera la plantilla .xlsx (tools/plantilla_xlsx.py), que la página enlaza en descargas/.
     Devuelve (html, nombre_xlsx, bytes_xlsx) o None."""
-    cp = os.path.join(sdir, 'f2', 'correspondencias.json')
-    if not os.path.exists(cp): return None
-    from validar_curriculo import validate as validar_catalogo
-    ids = {'.'.join(c['elemento'].split('.')[:2]) for c in json.loads(rd(cp))['correspondencias']}
-    if len(ids) != 1: sys.exit('Calculadora F2: las correspondencias no apuntan a un único catálogo')
-    cat_id = ids.pop(); norma, materia = cat_id.split('.')
-    kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
-    cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
-    if cat.get('id') != cat_id: sys.exit(f'Calculadora F2: {kp} no es el catálogo {cat_id}')
-    errs, _ = validar_catalogo(cat)
-    if errs: sys.exit('Calculadora F2: catálogo no válido:\n  ' + '\n  '.join(errs))
-    campos = lambda e: {k: e.get(k) for k in ('id', 'codigo', 'padre', 'texto')}
-    datos = {'catalogo': {'id': cat['id'], 'version': cat['version'], 'estado': cat['estado']},
-             'competencias': [campos(e) for e in cat['elementos'] if e['tipo'] == 'competencia'],
-             'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
-             'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
-    if not datos['criterios']: sys.exit(f'Calculadora F2: el catálogo {cat_id} no tiene criterios')
+    datos = datos_motor(subj, sdir, 'Calculadora F2')
+    if datos is None: return None
     from plantilla_xlsx import generar as generar_plantilla, NOMBRE as NOMBRE_PLANTILLA
     xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_plantilla(datos)
     xlsx_kb = max(1, len(xlsx) // 1024)
     css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
+    caso = rd(SRC, 'f2', 'motor', 'caso.js')   # PR-M4a: formato de intercambio con «Mis evaluaciones» (puro, sin almacenamiento)
     # Fuentes oficiales y sistema visual común: igual que F2.3.
     if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
     fx_js = rd(CORE, 'js', 'fuentes.js')
     theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
-    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
@@ -467,14 +476,19 @@ def build_calculadora(subj, sdir):
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Calcula la nota a partir de los criterios de evaluación o, '
             'a partir de la nota que consideras que ha alcanzado el alumno, las horquillas compatibles para los criterios pendientes, que se '
             'actualizan al ir fijando valores. Las propuestas no son calificaciones oficiales: decides tú. No guarda datos funcionales ni envía información '
-            '(al cerrarla se pierde lo escrito); solo conserva en este dispositivo tus preferencias de apariencia.</p>\n</header>\n'
+            '(al cerrarla se pierde lo escrito); solo conserva en este dispositivo tus preferencias de apariencia. Para conservar un caso, '
+            'usa «Guardar en Mis evaluaciones».</p>\n<p class="calc-link"><a href="../evaluaciones/">📁 Mis evaluaciones</a> · configuraciones y escenarios guardados en este navegador.</p>\n</header>\n'
             '<main id="contenido" tabindex="-1">\n' + aviso_cat +
+            '<div id="caso-aviso" role="status" hidden></div>\n'
             '<div class="note"><p><strong>Pesos iniciales iguales.</strong> Son un punto de partida: ajústalos a los criterios de calificación de '
             'tu programación didáctica. Un criterio con peso 0 no interviene.</p></div>\n'
             '<section class="panel active" aria-labelledby="h-config"><h2 id="h-config">Nota objetivo y presentación</h2><div id="config"></div></section>\n'
             '<section class="panel active" aria-labelledby="h-res"><h2 id="h-res">Resultado</h2>\n<p class="estado" id="r-estado"></p>\n'
             '<p class="sr-only" id="estado-sr" role="status" aria-live="polite"></p>\n<div class="cifras" id="r-cifras"></div>\n'
             '<div id="r-avisos-w" hidden><h3>Avisos</h3><ul class="avisos" id="r-avisos"></ul></div>\n'
+            '<div class="actions no-print"><a class="btn" id="b-guardar" href="../evaluaciones/">💾 Guardar en Mis evaluaciones</a></div>\n'
+            '<p class="muted" id="guardar-ayuda">Abre «Mis evaluaciones» con este caso (pesos, valores y nota objetivo) para ponerle nombre y guardarlo en este navegador. '
+            'La calculadora no guarda nada por sí misma. No escribas nombres del alumnado.</p>\n'
             '<details class="como"><summary>Cómo se calcula</summary><p>La nota es la media de los valores de los criterios ponderada por sus pesos. '
             'Para una nota objetivo, la horquilla de cada criterio pendiente es el intervalo de valores con el que el objetivo sigue siendo '
             'alcanzable si los demás pendientes se ajustan entre 0 y 10. Las horquillas no se pueden usar todas a la vez en su extremo: al fijar '
@@ -493,7 +507,44 @@ def build_calculadora(subj, sdir):
             f'<code>{esc(datos["meta"]["catalogoRuta"])}</code>, versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
             + FX_OFICIALES +
             '<script type="application/json" id="f2-calc">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{motor}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n'), xlsx_nombre, xlsx
+            f'<script>{motor}</script>\n<script>{caso}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n'), xlsx_nombre, xlsx
+
+def build_evaluaciones(subj, sdir):
+    """Página estática tei2/profesorado/evaluaciones/ (PR-M4a): «Mis evaluaciones», configuraciones y escenarios del motor guardados en
+    el navegador del docente (src/f2/evaluaciones.js, src/f2/motor/almacen.js). Mismos datos de catálogo que la calculadora. Es la única
+    página de F2 que escribe datos funcionales, y solo bajo el prefijo educapp.f2.motor.; la apariencia sigue siendo plat.style y
+    plat.palette. Sin red (connect-src 'none'). Devuelve el html o None."""
+    datos = datos_motor(subj, sdir, 'Mis evaluaciones F2')
+    if datos is None: return None
+    css, code = rd(SRC, 'f2', 'evaluaciones.css'), rd(SRC, 'f2', 'evaluaciones.js')
+    motor, caso, almacen = (rd(SRC, 'f2', 'motor', f) for f in ('evaluacion.js', 'caso.js', 'almacen.js'))
+    if not FX_OFICIALES: sys.exit('Mis evaluaciones F2: falta la ventana de fuentes oficiales (fx_preparar)')
+    fx_js = rd(CORE, 'js', 'fuentes.js')
+    theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(almacen)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
+           "connect-src 'none'; base-uri 'none'; form-action 'none'")
+    lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
+    estado = datos['catalogo']['estado']
+    return (head(f'Mis evaluaciones · {subj["name"]} · {PLATFORM["name"]}', f'Configuraciones y escenarios de evaluación por criterios de {subj["name"]}, '
+                 'guardados en este navegador. No es un cuaderno de evaluación.', 'pwa', '../../../', 'Mis evaluaciones')
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
+            '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Mis evaluaciones</h1>\n'
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Configuraciones de pesos y escenarios de la calculadora de evaluación, '
+            'guardados <strong>solo en este navegador</strong>: no se envían a ningún servidor ni se sincronizan. Las propuestas no son calificaciones oficiales. '
+            'No es un cuaderno de evaluación ni sustituye a EducamosCLM.</p>\n'
+            '<p class="calc-link"><a href="../calculadora/">🧮 Ir a la calculadora</a> · crea un caso y pulsa «Guardar en Mis evaluaciones».</p>\n</header>\n'
+            '<main id="contenido" tabindex="-1">\n'
+            '<div class="note"><p><strong>Privacidad.</strong> No escribas nombres ni datos que identifiquen al alumnado: el motor no los necesita. '
+            'Los datos se guardan sin cifrar en este navegador; en un equipo compartido, bórralos al terminar.</p></div>\n'
+            '<p class="guardado" id="guardado" role="status" aria-live="polite">Los cambios se guardan al confirmarlos.</p>\n'
+            '<div class="warn" id="aviso-almacen" hidden></div>\n<div id="contenido-dinamico"></div>\n</main>\n'
+            f'<footer>{esc(PLATFORM["name"])} · F2, Mis evaluaciones (piloto). Criterios: <code>{esc(datos["meta"]["catalogoRuta"])}</code>, '
+            f'versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
+            + FX_OFICIALES +
+            '<script type="application/json" id="f2-eval">' + js(datos).replace('<', '\\u003c') + '</script>\n'
+            f'<script>{motor}</script>\n<script>{caso}</script>\n<script>{almacen}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
@@ -778,6 +829,10 @@ def construir(sids, opts):
                 os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
                 with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
                 print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · descargas/{xlsx_nombre}: {len(xlsx)//1024} KB')
+                # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
+                ev = build_evaluaciones(subj, sdir)
+                wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
+                print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''

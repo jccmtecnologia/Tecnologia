@@ -35,14 +35,16 @@ usados = [p for p in prohibidos if p in codigo]
 ok(not usados, 'estático: el motor no usa DOM, almacenamiento, red, reloj, azar ni carga de módulos' + (f' (usa: {usados})' if usados else ''))
 build = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
 fn_calc = re.search(r'\ndef build_calculadora\(.*?(?=\n(?:def |# -))', build, re.S)
+fn_eval = re.search(r'\ndef build_evaluaciones\(.*?(?=\n(?:def |# -))', build, re.S)   # PR-M4a: Mis evaluaciones también calcula con el motor
 fuera_calc = build.replace(fn_calc.group(0), '') if fn_calc else build
-ok(bool(fn_calc) and "'evaluacion.js'" in fn_calc.group(0) and 'evaluacion.js' not in fuera_calc and 'F2_MOTOR' not in fuera_calc,
-   'estático: build.py solo incluye el motor en la página de la calculadora (build_calculadora, PR-M2)')
+fuera_calc = fuera_calc.replace(fn_eval.group(0), '') if fn_eval else fuera_calc
+ok(bool(fn_calc) and bool(fn_eval) and "'evaluacion.js'" in fn_calc.group(0) and "'evaluacion.js'" in fn_eval.group(0) and 'evaluacion.js' not in fuera_calc and 'F2_MOTOR' not in fuera_calc,
+   'estático: build.py solo incluye el motor en la calculadora y en Mis evaluaciones (build_calculadora y build_evaluaciones, PR-M2 y PR-M4a)')
 DIST = os.path.join(D, 'dist')
 if os.path.isdir(DIST):
     con = sorted(os.path.relpath(os.path.join(dd, f), D).replace(os.sep, '/') for raiz in (DIST, os.path.join(D, 'out'))
                  for dd, _, fs in os.walk(raiz) for f in fs if f.endswith('.html') and 'G.F2_MOTOR=' in open(os.path.join(dd, f), encoding='utf-8', errors='ignore').read())
-    ok(con == ['dist/tei2/profesorado/calculadora/index.html'], f'build: el motor solo está en la página de la calculadora {con[:4]}')
+    ok(con == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html'], f'build: el motor solo está en la calculadora y en Mis evaluaciones {con[:4]}')
 else:
     print('· build: no hay dist/ (se genera con build.py); se omite la comprobación de páginas')
 
