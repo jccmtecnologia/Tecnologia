@@ -51,7 +51,6 @@ Un identificador no se reutiliza con otro significado. Una modificación normati
 
 Una versión publicada no se edita: cualquier corrección crea otra versión. El cotejo documental asistido no equivale a aprobación docente.
 
-
 ## Fuentes normativas por catálogo
 
 - DESD, PROR y TECD: Decreto 82/2022, corrección de errores y Decreto 31/2024. La corrección de errores del Decreto 82/2022 se ha revisado para cada catálogo y se registra sin impacto en los elementos curriculares incorporados.
