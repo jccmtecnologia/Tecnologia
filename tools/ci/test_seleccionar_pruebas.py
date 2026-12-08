@@ -9,7 +9,7 @@ from pathlib import Path
 
 from seleccionar_pruebas import (
     DEFAULT_MAP, build_plan, changed_paths, check_suite_coverage, compare_plan,
-    load_map, match_rule, parse_actual_log,
+    classify_scope, load_map, match_rule, parse_actual_log,
 )
 
 DATA = load_map(DEFAULT_MAP)
@@ -49,8 +49,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A21": "src/tei2/consulta.json",
             "A22": "src/tei1/asignatura.json",
             "A23": "src/tei1/corriente-continua/theory.js",
+            "A24": "tools/plantilla_xlsx.py",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 24)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 25)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -384,6 +385,28 @@ FALLAN: test_pau_v2_validator
         self.assertEqual(optional["actual"], "OMITIDA")
         self.assertEqual(optional["comparison"], "OMITIDA_CONDICIONAL")
 
+
+
+class MotorEvaluacionF2Tests(unittest.TestCase):
+    """PR-M3: el motor de evaluación de F2 (motor, calculadora y plantilla .xlsx) tiene su regla A24, antes de A16."""
+    def test_rutas_del_motor_van_a_a24_con_sus_cuatro_pruebas(self):
+        esperadas = {"test_motor_evaluacion", "test_calculadora", "test_plantilla", "test_profesorado"}
+        for ruta in ("src/f2/motor/evaluacion.js", "src/f2/calculadora.js", "src/f2/calculadora.css", "tools/plantilla_xlsx.py"):
+            with self.subTest(ruta=ruta):
+                rule, tests, unknown = match_rule(ruta, DATA)
+                self.assertEqual(rule["id"], "A24")
+                self.assertFalse(unknown)
+                self.assertEqual(set(tests), esperadas)
+    def test_profesorado_sigue_en_a16(self):
+        rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
+        self.assertEqual(rule["id"], "A16")
+        self.assertEqual(set(tests), {"test_profesorado"})
+    def test_plantilla_es_ambito_f2(self):
+        self.assertEqual(classify_scope("tools/plantilla_xlsx.py"), "F2")
+    def test_otra_herramienta_nueva_sigue_siendo_indeterminada(self):
+        rule, tests, unknown = match_rule("tools/plantilla_otra.py", DATA)
+        self.assertEqual(rule["id"], "A20")
+        self.assertTrue(unknown)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -15,6 +15,7 @@
 | Persistencia del módulo F2 | Exportar/importar archivo **y**, además, guardar en el navegador del docente todo el contenido del módulo: configuraciones, escenarios y etiquetas (§6.1). Sustituye a la decisión inicial del mismo día («solo exportar/importar»). La calculadora web (PR-M2) y la página del profesorado (F2.3) siguen sin almacenamiento. |
 | Perfil de competencias clave (descriptores operativos) | Fase posterior, separada del motor (§9). |
 | Calculadora web (PR-M2) | Página propia, `tei2/profesorado/calculadora/`, enlazada desde la página del profesorado; pesos iniciales iguales y editables, con aviso visible. |
+| Plantilla de hoja de cálculo (PR-M3, 8-12-2026) | `.xlsx` con hojas Configuración, Grupo y Alumno; solo TI II; generada en el build sin dependencias y probada en la CI con LibreOffice Calc. |
 
 Las decisiones marcadas como «abierta» en §10 siguen pendientes.
 
@@ -127,7 +128,7 @@ Para cada cálculo, el motor devuelve:
 | Motor puro | `src/f2/motor/evaluacion.js` | Funciones puras, sin DOM, red ni almacenamiento; mismo patrón que `PAU_CONV.makeExam` (entradas explícitas, salidas deterministas). |
 | Pruebas del motor | `tools/test_motor_evaluacion.py` (o equivalente) | Registrar en `tools/test_all.sh`, en `tools/ci/mapa_pruebas.json` y en `INVENTARIO_PRUEBAS.md` (CI_POLICY §7.5). |
 | Calculadora web | `src/f2/calculadora.js` y `.css`; `build_calculadora()` en `build.py` → `dist/<asignatura>/profesorado/calculadora/` | Página propia (PR-M2): sin persistencia, sin red, CSP por huellas; embebe el motor y las competencias y criterios del catálogo. Interpretación por defecto: `redondeo`. |
-| Plantilla de hoja de cálculo | Generada por materia desde el catálogo | Fórmulas directa e inversa; el docente guarda su archivo. |
+| Plantilla de hoja de cálculo | `tools/plantilla_xlsx.py` (biblioteca estándar), llamada desde `build_calculadora()` → `dist/descargas/<SID>_plantilla_evaluacion_criterios.xlsx`, enlazada desde la calculadora | Mismas reglas que el motor (§4.2-§4.7, precisión 0,01) con funciones estándar (sin LET, LAMBDA ni macros); determinista; recalcula al abrir. El docente guarda sus datos en su archivo. |
 | Módulo F2 | Configuración `educapp.metodo.v1`, escenarios y etiquetas | Exportar/importar JSON (y CSV si se valida un caso) y persistencia local propia (§6.1). |
 | EducamosCLM | Exportación CSV | Solo tras verificar el formato real de importación del cuaderno. |
 
@@ -165,7 +166,7 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 1. **PR-M0** · esta especificación y la reconciliación de `ROADMAP_Y_DECISIONES.md` y `ESPECIFICACION_TECNICA.md`. Solo `docs/`.
 2. **PR-M1** · motor puro y sus pruebas (ejemplos de §4.8, casos límite de §3.2 y §4.3, redondeos de §4.7): `src/f2/motor/evaluacion.js` (`F2_MOTOR.calcular`) y `tools/test_motor_evaluacion.py`.
 3. **PR-M2** · calculadora web piloto con el catálogo de TI II: `tei2/profesorado/calculadora/` y `tools/test_calculadora.py`.
-4. **PR-M3** · plantilla de hoja de cálculo por materia.
+4. **PR-M3** · plantilla de hoja de cálculo (.xlsx, piloto TI II): `tools/plantilla_xlsx.py` y `tools/test_plantilla.py` (LibreOffice recalcula escenarios y se comparan con el motor web).
 5. **PR-M4** · módulo F2: configuraciones, escenarios y etiquetas con exportar/importar y persistencia local propia (§6.1).
 6. **PR-M5** · exportación para EducamosCLM (tras verificar el formato).
 
@@ -187,7 +188,7 @@ Ampliar a otras materias consiste en usar su catálogo: el motor no cambia. Los 
 2. Escalas por niveles (p. ej., rúbrica 1-4): equivalencia numérica configurable; las horquillas continuas de §4.4 serían una condición necesaria, no suficiente, y haría falta una comprobación discreta.
 3. ~~Ubicación de la calculadora web~~: resuelta (página propia, §1).
 4. Uso de catálogos en `borrador` en las herramientas.
-5. Si la plantilla de hoja de cálculo se genera en el build o como herramienta aparte (`tools/`).
+5. ~~Generación de la plantilla~~: resuelta (en el build, §1).
 
 ## Referencias
 - [`docs/EDUCAPP-ROADMAP.md`](../EDUCAPP-ROADMAP.md) — capacidad aprobada.

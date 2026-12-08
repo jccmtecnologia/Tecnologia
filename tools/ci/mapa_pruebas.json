@@ -25,6 +25,7 @@
     "test_profesorado",
     "test_motor_evaluacion",
     "test_calculadora",
+    "test_plantilla",
     "test_backup",
     "test_pau_store",
     "test_pau_v2",
@@ -185,6 +186,13 @@
       "id": "test_calculadora",
       "path": "tools/test_calculadora.py",
       "scope": "F2 · calculadora del motor de evaluación",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_plantilla",
+      "path": "tools/test_plantilla.py",
+      "scope": "F2 · plantilla .xlsx del motor de evaluación",
       "required": true,
       "dependencies": []
     },
@@ -510,6 +518,23 @@
         "test_fuentes",
         "test_profesorado",
         "test_fuentes_enlaces"
+      ]
+    },
+    {
+      "id": "A24",
+      "description": "Motor de evaluación bidireccional de F2: motor, calculadora y plantilla .xlsx (PR-M1, PR-M2, PR-M3); va antes de A16 para que src/f2/motor/ y src/f2/calculadora.* no caigan en la regla general de src/f2/",
+      "patterns": [
+        "src/f2/motor/",
+        "src/f2/calculadora."
+      ],
+      "exact": [
+        "tools/plantilla_xlsx.py"
+      ],
+      "tests": [
+        "test_motor_evaluacion",
+        "test_calculadora",
+        "test_plantilla",
+        "test_profesorado"
       ]
     },
     {
