@@ -169,12 +169,14 @@ try:
     t0 = build_copia(lambda t: shutil.rmtree(os.path.join(t, 'src', 'tei2', 'f2'))); tmp.append(t0)
     a, b = huellas(t0), huellas(D)
     PREV = {'dist/tei2/index.html', 'dist/sw.js', 'dist/LEEME.txt', 'dist/tei2/profesorado/index.html',
-            'dist/tei2/profesorado/calculadora/index.html', 'out/Plataforma_Laboratorios_PWA.zip'}
+            'dist/tei2/profesorado/calculadora/index.html', 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
+            'out/Plataforma_Laboratorios_PWA.zip'}
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
     ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
     ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
-       and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b,
-       'no regresión: sin src/tei2/f2 no se generan ni la página del profesorado ni la calculadora')
+       and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b
+       and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' not in a and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' in b,
+       'no regresión: sin src/tei2/f2 no se generan la página del profesorado, la calculadora ni su plantilla')
     p0, p1 = rd(os.path.join(t0, 'dist', 'tei2', 'index.html')), rd(os.path.join(DIST, 'tei2', 'index.html'))
     link = re.search(r'<p><a href="profesorado/">.*?</p>', p1)
     ok(bool(link) and p1.replace(link.group(0), '') == p0, 'no regresión: el portal de TEI II solo cambia en el enlace a la página del profesorado')

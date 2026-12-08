@@ -25,6 +25,7 @@
     "test_profesorado",
     "test_motor_evaluacion",
     "test_calculadora",
+    "test_plantilla",
     "test_backup",
     "test_pau_store",
     "test_pau_v2",
@@ -185,6 +186,13 @@
       "id": "test_calculadora",
       "path": "tools/test_calculadora.py",
       "scope": "F2 · calculadora del motor de evaluación",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_plantilla",
+      "path": "tools/test_plantilla.py",
+      "scope": "F2 · plantilla .xlsx del motor de evaluación",
       "required": true,
       "dependencies": []
     },
