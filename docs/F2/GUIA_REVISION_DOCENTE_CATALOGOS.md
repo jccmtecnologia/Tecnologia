@@ -2,7 +2,7 @@
 
 **Estado:** instrumento de revisión; no constituye aprobación curricular ni autoriza a cambiar estados de catálogo.  
 **Base técnica actualizada:** `main` en `600ad161473aea2bfdbe7e2a0bd6b6694122d195` (2026-12-06), tras la fusión de PR #19.  
-**Ámbito:** revisión docente de los seis catálogos curriculares actualmente incorporados a F2.1.
+**Ámbito:** revisión docente de los siete catálogos curriculares actualmente incorporados a F2.1.
 
 ## 1. Finalidad y límites
 
