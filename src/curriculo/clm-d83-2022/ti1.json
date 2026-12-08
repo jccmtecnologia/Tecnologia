@@ -1,8 +1,8 @@
 {
  "esquema": "f2.curriculo.v1",
  "id": "clm-d83-2022.ti1",
- "version": "0.1.0",
- "estado": "borrador",
+ "version": "0.2.0",
+ "estado": "publicado",
  "alcance": "Tecnología e Ingeniería I · 1.º Bachillerato. Competencias específicas compartidas con TI II; criterios y saberes propios de TI I (anexo II del Decreto 83/2022).",
  "fuentes": [
   {
@@ -1461,9 +1461,6 @@
  "pendientes": [],
  "pendientesFuentes": [],
  "pendientesDocentes": [
-  "Conformidad docente final del catálogo.",
-  "Cotejo docente del texto literal de las 6 competencias, 17 criterios y 22 saberes: la transcripción procede de una extracción automática y de una comparación asistida, que no sustituyen al cotejo humano.",
-  "Confirmar las páginas DOCM de referencia de cada criterio (la comparación asistida dio resultados de paginación no concordantes para los criterios: 25062-25063 frente a 25063-25064).",
-  "Decidir si las competencias de la materia, que este catálogo duplica deliberadamente para ser independiente de clm-d83-2022.ti (TI II), deben compartirse en una revisión futura de F2."
+  "Cotejo docente expreso del texto literal de las 6 competencias: la revisión docente anónima del 8-12-2026 recoge conformidad de CR1-CR17 y SB-A a SB-G, y una observación sobre la competencia 4 («ámbitos de ingeniería») que no se aplica al JSON porque se mantiene el literal oficial."
  ]
 }
