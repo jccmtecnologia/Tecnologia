@@ -1,7 +1,7 @@
 /* F2.3 · Página de consulta para el profesorado (Tecnología e Ingeniería II).
    Datos: el bloque <script type="application/json" id="f2-datos"> que genera build.py a partir de
      src/curriculo/<norma>/<materia>.json (catálogo) y src/<asignatura>/f2/correspondencias.json,
-   sin transformarlos, más el nombre y el icono de cada laboratorio (de su lab.json) para mostrarlos.
+   conservados literalmente en los datos embebidos; la interfaz aplica solo la normalización editorial documentada de «ámbitos de ingeniería».
    Reglas: la lógica funcional no guarda datos ni usa cookies o red; los filtros solo viven en memoria. La capa visual común conserva únicamente plat.style y plat.palette;
    todo el texto de los datos se pinta con textContent; no calcula notas, pesos ni logros. */
 (function(){
@@ -23,6 +23,14 @@ const labOf=a=>String(a).replace(/^(lab|scorm):/,'');
 const corrByCrit=c=>CS.filter(x=>x.elemento===c.id);
 const corrByLab=l=>CS.filter(x=>labOf(x.actividad)===l);
 const LABIDS=Object.keys(LABS);
+const SEM_INGENIERIA='En este contexto, «ámbitos de la ingeniería» y «ámbitos de ingeniería» son expresiones semánticamente equivalentes. La diferencia no implica un cambio curricular ni competencial. EducApp unifica la redacción visible como «ámbitos de la ingeniería».';
+function textoCanonico(texto){return String(texto||'').replace(/\bámbitos de ingeniería\b/gi,'ámbitos de la ingeniería')}
+function competenciaTexto(e){
+ const p=h('p',{text:textoCanonico(e.texto)});
+ if(/\bámbitos de (?:la )?ingeniería\b/i.test(String(e.texto||'')))
+  p.append(' ',h('abbr',{class:'sem-info',tabindex:'0',title:SEM_INGENIERIA,'aria-label':SEM_INGENIERIA,'data-tooltip':SEM_INGENIERIA,'data-sem-equivalencia':'ingenieria'},'ⓘ'));
+ return p;
+}
 
 /* ---------- textos de interfaz (definiciones del modelo F2; no son datos curriculares) ---------- */
 const EVID={
@@ -64,7 +72,7 @@ function critPasa(c){
  if(F.criterio&&c.id!==F.criterio)return false;
  const cs=corrByCrit(c);
  if(filtrosLab()||F.estado)return cs.some(corrPasa);
- if(F.q)return norm(c.codigo+' '+c.texto).includes(norm(F.q))||cs.some(corrPasa);
+ if(F.q)return norm(c.codigo+' '+textoCanonico(c.texto)).includes(norm(F.q))||cs.some(corrPasa);
  return true}
 const visibles=()=>CS.filter(corrPasa);
 
@@ -122,12 +130,12 @@ function vResumen(p){
   h('dl',{class:'def'},...Object.entries(EVID).flatMap(([k,v])=>[h('dt',null,h('code',{text:k})),h('dd',{text:v})])),
   h('div',{class:'note'},h('strong',{text:'Qué no es esta página'}),h('p',{text:'No es un cuaderno de evaluación, un libro de calificaciones ni una herramienta de programación, y no sustituye a EducamosCLM. No contiene datos de alumnos, notas, pesos ni cálculos de calificación, y no guarda nada en este dispositivo.'})))}
 function vCurriculo(p){
- p.append(h('h2',{text:'Currículo'}),h('p',{class:'muted',text:`Textos del catálogo ${CAT.id} (versión ${CAT.version}), sin resumir ni alterar. En esta vista el filtro de bloque se aplica a los bloques de saberes.`}));
+ p.append(h('h2',{text:'Currículo'}),h('p',{class:'muted',text:`Textos completos del catálogo ${CAT.id} (versión ${CAT.version}). La interfaz aplica la normalización editorial documentada sin modificar el JSON de origen. En esta vista el filtro de bloque se aplica a los bloques de saberes.`}));
  const q=norm(F.q);
  for(const ce of COMP){
-  const crs=CRIT.filter(c=>c.padre===ce.id&&(!F.criterio||c.id===F.criterio)&&(!q||norm(c.codigo+' '+c.texto).includes(q)||norm(ce.texto).includes(q)));
+  const crs=CRIT.filter(c=>c.padre===ce.id&&(!F.criterio||c.id===F.criterio)&&(!q||norm(c.codigo+' '+c.texto).includes(q)||norm(textoCanonico(ce.texto)).includes(q)));
   if((F.criterio||q)&&!crs.length)continue;
-  p.append(h('section',{class:'card','data-el':ce.id},h('h3',null,`Competencia específica ${ce.codigo} `,h('span',{class:'id',text:`(${ce.id})`})),h('p',{text:ce.texto}),refLine(ce),
+  p.append(h('section',{class:'card','data-el':ce.id},h('h3',null,`Competencia específica ${ce.codigo} `,h('span',{class:'id',text:`(${ce.id})`})),competenciaTexto(ce),refLine(ce),
    h('h4',{text:'Criterios de evaluación'}),
    ...crs.map(c=>h('div',{class:'corr','data-el':c.id},h('p',null,h('strong',{text:c.codigo+' '}),c.texto),h('p',{class:'id',text:c.id}),refLine(c)))));
  }
@@ -209,7 +217,7 @@ function csvCorrespondencias(todas,gen){
  return toCSV(head,rows)}
 function csvCurriculo(gen){
  const head=['generado','catalogo_id','catalogo_version','catalogo_estado','datos_huella','elemento_id','tipo','codigo','padre_id','curso_id','texto','fuente','paginas','verificacion_estado','verificacion_fecha','verificacion_persona'];
- const row=(e,tipo,padre,curso)=>{const r=e.ref||{},v=e.verificacion||{};return [gen,CAT.id,CAT.version,CAT.estado,META.huella,e.id,tipo,e.codigo,padre||'',curso||'',e.texto,r.fuente||'',pages(r),v.estado||'',v.fecha||'',v.persona||'']};
+ const row=(e,tipo,padre,curso)=>{const r=e.ref||{},v=e.verificacion||{};return [gen,CAT.id,CAT.version,CAT.estado,META.huella,e.id,tipo,e.codigo,padre||'',curso||'',textoCanonico(e.texto),r.fuente||'',pages(r),v.estado||'',v.fecha||'',v.persona||'']};
  const rows=[];
  for(const e of EL){rows.push(row(e,e.tipo,e.padre,e.curso));if(e.tipo==='bloque')for(const s of e.saberes||[])rows.push(row(s,'saber',e.id,e.curso))}
  return toCSV(head,rows)}
@@ -252,5 +260,5 @@ $('imprimir').addEventListener('click',()=>window.print());
 addEventListener('beforeprint',()=>{$('impreso').textContent=`Impreso el ${isoLocal(new Date()).slice(0,16).replace('T',' ')} · Catálogo ${CAT.id} v${CAT.version} («${CAT.estado}») · Correspondencias v${CORR.version} («${CORR.estado}») · Huella ${META.huella}. Correspondencias propuestas: no son evidencia real ni logro.`});
 activar('resumen');
 /* interfaz de pruebas (solo lectura): funciones puras del CSV y datos tal como se cargaron */
-window.F2PROF=Object.freeze({csvCell,toCSV,csvCorrespondencias,csvCurriculo,csvScorm,filtros:F,datos:D});
+window.F2PROF=Object.freeze({csvCell,toCSV,csvCorrespondencias,csvCurriculo,csvScorm,textoCanonico,filtros:F,datos:D});
 })();
