@@ -269,7 +269,24 @@ try:
         ids = set(pg.evaluate("[...document.querySelectorAll('#v-curriculo [data-el]')].map(e=>e.dataset.el)"))
         ok(ids == {e['id'] for e in EL} | {s['id'] for s in SAB}, f'currículo: aparecen los {len(EL)} elementos y {len(SAB)} saberes con su id estable ({len(ids)})')
         cu = txt('#v-curriculo')
-        ok(all(e['texto'] in cu for e in EL) and all(s['texto'] in cu for s in SAB), 'currículo: textos oficiales completos, sin resumir ni alterar')
+        canon = lambda t: re.sub(r'\bámbitos de ingeniería\b', 'ámbitos de la ingeniería', t, flags=re.I)
+        ok(all(canon(e['texto']) in cu for e in EL) and all(canon(s['texto']) in cu for s in SAB),
+           'currículo: textos completos; solo se aplica la normalización editorial documentada')
+        ce4 = next(e for e in COMP if e['codigo'] == '4')
+        ok('ámbitos de ingeniería' in ce4['texto'] and 'ámbitos de la ingeniería' not in ce4['texto'],
+           'currículo: el JSON de origen conserva literalmente la redacción normativa original de CE4')
+        tips = pg.locator('#v-curriculo [data-sem-equivalencia="ingenieria"]')
+        ok(tips.count() == 2, f'currículo: nota semántica junto a las dos competencias que usan la expresión ({tips.count()})')
+        tip = tips.first
+        ok(tip.get_attribute('tabindex') == '0' and tip.get_attribute('title') == tip.get_attribute('aria-label') and
+           'semánticamente equivalentes' in tip.get_attribute('aria-label') and
+           'ámbitos de la ingeniería' in cu and 'ámbitos de ingeniería' not in cu,
+           'currículo: redacción canónica visible y aclaración accesible por título y foco')
+        tip.hover()
+        visible = pg.evaluate('(e)=>getComputedStyle(e,"::after").visibility', tip.element_handle()) == 'visible'
+        tip.focus()
+        visible = visible and pg.evaluate('(e)=>getComputedStyle(e,"::after").visibility', tip.element_handle()) == 'visible'
+        ok(visible, 'currículo: tooltip visible al pasar el cursor y al recibir foco (teclado/táctil)')
         orden = pg.evaluate("[...document.querySelectorAll('#v-curriculo li[data-el]')].map(e=>e.dataset.el)")
         ok(orden == [s['id'] for s in SAB], 'currículo: saberes en su orden original')
         ok(all(f'pp. {c["ref"]["paginas"][0]}-{c["ref"]["paginas"][1]}' in cu for c in CRIT), 'currículo: referencia normativa con páginas')
@@ -343,6 +360,9 @@ try:
         pg.click('#f-limpiar')
         _, raw = bajar('curriculo'); cb = leer(raw)
         ok(len(cb) - 1 == len(EL) + len(SAB) and {r[5] for r in cb[1:]} == {e['id'] for e in EL} | {s['id'] for s in SAB}, f'CSV: currículo con {len(cb) - 1} filas e ids estables')
+        texto_csv = {r[5]: r[10] for r in cb[1:]}
+        ok(texto_csv[ce4['id']] == canon(ce4['texto']) and ce4['texto'] not in texto_csv[ce4['id']],
+           'CSV: exportación de la interfaz utiliza la redacción canónica sin modificar el JSON de origen')
         _, raw = bajar('scorm'); sb = [dict(zip(leer(raw)[0], r)) for r in leer(raw)[1:]]
         ok(len(sb) == len(SC) and all(r['comprobada_educamosclm'] == 'no comprobada' and r['notas_por_criterio'] == 'no' for r in sb)
            and [r['criterios_recomendados'] for r in sb] == [' | '.join(x['recomendada']) for x in SC]
