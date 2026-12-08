@@ -33,4 +33,26 @@ const divisor=(V,R1,R2)=>V*R2/(R1+R2);
 function motor({V,I,Ri,Pm,n}){
  const Pabs=V*I,Pcu=Ri*I*I,Pu=Pabs-Pcu-Pm,eta=Pu/Pabs,E=V-Ri*I,w=2*Math.PI*n/60;
  return {Pabs,Pcu,Pu,eta,E,w,M:Pu/w}}
-return {par,ser,ohm,pot,energiaWh,joule,TOPO,red,RHO,resist,divisor,motor}})();
+/* Ruido determinista en [−1, 1] según el número de medida k, para que los ensayos sean repetibles */
+const ruido=(k,s)=>Math.sin(k*12.9898+s*78.233);
+/* Medida simulada en una resistencia R con la tensión aplicada V: error del 1 % en la tensión y del 2 % en la intensidad */
+function medida({k,V,R}){return {V:V*(1+.01*ruido(k,1)),I:V/R*(1+.02*ruido(k,2))}}
+/* Resumen de una tabla [{V,I}]: R media = media(V/I), error respecto a R y resistencia del ajuste por el origen (pendiente G = ΣV·I / ΣV²) */
+function resumen(rows,R){
+ const Rm=rows.reduce((a,x)=>a+x.V/x.I,0)/rows.length,G=rows.reduce((a,x)=>a+x.V*x.I,0)/rows.reduce((a,x)=>a+x.V*x.V,0);
+ return {Rm,err:(Rm-R)/R*100,Rf:1/G}}
+/* Instrumentos ideales en un circuito de fuente V con R₁ y R₂ en serie. Amperímetro (R = 0) en serie o en paralelo con R₁; voltímetro (R = ∞) en paralelo o en serie con R₂ */
+function medidores({V,R1,R2,amp,volt}){
+ const ok=amp==='serie'&&volt==='paralelo';
+ if(volt==='serie')return {ok,A:0,Vm:V,I:0,nota:'sin corriente'};
+ if(amp==='paralelo')return {ok,A:V/R2,Vm:V,I:V/R2,nota:'R₁ cortocircuitada'};
+ const I=V/(R1+R2);return {ok,A:I,Vm:I*R2,I,nota:'correcto'}}
+/* Serie normalizada E12 (valor de la resistencia comercial igual o inmediatamente superior) */
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2,10];
+function e12(R){const d=Math.pow(10,Math.floor(Math.log10(R))),m=R/d;for(const x of E12)if(x>=m*(1-1e-9))return x*d;return 10*d}
+/* Resistencia limitadora de N LED en serie: R = (Vs − N·Vf) / If · potencia de la resistencia comercial */
+function led({Vs,Vf,If,N}){
+ const Vr=Vs-N*Vf;if(Vr<=0)return {ok:false,Vr};
+ const R=Vr/(If/1000),Rc=e12(R),I=Vr/Rc,Pr=Vr*I;
+ return {ok:true,Vr,R,Rc,I,Pr,Pt:Vs*I,watt:Pr<=.25?'1/4 W':Pr<=.5?'1/2 W':'1 W'}}
+return {par,ser,ohm,pot,energiaWh,joule,TOPO,red,RHO,resist,divisor,motor,ruido,medida,resumen,medidores,e12,led}})();

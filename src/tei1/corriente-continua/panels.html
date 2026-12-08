@@ -50,6 +50,55 @@
 <div class="card"><h3>Reparto en cada resistencia</h3><div id="asTab"></div><p id="asTxt"></p></div>
 </section>
 
+<section class="panel" id="esquemas">
+<h2>Simulación 3 · Esquemas, instrumentos, ensayo y proyecto</h2>
+<p>Esta simulación trabaja la <b>interpretación y la representación esquemática</b>, el <b>montaje y la experimentación simulada</b> y la <b>aplicación a un proyecto</b>: reconocer símbolos, colocar bien el amperímetro y el voltímetro, medir y sacar conclusiones, y dimensionar la resistencia de un LED.</p>
+<h3>A · Símbolos normalizados</h3>
+<div class="lab">
+<div class="card"><label for="smSel">¿Qué componente representa este símbolo?</label><select id="smSel"></select>
+<div class="playbar"><button class="btn" type="button" id="smChk">✔ Comprobar</button><button class="btn" type="button" id="smNew">🎲 Otro símbolo</button></div>
+<p id="smRes"></p><p class="muted">Aciertos: <b id="smPts">0 de 0</b></p></div>
+<div class="card"><h3>Símbolo</h3><div class="svgstage" id="smFig"></div></div>
+</div>
+<h3>B · Colocar el amperímetro y el voltímetro</h3>
+<div class="lab">
+<div class="card">
+<label for="meV">Tensión de la fuente: <b id="meVV">12</b> V</label><input id="meV" type="range" min="1" max="24" step="0.5" value="12">
+<div class="vrow"><div><label for="meR1">R₁: <b id="meR1V">100</b> Ω</label><input id="meR1" type="range" min="10" max="1000" step="10" value="100"></div>
+<div><label for="meR2">R₂: <b id="meR2V">200</b> Ω</label><input id="meR2" type="range" min="10" max="1000" step="10" value="200"></div></div>
+<div class="vrow"><div><label for="meA">Amperímetro</label><select id="meA"><option value="serie">En serie con R₁</option><option value="paralelo">En paralelo con R₁</option></select></div>
+<div><label for="meVm">Voltímetro</label><select id="meVm"><option value="paralelo">En paralelo con R₂</option><option value="serie">En serie con R₂</option></select></div></div>
+</div>
+<div class="card"><h3>Esquema</h3><div class="svgstage" id="meFig"></div><p id="meTxt"></p></div>
+</div>
+<div class="kgrid" id="meKp"></div>
+<h3>C · Ensayo simulado con toma de datos</h3>
+<p>Mide una resistencia aplicando distintas tensiones. Cada medida lleva un pequeño error de los instrumentos. Toma al menos tres medidas con tensiones diferentes y observa que los puntos se alinean con la recta. Si cambias la resistencia, se borra la tabla.</p>
+<div class="lab">
+<div class="card">
+<label for="exR">Resistencia ensayada: <b id="exRV">220</b> Ω</label><input id="exR" type="range" min="10" max="1000" step="10" value="220">
+<label for="exV">Tensión aplicada: <b id="exVV">6</b> V</label><input id="exV" type="range" min="1" max="24" step="1" value="6">
+<p id="exTeo"></p>
+<div class="playbar"><button class="btn" type="button" id="exMide">📏 Medir</button><button class="btn" type="button" id="exBorra">🗑 Borrar tabla</button></div>
+<div id="exTab"></div>
+</div>
+<div class="card"><h3>Gráfica V-I</h3><div class="svgstage" id="exFig"></div><p id="exTxt"></p></div>
+</div>
+<div class="kgrid" id="exKp"></div>
+<h3>D · Proyecto: iluminación con LED</h3>
+<p>Una maqueta se ilumina con LED conectados en serie a una fuente. Calcula la resistencia que limita la corriente y elige la resistencia comercial de la serie E12.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="ldVs">Tensión de la fuente: <b id="ldVsV">9</b> V</label><input id="ldVs" type="range" min="3" max="24" step="1" value="9"></div>
+<div><label for="ldN">LED en serie: <b id="ldNV">1</b></label><input id="ldN" type="range" min="1" max="4" step="1" value="1"></div></div>
+<div class="vrow"><div><label for="ldVf">Tensión de cada LED: <b id="ldVfV">2</b> V</label><input id="ldVf" type="range" min="1.8" max="3.4" step="0.1" value="2"></div>
+<div><label for="ldI">Intensidad del LED: <b id="ldIV">20</b> mA</label><input id="ldI" type="range" min="5" max="20" step="1" value="20"></div></div>
+</div>
+<div class="card"><h3>Propuesta</h3><p id="ldTxt"></p></div>
+</div>
+<div class="kgrid" id="ldKp"></div>
+</section>
+
 <section class="panel" id="calculos">
 <h2>Calculadora</h2>
 <p>Cálculos rápidos con su desarrollo: ley de Ohm, resistencia de un conductor, energía y coste, divisor de tensión, asociación libre de resistencias y balance de un motor de corriente continua. Se admiten decimales con coma o con punto.</p>
