@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas específicas de los catálogos curriculares de F2.1 en estado borrador (los cinco iniciales y TI I)."""
+"""Pruebas específicas de los catálogos curriculares de F2.1 (cinco en borrador y TI I publicado)."""
 import copy
 import json
 import os
@@ -41,7 +41,8 @@ def run():
                   for kind in ("competencia", "criterio", "bloque", "resultado-aprendizaje")}
         actual["saberes"] = sum(len(item.get("saberes", [])) for item in data["elementos"] if item.get("tipo") == "bloque")
         expect(actual == expected, f"{name}: recuentos {actual}; esperados {expected}")
-        expect(data["estado"] == "borrador", f"{name}: los catálogos de esta fase se mantienen en borrador hasta la conformidad docente")
+        esperado = "publicado" if name == "TIN1" else "borrador"
+        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026; el resto sigue en borrador hasta la conformidad docente)")
         expect(all(item.get("verificacion", {}).get("estado") == "cotejado" for item in data["elementos"]),
                f"{name}: hay elementos sin cotejo documental")
     expect(loaded["TECD"].get("alcance", {}).get("cursosDeOferta") == ["1º ESO", "3º ESO"],
@@ -59,13 +60,15 @@ def run():
            all(item.get("tipo") != "bloque" for item in loaded["DASP"]["elementos"]),
            "DASP: seis RA y sus criterios, sin inventar bloques de saberes")
 
-    # TI I (TIN1): borrador hasta la conformidad docente, independiente del catálogo publicado de TI II
+    # TI I (TIN1): publicado (v0.2.0, decisión del profesor del 8-12-2026), independiente del catálogo de TI II
     tin1 = loaded["TIN1"]
     tin2 = read("src/curriculo/clm-d83-2022/ti.json")
     expect(tin1["id"] == "clm-d83-2022.ti1" and tin2["id"] == "clm-d83-2022.ti",
            "TIN1: catálogo propio, distinto del de TI II")
-    expect(tin1["pendientesDocentes"] and "Conformidad docente final del catálogo." in tin1["pendientesDocentes"],
-           "TIN1: debe constar la conformidad docente pendiente")
+    expect(tin1["version"] == "0.2.0" and not tin1["pendientes"],
+           "TIN1: versión 0.2.0 sin pendientes de elementos")
+    expect(not any("Conformidad docente final" in t for t in tin1["pendientesDocentes"]),
+           "TIN1: la conformidad docente final ya no figura como pendiente")
     personas = [item["verificacion"]["persona"] for item in tin1["elementos"]] + \
                [s["verificacion"]["persona"] for item in tin1["elementos"] for s in item.get("saberes", [])]
     expect(len(personas) == 6 + 17 + 7 + 22 and all("pendiente de conformidad docente" in p for p in personas),
