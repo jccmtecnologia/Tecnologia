@@ -22,11 +22,7 @@
   },
   {
    "id": "mecanismos",
-   "block": "C",
-   "icon": "⚙️",
-   "title": "Mecanismos de transmisión y transformación del movimiento",
-   "card": "Poleas, engranajes, tornillo sin fin y mecanismos de transformación del movimiento (criterio 4.1).",
-   "status": "próximamente"
+   "block": "C"
   },
   {
    "id": "programacion",

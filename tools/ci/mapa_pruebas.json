@@ -33,6 +33,7 @@
     "test_pau_v2",
     "test_pau_v2_validator",
     "test_tei1_cc",
+    "test_tei1_mec",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -244,6 +245,13 @@
       "id": "test_tei1_cc",
       "path": "tools/test_tei1_cc.py",
       "scope": "TI I · laboratorio de corriente continua",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_mec",
+      "path": "tools/test_tei1_mec.py",
+      "scope": "TI I · laboratorio de mecanismos",
       "required": true,
       "dependencies": []
     },
@@ -613,6 +621,18 @@
       ],
       "tests": [
         "test_tei1_cc",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A25",
+      "description": "Laboratorio de mecanismos de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/mecanismos/"
+      ],
+      "tests": [
+        "test_tei1_mec",
         "test_aislamiento",
         "test_build_seguro"
       ]

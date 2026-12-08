@@ -150,7 +150,19 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 1. Cotejar con el PDF el texto literal de las 6 competencias, los 17 criterios y los 22 saberes.
 2. Confirmar las páginas de referencia de los criterios: la comparación asistida dio dos paginaciones distintas (25062–25063 y 25063–25064); el catálogo registra 25063–25064.
 3. Las competencias específicas son las de la materia y ya figuran en TIN2 (`clm-d83-2022.ti.ce.*`). TIN1 las duplica a propósito para no depender de un catálogo publicado de otro curso; decidir si en una revisión futura deben compartirse.
-4. Observación fuera del alcance de TIN1: en TIN2 (`ti.json`, v0.2.0, publicado), la competencia 4 termina en «ámbitos de ingeniería», mientras que la comparación asistida del DOCM da «ámbitos de la ingeniería». No se modifica TIN2 en este scope; requiere revisión docente y, si procede, una nueva versión de TIN2 en una tarea independiente.
+4. La diferencia literal entre «ámbitos de ingeniería» en el JSON TIN2 y «ámbitos de la ingeniería» en el texto contrastado del DOCM se trata como equivalencia editorial, no como discrepancia curricular. La vista F2.3 muestra la redacción canónica «ámbitos de la ingeniería» y conserva intacto el literal del JSON. Esta decisión no sustituye el cotejo docente de la fuente.
+
+
+### 4.8 Normalización editorial de expresiones equivalentes
+
+EducApp considera semánticamente equivalentes las expresiones «ámbitos de la ingeniería» y «ámbitos de ingeniería». La diferencia gramatical no representa una diferencia curricular ni competencial.
+
+- **Redacción canónica visible en la APP:** «ámbitos de la ingeniería».
+- **Trazabilidad:** los campos `texto` de los catálogos JSON conservan la transcripción literal de la fuente normativa. La normalización se aplica únicamente a la presentación y a las exportaciones generadas desde la interfaz; no reescribe el dato original.
+- **Aclaración contextual:** cuando aparece la expresión en la interfaz F2.3, se ofrece una nota accesible mediante hover y foco (teclado y dispositivos táctiles) que explica la equivalencia.
+- **Alcance actual:** la vista curricular F2.3 de TIN2 aplica esta regla. TIN1 todavía no genera una página F2.3 propia.
+
+Esta decisión editorial no sustituye el cotejo de la fuente ni autoriza a alterar su literal en el registro curricular.
 
 ## 5. Hoja de resultado docente
 

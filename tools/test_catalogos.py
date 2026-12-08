@@ -79,6 +79,19 @@ def run():
     expect({f["id"]: f["estado"] for f in tin1["fuentes"]} == {"d83-2022": "cotejada", "corr-d83-2024": "revisada", "d19-2024": "revisada"},
            "TIN1: fuentes normativas con su estado de revisión")
 
+    # ARQ-01 (vigilancia): las competencias de TI I y TI II están duplicadas a propósito (decisión del 8-12-2026: «duplicar y vigilar»).
+    # Cinco son idénticas; la 4 difiere solo por el artículo «la» (TI I conserva el literal oficial «de la ingeniería»).
+    # Si divergen, la prueba falla: hay que decidir (ver docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md) y no resolverlo en silencio.
+    comp1 = {i["codigo"]: i["texto"] for i in tin1["elementos"] if i["tipo"] == "competencia"}
+    comp2 = {i["codigo"]: i["texto"] for i in tin2["elementos"] if i["tipo"] == "competencia"}
+    expect(sorted(comp1) == sorted(comp2) == [str(n) for n in range(1, 7)],
+           f"ARQ-01: TI I y TI II deben tener las competencias 1-6 ({sorted(comp1)} / {sorted(comp2)})")
+    distintas = sorted(c for c in comp1 if comp1[c] != comp2[c])
+    expect(distintas == ["4"], f"ARQ-01: solo la competencia 4 puede diferir entre TI I y TI II; difieren {distintas} (si ya no difiere ninguna, actualiza esta vigilancia y su documento)")
+    t1, t2 = comp1["4"].split(), comp2["4"].split()
+    expect("la" in t1 and t1[:t1.index("la")] + t1[t1.index("la") + 1:] == t2,
+           "ARQ-01: la competencia 4 de TI I y TI II debe diferir solo por el artículo «la»")
+
     base = loaded["DESD"]
     broken = copy.deepcopy(base)
     broken["elementos"].append(copy.deepcopy(broken["elementos"][0]))
@@ -113,7 +126,7 @@ def run():
     expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
            "N-07: no publicar con fuentes normativas pendientes")
 
-    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos en borrador (incluido TI I) y 7 pruebas negativas OK.")
+    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos en borrador (incluido TI I), vigilancia ARQ-01 y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":
