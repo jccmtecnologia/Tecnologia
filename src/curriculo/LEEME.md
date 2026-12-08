@@ -51,16 +51,6 @@ Un identificador no se reutiliza con otro significado. Una modificación normati
 
 Una versión publicada no se edita: cualquier corrección crea otra versión. El cotejo documental asistido no equivale a aprobación docente.
 
-## Normalización editorial de expresiones equivalentes
-
-EducApp considera semánticamente equivalentes las expresiones «ámbitos de la ingeniería» y «ámbitos de ingeniería». La diferencia gramatical no representa una diferencia curricular ni competencial.
-
-- **Redacción canónica visible en la APP:** «ámbitos de la ingeniería».
-- **Trazabilidad:** los campos `texto` de los catálogos JSON conservan la transcripción literal de la fuente normativa. La normalización se aplica únicamente a la presentación y a las exportaciones generadas desde la interfaz; no reescribe el dato original.
-- **Aclaración contextual:** cuando aparece la expresión en la interfaz, se ofrece una nota accesible mediante hover y foco (teclado y dispositivos táctiles) que explica la equivalencia.
-- **Alcance actual:** la vista curricular F2.3 de TIN2 aplica esta regla. La función de presentación es reutilizable por cualquier catálogo que se incorpore a esa vista; TIN1 todavía no genera una página F2.3 propia.
-
-Esta decisión editorial no sustituye el cotejo de la fuente ni autoriza a alterar su literal en el registro curricular.
 
 ## Fuentes normativas por catálogo
 
