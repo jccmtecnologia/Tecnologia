@@ -95,6 +95,66 @@
 <div class="kgrid" id="mvKp"></div>
 </section>
 
+<section class="panel" id="diseno">
+<h2>Simulación 5 · Soportes, uniones, diseño y proyecto</h2>
+<p>Esta simulación completa el saber C.01 con lo que sigue a calcular un mecanismo: <b>unirlo y soportarlo</b>, <b>elegirlo y dimensionarlo</b>, <b>ensayarlo</b> tomando datos y <b>aplicarlo a un proyecto</b>. Son cuatro apartados independientes.</p>
+<h3>A · Soportes y uniones de elementos mecánicos</h3>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="unF">Fuerza F: <b id="unFV">5</b> kN</label><input id="unF" type="range" min="0.5" max="20" step="0.5" value="5"></div>
+<div><label for="unD">Diámetro del pasador d: <b id="unDV">8</b> mm</label><input id="unD" type="range" min="3" max="30" step="1" value="8"></div></div>
+<div class="vrow"><div><label for="unN">Cortadura</label><select id="unN"><option value="1">Simple (1 sección)</option><option value="2" selected>Doble (2 secciones)</option></select></div>
+<div><label for="unMat">Material del pasador</label><select id="unMat"><option value="40">Aluminio (τadm 40 MPa)</option><option value="80" selected>Acero dulce (τadm 80 MPa)</option><option value="160">Acero 8.8 (τadm 160 MPa)</option></select></div></div>
+<h4>¿Qué unión elijo?</h4>
+<div class="vrow"><div><label for="ueDes">¿Debe poder desmontarse?</label><select id="ueDes"><option value="1">Sí</option><option value="0">No</option></select></div>
+<div><label for="ueCar">Carga</label><select id="ueCar"><option value="baja">Baja</option><option value="alta" selected>Alta</option></select></div>
+<div><label for="ueMat">Material</label><select id="ueMat"><option value="metal">Metal</option><option value="plastico">Plástico o madera</option></select></div></div>
+<p id="ueOut"></p>
+</div>
+<div class="card"><h3>Esquema</h3><div class="svgstage" id="unFig"></div><p id="unTxt"></p></div>
+</div>
+<div class="kgrid" id="unKp"></div>
+<h3>B · Diseño y selección de la transmisión</h3>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="dsN1">Velocidad del motor n₁: <b id="dsN1V">1500</b> rpm</label><input id="dsN1" type="range" min="500" max="3000" step="50" value="1500"></div>
+<div><label for="dsN2">Velocidad necesaria n₂: <b id="dsN2V">300</b> rpm</label><input id="dsN2" type="range" min="5" max="3000" step="5" value="300"></div></div>
+<div class="vrow"><div><label for="dsP">Potencia del motor P: <b id="dsPV">750</b> W</label><input id="dsP" type="range" min="100" max="3000" step="50" value="750"></div>
+<div><label for="dsEta">Rendimiento por etapa η: <b id="dsEtaV">95</b> %</label><input id="dsEta" type="range" min="80" max="99" step="1" value="95"></div></div>
+</div>
+<div class="card"><h3>Propuesta</h3><p id="dsTxt"></p></div>
+</div>
+<div class="kgrid" id="dsKp"></div>
+<h3>C · Ensayo simulado con toma de datos</h3>
+<p>Un banco de pruebas mide la velocidad y el par de salida de un reductor. Cada medida lleva un pequeño error, como en el laboratorio. Pulsa «Medir» varias veces, compara con el valor teórico y extrae conclusiones. Si cambias un dato, se borra la tabla.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="exZ1">Dientes de la motriz z₁: <b id="exZ1V">20</b></label><input id="exZ1" type="range" min="10" max="40" step="1" value="20"></div>
+<div><label for="exZ2">Dientes de la conducida z₂: <b id="exZ2V">60</b></label><input id="exZ2" type="range" min="20" max="80" step="1" value="60"></div></div>
+<div class="vrow"><div><label for="exN">Velocidad de entrada n₁: <b id="exNV">1200</b> rpm</label><input id="exN" type="range" min="300" max="3000" step="100" value="1200"></div>
+<div><label for="exM">Par de entrada M₁: <b id="exMV">2</b> N·m</label><input id="exM" type="range" min="0.5" max="5" step="0.5" value="2"></div></div>
+<label for="exEta">Rendimiento del banco η: <b id="exEtaV">92</b> %</label><input id="exEta" type="range" min="80" max="98" step="1" value="92">
+<p id="exTeo"></p>
+<div class="playbar"><button class="btn" type="button" id="exMide">📏 Medir</button><button class="btn" type="button" id="exBorra">🗑 Borrar tabla</button></div>
+</div>
+<div class="card"><h3>Tabla de medidas</h3><div id="exTab"></div><p id="exTxt"></p></div>
+</div>
+<div class="kgrid" id="exKp"></div>
+<h3>D · Proyecto: elevador de cargas</h3>
+<p>Se quiere subir una carga con una cuerda enrollada en un tambor que mueve un motor. Calcula lo que necesita el tambor y diseña la transmisión entre el motor y el tambor.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="pjM">Carga m: <b id="pjMV">100</b> kg</label><input id="pjM" type="range" min="20" max="500" step="10" value="100"></div>
+<div><label for="pjV">Velocidad de subida v: <b id="pjVV">0,2</b> m/s</label><input id="pjV" type="range" min="0.05" max="1" step="0.05" value="0.2"></div></div>
+<div class="vrow"><div><label for="pjR">Radio del tambor r: <b id="pjRV">10</b> cm</label><input id="pjR" type="range" min="5" max="20" step="1" value="10"></div>
+<div><label for="pjN">Velocidad del motor n₁: <b id="pjNV">1500</b> rpm</label><input id="pjN" type="range" min="700" max="3000" step="100" value="1500"></div></div>
+<label for="pjEta">Rendimiento por etapa η: <b id="pjEtaV">95</b> %</label><input id="pjEta" type="range" min="85" max="98" step="1" value="95">
+</div>
+<div class="card"><h3>Propuesta</h3><p id="pjTxt"></p></div>
+</div>
+<div class="kgrid" id="pjKp"></div>
+</section>
+
 <section class="panel" id="calculos">
 <h2>Calculadora</h2>
 <p>Cálculos rápidos con su desarrollo: relación de transmisión, par, potencia y velocidad, geometría de un engranaje, tren de engranajes, avance lineal y biela-manivela. Se admiten decimales con coma o con punto.</p>

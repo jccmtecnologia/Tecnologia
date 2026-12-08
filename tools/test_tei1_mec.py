@@ -50,7 +50,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto(URL); pg.wait_for_timeout(900)
     ok(not errs, f'carga sin errores de consola {errs[:2]}')
-    ok(pg.locator('nav button[data-tab]').count() == 8, 'ocho pestañas: inicio, teoría, cuatro simulaciones, calculadora y retos')
+    ok(pg.locator('nav button[data-tab]').count() == 9, 'nueve pestañas: inicio, teoría, cinco simulaciones, calculadora y retos')
     # ---- simulación 1: poleas
     tab(pg, 'poleas'); bad = []
     for _ in range(30):
@@ -110,6 +110,74 @@ with sync_playwright() as p:
         if not cmp(got, exp, [.06, .06, .06, .06]): bad.append(('biela', r, Lb, th, got, exp))
     ok(not bad and not BAD.search(pg.locator('#movimiento').inner_text()), f'simulación 4: tres mecanismos frente al modelo {bad[:1]}')
     ok(pg.locator('#mvFig svg').count() == 1, 'simulación 4: esquema de la biela-manivela dibujado')
+    # ---- simulación 5: soportes y uniones, diseño, ensayo y proyecto
+    tab(pg, 'diseno'); bad = []; out = lambda id: pg.locator('#' + id).inner_text()
+    def jsround(x): return math.floor(x + 0.5)
+    def disenoM(n1, n2, eta):
+        i = n2 / n1; R = 1 / i if i < 1 else i
+        if R <= 5:
+            z1 = 20 if i < 1 else jsround(20 * i); z2 = jsround(20 / i) if i < 1 else 20; ir = z1 / z2; return ('una', i, R, z1, z2, ir, eta)
+        if R <= 36:
+            ie = math.sqrt(i); z1 = 20 if ie < 1 else jsround(20 * ie); z2 = jsround(20 / ie) if ie < 1 else 20; ir = (z1 / z2) ** 2; return ('dos', i, R, z1, z2, ir, eta * eta)
+        if R <= 100 and i < 1:
+            Z = jsround(R); return ('sinfin', i, R, 1, Z, 1 / Z, .4)
+        return ('fuera', i, R, None, None, None, None)
+    for _ in range(25):
+        F, n, d, t = rng(.5, 20, .5), random.choice([1, 2]), rng(3, 30, 1), random.choice([40, 80, 160])
+        setv(pg, 'unF', F); setv(pg, 'unD', d); pg.select_option('#unN', str(n)); pg.select_option('#unMat', str(t))
+        A = math.pi * d * d / 4; tau = F * 1000 / (n * A); dmin = math.sqrt(4 * F * 1000 / (n * math.pi * t)); got = kv(pg, 'unKp')
+        if not cmp(got, [A, tau, t / tau, dmin], [.06, .06, .006, .06]): bad.append(('union', F, n, d, t, got))
+        verd = 'resiste' if tau <= t else 'no resiste'
+        if (('no resiste' in out('unTxt')) != (tau > t)): bad.append(('veredicto', F, n, d, t))
+    ok(not bad and pg.locator('#unFig svg').count() == 1, f'simulación 5A: unión a cortadura frente al modelo y esquema {bad[:1]}')
+    bad = []; EXP = {('1', 'baja', 'metal'): 'Tornillo autorroscante o pasador con anillo', ('1', 'alta', 'metal'): 'Tornillo con tuerca (unión desmontable)', ('0', 'baja', 'metal'): 'Remache', ('0', 'alta', 'metal'): 'Soldadura',
+           ('1', 'baja', 'plastico'): 'Encaje a presión (clip) o tornillo para madera o plástico', ('1', 'alta', 'plastico'): 'Tornillo con inserto roscado', ('0', 'baja', 'plastico'): 'Adhesivo o cola', ('0', 'alta', 'plastico'): 'Adhesivo estructural o soldadura de plástico'}
+    for (a, b, c), e in EXP.items():
+        pg.select_option('#ueDes', a); pg.select_option('#ueCar', b); pg.select_option('#ueMat', c)
+        if e not in out('ueOut'): bad.append((a, b, c, out('ueOut')))
+    ok(not bad, f'simulación 5A: elección de la unión (8 combinaciones) {bad[:1]}')
+    bad = []
+    for _ in range(30):
+        n1, n2, P, eta = rng(500, 3000, 50), rng(5, 3000, 5), rng(100, 3000, 50), rng(80, 99, 1)
+        for k, v in dict(dsN1=n1, dsN2=n2, dsP=P, dsEta=eta).items(): setv(pg, k, v)
+        tp, i, R, z1, z2, ir, eT = disenoM(n1, n2, eta / 100); tx = kt(pg, 'dsKp'); got = kv(pg, 'dsKp')
+        if tp == 'fuera':
+            if len(tx) != 2 or 'no hay una solución sencilla' not in out('dsTxt'): bad.append(('fuera', n1, n2, tx))
+            continue
+        M1 = P / W(n1); M2 = eT * M1 / ir; solt = {'una': '1 pareja', 'dos': '2 etapas', 'sinfin': 'Sin fin'}[tp]; dt = f'z₁ = 1 · Z = {z2}' if tp == 'sinfin' else f'{z1} / {z2}'
+        if len(tx) != 7 or tx[1].strip() != solt or tx[2].strip() != dt or not cmp([got[0], got[3], got[4], got[5], got[6]], [i, ir, n1 * ir, M2, eT * P], [.00006, .00006, .06, .006, .6]): bad.append((tp, n1, n2, P, eta, tx, [i, ir, n1 * ir, M2, eT * P]))
+    ok(not bad and not BAD.search(pg.locator('#diseno').inner_text()), f'simulación 5B: selección de la transmisión frente al modelo (30 casos) {bad[:1]}')
+    bad = []
+    for cfg in range(4):
+        z1, z2, n1, M1, eta = rng(10, 40, 1), rng(20, 80, 1), rng(300, 3000, 100), rng(.5, 5, .5), rng(80, 98, 1)
+        for k, v in dict(exZ1=z1, exZ2=z2, exN=n1, exM=M1, exEta=eta).items(): setv(pg, k, v)
+        if pg.locator('#exTab tbody tr').count() != 0: bad.append('la tabla no se borra al cambiar un dato')
+        i = z1 / z2; N = random.choice([3, 4, 5, 6]); rowsM = []
+        for k in range(1, N + 1):
+            pg.click('#exMide'); rr = lambda sd: math.sin(k * 12.9898 + sd * 78.233); rowsM.append((n1 * i * (1 + .01 * rr(1)), eta / 100 * M1 / i * (1 + .02 * rr(2))))
+        cells = pg.locator('#exTab tbody tr').all_inner_texts()
+        if len(cells) != N: bad.append(('filas', len(cells), N)); continue
+        for k, c in enumerate(cells):
+            v = [num(x) for x in c.split('\t')]
+            if not (close(v[3], rowsM[k][0], .0002, .006) and close(v[4], rowsM[k][1], .0002, .0006)): bad.append(('fila', k, v, rowsM[k]))
+        im = sum(a / n1 for a, b in rowsM) / N; et = sum(b * a / (M1 * n1) for a, b in rowsM) / N; got = kv(pg, 'exKp')
+        if not cmp(got, [N, im, (im - i) / i * 100, et * 100], [0, .00006, .006, .06]): bad.append(('resumen', got, [N, im, (im - i) / i * 100, et * 100]))
+        if N >= 3 and 'Conclusión' not in out('exTxt'): bad.append('sin conclusión')
+        pg.click('#exBorra')
+        if pg.locator('#exTab tbody tr').count() != 0: bad.append('borrar tabla')
+    pg.click('#exMide'); pg.click('#exMide'); ok('Toma al menos' in out('exTxt'), 'simulación 5C: con menos de tres medidas pide más datos'); pg.click('#exBorra')
+    ok(not bad and not BAD.search(pg.locator('#diseno').inner_text()), f'simulación 5C: ensayo simulado con toma de datos frente al modelo {bad[:1]}')
+    bad = []
+    for _ in range(25):
+        m, v, r, n1, eta = rng(20, 500, 10), rng(.05, 1, .05), rng(5, 20, 1), rng(700, 3000, 100), rng(85, 98, 1)
+        for k, vv in dict(pjM=m, pjV=v, pjR=r, pjN=n1, pjEta=eta).items(): setv(pg, k, vv)
+        nt = 60 * v / (2 * math.pi * r / 100); Mt = m * 9.81 * r / 100; Pu = m * 9.81 * v; tp, i, R, z1, z2, ir, eT = disenoM(n1, nt, eta / 100); tx = kt(pg, 'pjKp'); got = kv(pg, 'pjKp')
+        if tp == 'fuera':
+            if len(tx) != 3 or not cmp(got, [nt, Mt, Pu], [.06, .06, .6]): bad.append(('fuera', tx))
+            continue
+        solt = {'una': '1 pareja', 'dos': '2 etapas', 'sinfin': 'Sin fin'}[tp]; dt = f'z₁ = 1 · Z = {z2}' if tp == 'sinfin' else f'{z1} / {z2}'
+        if len(tx) != 7 or tx[3].strip() != solt or tx[4].strip() != dt or not cmp([got[0], got[1], got[2], got[5], got[6]], [nt, Mt, Pu, Pu / eT, W(n1 * ir) * r / 100], [.06, .06, .6, .6, .0006]): bad.append((tp, m, v, r, n1, eta, tx))
+    ok(not bad and not BAD.search(pg.locator('#diseno').inner_text()), f'simulación 5D: proyecto de elevador frente al modelo (25 casos) {bad[:1]}')
     # ---- calculadora
     tab(pg, 'calculos'); bad = []
     def setc(id, v): pg.fill('#' + id, v); pg.wait_for_timeout(20)
@@ -139,17 +207,20 @@ with sync_playwright() as p:
     ok(not bad and not BAD.search(pg.locator('#calculos').inner_text()), f'calculadora: seis tarjetas frente al modelo y entradas no válidas {bad[:2]}')
     # ---- teoría y banco
     tab(pg, 'teoria'); secs = pg.evaluate('window.__theory.SEC.map(s=>s.id)'); figs = 0; bad = []
-    ok(len(secs) == 11 and secs[0] == 'inicio', f'teoría: {len(secs)} apartados')
+    ok(len(secs) == 13 and secs[0] == 'inicio', f'teoría: {len(secs)} apartados')
     for s in secs:
         pg.evaluate(f"window.__goTheory('{s}')"); pg.wait_for_timeout(30); figs += pg.locator('#teoriaApp svg').count()
         if BAD.search(pg.locator('#teoriaApp').inner_text()): bad.append(s)
-    ok(not bad and figs >= 8, f'teoría sin NaN ni undefined y con {figs} figuras {bad}')
+    ok(not bad and figs >= 9, f'teoría sin NaN ni undefined y con {figs} figuras {bad}')
     pg.evaluate("window.__goTheory('banco')"); pg.wait_for_timeout(100)
-    ok(pg.locator('[data-bp]').count() == 8, 'banco: 8 problemas')
+    ok(pg.locator('[data-bp]').count() == 10, 'banco: 10 problemas')
     pg.evaluate("document.querySelectorAll('[data-bp]').forEach(d=>d.open=true)"); txt = pg.locator('#teoriaApp').inner_text().replace(' ', '')
     r11 = polea(1440, 50, 150, 1.5, .9, 400); M1 = 550 / W(960); r12 = [2.5, 960 * 2.5, M1, .92 * 550, .92 * M1 / 2.5]
     r22 = tren([20, 50, 16, 64], 2000, 1.2, .95); r31 = sinfin(2, 50, 1500, .8, .45); n32 = 1200 / 30; v32 = W(n32) * .1; av41 = math.pi * 2.5 * 16
     x42 = 25 * math.cos(math.radians(60)) + math.sqrt(90 ** 2 - (25 * math.sin(math.radians(60))) ** 2)
+    A51 = math.pi * 10 ** 2 / 4; t51 = 6000 / (2 * A51); nt52 = 60 * .3 / (2 * math.pi * .12); R52 = 1500 / nt52; Z52 = math.floor(R52 + .5); P52 = 150 * 9.81 * .3
+    dc = lambda x, k: f'{x:.{k}f}'.replace('.', ',')
+    banco5 = [f'{dc(A51, 2)} mm²', f'{dc(t51, 1)} MPa', dc(80 / t51, 2), f'{dc(math.sqrt(4 * 6000 / (2 * math.pi * 80)), 2)} mm', f'{dc(nt52, 2)} rpm', f'{dc(150 * 9.81 * .12, 2)} N·m', f'{dc(P52, 2)} W', dc(R52, 1), f'{Z52} dientes', f'{dc(1500 / Z52, 2)} rpm', f'{dc(P52 / .4, 1)} W']
     exp = [fmt(r11[0], 3), f'{fmt(r11[1], 0)} rpm', f'{fmt(r11[2], 2)} N·m', f'{fmt(r11[4], 2)} m/s',
            fmt(r12[0], 1), f'{fmt(r12[1], 0)} rpm', f'{fmt(r12[2], 2)} N·m', f'{fmt(r12[3], 0)} W', f'{fmt(r12[4], 2)} N·m',
            f'{fmt(2 * 18, 0)} mm', f'{fmt(2 * 54, 0)} mm', f'{fmt(2 * (18 + 54) / 2, 0)} mm', f'{fmt(900 * 18 / 54, 0)} rpm',
@@ -157,19 +228,19 @@ with sync_playwright() as p:
            fmt(r31[0], 2), f'{fmt(r31[2], 0)} rpm', f'{fmt(r31[3], 0)} N·m',
            f'{fmt(n32, 0)} rpm', f'{fmt(v32, 3)} m/s', f'{fmt(60 * (1 / 30) / .4, 0)} N·m',
            f'{fmt(av41, 2)} mm', f'{fmt(av41 * 1.5, 1)} mm/s', f'{fmt(600 / (av41 * 1.5), 2)} s',
-           '50 mm', '115 mm', '65 mm', f'{fmt(x42, 2)} mm']
+           '50 mm', '115 mm', '65 mm', f'{fmt(x42, 2)} mm'] + banco5
     miss = [e for e in exp if e not in txt]
     ok(not miss, f'banco: los resultados del solucionario coinciden con el modelo ({len(exp)} valores) {miss}')
     # ---- ayudas, tests, retos
     bad = []
-    for k in ['poleas', 'engranajes', 'sinfin', 'movimiento', 'calculos', 'teoria', 'retos']:
+    for k in ['poleas', 'engranajes', 'sinfin', 'movimiento', 'diseno', 'calculos', 'teoria', 'retos']:
         for t in ['intro', 'vars', 'tech']:
             pg.evaluate(f"window.__help.open('{k}','{t}')")
             if BAD.search(pg.locator('#hBody').inner_text()): bad.append(k + t)
     pg.evaluate("document.querySelector('.hclose').click()")
-    ok(not bad and pg.locator('.helpbtn').count() == 7, f'ayudas: {pg.locator(".helpbtn").count()} paneles sin errores {bad}')
+    ok(not bad and pg.locator('.helpbtn').count() == 8, f'ayudas: {pg.locator(".helpbtn").count()} paneles sin errores {bad}')
     bad = []
-    for q in ['teoria', 'poleas', 'engranajes', 'sinfin', 'movimiento', 'calculos', 'general']:
+    for q in ['teoria', 'poleas', 'engranajes', 'sinfin', 'movimiento', 'diseno', 'calculos', 'general']:
         pg.evaluate(f"window.__goQuiz('{q}')"); pg.wait_for_timeout(120); pg.click('#startQ')
         for _ in range(40):
             if pg.locator('.qopt').count() == 0: break
@@ -180,14 +251,14 @@ with sync_playwright() as p:
     ok(not bad, f'tests de seis apartados y prueba general completados {bad}')
     ok(all(n >= 10 for n in pg.evaluate('Object.values(window.__quiz.BANK).map(b=>b.length)')), 'cada banco de preguntas tiene al menos 10')
     nn = 0; bad = []
-    for q in ['poleas', 'engranajes', 'sinfin', 'movimiento', 'calculos']:
+    for q in ['poleas', 'engranajes', 'sinfin', 'movimiento', 'diseno', 'calculos']:
         pg.evaluate(f"window.__goQuiz('{q}')"); pg.wait_for_timeout(150); n = pg.locator('.chal').count(); nn += n
         for rep in range(8):
             for i in range(n):
                 pg.evaluate(f"""(i=>{{const c=window.__quiz.solved['{q}'+i].c;document.querySelectorAll('.chal[data-i="'+i+'"] input').forEach((x,j)=>{{x.value=String(c.f[j].a)}})}})({i})"""); pg.click(f'#retosApp [data-chk="{i}"]')
             if pg.locator('.chal.done').count() != n or BAD.search(pg.locator('#retosApp').inner_text()): bad.append(f'{q}{rep}')
             for i in range(n): pg.click(f'#retosApp [data-new="{i}"]')
-    ok(not bad and nn == 15, f'retos: {nn} generadores × 8 rondas correctos {bad[:3]}')
+    ok(not bad and nn == 19, f'retos: {nn} generadores × 8 rondas correctos {bad[:3]}')
     ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
     # ---- portal: dos tarjetas disponibles y una próxima
     pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
@@ -198,7 +269,7 @@ with sync_playwright() as p:
     ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')
     # ---- móvil y un solo archivo
     m = br.new_page(viewport={'width': 360, 'height': 740}); m.goto(URL); m.wait_for_timeout(700)
-    for t in ['inicio', 'poleas', 'engranajes', 'sinfin', 'movimiento', 'calculos']:
+    for t in ['inicio', 'poleas', 'engranajes', 'sinfin', 'movimiento', 'diseno', 'calculos']:
         m.evaluate(f"document.querySelector('nav button[data-tab=\"{t}\"]').click()"); m.wait_for_timeout(100)
         ok(m.evaluate('document.documentElement.scrollWidth') <= 362, f'móvil 360 px sin desbordamiento horizontal en {t}')
     f = br.new_page(); ferr = []; f.on('pageerror', lambda e: ferr.append(str(e)))

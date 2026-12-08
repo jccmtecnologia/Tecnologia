@@ -2,7 +2,7 @@
 LAB.theory=function(h){
 const {eq,tip,warn,ev,tbl,fig,det}=h;
 const kf=(svg,cap)=>`<div class="kfig">${fig(svg,cap)}</div>`;
-const GRP=['Punto de partida','Transmisión del movimiento','Transformación del movimiento','Práctica y consulta'];
+const GRP=['Punto de partida','Transmisión del movimiento','Transformación del movimiento','Soportes, diseño y proyecto','Práctica y consulta'];
 const SABERES=[
  ['Transmisión y transformación del movimiento: concepto y relación de transmisión','transmision','poleas','teoria','t'],
  ['Poleas y correas: relación, velocidad y par','poleas','poleas','poleas','p'],
@@ -11,16 +11,19 @@ const SABERES=[
  ['Tornillo sin fin y corona','sinfin','sinfin','sinfin','p'],
  ['Piñón-cremallera y tornillo-tuerca','lineal','movimiento','movimiento','p'],
  ['Biela-manivela, leva y excéntrica','biela','movimiento','movimiento','p'],
- ['Potencia, par y rendimiento en un mecanismo','transmision','calculos','calculos','t']];
+ ['Potencia, par y rendimiento en un mecanismo','transmision','calculos','calculos','t'],
+ ['Soportes y unión de elementos mecánicos','soportes','diseno','diseno','p'],
+ ['Diseño, cálculo, montaje y experimentación simulada','diseno','diseno','diseno','p'],
+ ['Aplicación práctica a proyectos','proyecto','diseno','diseno','p']];
 const SEC=[
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre la parte de <b>mecanismos de transmisión y transformación del movimiento</b> del bloque C (<b>Sistemas mecánicos</b>) de <b>Tecnología e Ingeniería I</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>4.1</b>: resolver problemas asociados a sistemas e instalaciones mecánicas, aplicando fundamentos de mecanismos de transmisión y transformación de movimientos, soporte y unión al desarrollo de montajes o simulaciones.</p>
 <div class="evaubox"><b>📌 Alcance</b>
 <ul><li>Es un laboratorio de <b>1.º de Bachillerato</b>: no hay prueba de acceso asociada, por lo que no incluye simulacro.</li>
-<li>Cubre la transmisión y la transformación del movimiento. Los elementos de soporte y unión del criterio 4.1 no se tratan en este laboratorio.</li>
-<li>El catálogo curricular de la asignatura está en estado <b>borrador</b>, pendiente de la conformidad docente. La relación de los apartados con los saberes del bloque es una propuesta de trabajo.</li></ul></div>
+<li>Cubre la transmisión y la transformación del movimiento, los soportes y uniones, la selección y el diseño de la transmisión, un ensayo simulado con toma de datos y un proyecto de elevador. No hay montaje físico: el montaje es simulado.</li>
+<li>El currículo oficial recoge un único saber, <b>C.01</b>, que el catálogo conserva agrupado. El laboratorio lo desglosa en unidades didácticas y esa división es una propuesta de trabajo, no una división oficial. El catálogo está en estado <b>borrador</b>, pendiente de la conformidad docente.</li></ul></div>
 <h4>Ruta de estudio</h4>
-<ol><li>Relación de transmisión, par y potencia.</li><li>Poleas y correas (simulación 1).</li><li>Engranajes y trenes (simulación 2).</li><li>Tornillo sin fin (simulación 3).</li><li>Mecanismos que transforman el movimiento (simulación 4).</li><li>Cuestiones resueltas, banco de problemas y test.</li></ol>
+<ol><li>Relación de transmisión, par y potencia.</li><li>Poleas y correas (simulación 1).</li><li>Engranajes y trenes (simulación 2).</li><li>Tornillo sin fin (simulación 3).</li><li>Mecanismos que transforman el movimiento (simulación 4).</li><li>Soportes, uniones, diseño, ensayo y proyecto (simulación 5).</li><li>Cuestiones resueltas, banco de problemas y test.</li></ol>
 <h4>Mapa de saberes</h4><!--MAPA-->`,go:{tab:'poleas',l:'Empezar por la Simulación 1',quiz:'teoria'}},
 {id:'transmision',g:1,t:'Transmisión y transformación: relación de transmisión, par y potencia',html:()=>`
 <p>Un <b>mecanismo</b> recibe un movimiento y una fuerza en la entrada y los entrega modificados en la salida. Según lo que hagan se distinguen dos familias:</p>
@@ -83,13 +86,34 @@ ${eq('x = r·cos θ + √(L² − r²·sen² θ) &nbsp;·&nbsp; carrera = 2r &nb
 <ul><li>La <b>leva</b> es una pieza con un perfil que empuja a un <b>seguidor</b>; según el perfil, el seguidor sube, se detiene o baja en cada vuelta (válvulas de un motor, juguetes automáticos).</li>
 <li>La <b>excéntrica</b> es un disco con el eje desplazado del centro; el seguidor sube y baja una distancia igual al doble de la excentricidad.</li>
 <li>Se diferencian de la biela-manivela en que el movimiento sólo puede ir de la leva al seguidor, nunca al revés.</li></ul>`,go:{tab:'movimiento',l:'Biela-manivela en la simulación',quiz:'movimiento'}},
-{id:'resueltos',g:3,t:'Cuestiones resueltas',html:()=>`
+{id:'soportes',g:3,t:'Soportes y unión de elementos mecánicos',html:()=>`
+<p>Un mecanismo no funciona suelto: sus ejes y ruedas necesitan <b>soportes</b> que los sujeten y los dejen girar, y <b>uniones</b> que fijen unas piezas a otras.</p>
+${tbl(['Elemento','Función','Ejemplos'],[['Soporte','Sujeta el eje y permite el giro con poco rozamiento','Cojinete de fricción (casquillo), rodamiento de bolas, soporte con brida'],['Unión desmontable','Se puede separar sin romper las piezas','Tornillo y tuerca, pasador, chaveta, anillo elástico'],['Unión permanente','Para separarla hay que destruirla','Soldadura, remache, adhesivo']])}
+<p>Los ejes se apoyan en <b>cojinetes</b> o <b>rodamientos</b>: el rodamiento sustituye el deslizamiento por rodadura de bolas o rodillos y pierde menos energía. Las ruedas y poleas se fijan al eje con <b>chavetas</b> o <b>pasadores</b> para que transmitan el par.</p>
+<p>Un pasador, un tornillo o un remache que une dos piezas trabaja a <b>cortadura</b>: las piezas tiran en sentidos contrarios y tratan de cortarlo por su sección.</p>
+${eq('A = π·d² / 4 &nbsp;·&nbsp; τ = F / (n·A) &nbsp;·&nbsp; τ ≤ τadm &nbsp;·&nbsp; coeficiente de seguridad = τadm / τ')}
+${kf(FIG.unionEj(),'Doble cortadura: la fuerza F se reparte entre dos secciones del pasador (n = 2).')}
+<p>Con F = 5 kN, un pasador de acero dulce de 8 mm en doble cortadura (n = 2): A = 50,27 mm²; τ = 5000 / (2 · 50,27) = <b>49,7 MPa</b>; con τadm = 80 MPa el coeficiente de seguridad es <b>1,61</b>.</p>
+${warn('Las tensiones admisibles de la simulación son orientativas. En un proyecto real se usan las normas y los coeficientes de seguridad del fabricante.')}`,go:{tab:'diseno',l:'Probar la Simulación 5',quiz:'diseno'},k:'C.01'},
+{id:'diseno',g:3,t:'Diseño, montaje, experimentación y proyecto',html:()=>`
+<p>Diseñar una transmisión es partir de lo que se necesita (una velocidad y un par en la salida) y elegir el mecanismo y sus dimensiones. El método es siempre el mismo:</p>
+<ol><li><b>Datos.</b> Velocidad del motor n₁ y velocidad necesaria n₂, y de ahí i = n₂ / n₁.</li><li><b>Elección.</b> Si la reducción R = máx(i, 1/i) es pequeña (hasta 5) basta una pareja de poleas o engranajes; hasta 36, un tren de dos etapas; con R mayor (hasta unos 100) conviene un tornillo sin fin.</li><li><b>Dimensiones.</b> Se eligen los dientes o diámetros para acercarse a i y se calcula la relación real y el error.</li><li><b>Comprobación.</b> Se calculan el par y la potencia de salida con el rendimiento total.</li><li><b>Montaje y ensayo.</b> Se monta, se mide y se compara con lo calculado.</li></ol>
+${tbl(['Solución','Margen de reducción','Observación'],[['Una pareja','R ≤ 5','Sencilla; mismo sentido con poleas'],['Dos etapas','5 &lt; R ≤ 36','Se reparte la reducción en dos parejas'],['Sin fin y corona','36 &lt; R ≤ 100','Rendimiento bajo y suele ser irreversible']])}
+<h4>Experimentación simulada</h4>
+<p>En un ensayo se repite la medida varias veces y se comparan los promedios con el valor teórico. Se calcula la relación medida <b>i = n₂ / n₁</b>, el error respecto a la teórica y el rendimiento <b>η = M₂·n₂ / (M₁·n₁)</b>. Las diferencias vienen del error de medida y del rozamiento.</p>
+<h4>Aplicación a un proyecto</h4>
+<p>En un elevador con tambor de radio r, la velocidad y el par necesarios son:</p>
+${eq('n<sub>tambor</sub> = 60·v / (2π·r) &nbsp;·&nbsp; M = m·g·r &nbsp;·&nbsp; P<sub>útil</sub> = m·g·v &nbsp;·&nbsp; P<sub>motor</sub> = P<sub>útil</sub> / η<sub>total</sub>')}
+<p>Con m = 100 kg, v = 0,2 m/s y r = 10 cm: n del tambor = <b>19,1 rpm</b>, M = <b>98,1 N·m</b> y P útil = <b>196 W</b>. Con un motor de 1500 rpm la reducción es R ≈ 78,5: un sin fin con corona de 79 dientes (η ≈ 40 %), y el motor debe dar al menos <b>490 W</b>.</p>`,go:{tab:'diseno',l:'Diseñar y ensayar en la Simulación 5',quiz:'diseno'},k:'C.01'},
+{id:'resueltos',g:4,t:'Cuestiones resueltas',html:()=>`
 ${det('1 · Un motor gira a 1440 rpm con una polea de 50 mm que arrastra otra de 150 mm. ¿A qué velocidad gira la segunda?',`<div class="eqb">i = D₁ / D₂ = 50 / 150 = 0,333 · n₂ = 1440 · 0,333 = <b>480 rpm</b></div>`)}
 ${det('2 · Una rueda de 18 dientes engrana con otra de 54, con módulo 2 mm. Calcula la distancia entre ejes y la relación.',`<div class="eqb">d₁ = 2·18 = 36 mm · d₂ = 2·54 = 108 mm · a = (36 + 108) / 2 = <b>72 mm</b><br>i = 18 / 54 = <b>0,333</b></div>`)}
 ${det('3 · Un tornillo sin fin de 2 entradas mueve una corona de 50 dientes a 1500 rpm. ¿Cuántas rpm tiene la corona?',`<div class="eqb">i = 2 / 50 = 0,04 · n₂ = 1500 · 0,04 = <b>60 rpm</b> (reducción 25 : 1)</div>`)}
-${det('4 · Un piñón de módulo 2,5 y 16 dientes gira a 90 rpm sobre una cremallera. ¿Qué velocidad lineal tiene?',`<div class="eqb">avance por vuelta = π·2,5·16 = 125,66 mm · v = 125,66 · 90 / 60 = <b>188,5 mm/s</b></div>`)}`},
-{id:'banco',g:3,t:'Banco de problemas (2 por simulación)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'general'}},
-{id:'formulario',g:3,t:'Resumen y fórmulas',html:()=>`
+${det('4 · Un pasador de acero dulce (τadm = 80 MPa) de 8 mm trabaja en doble cortadura con F = 5 kN. ¿Resiste?',`<div class="eqb">A = π·8²/4 = 50,27 mm² · τ = 5000 / (2·50,27) = <b>49,7 MPa</b> &lt; 80 MPa · coeficiente = 80 / 49,7 = <b>1,61</b></div>`)}
+${det('5 · Un elevador sube 100 kg a 0,2 m/s con un tambor de 10 cm de radio. ¿Qué par y qué potencia útil necesita?',`<div class="eqb">M = m·g·r = 100·9,81·0,1 = <b>98,1 N·m</b> · P = m·g·v = 100·9,81·0,2 = <b>196 W</b> · n = 60·0,2 / (2π·0,1) = 19,1 rpm</div>`)}
+${det('6 · Un piñón de módulo 2,5 y 16 dientes gira a 90 rpm sobre una cremallera. ¿Qué velocidad lineal tiene?',`<div class="eqb">avance por vuelta = π·2,5·16 = 125,66 mm · v = 125,66 · 90 / 60 = <b>188,5 mm/s</b></div>`)}`},
+{id:'banco',g:4,t:'Banco de problemas (2 por simulación)',html:()=>bancoHtml(),go:{tab:'retos',l:'Ir a Retos y test',quiz:'general'}},
+{id:'formulario',g:4,t:'Resumen y fórmulas',html:()=>`
 ${tbl(['Tema','Resumen'],[
 ['Relación de transmisión','i = n₂ / n₁ · i &lt; 1 reduce y multiplica el par'],
 ['Potencia y par','P = M·ω · ω = 2π·n/60 · M₂ = η·M₁/i · P₂ = η·P₁'],
