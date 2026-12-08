@@ -2,9 +2,9 @@
 LAB.quiz=function(h){
 const {pick}=h;
 const LABS=[
- {k:'teoria',n:'Teoría',ic:'📚'},{k:'poleas',n:'1 · Poleas',ic:'🔄'},{k:'engranajes',n:'2 · Engranajes',ic:'⚙️'},{k:'sinfin',n:'3 · Sin fin',ic:'🐛'},{k:'movimiento',n:'4 · Transformación',ic:'↔️'},{k:'calculos',n:'Calculadora',ic:'🔢'},{k:'general',n:'Prueba general',ic:'🏆'}];
-const NAME={teoria:'Teoría general',poleas:'Simulación 1 · Poleas y correa',engranajes:'Simulación 2 · Engranajes',sinfin:'Simulación 3 · Tornillo sin fin',movimiento:'Simulación 4 · Transformación del movimiento',calculos:'Calculadora',general:'Prueba general'};
-const GENERAL_PLAN={teoria:3,poleas:3,engranajes:3,sinfin:3,movimiento:3,calculos:3};
+ {k:'teoria',n:'Teoría',ic:'📚'},{k:'poleas',n:'1 · Poleas',ic:'🔄'},{k:'engranajes',n:'2 · Engranajes',ic:'⚙️'},{k:'sinfin',n:'3 · Sin fin',ic:'🐛'},{k:'movimiento',n:'4 · Transformación',ic:'↔️'},{k:'diseno',n:'5 · Diseño y proyecto',ic:'🛠️'},{k:'calculos',n:'Calculadora',ic:'🔢'},{k:'general',n:'Prueba general',ic:'🏆'}];
+const NAME={teoria:'Teoría general',poleas:'Simulación 1 · Poleas y correa',engranajes:'Simulación 2 · Engranajes',sinfin:'Simulación 3 · Tornillo sin fin',movimiento:'Simulación 4 · Transformación del movimiento',diseno:'Simulación 5 · Soportes, diseño y proyecto',calculos:'Calculadora',general:'Prueba general'};
+const GENERAL_PLAN={teoria:3,poleas:3,engranajes:3,sinfin:3,movimiento:3,diseno:3,calculos:3};
 const nf=(x,d=2)=>Number(Math.round(x*10**d)/10**d).toLocaleString('es-ES',{maximumFractionDigits:d});
 const CH={
 poleas:[
@@ -47,6 +47,19 @@ movimiento:[
  ()=>{const r=pick([20,25,30,40]),Lb=pick([90,100,120,150]),th=pick([0,30,60,90,120,180]),x=MEC.biela({r,L:Lb,th});
   return{t:`En un mecanismo biela-manivela, la manivela mide <b>${r} mm</b> y la biela <b>${Lb} mm</b>. Calcula la carrera del émbolo (mm) y su posición cuando la manivela está a <b>${th}º</b> (mm).`,
   f:[{l:'Carrera',u:'mm',a:x.carrera},{l:'Posición x',u:'mm',a:x.x}],s:`carrera = 2·r = ${2*r} mm · x = ${r}·cos ${th}º + √(${Lb}² − ${r}²·sen² ${th}º) = ${nf(x.x,3)} mm`}}],
+diseno:[
+ ()=>{const F=pick([2,4,5,8,10]),d=pick([6,8,10,12]),n=pick([1,2]),t=pick([40,80,160]),x=MEC.union({F:F*1000,n,d,tadm:t});
+  return{t:`Un pasador de <b>${d} mm</b> de diámetro une dos piezas con ${n===1?'cortadura simple':'cortadura doble'} y soporta una fuerza de <b>${F} kN</b>. La tensión admisible del material es de <b>${t} MPa</b>. Calcula la tensión cortante (MPa) y el coeficiente de seguridad.`,
+  f:[{l:'Tensión cortante',u:'MPa',a:x.tau},{l:'Coeficiente de seguridad',u:'',a:x.cs}],s:`A = π·${d}²/4 = ${nf(x.A,2)} mm² · τ = F/(n·A) = ${F*1000}/(${n}·${nf(x.A,2)}) = ${nf(x.tau,2)} MPa · coeficiente = ${t}/${nf(x.tau,2)} = ${nf(x.cs,3)} ${x.ok?'(resiste)':'(no resiste)'}`}},
+ ()=>{const q=pick([[1500,400],[1500,100],[1500,75],[1500,60],[3000,100],[3000,75],[3000,60],[3000,40]]),n1=q[0],n2=q[1],x=MEC.diseno({n1,n2,eta:.95});
+  return{t:`Un motor gira a <b>${n1} rpm</b> y se necesita una salida de <b>${n2} rpm</b>. Se usan ruedas motrices de 20 dientes (o un sin fin de una entrada) y la solución recomendada según la reducción (una pareja hasta 5, dos etapas hasta 36, sin fin hasta 100). Calcula la relación real que se consigue y la velocidad real de salida (rpm).`,
+  f:[{l:'Relación real',u:'',a:x.ir},{l:'Velocidad real',u:'rpm',a:x.n2r}],s:`i = ${n2}/${n1} = ${nf(n2/n1,5)} · R = ${nf(x.R,2)} ⇒ ${x.tipo==='una'?'una pareja':x.tipo==='dos'?'dos etapas':'sin fin'} con ${x.tipo==='sinfin'?'z₁ = 1 y Z = '+x.z2:'z₁ = '+x.z1+' y z₂ = '+x.z2+(x.tipo==='dos'?' en cada etapa':'')} · i real = ${nf(x.ir,5)} · n₂ = ${n1}·${nf(x.ir,5)} = ${nf(x.n2r,3)} rpm`}},
+ ()=>{const m=pick([50,100,200,250]),v=pick([.1,.2,.25,.5]),r=pick([8,10,12,15,20]),x=MEC.elevador({m,v,r:r/100});
+  return{t:`Un elevador sube una carga de <b>${m} kg</b> a <b>${nf(v,2)} m/s</b> con una cuerda enrollada en un tambor de <b>${r} cm</b> de radio (g = 9,81 m/s²). Calcula la velocidad del tambor (rpm), el par que debe vencer (N·m) y la potencia útil (W).`,
+  f:[{l:'Velocidad del tambor',u:'rpm',a:x.nt},{l:'Par en el tambor',u:'N·m',a:x.Mt},{l:'Potencia útil',u:'W',a:x.Pu}],s:`n = 60·v/(2π·r) = 60·${nf(v,2)}/(2π·${nf(r/100,2)}) = ${nf(x.nt,3)} rpm · M = m·g·r = ${m}·9,81·${nf(r/100,2)} = ${nf(x.Mt,3)} N·m · P = m·g·v = ${m}·9,81·${nf(v,2)} = ${nf(x.Pu,2)} W`}},
+ ()=>{const q=pick([[20,60],[15,60],[20,80]]),n1=1200,i=q[0]/q[1],base=n1*i,E=pick([[.01,.005,-.002],[-.01,-.004,.002],[.012,.008,.004],[-.006,-.008,-.002]]),m=E.map(e=>Math.round(base*(1+e)*100)/100),im=m.reduce((a,b)=>a+b,0)/3/n1,err=(im-i)/i*100;
+  return{t:`En un ensayo de un reductor de ruedas <b>${q[0]}/${q[1]}</b> con la entrada a <b>${n1} rpm</b> se miden tres velocidades de salida: <b>${m.map(a=>nf(a,2)).join('</b>, <b>')} rpm</b>. Calcula la relación media medida y su error respecto a la relación teórica (%).`,
+  f:[{l:'Relación media medida',u:'',a:im},{l:'Error respecto a la teórica',u:'%',a:err}],s:`i teórica = ${q[0]}/${q[1]} = ${nf(i,5)} · media de n₂ = ${nf(m.reduce((a,b)=>a+b,0)/3,3)} rpm · i medida = ${nf(im,5)} · error = (${nf(im,5)} − ${nf(i,5)})/${nf(i,5)} = ${nf(err,3)} %`}}],
 calculos:[
  ()=>{const n=pick([750,1000,1450,3000]),M=pick([1,2.5,5,10]),w=MEC.w(n);
   return{t:`Un eje gira a <b>${n} rpm</b> con un par de <b>${nf(M,1)} N·m</b>. Calcula su velocidad angular (rad/s) y su potencia (W).`,

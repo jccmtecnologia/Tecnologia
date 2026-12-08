@@ -29,4 +29,35 @@ function tornillo({p,e,n}){const av=p*e;return {av,v:av*n/60}}
 function biela({r,L,th}){
  const t=th*PI/180,x=r*Math.cos(t)+Math.sqrt(L*L-r*r*Math.sin(t)*Math.sin(t));
  return {x,carrera:2*r,xmax:L+r,xmin:L-r,y:r*Math.sin(t)}}
-return {w,par,pot,polea,engr,tren,sinfin,cremallera,tornillo,biela}})();
+/* Unión a cortadura (pasador, tornillo o remache): A = π·d²/4 · τ = F/(n·A) · coeficiente = τadm/τ · d mín = √(4F/(n·π·τadm)). F en N, d en mm → τ en MPa */
+function union({F,n,d,tadm}){const A=PI*d*d/4,tau=F/(n*A);return {A,tau,cs:tadm/tau,dmin:Math.sqrt(4*F/(n*PI*tadm)),ok:tau<=tadm}}
+/* Elección orientativa de la unión según desmontaje, carga y material (criterio didáctico, no norma) */
+function eligeUnion({des,carga,mat}){
+ if(mat==='metal'){
+  if(des) return carga==='alta'?'Tornillo con tuerca (unión desmontable)':'Tornillo autorroscante o pasador con anillo';
+  return carga==='alta'?'Soldadura':'Remache'}
+ if(des) return carga==='alta'?'Tornillo con inserto roscado':'Encaje a presión (clip) o tornillo para madera o plástico';
+ return carga==='alta'?'Adhesivo estructural o soldadura de plástico':'Adhesivo o cola'}
+/* Selección de la transmisión: i = n₂/n₁, R = reducción (o multiplicación) = máx(i, 1/i).
+   R ≤ 5: una pareja · 5 < R ≤ 36: tren de dos etapas · 36 < R ≤ 100 (reductor): sin fin con z₁ = 1 · en otro caso, fuera de rango */
+function diseno({n1,n2,eta}){
+ const i=n2/n1,R=i<1?1/i:i;
+ if(R<=5){const z1=i<1?20:Math.round(20*i),z2=i<1?Math.round(20/i):20,ir=z1/z2;
+  return {tipo:'una',k:1,i,R,z1,z2,ir,etaT:eta,n2r:n1*ir,err:(n1*ir-n2)/n2*100}}
+ if(R<=36){const ie=Math.sqrt(i),z1=ie<1?20:Math.round(20*ie),z2=ie<1?Math.round(20/ie):20,ir=Math.pow(z1/z2,2);
+  return {tipo:'dos',k:2,i,R,z1,z2,ir,etaT:eta*eta,n2r:n1*ir,err:(n1*ir-n2)/n2*100}}
+ if(R<=100&&i<1){const Z=Math.round(R),ir=1/Z;
+  return {tipo:'sinfin',k:1,i,R,z1:1,z2:Z,ir,etaT:.4,n2r:n1*ir,err:(n1*ir-n2)/n2*100}}
+ return {tipo:'fuera',k:0,i,R,ir:null,etaT:null,n2r:null,err:null}}
+/* Ensayo simulado: ruido determinista en [−1, 1] según el número de medida k, para poder repetir y comprobar los resultados */
+const ruido=(k,s)=>Math.sin(k*12.9898+s*78.233);
+function ensayo({k,n1,M1,i,eta}){
+ const n2=n1*i*(1+.01*ruido(k,1)),M2=eta*M1/i*(1+.02*ruido(k,2));
+ return {n2,M2,P1:pot(M1,n1),P2:pot(M2,n2)}}
+/* Resumen de una tabla de medidas [{n1,n2,M1,M2}]: i medida, error respecto al valor teórico y rendimiento medio */
+function resumenEnsayo(rows,i){
+ const im=rows.reduce((a,r)=>a+r.n2/r.n1,0)/rows.length,et=rows.reduce((a,r)=>a+r.M2*r.n2/(r.M1*r.n1),0)/rows.length;
+ return {im,err:(im-i)/i*100,eta:et}}
+/* Proyecto de elevador con tambor: n del tambor = 60·v/(2π·r) · M = m·g·r · P útil = m·g·v (g = 9,81 m/s²; r en m) */
+function elevador({m,v,r}){const g=9.81;return {nt:60*v/(2*PI*r),Mt:m*g*r,Pu:m*g*v}}
+return {w,par,pot,polea,engr,tren,sinfin,cremallera,tornillo,biela,union,eligeUnion,diseno,ruido,ensayo,resumenEnsayo,elevador}})();
