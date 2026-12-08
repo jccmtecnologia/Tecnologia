@@ -30,6 +30,27 @@ const V={
  mvR:{n:'Radio de la manivela',s:'r',u:'mm',c:'p',t:'La carrera del émbolo vale el doble.'},
  mvL:{n:'Longitud de la biela',s:'L',u:'mm',c:'p',t:'Debe ser mayor que el radio de la manivela.'},
  mvT:{n:'Ángulo de la manivela',s:'θ',u:'º',c:'t',t:'Posición de la manivela respecto a la horizontal; 0º y 180º son los puntos muertos.'},
+ unF:{n:'Fuerza',s:'F',u:'kN',c:'p',t:'Fuerza que tiende a cortar el pasador.'},
+ unD:{n:'Diámetro del pasador',s:'d',u:'mm',c:'p',t:'A mayor diámetro, mayor sección y menor tensión.'},
+ unN:{n:'Cortadura',s:'n',u:'—',c:'n',t:'Simple: una sección resistente. Doble: dos secciones, cada una con la mitad de la fuerza.'},
+ unMat:{n:'Material',s:'τadm',u:'MPa',c:'e',t:'Tensión cortante admisible orientativa del material del pasador.'},
+ ueDes:{n:'Desmontable',s:'—',u:'—',c:'n',t:'Si la unión debe poder separarse sin romper las piezas.'},
+ ueCar:{n:'Carga',s:'—',u:'—',c:'n',t:'Carga baja o alta sobre la unión.'},
+ ueMat:{n:'Material de las piezas',s:'—',u:'—',c:'n',t:'Metal, o plástico y madera.'},
+ dsN1:{n:'Velocidad del motor',s:'n₁',u:'rpm',c:'w',t:'Velocidad de entrada de la transmisión.'},
+ dsN2:{n:'Velocidad necesaria',s:'n₂',u:'rpm',c:'w',t:'Velocidad que se necesita en la salida.'},
+ dsP:{n:'Potencia del motor',s:'P',u:'W',c:'p',t:'Potencia de entrada, para calcular el par y la potencia de salida.'},
+ dsEta:{n:'Rendimiento por etapa',s:'η',u:'%',c:'e',t:'Cada pareja de engranajes o poleas pierde algo de potencia.'},
+ exZ1:{n:'Dientes de la motriz',s:'z₁',u:'—',c:'p',t:'Rueda de entrada del reductor ensayado.'},
+ exZ2:{n:'Dientes de la conducida',s:'z₂',u:'—',c:'p',t:'Rueda de salida del reductor ensayado.'},
+ exN:{n:'Velocidad de entrada',s:'n₁',u:'rpm',c:'w',t:'Velocidad a la que se hace el ensayo.'},
+ exM:{n:'Par de entrada',s:'M₁',u:'N·m',c:'t',t:'Par aplicado a la entrada.'},
+ exEta:{n:'Rendimiento del banco',s:'η',u:'%',c:'e',t:'Rendimiento del reductor ensayado; las medidas lo reproducen con un pequeño error.'},
+ pjM:{n:'Carga',s:'m',u:'kg',c:'p',t:'Masa que sube el elevador.'},
+ pjV:{n:'Velocidad de subida',s:'v',u:'m/s',c:'w',t:'Velocidad a la que sube la carga.'},
+ pjR:{n:'Radio del tambor',s:'r',u:'cm',c:'p',t:'Radio donde se enrolla la cuerda.'},
+ pjN:{n:'Velocidad del motor',s:'n₁',u:'rpm',c:'w',t:'Velocidad de giro del motor.'},
+ pjEta:{n:'Rendimiento por etapa',s:'η',u:'%',c:'e',t:'Rendimiento de cada pareja de la transmisión.'},
  c1a:{n:'Polea o rueda motriz',s:'D₁ o z₁',u:'mm o —',c:'p',t:'Diámetro de la polea o número de dientes de la rueda motriz.'},c1b:{n:'Polea o rueda conducida',s:'D₂ o z₂',u:'mm o —',c:'p',t:'Diámetro o número de dientes de la conducida.'},c1n:{n:'Velocidad de entrada',s:'n₁',u:'rpm',c:'w',t:'Velocidad de la motriz.'},
  c2p:{n:'Potencia',s:'P',u:'W',c:'p',t:'Déjala vacía si quieres calcularla.'},c2n:{n:'Velocidad',s:'n',u:'rpm',c:'w',t:'Déjala vacía si quieres calcularla.'},c2m:{n:'Par',s:'M',u:'N·m',c:'t',t:'Déjalo vacío si quieres calcularlo.'},
  c3m:{n:'Módulo',s:'m',u:'mm',c:'p',t:'Tamaño del diente.'},c3a:{n:'Dientes de la rueda 1',s:'z₁',u:'—',c:'p',t:'Rueda motriz.'},c3b:{n:'Dientes de la rueda 2',s:'z₂',u:'—',c:'p',t:'Rueda conducida.'},
@@ -37,12 +58,13 @@ const V={
  c5t:{n:'Mecanismo',s:'—',u:'—',c:'n',t:'Piñón-cremallera o tornillo-tuerca.'},c5a:{n:'Módulo o paso',s:'m / p',u:'mm',c:'p',t:'Módulo del piñón o paso del tornillo.'},c5b:{n:'Dientes o entradas',s:'z / e',u:'—',c:'p',t:'Número de dientes del piñón o de entradas del tornillo.'},c5n:{n:'Velocidad de giro',s:'n',u:'rpm',c:'w',t:'Revoluciones por minuto.'},
  c6r:{n:'Radio de la manivela',s:'r',u:'mm',c:'p',t:'Longitud de la manivela.'},c6l:{n:'Longitud de la biela',s:'L',u:'mm',c:'p',t:'Debe ser mayor que r.'},c6t:{n:'Ángulo',s:'θ',u:'º',c:'t',t:'Entre 0º y 360º.'}};
 const KPI={};
-const THEO={poleas:'poleas',engranajes:'engranajes',sinfin:'sinfin',movimiento:'lineal',calculos:'formulario'};
+const THEO={poleas:'poleas',engranajes:'engranajes',sinfin:'sinfin',movimiento:'lineal',diseno:'diseno',calculos:'formulario'};
 const H={
 poleas:{icon:'🔄',title:'Simulación 1 · Poleas y correa',intro:`<p>Una polea motriz arrastra a otra conducida con una correa. Cambia los diámetros y observa la velocidad y el par de salida, la velocidad de la correa y su longitud aproximada.</p>`,vars:['plN','plD1','plD2','plM','plEta','plC'],tech:`<div class="eqb">i = n₂/n₁ = D₁/D₂ · M₂ = η·M₁/i · P₂ = η·P₁ · v = π·D₁·n₁/60 · L ≈ 2C + π(D₁+D₂)/2 + (D₂−D₁)²/4C</div>`},
 engranajes:{icon:'⚙️',title:'Simulación 2 · Engranajes',intro:`<p>Un par de ruedas dentadas o un tren compuesto de dos etapas. Se calculan la relación, la velocidad y el par de salida y, para el par, los diámetros y la distancia entre ejes.</p>`,vars:['enTipo','enZ1','enZ2','enZ3','enZ4','enM','enN','enMo','enEta'],tech:`<div class="eqb">d = m·z · a = m(z₁+z₂)/2 · i = z₁/z₂ · tren: i = (z₁/z₂)(z₃/z₄) · M₂ = η<sup>k</sup>·M₁/i</div>`},
 sinfin:{icon:'🐛',title:'Simulación 3 · Tornillo sin fin y corona',intro:`<p>Un tornillo sin fin mueve una corona con el eje cruzado a 90º. Se obtiene una gran reducción de velocidad en una sola etapa y se indica si el mecanismo es irreversible.</p>`,vars:['sfE','sfZ','sfN','sfM','sfEta'],tech:`<div class="eqb">i = z₁/Z · n₂ = n·z₁/Z · M₂ = η·M₁/i · irreversible (orientativo) si η &lt; 50 %</div>`},
 movimiento:{icon:'↔️',title:'Simulación 4 · Transformación del movimiento',intro:`<p>Mecanismos que convierten un giro en un movimiento rectilíneo: piñón-cremallera, tornillo-tuerca y biela-manivela.</p>`,vars:['mvTipo','mvM','mvZ','mvP','mvE','mvN','mvR','mvL','mvT'],tech:`<div class="eqb">cremallera: avance = π·m·z · tornillo: avance = p·e · v = avance·n/60 · biela: x = r·cos θ + √(L² − r²·sen² θ), carrera = 2r</div>`},
+diseno:{icon:'🛠️',title:'Simulación 5 · Soportes, diseño y proyecto',intro:`<p>Cuatro apartados: la unión de un pasador a cortadura y la elección de una unión, la selección de la transmisión para una velocidad dada, un ensayo simulado con toma de datos y un proyecto de elevador de cargas.</p>`,vars:['unF','unD','unN','unMat','ueDes','ueCar','ueMat','dsN1','dsN2','dsP','dsEta','exZ1','exZ2','exN','exM','exEta','pjM','pjV','pjR','pjN','pjEta'],tech:`<div class="eqb">τ = F/(n·π·d²/4) · coeficiente = τadm/τ · i = n₂/n₁ · una pareja si R ≤ 5, dos etapas si R ≤ 36, sin fin si R ≤ 100 · η = M₂·n₂/(M₁·n₁) · n tambor = 60·v/(2π·r) · M = m·g·r · P = m·g·v</div>`},
 calculos:{icon:'🧮',title:'Calculadora',intro:`<p>Seis cálculos con su desarrollo: relación de transmisión, par, potencia y velocidad, geometría de un engranaje, tren de engranajes, avance lineal y biela-manivela.</p>`,vars:['c1a','c1b','c1n','c2p','c2n','c2m','c3m','c3a','c3b','c4l','c4n','c5t','c5a','c5b','c5n','c6r','c6l','c6t'],tech:`<div class="eqb">i = D₁/D₂ = z₁/z₂ · P = M·ω · ω = 2π·n/60 · d = m·z · a = m(z₁+z₂)/2 · v = avance·n/60</div>`},
 teoria:{icon:'📖',title:'Recorrido teórico C',intro:`<p>Teoría del bloque C de Tecnología e Ingeniería I dedicada a mecanismos: transmisión, poleas, engranajes, sin fin, transformación del movimiento, con cuestiones resueltas y banco de problemas.</p>`,vars:[],tech:''},
 retos:{icon:'🏆',title:'Retos y test',intro:`<p>Tests de al menos 10 preguntas y retos con datos aleatorios por simulación, y una prueba general que mezcla todo.</p>`,vars:[],tech:''}};

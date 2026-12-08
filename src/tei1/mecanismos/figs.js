@@ -79,4 +79,14 @@ function relacion(){
  const g=bx(20,150,'Entrada','n₁ · M₁ · P₁',KC.acc)+L(170,71,210,71,KC.ln,2)+bx(210,140,'Mecanismo','i = n₂ / n₁',KC.b)+L(350,71,390,71,KC.ln,2)+bx(390,150,'Salida','n₂ = i·n₁ · M₂ = η·M₁/i',KC.g)+
   T(280,138,'P₂ = η·P₁ (si baja la velocidad, sube el par)',{c:KC.mu,s:12});
  return SV.svg(560,160,g,'Esquema de una transmisión de movimiento')}
-return {poleas,engr,tren,sinfin,cremallera,tornillo,biela,relacion,trenEj:()=>tren([20,60,15,45]),poleasEj:()=>poleas(60,120,1500,750),biela0:()=>biela(30,100,50)}})();
+/* Unión a cortadura con un pasador: n = 1 (simple, una sección resistente) o 2 (doble, dos secciones) */
+function union(n){
+ const pl=(y,h,c)=>`<rect x="150" y="${y}" width="260" height="${h}" rx="4" fill="rgba(255,255,255,.05)" stroke="${c}" stroke-width="2"/>`;
+ let g='';
+ if(n===2){g+=pl(34,26,KC.b)+pl(60,40,KC.acc)+pl(100,26,KC.b)+`<rect x="268" y="26" width="24" height="108" rx="3" fill="rgba(126,232,180,.25)" stroke="${KC.g}" stroke-width="2"/>`+
+  L(40,80,150,80,KC.acc,3)+L(410,47,520,47,KC.b,3)+L(410,113,520,113,KC.b,3)+T(95,70,'F',{c:KC.acc,s:14,b:1})+T(465,37,'F/2',{c:KC.b,s:13,b:1})+T(465,131,'F/2',{c:KC.b,s:13,b:1})+T(280,150,'Doble cortadura: dos secciones',{c:KC.mu,s:12})}
+ else{g+=pl(44,32,KC.b)+pl(76,32,KC.acc)+`<rect x="268" y="36" width="24" height="80" rx="3" fill="rgba(126,232,180,.25)" stroke="${KC.g}" stroke-width="2"/>`+
+  L(40,92,150,92,KC.acc,3)+L(410,60,520,60,KC.b,3)+T(95,82,'F',{c:KC.acc,s:14,b:1})+T(465,50,'F',{c:KC.b,s:14,b:1})+T(280,140,'Cortadura simple: una sección',{c:KC.mu,s:12})}
+ g+=T(280,20,'Pasador de diámetro d · τ = F / (n·A)',{c:KC.ln,s:12});
+ return SV.svg(560,160,g,'Unión a cortadura con un pasador')}
+return {poleas,engr,tren,sinfin,cremallera,tornillo,biela,relacion,union,unionEj:()=>union(2),trenEj:()=>tren([20,60,15,45]),poleasEj:()=>poleas(60,120,1500,750),biela0:()=>biela(30,100,50)}})();
