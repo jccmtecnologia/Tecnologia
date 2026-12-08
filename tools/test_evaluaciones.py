@@ -27,7 +27,7 @@ def ok(c, m):
 def rd(p, mode='r'):
     with open(p, mode, **({} if 'b' in mode else {'encoding': 'utf-8'})) as f: return f.read()
 rdc = lambda *r: rd(os.path.join(D, *r))
-CASOJS, ALMJS = rdc('src', 'f2', 'motor', 'caso.js'), rdc('src', 'f2', 'motor', 'almacen.js')
+CASOJS, ALMJS, COPJS = rdc('src', 'f2', 'motor', 'caso.js'), rdc('src', 'f2', 'motor', 'almacen.js'), rdc('src', 'f2', 'motor', 'copia.js')
 MOTOR, EVJS, EVCSS = rdc('src', 'f2', 'motor', 'evaluacion.js'), rdc('src', 'f2', 'evaluaciones.js'), rdc('src', 'f2', 'evaluaciones.css')
 CAT = json.loads(rd(CATP, 'rb'))
 CAMPOS = ('id', 'codigo', 'padre', 'texto')
@@ -163,8 +163,8 @@ scripts = re.findall(r'<script(?![^>]*application/json)[^>]*>(.*?)</script>', HT
 styles = re.findall(r'<style>(.*?)</style>', HTML, re.S)
 SKIN, ROUGH = rdc('src', 'core', 'js', 'skin.js'), rdc('src', 'core', 'vendor', 'rough.js')
 AJUSTES, FXJS = rdc('src', 'core', 'js', 'settings.js') + rdc('src', 'core', 'js', 'sketchy.js'), rdc('src', 'core', 'js', 'fuentes.js')
-ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, ALMJS, EVJS, FXJS, AJUSTES],
-   'página: skin.js, rough.js, motor, caso.js, almacen.js, evaluaciones.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
+ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, ALMJS, COPJS, EVJS, FXJS, AJUSTES],
+   'página: skin.js, rough.js, motor, caso.js, almacen.js, copia.js, evaluaciones.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
 ok(len(styles) == 1 and EVCSS in styles[0] and styles[0].endswith(rdc('src', 'f2', 'profesorado-temas.css')),
    'página: un único bloque de estilos con evaluaciones.css y el adaptador de temas sin cambios, este último al final')
 csp_m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML); csp = csp_m.group(1) if csp_m else ''

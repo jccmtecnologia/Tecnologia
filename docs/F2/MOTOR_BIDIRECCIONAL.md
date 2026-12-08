@@ -155,6 +155,13 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 
 **Almacén (PR-M4a).** `src/f2/motor/almacen.js`: API asíncrona sobre un soporte intercambiable (`localStorage` hoy; IndexedDB solo requiere otro soporte con el mismo contrato). Claves: índice `educapp.f2.motor.v1` (versión del esquema e ids), `educapp.f2.motor.cfg.<id>` y `educapp.f2.motor.esc.<id>`. Escrituras primero del elemento y después del índice; borrado primero del índice. Límites: nombre 80 caracteres, nota 500, 200 configuraciones y 500 escenarios. Un índice dañado o de otra versión deja la página en solo lectura sin modificar nada; un elemento ilegible o suelto se lista aparte sin tocarse; «Borrar todo» elimina solo claves `educapp.f2.motor.*`. Si el navegador no permite almacenar, la página funciona solo en memoria y lo avisa.
 
+**Copia de seguridad, importación y CSV (PR-M4b).** `src/f2/motor/copia.js` (funciones puras) y, en `almacen.js`, `importar` y `volcado`.
+- *Copia JSON* `educapp.f2.motor.copia.v1`: configuraciones y escenarios completos con la fecha, el catálogo y su versión; se puede exportar todo o un solo elemento (mismo formato). No incluye claves de almacenamiento ni preferencias de apariencia. Contiene lo que el docente escribió en nombres y notas, y la página lo avisa. Nombre de archivo: `F2_evaluaciones_<catálogo>_v<versión>_<huella>_<tipo>_<fecha>`.
+- *Importación* (solo JSON): previsualización antes de tocar nada, con cada elemento clasificado como nuevo, ya igual, mismo identificador pero distinto (se añadiría como copia con identificador nuevo) o no válido. El docente elige «Añadir lo nuevo» (no modifica lo existente) o «Reemplazar todo» (confirmación en dos pasos); «Cancelar» no cambia nada. Se rechaza el archivo entero si es de otro formato o versión, de otro catálogo, un volcado «tal cual», trae campos desconocidos o supera los límites. Cada caso se revalida con el mismo validador que la calculadora. Si algo falla a mitad, se restaura el estado anterior.
+- *CSV de escenarios* (no reimportables): «resumen» (una fila por escenario) y «detalle» (una fila por escenario y criterio, con peso, valor fijado, situación y horquilla). UTF-8 con BOM, separador «;», decimales con coma y protección frente a fórmulas (`=`, `+`, `-`, `@` y equivalentes anchos o con espacios previos). Un escenario que ya no se puede recalcular se marca «No recalculable».
+- *Datos dañados o de otra versión*: no se importa ni se modifica nada; se ofrece «Descargar datos tal cual» (`educapp.f2.motor.crudo.v1`, volcado literal de las claves del módulo; tampoco es importable).
+- Es una copia propia de Mis evaluaciones: no se integra en «Tu progreso» ni toca `backup.js` ni el núcleo.
+
 **Control del docente.**
 - Ver qué hay guardado y cuánto ocupa.
 - Borrar un elemento o todo el módulo, con confirmación.
@@ -174,7 +181,7 @@ Ninguna pieza toca `src/core`, `pau*.js`, `scorm.js`, `asignatura.json`, `lab.js
 4. **PR-M3** · plantilla de hoja de cálculo (.xlsx, piloto TI II): `tools/plantilla_xlsx.py` y `tools/test_plantilla.py` (LibreOffice recalcula escenarios y se comparan con el motor web).
 5. **PR-M4** · módulo F2 «Mis evaluaciones», en dos PR (§6.1):
    - **PR-M4a** · página `tei2/profesorado/evaluaciones/`, formato del caso (`src/f2/motor/caso.js`), almacén en el navegador (`src/f2/motor/almacen.js`), botón «Guardar en Mis evaluaciones» y «Abrir en la calculadora»; `tools/test_evaluaciones.py`.
-   - **PR-M4b** · exportar/importar (JSON de copia de seguridad y CSV de escenarios), previsualización de importación y migración de esquema.
+   - **PR-M4b** · copia de seguridad JSON (completa o de un elemento), importación con previsualización («Añadir lo nuevo» / «Reemplazar todo»), CSV de escenarios (resumen y detalle) y descarga «tal cual» de datos dañados (`src/f2/motor/copia.js`, `importar` y `volcado` en `almacen.js`; `tools/test_copia.py`). La migración de esquema queda para cuando exista una segunda versión.
 6. **PR-M5** · exportación para EducamosCLM (tras verificar el formato).
 
 Ampliar a otras materias consiste en usar su catálogo: el motor no cambia. Los catálogos en `borrador` (TECD, DESD, PROR, DSDO, DASP, TI I) pueden usarse con aviso visible de su estado; decisión abierta (§10).

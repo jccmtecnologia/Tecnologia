@@ -129,12 +129,47 @@ function crear(backend,opciones){
       for(const k of await backend.claves())await backend.remove(k);
     });
   }
+  /* PR-M4b. Importa registros ya validados por el llamador (F2_COPIA.analizar).
+     modo «anadir»: añade lo recibido sin tocar lo existente; un id ya ocupado recibe un id nuevo (copia).
+     modo «reemplazar»: lo guardado pasa a ser exactamente lo recibido. Si algo falla a mitad, se restaura lo que había. */
+  function importar(sel,modo){
+    return serie(async()=>{
+      if(modo!=='anadir'&&modo!=='reemplazar')throw new Error('Modo de importación desconocido.');
+      const {bloqueado,indice}=await leerIndice(); if(bloqueado)throw new Error(bloqueado);
+      const recibido={cfg:(sel&&sel.cfgs)||[],esc:(sel&&sel.escs)||[]};
+      for(const t of TIPOS)for(const r of recibido[t])if(validarRegistro(r,t))throw new Error('La copia contiene un elemento no válido.');
+      const idx=modo==='reemplazar'?{esquema:ESQ.indice,version:1,cfg:[],esc:[]}:indice;
+      const nuevos=[]; let copias=0;
+      for(const t of TIPOS)for(const r0 of recibido[t]){
+        let r=r0;
+        if(idx[t].includes(r.id)){r=Object.assign({},r,{id:nuevoId()});while(idx[t].includes(r.id))r.id=nuevoId();copias++;}
+        if(idx[t].length>=LIM[t])throw new Error(`Se superaría el máximo de ${LIM[t]} elementos de este tipo.`);
+        idx[t].push(r.id); nuevos.push([claveDe(t,r.id),JSON.stringify(r)]);
+      }
+      const previas=await backend.claves(), snap=[];
+      for(const k of previas)snap.push([k,await backend.get(k)]);
+      try{
+        for(const [k,v] of nuevos)await backend.set(k,v);
+        await backend.set(CLAVE_INDICE,JSON.stringify(idx));
+        if(modo==='reemplazar'){const conservar=new Set([CLAVE_INDICE,...nuevos.map(x=>x[0])]);for(const k of previas)if(!conservar.has(k))await backend.remove(k);}
+      }catch(e){
+        try{for(const k of await backend.claves())await backend.remove(k);for(const [k,v] of snap)if(v!==null&&v!==undefined)await backend.set(k,v);}
+        catch(e2){throw new Error('La importación falló y no se pudo restaurar lo anterior: '+(e2&&e2.message?e2.message:'error del navegador'));}
+        throw e;
+      }
+      return {recibidos:nuevos.length,copias};
+    });
+  }
+  /* Volcado tal cual de todas las claves del módulo (también si están dañadas o son de otra versión), para conservarlas. */
+  async function volcado(){
+    const r={}; for(const k of (await backend.claves()).sort())r[k]=await backend.get(k); return r;
+  }
   async function uso(){
     let caracteres=0; const claves=await backend.claves();
     for(const k of claves){const v=await backend.get(k);caracteres+=k.length+(v===null||v===undefined?0:String(v).length);}
     return {claves:claves.length,caracteres};
   }
-  return Object.freeze({persistente:!!backend.persistente,cargar,guardar,actualizar,borrar,borrarTodo,uso});
+  return Object.freeze({persistente:!!backend.persistente,cargar,guardar,actualizar,borrar,borrarTodo,importar,volcado,uso});
 }
-root.F2_ALMACEN=Object.freeze({PREFIJO,CLAVE_INDICE,ESQUEMAS:ESQ,LIMITES:LIM,crear,memoria,localStorageBackend});
+root.F2_ALMACEN=Object.freeze({PREFIJO,CLAVE_INDICE,ESQUEMAS:ESQ,LIMITES:LIM,validarRegistro,crear,memoria,localStorageBackend});
 })(typeof window!=='undefined'?window:globalThis);
