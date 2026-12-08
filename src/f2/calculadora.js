@@ -1,17 +1,18 @@
 /* F2 · Calculadora de evaluación (PR-M2): interfaz del motor bidireccional (src/f2/motor/evaluacion.js, F2_MOTOR).
    Datos: el bloque <script type="application/json" id="f2-calc"> que genera build.py a partir del catálogo curricular
    (src/curriculo/<norma>/<materia>.json): competencias y criterios con su código y texto, sin transformarlos.
-   Reglas: no guarda nada (ni almacenamiento del navegador, ni cookies, ni red); todo el estado vive en memoria y se pierde
+   Reglas: no guarda nada (ni almacenamiento del navegador, ni cookies, ni red; solo conserva plat.style y plat.palette, que gestiona skin.js); todo el estado vive en memoria y se pierde
    al cerrar la página; el texto de los datos se pinta con textContent. Los resultados son propuestas para el docente, no
    calificaciones oficiales. Pesos iniciales iguales (decisión del profesor, 7-12-2026), siempre editables. */
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-calc').textContent);
-const M=window.F2_MOTOR;
+const M=window.F2_MOTOR, C=window.F2_CASO;
 const COMP=D.competencias, CRIT=D.criterios;
 const ESCALA={min:0,max:10};
 const st={pesos:{},valores:{},objetivo:'',objMin:'',objMax:'',modo:'redondeo',paso:'1',precision:'0.01'};
 CRIT.forEach(c=>{st.pesos[c.id]='1';st.valores[c.id]='';});
+const IDS=CRIT.map(c=>c.id), CATID={id:D.catalogo.id,version:D.catalogo.version};
 
 /* ---------- utilidades DOM: todo el texto de los datos va por textContent ---------- */
 function h(tag,attrs,...kids){
@@ -138,8 +139,46 @@ function calcular(){
     hq.textContent='—';si.textContent=r.estado==='incompatible'?'Pendiente (objetivo incompatible)':'Pendiente';
   });
   $('estado-sr').textContent=ESTADOS[r.estado]+(r.propuesta?`. Propuesta común ${fmt(r.propuesta.mostrado,p)}.`:'.');
+  actualizarGuardar();
 }
 
+/* ---------- PR-M4a: intercambio con «Mis evaluaciones» (solo por la URL; la calculadora no escribe nada) ---------- */
+function estadoACaso(){
+  const pesos={}, valores={};
+  for(const c of CRIT){
+    const p=num(st.pesos[c.id]); if(p===null)return null;
+    pesos[c.id]=p;
+    const v=num(st.valores[c.id]); if(v!==null)valores[c.id]=v;
+  }
+  let objetivo=null;
+  if(st.modo==='intervalo'){const a=num(st.objMin),b=num(st.objMax);if(a!==null||b!==null){if(a===null||b===null)return null;objetivo={min:a,max:b};}}
+  else{const o=num(st.objetivo);if(o!==null)objetivo=o;}
+  return {esquema:C.ESQUEMA,catalogo:{id:CATID.id,version:CATID.version},pesos,valores,objetivo,modo:st.modo,paso:Number(st.paso),precision:Number(st.precision)};
+}
+function actualizarGuardar(){
+  const a=$('b-guardar'), caso=estadoACaso(), v=caso?C.validar(caso,IDS,CATID):{ok:false};
+  if(v.ok){a.setAttribute('href','../evaluaciones/'+C.hashDe(v.caso));a.removeAttribute('aria-disabled');a.removeAttribute('title');a.removeAttribute('role');}
+  else{a.removeAttribute('href');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');a.setAttribute('title','Corrige los datos para poder guardar');}
+}
+function aplicarCaso(c){
+  IDS.forEach(id=>{st.pesos[id]=String(c.pesos[id]);st.valores[id]=id in c.valores?String(c.valores[id]):'';});
+  st.modo=c.modo; st.paso=String(c.paso); st.precision=String(c.precision);
+  st.objetivo='';st.objMin='';st.objMax='';
+  if(c.objetivo!==null){if(typeof c.objetivo==='number')st.objetivo=String(c.objetivo);else{st.objMin=String(c.objetivo.min);st.objMax=String(c.objetivo.max);}}
+}
+function cargarDesdeUrl(){
+  const t=C.desdeHash(location.hash); if(t===null)return;
+  const d=C.decodificar(t); let msg, mal=false;
+  if(!d.ok){msg=d.error;mal=true;}
+  else{
+    const v=C.validar(d.caso,IDS,CATID);
+    if(v.ok){aplicarCaso(v.caso);msg='Caso cargado desde «Mis evaluaciones». '+v.avisos.join(' ');}
+    else{msg='No se pudo cargar el caso del enlace: '+v.errores[0];mal=true;}
+  }
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  const w=$('caso-aviso'); w.textContent=msg.trim(); w.classList.toggle('warn',mal); w.classList.toggle('note',!mal); w.hidden=false;
+}
+cargarDesdeUrl();
 pintarConfig(); pintarTabla(); calcular();
 window.F2CALC=Object.freeze({calcular,entrada});
 })();

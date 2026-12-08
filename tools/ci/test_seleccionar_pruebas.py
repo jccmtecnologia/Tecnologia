@@ -388,10 +388,11 @@ FALLAN: test_pau_v2_validator
 
 
 class MotorEvaluacionF2Tests(unittest.TestCase):
-    """PR-M3: el motor de evaluación de F2 (motor, calculadora y plantilla .xlsx) tiene su regla A24, antes de A16."""
-    def test_rutas_del_motor_van_a_a24_con_sus_cuatro_pruebas(self):
-        esperadas = {"test_motor_evaluacion", "test_calculadora", "test_plantilla", "test_profesorado"}
-        for ruta in ("src/f2/motor/evaluacion.js", "src/f2/calculadora.js", "src/f2/calculadora.css", "tools/plantilla_xlsx.py"):
+    """PR-M3 y PR-M4a: el motor de evaluación de F2 (motor, caso, almacén, calculadora, Mis evaluaciones y plantilla .xlsx) tiene su regla A24, antes de A16."""
+    def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
+        esperadas = {"test_motor_evaluacion", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_profesorado"}
+        for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
+                     "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/plantilla_xlsx.py"):
             with self.subTest(ruta=ruta):
                 rule, tests, unknown = match_rule(ruta, DATA)
                 self.assertEqual(rule["id"], "A24")

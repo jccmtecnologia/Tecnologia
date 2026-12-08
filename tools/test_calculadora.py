@@ -48,9 +48,10 @@ MOTOR = rdc('src', 'f2', 'motor', 'evaluacion.js')
 SKIN, ROUGH = rdc('src', 'core', 'js', 'skin.js'), rdc('src', 'core', 'vendor', 'rough.js')
 AJUSTES = rdc('src', 'core', 'js', 'settings.js') + rdc('src', 'core', 'js', 'sketchy.js')
 CALCJS, FXJS = rdc('src', 'f2', 'calculadora.js'), rdc('src', 'core', 'js', 'fuentes.js')
+CASOJS = rdc('src', 'f2', 'motor', 'caso.js')   # PR-M4a: formato de intercambio con «Mis evaluaciones» (puro)
 ok(MOTOR in scripts, 'motor: el código embebido es idéntico a src/f2/motor/evaluacion.js')
-ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CALCJS, FXJS, AJUSTES],
-   'página: scripts skin.js, rough.js, motor, calculadora.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
+ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, CALCJS, FXJS, AJUSTES],
+   'página: scripts skin.js, rough.js, motor, caso.js, calculadora.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
 TEMAS = rdc('src', 'f2', 'profesorado-temas.css')
 ok(len(styles) == 1 and rdc('src', 'f2', 'calculadora.css') in styles[0] and rdc('src', 'core', 'css', 'fuentes.css') in styles[0] and styles[0].endswith(TEMAS),
    'página: un único bloque de estilos con calculadora.css, fuentes.css y el adaptador de temas sin cambios, este último al final')
