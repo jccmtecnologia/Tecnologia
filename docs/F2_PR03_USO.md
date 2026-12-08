@@ -39,9 +39,9 @@ No es un cuaderno de evaluación, un libro de calificaciones ni una herramienta 
 
 ## Privacidad y aislamiento
 
-- No carga `plat.js`, `skin.js`, `nav.js`, `settings.js`, `backup.js`, `pwa.js` ni código de laboratorio; el JS y el CSS propios están en `src/f2/` y se incrustan en la página.
-- No usa `localStorage`, `sessionStorage`, IndexedDB, Cache Storage ni cookies, ni para leer. Por eso no sigue el tema elegido en ⚙ y tiene un aspecto fijo.
-- CSP de la página: `default-src 'none'`, `connect-src 'none'` y solo el script propio por su huella.
+- No carga `plat.js`, `nav.js`, `backup.js`, `pwa.js` ni código de laboratorio. Reutiliza solo el sistema visual común (`skin.js`, `rough.js`, `settings.js`, `sketchy.js`): sigue el estilo y la paleta elegidos en ⚙ (seis estilos, siete paletas, los mismos que el resto de EducApp). El JS y el CSS propios están en `src/f2/` y se incrustan en la página, igual que el adaptador de temas `profesorado-temas.css`.
+- Solo conserva en este dispositivo tus preferencias de apariencia: lee `plat.style` y `plat.palette` (y las claves heredadas `plat.theme`, `mt_theme`) y solo escribe `plat.style` y `plat.palette`. No usa `sessionStorage`, IndexedDB, Cache Storage ni cookies, y el panel ⚙ no copia ni restaura datos (sin «Tu progreso»).
+- CSP de la página: `default-src 'none'`, `connect-src 'none'`, `font-src 'self'`, `img-src 'self' data:` y cada script y estilo autorizado por su huella (sin `unsafe-inline`).
 
 ## Sin conexión
 

@@ -3,8 +3,9 @@
 
 A. Sin navegador: datos embebidos (competencias y criterios del catálogo, sin transformar), motor embebido idéntico a
    src/f2/motor/evaluacion.js, CSP por huellas sin red ni estilos o scripts en línea no autorizados, análisis estático del
-   código (sin almacenamiento ni red), enlace desde la página del profesorado, service worker y ventana de fuentes oficiales.
-B. Con navegador (Playwright + Chrome): trampas de almacenamiento antes de cualquier script (cualquier acceso hace fallar),
+   código (sin red ni runtime del alumnado; persistencia solo de apariencia), enlace desde la página del profesorado, service worker y ventana de fuentes oficiales.
+B. Con navegador (Playwright + Chrome): trampas de almacenamiento antes de cualquier script (solo se admiten las preferencias
+   de apariencia plat.style y plat.palette; cualquier otro acceso hace fallar), contrato visual común (6 estilos x 7 paletas),
    sin errores ni peticiones externas, estado inicial (pesos iguales), cálculo directo, horquillas y recalculo dinámico con
    resultados contrastados en Python, modos del objetivo, incompatible, errores, peso 0, botones, accesibilidad (axe-core),
    móvil y enlace desde el profesorado.
@@ -42,23 +43,33 @@ ok(meta.get('catalogoRuta') == 'src/curriculo/clm-d83-2022/ti.json' and meta.get
    f'datos: ruta de origen y huella SHA-256 del catálogo ({meta.get("huella")})')
 scripts = re.findall(r'<script(?![^>]*application/json)[^>]*>(.*?)</script>', HTML, re.S)
 styles = re.findall(r'<style>(.*?)</style>', HTML, re.S)
-MOTOR = rd(os.path.join(D, 'src', 'f2', 'motor', 'evaluacion.js'))
+rdc = lambda *r: rd(os.path.join(D, *r))
+MOTOR = rdc('src', 'f2', 'motor', 'evaluacion.js')
+SKIN, ROUGH = rdc('src', 'core', 'js', 'skin.js'), rdc('src', 'core', 'vendor', 'rough.js')
+AJUSTES = rdc('src', 'core', 'js', 'settings.js') + rdc('src', 'core', 'js', 'sketchy.js')
+CALCJS, FXJS = rdc('src', 'f2', 'calculadora.js'), rdc('src', 'core', 'js', 'fuentes.js')
 ok(MOTOR in scripts, 'motor: el código embebido es idéntico a src/f2/motor/evaluacion.js')
-ok(rd(os.path.join(D, 'src', 'f2', 'calculadora.js')) in scripts and rd(os.path.join(D, 'src', 'f2', 'calculadora.css')) in styles,
-   'página: calculadora.js y calculadora.css embebidos tal cual')
+ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CALCJS, FXJS, AJUSTES],
+   'página: scripts skin.js, rough.js, motor, calculadora.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
+TEMAS = rdc('src', 'f2', 'profesorado-temas.css')
+ok(len(styles) == 1 and rdc('src', 'f2', 'calculadora.css') in styles[0] and rdc('src', 'core', 'css', 'fuentes.css') in styles[0] and styles[0].endswith(TEMAS),
+   'página: un único bloque de estilos con calculadora.css, fuentes.css y el adaptador de temas sin cambios, este último al final')
 csp_m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML)
 csp = csp_m.group(1) if csp_m else ''
 sha = lambda s: "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
 dirs = {d.split()[0]: d.split()[1:] for d in csp.split(';') if d.strip()}
-ok(dirs.get('default-src') == ["'none'"] and dirs.get('connect-src') == ["'none'"] and 'unsafe-inline' not in csp and 'unsafe-eval' not in csp,
-   "CSP: default-src y connect-src 'none', sin unsafe-inline ni unsafe-eval")
-ok(sorted(dirs.get('script-src', [])) == sorted(sha(s) for s in scripts) and sorted(dirs.get('style-src', [])) == sorted(sha(s) for s in styles),
-   f'CSP: cada script ({len(scripts)}) y estilo ({len(styles)}) de la página autorizado por su huella, y nada más')
+ok(dirs.get('default-src') == ["'none'"] and dirs.get('connect-src') == ["'none'"] and 'unsafe-inline' not in csp and 'unsafe-eval' not in csp
+   and dirs.get('font-src') == ["'self'"] and dirs.get('img-src') == ["'self'", 'data:'],
+   "CSP: default-src y connect-src 'none', sin unsafe-inline ni unsafe-eval; fuentes solo del propio origen y data: solo para imágenes")
+ok(dirs.get('script-src', []) == [sha(s) for s in scripts] and dirs.get('style-src', []) == [sha(s) for s in styles],
+   f'CSP: cada script ({len(scripts)}) y estilo ({len(styles)}) de la página autorizado por su huella, en orden, y nada más')
 ok(not re.search(r'\sstyle="', HTML) and not re.search(r'\son[a-z]+="', HTML), 'CSP: sin atributos style ni manejadores en línea')
 codigo = re.sub(r'/\*.*?\*/', '', rd(os.path.join(D, 'src', 'f2', 'calculadora.js')), flags=re.S)
 usa = [p for p in ('localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'innerHTML', 'eval(') if p in codigo]
 ok(not usa, f'estático: calculadora.js no usa almacenamiento, red ni innerHTML {usa}')
-ok(not re.search(r'src="[^"]*\.js"', HTML), 'página: no carga scripts externos (ni del núcleo ni de los laboratorios)')
+ok(not re.search(r'src="[^"]*\.js"', HTML) and 'plat.js' not in HTML and 'PLAT.store' not in HTML, 'página: no carga scripts externos ni plat.js ni PLAT.store')
+claves = sorted(set(re.findall(r"""['"](plat\.[a-z]+|mt_theme)['"]""", SKIN + AJUSTES)))
+ok(set(claves) <= {'plat.style', 'plat.palette', 'plat.theme', 'mt_theme'}, f'estático: las únicas claves de almacenamiento de skin.js y settings.js son de apariencia {claves}')
 PH = rd(PROF) if os.path.exists(PROF) else ''
 ok(PH.count('href="calculadora/"') == 1, 'profesorado: enlaza una vez la calculadora')
 ok(HTML.count('<a href="../">') == 1, 'calculadora: enlace de retorno a la página del profesorado')
@@ -67,7 +78,7 @@ ok('./tei2/profesorado/calculadora/' in json.loads(re.search(r'const ASSETS = (\
    'service worker: ./tei2/profesorado/calculadora/ está en la lista de recursos precargados')
 ok(HTML.count('data-fx="fx-oficiales"') == 1 and 'id="fx-oficiales"' in HTML and 'Fuentes de consulta' not in HTML,
    'fuentes: «Fuentes oficiales» en el pie (una vez) con su ventana; sin «Fuentes de consulta»')
-ok('Pesos iniciales iguales' in HTML and 'no son calificaciones oficiales' in HTML and 'no guarda ni envía datos' in HTML,
+ok('Pesos iniciales iguales' in HTML and 'no son calificaciones oficiales' in HTML and 'No guarda datos funcionales ni envía información' in HTML,
    'textos: aviso de pesos iniciales iguales, propuestas no oficiales y sin guardar datos')
 
 # ---------------------------------------------------------------- referencia (Python) para los casos de B
@@ -81,13 +92,17 @@ def es(x):   # formato de la página (es-ES, hasta 2 decimales)
 
 # ====================================================================== B. con navegador
 from playwright.sync_api import sync_playwright
-TRAP = r"""(()=>{const log=[];Object.defineProperty(window,'__f2acc',{value:log});
-const trap=(obj,name,label)=>{const d=Object.getOwnPropertyDescriptor(obj,name);if(!d){log.push('sin-descriptor:'+label);return}
- Object.defineProperty(obj,name,{configurable:false,enumerable:d.enumerable,
-  get(){log.push(label+':get');throw new Error('F2: acceso prohibido a '+label)},
-  set(v){log.push(label+':set');throw new Error('F2: acceso prohibido a '+label)}})};
-for(const n of ['localStorage','sessionStorage','indexedDB','cookieStore','caches']){const o=Object.prototype.hasOwnProperty.call(window,n)?window:Window.prototype;if(n in window)trap(o,n,n)}
-trap(Document.prototype,'cookie','document.cookie');
+TRAP = r"""(()=>{const log=[],bad=[],keys=[];Object.defineProperty(window,"__f2acc",{value:log});Object.defineProperty(window,"__f2bad",{value:bad});Object.defineProperty(window,"__f2style",{value:keys});
+const ls=window.localStorage,proto=Storage.prototype,get=proto.getItem,set=proto.setItem,remove=proto.removeItem;
+const allowedRead=new Set(["plat.style","plat.palette","plat.theme","mt_theme"]),allowedWrite=new Set(["plat.style","plat.palette"]);
+proto.getItem=function(k){if(this===ls&&allowedRead.has(String(k))){keys.push("get:"+k);return get.call(this,k)}bad.push("localStorage.getItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.setItem=function(k,v){if(this===ls&&allowedWrite.has(String(k))){keys.push("set:"+k);return set.call(this,k,v)}bad.push("localStorage.setItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.removeItem=function(k){if(this===ls&&allowedWrite.has(String(k))){keys.push("remove:"+k);return remove.call(this,k)}bad.push("localStorage.removeItem:"+k);throw new Error("F2: clave de almacenamiento no visual")};
+proto.clear=function(){bad.push("localStorage.clear");throw new Error("F2: clear de almacenamiento no permitido")};
+const trap=(obj,name,label)=>{const d=Object.getOwnPropertyDescriptor(obj,name);if(!d){log.push("sin-descriptor:"+label);return}Object.defineProperty(obj,name,{configurable:false,enumerable:d.enumerable,get(){log.push(label+":get "+(new Error().stack||"").split("\n").slice(2,3).join(""));throw new Error("F2: acceso prohibido a "+label)},set(){log.push(label+":set");throw new Error("F2: acceso prohibido a "+label)}})};
+for(const n of ["sessionStorage","indexedDB","cookieStore","caches"]){const o=Object.prototype.hasOwnProperty.call(window,n)?window:Window.prototype;if(n in window)trap(o,n,n)}
+trap(Document.prototype,"cookie","document.cookie");
+if(navigator.serviceWorker){const r=navigator.serviceWorker.register.bind(navigator.serviceWorker);navigator.serviceWorker.register=(...a)=>{log.push("serviceWorker.register");return r(...a)}}
 })();"""
 AXE = os.path.join(D, 'node_modules', 'axe-core', 'axe.min.js')
 S = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', DIST], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
@@ -161,14 +176,32 @@ try:
         ok(pg.locator('#estado-sr').get_attribute('role') == 'status' and 'Objetivo compatible' in pg.locator('#estado-sr').text_content(),
            'accesibilidad: el resultado se anuncia en una región role="status"')
         # ---------- sin almacenamiento, sin errores, sin red
-        acc = pg.evaluate('window.__f2acc.slice()')
-        ok(not acc, f'almacenamiento: 0 accesos a localStorage, sessionStorage, indexedDB, cookieStore, caches o cookies {acc[:3]}')
+        acc = pg.evaluate('window.__f2acc.slice()') + pg.evaluate('window.__f2bad.slice()')
+        ok(not acc, f'almacenamiento: sin accesos funcionales; solo se admiten plat.style y plat.palette {acc[:3]}')
         ok(not errs, f'consola: sin errores ni avisos (incluidas violaciones de la CSP) {errs[:3]}')
         ok(all(u.startswith(U) for u in reqs) and not [u for u in reqs if re.search(r'\.js($|\?)', u)],
            f'red: solo peticiones al propio origen y ningún script externo {[u for u in reqs if not u.startswith(U)][:2]}')
         pg.screenshot(path=os.path.join(SH, 'f2_calculadora.png'), full_page=False)
-        pg.evaluate("try{localStorage.length}catch(e){}")
-        ok(any(x.startswith('localStorage:get') for x in pg.evaluate('window.__f2acc.slice()')), 'almacenamiento (control): la trampa detecta un acceso deliberado')
+        pg.evaluate("try{localStorage.getItem('f2.clave-funcional')}catch(e){}")
+        ok(any(x.startswith('localStorage.getItem:f2.clave-funcional') for x in pg.evaluate('window.__f2bad.slice()')), 'almacenamiento (control): la trampa detecta un acceso deliberado a una clave no visual')
+        # ---------- contrato visual común: 6 estilos x 7 paletas
+        pg2 = b.new_context(viewport={'width': 1280, 'height': 900}).new_page(); pg2.add_init_script(TRAP)
+        pg2.goto(U + 'tei2/profesorado/calculadora/'); pg2.wait_for_timeout(300); pg2.locator('#setBtn').click(); pg2.wait_for_timeout(80)
+        ok(pg2.locator('#setPanel input[name=setSty]').count() == 6 and pg2.locator('#setPanel input[name=setPal]').count() == 7 and pg2.locator('#setPanel').get_attribute('data-keys') == '',
+           'tema: el selector ofrece seis estilos y siete paletas comunes y no copia datos funcionales (data-keys vacío)')
+        comb = []
+        for est in ['glass', 'classic', 'paper', 'doodle', 'sketch', 'rough']:
+            pg2.locator(f'#setPanel input[name=setSty][value="{est}"]').check(force=True)
+            for pal in ['actual', 'dark', 'violet', 'ocean', 'mint', 'sunset', 'peach']:
+                pg2.locator(f'#setPanel input[name=setPal][value="{pal}"]').check(force=True)
+                e2 = pg2.evaluate('({s:document.documentElement.dataset.style,p:document.documentElement.dataset.pal,b:document.body.className})')
+                comb.append(e2['s'] == est and e2['p'] == pal and ('st-' + est) in e2['b'])
+        ok(len(comb) == 42 and all(comb), f'tema: las 42 combinaciones se aplican ({sum(comb)}/42)')
+        pg2.locator('#setPanel input[name=setSty][value="glass"]').check(force=True)
+        esc = {x.split(':', 1)[1] for x in pg2.evaluate('window.__f2style.slice()') if x.startswith('set:')}
+        ok(pg2.evaluate('window.__f2bad.slice()') == [] and esc == {'plat.style', 'plat.palette'}, f'tema: solo se escriben plat.style y plat.palette {sorted(esc)}')
+        ok(pg2.evaluate("getComputedStyle(document.body).backgroundColor") != 'rgba(0, 0, 0, 0)', 'tema: el fondo del estilo vidrio no es transparente')
+        pg2.context.close()
         ctx.close()
         # ---------- accesibilidad (axe-core; contexto con bypass_csp para poder inyectarlo)
         if os.path.exists(AXE):
@@ -179,7 +212,7 @@ try:
             r1 = pg.evaluate(run)
             pg.locator('footer [data-fx="fx-oficiales"]').click(); pg.wait_for_timeout(150); r2 = pg.evaluate(run); pg.keyboard.press('Escape')
             ok(not r1 and not r2, f'accesibilidad: axe-core sin fallos graves (con resultado y con la ventana de fuentes oficiales) {r1} {r2}')
-            ok(pg.evaluate('window.__f2acc.length') == 0, 'accesibilidad: 0 accesos al almacenamiento durante la revisión')
+            ok(pg.evaluate('window.__f2acc.length + window.__f2bad.length') == 0, 'accesibilidad: 0 accesos al almacenamiento durante la revisión')
             ctx.close()
         else:
             print('· accesibilidad: axe-core no está instalado (node_modules); se omite')
@@ -188,7 +221,7 @@ try:
         pg.goto(U + 'tei2/profesorado/calculadora/'); pg.wait_for_timeout(300)
         pg.locator('#c-obj').fill('7'); pg.locator(f'[data-valor="{IDS[0]}"]').fill('8'); pg.wait_for_timeout(100)
         ov = pg.evaluate('document.documentElement.scrollWidth-innerWidth')
-        ok(ov <= 0 and pg.evaluate('window.__f2acc.length') == 0, f'móvil: sin desplazamiento horizontal en 390 px ({ov}) y sin almacenamiento')
+        ok(ov <= 0 and pg.evaluate('window.__f2acc.length + window.__f2bad.length') == 0, f'móvil: sin desplazamiento horizontal en 390 px ({ov}) y sin almacenamiento')
         pg.screenshot(path=os.path.join(SH, 'f2_calculadora_movil.png'))
         ctx.close()
         # ---------- enlace desde el profesorado

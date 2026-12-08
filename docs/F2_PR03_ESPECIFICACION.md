@@ -115,8 +115,8 @@ Alcances:
 - Página estática; sin backend, API, sesión ni servicios externos.
 - Generar datos embebidos o un JSON estático desde los dos ficheros fuente en el build.
 - JavaScript y CSS propios, aislados de los motores del alumnado.
-- **No cargar `plat.js`, `nav.js`, `settings.js`, `backup.js`, `pwa.js` ni código de laboratorio** salvo justificación imprescindible y revisión explícita; la opción preferente es no cargar ninguno.
-- No leer, escribir, enumerar ni borrar `localStorage`, `sessionStorage`, IndexedDB, cookies ni almacenamiento del navegador.
+- **No cargar `plat.js`, `nav.js`, `backup.js`, `pwa.js` ni código de laboratorio.** Única excepción (decisión del profesor, ver `docs/ARQUITECTURA_VISUAL.md`): el sistema visual común (`skin.js`, `rough.js`, `settings.js` y `sketchy.js`), con el selector sin copia de datos (`data-keys` vacío).
+- No leer, escribir, enumerar ni borrar `sessionStorage`, IndexedDB, cookies ni Cache Storage, ni en `localStorage` ninguna clave que no sea de apariencia: solo se leen `plat.style`, `plat.palette` y las claves heredadas `plat.theme` y `mt_theme`, y solo se escriben `plat.style` y `plat.palette`.
 - No incluir identidad, nombres, grupos, notas, intentos, respuestas ni evidencias individuales.
 - No añadir telemetría ni peticiones de red externas.
 - La interfaz debe funcionar sin conexión una vez cargados los recursos estáticos y quedar correctamente incluida en el service worker si el build lo requiere.
@@ -186,7 +186,7 @@ PR-03 estará listo para revisión cuando:
 - Todas las vistas lean los JSON versionados y conserven sus estados.
 - Las advertencias pedagógicas y SCORM sean inequívocas.
 - Filtros, impresión y CSV funcionen y estén probados.
-- No exista acceso a almacenamiento del navegador ni dependencia del runtime del alumnado.
+- No exista acceso a almacenamiento del navegador más allá de las preferencias de apariencia (`plat.style`, `plat.palette`) ni dependencia del runtime del alumnado.
 - No haya cambios colaterales en PAU, laboratorios, SCORM o datos congelados.
 - Build, pruebas y CI estén verdes.
 - El PR incluya capturas o una descripción verificable de la página y un resumen del diff.
