@@ -7,7 +7,7 @@
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-eval').textContent);
-const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN;
+const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA;
 const IDS=D.criterios.map(c=>c.id), CAT={id:D.catalogo.id,version:D.catalogo.version};
 const COD=new Map(D.criterios.map(c=>[c.id,c.codigo]));
 const $=id=>document.getElementById(id);
@@ -29,7 +29,7 @@ let backend, motivoMemoria=null;
 try{backend=A.localStorageBackend(window.localStorage);}
 catch(e){backend=A.memoria();motivoMemoria='El navegador no permite guardar datos (¿navegación privada o almacenamiento bloqueado?).';}
 const almacen=A.crear(backend);
-const st={cfgs:[],escs:[],ilegibles:[],bloqueado:null,uso:null,recibido:null,errorRecibido:null,confirmando:null,mensaje:''};
+const st={cfgs:[],escs:[],ilegibles:[],bloqueado:null,uso:null,recibido:null,errorRecibido:null,confirmando:null,mensaje:'',importacion:null,errorImportacion:null};
 
 /* ---------- resumen de un caso con el motor (el mismo cálculo que la calculadora) ---------- */
 function resumen(caso){
@@ -52,6 +52,61 @@ function resumen(caso){
 const abrirHref=caso=>'../calculadora/'+C.hashDe(caso);
 const fechaLeg=iso=>{const d=new Date(iso);return Number.isNaN(d.getTime())?'':d.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});};
 
+/* ---------- exportación (PR-M4b): archivos generados en el navegador, sin red ---------- */
+const dia=()=>new Date().toISOString().slice(0,10);
+const nombreBase=()=>`F2_evaluaciones_${D.catalogo.id.replace(/[^A-Za-z0-9.-]+/g,'-')}_v${D.catalogo.version}_${D.meta.huella}`;
+function descargar(nombre,contenido,tipo){
+  const u=URL.createObjectURL(new Blob([contenido],{type:tipo+';charset=utf-8'})), a=h('a',{href:u,download:nombre});
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+const ahoraISO=()=>new Date().toISOString();
+function exportarCopia(registros,sufijo,aviso){
+  descargar(`${nombreBase()}_${sufijo}_${dia()}.json`,K.texto(K.crear(registros,CAT,ahoraISO())),'application/json');
+  anunciar(aviso+' Contiene lo que escribiste en nombres y notas: no incluyas datos del alumnado.');
+}
+function exportarCSV(tipo){
+  const ctx={escs:st.escs,D,M,C,ids:IDS};
+  descargar(`${nombreBase()}_escenarios_${tipo}_${dia()}.csv`,tipo==='resumen'?K.csvResumen(ctx):K.csvDetalle(ctx),'text/csv');
+  anunciar(`Archivo CSV generado (${tipo} de escenarios, ${st.escs.length}). Codificación UTF-8, separador «;».`);
+}
+async function exportarCrudo(){
+  try{descargar(`${nombreBase()}_datos_tal_cual_${dia()}.json`,K.texto(K.crearCrudo(await almacen.volcado(),ahoraISO())),'application/json');
+    anunciar('Datos descargados tal cual. Este archivo sirve para conservarlos; no se puede importar.');}
+  catch(e){anunciar('No se pudieron leer los datos para descargarlos: '+(e&&e.message?e.message:'error del navegador')+'.',true);}
+}
+/* ---------- importación (PR-M4b): previsualización antes de tocar nada ---------- */
+function elegirArchivo(f){
+  st.importacion=null; st.errorImportacion=null;
+  if(!f){pintar();return;}
+  if(f.size>2000000){st.errorImportacion='El archivo es demasiado grande para ser una copia de Mis evaluaciones.';pintar();return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    const an=K.analizar(String(r.result),{ids:IDS,catalogo:CAT,C,A,existentes:{cfgs:st.cfgs,escs:st.escs}});
+    if(an.ok)st.importacion=Object.assign({nombre:f.name.slice(0,120)},an); else st.errorImportacion=an.error;
+    st.confirmando=null; pintar(); anunciar(an.ok?'Copia leída: revisa la previsualización antes de importar.':st.errorImportacion,!an.ok);
+  };
+  r.onerror=()=>{st.errorImportacion='No se pudo leer el archivo.';pintar();};
+  r.readAsText(f);
+}
+function aplicarImportacion(modo){
+  const an=st.importacion, sel=K.seleccion(an,modo), n=sel.cfgs.length+sel.escs.length;
+  ejecutar(async()=>{const res=await almacen.importar(sel,modo);st.importacion=null;st.errorImportacion=null;return res;},
+    res=>`Importados ${n} ${n===1?'elemento':'elementos'}${modo==='reemplazar'?' (se reemplazó lo anterior)':''}${res&&res.copias?` (${res.copias} con identificador nuevo porque ya había otro distinto)`:''}.`);
+}
+const ETQ_ESTADO={nuevo:'Nuevo',igual:'Ya está igual',distinto:'Coincide el identificador pero es distinto (se añadiría como copia)',invalido:'No válido'};
+function panelImportacion(){
+  if(st.errorImportacion)return h('div',{class:'warn',id:'imp-error'},h('p',{text:st.errorImportacion}),h('button',{class:'btn',type:'button',id:'b-imp-cerrar',onclick:()=>{st.errorImportacion=null;pintar();}},'Cerrar'));
+  const an=st.importacion; if(!an)return null; const c=an.cuentas, nuevos=c.nuevo+c.distinto, validos=c.nuevo+c.distinto+c.igual;
+  return h('div',{class:'import',id:'importacion'},h('h3',{text:'Previsualización de la importación'}),
+    h('p',{class:'muted',text:`Archivo ${an.nombre} · copia del ${an.creada.slice(0,10)}`}),
+    h('p',{id:'imp-cuentas',text:`${c.nuevo} nuevos · ${c.distinto} con identificador coincidente pero distintos · ${c.igual} ya iguales · ${c.invalido} no válidos.`}),
+    h('ul',{class:'lista-imp'},an.items.map(i=>h('li',{'data-imp':i.estado,text:`${i.tipo==='esc'?'Escenario':'Configuración'} «${i.registro?i.registro.nombre:i.nombre||'(sin nombre)'}»: ${ETQ_ESTADO[i.estado]}${i.motivo?' ('+i.motivo+')':''}`}))),
+    h('div',{class:'actions'},
+      nuevos?h('button',{class:'btn principal',type:'button',id:'b-imp-anadir',onclick:()=>aplicarImportacion('anadir')},`Añadir lo nuevo (${nuevos})`):null,
+      validos?bloqueConfirmar('imp-reemplazar',`Reemplazar todo lo guardado por la copia (${validos})`,()=>aplicarImportacion('reemplazar')):null,
+      h('button',{class:'btn',type:'button',id:'b-imp-cancelar',onclick:()=>{st.importacion=null;st.confirmando=null;pintar();}},'Cancelar')),
+    h('p',{class:'privacidad',text:'Reemplazar borra lo que tienes guardado y no se puede deshacer: descarga antes una copia. Si algo falla durante la importación, se restaura lo que había.'}));
+}
 /* ---------- acciones ---------- */
 function anunciar(t,error){
   st.mensaje=t; const g=$('guardado'); g.textContent=t; g.classList.toggle('error',!!error);
@@ -64,7 +119,7 @@ async function recargar(){
   pintar();
 }
 async function ejecutar(f,ok){
-  try{await f();anunciar(ok+(almacen.persistente?' Guardado en este navegador.':' Solo en memoria: se perderá al cerrar la página.'));}
+  try{const r=await f();anunciar((typeof ok==='function'?ok(r):ok)+(almacen.persistente?' Guardado en este navegador.':' Solo en memoria: se perderá al cerrar la página.'));}
   catch(e){anunciar('No se pudo completar la operación: '+(e&&e.message?e.message:'error del navegador')+'.',true);}
   st.confirmando=null; await recargar();
 }
@@ -108,6 +163,7 @@ function tarjeta(tipo,r){
         h('label',{for:'t-'+clave},'Nota (sin nombres ni datos del alumnado)',nota),
         h('button',{class:'btn',type:'button','data-guardar-edicion':clave,
           onclick:()=>ejecutar(()=>almacen.actualizar(tipo,r.id,{nombre:nombre.value,nota:nota.value}),'Cambios guardados.')},'Guardar cambios')),
+      h('button',{class:'btn',type:'button','data-exportar':clave,onclick:()=>exportarCopia(tipo==='esc'?{cfgs:[],escs:[r]}:{cfgs:[r],escs:[]},tipo+'-'+r.id.slice(0,8),'Copia de «'+r.nombre+'» descargada.')},'Exportar'),
       bloqueConfirmar(clave,'Eliminar',()=>ejecutar(()=>almacen.borrar(tipo,r.id),'Elemento eliminado.'))));
 }
 function seccionLista(titulo,id,items,tipo,vacio){
@@ -136,12 +192,26 @@ function panelRecibido(){
       h('button',{class:'btn',type:'button',id:'b-guardar-cfg',onclick:()=>guardar('cfg',C.soloConfiguracion(st.recibido),'Configuración guardada (solo pesos e interpretación).')},'Guardar solo los pesos como configuración'),
       h('button',{class:'btn',type:'button',id:'b-descartar',onclick:descartarRecibido},'Descartar')));
 }
+function panelDatosBloqueado(){
+  return h('section',{class:'panel active',id:'datos','aria-labelledby':'h-datos'},h('h2',{id:'h-datos'},'Datos guardados en este navegador'),
+    h('p',{class:'muted',text:'Los datos no se modifican. Puedes descargarlos tal cual para conservarlos; el archivo no se puede importar.'}),
+    h('div',{class:'actions'},h('button',{class:'btn principal',type:'button',id:'b-crudo',onclick:exportarCrudo},'Descargar datos tal cual')));
+}
 function panelDatos(){
   const u=st.uso, kb=u?Math.max(1,Math.round(u.caracteres/1024)):null;
   return h('section',{class:'panel active',id:'datos','aria-labelledby':'h-datos'},h('h2',{id:'h-datos'},'Datos guardados en este navegador'),
     h('p',{id:'uso',text:u?`${st.escs.length} ${st.escs.length===1?'escenario':'escenarios'} y ${st.cfgs.length} ${st.cfgs.length===1?'configuración':'configuraciones'} · ${u.claves} ${u.claves===1?'clave':'claves'} · ≈ ${kb} KB (caracteres almacenados).`:'No se pudo medir el espacio ocupado.'}),
     h('p',{class:'muted',text:'Los datos solo están en este navegador de este dispositivo: no se envían ni se sincronizan. Si compartes el equipo (aula, sala de profesores), bórralos al terminar.'}),
-    st.bloqueado?null:h('div',{class:'actions'},bloqueConfirmar('todo','Borrar todos los datos del módulo',()=>ejecutar(()=>almacen.borrarTodo(),'Se borraron todos los datos del módulo.'))));
+    h('div',{class:'actions'},
+      h('button',{class:'btn principal',type:'button',id:'b-copia',onclick:()=>exportarCopia({cfgs:st.cfgs,escs:st.escs},'copia','Copia de seguridad descargada.')},'Descargar copia de seguridad (JSON)'),
+      h('button',{class:'btn',type:'button',id:'b-csv-resumen',onclick:()=>exportarCSV('resumen')},'Descargar CSV de escenarios (resumen)'),
+      h('button',{class:'btn',type:'button',id:'b-csv-detalle',onclick:()=>exportarCSV('detalle')},'Descargar CSV de escenarios (detalle por criterio)'),
+      h('button',{class:'btn',type:'button',id:'b-crudo',onclick:exportarCrudo},'Descargar datos tal cual')),
+    h('p',{class:'privacidad',text:'La copia (JSON) se puede importar de nuevo; los CSV son para abrirlos en una hoja de cálculo y no se importan. «Tal cual» vuelca lo almacenado sin interpretarlo, por si algo no se puede leer. Los archivos incluyen lo que escribiste en nombres y notas.'}),
+    h('div',{class:'import-elegir'},h('label',{for:'f-import'},'Importar una copia de seguridad (.json)'),
+      h('input',{type:'file',id:'f-import',accept:'.json,application/json',onchange:ev=>{const f=ev.target.files&&ev.target.files[0];elegirArchivo(f||null);ev.target.value='';}})),
+    panelImportacion(),
+    h('div',{class:'actions'},bloqueConfirmar('todo','Borrar todos los datos del módulo',()=>ejecutar(()=>almacen.borrarTodo(),'Se borraron todos los datos del módulo.'))));
 }
 function pintar(){
   const aviso=$('aviso-almacen');
@@ -151,12 +221,12 @@ function pintar(){
   if(st.bloqueado)aviso.append(h('p',{text:st.bloqueado+' No se modifican ni se borran; por ahora la página queda en solo lectura.'}));
   const cont=$('contenido-dinamico'); const bloques=[];
   const rec=panelRecibido(); if(rec)bloques.push(rec);
-  if(st.bloqueado){bloques.push(panelDatos());}
+  if(st.bloqueado){bloques.push(panelDatosBloqueado());}
   else{
     bloques.push(seccionLista('Escenarios','esc',st.escs,'esc','Aún no has guardado ningún escenario. Crea uno en la calculadora y pulsa «Guardar en Mis evaluaciones».'));
     bloques.push(seccionLista('Configuraciones','cfg',st.cfgs,'cfg','Aún no has guardado ninguna configuración de pesos.'));
     if(st.ilegibles.length)bloques.push(h('section',{class:'panel active',id:'ilegibles','aria-labelledby':'h-ileg'},h('h2',{id:'h-ileg'},`Datos que no se pueden leer (${st.ilegibles.length})`),
-      h('div',{class:'warn'},h('p',{text:'Estos elementos no se han modificado ni borrado. Se podrán conservar en la copia de seguridad que llegará con la exportación.'})),
+      h('div',{class:'warn'},h('p',{text:'Estos elementos no se han modificado ni borrado. Puedes conservarlos con «Descargar datos tal cual» (en Datos guardados).'})),
       h('ul',{},st.ilegibles.map(i=>h('li',{text:`${i.clave}: ${i.motivo}`})))));
     bloques.push(panelDatos());
   }

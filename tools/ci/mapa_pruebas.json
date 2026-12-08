@@ -27,6 +27,7 @@
     "test_calculadora",
     "test_plantilla",
     "test_evaluaciones",
+    "test_copia",
     "test_backup",
     "test_pau_store",
     "test_pau_v2",
@@ -201,6 +202,13 @@
       "id": "test_evaluaciones",
       "path": "tools/test_evaluaciones.py",
       "scope": "F2 · Mis evaluaciones: formato del caso, almacén en el navegador y conexión con la calculadora",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_copia",
+      "path": "tools/test_copia.py",
+      "scope": "F2 · Mis evaluaciones: copia de seguridad JSON, importación con previsualización y exportación CSV",
       "required": true,
       "dependencies": []
     },
@@ -544,6 +552,7 @@
         "test_calculadora",
         "test_plantilla",
         "test_evaluaciones",
+        "test_copia",
         "test_profesorado"
       ]
     },

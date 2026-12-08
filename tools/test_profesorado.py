@@ -66,8 +66,8 @@ ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copia
 ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], ['motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'evaluaciones.css', 'evaluaciones.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'])
-   and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) in (['evaluacion.js'], ['almacen.js', 'caso.js', 'evaluacion.js'])),
-   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso y el almacén (sin copias de datos)')
+   and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) in (['evaluacion.js'], ['almacen.js', 'caso.js', 'evaluacion.js'], ['almacen.js', 'caso.js', 'copia.js', 'evaluacion.js'])),
+   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso, el almacén y la copia de seguridad (sin copias de datos)')
 # A3 · análisis estático: sin red, sin runtime del alumnado, persistencia limitada al sistema visual común
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
 ejec = [x for x in scripts if 'application/json' not in x[0]]
