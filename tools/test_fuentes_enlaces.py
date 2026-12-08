@@ -13,7 +13,9 @@ Usa dist/ y out/ generados por build.py (tools/test_all.sh lo genera antes). Una
 import copy, glob, html as H, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(D, 'tools'))
+sys.path.insert(0, D)
 from fuentes_enlaces import filas_oficiales, validar_consulta, cargar_consulta, SCHEMA_CONSULTA
+import build as build_module
 from validar_fuentes import load_registry
 DIST, OUT = os.path.join(D, 'dist'), os.path.join(D, 'out')
 AXE = os.path.join(D, 'node_modules', 'axe-core', 'axe.min.js')
@@ -131,7 +133,16 @@ if REF_OF:
     hrefs = re.findall(r'<a href="([^"]*)" target="_blank" rel="noopener noreferrer">', REF_OF)
     ok(hrefs == [H.escape(f['url']) for f in FILAS if f['url']] and len(hrefs) == REF_OF.count('<a '), 'criterio 5: los enlaces son los destinos registrados, en orden, con target y rel seguros')
     ok(all(u.startswith('https://') for u in hrefs), 'criterio 5: todos los enlaces son HTTPS')
-    ok(REF_OF.count('(enlace pendiente)') == 2, 'criterio 5: las fuentes sin URL se muestran sin enlace, con «(enlace pendiente)»')
+    pendientes_esperados = sum(1 for f in FILAS if not f['url'])
+    ok(REF_OF.count('(enlace pendiente)') == pendientes_esperados,
+       f'criterio 5: las {pendientes_esperados} fuentes sin URL se muestran sin enlace, con «(enlace pendiente)»')
+    # Regresión aislada: la rama de representación de fuentes sin URL debe seguir mostrando el aviso y no crear un enlace.
+    filas_prueba = [{'nombre': 'Fuente sin URL', 'url': None, 'descripcion': 'Caso de regresión'},
+                    {'nombre': 'Fuente enlazada', 'url': 'https://ejemplo.es/fuente', 'descripcion': 'Caso enlazado'}]
+    html_prueba = build_module.fx_dialogo('fx-prueba', 'Fuentes de prueba', filas_prueba, 'Sin fuentes')
+    ok(html_prueba.count('(enlace pendiente)') == 1 and 'Fuente sin URL <span class="fx-pend">(enlace pendiente)</span>' in html_prueba
+       and '<a href="https://ejemplo.es/fuente"' in html_prueba and '<a href="None"' not in html_prueba,
+       'criterio 5 (regresión): una fuente sin URL se muestra como pendiente y las fuentes enlazadas conservan su enlace')
     ok('No acredita su vigencia ni su aplicabilidad' in REF_OF and not re.search(r'\bvigente\b|\baplicable\b', REF_OF, re.I), 'oficiales: aviso de que no acredita vigencia ni aplicabilidad, sin afirmarlas')
 vac = [k for k, h in paginas.items() if (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
 ok(not [p for p in glob.glob(os.path.join(D, 'src', '**', 'consulta.json'), recursive=True)] and not vac,
