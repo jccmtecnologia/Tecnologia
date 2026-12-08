@@ -69,3 +69,9 @@ footer{max-width:1180px;margin:0 auto 30px;padding:0 16px;color:var(--muted);fon
  .tag{background:#fff;border-color:#666}
  a{color:#000}.empty{color:#000}
 }
+
+/* Nota semántica contextual: visible al pasar el cursor y al recibir foco (teclado/táctil). */
+.sem-info{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-left:5px;width:1.35em;height:1.35em;border:1px solid var(--line);border-radius:50%;color:var(--blue);font-size:.78em;font-weight:750;font-style:normal;text-decoration:none;cursor:help;vertical-align:middle}
+.sem-info::after{content:attr(data-tooltip);position:absolute;z-index:30;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:min(320px,calc(100vw - 48px));padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);box-shadow:0 6px 24px #0003;font:400 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;white-space:normal;visibility:hidden;opacity:0;pointer-events:none}
+.sem-info:hover::after,.sem-info:focus::after{visibility:visible;opacity:1}
+@media print{.sem-info{display:none}}
