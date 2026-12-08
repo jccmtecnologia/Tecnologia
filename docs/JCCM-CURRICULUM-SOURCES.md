@@ -16,7 +16,8 @@
 | Decreto 83/2022, de 12 de julio | Currículo Bachillerato, anexo II: Desarrollo Digital y Tecnología e Ingeniería II | Fuente base localizada |
 | Corrección de errores del Decreto 83/2022 (DOCM 12-02-2024) | Rectificaciones puntuales del decreto | Revisada para DSDO y previamente para TIN2; se registra sin impacto en los elementos curriculares incorporados. |
 | Decreto 19/2024, de 9 de abril | Modifica el Decreto 83/2022, incluido el régimen de optativas; confirma Desarrollo Digital en 1.º e Investigación y Desarrollo Científico en 2.º | Localizado y cotejado para la adscripción de optativas |
-| Real Decreto 243/2022, de 5 de abril | Enseñanzas mínimas estatales de Bachillerato | Marco estatal; cotejo por elemento pendiente cuando proceda |
+| Real Decreto 243/2022, de 5 de abril | Enseñanzas mínimas estatales de Bachillerato | Texto consolidado BOE enlazado; última actualización publicada 02-07-2026. El índice oficial registra corrección de errores de 14-10-2022 y modificaciones por RD 205/2023 y RD 535/2026. El cotejo de aplicabilidad curricular por elemento sigue pendiente. |
+| Orden 187/2022, de 27 de septiembre | Evaluación en Bachillerato en Castilla-La Mancha; referencia de evaluación para las materias de Bachillerato | Fuente identificada en el portal oficial de Educación JCCM y enlazada mediante ELI DOCM; texto y modificaciones pendientes de cotejo. No es fuente de competencias ni saberes curriculares. |
 
 ## Formación Profesional — Mecatrónica Industrial
 | Fuente | Aplicación en este alcance | Estado de revisión |
@@ -40,7 +41,8 @@
 - Decreto 83/2022 (Bachillerato): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf
 - Corrección de errores Decreto 83/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf
 - Decreto 19/2024: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm
-- Real Decreto 243/2022: https://www.boe.es/eli/es/rd/2022/04/05/243
+- Real Decreto 243/2022 (texto consolidado, actualización publicada 02-07-2026): https://www.boe.es/eli/es/rd/2022/04/05/243/con
+- Orden 187/2022 (ELI DOCM): https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187
 - Real Decreto 659/2023: https://www.boe.es/eli/es/rd/2023/07/18/659
 - Documento curricular JCCM módulo GS 1665: https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf
 - Decreto 80/2024 (CFGS, incluido Mecatrónica Industrial): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf
@@ -55,4 +57,4 @@
 - `sustituida`: norma o fuente sustituida, conservada por trazabilidad.
 - `no-aplicable`: fuente revisada y justificación de no aplicabilidad registrada.
 
-El cotejo asistido no equivale a validación docente ni a dictamen jurídico. Una norma puede estar identificada sin que todos sus anexos hayan sido cotejados. Conservar norma base y registrar modificaciones; no inferir lagunas. El registro no es exhaustivo para FP: la revisión debe ampliarse por familia, ciclo y módulo conforme se incorporen asignaturas. Los cinco catálogos nuevos siguen en `borrador`, pendientes de conformidad docente.
+El cotejo asistido no equivale a validación docente ni a dictamen jurídico. Una norma puede estar identificada sin que todos sus anexos hayan sido cotejados. Conservar norma base y registrar modificaciones; no inferir lagunas. La Orden 187/2022 se ha identificado en el índice oficial de evaluación de Bachillerato; el cotejo íntegro de su articulado y modificaciones sigue pendiente. El RD 243/2022 se ha enlazado a su texto consolidado actualizado, pero su aplicación por elemento curricular no se considera cotejada. El registro no es exhaustivo para FP: la revisión debe ampliarse por familia, ciclo y módulo conforme se incorporen asignaturas. Los seis catálogos incorporados después de TIN2 siguen en `borrador`, pendientes de conformidad docente.
