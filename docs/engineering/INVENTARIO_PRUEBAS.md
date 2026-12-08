@@ -142,6 +142,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 | A13 | `src/tei2/<lab>/lab.json` (cualquiera) | Lo de su laboratorio + C + `test_curriculo` + `test_profesorado` (F2 lee los `lab.json`) | N1+N3 |
 | A14 | `tools/gen_banco_<lab>.py` de A–G de F1 (máquinas, neumática, automáticos, materiales, alterna, digital, secuencial, estructuras) | La prueba de ese laboratorio + C (solo cambia el resultado si se regenera el banco) | N1+N3 |
 | A15 | `src/curriculo/**`, `src/tei2/f2/**`, `tools/validar_curriculo.py`, `tools/validar_correspondencias.py`, `tools/validar_fuentes.py` | `test_curriculo`, `test_catalogos`, `test_fuentes`, `test_profesorado`, `test_fuentes_enlaces` (el registro común alimenta la ventana de fuentes oficiales de todas las páginas) | N1+N2+N3 |
+| A24 | `src/f2/motor/**`, `src/f2/calculadora.*`, `tools/plantilla_xlsx.py` (se evalúa antes que A16) | `test_motor_evaluacion`, `test_calculadora`, `test_plantilla`, `test_profesorado` | N1/N2 |
 | A16 | `src/f2/**` | `test_profesorado` | N1 |
 | A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
 | A18 | `tools/test_<x>.py` o `tools/test_<x>.mjs` (una prueba) | Esa prueba; comprobar también sus dependencias declaradas | N1 |
@@ -156,7 +157,7 @@ Notas:
 - En `main` se ejecuta siempre la suite global. El selector de CI-OPT-01 solo calcula e informa una propuesta; no omite ni sustituye pruebas.
 - La matriz se recalibró tras PR #10, #11 y #23: incluye almacén PAU, motor/validador v2, `test_catalogos` y el registro F2 de fuentes (`test_fuentes`). Su uso actual es exclusivamente experimental en modo sombra; el apartado 7 de `CI_POLICY.md` conserva su estado de propuesta.
 - El mapa de `tools/ci/mapa_pruebas.json` incluye 30 pruebas obligatorias de CI y verifica sus rutas frente a `tools/test_all.sh`. `test_equiv` es condicional a una copia local y no forma parte de CI; su ausencia se informa como `OMITIDA`, nunca PASS.
-- Pendiente (PR-M1/PR-M2/PR-M3): A16 cubre `src/f2/**` con `test_profesorado` y aún no selecciona `test_motor_evaluacion`, `test_calculadora` ni `test_plantilla` para `src/f2/motor/**`, `src/f2/calculadora.*` y `tools/plantilla_xlsx.py`. Afinar las reglas queda para una PR del mapa de CI-OPT-01; mientras tanto la suite global, que se ejecuta siempre, incluye la prueba.
+- Resuelto en PR-M3: la regla A24, antes de A16, selecciona las pruebas del motor de evaluación (motor, calculadora y plantilla). Una herramienta nueva sin clasificar sigue cayendo en A20 (INDETERMINADO), y el paso de comparación de la CI falla hasta que se clasifica.
 - La regla A1 incorpora `tools/ci/**`: cualquier cambio en el propio selector, su mapa o sus pruebas exige selección global en el informe sombra.
 - Es deliberadamente conservadora: A1 y A2 van a global aunque algunas partes del núcleo afecten solo a ciertas páginas; afinarlo requiere evidencia de que no se pierden fallos.
 
