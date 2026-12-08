@@ -41,7 +41,8 @@
 - Decreto 83/2022 (Bachillerato): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf
 - Corrección de errores Decreto 83/2022: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf
 - Decreto 19/2024: https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm
-- Real Decreto 243/2022 (texto consolidado, actualización publicada 02-07-2026): https://www.boe.es/eli/es/rd/2022/04/05/243/con\n- Orden 187/2022 (ELI DOCM): https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187
+- Real Decreto 243/2022 (texto consolidado, actualización publicada 02-07-2026): https://www.boe.es/eli/es/rd/2022/04/05/243/con
+- Orden 187/2022 (ELI DOCM): https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187
 - Real Decreto 659/2023: https://www.boe.es/eli/es/rd/2023/07/18/659
 - Documento curricular JCCM módulo GS 1665: https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf
 - Decreto 80/2024 (CFGS, incluido Mecatrónica Industrial): https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf
