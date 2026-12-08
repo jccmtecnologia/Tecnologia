@@ -598,12 +598,14 @@
             "numero": 82,
             "fecha": "2022-04-06",
             "paginas": null,
-            "url": null,
+            "url": "https://www.boe.es/eli/es/rd/2022/04/05/243/con",
             "estado": "no-consultada",
             "id": "rd243-2022"
           }
         }
-      ]
+      ],
+      "urlOficial": "https://www.boe.es/eli/es/rd/2022/04/05/243/con",
+      "notaEstadoFuente": "El BOE ofrece texto consolidado con última actualización publicada el 02-07-2026. El índice oficial registra corrección de errores de 14-10-2022 y modificaciones por RD 205/2023 y RD 535/2026. Esta identificación no equivale a cotejo curricular: permanece no-consultada y con aplicabilidad pendiente de determinar."
     },
     {
       "id": "o187-2022",
@@ -627,12 +629,14 @@
             "numero": null,
             "fecha": "2022",
             "paginas": null,
-            "url": null,
+            "url": "https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187",
             "estado": "contexto",
             "id": "o187-2022"
           }
         }
-      ]
+      ],
+      "urlOficial": "https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187",
+      "notaEstadoFuente": "El portal oficial de Educación de Castilla-La Mancha incluye la Orden 187/2022 en el apartado de evaluación de Bachillerato. Se incorpora el enlace ELI oficial; el texto y sus modificaciones siguen pendientes de cotejo."
     }
   ],
   "bibliografia": []
