@@ -212,7 +212,6 @@ La aprobación docente de un catálogo no valida automáticamente correspondenci
 ## 8. Estado técnico al preparar esta guía
 
 - Los seis catálogos DESD, DSDO, PROR, TECD, DASP y TIN1 permanecen en `borrador`, con conformidad docente pendiente. TIN2 conserva su estado técnico `publicado`; esto no sustituye la conformidad docente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
-- DASP permanece en `borrador`, con conformidad docente pendiente.
 - TIN2 permanece en `publicado`; la revisión docente debe registrarse separadamente. El criterio sin actividad asociada no debe confundirse con un criterio curricular ausente.
 - PR #19 (`F2.1: cerrar revisión de impacto de correcciones curriculares`) está fusionada en `main`. Su integración no equivale a conformidad docente de los catálogos.
 - Esta guía no modifica catálogos, no crea relaciones F1, no define el método C2 y no autoriza publicación.
