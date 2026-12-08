@@ -2,9 +2,9 @@
 LAB.quiz=function(h){
 const {pick}=h,ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const LABS=[
- {k:'teoria',n:'Teoría',ic:'📚'},{k:'ohm',n:'1 · Ley de Ohm',ic:'⚡'},{k:'asoc',n:'2 · Asociación',ic:'🔀'},{k:'calculos',n:'Calculadora',ic:'🔢'},{k:'general',n:'Prueba general',ic:'🏆'}];
-const NAME={teoria:'Teoría general',ohm:'Simulación 1 · Ley de Ohm',asoc:'Simulación 2 · Asociación de resistencias',calculos:'Calculadora',general:'Prueba general'};
-const GENERAL_PLAN={teoria:3,ohm:3,asoc:3,calculos:3};
+ {k:'teoria',n:'Teoría',ic:'📚'},{k:'ohm',n:'1 · Ley de Ohm',ic:'⚡'},{k:'asoc',n:'2 · Asociación',ic:'🔀'},{k:'esquemas',n:'3 · Esquemas y proyecto',ic:'📐'},{k:'calculos',n:'Calculadora',ic:'🔢'},{k:'general',n:'Prueba general',ic:'🏆'}];
+const NAME={teoria:'Teoría general',ohm:'Simulación 1 · Ley de Ohm',asoc:'Simulación 2 · Asociación de resistencias',esquemas:'Simulación 3 · Esquemas, ensayo y proyecto',calculos:'Calculadora',general:'Prueba general'};
+const GENERAL_PLAN={teoria:3,ohm:3,asoc:3,esquemas:3,calculos:3};
 const nf=(x,d=2)=>Number(Math.round(x*10**d)/10**d).toLocaleString('es-ES',{maximumFractionDigits:d});
 const CH={
 ohm:[
@@ -27,6 +27,19 @@ asoc:[
  ()=>{const V=pick([6,12,24]),R1=pick([50,100,150]),R2=pick([100,200,300]),R3=pick([100,200,600]),x=CC.red('mixta1',V,R1,R2,R3);
   return{t:`Una fuente de <b>${V} V</b> alimenta R₁ = <b>${R1} Ω</b> en serie con R₂ = <b>${R2} Ω</b> y R₃ = <b>${R3} Ω</b> en paralelo. Calcula la resistencia equivalente, la intensidad total (mA) y la tensión en R₂ (V).`,
   f:[{l:'R equivalente',u:'Ω',a:x.Req},{l:'Intensidad total',u:'mA',a:x.I*1000},{l:'V₂',u:'V',a:x.b[1].V}],s:`Rp = ${R2}·${R3}/(${R2}+${R3}) = ${nf(CC.par([R2,R3]),3)} Ω · Req = ${R1} + ${nf(CC.par([R2,R3]),3)} = ${nf(x.Req,3)} Ω · I = ${nf(x.I*1000,2)} mA · V₂ = I·Rp = ${nf(x.b[1].V,3)} V`}}],
+esquemas:[
+ ()=>{let Vs,Vf,If,N,Vr;do{Vs=pick([5,9,12,24]);Vf=pick([1.8,2,2.1,3.2]);If=pick([10,15,20]);N=pick([1,2]);Vr=Vs-N*Vf}while(Vr<1.5);const R=Vr/(If/1000),Pr=Vr*If;
+  return{t:`Se conectan <b>${N}</b> LED en serie, de <b>${nf(Vf,1)} V</b> y <b>${If} mA</b> cada uno, a una fuente de <b>${Vs} V</b>. Calcula la resistencia limitadora (Ω) y la potencia que disipa con esa intensidad (mW).`,
+  f:[{l:'Resistencia',u:'Ω',a:R},{l:'Potencia en la resistencia',u:'mW',a:Pr}],s:`V<sub>R</sub> = ${Vs} − ${N}·${nf(Vf,1)} = ${nf(Vr,2)} V · R = ${nf(Vr,2)}/${nf(If/1000,3)} = ${nf(R,2)} Ω · P = ${nf(Vr,2)}·${If} mA = ${nf(Pr,1)} mW`}},
+ ()=>{const V=pick([6,9,12,24]),R1=pick([100,220,330,470]),R2=pick([100,150,220,470]),m=CC.medidores({V,R1,R2,amp:'serie',volt:'paralelo'}),c=CC.medidores({V,R1,R2,amp:'paralelo',volt:'paralelo'});
+  return{t:`Una fuente de <b>${V} V</b> alimenta <b>R₁ = ${R1} Ω</b> y <b>R₂ = ${R2} Ω</b> en serie. Con un amperímetro en serie y un voltímetro en paralelo con R₂, calcula la intensidad (mA) y la lectura del voltímetro (V). Si el amperímetro se pusiera por error en paralelo con R₁, ¿qué intensidad marcaría (mA)?`,
+  f:[{l:'Intensidad',u:'mA',a:m.A*1000},{l:'Voltímetro',u:'V',a:m.Vm},{l:'Amperímetro en paralelo con R₁',u:'mA',a:c.A*1000}],s:`I = ${V}/(${R1}+${R2}) = ${nf(m.A*1000,3)} mA · V₂ = I·R₂ = ${nf(m.Vm,3)} V · con R₁ cortocircuitada: I = ${V}/${R2} = ${nf(c.A*1000,3)} mA`}},
+ ()=>{const R=pick([100,220,470,1000]),Vs=[3,6,9],E=pick([[.01,-.02,.015],[-.01,.02,-.005],[.005,.01,-.01]]),I=Vs.map((v,k)=>Math.round(v/R*(1+E[k])*1e5)/100),Rm=Vs.reduce((a,v,k)=>a+v/(I[k]/1000),0)/3,err=(Rm-R)/R*100;
+  return{t:`Se ensaya una resistencia de <b>${R} Ω</b> y se miden estas intensidades: <b>${nf(I[0],2)} mA</b> a 3 V, <b>${nf(I[1],2)} mA</b> a 6 V y <b>${nf(I[2],2)} mA</b> a 9 V. Calcula la resistencia media medida (Ω) y su error respecto al valor nominal (%).`,
+  f:[{l:'Resistencia media',u:'Ω',a:Rm},{l:'Error respecto al nominal',u:'%',a:err}],s:`R = V/I en cada medida: ${Vs.map((v,k)=>nf(v/(I[k]/1000),2)).join(' Ω, ')} Ω · media = ${nf(Rm,2)} Ω · error = (${nf(Rm,2)} − ${R})/${R} = ${nf(err,3)} %`}},
+ ()=>{let Vs,Vf,If,Vr;do{Vs=pick([5,9,12,24]);Vf=pick([1.8,2,2.1,3.2]);If=pick([10,15,20]);Vr=Vs-Vf}while(Vr<1.5);const x=CC.led({Vs,Vf,If,N:1});
+  return{t:`Un LED de <b>${nf(Vf,1)} V</b> y <b>${If} mA</b> se alimenta con <b>${Vs} V</b>. Se monta la resistencia comercial de la serie E12 igual o inmediatamente superior a la calculada. ¿Cuál es su valor (Ω) y qué intensidad circula realmente (mA)?`,
+  f:[{l:'Resistencia comercial',u:'Ω',a:x.Rc},{l:'Intensidad real',u:'mA',a:x.I*1000}],s:`R = ${nf(x.Vr,2)}/${nf(If/1000,3)} = ${nf(x.R,2)} Ω ⇒ E12: ${nf(x.Rc,0)} Ω · I = ${nf(x.Vr,2)}/${nf(x.Rc,0)} = ${nf(x.I*1000,3)} mA`}}],
 calculos:[
  ()=>{const L=pick([5,10,20,50]),S=pick([1,1.5,2.5,4]),I=pick([2,5,10]),R=CC.resist(.0172,L,S);
   return{t:`Un cable de cobre (ρ = 0,0172 Ω·mm²/m) de <b>${L} m</b> y <b>${nf(S,1)} mm²</b> transporta <b>${I} A</b>. Calcula su resistencia, la caída de tensión y la potencia que pierde.`,

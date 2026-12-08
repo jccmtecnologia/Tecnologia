@@ -5,13 +5,13 @@
  "title": "Laboratorio de Circuitos de Corriente Continua",
  "short": "Corriente continua",
  "block": "D",
- "card": "Ley de Ohm, potencia y energía, asociación de resistencias en serie, paralelo y mixta, divisor de tensión y balance de un motor de corriente continua.",
- "saberes": "D · Sistemas eléctricos y electrónicos: circuitos y máquinas eléctricas de corriente continua, interpretación y representación esquemática.",
+ "card": "Ley de Ohm, potencia y energía, asociación de resistencias, divisor de tensión y motor de corriente continua; símbolos e instrumentos, ensayo simulado con toma de datos y resistencia limitadora de un LED.",
+ "saberes": "D · Sistemas eléctricos y electrónicos (D.01): circuitos y máquinas eléctricas de corriente continua, interpretación y representación esquemática, cálculo, montaje y experimentación simulada, y aplicación a proyectos.",
  "criterio": "4.2",
  "docTitle": "Laboratorio de Circuitos de Corriente Continua · Tecnología e Ingeniería I",
- "description": "Laboratorio interactivo de corriente continua para Tecnología e Ingeniería I: ley de Ohm con recta V-I, potencia y energía, asociación de resistencias en serie, paralelo y mixta con reparto de tensiones e intensidades, divisor de tensión, resistencia de un conductor y motor de corriente continua, con teoría, test y retos.",
+ "description": "Laboratorio interactivo de corriente continua para Tecnología e Ingeniería I: ley de Ohm con recta V-I, potencia y energía, asociación de resistencias, divisor de tensión, resistencia de un conductor, motor de corriente continua, símbolos e instrumentos de medida, ensayo simulado con toma de datos y proyecto con LED, con teoría, test y retos.",
  "h1": "⚡ Laboratorio de Circuitos de Corriente Continua",
- "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Comprueba la ley de Ohm, resuelve asociaciones de resistencias y calcula potencia, energía y el rendimiento de un motor de corriente continua.",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Comprueba la ley de Ohm, resuelve asociaciones de resistencias, interpreta esquemas, mide con instrumentos simulados y dimensiona un circuito con LED.",
  "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Sistemas eléctricos y electrónicos<br>Uso educativo. Las resistividades son valores orientativos a 20 ºC.",
  "tabs": [
   {
@@ -31,6 +31,10 @@
    "label": "Asociación"
   },
   {
+   "id": "esquemas",
+   "label": "Esquemas y proyecto"
+  },
+  {
    "id": "calculos",
    "label": "Calculadora"
   },
@@ -41,7 +45,7 @@
  ],
  "teoriaPanel": {
   "h2": "Recorrido teórico · Corriente continua",
-  "p": "Magnitudes, ley de Ohm, potencia, asociaciones, leyes de Kirchhoff y motor de corriente continua, con cuestiones resueltas, banco de problemas y resumen."
+  "p": "Magnitudes, ley de Ohm, potencia, asociaciones, leyes de Kirchhoff, motor de corriente continua, esquemas, instrumentos, ensayo y proyecto con LED, con cuestiones resueltas, banco de problemas y resumen."
  },
  "retosPanel": {
   "h2": "Retos y test de autoevaluación",
@@ -58,6 +62,7 @@
   "figs.js",
   "sims_ohm.js",
   "sims_asoc.js",
+  "sims_esquemas.js",
   "sims_calculos.js"
  ]
 }
