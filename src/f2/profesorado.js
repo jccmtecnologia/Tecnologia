@@ -24,10 +24,10 @@ const corrByCrit=c=>CS.filter(x=>x.elemento===c.id);
 const corrByLab=l=>CS.filter(x=>labOf(x.actividad)===l);
 const LABIDS=Object.keys(LABS);
 const SEM_INGENIERIA='En este contexto, «ámbitos de la ingeniería» y «ámbitos de ingeniería» son expresiones semánticamente equivalentes. La diferencia no implica un cambio curricular ni competencial. EducApp unifica la redacción visible como «ámbitos de la ingeniería».';
-function textoCanonico(texto){return String(texto||'').replace(/\bámbitos de ingeniería\b/gi,'ámbitos de la ingeniería')}
+function textoCanonico(texto){return String(texto||'').replace(/ámbitos de ingeniería/gi,'ámbitos de la ingeniería')}
 function competenciaTexto(e){
  const p=h('p',{text:textoCanonico(e.texto)});
- if(/\bámbitos de (?:la )?ingeniería\b/i.test(String(e.texto||'')))
+ if(/ámbitos de (?:la )?ingeniería/i.test(String(e.texto||'')))
   p.append(' ',h('abbr',{class:'sem-info',tabindex:'0',title:SEM_INGENIERIA,'aria-label':SEM_INGENIERIA,'data-tooltip':SEM_INGENIERIA,'data-sem-equivalencia':'ingenieria'},'ⓘ'));
  return p;
 }
