@@ -263,7 +263,7 @@ with sync_playwright() as p:
     # ---- portal: dos tarjetas disponibles y una próxima
     pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
     tarj = pg.locator('.pt-card:not(.off)').all_inner_texts()
-    ok(len(tarj) == 2 and pg.locator('.pt-card.off').count() == 1 and any('Mecanismos' in t and 'problemas resueltos' in t for t in tarj), 'portal de TI I: 2 laboratorios y 1 próximo')
+    ok(len(tarj) == 3 and pg.locator('.pt-card.off').count() == 0 and any('Mecanismos' in t and 'problemas resueltos' in t for t in tarj), 'portal de TI I: 3 laboratorios disponibles y ninguno próximo')
     ok(pg.locator('a[href="mecanismos/"]').count() >= 1, 'portal de TI I: enlace al laboratorio de mecanismos')
     pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500)
     ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')

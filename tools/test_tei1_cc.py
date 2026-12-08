@@ -185,7 +185,7 @@ with sync_playwright() as p:
     ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
     # ---- portal: tarjeta disponible y las dos próximas
     pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
-    ok(pg.locator('.pt-card:not(.off)').count() == 2 and pg.locator('.pt-card.off').count() == 1 and 'problemas resueltos' in pg.locator('.pt-card').first.inner_text(), 'portal de TI I: 2 laboratorios y 1 próximo')
+    ok(pg.locator('.pt-card:not(.off)').count() == 3 and pg.locator('.pt-card.off').count() == 0 and 'problemas resueltos' in pg.locator('.pt-card').first.inner_text(), 'portal de TI I: 3 laboratorios disponibles y ninguno próximo')
     pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500)
     ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')
     # ---- móvil y un solo archivo

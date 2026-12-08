@@ -2,8 +2,7 @@
 
 **Estado:** TI I (`src/tei1/`) es una asignatura nueva:
 
-- **Disponibles:** el laboratorio de corriente continua (bloque D, criterio 4.2) y el de mecanismos (bloque C, criterio 4.1).
-- **Anunciado** («próximamente»): programación textual (E, criterio 5.3).
+- **Disponibles:** corriente continua (bloque D, criterio 4.2), mecanismos (bloque C, criterio 4.1) y programación textual (bloque E, criterio 5.3; ver [TEI1_PROGRAMACION_E.md](TEI1_PROGRAMACION_E.md)).
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de TI I.
 
@@ -29,7 +28,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Comprobación previa de `asignatura.json`.
   - Tarjetas «no disponible» para los laboratorios rotos.
 - `tools/stats.js` y `tools/search_index.js` cargan los `libs` de `lab.json` (en TI I, `cc.js`). El buscador declara los laboratorios que no puede indexar.
-- `tools/test_tei1_cc.py`, `tools/test_tei1_mec.py`, `tools/test_aislamiento.py` y `tools/test_build_seguro.py`, las cuatro obligatorias en `tools/test_all.sh`. Un cambio solo en `src/tei1/mecanismos/` selecciona `test_tei1_mec` (regla A25 de `tools/ci/mapa_pruebas.json`), no `test_tei1_cc`.
+- `tools/test_tei1_cc.py`, `tools/test_tei1_mec.py`, `tools/test_tei1_prog.py`, `tools/test_aislamiento.py` y `tools/test_build_seguro.py`, las cinco obligatorias en `tools/test_all.sh`. Un cambio solo en `src/tei1/mecanismos/` selecciona `test_tei1_mec` (regla A25 de `tools/ci/mapa_pruebas.json`), no `test_tei1_cc`. Igual con `src/tei1/programacion/` y `test_tei1_prog` (regla A26).
 
 ## Independencias
 
@@ -44,6 +43,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 | Funciona en móvil (360 px) y como archivo único sin servidor | `test_tei1_cc` |
 | El laboratorio de mecanismos coincide con modelos independientes en Python: poleas, engranajes y trenes, sin fin, cremallera, tornillo, biela-manivela, calculadora y banco | `test_tei1_mec` |
 | El de mecanismos también funciona en móvil (360 px) y como archivo único | `test_tei1_mec` |
+| El intérprete del laboratorio de programación da las mismas variables, salida y errores que Python real (programas ejecutados con `exec`); sus simulaciones, calculadora y banco coinciden con modelos independientes; funciona en móvil y como archivo único | `test_tei1_prog` |
 | Los 62 artefactos funcionales de TI II no cambian al añadir TI I, ni con TI I rota o mal configurada | `test_aislamiento` B |
 | TI I y TI II no cruzan claves de almacenamiento, ni al copiar ni al restaurar el progreso; TI I no hereda `mt_*` | `test_aislamiento` B (navegador) |
 | Un fallo de compilación de TI I no publica nada a medias y nombra el laboratorio | `test_aislamiento` A |

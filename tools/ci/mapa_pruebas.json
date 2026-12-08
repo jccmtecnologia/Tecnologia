@@ -34,6 +34,7 @@
     "test_pau_v2_validator",
     "test_tei1_cc",
     "test_tei1_mec",
+    "test_tei1_prog",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -252,6 +253,13 @@
       "id": "test_tei1_mec",
       "path": "tools/test_tei1_mec.py",
       "scope": "TI I · laboratorio de mecanismos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_prog",
+      "path": "tools/test_tei1_prog.py",
+      "scope": "TI I · laboratorio de programación",
       "required": true,
       "dependencies": []
     },
@@ -633,6 +641,18 @@
       ],
       "tests": [
         "test_tei1_mec",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A26",
+      "description": "Laboratorio de programación de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/programacion/"
+      ],
+      "tests": [
+        "test_tei1_prog",
         "test_aislamiento",
         "test_build_seguro"
       ]

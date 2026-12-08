@@ -1,0 +1,73 @@
+{
+ "subject": "tei1",
+ "id": "programacion",
+ "icon": "💻",
+ "title": "Laboratorio de Programación Textual",
+ "short": "Programación",
+ "block": "E",
+ "card": "Variables, tipos y expresiones, traza paso a paso de un programa, pruebas y depuración, funciones, e internet de las cosas con protocolos de comunicación; con teoría, test y retos.",
+ "saberes": "E · Sistemas informáticos. Programación (E.01 a E.04): fundamentos de la programación textual, proceso de desarrollo, pruebas y depuración, modularización, internet de las cosas y protocolos de comunicación de redes de dispositivos.",
+ "criterio": "5.3",
+ "docTitle": "Laboratorio de Programación · Tecnología e Ingeniería I",
+ "description": "Laboratorio interactivo de programación textual para Tecnología e Ingeniería I: variables, tipos y expresiones, traza paso a paso de un programa, pruebas y depuración, funciones, internet de las cosas y protocolos de comunicación, con teoría, test y retos.",
+ "h1": "💻 Laboratorio de Programación Textual",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Escribe y ejecuta programas sencillos, sigue su ejecución paso a paso desde un estado inicial, predice el estado final, depúralos con pruebas y aplica la programación a dispositivos conectados.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Sistemas informáticos. Programación<br>Uso educativo. Los programas se ejecutan en un intérprete propio de un subconjunto de Python; los tiempos y volúmenes de datos son orientativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría E"
+  },
+  {
+   "id": "tipos",
+   "label": "Tipos y expresiones"
+  },
+  {
+   "id": "traza",
+   "label": "Traza"
+  },
+  {
+   "id": "depura",
+   "label": "Depuración"
+  },
+  {
+   "id": "iot",
+   "label": "IoT y protocolos"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Programación",
+  "p": "Fundamentos de la programación textual, proceso de desarrollo, estructuras de control, funciones, pruebas y depuración, internet de las cosas y protocolos de comunicación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "prog.js"
+ ],
+ "scripts": [
+  "util.js",
+  "prog.js",
+  "figs.js",
+  "sims_tipos.js",
+  "sims_traza.js",
+  "sims_depura.js",
+  "sims_iot.js",
+  "sims_calculos.js"
+ ]
+}
