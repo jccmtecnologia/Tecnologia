@@ -2,8 +2,8 @@
 
 **Estado:** TI I (`src/tei1/`) es una asignatura nueva:
 
-- **Disponible:** el laboratorio de corriente continua (bloque D, criterio 4.2).
-- **Anunciados** («próximamente»): mecanismos (C, criterio 4.1) y programación textual (E, criterio 5.3).
+- **Disponibles:** el laboratorio de corriente continua (bloque D, criterio 4.2) y el de mecanismos (bloque C, criterio 4.1).
+- **Anunciado** («próximamente»): programación textual (E, criterio 5.3).
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de TI I.
 
@@ -15,6 +15,12 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Banco de 6 problemas.
   - 45 preguntas y 9 generadores de retos.
   - Ayudas e impresión.
+- `src/tei1/mecanismos/`:
+  - Teoría: 11 apartados.
+  - Cuatro simulaciones (poleas y correa, engranajes y trenes, tornillo sin fin, transformación del movimiento) y calculadora de seis cálculos.
+  - Banco de 8 problemas.
+  - 62 preguntas y 15 generadores de retos.
+  - Motor propio `mec.js`, declarado en `libs`. Ayudas e impresión.
 - `src/platform.json` añade `tei1` después de `tei2`.
 - `build.py`:
   - `theme(sid)` para el panel ⚙ por asignatura.
@@ -23,7 +29,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Comprobación previa de `asignatura.json`.
   - Tarjetas «no disponible» para los laboratorios rotos.
 - `tools/stats.js` y `tools/search_index.js` cargan los `libs` de `lab.json` (en TI I, `cc.js`). El buscador declara los laboratorios que no puede indexar.
-- `tools/test_tei1_cc.py`, `tools/test_aislamiento.py` y `tools/test_build_seguro.py`, las tres obligatorias en `tools/test_all.sh`.
+- `tools/test_tei1_cc.py`, `tools/test_tei1_mec.py`, `tools/test_aislamiento.py` y `tools/test_build_seguro.py`, las cuatro obligatorias en `tools/test_all.sh`. Un cambio solo en `src/tei1/mecanismos/` selecciona `test_tei1_mec` (regla A25 de `tools/ci/mapa_pruebas.json`), no `test_tei1_cc`.
 
 ## Independencias
 
@@ -36,6 +42,8 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 |---|---|
 | El laboratorio coincide con modelos independientes en Python: Ohm, asociaciones, conductores, motor y banco | `test_tei1_cc` |
 | Funciona en móvil (360 px) y como archivo único sin servidor | `test_tei1_cc` |
+| El laboratorio de mecanismos coincide con modelos independientes en Python: poleas, engranajes y trenes, sin fin, cremallera, tornillo, biela-manivela, calculadora y banco | `test_tei1_mec` |
+| El de mecanismos también funciona en móvil (360 px) y como archivo único | `test_tei1_mec` |
 | Los 62 artefactos funcionales de TI II no cambian al añadir TI I, ni con TI I rota o mal configurada | `test_aislamiento` B |
 | TI I y TI II no cruzan claves de almacenamiento, ni al copiar ni al restaurar el progreso; TI I no hereda `mt_*` | `test_aislamiento` B (navegador) |
 | Un fallo de compilación de TI I no publica nada a medias y nombra el laboratorio | `test_aislamiento` A |

@@ -1,0 +1,109 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un mecanismo es un conjunto de piezas que transmiten o transforman un movimiento y las fuerzas que lo acompañan. Aquí vas a ver cómo una polea, un engranaje o un tornillo sin fin cambian la velocidad y el par, y cómo otros mecanismos convierten un giro en un movimiento en línea recta.</p>
+<div class="grid">
+<div class="card"><h3>🔄 Poleas y correa</h3><p>Dos poleas unidas por una correa: relación de transmisión, velocidad y par de salida, velocidad de la correa y longitud necesaria.</p><div class="formula">i = n₂/n₁ = D₁/D₂</div></div>
+<div class="card"><h3>⚙️ Engranajes</h3><p>Un par de ruedas dentadas y un tren compuesto de dos etapas: módulo, diámetros, distancia entre ejes y sentido de giro.</p><div class="formula">d = m · z · i = z₁/z₂</div></div>
+<div class="card"><h3>🐛 Tornillo sin fin</h3><p>Una reducción enorme en una sola etapa con ejes que se cruzan a 90º, y cuándo el mecanismo es irreversible.</p><div class="formula">i = z₁ / Z</div></div>
+<div class="card"><h3>↔️ Transformación del movimiento</h3><p>Piñón-cremallera, tornillo-tuerca y biela-manivela: del giro al movimiento rectilíneo.</p><div class="formula">v = p · n / 60</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un mecanismo de <b>transmisión</b> lleva un giro de un eje a otro; uno de <b>transformación</b> convierte el giro en un movimiento rectilíneo (o al revés).</li>
+<li>Lo que se gana en velocidad se pierde en par, y al revés: <b>P = M · ω</b> se conserva salvo las pérdidas por rozamiento (rendimiento η).</li>
+<li>La relación de transmisión <b>i = n₂ / n₁</b> sale del cociente de diámetros de poleas o de números de dientes: si i &lt; 1 el mecanismo reduce la velocidad y multiplica el par.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C</b>: recorrido teórico del bloque de sistemas mecánicos, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="poleas">
+<h2>Simulación 1 · Poleas y correa</h2>
+<p>Una polea <b>motriz</b> de diámetro D₁ arrastra con una correa a una polea <b>conducida</b> de diámetro D₂. La relación de transmisión es <b>i = n₂ / n₁ = D₁ / D₂</b>. Cambia los diámetros y comprueba cómo varían la velocidad y el par de salida.</p>
+<div class="lab">
+<div class="card">
+<label for="plN">Velocidad de entrada n₁: <b id="plNV">1500</b> rpm</label><input id="plN" type="range" min="100" max="3000" step="50" value="1500">
+<div class="vrow"><div><label for="plD1">D₁ motriz: <b id="plD1V">60</b> mm</label><input id="plD1" type="range" min="20" max="200" step="5" value="60"></div>
+<div><label for="plD2">D₂ conducida: <b id="plD2V">120</b> mm</label><input id="plD2" type="range" min="20" max="300" step="5" value="120"></div></div>
+<label for="plM">Par de entrada M₁: <b id="plMV">2</b> N·m</label><input id="plM" type="range" min="0.5" max="10" step="0.5" value="2">
+<div class="vrow"><div><label for="plEta">Rendimiento η: <b id="plEtaV">95</b> %</label><input id="plEta" type="range" min="70" max="100" step="1" value="95"></div>
+<div><label for="plC">Distancia entre ejes C: <b id="plCV">400</b> mm</label><input id="plC" type="range" min="300" max="800" step="10" value="400"></div></div>
+<div class="playbar"><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Esquema de la transmisión</h3><div class="svgstage" id="plFig"></div><p id="plTxt"></p></div>
+</div>
+<div class="kgrid" id="plKp"></div>
+</section>
+
+<section class="panel" id="engranajes">
+<h2>Simulación 2 · Engranajes</h2>
+<p>Elige un <b>par de engranajes</b> o un <b>tren compuesto</b> de dos etapas (las ruedas 2 y 3 comparten eje). La relación de cada pareja es <b>z motriz / z conducida</b> y, en un tren, se multiplican. Los tamaños del dibujo son proporcionales al número de dientes.</p>
+<div class="lab">
+<div class="card">
+<label for="enTipo">Tipo</label><select id="enTipo"><option value="simple">Par de engranajes</option><option value="compuesto">Tren compuesto de dos etapas</option></select>
+<div class="vrow"><div><label for="enZ1">z₁ (motriz): <b id="enZ1V">20</b></label><input id="enZ1" type="range" min="10" max="60" step="1" value="20"></div>
+<div><label for="enZ2">z₂ (conducida): <b id="enZ2V">60</b></label><input id="enZ2" type="range" min="10" max="80" step="1" value="60"></div></div>
+<div class="vrow enC" hidden><div><label for="enZ3">z₃ (motriz 2.ª etapa): <b id="enZ3V">15</b></label><input id="enZ3" type="range" min="10" max="60" step="1" value="15"></div>
+<div><label for="enZ4">z₄ (conducida 2.ª etapa): <b id="enZ4V">45</b></label><input id="enZ4" type="range" min="10" max="80" step="1" value="45"></div></div>
+<label for="enM">Módulo m: <b id="enMV">2</b> mm</label><input id="enM" type="range" min="1" max="4" step="0.5" value="2">
+<label for="enN">Velocidad de entrada n₁: <b id="enNV">1500</b> rpm</label><input id="enN" type="range" min="100" max="3000" step="50" value="1500">
+<div class="vrow"><div><label for="enMo">Par de entrada M₁: <b id="enMoV">2</b> N·m</label><input id="enMo" type="range" min="0.5" max="10" step="0.5" value="2"></div>
+<div><label for="enEta">Rendimiento por engrane η: <b id="enEtaV">95</b> %</label><input id="enEta" type="range" min="80" max="100" step="1" value="95"></div></div>
+<div class="playbar"><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Esquema</h3><div class="svgstage" id="enFig"></div><p id="enTxt"></p></div>
+</div>
+<div class="kgrid" id="enKp"></div>
+</section>
+
+<section class="panel" id="sinfin">
+<h2>Simulación 3 · Tornillo sin fin y corona</h2>
+<p>Un <b>tornillo sin fin</b> de <b>z₁</b> entradas mueve una <b>corona</b> de <b>Z</b> dientes con el eje cruzado a 90º. La relación es <b>i = z₁ / Z</b>: con un tornillo de una entrada y una corona de 40 dientes se reduce 40 veces la velocidad en una sola etapa.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="sfE">Entradas del tornillo z₁: <b id="sfEV">1</b></label><input id="sfE" type="range" min="1" max="4" step="1" value="1"></div>
+<div><label for="sfZ">Dientes de la corona Z: <b id="sfZV">40</b></label><input id="sfZ" type="range" min="10" max="80" step="1" value="40"></div></div>
+<label for="sfN">Velocidad del tornillo n: <b id="sfNV">1500</b> rpm</label><input id="sfN" type="range" min="100" max="3000" step="50" value="1500">
+<div class="vrow"><div><label for="sfM">Par de entrada M₁: <b id="sfMV">1</b> N·m</label><input id="sfM" type="range" min="0.1" max="5" step="0.1" value="1"></div>
+<div><label for="sfEta">Rendimiento η: <b id="sfEtaV">40</b> %</label><input id="sfEta" type="range" min="20" max="95" step="1" value="40"></div></div>
+<div class="playbar"><button class="btn" type="button" id="sfRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Esquema</h3><div class="svgstage" id="sfFig"></div><p id="sfTxt"></p></div>
+</div>
+<div class="kgrid" id="sfKp"></div>
+</section>
+
+<section class="panel" id="movimiento">
+<h2>Simulación 4 · Transformación del movimiento</h2>
+<p>Estos mecanismos convierten un <b>giro</b> en un <b>movimiento rectilíneo</b>. Elige piñón-cremallera, tornillo-tuerca o biela-manivela y cambia sus datos. En la biela-manivela mueve el ángulo θ de la manivela y observa la posición del émbolo.</p>
+<div class="lab">
+<div class="card">
+<label for="mvTipo">Mecanismo</label><select id="mvTipo"><option value="cremallera">Piñón y cremallera</option><option value="tornillo">Tornillo y tuerca</option><option value="biela">Biela y manivela</option></select>
+<div class="mvK"><div class="vrow"><div><label for="mvM">Módulo m: <b id="mvMV">2</b> mm</label><input id="mvM" type="range" min="1" max="4" step="0.5" value="2"></div>
+<div><label for="mvZ">Dientes del piñón z: <b id="mvZV">20</b></label><input id="mvZ" type="range" min="8" max="40" step="1" value="20"></div></div></div>
+<div class="mvS" hidden><div class="vrow"><div><label for="mvP">Paso p: <b id="mvPV">2</b> mm</label><input id="mvP" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+<div><label for="mvE">Entradas del tornillo: <b id="mvEV">1</b></label><input id="mvE" type="range" min="1" max="3" step="1" value="1"></div></div></div>
+<div class="mvV"><label for="mvN">Velocidad de giro n: <b id="mvNV">120</b> rpm</label><input id="mvN" type="range" min="10" max="600" step="10" value="120"></div>
+<div class="mvB" hidden><div class="vrow"><div><label for="mvR">Manivela r: <b id="mvRV">30</b> mm</label><input id="mvR" type="range" min="10" max="60" step="5" value="30"></div>
+<div><label for="mvL">Biela L: <b id="mvLV">100</b> mm</label><input id="mvL" type="range" min="70" max="200" step="10" value="100"></div></div>
+<label for="mvT">Ángulo de la manivela θ: <b id="mvTV">50</b> º</label><input id="mvT" type="range" min="0" max="360" step="5" value="50"></div>
+<div class="playbar"><button class="btn" type="button" id="mvRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Esquema</h3><div class="svgstage" id="mvFig"></div><p id="mvTxt"></p></div>
+</div>
+<div class="kgrid" id="mvKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: relación de transmisión, par, potencia y velocidad, geometría de un engranaje, tren de engranajes, avance lineal y biela-manivela. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔄 Relación de transmisión</h3><p class="muted">Diámetros de poleas o números de dientes.</p><div class="vrow"><div><label for="c1a">D₁ o z₁ (motriz)</label><input id="c1a" type="text" value="60" inputmode="decimal"></div><div><label for="c1b">D₂ o z₂ (conducida)</label><input id="c1b" type="text" value="150" inputmode="decimal"></div><div><label for="c1n">n₁ (rpm)</label><input id="c1n" type="text" value="1500" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⚡ Par, potencia y velocidad</h3><p class="muted">Deja vacía la magnitud que quieres calcular.</p><div class="vrow"><div><label for="c2p">P (W)</label><input id="c2p" type="text" value="750" inputmode="decimal"></div><div><label for="c2n">n (rpm)</label><input id="c2n" type="text" value="1450" inputmode="decimal"></div><div><label for="c2m">M (N·m)</label><input id="c2m" type="text" value="" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⚙️ Geometría de un engranaje</h3><div class="vrow"><div><label for="c3m">Módulo m (mm)</label><input id="c3m" type="text" value="2" inputmode="decimal"></div><div><label for="c3a">z₁</label><input id="c3a" type="text" value="20" inputmode="decimal"></div><div><label for="c3b">z₂</label><input id="c3b" type="text" value="45" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔗 Tren de engranajes</h3><label for="c4l">Dientes por parejas (motriz; conducida; …)</label><input id="c4l" type="text" value="20; 60; 15; 45" inputmode="text"><label for="c4n">n₁ (rpm)</label><input id="c4n" type="text" value="1800" inputmode="decimal"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>↔️ Avance lineal</h3><label for="c5t">Mecanismo</label><select id="c5t"><option value="cremallera">Piñón y cremallera (m, z)</option><option value="tornillo">Tornillo y tuerca (paso, entradas)</option></select><div class="vrow"><div><label for="c5a">m o paso (mm)</label><input id="c5a" type="text" value="2" inputmode="decimal"></div><div><label for="c5b">z o entradas</label><input id="c5b" type="text" value="20" inputmode="decimal"></div><div><label for="c5n">n (rpm)</label><input id="c5n" type="text" value="60" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🔁 Biela y manivela</h3><div class="vrow"><div><label for="c6r">Manivela r (mm)</label><input id="c6r" type="text" value="30" inputmode="decimal"></div><div><label for="c6l">Biela L (mm)</label><input id="c6l" type="text" value="100" inputmode="decimal"></div><div><label for="c6t">Ángulo θ (º)</label><input id="c6t" type="text" value="60" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
