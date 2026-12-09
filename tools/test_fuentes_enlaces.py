@@ -80,7 +80,7 @@ def dialogo(h, ident):
     return m
 def filas_html(dlg):
     return [re.findall(r'<td>(.*?)</td>', tr, re.S) for tr in re.findall(r'<tr><td>.*?</tr>', dlg, re.S)]
-esperadas, consulta_esp = {'index.html': None}, {}
+esperadas, consulta_esp = {'index.html': None, 'Docencia/index.html': None, 'Docencia/F2/index.html': None}, {}
 for s, sj in SUBJ.items():
     esperadas[f'{s}/index.html'] = sj['name']; consulta_esp[f'{s}/index.html'] = sj['name']
     for it in sj['labs']:
