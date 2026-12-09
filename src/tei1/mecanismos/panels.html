@@ -29,7 +29,7 @@
 <label for="plM">Par de entrada M₁: <b id="plMV">2</b> N·m</label><input id="plM" type="range" min="0.5" max="10" step="0.5" value="2">
 <div class="vrow"><div><label for="plEta">Rendimiento η: <b id="plEtaV">95</b> %</label><input id="plEta" type="range" min="70" max="100" step="1" value="95"></div>
 <div><label for="plC">Distancia entre ejes C: <b id="plCV">400</b> mm</label><input id="plC" type="range" min="300" max="800" step="10" value="400"></div></div>
-<div class="playbar"><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div>
+<div class="playbar"><button class="btn" type="button" id="plAn" aria-pressed="false">▶ Animar</button><label class="anv" for="plVel">Velocidad <input id="plVel" type="range" min="0.25" max="2" step="0.25" value="1"></label><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div>
 </div>
 <div class="card"><h3>Esquema de la transmisión</h3><div class="svgstage" id="plFig"></div><p id="plTxt"></p></div>
 </div>
@@ -50,7 +50,7 @@
 <label for="enN">Velocidad de entrada n₁: <b id="enNV">1500</b> rpm</label><input id="enN" type="range" min="100" max="3000" step="50" value="1500">
 <div class="vrow"><div><label for="enMo">Par de entrada M₁: <b id="enMoV">2</b> N·m</label><input id="enMo" type="range" min="0.5" max="10" step="0.5" value="2"></div>
 <div><label for="enEta">Rendimiento por engrane η: <b id="enEtaV">95</b> %</label><input id="enEta" type="range" min="80" max="100" step="1" value="95"></div></div>
-<div class="playbar"><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div>
+<div class="playbar"><button class="btn" type="button" id="enAn" aria-pressed="false">▶ Animar</button><label class="anv" for="enVel">Velocidad <input id="enVel" type="range" min="0.25" max="2" step="0.25" value="1"></label><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div>
 </div>
 <div class="card"><h3>Esquema</h3><div class="svgstage" id="enFig"></div><p id="enTxt"></p></div>
 </div>
@@ -67,7 +67,7 @@
 <label for="sfN">Velocidad del tornillo n: <b id="sfNV">1500</b> rpm</label><input id="sfN" type="range" min="100" max="3000" step="50" value="1500">
 <div class="vrow"><div><label for="sfM">Par de entrada M₁: <b id="sfMV">1</b> N·m</label><input id="sfM" type="range" min="0.1" max="5" step="0.1" value="1"></div>
 <div><label for="sfEta">Rendimiento η: <b id="sfEtaV">40</b> %</label><input id="sfEta" type="range" min="20" max="95" step="1" value="40"></div></div>
-<div class="playbar"><button class="btn" type="button" id="sfRes">↺ Valores del ejemplo</button></div>
+<div class="playbar"><button class="btn" type="button" id="sfAn" aria-pressed="false">▶ Animar</button><label class="anv" for="sfVel">Velocidad <input id="sfVel" type="range" min="0.25" max="2" step="0.25" value="1"></label><button class="btn" type="button" id="sfRes">↺ Valores del ejemplo</button></div>
 </div>
 <div class="card"><h3>Esquema</h3><div class="svgstage" id="sfFig"></div><p id="sfTxt"></p></div>
 </div>
@@ -88,7 +88,7 @@
 <div class="mvB" hidden><div class="vrow"><div><label for="mvR">Manivela r: <b id="mvRV">30</b> mm</label><input id="mvR" type="range" min="10" max="60" step="5" value="30"></div>
 <div><label for="mvL">Biela L: <b id="mvLV">100</b> mm</label><input id="mvL" type="range" min="70" max="200" step="10" value="100"></div></div>
 <label for="mvT">Ángulo de la manivela θ: <b id="mvTV">50</b> º</label><input id="mvT" type="range" min="0" max="360" step="5" value="50"></div>
-<div class="playbar"><button class="btn" type="button" id="mvRes">↺ Valores del ejemplo</button></div>
+<div class="playbar"><button class="btn" type="button" id="mvAn" aria-pressed="false">▶ Animar</button><label class="anv" for="mvVel">Velocidad <input id="mvVel" type="range" min="0.25" max="2" step="0.25" value="1"></label><button class="btn" type="button" id="mvRes">↺ Valores del ejemplo</button></div>
 </div>
 <div class="card"><h3>Esquema</h3><div class="svgstage" id="mvFig"></div><p id="mvTxt"></p></div>
 </div>

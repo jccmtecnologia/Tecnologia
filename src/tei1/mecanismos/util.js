@@ -10,3 +10,12 @@ const SV={
  L:(x1,y1,x2,y2,c=KC.ln,w=2)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
  TX:(x,y,s,o={})=>`<text x="${f1(x)}" y="${f1(y)}" fill="${o.c||KC.mu}" font-size="${o.s||12}" font-weight="${o.b?700:400}" text-anchor="${o.a||'middle'}" font-family="system-ui,sans-serif">${s}</text>`,
  svg:(w,h,body,lbl)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lbl||''}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`};
+
+/* Animación de los esquemas: parte en pausa (también con «reducir movimiento»); step(dt·velocidad) avanza la fase y vuelve a dibujar */
+const ANIM={reduce:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),
+ bind(btn,vel,step){const b=document.getElementById(btn),v=document.getElementById(vel);let on=false,raf=0,last=0;
+  const mult=()=>(+v.value||1);
+  const loop=t=>{if(!on)return;if(!b.offsetParent){set(false);return}const dt=Math.min(.05,(t-last)/1000);last=t;step(dt*mult());raf=requestAnimationFrame(loop)};
+  function set(x){on=!!x;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'⏸ Pausar':'▶ Animar';cancelAnimationFrame(raf);if(on){last=performance.now();raf=requestAnimationFrame(loop)}}
+  b.addEventListener('click',()=>set(!on));
+  return {set,step:dt=>step(dt*mult()),get on(){return on}}}};

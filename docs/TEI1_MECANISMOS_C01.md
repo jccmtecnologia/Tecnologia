@@ -26,3 +26,9 @@ Las ocho unidades didácticas iniciales y las añadidas **no demuestran por sí 
 - Las tensiones admisibles, los rendimientos y los criterios de selección son orientativos; no sustituyen normas ni catálogos de fabricante.
 - La experimentación es simulada (medidas con un ruido determinista y repetible). No sustituye un montaje real en el taller.
 - La leva y la excéntrica se explican en teoría pero no tienen simulación propia.
+
+## Animación de los esquemas
+- Las simulaciones de poleas, engranajes, tornillo sin fin y transformación del movimiento tienen un botón **Animar / Pausar** y un control de velocidad. Arrancan siempre en pausa (también con «reducir movimiento»); se detienen solas si la pestaña deja de verse.
+- El movimiento es **ilustrativo**: la velocidad de la motriz no está a escala de las rpm, pero las relaciones entre piezas sí lo están (n₂/n₁ = D₁/D₂, giro de la conducida = −z₁/z₂ en engranajes, corona = z₁/Z del tornillo, desplazamiento de la cremallera = r·φ, avance de la tuerca = paso × entradas). En la biela-manivela la animación avanza θ y los resultados se recalculan.
+- **Distancia entre ejes.** En las poleas, C se dibuja a escala (mismo factor que los diámetros) y se rotula en el esquema: al moverla las poleas se acercan o se alejan. En engranajes la distancia a = m·(z₁+z₂)/2 no es una variable libre (depende del módulo y de los dientes), por lo que se rotula en el esquema y cambia con ellos.
+- `test_tei1_mec` comprueba estas relaciones sobre los atributos del SVG, sin esperar tiempo real.
