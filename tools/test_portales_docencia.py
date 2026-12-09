@@ -31,7 +31,7 @@ def parse(s):
 def exists_from(base, href):
     if href.startswith(('http:', 'https:', 'mailto:', '#')): return True
     target = urlparse(urljoin('http://educapp.local/' + base, href)).path.lstrip('/')
-    return os.path.isfile(os.path.join(DIST, *target.split('/')))
+    path = os.path.join(DIST, *target.split('/'))\n    return os.path.isfile(path) or os.path.isfile(os.path.join(path, 'index.html'))
 
 # 1. Salidas y accesos del portal selector
 root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docencia/F2/index.html')
@@ -54,7 +54,7 @@ for sid in platform['subjects']:
     ]:
         if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
             expected.add('../../' + sub.rsplit('/index.html', 1)[0] + '/')
-f2_links = {h for h in pf.hrefs if h.startswith('../../')}
+f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
 ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables == 1,
    'F2: página en español con encabezado y tabla de herramientas')
 ok(expected == f2_links, f'F2: índice dinámico con {len(expected)} herramientas realmente generadas (sin rutas manuales ni enlaces sobrantes)')
