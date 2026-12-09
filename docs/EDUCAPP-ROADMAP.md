@@ -55,7 +55,7 @@ Cada fase debe declarar alcance, exclusiones, módulos, dependencias, aceptació
 Se aprueba mantener la URL raíz actual como entrada de F1 y añadir un portal docente bajo el mismo despliegue:
 
 - `/Docencia/`: selector con acceso a F1 y F2.
-- `/Docencia/F2/`: índice de mapas curriculares, calculadoras y herramientas docentes F2 realmente disponibles.
+- `/Docencia/F2/`: inventario de las siete materias con catálogo curricular (código y nombre) y accesos directos a laboratorios, mapas curriculares, calculadoras y evaluaciones únicamente cuando estén generados; las materias pendientes permanecen visibles con `—`.
 - F1 conserva su URL y funcionalidades; se retira de la navegación del portal de asignatura el enlace explícito al mapa curricular F2, sin borrar ni mover sus páginas.
 - No se duplican herramientas ni se introducen autenticación, backend o cambios en los motores.
 
