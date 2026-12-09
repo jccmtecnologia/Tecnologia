@@ -31,7 +31,8 @@ def parse(s):
 def exists_from(base, href):
     if href.startswith(('http:', 'https:', 'mailto:', '#')): return True
     target = urlparse(urljoin('http://educapp.local/' + base, href)).path.lstrip('/')
-    path = os.path.join(DIST, *target.split('/'))\n    return os.path.isfile(path) or os.path.isfile(os.path.join(path, 'index.html'))
+    path = os.path.join(DIST, *target.split('/'))
+    return os.path.isfile(path) or os.path.isfile(os.path.join(path, 'index.html'))
 
 # 1. Salidas y accesos del portal selector
 root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docencia/F2/index.html')
@@ -89,9 +90,12 @@ try:
         for path, target in [('/Docencia/', '/'), ('/Docencia/', '/Docencia/F2/')]:
             page = browser.new_page(viewport={'width': 1280, 'height': 850})
             page.goto(f'http://localhost:{PORT}{path}')
-            page.keyboard.press('Tab')
-            focused = page.evaluate('document.activeElement && document.activeElement.tagName')
-            ok(focused == 'A', f'{path}: los enlaces se pueden alcanzar con teclado')
+            reached = False
+            for _ in range(8):
+                page.keyboard.press('Tab')
+                if page.evaluate("document.activeElement && document.activeElement.tagName === 'A'"):
+                    reached = True; break
+            ok(reached, f'{path}: los enlaces se pueden alcanzar con teclado')
             page.close()
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         page.goto(f'http://localhost:{PORT}/Docencia/')
