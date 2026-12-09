@@ -223,7 +223,7 @@ try:
        f'romper cc-copia no cambia ninguno de los {len(cc(h_ok))} artefactos de corriente-continua de la misma asignatura y no publica cc-copia')
     si = subprocess.run(['node', os.path.join(R2, 'tools/search_index.js'), os.path.join(R2, 'src/tei1')], capture_output=True, text=True)
     docs = {d['l'] for d in json.loads(si.stdout or '{}').get('docs', [])} if si.returncode == 0 else set()
-    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {'corriente-continua', 'mecanismos'},
+    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {'corriente-continua', 'mecanismos', 'programacion'},
        'el buscador indexa los laboratorios sanos y declara el roto (SEARCH_INDEX_ERROR) en vez de omitirlo en silencio')
 
     # recursos declarados = recursos existentes = recursos incrustados

@@ -26,11 +26,7 @@
   },
   {
    "id": "programacion",
-   "block": "E",
-   "icon": "💻",
-   "title": "Programación textual",
-   "card": "Fundamentos de la programación textual, desarrollo, pruebas y depuración (criterio 5.3).",
-   "status": "próximamente"
+   "block": "E"
   }
  ]
 }

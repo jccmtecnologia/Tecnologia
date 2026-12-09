@@ -51,8 +51,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A23": "src/tei1/corriente-continua/theory.js",
             "A24": "tools/plantilla_xlsx.py",
             "A25": "src/tei1/mecanismos/theory.js",
+            "A26": "src/tei1/programacion/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 26)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 27)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -231,6 +232,17 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(set(p["selected_tests"]), set(self.TI1_TESTS))
                 self.assertEqual(p["path_decisions"][0]["rule"], "A23")
                 self.assertEqual(p["scopes"], ["F1"])
+                self.assertFalse(p["global_required"])
+
+    def test_ti1_programacion_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/programacion/theory.js", "src/tei1/programacion/prog.js", "src/tei1/programacion/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_prog", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_cc", p["selected_tests"])
+                self.assertNotIn("test_tei1_mec", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A26")
                 self.assertFalse(p["global_required"])
 
     def test_ti1_mecanismos_change_selects_its_own_test_not_the_cc_one(self):
