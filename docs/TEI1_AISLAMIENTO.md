@@ -32,7 +32,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 ## Independencias
 
-- **Del catálogo curricular.** TI I no necesita su catálogo curricular para compilarse. El catálogo (`src/curriculo/clm-d83-2022/ti1.json`, en borrador) va en una PR de F2 aparte, PR-T1a.
+- **Del catálogo curricular.** TI I no necesita su catálogo curricular para compilarse. El catálogo (`src/curriculo/clm-d83-2022/ti1.json`, publicado en v0.2.0 con el cotejo docente de las competencias pendiente) se mantiene en F2 aparte, PR-T1a.
 - **De la separación PAU.** TI I no tiene simulacro PAU ni depende de la separación PAU, que no forma parte de este alcance.
 
 ## Garantías demostradas (pruebas locales)

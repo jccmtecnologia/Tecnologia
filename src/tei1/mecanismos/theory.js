@@ -21,7 +21,7 @@ const SEC=[
 <div class="evaubox"><b>📌 Alcance</b>
 <ul><li>Es un laboratorio de <b>1.º de Bachillerato</b>: no hay prueba de acceso asociada, por lo que no incluye simulacro.</li>
 <li>Cubre la transmisión y la transformación del movimiento, los soportes y uniones, la selección y el diseño de la transmisión, un ensayo simulado con toma de datos y un proyecto de elevador. No hay montaje físico: el montaje es simulado.</li>
-<li>El currículo oficial recoge un único saber, <b>C.01</b>, que el catálogo conserva agrupado. El laboratorio lo desglosa en unidades didácticas y esa división es una propuesta de trabajo, no una división oficial. El catálogo está en estado <b>borrador</b>, pendiente de la conformidad docente.</li></ul></div>
+<li>El currículo oficial recoge un único saber, <b>C.01</b>, que el catálogo conserva agrupado. El laboratorio lo desglosa en unidades didácticas y esa división es una propuesta de trabajo, no una división oficial. El catálogo está <b>publicado</b> (v0.2.0), con el cotejo docente del texto literal de las competencias aún pendiente.</li></ul></div>
 <h4>Ruta de estudio</h4>
 <ol><li>Relación de transmisión, par y potencia.</li><li>Poleas y correas (simulación 1).</li><li>Engranajes y trenes (simulación 2).</li><li>Tornillo sin fin (simulación 3).</li><li>Mecanismos que transforman el movimiento (simulación 4).</li><li>Soportes, uniones, diseño, ensayo y proyecto (simulación 5).</li><li>Cuestiones resueltas, banco de problemas y test.</li></ol>
 <h4>Mapa de saberes</h4><!--MAPA-->`,go:{tab:'poleas',l:'Empezar por la Simulación 1',quiz:'teoria'}},
