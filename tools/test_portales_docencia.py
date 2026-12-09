@@ -61,15 +61,18 @@ for base, _, archivos in os.walk(os.path.join(D, 'src', 'curriculo')):
             except (OSError, ValueError):
                 continue
             if ident in CATALOGOS: catalogos_encontrados[ident] = ruta
-ok(set(catalogos_encontrados) == set(CATALOGOS),
+ok(set(catalogos_encontrados) == set(CATALOGOS)
+   and len(catalogos_encontrados) == len(CATALOGOS),
    f'catálogos curriculares presentes y únicos: {len(catalogos_encontrados)}/{len(CATALOGOS)}')
 ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
    'F2: página en español con encabezado y tabla')
 ok(pf.codes == [v[0] for v in CATALOGOS.values()],
    f'F2: aparecen exactamente las siete materias del catálogo con sus códigos ({pf.codes})')
-headers = [x.strip() for x in __import__('re').findall(r'<th scope="col">(.*?)</th>', f2)]
+tabla_match = __import__('re').search(r'<table class="pt-dlt"[^>]*>(.*?)</table>', f2, __import__('re').S)
+tabla_f2 = tabla_match.group(1) if tabla_match else ''
+headers = [x.strip() for x in __import__('re').findall(r'<th scope="col">(.*?)</th>', tabla_f2)]
 ok(headers[:2] == ['Código', 'Asignatura'] and len(headers) >= 3,
-   f'F2: tabla con columnas comunes y capacidades detectadas ({headers})')
+   f'F2: cabeceras de la tabla de capacidades, sin mezclar otras tablas de la página ({headers})')
 pau_configuradas = []
 for sid in (item['sid'] for item in INVENTARIO['asignaturas']):
     config_path = os.path.join(D, 'src', sid, 'asignatura.json')
@@ -86,7 +89,8 @@ for _, (codigo, sid, nombre) in CATALOGOS.items():
     for sub, route in (
         (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
         (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
-        (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/')
+        (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/'),
+        (f'{sid}/pau/index.html', f'../../{sid}/pau/')
     ):
         if os.path.isfile(os.path.join(DIST, *sub.split('/'))): expected.add(route)
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
