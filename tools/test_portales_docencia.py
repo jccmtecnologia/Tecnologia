@@ -13,13 +13,14 @@ def ok(cond, msg):
 
 class Links(HTMLParser):
     def __init__(self):
-        super().__init__(); self.hrefs = []; self.h1 = 0; self.lang = None; self.tables = 0
+        super().__init__(); self.hrefs = []; self.h1 = 0; self.lang = None; self.tables = 0; self.codes = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'a' and a.get('href'): self.hrefs.append(a['href'])
         if tag == 'h1': self.h1 += 1
         if tag == 'html': self.lang = a.get('lang')
         if tag == 'table': self.tables += 1
+        if tag == 'tr' and a.get('data-code'): self.codes.append(a['data-code'])
 
 def read(rel):
     path = os.path.join(DIST, *rel.split('/'))
@@ -34,6 +35,17 @@ def exists_from(base, href):
     path = os.path.join(DIST, *target.split('/'))
     return os.path.isfile(path) or os.path.isfile(os.path.join(path, 'index.html'))
 
+# Inventario esperado: la prueba contrasta estos IDs con los JSON curriculares reales.
+CATALOGOS = {
+    'clm-d82-2022.desd': ('DESD', 'desd'),
+    'clm-d82-2022.pror': ('PROR', 'pror'),
+    'clm-d82-2022.tecd': ('TECD', 'tecd'),
+    'clm-d83-2022.dsdo': ('DSDO', 'dsdo'),
+    'clm-d83-2022.ti1': ('TIN1', 'tei1'),
+    'clm-d83-2022.ti': ('TIN2', 'tei2'),
+    'clm-rd659-2023.dasp': ('DASP', 'dasp'),
+}
+
 # 1. Salidas y accesos del portal selector
 root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docencia/F2/index.html')
 ok(bool(root), 'F1 conserva su portal raíz')
@@ -44,32 +56,46 @@ ok(pd.lang == 'es' and pd.h1 == 1 and '../' in pd.hrefs and 'F2/' in pd.hrefs,
 ok(exists_from('Docencia/', '../') and exists_from('Docencia/', 'F2/'),
    'Docencia: ambos destinos existen y resuelven desde el subdirectorio')
 
-# 2. El índice F2 contiene exclusivamente herramientas que el build ha generado
-platform = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
+# 2. F2 muestra todos los catálogos incorporados, aunque no haya página ni herramientas.
+catalogos_encontrados = {}
+for base, _, archivos in os.walk(os.path.join(D, 'src', 'curriculo')):
+    for archivo in archivos:
+        if archivo.endswith('.json'):
+            ruta = os.path.join(base, archivo)
+            try:
+                ident = json.load(open(ruta, encoding='utf-8')).get('id')
+            except (OSError, ValueError):
+                continue
+            if ident in CATALOGOS: catalogos_encontrados[ident] = ruta
+ok(set(catalogos_encontrados) == set(CATALOGOS),
+   f'catálogos curriculares presentes y únicos: {len(catalogos_encontrados)}/{len(CATALOGOS)}')
+ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
+   'F2: página en español con encabezado y tabla')
+ok(set(pf.codes) == {v[0] for v in CATALOGOS.values()} and len(pf.codes) == len(CATALOGOS),
+   f'F2: aparecen exactamente las siete materias del catálogo con sus códigos ({pf.codes})')
+headers = ('<th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Laboratorio</th>'
+           '<th scope="col">Mapa curricular</th><th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
+ok(headers in f2, 'F2: tabla de seis columnas en el orden acordado')
+
+# Cada enlace se incluye solo si el build ha generado su destino.
 expected = set()
-for sid in platform['subjects']:
-    subject_path = f'{sid}/index.html'
-    if not os.path.isfile(os.path.join(DIST, *subject_path.split('/'))):
-        continue
-    # Toda asignatura generada tiene fila y acceso a sus laboratorios, aunque F2 esté incompleta.
-    expected.add(f'../../{sid}/')
+for _, (codigo, sid) in CATALOGOS.items():
+    if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
+        expected.add(f'../../{sid}/')
     for sub, route in (
         (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
         (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
         (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/')
     ):
-        if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
-            expected.add(route)
+        if os.path.isfile(os.path.join(DIST, *sub.split('/'))): expected.add(route)
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
-headers = ('<th scope="col">Asignatura</th><th scope="col">Laboratorio</th><th scope="col">Mapa curricular</th>'
-           '<th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
-ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1 and headers in f2,
-   'F2: página en español con encabezado y tabla de cinco columnas acordadas')
-ok(expected == f2_links, f'F2: tabla por asignatura con {len(expected)} enlaces a destinos realmente generados (sin rutas manuales ni enlaces sobrantes)')
+ok(expected == f2_links,
+   f'F2: {len(expected)} enlaces directos a destinos realmente generados (sin rutas manuales ni enlaces sobrantes)')
 ok(all(exists_from('Docencia/F2/', h) for h in f2_links),
    'F2: todos los enlaces del índice resuelven a páginas existentes')
 
 # 3. Limpieza F1 y conservación de las páginas y funciones docentes existentes
+platform = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
 f1_pages = [f'{sid}/index.html' for sid in platform['subjects']]
 f1_html = [read(p) for p in f1_pages]
 ok(all(x is not None for x in f1_html), 'se generan todos los portales de asignatura F1')
@@ -79,7 +105,7 @@ maps = [f'{sid}/profesorado/index.html' for sid in platform['subjects']]
 existing_maps = [p for p in maps if os.path.isfile(os.path.join(DIST, *p.split('/')))]
 ok(bool(existing_maps), 'las páginas de mapa curricular F2 existentes se conservan')
 pau_pages = [read(f'{sid}/pau/index.html') for sid in platform['subjects']]
-ok(all('data-tab="prof"' in x and 'Modo profesorado' in x for x in pau_pages if x),
+ok(all(x and 'data-tab="prof"' in x and 'Modo profesorado' in x for x in pau_pages),
    'se conserva el modo Profesorado de los simulacros PAU')
 
 # 4. Integridad de los enlaces internos de los dos portales nuevos
@@ -110,12 +136,13 @@ try:
         ok(over <= 0, f'Docencia: diseño móvil sin desbordamiento horizontal ({over}px)')
         page.goto(f'http://localhost:{PORT}/Docencia/F2/')
         over = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
-        ok(over <= 0, f'F2: índice móvil sin desbordamiento horizontal ({over}px)')
+        scroll = page.locator('.pt-table-wrap').evaluate('(e)=>e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX === "auto"')
+        ok(over <= 0 and scroll, f'F2: tabla con desplazamiento horizontal propio y sin desbordar la página ({over}px)')
         browser.close()
 except Exception as e:
     ok(False, f'navegación Playwright: {type(e).__name__}: {e}')
 finally:
     server.terminate()
 
-print(f'\\nportales F1/F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
+print(f'\nportales F1/F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
 sys.exit(1 if fails else 0)
