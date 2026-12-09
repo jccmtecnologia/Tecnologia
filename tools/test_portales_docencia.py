@@ -71,7 +71,7 @@ ok(set(catalogos_encontrados) == set(CATALOGOS),
    f'catálogos curriculares presentes y únicos: {len(catalogos_encontrados)}/{len(CATALOGOS)}')
 ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
    'F2: página en español con encabezado y tabla')
-ok(set(pf.codes) == {v[0] for v in CATALOGOS.values()} and len(pf.codes) == len(CATALOGOS),
+ok(pf.codes == [v[0] for v in CATALOGOS.values()],
    f'F2: aparecen exactamente las siete materias del catálogo con sus códigos ({pf.codes})')
 headers = ('<th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Laboratorio</th>'
            '<th scope="col">Mapa curricular</th><th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
