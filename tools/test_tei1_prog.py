@@ -36,7 +36,7 @@ def pyrun(src):
     return 'ok', buf.getvalue().splitlines(), {k: sh(v) for k, v in g.items() if k != '__builtins__' and not callable(v)}
 def rng(a, b, st): return round(random.randrange(0, int((b - a) / st) + 1) * st + a, 6)
 with sync_playwright() as p:
-    br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1200, 'height': 900}); errs = []
+    br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = br.new_page(viewport={'width': 1200, 'height': 900}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto(URL); pg.wait_for_timeout(900)
     ok(not errs, f'carga sin errores de consola {errs[:2]}')
