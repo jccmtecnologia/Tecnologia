@@ -27,6 +27,17 @@ def js(o): return json.dumps(o, ensure_ascii=False)
 esc = lambda s: html.escape(s, quote=True)
 
 PLATFORM = json.loads(rd(SRC, 'platform.json'))
+
+# Inventario técnico único de asignaturas docentes. Los metadatos de fila no se duplican
+# en build.py ni en las pruebas; la disponibilidad de herramientas procede del build real.
+INVENTARIO_DOCENCIA = json.loads(rd(SRC, 'curriculo', 'inventario_docencia.json'))
+CAPACIDADES_DOCENCIA = {
+    'laboratorio': 'Laboratorio',
+    'mapa': 'Mapa curricular',
+    'calculadora': 'Calculadora',
+    'evaluaciones': 'Evaluaciones',
+    'pau': 'Simulacro PAU',
+}
 SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css', 'st-rough.css')  # paletas y estilos (⚙)
 CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css', 'fuentes.css') + SKIN)
 CSS_PORTAL = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'plat.css', 'fuentes.css') + SKIN)
@@ -766,9 +777,11 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
     subjects, shortcuts, singles = [], [], []
+    docencia_tools = []   # herramientas F2 realmente generadas; alimenta el índice docente sin rutas duplicadas
     for sid in sids:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
+        docencia_row = {'sid': sid, 'capacidades': {}}
         accesos = subj.get('accesosDirectos', True)   # false: la asignatura no aporta accesos directos al manifiesto de la PWA (decisión de producto)
         cards, avail, downloads, rotos = [], 0, [], set()
         # El índice del buscador se calcula antes de generar nada: un laboratorio que no se puede indexar se trata igual que uno que
@@ -806,6 +819,7 @@ def construir(sids, opts):
             informe_pau(errs, avisos)
             if errs: sys.exit(f'validate_pau: {len(errs)} errores en la configuración del simulacro PAU de {sid}')
             wr(os.path.join(DIST, sid, 'pau', 'index.html'), build_pau(subj, sdir, data, 'pwa'))
+            docencia_row['capacidades']['pau'] = f'../../{sid}/pau/'
             fn = f'{subj["id"].upper()}_simulacro_PAU_un_archivo.html'
             pau_single = build_pau(subj, sdir, data, 'single')
             wr(os.path.join(OUT, fn), pau_single); singles.append(fn)
@@ -817,14 +831,14 @@ def construir(sids, opts):
         prof, prof_link = build_profesorado(subj, sdir), ''
         if prof:
             wr(os.path.join(DIST, sid, 'profesorado', 'index.html'), prof)
-            prof_link = ('<p><a href="profesorado/">👩‍🏫 Profesorado: mapa curricular de los laboratorios</a> · currículo y correspondencias '
-                         'propuestas entre criterios y laboratorios (no es un cuaderno de evaluación).</p>')
+            docencia_row['capacidades']['mapa'] = f'../../{sid}/profesorado/'
             print(f'  {sid}/profesorado: {len(prof)//1024} KB')
             # PR-M2: calculadora del motor de evaluación bidireccional, enlazada desde la página del profesorado
             calc = build_calculadora(subj, sdir)
             if calc:
                 calc_html, xlsx_nombre, xlsx = calc
                 wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc_html)
+                docencia_row['capacidades']['calculadora'] = f'../../{sid}/profesorado/calculadora/'
                 # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker)
                 os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
                 with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
@@ -832,7 +846,10 @@ def construir(sids, opts):
                 # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
                 ev = build_evaluaciones(subj, sdir)
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
+                docencia_row['capacidades']['evaluaciones'] = f'../../{sid}/profesorado/evaluaciones/'
                 print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
+        # La fila representa la asignatura aunque alguna o todas las herramientas F2 sigan pendientes.
+        docencia_tools.append(docencia_row)
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''
@@ -857,12 +874,13 @@ def construir(sids, opts):
                 '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
-                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p>' + prof_link + '</div>' + dl + '</section>\n')
+                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
                        f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra,
                        fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json')), sid))
+        docencia_row['capacidades']['laboratorio'] = f'../../{sid}/'
         subjects.append((subj, avail))
         if accesos: shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
@@ -871,6 +889,71 @@ def construir(sids, opts):
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
                    f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n'))
+
+    # Portales de entrada: F1 conserva la raíz; Docencia ofrece acceso a F1 y al índice de F2.
+    docencia_body = ('<section class="panel active"><h2>Espacios de EducApp</h2><div class="pt-grid">'
+                     '<article class="pt-card"><h3>🧪 F1 · Aprendizaje</h3><p>Laboratorios, simulacros y recursos para el aprendizaje.</p>'
+                     '<div class="pt-act"><a class="btn primary" href="../">Entrar en F1</a></div></article>'
+                     '<article class="pt-card"><h3>👩‍🏫 F2 · Docencia</h3><p>Mapas curriculares, calculadoras y herramientas de evaluación para el profesorado.</p>'
+                     '<div class="pt-act"><a class="btn primary" href="F2/">Entrar en F2</a></div></article>'
+                     '</div></section>\n')
+    wr(os.path.join(DIST, 'Docencia', 'index.html'),
+       portal_page('Docencia · ' + PLATFORM['name'], 'Acceso del profesorado a los espacios de aprendizaje y gestión docente.',
+                   '../', '👩‍🏫 Docencia', 'Selecciona el espacio al que quieres acceder.', docencia_body,
+                   '<a class="portal-link" href="../">← Inicio F1</a>\n'))
+
+    # Inventario estructurado: cada catálogo debe estar registrado una sola vez.
+    inventario = INVENTARIO_DOCENCIA.get('asignaturas', [])
+    ids_inventario = [item.get('id') for item in inventario]
+    sids_inventario = [item.get('sid') for item in inventario]
+    if (not inventario or len(ids_inventario) != len(set(ids_inventario))
+            or len(sids_inventario) != len(set(sids_inventario))):
+        sys.exit('Inventario docente vacío o con identificadores/carpeta duplicados')
+    catalogos = {}
+    raiz_catalogos = os.path.join(SRC, 'curriculo')
+    for base, _, archivos in os.walk(raiz_catalogos):
+        for archivo in archivos:
+            if not archivo.endswith('.json') or archivo == 'inventario_docencia.json': continue
+            ruta = os.path.join(base, archivo)
+            try: catalogo = json.loads(rd(ruta))
+            except (OSError, ValueError): continue
+            ident = catalogo.get('id')
+            if ident:
+                if ident in catalogos: sys.exit(f'Catálogo curricular duplicado: {ident}')
+                catalogos[ident] = ruta
+    if set(ids_inventario) != set(catalogos):
+        sys.exit('Inventario docente y catálogos curriculares no coinciden: '
+                 f'faltan={sorted(set(catalogos)-set(ids_inventario))}; '
+                 f'sin catálogo={sorted(set(ids_inventario)-set(catalogos))}')
+    por_asignatura = {fila['sid']: fila['capacidades'] for fila in docencia_tools}
+    capacidades = [key for key in CAPACIDADES_DOCENCIA
+                   if any(key in datos for datos in por_asignatura.values())]
+    filas_docencia = []
+    acciones = {'laboratorio': 'Ver laboratorios', 'mapa': 'Mapa curricular',
+                'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU'}
+    for item in inventario:
+        ident, codigo, nombre, sid = (item.get(k) for k in ('id', 'codigo', 'nombre', 'sid'))
+        if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, nombre, sid)):
+            sys.exit(f'Entrada incompleta en inventario docente: {item!r}')
+        enlaces = por_asignatura.get(sid, {})
+        celdas = ''.join(
+            f'<td><a href="{esc(enlaces[columna])}">{acciones[columna]}</a></td>' if enlaces.get(columna)
+            else '<td><span class="muted">—</span></td>'
+            for columna in capacidades)
+        filas_docencia.append(
+            f'<tr data-code="{esc(codigo)}" data-catalog-id="{esc(ident)}">'
+            f'<td><code>{esc(codigo)}</code></td><th scope="row">{esc(nombre)}</th>{celdas}</tr>')
+    cabeceras = ''.join(f'<th scope="col">{CAPACIDADES_DOCENCIA[c]}</th>' for c in capacidades)
+    tabla_docencia = ('<div class="pt-table-wrap" style="overflow-x:auto"><table class="pt-dlt" style="min-width:760px"><thead><tr>'
+                      '<th scope="col">Código</th><th scope="col">Asignatura</th>' + cabeceras
+                      + '</tr></thead><tbody>' + ''.join(filas_docencia) + '</tbody></table></div>')
+    f2_body = ('<section class="panel active"><h2>Herramientas docentes</h2>'
+               '<p>Acceso a las herramientas curriculares y de evaluación disponibles por asignatura.</p>'
+               + tabla_docencia + '</section>\n')
+    wr(os.path.join(DIST, 'Docencia', 'F2', 'index.html'),
+       portal_page('F2 · Docencia · ' + PLATFORM['name'], 'Índice de herramientas docentes F2 por asignatura.',
+                   '../../', 'F2 · Herramientas docentes', 'Mapas curriculares, calculadoras y evaluaciones disponibles.',
+                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../">F1</a>\n'))
     manifest = {'name': PLATFORM['name'], 'short_name': PLATFORM['short'], 'description': PLATFORM['description'], 'lang': 'es',
                 'start_url': './', 'scope': './', 'id': './', 'display': 'standalone', 'orientation': 'any',
                 'background_color': '#0b1220', 'theme_color': '#0b1220', 'categories': ['education'],

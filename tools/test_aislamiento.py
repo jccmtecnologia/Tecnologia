@@ -63,7 +63,7 @@ def leer(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else '
 def cargar(p): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 def romper(root, rel, texto='\n}}} esto no es JavaScript válido (((\n'):
     with open(os.path.join(root, rel), 'a', encoding='utf-8') as f: f.write(texto)
-COMPARTIDOS = {'dist/index.html', 'dist/manifest.webmanifest', 'dist/sw.js', 'dist/LEEME.txt', 'out/Plataforma_Laboratorios_PWA.zip', 'dist/BUILD_VALIDACION.json'}
+COMPARTIDOS = {'dist/Docencia/F2/index.html', 'dist/index.html', 'dist/manifest.webmanifest', 'dist/sw.js', 'dist/LEEME.txt', 'out/Plataforma_Laboratorios_PWA.zip', 'dist/BUILD_VALIDACION.json'}
 
 try:
     # ---------------------------------------------------------------- D. requisitos explícitos (nada se omite en silencio)

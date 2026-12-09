@@ -1,0 +1,47 @@
+{
+  "schema": "educapp.docencia.inventario.v1",
+  "asignaturas": [
+    {
+      "id": "clm-d82-2022.desd",
+      "codigo": "DESD",
+      "nombre": "Desarrollo Digital (2.º ESO)",
+      "sid": "desd"
+    },
+    {
+      "id": "clm-d82-2022.pror",
+      "codigo": "PROR",
+      "nombre": "Proyectos de Robótica (4.º ESO)",
+      "sid": "pror"
+    },
+    {
+      "id": "clm-d82-2022.tecd",
+      "codigo": "TECD",
+      "nombre": "Tecnología y Digitalización (ESO)",
+      "sid": "tecd"
+    },
+    {
+      "id": "clm-d83-2022.dsdo",
+      "codigo": "DSDO",
+      "nombre": "Desarrollo Digital (1.º Bachillerato)",
+      "sid": "dsdo"
+    },
+    {
+      "id": "clm-d83-2022.ti1",
+      "codigo": "TIN1",
+      "nombre": "Tecnología e Ingeniería I (1.º Bachillerato)",
+      "sid": "tei1"
+    },
+    {
+      "id": "clm-d83-2022.ti",
+      "codigo": "TIN2",
+      "nombre": "Tecnología e Ingeniería II (2.º Bachillerato)",
+      "sid": "tei2"
+    },
+    {
+      "id": "clm-rd659-2023.dasp",
+      "codigo": "DASP",
+      "nombre": "Digitalización aplicada a los sectores productivos (CFGS)",
+      "sid": "dasp"
+    }
+  ]
+}

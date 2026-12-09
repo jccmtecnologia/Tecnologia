@@ -23,6 +23,7 @@
     "test_fuentes_enlaces",
     "test_guarda_f2",
     "test_profesorado",
+    "test_portales_docencia",
     "test_motor_evaluacion",
     "test_calculadora",
     "test_plantilla",
@@ -176,6 +177,13 @@
       "id": "test_profesorado",
       "path": "tools/test_profesorado.py",
       "scope": "F2 · página del profesorado",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_portales_docencia",
+      "path": "tools/test_portales_docencia.py",
+      "scope": "Compartido · portales de entrada F1 y Docencia/F2",
       "required": true,
       "dependencies": []
     },

@@ -10,7 +10,7 @@ python3 tools/gen_claves_pau.py || exit 1
 #  - Solo puede omitirse una prueba declarada como opcional (test_equiv: necesita una copia local de referencia, no se usa en CI).
 #    Toda omisión se escribe como «OMITIDA <prueba>: <motivo>» y no cuenta como PASS.
 fallos=""; omitidas=""; pasan=0
-for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_fuentes test_fuentes_enlaces test_tei1_cc test_tei1_mec test_tei1_prog test_aislamiento test_build_seguro test_motor_evaluacion test_calculadora test_plantilla test_evaluaciones test_copia; do
+for t in test_func test_neumatica test_automaticos test_materiales test_alterna test_digital test_estructuras test_secuencial test_ligeros test_nucleo test_validar_pau test_convocatorias test_pau_v1 test_makeexam test_curriculo test_catalogos test_guarda_f2 test_profesorado test_portales_docencia test_fuentes test_fuentes_enlaces test_tei1_cc test_tei1_mec test_tei1_prog test_aislamiento test_build_seguro test_motor_evaluacion test_calculadora test_plantilla test_evaluaciones test_copia; do
   echo "=== $t"
   if [ ! -f "tools/$t.py" ]; then
     echo "FALLO $t: falta la prueba obligatoria tools/$t.py (una prueba obligatoria ausente no se omite)"
