@@ -48,16 +48,18 @@ ok(exists_from('Docencia/', '../') and exists_from('Docencia/', 'F2/'),
 platform = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
 expected = set()
 for sid in platform['subjects']:
-    map_path = f'{sid}/profesorado/index.html'
-    if os.path.isfile(os.path.join(DIST, *map_path.split('/'))):
-        expected.add(f'../../{sid}/')
-        expected.add(f'../../{sid}/profesorado/')
-        calc_path = f'{sid}/profesorado/calculadora/index.html'
-        ev_path = f'{sid}/profesorado/evaluaciones/index.html'
-        if os.path.isfile(os.path.join(DIST, *calc_path.split('/'))):
-            expected.add(f'../../{sid}/profesorado/calculadora/')
-        if os.path.isfile(os.path.join(DIST, *ev_path.split('/'))):
-            expected.add(f'../../{sid}/profesorado/evaluaciones/')
+    subject_path = f'{sid}/index.html'
+    if not os.path.isfile(os.path.join(DIST, *subject_path.split('/'))):
+        continue
+    # Toda asignatura generada tiene fila y acceso a sus laboratorios, aunque F2 esté incompleta.
+    expected.add(f'../../{sid}/')
+    for sub, route in (
+        (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
+        (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
+        (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/')
+    ):
+        if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
+            expected.add(route)
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
 headers = ('<th scope="col">Asignatura</th><th scope="col">Laboratorio</th><th scope="col">Mapa curricular</th>'
            '<th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
