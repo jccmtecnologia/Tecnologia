@@ -21,7 +21,7 @@ const SEC=[
 <div class="evaubox"><b>📌 Alcance</b>
 <ul><li>Es un laboratorio de <b>1.º de Bachillerato</b>: no hay prueba de acceso asociada, por lo que no incluye simulacro.</li>
 <li>Los saberes del bloque D de TI I que cubre (D.01): circuitos y máquinas eléctricas de corriente continua, su representación esquemática, el montaje y la experimentación simulados y la aplicación a un proyecto. El montaje físico no se realiza en el laboratorio.</li>
-<li>El catálogo curricular de la asignatura está en estado <b>borrador</b>, pendiente de la conformidad docente.</li></ul></div>
+<li>El catálogo curricular de la asignatura está <b>publicado</b> (v0.2.0), con el cotejo docente del texto literal de las competencias aún pendiente.</li></ul></div>
 <h4>Ruta de estudio</h4>
 <ol><li>Magnitudes y ley de Ohm (simulación 1).</li><li>Potencia, energía y efecto Joule.</li><li>Serie, paralelo y mixtas (simulación 2).</li><li>Esquemas, instrumentos, ensayo simulado y proyecto con LED (simulación 3).</li><li>Kirchhoff, divisor de tensión y motor de corriente continua (calculadora).</li><li>Cuestiones resueltas, banco de problemas y test.</li></ol>
 <h4>Mapa de saberes</h4><!--MAPA-->`,go:{tab:'ohm',l:'Empezar por la Simulación 1',quiz:'teoria'}},

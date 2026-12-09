@@ -17,7 +17,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería I · C · Mecanismos</div><h1>Mecanismos de transmisión y transformación del movimiento</h1><p class="pr-sub">Poleas, engranajes, tornillo sin fin, piñón-cremallera, tornillo-tuerca y biela-manivela.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.relacion()}<div class="pr-strip"><div><b>Poleas</b>i = D₁/D₂</div><div><b>Engranajes</b>i = z₁/z₂</div><div><b>Sin fin</b>i = z₁/Z</div></div></div>
- <div class="pr-foot">Material didáctico original del laboratorio de mecanismos de Tecnología e Ingeniería I (Castilla-La Mancha). Catálogo curricular en estado borrador.</div></div>`};
+ <div class="pr-foot">Material didáctico original del laboratorio de mecanismos de Tecnología e Ingeniería I (Castilla-La Mancha). Catálogo curricular publicado (v0.2.0), pendiente del cotejo docente del texto literal de las competencias.</div></div>`};
 return {RES,cover,figCaps:{relacion:'Esquema general de una transmisión.',trenEj:'Tren compuesto 20/60 y 15/45.',biela0:'Biela-manivela con la manivela a 50º.',unionEj:'Unión a cortadura doble.'},
  resIntro:'<h2>Ficha · Mecanismos</h2><p>Bloque C de Tecnología e Ingeniería I, criterio 4.1.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Mecanismos · Tecnología e Ingeniería I · Castilla-La Mancha',mapHead:'Saber básico'};
