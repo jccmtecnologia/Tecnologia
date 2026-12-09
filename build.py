@@ -937,7 +937,7 @@ def construir(sids, opts):
                                    ('calculadora', 'Calculadora'), ('evaluaciones', 'Evaluaciones')))
         filas_docencia.append(
             f'<tr data-code="{codigo}"><td><code>{codigo}</code></td><th scope="row">{esc(nombre)}</th>{celdas}</tr>')
-    tabla_docencia = ('<div class="pt-table-wrap" style="overflow-x:auto"><table class="pt-dlt"><thead><tr>'
+    tabla_docencia = ('<div class="pt-table-wrap" style="overflow-x:auto"><table class="pt-dlt" style="min-width:760px"><thead><tr>'
                       '<th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Laboratorio</th>'
                       '<th scope="col">Mapa curricular</th><th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>'
                       '</tr></thead><tbody>' + ''.join(filas_docencia) + '</tbody></table></div>')
