@@ -766,6 +766,7 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
     subjects, shortcuts, singles = [], [], []
+    docencia_tools = []   # herramientas F2 realmente generadas; alimenta el índice docente sin rutas duplicadas
     for sid in sids:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
@@ -817,14 +818,14 @@ def construir(sids, opts):
         prof, prof_link = build_profesorado(subj, sdir), ''
         if prof:
             wr(os.path.join(DIST, sid, 'profesorado', 'index.html'), prof)
-            prof_link = ('<p><a href="profesorado/">👩‍🏫 Profesorado: mapa curricular de los laboratorios</a> · currículo y correspondencias '
-                         'propuestas entre criterios y laboratorios (no es un cuaderno de evaluación).</p>')
+            docencia_tools.append((subj['name'], 'Mapa curricular', f'../../{sid}/profesorado/'))
             print(f'  {sid}/profesorado: {len(prof)//1024} KB')
             # PR-M2: calculadora del motor de evaluación bidireccional, enlazada desde la página del profesorado
             calc = build_calculadora(subj, sdir)
             if calc:
                 calc_html, xlsx_nombre, xlsx = calc
                 wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc_html)
+                docencia_tools.append((subj['name'], 'Calculadora de evaluación', f'../../{sid}/profesorado/calculadora/'))
                 # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker)
                 os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
                 with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
@@ -832,6 +833,7 @@ def construir(sids, opts):
                 # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
                 ev = build_evaluaciones(subj, sdir)
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
+                docencia_tools.append((subj['name'], 'Mis evaluaciones', f'../../{sid}/profesorado/evaluaciones/'))
                 print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
@@ -857,7 +859,7 @@ def construir(sids, opts):
                 '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
                 f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
-                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p>' + prof_link + '</div>' + dl + '</section>\n')
+                f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
@@ -871,6 +873,32 @@ def construir(sids, opts):
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
                    f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n'))
+
+    # Portales de entrada: F1 conserva la raíz; Docencia ofrece acceso a F1 y al índice de F2.
+    docencia_body = ('<section class="panel active"><h2>Espacios de EducApp</h2><div class="pt-grid">'
+                     '<article class="pt-card"><h3>🧪 F1 · Aprendizaje</h3><p>Laboratorios, simulacros y recursos para el aprendizaje.</p>'
+                     '<div class="pt-act"><a class="btn primary" href="../">Entrar en F1</a></div></article>'
+                     '<article class="pt-card"><h3>👩‍🏫 F2 · Docencia</h3><p>Mapas curriculares, calculadoras y herramientas de evaluación para el profesorado.</p>'
+                     '<div class="pt-act"><a class="btn primary" href="F2/">Entrar en F2</a></div></article>'
+                     '</div></section>\n')
+    wr(os.path.join(DIST, 'Docencia', 'index.html'),
+       portal_page('Docencia · ' + PLATFORM['name'], 'Acceso del profesorado a los espacios de aprendizaje y gestión docente.',
+                   '../', '👩‍🏫 Docencia', 'Selecciona el espacio al que quieres acceder.', docencia_body,
+                   '<a class="portal-link" href="../">← Inicio F1</a>\n'))
+
+    filas_docencia = ''.join(
+        f'<tr><td>{esc(nombre)}</td><td>{esc(herramienta)}</td><td><a href="{esc(ruta)}">Abrir {esc(herramienta.lower())}</a></td></tr>'
+        for nombre, herramienta, ruta in docencia_tools)
+    tabla_docencia = ('<table class="pt-dlt"><thead><tr><th scope="col">Asignatura</th><th scope="col">Herramienta</th>'
+                      '<th scope="col">Acceso</th></tr></thead><tbody>' + filas_docencia + '</tbody></table>'
+                      if docencia_tools else '<p class="muted">Todavía no hay herramientas docentes F2 publicadas.</p>')
+    f2_body = ('<section class="panel active"><h2>Herramientas docentes</h2>'
+               '<p>Acceso a las herramientas curriculares y de evaluación disponibles por asignatura.</p>'
+               + tabla_docencia + '</section>\n')
+    wr(os.path.join(DIST, 'Docencia', 'F2', 'index.html'),
+       portal_page('F2 · Docencia · ' + PLATFORM['name'], 'Índice de herramientas docentes F2 por asignatura.',
+                   '../../', 'F2 · Herramientas docentes', 'Mapas curriculares, calculadoras y evaluaciones disponibles.',
+                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../">F1</a>\n'))
     manifest = {'name': PLATFORM['name'], 'short_name': PLATFORM['short'], 'description': PLATFORM['description'], 'lang': 'es',
                 'start_url': './', 'scope': './', 'id': './', 'display': 'standalone', 'orientation': 'any',
                 'background_color': '#0b1220', 'theme_color': '#0b1220', 'categories': ['education'],
