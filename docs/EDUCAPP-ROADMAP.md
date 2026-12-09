@@ -48,3 +48,15 @@ Propuesta de especificación (borrador, PR-M0): [`docs/F2/MOTOR_BIDIRECCIONAL.md
 Esta capacidad queda fuera del alcance de F2.1-F2.3. Su aprobación no modifica ese alcance ni autoriza cambios técnicos; las fases y dependencias futuras deberán definirse mediante una especificación propia.
 
 Cada fase debe declarar alcance, exclusiones, módulos, dependencias, aceptación y pruebas. La suite global se reserva para los hitos establecidos por la política de CI, incluida la publicación de producción.
+
+
+## Decisión aprobada — Portales de entrada F1/F2
+
+Se aprueba mantener la URL raíz actual como entrada de F1 y añadir un portal docente bajo el mismo despliegue:
+
+- `/Docencia/`: selector con acceso a F1 y F2.
+- `/Docencia/F2/`: índice de mapas curriculares, calculadoras y herramientas docentes F2 realmente disponibles.
+- F1 conserva su URL y funcionalidades; se retira de la navegación del portal de asignatura el enlace explícito al mapa curricular F2, sin borrar ni mover sus páginas.
+- No se duplican herramientas ni se introducen autenticación, backend o cambios en los motores.
+
+El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada; la implementación queda pendiente de su rama y validación propias. Esta decisión no autoriza fusión ni publicación.
