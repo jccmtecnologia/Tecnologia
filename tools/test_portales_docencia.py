@@ -35,16 +35,10 @@ def exists_from(base, href):
     path = os.path.join(DIST, *target.split('/'))
     return os.path.isfile(path) or os.path.isfile(os.path.join(path, 'index.html'))
 
-# Inventario esperado: la prueba contrasta estos IDs con los JSON curriculares reales.
-CATALOGOS = {
-    'clm-d82-2022.desd': ('DESD', 'desd'),
-    'clm-d82-2022.pror': ('PROR', 'pror'),
-    'clm-d82-2022.tecd': ('TECD', 'tecd'),
-    'clm-d83-2022.dsdo': ('DSDO', 'dsdo'),
-    'clm-d83-2022.ti1': ('TIN1', 'tei1'),
-    'clm-d83-2022.ti': ('TIN2', 'tei2'),
-    'clm-rd659-2023.dasp': ('DASP', 'dasp'),
-}
+# El mismo inventario estructurado que consume build.py: sin una segunda lista de materias.
+INVENTARIO = json.load(open(os.path.join(D, 'src', 'curriculo', 'inventario_docencia.json'), encoding='utf-8'))
+CATALOGOS = {item['id']: (item['codigo'], item['sid'], item['nombre'])
+             for item in INVENTARIO['asignaturas']}
 
 # 1. Salidas y accesos del portal selector
 root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docencia/F2/index.html')
@@ -73,13 +67,20 @@ ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
    'F2: página en español con encabezado y tabla')
 ok(pf.codes == [v[0] for v in CATALOGOS.values()],
    f'F2: aparecen exactamente las siete materias del catálogo con sus códigos ({pf.codes})')
-headers = ('<th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Laboratorio</th>'
-           '<th scope="col">Mapa curricular</th><th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
-ok(headers in f2, 'F2: tabla de seis columnas en el orden acordado')
+headers = [x.strip() for x in __import__('re').findall(r'<th scope="col">(.*?)</th>', f2)]
+ok(headers[:2] == ['Código', 'Asignatura'] and len(headers) >= 3,
+   f'F2: tabla con columnas comunes y capacidades detectadas ({headers})')
+pau_configuradas = []
+for sid in (item['sid'] for item in INVENTARIO['asignaturas']):
+    config_path = os.path.join(D, 'src', sid, 'asignatura.json')
+    if os.path.isfile(config_path) and json.load(open(config_path, encoding='utf-8')).get('pau'):
+        pau_configuradas.append(sid)
+ok(('Simulacro PAU' in headers) == bool(pau_configuradas),
+   'F2: columna PAU aparece solo cuando hay al menos un simulacro generado')
 
 # Cada enlace se incluye solo si el build ha generado su destino.
 expected = set()
-for _, (codigo, sid) in CATALOGOS.items():
+for _, (codigo, sid, nombre) in CATALOGOS.items():
     if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
         expected.add(f'../../{sid}/')
     for sub, route in (
@@ -104,9 +105,13 @@ ok(all('Profesorado: mapa curricular de los laboratorios' not in x and 'href="pr
 maps = [f'{sid}/profesorado/index.html' for sid in platform['subjects']]
 existing_maps = [p for p in maps if os.path.isfile(os.path.join(DIST, *p.split('/')))]
 ok(bool(existing_maps), 'las páginas de mapa curricular F2 existentes se conservan')
-pau_pages = [read(f'{sid}/pau/index.html') for sid in platform['subjects']]
+pau_subjects = []
+for sid in platform['subjects']:
+    cfg = json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8'))
+    if cfg.get('pau'): pau_subjects.append(sid)
+pau_pages = [read(f'{sid}/pau/index.html') for sid in pau_subjects]
 ok(all(x and 'data-tab="prof"' in x and 'Modo profesorado' in x for x in pau_pages),
-   'se conserva el modo Profesorado de los simulacros PAU')
+   'se conserva el modo Profesorado en todas las asignaturas que configuran PAU')
 
 # 4. Integridad de los enlaces internos de los dos portales nuevos
 ok(all(exists_from('Docencia/', h) for h in pd.hrefs), 'Docencia: no hay enlaces internos rotos')
