@@ -816,16 +816,17 @@ def construir(sids, opts):
             print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
         # F2.3: página de consulta para el profesorado (solo si la asignatura tiene src/<asignatura>/f2/)
         prof, prof_link = build_profesorado(subj, sdir), ''
+        docencia_row = {'nombre': subj['name'], 'laboratorio': f'../../{sid}/', 'mapa': '', 'calculadora': '', 'evaluaciones': ''}
         if prof:
             wr(os.path.join(DIST, sid, 'profesorado', 'index.html'), prof)
-            docencia_tools.append((subj['name'], 'Mapa curricular', f'../../{sid}/profesorado/'))
+            docencia_row['mapa'] = f'../../{sid}/profesorado/'
             print(f'  {sid}/profesorado: {len(prof)//1024} KB')
             # PR-M2: calculadora del motor de evaluación bidireccional, enlazada desde la página del profesorado
             calc = build_calculadora(subj, sdir)
             if calc:
                 calc_html, xlsx_nombre, xlsx = calc
                 wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc_html)
-                docencia_tools.append((subj['name'], 'Calculadora de evaluación', f'../../{sid}/profesorado/calculadora/'))
+                docencia_row['calculadora'] = f'../../{sid}/profesorado/calculadora/'
                 # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker)
                 os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
                 with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
@@ -833,8 +834,9 @@ def construir(sids, opts):
                 # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
                 ev = build_evaluaciones(subj, sdir)
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
-                docencia_tools.append((subj['name'], 'Mis evaluaciones', f'../../{sid}/profesorado/evaluaciones/'))
+                docencia_row['evaluaciones'] = f'../../{sid}/profesorado/evaluaciones/'
                 print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
+            docencia_tools.append(docencia_row)
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''
@@ -887,10 +889,16 @@ def construir(sids, opts):
                    '<a class="portal-link" href="../">← Inicio F1</a>\n'))
 
     filas_docencia = ''.join(
-        f'<tr><td>{esc(nombre)}</td><td>{esc(herramienta)}</td><td><a href="{esc(ruta)}">Abrir {esc(herramienta.lower())}</a></td></tr>'
-        for nombre, herramienta, ruta in docencia_tools)
-    tabla_docencia = ('<table class="pt-dlt"><thead><tr><th scope="col">Asignatura</th><th scope="col">Herramienta</th>'
-                      '<th scope="col">Acceso</th></tr></thead><tbody>' + filas_docencia + '</tbody></table>'
+        '<tr>'
+        f'<th scope="row">{esc(fila["nombre"])}</th>'
+        + ''.join(f'<td><a href="{esc(fila[columna])}">{texto}</a></td>' if fila[columna] else '<td><span class="muted">—</span></td>'
+                  for columna, texto in (('laboratorio', 'Ver laboratorios'), ('mapa', 'Mapa curricular'),
+                                         ('calculadora', 'Calculadora'), ('evaluaciones', 'Evaluaciones')))
+        + '</tr>'
+        for fila in docencia_tools)
+    tabla_docencia = ('<div class="pt-table-wrap" style="overflow-x:auto"><table class="pt-dlt"><thead><tr>'
+                      '<th scope="col">Asignatura</th><th scope="col">Laboratorio</th><th scope="col">Mapa curricular</th>'
+                      '<th scope="col">Calculadora</th><th scope="col">Evaluaciones</th></tr></thead><tbody>' + filas_docencia + '</tbody></table></div>'
                       if docencia_tools else '<p class="muted">Todavía no hay herramientas docentes F2 publicadas.</p>')
     f2_body = ('<section class="panel active"><h2>Herramientas docentes</h2>'
                '<p>Acceso a las herramientas curriculares y de evaluación disponibles por asignatura.</p>'
