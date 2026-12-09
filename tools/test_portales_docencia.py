@@ -48,17 +48,22 @@ ok(exists_from('Docencia/', '../') and exists_from('Docencia/', 'F2/'),
 platform = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
 expected = set()
 for sid in platform['subjects']:
-    for sub, label in [
-        (f'{sid}/profesorado/index.html', 'Mapa curricular'),
-        (f'{sid}/profesorado/calculadora/index.html', 'Calculadora de evaluación'),
-        (f'{sid}/profesorado/evaluaciones/index.html', 'Mis evaluaciones')
-    ]:
-        if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
-            expected.add('../../' + sub.rsplit('/index.html', 1)[0] + '/')
+    map_path = f'{sid}/profesorado/index.html'
+    if os.path.isfile(os.path.join(DIST, *map_path.split('/'))):
+        expected.add(f'../../{sid}/')
+        expected.add(f'../../{sid}/profesorado/')
+        calc_path = f'{sid}/profesorado/calculadora/index.html'
+        ev_path = f'{sid}/profesorado/evaluaciones/index.html'
+        if os.path.isfile(os.path.join(DIST, *calc_path.split('/'))):
+            expected.add(f'../../{sid}/profesorado/calculadora/')
+        if os.path.isfile(os.path.join(DIST, *ev_path.split('/'))):
+            expected.add(f'../../{sid}/profesorado/evaluaciones/')
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
-ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
-   'F2: página en español con encabezado y tabla de herramientas')
-ok(expected == f2_links, f'F2: índice dinámico con {len(expected)} herramientas realmente generadas (sin rutas manuales ni enlaces sobrantes)')
+headers = ('<th scope="col">Asignatura</th><th scope="col">Laboratorio</th><th scope="col">Mapa curricular</th>'
+           '<th scope="col">Calculadora</th><th scope="col">Evaluaciones</th>')
+ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1 and headers in f2,
+   'F2: página en español con encabezado y tabla de cinco columnas acordadas')
+ok(expected == f2_links, f'F2: tabla por asignatura con {len(expected)} enlaces a destinos realmente generados (sin rutas manuales ni enlaces sobrantes)')
 ok(all(exists_from('Docencia/F2/', h) for h in f2_links),
    'F2: todos los enlaces del índice resuelven a páginas existentes')
 
