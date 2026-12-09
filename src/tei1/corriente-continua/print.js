@@ -17,7 +17,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería I · D · Corriente continua</div><h1>Circuitos de corriente continua</h1><p class="pr-sub">Ley de Ohm, potencia, asociación de resistencias, leyes de Kirchhoff y motor de corriente continua.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.triangulo()}<div class="pr-strip"><div><b>Ohm</b>V = I·R<br>P = V·I</div><div><b>Serie</b>misma I<br>R = ΣR</div><div><b>Paralelo</b>misma V<br>1/R = Σ1/R</div></div></div>
- <div class="pr-foot">Material didáctico original del laboratorio de corriente continua de Tecnología e Ingeniería I (Castilla-La Mancha). Catálogo curricular en estado borrador.</div></div>`};
+ <div class="pr-foot">Material didáctico original del laboratorio de corriente continua de Tecnología e Ingeniería I (Castilla-La Mancha). Catálogo curricular publicado (v0.2.0), pendiente del cotejo docente del texto literal de las competencias.</div></div>`};
 return {RES,cover,figCaps:{medidoresEj:'Amperímetro en serie y voltímetro en paralelo con R₂.',triangulo:'Triángulo de la ley de Ohm.',motor:'Balance de potencias de un motor de c.c.'},
  resIntro:'<h2>Ficha · Circuitos de corriente continua</h2><p>Bloque D de Tecnología e Ingeniería I, criterio 4.2.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Corriente continua · Tecnología e Ingeniería I · Castilla-La Mancha',mapHead:'Saber básico'};
