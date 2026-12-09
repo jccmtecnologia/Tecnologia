@@ -178,6 +178,58 @@ with sync_playwright() as p:
         solt = {'una': '1 pareja', 'dos': '2 etapas', 'sinfin': 'Sin fin'}[tp]; dt = f'z₁ = 1 · Z = {z2}' if tp == 'sinfin' else f'{z1} / {z2}'
         if len(tx) != 7 or tx[3].strip() != solt or tx[4].strip() != dt or not cmp([got[0], got[1], got[2], got[5], got[6]], [nt, Mt, Pu, Pu / eT, W(n1 * ir) * r / 100], [.06, .06, .6, .6, .0006]): bad.append((tp, m, v, r, n1, eta, tx))
     ok(not bad and not BAD.search(pg.locator('#diseno').inner_text()), f'simulación 5D: proyecto de elevador frente al modelo (25 casos) {bad[:1]}')
+    # ---- animación de los esquemas y distancia entre ejes
+    DEGR = 180 / math.pi
+    angs = lambda id: [float(x) for x in pg.evaluate(f"[...document.querySelectorAll('#{id} [data-ang]')].map(e=>e.dataset.ang)")]
+    tab(pg, 'poleas'); bad = []
+    setv(pg, 'plD1', 60); setv(pg, 'plD2', 120)
+    ok(pg.get_attribute('#plAn', 'aria-pressed') == 'false' and pg.evaluate('window.__pl.ph()') == 0, 'animación: los esquemas arrancan en pausa')
+    ds = []
+    for C in [300, 400, 600, 800]:
+        setv(pg, 'plC', C); sc = min(.75, 216 / max(60, 120))
+        cx = pg.evaluate("[...document.querySelectorAll('#plFig circle')].filter(c=>c.getAttribute('fill').startsWith('rgba(108')).map(c=>+c.getAttribute('cx'))")
+        d = cx[1] - cx[0]; ds.append(d)
+        if abs(d - C * sc) > 0.6 or f'C = {C} mm' not in pg.locator('#plFig').inner_text(): bad.append((C, d, C * sc))
+    ok(not bad and ds == sorted(ds) and ds[-1] > ds[0] * 2, f'poleas: la distancia entre ejes C se dibuja a escala y crece con el deslizador {bad[:1]} {ds}')
+    setv(pg, 'plC', 400)
+    for d1, d2 in [(60, 120), (100, 40), (200, 300), (30, 30)]:
+        setv(pg, 'plD1', d1); setv(pg, 'plD2', d2); pg.evaluate('window.__pl.an.set(false)'); pg.evaluate('window.__pl.an.step(1)'); a = angs('plFig'); ph = pg.evaluate('window.__pl.ph()')
+        if not (len(a) == 2 and close(a[0], ph * DEGR, .002) and close(a[1], ph * DEGR * d1 / d2, .002)): bad.append((d1, d2, a, ph))
+        pg.evaluate('window.__pl.an.step(1)')
+    ok(not bad and 'stroke-dasharray' in pg.locator('#plFig').inner_html(), f'poleas: tras animar, los giros son proporcionales a D₁/D₂ y la correa se desplaza {bad[:1]}')
+    ph0 = pg.evaluate('window.__pl.ph()'); pg.click('#plAn'); pg.wait_for_timeout(250); on = pg.get_attribute('#plAn', 'aria-pressed'); ph1 = pg.evaluate('window.__pl.ph()'); pg.click('#plAn'); pg.wait_for_timeout(60); ph2 = pg.evaluate('window.__pl.ph()'); pg.wait_for_timeout(250)
+    ok(on == 'true' and ph1 > ph0 and pg.get_attribute('#plAn', 'aria-pressed') == 'false' and pg.evaluate('window.__pl.ph()') == ph2, 'animación: el botón arranca y detiene el movimiento')
+    tab(pg, 'engranajes'); bad = []; pg.select_option('#enTipo', 'simple')
+    for z1, z2, m in [(20, 60, 2), (15, 45, 3), (40, 25, 1.5)]:
+        setv(pg, 'enZ1', z1); setv(pg, 'enZ2', z2); setv(pg, 'enM', m); pg.evaluate('window.__en.an.step(1)'); a = angs('enFig'); ph = pg.evaluate('window.__en.ph()')
+        txt = pg.locator('#enFig').inner_text().replace('\xa0', ' ')
+        if not (len(a) == 2 and close(a[0], ph * DEGR, .002) and close(a[1], -ph * DEGR * z1 / z2, .002) and f'a = {("%g" % round(m * (z1 + z2) / 2 + 1e-9, 1)).replace(".", ",")} mm' in txt): bad.append((z1, z2, m, a, ph, txt[-60:]))
+    ok(not bad, f'engranajes: giros en sentidos opuestos con relación z₁/z₂ y distancia entre ejes a = m·(z₁+z₂)/2 rotulada {bad[:1]}')
+    pg.select_option('#enTipo', 'compuesto'); [setv(pg, k, v) for k, v in [('enZ1', 20), ('enZ2', 60), ('enZ3', 15), ('enZ4', 45)]]; pg.evaluate('window.__en.an.step(1)'); a = sorted(angs('enFig')); ph = pg.evaluate('window.__en.ph()') * DEGR
+    f1_ = -ph * 20 / 60; exp = sorted([ph, f1_, f1_, -f1_ * 15 / 45])
+    ok(len(a) == 4 and all(close(x, y, .003, .02) for x, y in zip(a, exp)), f'tren compuesto: las ruedas 2 y 3 giran solidarias y las etapas se multiplican {a} {exp}')
+    tab(pg, 'sinfin'); bad = []
+    for e, Z in [(1, 40), (2, 30), (4, 80)]:
+        setv(pg, 'sfE', e); setv(pg, 'sfZ', Z); pg.evaluate('window.__sf.an.step(1)'); a = angs('sfFig'); ph = pg.evaluate('window.__sf.ph()')
+        if not (len(a) == 2 and close(sorted(a)[1] if ph > 0 else 0, ph * DEGR, .002) and any(close(x, -ph * DEGR * e / Z, .003, .01) for x in a)): bad.append((e, Z, a, ph))
+    ok(not bad, f'sin fin: la corona gira z₁/Z veces lo que gira el tornillo {bad[:1]}')
+    tab(pg, 'movimiento'); bad = []
+    pg.select_option('#mvTipo', 'cremallera'); setv(pg, 'mvZ', 20); pg.evaluate('window.__mv.an.step(1)'); ph = pg.evaluate('window.__mv.ph()'); dx = float(pg.evaluate("document.querySelector('#mvFig [data-x]').dataset.x"))
+    ok(close(dx, -ph * 52, .002, .06), f'cremallera: el desplazamiento de la cremallera es r·φ ({dx} / {-ph * 52})')
+    pg.select_option('#mvTipo', 'tornillo'); setv(pg, 'mvP', 2); setv(pg, 'mvE', 1)
+    for _ in range(40):
+        pg.evaluate('window.__mv.an.step(1)'); ph = pg.evaluate('window.__mv.ph()'); nx = float(pg.evaluate("document.querySelector('#mvFig [data-nx]').dataset.nx"))
+        ps = max(10, min(34, 2 * 7)); u = 185 + ph / (2 * math.pi) * ps * 1; m_ = u % 640; ex = 65 + (m_ if m_ < 320 else 640 - m_)
+        if abs(nx - ex) > .15 or not 64.9 <= nx <= 385.1: bad.append((ph, nx, ex))
+    ok(not bad, f'tornillo: la tuerca avanza paso × entradas por vuelta y rebota en los extremos sin salirse {bad[:1]}')
+    pg.select_option('#mvTipo', 'biela'); setv(pg, 'mvR', 30); setv(pg, 'mvL', 100); setv(pg, 'mvT', 50); pg.evaluate('window.__mv.an.step(1)'); t = pg.evaluate('window.__mv.th()'); x = kv(pg, 'mvKp')[0]
+    xm = 30 * math.cos(math.radians(t)) + math.sqrt(100 ** 2 - (30 * math.sin(math.radians(t))) ** 2)
+    ok(abs(t - 130) < .01 and close(x, xm, .002, .06) and abs(float(pg.input_value('#mvT')) - 130) <= 5, f'biela: la animación avanza θ y la posición del émbolo sigue la fórmula (θ = {t}, x = {x})')
+    setv(pg, 'mvT', 200); ok(abs(pg.evaluate('window.__mv.th()') - 200) < .01, 'biela: mover el deslizador durante la animación fija el ángulo')
+    rm = br.new_page(viewport={'width': 800, 'height': 700}, reduced_motion='reduce'); rm.goto(URL); rm.wait_for_timeout(500)
+    ok(rm.evaluate('ANIM.reduce') is True and all(rm.get_attribute('#' + i, 'aria-pressed') == 'false' for i in ['plAn', 'enAn', 'sfAn', 'mvAn']), 'animación: con «reducir movimiento» el movimiento empieza en pausa')
+    rm.close()
+    ok(not errs, f'animación: sin errores de consola {errs[:2]}')
     # ---- calculadora
     tab(pg, 'calculos'); bad = []
     def setc(id, v): pg.fill('#' + id, v); pg.wait_for_timeout(20)

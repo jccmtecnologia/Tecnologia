@@ -15,3 +15,6 @@ body.lt .panel :is(input[type=text],textarea){background:#fff}
 .vrow label{margin-top:6px}
 .kfig{max-width:520px;margin:0 auto}
 [hidden]{display:none!important}
+
+.anv{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mu,#a9bacb)}.anv input{width:110px}
+@media(prefers-reduced-motion:reduce){.anv::after{content:' · el movimiento empieza en pausa';font-size:12px}}
