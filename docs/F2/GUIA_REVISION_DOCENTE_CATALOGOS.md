@@ -141,21 +141,21 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 - **Normas asociadas:** Decreto 83/2022; corrección de errores (DOCM n.º 30, 12-2-2024, p. 5141); Decreto 19/2024.
 - **Referencias:** [Decreto 83/2022](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf), [corrección de errores](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf), [Decreto 19/2024](https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm).
 
-**Conformidad docente.** El 9-12-2026 se registra la decisión expresa: CE1 Conforme; CE2 Conforme; CE3 Conforme; CE4 Conforme con observación; CE5 Conforme; CE6 Conforme. La observación de CE4 solicita eliminar la coma de «para calcular, y resolver». La decisión comprende las seis competencias, no reabre ni amplía la conformidad ya registrada para los 17 criterios y 22 saberes.
+**Conformidad docente.** El 9-12-2026 se registra la decisión expresa: CE1 Conforme; CE2 Conforme; CE3 Conforme; CE4 Conforme con observación; CE5 Conforme; CE6 Conforme. La observación de CE4 solicita eliminar la coma de «para calcular, y resolver». En la confirmación posterior, el docente autoriza la opción A: retirar también el artículo «la» para ajustar el texto a la literalidad del DOCM. El JSON recoge «...para calcular y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería». La decisión comprende las seis competencias; no constituye una nueva conformidad de los 17 criterios y 22 saberes.
 
 **Alcance curricular confirmado.** Las competencias específicas son compartidas por TI I y TI II; los criterios de evaluación y saberes básicos son propios de cada curso. Los catálogos mantienen identidad, versión y contenido independiente. Compartir competencias no implica compartir criterios, saberes, ponderaciones o evaluaciones, ni exige una fuente técnica común.
 
-**Discrepancia literal de CE4 pendiente de resolución.** El texto del DOCM n.º 134, p. 25062, dice «...para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería» (sin artículo «la»). La decisión docente confirmada solicita retirar la coma y conservar «de los distintos ámbitos de la ingeniería». La retirada de la coma está aprobada; la diferencia del artículo debe resolverse antes de modificar el JSON o afirmar literalidad normativa. La página curricular del Ministerio presenta una variante con artículo, pero no sustituye al texto autonómico del DOCM. [PDF oficial del Decreto 83/2022, página DOCM 25062](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf#page=332).
+**Resolución literal de CE4.** El DOCM n.º 134, p. 25062, contiene «...para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería». El docente confirmó retirar la coma y, posteriormente, autorizó la opción A, retirando también el artículo «la» para ajustar el JSON a la fuente autonómica. La redacción incorporada es «...para calcular y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería». La discrepancia queda resuelta; no se altera el catálogo de TI II. [PDF oficial del Decreto 83/2022, página DOCM 25062](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf#page=332).
 
 **Normas asociadas, revisión asistida.** La corrección de errores solo afecta a las páginas 24785–24920 (códigos de descriptores y mayúsculas), fuera de la sección de Tecnología e Ingeniería. El Decreto 19/2024 sustituye el anexo IV (horario), donde figura TI I, y no cambia su texto curricular del anexo II. Ambas quedan registradas como revisadas en su ámbito, sin atribuirles modificaciones del currículo de TI I.
 
 **Puntos específicos de cierre:**
 
-1. Resolver la diferencia de CE4 respecto al artículo «la», sin alterar el texto oficial por equivalencia editorial.
+1. Validar el JSON y ejecutar las pruebas específicas del catálogo TIN1.
 2. Actualizar el JSON y la trazabilidad de las seis competencias una vez resuelta la discrepancia.
-3. Revisar la nota `pendientesDocentes` y retirar únicamente las afirmaciones que hayan quedado superadas por decisiones expresas, manteniendo cualquier otro pendiente real.
-4. Revisar la coherencia entre `estado: publicado` y los pendientes documentales. No cambiar el estado técnico por inferencia.
-5. Conservar TI I y TI II como catálogos independientes; no aplicar cambios al archivo de TI II.
+3. Mantener `estado: publicado` como estado técnico, separado de la conformidad docente.
+4. Registrar pruebas ejecutadas, omitidas y riesgos pendientes.
+
 
 
 ### 4.8 Normalización editorial de expresiones equivalentes
@@ -228,8 +228,8 @@ La aprobación docente de un catálogo no valida automáticamente correspondenci
 
 ## 8. Estado técnico al preparar esta guía
 
-- Los seis catálogos DESD, DSDO, PROR, TECD, DASP y TIN1 permanecen en `borrador`, con conformidad docente pendiente. TIN2 conserva su estado técnico `publicado`; esto no sustituye la conformidad docente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
-- TIN2 permanece en `publicado`; la revisión docente debe registrarse separadamente. El criterio sin actividad asociada no debe confundirse con un criterio curricular ausente.
+- DESD, DSDO, PROR, TECD y DASP permanecen en `borrador` con su situación docente propia. TIN1 y TIN2 conservan el estado técnico `publicado`; este estado no sustituye ni amplía la conformidad docente registrada para cada materia.
+- TIN1 registra la conformidad expresa de CE1–CE6 del 9-12-2026 y la resolución literal de CE4. Esta decisión no equivale a una nueva conformidad de sus criterios y saberes. TIN2 mantiene su revisión docente independiente.
 - PR #19 (`F2.1: cerrar revisión de impacto de correcciones curriculares`) está fusionada en `main`. Su integración no equivale a conformidad docente de los catálogos.
 - Esta guía no modifica catálogos, no crea relaciones F1, no define el método C2 y no autoriza publicación.
 
