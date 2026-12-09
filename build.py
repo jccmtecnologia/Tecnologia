@@ -781,6 +781,7 @@ def construir(sids, opts):
     for sid in sids:
         sdir = os.path.join(SRC, sid)
         subj = json.loads(rd(sdir, 'asignatura.json'))
+        docencia_row = {'sid': sid, 'capacidades': {}}
         accesos = subj.get('accesosDirectos', True)   # false: la asignatura no aporta accesos directos al manifiesto de la PWA (decisión de producto)
         cards, avail, downloads, rotos = [], 0, [], set()
         # El índice del buscador se calcula antes de generar nada: un laboratorio que no se puede indexar se trata igual que uno que
@@ -828,7 +829,6 @@ def construir(sids, opts):
             print(f'  {sid}/pau: {len(data)//1024} KB de problemas')
         # F2.3: página de consulta para el profesorado (solo si la asignatura tiene src/<asignatura>/f2/)
         prof, prof_link = build_profesorado(subj, sdir), ''
-        docencia_row = {'sid': sid, 'capacidades': {}}
         if prof:
             wr(os.path.join(DIST, sid, 'profesorado', 'index.html'), prof)
             docencia_row['capacidades']['mapa'] = f'../../{sid}/profesorado/'
