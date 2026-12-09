@@ -175,7 +175,7 @@ try:
     a, b = huellas(t0), huellas(D)
     PREV = {'dist/tei2/index.html', 'dist/sw.js', 'dist/LEEME.txt', 'dist/tei2/profesorado/index.html',
             'dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
-            'out/Plataforma_Laboratorios_PWA.zip'}
+            'out/Plataforma_Laboratorios_PWA.zip', 'dist/Docencia/F2/index.html'}
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
     ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
     ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
@@ -184,8 +184,8 @@ try:
        and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' not in a and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' in b,
        'no regresión: sin src/tei2/f2 no se generan la página del profesorado, la calculadora, Mis evaluaciones ni la plantilla')
     p0, p1 = rd(os.path.join(t0, 'dist', 'tei2', 'index.html')), rd(os.path.join(DIST, 'tei2', 'index.html'))
-    link = re.search(r'<p><a href="profesorado/">.*?</p>', p1)
-    ok(bool(link) and p1.replace(link.group(0), '') == p0, 'no regresión: el portal de TEI II solo cambia en el enlace a la página del profesorado')
+    ok('href="profesorado/"' not in p1 and p1 == p0,
+        'no regresión: el portal F1 permanece idéntico entre builds con y sin F2, sin enlace curricular docente')
     pau = rd(os.path.join(DIST, 'tei2', 'pau', 'index.html'))
     ok('profesorado/' not in pau and 'f2-datos' not in pau and 'F2PROF' not in pau, 'no regresión: la página del simulacro PAU no enlaza ni incluye F2')
 except Exception as e:
@@ -448,7 +448,7 @@ try:
         ctx.close()
         # ---------- portal: enlace a la página
         ctx = b.new_context(); pg = ctx.new_page(); pg.goto(U + 'tei2/')
-        ok(pg.locator('a[href="profesorado/"]').count() == 1, 'portal: enlace a la página del profesorado')
+        ok(pg.locator('a[href="profesorado/"]').count() == 0, 'portal F1: no muestra el enlace curricular docente')
         ctx.close(); b.close()
 except Exception as e:
     ok(False, f'pruebas con navegador: {type(e).__name__}: {e}')
