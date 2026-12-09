@@ -59,4 +59,4 @@ Se aprueba mantener la URL raíz actual como entrada de F1 y añadir un portal d
 - F1 conserva su URL y funcionalidades; se retira de la navegación del portal de asignatura el enlace explícito al mapa curricular F2, sin borrar ni mover sus páginas.
 - No se duplican herramientas ni se introducen autenticación, backend o cambios en los motores.
 
-El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada; la implementación queda pendiente de su rama y validación propias. Esta decisión no autoriza fusión ni publicación.
+El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada y su implementación se desarrolla en `feat/portales-f1-f2`, pendiente de validación final. Esta decisión no autoriza fusión ni publicación.
