@@ -3,7 +3,7 @@
 **Fecha de la decisión:** 2026-12-09  
 **Materia:** Tecnología e Ingeniería I (1.º de Bachillerato)  
 **Normativa de referencia:** Decreto 83/2022, anexo II, DOCM n.º 134, 14-07-2022.  
-**Estado de este registro:** decisiones docentes de las seis competencias registradas; cierre documental global pendiente de resolver los puntos indicados al final.
+**Estado de este registro:** conformidad docente de las seis competencias registrada; alcance curricular A confirmado; cierre de la literalidad de CE4 bloqueado por discrepancia entre la formulación confirmada por el docente y el texto del DOCM.
 
 ## 1. Decisión expresa de conformidad docente
 
@@ -26,13 +26,15 @@ Observación expresada por el docente:
 
 > Eliminar la coma de «para calcular, y resolver».
 
-La corrección solicitada afecta a la puntuación de la frase, no pretende cambiar el contenido ni ampliar o restringir su alcance curricular.
+La corrección solicitada afecta a la puntuación. En la confirmación posterior, el docente ratificó eliminar la coma y conservar la expresión «de los distintos ámbitos de la ingeniería».
 
-Como propuesta conservadora de transcripción, pendiente de cotejo visual definitivo con el ejemplar oficial del DOCM, se plantea:
+**Cotejo oficial posterior:** la versión autonómica publicada en el DOCM n.º 134, página 25062, contiene «para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería» (sin el artículo «la»). La página curricular del Ministerio presenta una variante con artículo, pero no sustituye al texto autonómico aplicable en Castilla-La Mancha. [Decreto 83/2022, PDF oficial, página del DOCM 25062](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf#page=332).
 
-> Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de la ingeniería.
+Por tanto, hay una discrepancia real: la decisión docente confirmada conserva «de la ingeniería», mientras que el DOCM dice «de ingeniería». La retirada de la coma está clara; la literalidad del artículo no. No se modifica el JSON curricular ni se declara cerrado el texto de CE4 hasta resolver expresamente esta diferencia. La redacción estrictamente ajustada al DOCM, retirando solo la coma, sería:
 
-Esta propuesta elimina únicamente la coma indicada y conserva «de los distintos ámbitos de la ingeniería», tal como figura en el texto de `main` consultado al preparar este registro. No se considera aprobada ninguna modificación adicional de esa expresión.
+> Generar conocimientos y mejorar destrezas técnicas, transfiriendo y aplicando saberes de otras disciplinas científicas con actitud creativa, para calcular y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería.
+
+La variante confirmada por el docente mantiene «de los distintos ámbitos de la ingeniería», pero no puede etiquetarse como transcripción literal del DOCM.
 
 ## 3. Alcance curricular del catálogo TIN1
 
@@ -54,7 +56,7 @@ Compartir competencias no significa compartir automáticamente criterios, sabere
 - **B — Catálogo independiente con copia de todos los elementos.** Cada materia incluye su propia copia de las competencias y de sus elementos. Mantiene autonomía, pero exige controlar la divergencia entre copias.
 - **C — Fuente común de competencias.** Mantener las seis competencias en una fuente compartida y referenciarlas desde TI I y TI II. Reduce duplicidad, pero introduce una dependencia compartida y requiere contratos y pruebas específicos.
 
-La alternativa A es una recomendación técnica, no una decisión docente adicional. La elección definitiva de arquitectura queda pendiente de confirmación.
+La alternativa A queda **confirmada expresamente el 9-12-2026**: las competencias específicas son compartidas por TI I y TI II; los criterios y saberes se mantienen propios de cada curso. No se crea una fuente técnica común ni se fusionan los catálogos.
 
 ## 4. Límites de la conformidad registrada
 
@@ -71,16 +73,15 @@ La alternativa A es una recomendación técnica, no una decisión docente adicio
 - Archivo curricular: `src/curriculo/clm-d83-2022/ti1.json`.
 - SHA del blob consultado en `main`: `7b3bf173ddea2084219cfde8388f2ff615d7c40c`.
 - El JSON de `main` figura con `estado: publicado`, pero mantiene una entrada en `pendientesDocentes` relativa a la conformidad curricular. Esta discrepancia de estado/documentación debe resolverse explícitamente antes de declarar cerrado el catálogo.
-- Se ha localizado la rama preexistente `f2/tin1-ce4-sin-articulo`. La comparación con `main` indica que está 38 commits por detrás y 1 por delante, con cambios en la guía docente y en `ti1.json`. Su versión de CE4 elimina la coma, pero también modifica «de la ingeniería» por «de ingeniería». No se reutiliza como base de cierre ni se da por aprobada esa segunda modificación.
+- Se ha localizado la rama preexistente `f2/tin1-ce4-sin-articulo`. Su JSON usa «de ingeniería» y elimina el artículo «la»; esa redacción coincide con el DOCM, pero la rama no se reutiliza como base porque diverge de `main` y contiene otros cambios. La comparación anterior registró 38 commits de retraso y 1 de adelanto respecto de `main`.
 
 ## 6. Pendientes para el cierre documental
 
-1. Cotejar visualmente CE4 contra la página oficial del DOCM y confirmar si la única corrección necesaria es retirar la coma.
-2. Elegir la formulación final de CE4 sin introducir cambios no autorizados.
-3. Confirmar la alternativa de arquitectura curricular A, B o C.
-4. Revisar la nota de `pendientesDocentes` y los textos de trazabilidad que aún afirman que la conformidad está pendiente, actualizándolos únicamente en el ámbito realmente aprobado.
-5. Revisar la discrepancia entre `estado: publicado` y los pendientes documentales del catálogo.
-6. Preparar el diff documental y la validación correspondiente. Los cambios en el JSON curricular y cualquier otra modificación funcional quedan fuera de esta fase y requerirán autorización expresa.
+1. Resolver la diferencia de CE4: el DOCM dice «de ingeniería», mientras que la formulación confirmada por el docente conserva «de la ingeniería». La coma se elimina en cualquiera de las dos alternativas.
+2. Actualizar el JSON y la trazabilidad de conformidad de las seis competencias solo después de cerrar esa discrepancia.
+3. Revisar la nota de `pendientesDocentes` y los textos documentales obsoletos, distinguiendo la conformidad ya emitida de los pendientes curriculares que sigan abiertos.
+4. Mantener `estado: publicado` como estado técnico existente hasta determinar su semántica y su coherencia con `pendientesDocentes`; no cambiarlo por inferencia.
+5. Preparar el diff final y ejecutar validación JSON y pruebas específicas del catálogo, sin regresión global si no existe impacto transversal.
 
 ## 7. Validación y alcance de esta entrega
 
