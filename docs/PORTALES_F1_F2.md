@@ -25,7 +25,7 @@ En la referencia auditada:
 - Las páginas F2 se generan a partir de los datos y módulos ya existentes; no es necesario duplicarlas ni trasladarlas para crear el índice.
 - El workflow `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` y solo publica `dist/` desde `main` cuando la suite termina correctamente.
 
-El índice F2 mantiene visibles las siete materias que tienen catálogo curricular incorporado. Los enlaces a laboratorios, mapas, calculadora y evaluaciones se incorporan únicamente cuando sus páginas se generan en ese build; las celdas pendientes muestran `—`.
+El índice F2 obtiene las materias de `src/curriculo/inventario_docencia.json`, que actúa como inventario técnico único y se contrasta con todos los catálogos JSON. Las capacidades se registran cuando cada generador produce su página. Las columnas comunes y las capacidades disponibles (incluidas las exclusivas, como PAU) se construyen a partir de ese registro; no se mantienen rutas manuales por asignatura. Una nueva fila en la matriz Markdown, por sí sola, no incorpora una materia al build: debe añadirse también al inventario JSON y disponer de su catálogo curricular.
 
 ## 3. Alcance funcional
 
@@ -49,7 +49,7 @@ La página no debe exigir autenticación, crear perfiles ni almacenar datos func
 
 ### 3.3 Inicio F2 `/Docencia/F2/`
 
-Crear una página estática con una tabla de seis columnas y una fila por cada uno de los siete catálogos curriculares incorporados. El inventario se descubre desde los JSON de `src/curriculo/`; el código y rótulo identifican la materia, aunque todavía no tenga página generada. Las cuatro columnas de acceso solo enlazan destinos que existan en el build:
+Crear una página estática con una fila por cada catálogo curricular registrado y columnas derivadas de las capacidades generadas (las capacidades comunes y las exclusivas aparecen solo cuando corresponda). El inventario procede de `src/curriculo/inventario_docencia.json` y se valida contra los JSON curriculares de `src/curriculo/`; el código y rótulo identifican la materia, aunque todavía no tenga página generada. Las cuatro columnas de acceso solo enlazan destinos que existan en el build:
 
 - Mapa curricular / consulta docente por materia.
 - Calculadora de evaluación por criterios por materia, cuando exista.
@@ -66,7 +66,7 @@ La inspección de `main` apunta al siguiente conjunto mínimo:
 
 | Archivo | Cambio previsto |
 |---|---|
-| `build.py` | Generar `Docencia/index.html` y `Docencia/F2/index.html`; construir la tabla F2 con las páginas realmente disponibles; retirar el enlace curricular del portal F1. |
+| `src/curriculo/inventario_docencia.json` | Fuente técnica única de código, nombre, ID curricular y carpeta de cada asignatura docente. |\n| `build.py` | Generar `Docencia/index.html` y `Docencia/F2/index.html`; registrar capacidades generadas por asignatura y construir la tabla; retirar el enlace curricular del portal F1. |
 | `tools/test_portales_docencia.py` | Nueva prueba específica de generación, rutas y navegación de ambos portales. |
 | `tools/test_all.sh` | Registrar la nueva prueba como obligatoria, sin omisiones silenciosas. |
 | `docs/PORTALES_F1_F2.md` | Esta especificación y trazabilidad. |
@@ -163,7 +163,7 @@ La prueba `tools/test_portales_docencia.py` deberá verificar como mínimo:
 
 - Decisión de arquitectura: **APROBADA**.
 - Alcance y exclusiones: **DOCUMENTADOS**.
-- Implementación: **EN RAMA `feat/portales-f1-f2`**, pendiente de CI final.
+- Implementación inicial: **EN RAMA `feat/portales-f1-f2`**, CI fallido por una aserción incorrecta sobre PAU en asignaturas sin simulacro. Evolución dinámica: **EN RAMA `feat/docencia-inventario-capacidades`**, pendiente de validación.
 - Pruebas de implementación: **EN VALIDACIÓN**.
 - PR, fusión y publicación: **NO REALIZADAS**.
 
