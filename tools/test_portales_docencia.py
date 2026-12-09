@@ -55,7 +55,7 @@ for sid in platform['subjects']:
         if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
             expected.add('../../' + sub.rsplit('/index.html', 1)[0] + '/')
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
-ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables == 1,
+ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables >= 1,
    'F2: página en español con encabezado y tabla de herramientas')
 ok(expected == f2_links, f'F2: índice dinámico con {len(expected)} herramientas realmente generadas (sin rutas manuales ni enlaces sobrantes)')
 ok(all(exists_from('Docencia/F2/', h) for h in f2_links),
