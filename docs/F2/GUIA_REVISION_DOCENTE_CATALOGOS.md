@@ -152,7 +152,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 **Puntos específicos de cierre:**
 
 1. Validar el JSON y ejecutar las pruebas específicas del catálogo TIN1.
-2. Actualizar el JSON y la trazabilidad de las seis competencias una vez resuelta la discrepancia.
+2. Revisar el diff y confirmar que TI II permanece intacto.
 3. Mantener `estado: publicado` como estado técnico, separado de la conformidad docente.
 4. Registrar pruebas ejecutadas, omitidas y riesgos pendientes.
 
