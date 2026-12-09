@@ -1,0 +1,110 @@
+"""Pruebas de los portales de entrada F1 y Docencia/F2."""
+import json, os, posixpath, sys, time, subprocess
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
+from playwright.sync_api import sync_playwright
+
+D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(D, 'dist')
+fails = []
+def ok(cond, msg):
+    print(('✔ ' if cond else '✘ ') + msg)
+    if not cond: fails.append(msg)
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.hrefs = []; self.h1 = 0; self.lang = None; self.tables = 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'a' and a.get('href'): self.hrefs.append(a['href'])
+        if tag == 'h1': self.h1 += 1
+        if tag == 'html': self.lang = a.get('lang')
+        if tag == 'table': self.tables += 1
+
+def read(rel):
+    path = os.path.join(DIST, *rel.split('/'))
+    return open(path, encoding='utf-8').read() if os.path.isfile(path) else None
+
+def parse(s):
+    p = Links(); p.feed(s or ''); return p
+
+def exists_from(base, href):
+    if href.startswith(('http:', 'https:', 'mailto:', '#')): return True
+    target = urlparse(urljoin('http://educapp.local/' + base, href)).path.lstrip('/')
+    return os.path.isfile(os.path.join(DIST, *target.split('/')))
+
+# 1. Salidas y accesos del portal selector
+root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docencia/F2/index.html')
+ok(bool(root), 'F1 conserva su portal raíz')
+ok(bool(docente) and bool(f2), 'se generan Docencia/ y Docencia/F2/')
+pd, pf = parse(docente), parse(f2)
+ok(pd.lang == 'es' and pd.h1 == 1 and '../' in pd.hrefs and 'F2/' in pd.hrefs,
+   'Docencia: idioma, encabezado y enlaces principales F1/F2')
+ok(exists_from('Docencia/', '../') and exists_from('Docencia/', 'F2/'),
+   'Docencia: ambos destinos existen y resuelven desde el subdirectorio')
+
+# 2. El índice F2 contiene exclusivamente herramientas que el build ha generado
+platform = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
+expected = set()
+for sid in platform['subjects']:
+    for sub, label in [
+        (f'{sid}/profesorado/index.html', 'Mapa curricular'),
+        (f'{sid}/profesorado/calculadora/index.html', 'Calculadora de evaluación'),
+        (f'{sid}/profesorado/evaluaciones/index.html', 'Mis evaluaciones')
+    ]:
+        if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
+            expected.add('../../' + sub.rsplit('/index.html', 1)[0] + '/')
+f2_links = {h for h in pf.hrefs if h.startswith('../../')}
+ok(pf.lang == 'es' and pf.h1 == 1 and pf.tables == 1,
+   'F2: página en español con encabezado y tabla de herramientas')
+ok(expected == f2_links, f'F2: índice dinámico con {len(expected)} herramientas realmente generadas (sin rutas manuales ni enlaces sobrantes)')
+ok(all(exists_from('Docencia/F2/', h) for h in f2_links),
+   'F2: todos los enlaces del índice resuelven a páginas existentes')
+
+# 3. Limpieza F1 y conservación de las páginas y funciones docentes existentes
+f1_pages = [f'{sid}/index.html' for sid in platform['subjects']]
+f1_html = [read(p) for p in f1_pages]
+ok(all(x is not None for x in f1_html), 'se generan todos los portales de asignatura F1')
+ok(all('Profesorado: mapa curricular de los laboratorios' not in x and 'href="profesorado/"' not in x for x in f1_html if x),
+   'F1: retirado el enlace explícito al mapa curricular docente')
+maps = [f'{sid}/profesorado/index.html' for sid in platform['subjects']]
+existing_maps = [p for p in maps if os.path.isfile(os.path.join(DIST, *p.split('/')))]
+ok(bool(existing_maps), 'las páginas de mapa curricular F2 existentes se conservan')
+pau_pages = [read(f'{sid}/pau/index.html') for sid in platform['subjects']]
+ok(all('data-tab="prof"' in x and 'Modo profesorado' in x for x in pau_pages if x),
+   'se conserva el modo Profesorado de los simulacros PAU')
+
+# 4. Integridad de los enlaces internos de los dos portales nuevos
+ok(all(exists_from('Docencia/', h) for h in pd.hrefs), 'Docencia: no hay enlaces internos rotos')
+ok(all(exists_from('Docencia/F2/', h) for h in pf.hrefs), 'F2: no hay enlaces internos rotos')
+
+# 5. Navegación real, teclado y ancho móvil
+PORT = 8791
+server = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', DIST],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        for path, target in [('/Docencia/', '/'), ('/Docencia/', '/Docencia/F2/')]:
+            page = browser.new_page(viewport={'width': 1280, 'height': 850})
+            page.goto(f'http://localhost:{PORT}{path}')
+            page.keyboard.press('Tab')
+            focused = page.evaluate('document.activeElement && document.activeElement.tagName')
+            ok(focused == 'A', f'{path}: los enlaces se pueden alcanzar con teclado')
+            page.close()
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        page.goto(f'http://localhost:{PORT}/Docencia/')
+        over = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        ok(over <= 0, f'Docencia: diseño móvil sin desbordamiento horizontal ({over}px)')
+        page.goto(f'http://localhost:{PORT}/Docencia/F2/')
+        over = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        ok(over <= 0, f'F2: índice móvil sin desbordamiento horizontal ({over}px)')
+        browser.close()
+except Exception as e:
+    ok(False, f'navegación Playwright: {type(e).__name__}: {e}')
+finally:
+    server.terminate()
+
+print(f'\\nportales F1/F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
+sys.exit(1 if fails else 0)
