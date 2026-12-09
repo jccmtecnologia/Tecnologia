@@ -87,7 +87,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        for path, target in [('/Docencia/', '/'), ('/Docencia/', '/Docencia/F2/')]:
+        for path in ['/Docencia/', '/Docencia/F2/']:
             page = browser.new_page(viewport={'width': 1280, 'height': 850})
             page.goto(f'http://localhost:{PORT}{path}')
             reached = False
