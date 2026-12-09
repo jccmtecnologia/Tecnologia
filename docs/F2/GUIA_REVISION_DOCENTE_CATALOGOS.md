@@ -135,22 +135,27 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 ### 4.7 TIN1 — Tecnología e Ingeniería I, 1.º Bachillerato
 
 - **Archivo:** `src/curriculo/clm-d83-2022/ti1.json` (catálogo propio `clm-d83-2022.ti1`, independiente del de TI II).
-- **Versión/estado propuestos:** `0.1.0` / `borrador`.
+- **Versión/estado observados en main:** `0.2.0` / `publicado`. El estado técnico no equivale por sí mismo a conformidad docente.
 - **Contenido registrado:** 6 competencias, 17 criterios (1.1–1.5, 2.1–2.3, 3.1–3.2, 4.1–4.2, 5.1–5.3, 6.1–6.2), 7 bloques (A–G) y 22 saberes.
 - **Localizador curricular principal:** Decreto 83/2022, DOCM n.º 134, Anexo II, pp. 25059–25065 (competencias, pp. 25061–25063; criterios de TI I, pp. 25063–25064; saberes de TI I, pp. 25064–25065).
 - **Normas asociadas:** Decreto 83/2022; corrección de errores (DOCM n.º 30, 12-2-2024, p. 5141); Decreto 19/2024.
 - **Referencias:** [Decreto 83/2022](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf), [corrección de errores](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf), [Decreto 19/2024](https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm).
 
-**Cómo se ha obtenido el texto.** Extracción automática del texto del DOCM y, después, comparación literal asistida (7-12-2026) de los 17 criterios y los 22 saberes con el PDF oficial: sin diferencias detectadas. La comparación asistida también confirma «ámbitos de la ingeniería» al final de la competencia 4. Ninguna de las dos operaciones es un cotejo humano: el catálogo sigue en `borrador`.
+**Conformidad docente.** El 9-12-2026 se registra la decisión expresa: CE1 Conforme; CE2 Conforme; CE3 Conforme; CE4 Conforme con observación; CE5 Conforme; CE6 Conforme. La observación de CE4 solicita eliminar la coma de «para calcular, y resolver». La decisión comprende las seis competencias, no reabre ni amplía la conformidad ya registrada para los 17 criterios y 22 saberes.
 
-**Normas asociadas, revisión asistida.** La corrección de errores solo afecta a las páginas 24785–24920 (códigos de descriptores y mayúsculas), fuera de la sección de Tecnología e Ingeniería. El Decreto 19/2024 sustituye el anexo IV (horario), donde figura TI I, y no cambia su texto curricular del anexo II. Ambas quedan como `revisada` con su nota de impacto, pendientes de conformidad docente.
+**Alcance curricular confirmado.** Las competencias específicas son compartidas por TI I y TI II; los criterios de evaluación y saberes básicos son propios de cada curso. Los catálogos mantienen identidad, versión y contenido independiente. Compartir competencias no implica compartir criterios, saberes, ponderaciones o evaluaciones, ni exige una fuente técnica común.
 
-**Puntos específicos de revisión:**
+**Discrepancia literal de CE4 pendiente de resolución.** El texto del DOCM n.º 134, p. 25062, dice «...para calcular, y resolver problemas o dar respuesta a necesidades de los distintos ámbitos de ingeniería» (sin artículo «la»). La decisión docente confirmada solicita retirar la coma y conservar «de los distintos ámbitos de la ingeniería». La retirada de la coma está aprobada; la diferencia del artículo debe resolverse antes de modificar el JSON o afirmar literalidad normativa. La página curricular del Ministerio presenta una variante con artículo, pero no sustituye al texto autonómico del DOCM. [PDF oficial del Decreto 83/2022, página DOCM 25062](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf#page=332).
 
-1. Cotejar con el PDF el texto literal de las 6 competencias, los 17 criterios y los 22 saberes.
-2. Confirmar las páginas de referencia de los criterios: la comparación asistida dio dos paginaciones distintas (25062–25063 y 25063–25064); el catálogo registra 25063–25064.
-3. Las competencias específicas son las de la materia y ya figuran en TIN2 (`clm-d83-2022.ti.ce.*`). TIN1 las duplica a propósito para no depender de un catálogo publicado de otro curso; decidir si en una revisión futura deben compartirse.
-4. La diferencia literal entre «ámbitos de ingeniería» en el JSON TIN2 y «ámbitos de la ingeniería» en el texto contrastado del DOCM se trata como equivalencia editorial, no como discrepancia curricular. La vista F2.3 muestra la redacción canónica «ámbitos de la ingeniería» y conserva intacto el literal del JSON. Esta decisión no sustituye el cotejo docente de la fuente.
+**Normas asociadas, revisión asistida.** La corrección de errores solo afecta a las páginas 24785–24920 (códigos de descriptores y mayúsculas), fuera de la sección de Tecnología e Ingeniería. El Decreto 19/2024 sustituye el anexo IV (horario), donde figura TI I, y no cambia su texto curricular del anexo II. Ambas quedan registradas como revisadas en su ámbito, sin atribuirles modificaciones del currículo de TI I.
+
+**Puntos específicos de cierre:**
+
+1. Resolver la diferencia de CE4 respecto al artículo «la», sin alterar el texto oficial por equivalencia editorial.
+2. Actualizar el JSON y la trazabilidad de las seis competencias una vez resuelta la discrepancia.
+3. Revisar la nota `pendientesDocentes` y retirar únicamente las afirmaciones que hayan quedado superadas por decisiones expresas, manteniendo cualquier otro pendiente real.
+4. Revisar la coherencia entre `estado: publicado` y los pendientes documentales. No cambiar el estado técnico por inferencia.
+5. Conservar TI I y TI II como catálogos independientes; no aplicar cambios al archivo de TI II.
 
 
 ### 4.8 Normalización editorial de expresiones equivalentes
