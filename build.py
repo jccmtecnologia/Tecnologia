@@ -836,7 +836,8 @@ def construir(sids, opts):
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
                 docencia_row['evaluaciones'] = f'../../{sid}/profesorado/evaluaciones/'
                 print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
-            docencia_tools.append(docencia_row)
+        # La fila representa la asignatura aunque alguna o todas las herramientas F2 sigan pendientes.
+        docencia_tools.append(docencia_row)
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
         # descargas: HTML de un solo archivo y paquete SCORM de cada laboratorio y del simulacro (no las guarda el service worker)
         dl_rows = ''
