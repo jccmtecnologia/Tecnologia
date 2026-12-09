@@ -55,8 +55,8 @@ Cada fase debe declarar alcance, exclusiones, módulos, dependencias, aceptació
 Se aprueba mantener la URL raíz actual como entrada de F1 y añadir un portal docente bajo el mismo despliegue:
 
 - `/Docencia/`: selector con acceso a F1 y F2.
-- `/Docencia/F2/`: inventario de las siete materias con catálogo curricular (código y nombre) y accesos directos a laboratorios, mapas curriculares, calculadoras y evaluaciones únicamente cuando estén generados; las materias pendientes permanecen visibles con `—`.
+- `/Docencia/F2/`: inventario curricular técnico único (`src/curriculo/inventario_docencia.json`) y capacidades registradas por los generadores durante el build. Las filas proceden del inventario; las columnas de herramientas, incluidas las exclusivas como PAU, aparecen cuando existe al menos un artefacto generado. Las celdas sin capacidad para una materia muestran `—`.
 - F1 conserva su URL y funcionalidades; se retira de la navegación del portal de asignatura el enlace explícito al mapa curricular F2, sin borrar ni mover sus páginas.
 - No se duplican herramientas ni se introducen autenticación, backend o cambios en los motores.
 
-El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada y su implementación se desarrolla en `feat/portales-f1-f2`, pendiente de validación final. Esta decisión no autoriza fusión ni publicación.
+El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada. La primera implementación en `feat/portales-f1-f2` tuvo CI FAIL por una aserción de prueba que exigía PAU en asignaturas sin esa configuración. La evolución dinámica se desarrolla en `feat/docencia-inventario-capacidades`, pendiente de validación CI. Esta decisión no autoriza fusión ni publicación.
