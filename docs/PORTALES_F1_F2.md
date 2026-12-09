@@ -1,7 +1,7 @@
 # Separación de portales F1/F2: entrada docente
 
-**Estado:** decisión de arquitectura aprobada; implementación en rama `feat/portales-f1-f2`, pendiente de validación final.  
-**Referencia de auditoría:** `main` en `06d26d2d07007a12bc065e7b0b092fca9bbb2522` (2026-12-09).
+**Estado:** portales F1/F2 implementados, fusionados en PR #55 y desplegados; ampliación de navegación contextual en desarrollo en `feat/f1-f2-contexto-navegacion`.  
+**Referencia de auditoría:** `main` en `207d114d6d4272544e65923d793e098f136d0295` (2026-12-09).
 
 ## 1. Decisión aprobada
 
@@ -162,9 +162,24 @@ La prueba `tools/test_portales_docencia.py` deberá verificar como mínimo:
 ## 9. Estado de validación documental
 
 - Decisión de arquitectura: **APROBADA**.
-- Alcance y exclusiones: **DOCUMENTADOS**.
-- Implementación inicial: **EN RAMA `feat/portales-f1-f2`**, CI fallido por una aserción incorrecta sobre PAU en asignaturas sin simulacro. Evolución dinámica: **EN RAMA `feat/docencia-inventario-capacidades`**, pendiente de validación.
-- Pruebas de implementación: **EN VALIDACIÓN**.
-- PR, fusión y publicación: **NO REALIZADAS**.
+- Implementación de portales e inventario dinámico: **PR #55 fusionada** en `207d114d6d4272544e65923d793e098f136d0295`.
+- CI de publicación sobre `main`: **SUCCESS**, build y deploy de GitHub Pages completados en el run [#480](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48378660121).
+- La ampliación de navegación contextual se documenta en el apartado 10 y se desarrolla en una rama independiente.
 
 La aprobación de esta arquitectura no equivale a un PASS técnico. La ejecución deberá partir de una nueva consulta del estado real del repositorio y producir evidencia verificable.
+
+## 10. Decisión aprobada — navegación contextual F1/F2
+
+El profesorado que entra en F1 desde F2 conserva un contexto explícito en la URL (educapp_context=f2). Todas las páginas PWA de F1 (portal raíz, portales de asignatura, laboratorios y PAU) muestran una barra superior «Volver a Docencia F2» y propagan el marcador a los enlaces internos de F1. El contexto no se guarda en localStorage, sessionStorage ni cookies.
+
+Los accesos desde /Docencia/, el índice /Docencia/F2/ y los mapas F2 a portales, laboratorios y simulacros PAU transmiten el marcador. El índice F2 y los módulos F2 quedan fuera del comportamiento visual de F1. Los enlaces a mapas, calculadoras y evaluaciones F2 no se añaden a la navegación de F1; el retorno contextual al índice F2 es la única excepción de navegación, además de la funcionalidad PAU integrada en F1.
+
+El componente solo modifica enlaces internos del despliegue y excluye rutas /Docencia/, /profesorado/, descargas, enlaces externos y enlaces de nueva pestaña. No es un control de autorización: las rutas siguen siendo accesibles directamente.
+
+### Alcance y validación
+
+- Generadores afectados: portal_page, build_lab y build_pau; enlaces de entrada en Docencia, índice F2 y mapa F2.3.
+- Exclusiones: motores, datos, almacenamiento funcional, manifiesto, service worker, rutas y modo Profesorado PAU.
+- Prueba obligatoria: tools/test_contexto_navegacion.py, integrada en tools/test_all.sh.
+- Criterios: F1 directo sin barra; F1 desde F2 con barra en todas sus páginas; propagación por enlaces existentes y dinámicos; retorno con prefijo /Tecnologia/; F2 sin barra; enlaces externos y descargas intactos; PAU preservado.
+- Estado de esta ampliación: implementación en rama feat/f1-f2-contexto-navegacion; pendiente de CI y revisión. No fusionada ni publicada.

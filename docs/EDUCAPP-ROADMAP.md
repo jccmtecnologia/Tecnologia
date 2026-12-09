@@ -59,4 +59,9 @@ Se aprueba mantener la URL raíz actual como entrada de F1 y añadir un portal d
 - F1 conserva su URL y funcionalidades; se retira de la navegación del portal de asignatura el enlace explícito al mapa curricular F2, sin borrar ni mover sus páginas.
 - No se duplican herramientas ni se introducen autenticación, backend o cambios en los motores.
 
-El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada. La primera implementación en `feat/portales-f1-f2` tuvo CI FAIL por una aserción de prueba que exigía PAU en asignaturas sin esa configuración. La evolución dinámica se desarrolla en `feat/docencia-inventario-capacidades`, pendiente de validación CI. Esta decisión no autoriza fusión ni publicación.
+El alcance técnico, exclusiones, criterios de aceptación y pruebas están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La decisión de arquitectura está aprobada. La implementación de portales e inventario dinámico se fusionó mediante PR #55 y quedó desplegada en GitHub Pages (CI #480 SUCCESS). La navegación contextual F1/F2 se especifica como una ampliación independiente en esta misma hoja de ruta. Esta decisión no autoriza la fusión de la nueva ampliación.
+
+
+## Decisión aprobada — navegación contextual F1/F2
+
+Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explícito educapp_context=f2. Las páginas F1 muestran una barra superior de retorno al índice F2 y conservan el contexto durante la navegación interna. F1 no incorpora enlaces a módulos F2 en su navegación ordinaria; se mantiene la excepción del simulacro PAU y el retorno contextual al índice docente. No se utilizan sesiones, almacenamiento persistente ni autenticación. La especificación y los criterios de aceptación están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La implementación se valida en la rama feat/f1-f2-contexto-navegacion; no se fusiona ni publica sin autorización expresa.
