@@ -25,7 +25,7 @@ En la referencia auditada:
 - Las páginas F2 se generan a partir de los datos y módulos ya existentes; no es necesario duplicarlas ni trasladarlas para crear el índice.
 - El workflow `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` y solo publica `dist/` desde `main` cuando la suite termina correctamente.
 
-El índice F2 deberá construirse a partir de las páginas que realmente se generen en cada build. No debe mostrar enlaces a herramientas inexistentes ni codificar como permanentes rutas de materias que todavía no dispongan de ellas.
+El índice F2 mantiene visibles las siete materias que tienen catálogo curricular incorporado. Los enlaces a laboratorios, mapas, calculadora y evaluaciones se incorporan únicamente cuando sus páginas se generan en ese build; las celdas pendientes muestran `—`.
 
 ## 3. Alcance funcional
 
@@ -163,8 +163,8 @@ La prueba `tools/test_portales_docencia.py` deberá verificar como mínimo:
 
 - Decisión de arquitectura: **APROBADA**.
 - Alcance y exclusiones: **DOCUMENTADOS**.
-- Implementación: **PENDIENTE**.
-- Pruebas de implementación: **PENDIENTES**.
+- Implementación: **EN RAMA `feat/portales-f1-f2`**, pendiente de CI final.
+- Pruebas de implementación: **EN VALIDACIÓN**.
 - PR, fusión y publicación: **NO REALIZADAS**.
 
 La aprobación de esta arquitectura no equivale a un PASS técnico. La ejecución deberá partir de una nueva consulta del estado real del repositorio y producir evidencia verificable.
