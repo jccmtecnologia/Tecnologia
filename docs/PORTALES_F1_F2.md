@@ -1,6 +1,6 @@
 # Separación de portales F1/F2: entrada docente
 
-**Estado:** decisión de arquitectura aprobada; alcance técnico documentado; implementación pendiente de validación y autorización de ejecución.  
+**Estado:** decisión de arquitectura aprobada; implementación en rama `feat/portales-f1-f2`, pendiente de validación final.  
 **Referencia de auditoría:** `main` en `06d26d2d07007a12bc065e7b0b092fca9bbb2522` (2026-12-09).
 
 ## 1. Decisión aprobada
@@ -49,7 +49,7 @@ La página no debe exigir autenticación, crear perfiles ni almacenar datos func
 
 ### 3.3 Inicio F2 `/Docencia/F2/`
 
-Crear una página estática con una tabla de hipervínculos a las herramientas F2 generadas:
+Crear una página estática con una tabla de seis columnas y una fila por cada uno de los siete catálogos curriculares incorporados. El inventario se descubre desde los JSON de `src/curriculo/`; el código y rótulo identifican la materia, aunque todavía no tenga página generada. Las cuatro columnas de acceso solo enlazan destinos que existan en el build:
 
 - Mapa curricular / consulta docente por materia.
 - Calculadora de evaluación por criterios por materia, cuando exista.
@@ -93,8 +93,8 @@ No forman parte de este scope:
 1. La URL raíz actual sigue generando y mostrando F1.
 2. `/Docencia/` responde con una página válida y muestra exactamente los accesos principales a F1 y F2.
 3. El acceso F1 desde Docencia vuelve a la raíz correcta, respetando el subdirectorio `/Tecnologia/`.
-4. `/Docencia/F2/` muestra una tabla con las herramientas F2 realmente generadas.
-5. Cada hipervínculo del índice F2 resuelve a una página existente.
+4. `/Docencia/F2/` muestra una tabla de seis columnas y exactamente siete filas, una por cada catálogo curricular incorporado, incluso si la asignatura no tiene página F1 ni herramientas F2.
+5. Cada hipervínculo del índice F2 resuelve a una página existente; los destinos no generados se representan con `—`.
 6. No aparece en el portal F1 el enlace explícito al mapa curricular F2.
 7. Las rutas actuales de mapa, calculadora y Mis evaluaciones permanecen intactas.
 8. Se conserva el modo Profesorado del simulacro PAU.
@@ -125,14 +125,14 @@ No forman parte de este scope:
 
 ### Paso 3 — Pruebas específicas
 
-La nueva prueba `tools/test_portales_docencia.py` deberá verificar como mínimo:
+La prueba `tools/test_portales_docencia.py` deberá verificar como mínimo:
 
 - existencia y contenido de las dos nuevas páginas;
 - enlaces F1/F2 y resolución de sus destinos;
-- presencia de cada herramienta F2 generada y ausencia de enlaces a herramientas no generadas;
+- presencia de los siete códigos de catálogo, incluso sin página generada, y enlaces únicamente a herramientas existentes;
 - ausencia del enlace al mapa curricular en F1;
 - conservación de las rutas F2 actuales y del modo Profesorado PAU;
-- navegación básica, diseño móvil y accesibilidad de las páginas nuevas.
+- navegación básica, diseño móvil, desplazamiento horizontal propio de la tabla y accesibilidad de las páginas nuevas.
 
 ### Paso 4 — Regresión proporcional
 
