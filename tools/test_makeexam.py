@@ -137,8 +137,10 @@ try:
         en = pg.evaluate("""(() => { const S = __pau.S, X = __pau.examen.exam(S.idx), tx = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.trim(); };
           return [...document.querySelectorAll('#simApp .pau-ex .pau-enun')].map((el, i) => el.textContent.trim() === tx(X[i].opts.find(o => o.k === S.ch[i]).p.enun)); })()""")
         ok(len(en) == 4 and all(en), f'simulacro: la pantalla muestra los 4 enunciados del examen sorteado ({sum(en)}/4)')
-        # modo profesorado
-        pg.click('button[data-tab="prof"]'); pg.wait_for_timeout(200)
+        # modo profesorado: la preparación se ejecuta en su página independiente de F2.
+        pg.goto(f'http://localhost:{PORT}/tei2/profesorado/pau/')
+        pg.wait_for_selector('#profApp select[data-slot="0"]')
+        comprobar_pagina(pg, 'F2 Profesorado')
         c0 = pg.inner_text('#tCode'); cods = set([c0])
         for _ in range(6):
             pg.click('#tDraw'); pg.wait_for_timeout(80); cods.add(pg.inner_text('#tCode'))
