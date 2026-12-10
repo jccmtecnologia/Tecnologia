@@ -123,8 +123,9 @@ def alterados(codigos):
     out += ['', 'XXXX', 'ZZZZ-ZZZZ', first.lower(), ' ' + first.replace('-', ' ') + ' ', first.replace('-', '') + 'A', first.replace('-', '')[:-1]]
     return out
 
-def imprimir(b, url, idx):
-    ctx, pg, errs = nueva_pagina(b, url + '#prof')
+def imprimir(b, url_profesorado, idx):
+    """La impresión de exámenes se comprueba en la vista docente independiente de F2."""
+    ctx, pg, errs = nueva_pagina(b, url_profesorado)
     pg.evaluate("window.print=()=>{}")
     pg.evaluate("(idx) => { __pau.T.idx = idx.slice(); }", idx)
     pg.click('#tPrint'); pg.wait_for_timeout(400)
@@ -255,10 +256,11 @@ def capturar(b):
         uno = {'slots': u['slots'], 'extra': u['extra'], 'penalizacion': u['penalizacion'],
                'codigos': sha([[c['c'], c['x']] for c in pg.evaluate(JS_CODIGOS, entradas)])}
         ctx.close(); errs += e1
-    # impresión (dos veces cada una para comprobar que es determinista)
+    # impresión (dos veces cada una para comprobar que es determinista), en la ruta docente F2.
+    url_profesorado = f'http://localhost:{PORT}/tei2/profesorado/pau/'
     imp = []
     for c in cods[:3]:
-        h1, e1 = imprimir(b, url, c['idx']); h2, e2 = imprimir(b, url, c['idx'])
+        h1, e1 = imprimir(b, url_profesorado, c['idx']); h2, e2 = imprimir(b, url_profesorado, c['idx'])
         imp.append({'codigo': c['c'], 'idx': c['idx'], 'html': h1, 'determinista': h1 == h2}); errs += e1 + e2
     return {'est': est, 'cods': cods, 'malos': malos, 'dec_malos': dec_malos, 'corr': corr, 'uno': uno,
             'imp': imp, 'errs': errs}
