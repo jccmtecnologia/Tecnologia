@@ -262,7 +262,7 @@ def build_pau(subj, sdir, data, mode, vista='alumnado'):
 
 PAU_CARD = ('<article class="pt-card pt-pau"><h3><span class="pt-ic">📝</span>Simulacro PAU completo</h3><div class="pt-chips"><span class="pt-chip ok">Nuevo</span>'
             '<span class="pt-chip">4 ejercicios · 90 minutos</span></div><p>El examen entero con la estructura del modelo de la UCLM: eliges opción, resuelves en papel '
-            'con cuenta atrás y te corriges por apartados con los criterios oficiales. El profesorado puede imprimir exámenes y hojas de problemas con solucionario.</p>'
+            'con cuenta atrás y te corriges por apartados con los criterios oficiales.</p>'
             '<div class="pt-act"><a class="btn primary" href="pau/">Hacer un simulacro</a></div></article>')
 
 # ------------------------------------------------------------------ índice del buscador y estadísticas para el portal
