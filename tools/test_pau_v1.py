@@ -242,6 +242,12 @@ def capturar(b):
     url = f'http://localhost:{PORT}/tei2/pau/'
     ctx, pg, errs = nueva_pagina(b, url)
     est = pg.evaluate(JS_ESTRUCTURA)
+    # Los selectores de preparación se capturan desde la vista docente independiente de F2.
+    ctxp, pgp, ep = nueva_pagina(b, f'http://localhost:{PORT}/tei2/profesorado/pau/')
+    pgp.wait_for_selector('#profApp select[data-slot="0"]')
+    est['profesorado'] = pgp.evaluate("[...document.querySelectorAll('#profApp select[data-slot]')].map(s => [...s.options].map(o => o.textContent))")
+    ctxp.close()
+    errs += ep
     entradas = codigos_entrada(est['slots'])
     cods = pg.evaluate(JS_CODIGOS, entradas)
     malos = alterados([c['c'] for c in cods])
