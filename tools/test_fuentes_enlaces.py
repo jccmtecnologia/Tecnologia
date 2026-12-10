@@ -91,6 +91,8 @@ for s, sj in SUBJ.items():
 # F2: página del profesorado, calculadora (PR-M2) y Mis evaluaciones (PR-M4a), solo si la asignatura tiene F2
 F2 = {f'{s}/profesorado/{pag}index.html' for s in SUBJ if os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))
       for pag in ('', 'calculadora/', 'evaluaciones/')}
+F2 |= {f'{s}/profesorado/pau/index.html' for s, sj in SUBJ.items()
+       if sj.get('pau') and os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))}
 reales = {os.path.relpath(p, DIST).replace(os.sep, '/') for p in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True)}
 ok(len(esperadas) >= 13 and reales == set(esperadas) | F2,
    f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas nuevas sin revisar) {sorted(reales ^ (set(esperadas) | F2))[:4]}')
