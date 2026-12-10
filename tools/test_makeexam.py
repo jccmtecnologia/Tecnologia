@@ -108,7 +108,12 @@ def comprobar_pagina(pg, donde):
        f'{donde} · window.__pau conserva sus 14 claves y sus tipos' + (f' · faltan {api["faltan"]}' if api['faltan'] else ''))
     ok(api['mismo'] and api['congelado'] and api['esquema'] == 1 and api['conf'],
        f'{donde} · __pau es un adaptador de __pau.examen (mismos EX, SLOTS, P, MAX y funciones); el examen está congelado')
-    ok(api['convs'] == CONVS_ESPERADO, f'{donde} · window.PAU_CONVS = predeterminada 2025-26 y las listas de 2025-26.json (7 huecos y 4 laboratorios), sin huellas ni correcciones')
+    # PR-09: PAU_CONVS lleva además 2026-27 (provisional, esquema 2, con su config) y «inicial»; la entrada de 2025-26 no cambia
+    cv = api['convs']
+    ok(cv['predeterminada'] == '2025-26' and cv['convocatorias'][0] == CONVS_ESPERADO['convocatorias'][0] and 'config' not in cv['convocatorias'][0]
+       and [c['id'] for c in cv['convocatorias']] == ['2025-26', '2026-27'] and cv.get('inicial') == '2026-27'
+       and cv['convocatorias'][1]['esquema'] == 2 and cv['convocatorias'][1]['congelacion'] is None,
+       f'{donde} · window.PAU_CONVS: predeterminada 2025-26 con las listas de 2025-26.json (7 huecos y 4 laboratorios, sin huellas ni correcciones), más 2026-27 (esquema 2) e inicial')
     ok(api['id'] == '2025-26' and api['congelada'] is True and api['pools'],
        f'{donde} · el examen de la página es el de 2025-26 (id «{api["id"]}», congelada={api["congelada"]}) y sus 7 huecos y «Fuera del modelo» son las listas de PAU_CONVS')
     ok(api['xl'], f'{donde} · __pau.XL es el XL del examen (congelado)')
@@ -129,7 +134,7 @@ try:
         ctx = b.new_context(viewport={'width': 1280, 'height': 900}); pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
         pg.on('dialog', lambda d: d.accept())
-        pg.goto(f'http://localhost:{PORT}/tei2/pau/'); pg.wait_for_timeout(600)
+        pg.goto(f'http://localhost:{PORT}/tei2/pau/?conv=2025-26'); pg.wait_for_timeout(600)   # PR-09: 2025-26 explícita (D-02)
         comprobar_pagina(pg, 'PWA')
         # el simulacro genera y muestra un examen con el examen recibido
         pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
@@ -157,7 +162,7 @@ try:
         # HTML de un solo archivo (file://)
         pg2 = ctx.new_page(); errs2 = []
         pg2.on('pageerror', lambda e: errs2.append(str(e))); pg2.on('console', lambda m: m.type == 'error' and errs2.append(m.text))
-        pg2.goto('file://' + os.path.join(D, 'out', 'TEI2_simulacro_PAU_un_archivo.html')); pg2.wait_for_timeout(600)
+        pg2.goto('file://' + os.path.join(D, 'out', 'TEI2_simulacro_PAU_un_archivo.html') + '?conv=2025-26'); pg2.wait_for_timeout(600)
         comprobar_pagina(pg2, 'un archivo')
         ok(not errs2, 'un archivo: sin errores de JavaScript' + (f' · {errs2[:2]}' if errs2 else ''))
         b.close()

@@ -54,7 +54,7 @@ SDIR = os.path.join(ROOT, 'src', 'tei2')
 PREDETERMINADA_APROBADA = '2025-26'     # D-02: solo cambia con una PR autorizada
 ESQUEMAS = {1, 2}                      # PR-07: v2 validado con configuraciones de prueba
 ESTADOS = {'oficial', 'provisional'}
-CLAVES_PAU = {'predeterminada', 'convocatorias'}
+CLAVES_PAU = {'predeterminada', 'convocatorias', 'inicial'}
 CLAVES_CONV = {'id', 'esquema', 'estado', 'config', 'congelacion'}
 CLAVES_V1 = {'title', 'minutes', 'intro', 'instructions', 'unitsText', 'units', 'exercises', 'extra', 'criteria', 'source'}
 CLAVES_EJ = {'lab', 'name', 'pts', 'a', 'b', 'comp', 'note'}
@@ -832,6 +832,18 @@ def _validate(subj, data, huella_fija, manifiesto_fijo, sdir, congelaciones, nuc
         c = next((c for c in convs if c['id'] == pd), None)
         if c is None or c.get('estado') != 'oficial' or c.get('congelacion') is None:
             err.append(f'pau.predeterminada: «{pd}» tiene que ser oficial y estar congelada')
+
+    # ---- inicial (PR-09, D-02): la convocatoria que abre el simulacro del alumnado si no ha elegido otra. Es solo de
+    # la interfaz: la predeterminada sigue siendo el ancla de datos (PAU_CFG, claves raíz, profesorado). Si es del
+    # esquema 2 tiene que tener algún escenario autorizado (si no, no se podría montar).
+    if 'inicial' in P:
+        ini = P['inicial']
+        ci = next((c for c in convs if c['id'] == ini), None) if isinstance(ini, str) else None
+        if ci is None:
+            err.append(f'pau.inicial: «{ini}» no es ninguna convocatoria ({", ".join(ids) or "ninguna"})')
+        elif ci['esquema'] == 2 and not any(isinstance(x, dict) and x.get('autorizado') is True
+                                            for x in (ci['config'].get('escenarios') or [] if isinstance(ci.get('config'), dict) else [])):
+            err.append(f'pau.inicial: «{ini}» no tiene ningún escenario autorizado; el alumnado no podría abrirla (D-02)')
 
     # ---- cada convocatoria: reglas v1 de su config y su congelación
     usados = set()

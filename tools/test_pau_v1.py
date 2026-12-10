@@ -192,7 +192,9 @@ def capturar_guardados(b, url, cods):
 JS_VISTA = """() => {
   const t = s => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : null; };
   return {
-    codigo: [...document.querySelectorAll('#simApp .pau-bar b')].map(e => e.textContent).filter(s => !s.includes(':')),
+    // PR-08/PR-09: con varias convocatorias la barra lleva además la etiqueta «Convocatoria <b>id</b>» (.pau-cv), que no
+    // es un código ni una nota: se excluye aquí y se comprueba aparte (convocatoria)
+    codigo: [...document.querySelectorAll('#simApp .pau-bar b')].filter(e => !e.closest('.pau-cv')).map(e => e.textContent).filter(s => !s.includes(':')),
     fase: document.querySelector('#pauClock') ? 'en curso' : (document.querySelector('#pauTot') ? 'corrección' : 'portada'),
     nota: t('#pauTot'), pen: t('#pauPen'), uds: t('#pauU'),
     elegidos: [...document.querySelectorAll('#simApp .pau-chosen')].map(e => e.innerText.replace(/\\s+/g, ' ').trim()),
@@ -210,6 +212,10 @@ def vista_guardado(b, url, estado, entregar=False):
     pg.evaluate("(st) => { localStorage.clear(); for (const [k, v] of Object.entries(st)) localStorage.setItem(k, v); }", estado)
     pg.reload(); pg.wait_for_timeout(500)
     v = {'cargado': pg.evaluate(JS_VISTA)}
+    # PR-09: la etiqueta de convocatoria de la barra (si la hay) es la de 2025-26
+    cvs = pg.evaluate("[...document.querySelectorAll('#simApp .pau-cv b')].map(e => e.textContent)")
+    if cvs and cvs != ['2025-26']:
+        errs.append(f'etiqueta de convocatoria inesperada: {cvs}')
     if entregar:
         pg.click('#pauEnd'); pg.wait_for_timeout(400)
         v['entregado'] = pg.evaluate(JS_VISTA)
@@ -239,7 +245,7 @@ JS_RESTAURA = """(a) => {
 }"""
 
 def capturar(b):
-    url = f'http://localhost:{PORT}/tei2/pau/'
+    url = f'http://localhost:{PORT}/tei2/pau/?conv=2025-26'   # PR-09: 2025-26 explícita (el alumnado abre 2026-27, D-02)
     ctx, pg, errs = nueva_pagina(b, url)
     est = pg.evaluate(JS_ESTRUCTURA)
     # Los selectores de preparación se capturan desde la vista docente independiente de F2.
@@ -258,7 +264,7 @@ def capturar(b):
     uno = {}
     f1 = os.path.join(D, 'out', 'TEI2_simulacro_PAU_un_archivo.html')
     if os.path.exists(f1):
-        ctx, pg, e1 = nueva_pagina(b, 'file://' + f1)
+        ctx, pg, e1 = nueva_pagina(b, 'file://' + f1 + '?conv=2025-26')
         u = pg.evaluate(JS_ESTRUCTURA)
         uno = {'slots': u['slots'], 'extra': u['extra'], 'penalizacion': u['penalizacion'],
                'codigos': sha([[c['c'], c['x']] for c in pg.evaluate(JS_CODIGOS, entradas)])}
@@ -276,7 +282,7 @@ def capturar_persistencia(b, cods, entrada=None):
     """Con entrada (guardados.json de la línea base) comprueba cómo lee el código actual los datos antiguos;
     sin entrada (al capturar) los crea con la aplicación. En los dos casos devuelve también los que crea ahora
     el código actual, para comparar su formato."""
-    url = f'http://localhost:{PORT}/tei2/pau/'
+    url = f'http://localhost:{PORT}/tei2/pau/?conv=2025-26'   # PR-09: 2025-26 explícita (el alumnado abre 2026-27, D-02)
     nuevos = capturar_guardados(b, url, [c['c'] for c in cods[:3]])
     guard = entrada['guardados'] if entrada else nuevos
     vistas, errs = {}, []

@@ -21,7 +21,7 @@ try:
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
         pg.on('dialog', lambda d: d.accept())
         # ---------- 1. simulacro PAU: estructura y códigos
-        pg.goto(U + 'tei2/pau/'); pg.wait_for_timeout(600)
+        pg.goto(U + 'tei2/pau/?conv=2025-26'); pg.wait_for_timeout(600)   # PR-09: 2025-26 explícita (D-02)
         st = pg.evaluate("({ex:__pau.EX.map(e=>[e.name,e.opts.map(o=>o.pool.length)]),slots:__pau.SLOTS.length,max:__pau.MAX})")
         ok(len(st['ex']) == 4 and st['slots'] == 7 and st['max'] == 10, f"simulacro: 4 ejercicios, 7 huecos y 10 puntos {st['ex']}")
         ok(all(n >= 3 for e in st['ex'] for n in e[1]), 'simulacro: al menos 3 problemas en cada opción')
@@ -102,7 +102,7 @@ try:
         ok(h3[-1]['m'] == 'a' and 'Pantalla' in pg.locator('#simApp .pau-hist').inner_text(), 'pantalla: el historial indica el modo')
         pg.evaluate("localStorage.setItem('tei2.pau.hist',JSON.stringify(JSON.parse(localStorage.getItem('tei2.pau.hist')).slice(0,1)))")
         # ---------- 2 ter. ejercicio extra del bloque D (fuera del modelo)
-        pg.goto(U + 'tei2/pau/#extra'); pg.wait_for_timeout(500)
+        pg.goto(U + 'tei2/pau/?conv=2025-26#extra'); pg.wait_for_timeout(500)
         xl = pg.evaluate("__pau.XL.map(l=>[l.lab,l.pool.length])")
         ok(pg.locator('#extra.active').count() == 1 and xl == [['estructuras', 9], ['alterna', 15], ['digital-combinacional', 15], ['digital-secuencial', 12]] and '🧩 Fuera del modelo' in pg.locator('nav').inner_text(),
            f'fuera del modelo: pestaña propia con 9 problemas de estructuras, 15 de alterna, 15 de combinacional y 12 de secuencial, sin los de ampliación {xl}')
@@ -137,7 +137,7 @@ try:
         pg.reload(); pg.wait_for_timeout(500); ok(pg.locator('#xEnd').count() == 1, 'bloque D: el ejercicio en curso sigue al recargar')
         pg.click('#xQuit'); pg.wait_for_timeout(100); ok(pg.evaluate("localStorage.getItem('tei2.pau.xcur')") == 'null' or pg.evaluate("localStorage.getItem('tei2.pau.xcur')") is None, 'bloque D: abandonar borra el ejercicio en curso')
         pg.screenshot(path=f'{SH}/pau_bloqueD.png', full_page=True)
-        pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna, de electrónica combinacional o de electrónica secuencial' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
+        pg.goto(U + 'tei2/pau/?conv=2025-26#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna, de electrónica combinacional o de electrónica secuencial' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
         # ---------- 3. modo profesorado
         # La interfaz docente vive en F2; esperar al montaje real antes de usar sus controles.
         pg.goto(U + 'tei2/profesorado/pau/')
@@ -162,7 +162,7 @@ try:
         ok(hs == {'p': 3, 's': 3, 'fig': 2}, f'profesorado: hoja de 3 problemas con soluciones al final y sus 2 figuras {hs}')
         pg.evaluate("document.body.classList.remove('pr-printing')")
         # Los criterios siguen en la vista de alumnado F1; la vista docente F2 no duplica esa pestaña.
-        pg.goto(U + 'tei2/pau/')
+        pg.goto(U + 'tei2/pau/?conv=2025-26')
         pg.wait_for_selector('nav button[data-tab="crit"]')
         pg.click('nav button[data-tab="crit"]')
         pg.wait_for_selector('#critApp tbody tr')
@@ -237,7 +237,7 @@ try:
         # ---------- 8. un solo archivo del simulacro y paquete SCORM
         pg2 = b.new_page(); e2 = []; ext = []
         pg2.on('pageerror', lambda e: e2.append(str(e))); pg2.on('request', lambda r: ext.append(r.url) if not r.url.startswith(('file:', 'data:')) else None)
-        pg2.goto(f'file://{D}/out/TEI2_simulacro_PAU_un_archivo.html'); pg2.wait_for_timeout(600); pg2.click('#pauGo'); pg2.wait_for_timeout(200)
+        pg2.goto(f'file://{D}/out/TEI2_simulacro_PAU_un_archivo.html?conv=2025-26'); pg2.wait_for_timeout(600); pg2.click('#pauGo'); pg2.wait_for_timeout(200)
         ok(pg2.locator('.pau-ex').count() == 4 and not ext and not e2, f'un archivo: el simulacro funciona sin conexión {ext[:2]} {e2[:2]}')
         z = zipfile.ZipFile(f'{D}/out/TEI2_simulacro_PAU_SCORM.zip'); names = z.namelist()
         man = z.read('imsmanifest.xml').decode()

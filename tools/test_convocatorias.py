@@ -129,13 +129,14 @@ ok(e == [] and tiene(a, 'pau.convocatorias[1].nota: clave desconocida'), 'estruc
 
 # ---------------------------------------------------------------- 3. predeterminada (D-02)
 def nueva(s, **k):
-    c = {'id': '2026-27', 'esquema': 1, 'estado': 'provisional', 'congelacion': None, 'config': copy.deepcopy(cfg(s))}
+    # PR-09: 2026-27 ya existe (provisional, esquema 2); las convocatorias de prueba usan 2027-28
+    c = {'id': '2027-28', 'esquema': 1, 'estado': 'provisional', 'congelacion': None, 'config': copy.deepcopy(cfg(s))}
     c['config']['title'] = 'Simulacro PAU · prueba de convocatoria provisional'
     c.update(k); s['pau']['convocatorias'].append(c); return c
 casos = [
     ('sin predeterminada', lambda s: s['pau'].pop('predeterminada'), 'no es ninguna convocatoria'),
     ('predeterminada inexistente', lambda s: s['pau'].__setitem__('predeterminada', '2024-25'), '«2024-25» no es ninguna convocatoria'),
-    ('predeterminada = una provisional nueva', lambda s: (nueva(s), s['pau'].__setitem__('predeterminada', '2026-27')), 'D-02'),
+    ('predeterminada = una provisional nueva', lambda s: (nueva(s), s['pau'].__setitem__('predeterminada', '2027-28')), 'D-02'),
     ('2025-26 provisional', lambda s: C25(s).__setitem__('estado', 'provisional'), 'tiene que ser oficial y estar congelada'),
 ]
 for nombre, mut, texto in casos:
@@ -260,6 +261,15 @@ CONVS_ESPERADO = {'predeterminada': '2025-26', 'convocatorias': [{'id': '2025-26
     'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in CONG['huecos']],
     'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in CONG['fueraDelModelo']]}}]}
 
+def convs_25(x):
+    """PR-09: PAU_CONVS lleva la entrada de 2025-26 exactamente como CONVS_ESPERADO (predeterminada, listas congeladas,
+    sin config), y además 2026-27 (provisional, esquema 2, con su config) e «inicial» = 2026-27 (D-02)."""
+    return (isinstance(x, dict) and x.get('predeterminada') == '2025-26' and x.get('inicial') == '2026-27'
+            and [c['id'] for c in x['convocatorias']] == ['2025-26', '2026-27']
+            and x['convocatorias'][0] == CONVS_ESPERADO['convocatorias'][0]
+            and x['convocatorias'][1]['esquema'] == 2 and x['convocatorias'][1]['estado'] == 'provisional'
+            and x['convocatorias'][1]['congelacion'] is None and 'config' in x['convocatorias'][1])
+
 SHA_CONG = sha_archivo(CONG_RUTA)
 NUEVO = "const g=LAB.banco.groups.find(g=>g.k==='{g}');g.p.push(Object.assign({{}},g.p[0],{{id:'{id}',t:'{t}'}}));"
 
@@ -270,7 +280,7 @@ try:
     ok(rc == 0 and V.canon(cfgp) == V.canon(EST['cfg']), 'build actual: PAU_CFG de la página = el de la línea base (estructura.json)')
     n = sum(len(g['p']) for L in datp['labs'].values() for g in L['groups']) if datp else 0
     ok(n == 141, f'hoja de problemas: la página lleva el banco entero ({n} problemas, no solo los 111 congelados)')
-    ok(rc == 0 and pau_convs(t) == CONVS_ESPERADO, 'build actual: PAU_CONVS de la página = predeterminada 2025-26 y las listas de 2025-26.json (sin huellas ni correcciones)')
+    ok(rc == 0 and convs_25(pau_convs(t)), 'build actual: PAU_CONVS de la página = predeterminada 2025-26 con las listas de 2025-26.json (sin huellas ni correcciones), más 2026-27 e «inicial» (PR-09)')
     src_build = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
     ok('validate_pau(subj, json.loads(data), sdir=sdir)' in src_build and 'comprobar_congelacion' not in src_build,
        'build.py: valida con la congelación (no la desactiva)')
@@ -297,7 +307,7 @@ try:
     cfgp, datp = pau_cfg(t) if rc == 0 else (None, None)
     nuevos = [(lab, g, i) for lab, g, i in (('maquinas-termicas', 'frio', '4.9'), ('neumatica', 'valvulas', '4.9'), ('estructuras', 'esfuerzos', '1.9'))
               if datp and any(p['id'] == i for p in G(datp, lab, g)['p'])]
-    ok(rc == 0 and pau_convs(t) == CONVS_ESPERADO and V.canon(cfgp) == V.canon(EST['cfg']) and len(nuevos) == 3,
+    ok(rc == 0 and convs_25(pau_convs(t)) and V.canon(cfgp) == V.canon(EST['cfg']) and len(nuevos) == 3,
        'E1: la página lleva las mismas listas congeladas (PAU_CONVS), el mismo PAU_CFG y el banco con los 3 problemas nuevos (hoja de problemas)')
     r = subprocess.run([sys.executable, 'tools/test_pau_v1.py', '--sin-autoprueba'], cwd=t, capture_output=True, text=True) if rc == 0 else None
     malos = [l for l in (r.stdout.splitlines() if r else []) if l.startswith('✘')]
@@ -470,6 +480,7 @@ t = copia()
 try:
     rc0, _ = build(t)
     pag0 = open(os.path.join(t, 'dist', 'tei2', 'pau', 'index.html'), 'rb').read() if rc0 == 0 else b''
+    convs0 = pau_convs(t) if rc0 == 0 else None
     aj = os.path.join(t, 'src', 'tei2', 'asignatura.json')
     s = json.load(open(aj, encoding='utf-8')); nueva(s)
     open(aj, 'w', encoding='utf-8').write(json.dumps(s, ensure_ascii=False, indent=1) + '\n')
@@ -479,23 +490,25 @@ try:
     # configuración predeterminada (PAU_CFG) y la entrada de 2025-26 no cambian
     sin_convs = lambda b: re.sub(rb'\nwindow\.PAU_CONVS=.*?;\n', b'\n', b, count=1, flags=re.S)
     cv1 = pau_convs(t) if rc == 0 else None
+    cv0 = convs0
     cfg1 = pau_cfg(t)[0] if rc == 0 else None
     ok(rc0 == 0 and rc == 0 and 'ERROR PAU' not in out and sin_convs(pag1) == sin_convs(pag0) and pag1 != pag0
-       and cv1 and cv1['predeterminada'] == '2025-26' and [c['id'] for c in cv1['convocatorias']] == ['2025-26', '2026-27']
+       and cv1 and cv1['predeterminada'] == '2025-26' and [c['id'] for c in cv1['convocatorias']] == ['2025-26', '2026-27', '2027-28']
        and cv1['convocatorias'][0] == CONVS_ESPERADO['convocatorias'][0] and 'config' not in cv1['convocatorias'][0]
-       and cv1['convocatorias'][1]['estado'] == 'provisional' and cv1['convocatorias'][1]['congelacion'] is None
-       and cv1['convocatorias'][1]['config']['title'] == 'Simulacro PAU · prueba de convocatoria provisional'
+       and cv1['convocatorias'][2]['estado'] == 'provisional' and cv1['convocatorias'][2]['congelacion'] is None
+       and cv1['convocatorias'][2]['config']['title'] == 'Simulacro PAU · prueba de convocatoria provisional'
+       and cv1['convocatorias'][1] == cv0['convocatorias'][1]
        and V.canon(cfg1) == V.canon(EST['cfg'])
        and sha_archivo(os.path.join(t, 'src', 'tei2', 'pau', '2025-26.json')) == SHA_CONG,
-       'provisional (PR-08): añadir 2026-27 provisional solo añade su entrada (con su config) a PAU_CONVS; 2025-26, PAU_CFG, el resto de la página y la congelación no cambian')
+       'provisional (PR-08): añadir otra provisional (2027-28) solo añade su entrada (con su config) a PAU_CONVS; 2025-26, 2026-27, PAU_CFG, el resto de la página y la congelación no cambian')
 finally:
     shutil.rmtree(t, ignore_errors=True)
 e, _ = val(sub(lambda s: nueva(s, esquema=2)))
-ok(tiene(e, '2026-27 · config.codigo'), 'provisional: esquema 2 con config v1 → error de esquema de configuración')
+ok(tiene(e, '2027-28 · config.codigo'), 'provisional: esquema 2 con config v1 → error de esquema de configuración')
 e, _ = val(sub(lambda s: nueva(s)['config'].pop('title')))
-ok(tiene(e, '2026-27 · config.title') and not tiene(e, '2025-26'), 'provisional: un error en su config no afecta a 2025-26')
+ok(tiene(e, '2027-28 · config.title') and not tiene(e, '2025-26'), 'provisional: un error en su config no afecta a 2025-26')
 e, _ = val(sub(lambda s: nueva(s, estado='oficial')))
-ok(tiene(e, '2026-27: una convocatoria oficial tiene que estar congelada'), 'provisional: marcarla oficial sin congelar → error')
+ok(tiene(e, '2027-28: una convocatoria oficial tiene que estar congelada'), 'provisional: marcarla oficial sin congelar → error')
 
 # ---------------------------------------------------------------- 12. reproducibilidad
 tmp = tempfile.mkdtemp(prefix='repro_')

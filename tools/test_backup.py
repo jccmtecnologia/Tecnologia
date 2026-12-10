@@ -249,7 +249,7 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         claves = claves_panel()
-        sctx, sp, serrs = pagina(b, U + 'tei2/pau/')
+        sctx, sp, serrs = pagina(b, U + 'tei2/pau/?conv=2025-26')   # PR-09: 2025-26 explícita (D-02)
         if CODIGO:
             with open(CODIGO, encoding='utf-8') as f: fuente = f.read()
             ctx, pg, errs = arnes(b, fuente, claves)

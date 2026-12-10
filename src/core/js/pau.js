@@ -322,7 +322,12 @@ function montar(c,abrir){
  /* abrir el código que venía de otra convocatoria (si no hay otro simulacro en curso en esta) */
  if(abrir&&window.__pau&&!window.__pau.S){const idx=window.__pau.decode(abrir);if(idx){const f=$('pauCode');if(f){f.value=abrir;const b=document.querySelector('#pauCodeF button');if(b)b.click()}}}
 }
-const CO=ALUMNADO?(porId(prefsC.get('conv',null))||porId(CV.predeterminada)||LISTA[0]):(porId(CV.predeterminada)||LISTA[0]);
+/* convocatoria al abrir la página del alumnado (PR-09, D-02), por orden: ?conv=<id> en la dirección (enlaces; no se
+   guarda), la elegida antes en el selector, 2025-26 si tiene un simulacro en curso sin elección guardada, la «inicial»
+   de asignatura.json y la predeterminada. La vista del profesorado usa siempre la predeterminada (o la primera v1). */
+const Q=(()=>{try{return new URLSearchParams(location.search).get('conv')}catch(_){return null}})();
+const CO=ALUMNADO?(porId(Q)||porId(prefsC.get('conv',null))||(prefsC.get('cur',null)?porId(CV.predeterminada):null)
+ ||porId(CV.inicial)||porId(CV.predeterminada)||LISTA[0]):(porId(CV.predeterminada)||LISTA[0]);
 if(MULTI){const nav=$('tabs');if(nav)nav.insertAdjacentHTML('beforebegin',`<div class="pau-convsel card"><label for="pauConv">Convocatoria</label><select id="pauConv">${LISTA.map(c=>`<option value="${esc(c.id)}"${c.id===CO.id?' selected':''}>${esc(etiqueta(c))}</option>`).join('')}</select><p class="muted">Cada convocatoria guarda su propio simulacro en curso y su historial.</p></div>`);
  $('pauConv').addEventListener('change',e=>{const n=porId(e.target.value);if(!n)return;prefsC.set('conv',n.id);montar(n)})}
 montar(CO);

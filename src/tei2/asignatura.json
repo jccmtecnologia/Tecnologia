@@ -103,6 +103,7 @@
  ],
  "pau": {
   "predeterminada": "2025-26",
+  "inicial": "2026-27",
   "convocatorias": [
    {
     "id": "2025-26",
@@ -254,6 +255,410 @@
       "Unidades: hay que indicar la unidad de cada resultado y mantener las del enunciado, salvo que pidan el SI. La penalización es global en todo el examen: 1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75."
      ],
      "source": "Estructura y criterios tomados del modelo de examen de la UCLM de 2025-26 y de su documento de información de la materia. Cuando la UCLM publique los de 2026-27 se revisarán aquí. Los problemas y sus soluciones son de elaboración propia."
+    }
+   },
+   {
+    "id": "2026-27",
+    "esquema": 2,
+    "estado": "provisional",
+    "congelacion": null,
+    "config": {
+     "title": "Simulacro PAU · UCLM 2026-27 (modelo provisional)",
+     "intro": "<p>Simulacro con la estructura que describe el documento informativo de la UCLM para 2026-27: cuatro ejercicios de 2,5 puntos, dos con dos opciones del mismo bloque y dos sin opciones, uno de ellos competencial. Los bloques de cada simulacro se sortean según su peso orientativo.</p>",
+     "minutes": 90,
+     "instructions": "Resuelve los cuatro ejercicios. En los ejercicios con opciones elige la a o la b; en el examen real solo se corrige la primera opción desarrollada.",
+     "unitsText": "1 error, sin penalización; 2 o 3, −0,25; 4 o 5, −0,5; 6 o más, −0,75",
+     "units": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       0.25
+      ],
+      [
+       5,
+       0.5
+      ],
+      [
+       null,
+       0.75
+      ]
+     ],
+     "criteria": [
+      {
+       "texto": "Cuatro ejercicios de 2,5 puntos (10 en total): dos con dos opciones del mismo bloque y dos sin opciones, al menos uno de estos competencial.",
+       "ref": "documento 2026-27, apartados 4.2 y 4.3, p. 7"
+      },
+      {
+       "texto": "Los bloques se reparten según su peso orientativo (Tabla 4.2) y se intenta variarlos; en este simulacro se sortean por ese peso.",
+       "ref": "documento 2026-27, Tabla 4.2, p. 7"
+      },
+      {
+       "texto": "Un resultado erróneo que solo arrastra el error de un apartado anterior se da por bueno si el planteamiento es correcto.",
+       "ref": "documento 2026-27, apartado 4.3, p. 8"
+      },
+      {
+       "texto": "Los errores de unidades, que incluyen el prefijo (de pico a tera), restan de forma global: 1 error, nada; 2 o 3, 0,25; 4 o 5, 0,5; 6 o más, 0,75. En este simulacro el desplegable de unidades sigue siendo el de 2025-26 hasta la PR-12.",
+       "ref": "documento 2026-27, apartado 4.3 y Tabla 4.4, p. 8"
+      },
+      {
+       "texto": "Si se desarrollan las dos opciones de un ejercicio, solo se corrige la primera. En pantalla se corrige la que dejes marcada (D-09 pendiente).",
+       "ref": "documento 2026-27, apartado 4.3, p. 8"
+      },
+      {
+       "texto": "La expresión escrita puede descontar hasta un 5 % de la nota; este simulacro todavía no la aplica (D-08 pendiente).",
+       "ref": "documento 2026-27, apartado 4.3, p. 8"
+      },
+      {
+       "texto": "Duración: 90 minutos.",
+       "ref": "documento 2026-27, apartado 4.3, p. 8"
+      }
+     ],
+     "source": "Fuente: Documento informativo de la UCLM sobre la prueba de Tecnología e Ingeniería II, PAU 2026-27 (sin fecha; consultado el 10-12-2026). Configuración provisional de EducApp (PR-09): bloques, pools y problemas competenciales pendientes de revisión docente; el bloque 8 (Proyectos, Informáticos y Sostenible) no entra en el sorteo por decisión docente y se practica en sus laboratorios.",
+     "fuente": {
+      "url": "https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFEvAU/ReunionesMateria2627/InformacionMaterias/INFORMACION-TenologiaIngenieraII_26-27.ashx?la=la",
+      "verificacion": "Documento sin fecha, leído el 10-12-2026; configuración provisional pendiente de revisión docente (D-04, D-05)."
+     },
+     "codigo": {
+      "formato": "v2",
+      "etiqueta": "27",
+      "simbolosPorIndice": 1
+     },
+     "correccion": {
+      "motor": "v2",
+      "prefijos": "pendiente",
+      "equivalentes": "pendiente"
+     },
+     "reglas": {
+      "ejercicios": 4,
+      "pts": 2.5,
+      "optativos": 2,
+      "competencialesMin": 1,
+      "opcionesMismoBloque": true
+     },
+     "bloques": {
+      "1": {
+       "peso": 14,
+       "nombre": "Materiales y fabricación (B.1)",
+       "pool": {
+        "materiales": [
+         "traccion",
+         "dureza",
+         "charpy"
+        ]
+       }
+      },
+      "2": {
+       "peso": 12,
+       "nombre": "Estructuras (C.1)",
+       "pool": {
+        "estructuras": [
+         "reacciones",
+         "diagramas",
+         "celosias",
+         "tension",
+         "flexion"
+        ]
+       }
+      },
+      "3": {
+       "peso": 20,
+       "nombre": "Máquinas térmicas (C.2)",
+       "pool": {
+        "maquinas-termicas": [
+         "motor",
+         "carnot",
+         "frio",
+         "cuatro",
+         "calculos"
+        ]
+       }
+      },
+      "4": {
+       "peso": 14,
+       "nombre": "Neumática e hidráulica (C.3 y C.4)",
+       "pool": {
+        "neumatica": [
+         "principios",
+         "aire",
+         "cilindros",
+         "valvulas",
+         "circuitos",
+         "calculos"
+        ]
+       },
+       "excluir": [
+        "neumatica:1.1",
+        "neumatica:7.2",
+        "neumatica:5.3"
+       ]
+      },
+      "5": {
+       "peso": 12,
+       "nombre": "Corriente alterna (D.1)",
+       "pool": {
+        "alterna": [
+         "onda",
+         "receptores",
+         "serie",
+         "paralelo",
+         "potencias",
+         "trifasica"
+        ]
+       }
+      },
+      "6": {
+       "peso": 14,
+       "nombre": "Electrónica digital (D.2)",
+       "pool": {
+        "digital-combinacional": [
+         "numeracion",
+         "puertas",
+         "tabla",
+         "karnaugh",
+         "diseno",
+         "bloques"
+        ]
+       }
+      },
+      "7": {
+       "peso": 9,
+       "nombre": "Sistemas automáticos (F.1)",
+       "pool": {
+        "automaticos": [
+         "bloques",
+         "estabilidad",
+         "calculos"
+        ]
+       }
+      }
+     },
+     "competenciales": {
+      "materiales:2.1": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Cable de un puente colgante (modelo UCLM).",
+       "apartadoCritico": "c"
+      },
+      "materiales:2.2": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Ensayo de tracción completo de una probeta.",
+       "apartadoCritico": "c"
+      },
+      "materiales:2.3": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Tirante de aluminio dimensionado con coeficiente de seguridad.",
+       "apartadoCritico": "c"
+      },
+      "materiales:3.1": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Ensayo Brinell de un eje.",
+       "apartadoCritico": "d"
+      },
+      "materiales:3.2": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Elección de las condiciones de un ensayo Brinell.",
+       "apartadoCritico": "c"
+      },
+      "materiales:3.3": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Vickers y Rockwell en control de calidad.",
+       "apartadoCritico": "c"
+      },
+      "materiales:4.1": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Resiliencia Charpy de un acero.",
+       "apartadoCritico": "c"
+      },
+      "materiales:4.2": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Plataforma expuesta a un clima frío.",
+       "apartadoCritico": "c"
+      },
+      "materiales:4.3": {
+       "ce": [
+        "CE2"
+       ],
+       "contexto": "Precedente 2025-26 (ejercicio competencial del modelo UCLM): Ángulo de subida del péndulo Charpy.",
+       "apartadoCritico": "c"
+      },
+      "estructuras:4.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Ménsula de pared.",
+       "apartadoCritico": "c"
+      },
+      "estructuras:6.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Viga de madera: de canto o tumbada.",
+       "apartadoCritico": "c"
+      },
+      "estructuras:6.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Elección de un perfil IPE.",
+       "apartadoCritico": "c"
+      },
+      "maquinas-termicas:1.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): ¿Es posible este motor? (análisis crítico).",
+       "apartadoCritico": "c"
+      },
+      "maquinas-termicas:4.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Congelador doméstico.",
+       "apartadoCritico": "c"
+      },
+      "maquinas-termicas:4.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Bomba de calor frente a resistencia eléctrica.",
+       "apartadoCritico": "c"
+      },
+      "maquinas-termicas:6.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Energía útil y gasto de combustible en un trayecto.",
+       "apartadoCritico": "c"
+      },
+      "neumatica:2.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Consumo de una instalación con fugas.",
+       "apartadoCritico": "c"
+      },
+      "neumatica:3.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Elección del diámetro de un cilindro.",
+       "apartadoCritico": "c"
+      },
+      "neumatica:7.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Variante del modelo UCLM con datos realistas.",
+       "apartadoCritico": "c"
+      },
+      "neumatica:7.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Consumo de una instalación y elección del compresor.",
+       "apartadoCritico": "c"
+      },
+      "alterna:4.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Motor con un condensador en paralelo.",
+       "apartadoCritico": "c"
+      },
+      "alterna:5.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Taller con tres receptores.",
+       "apartadoCritico": "c"
+      },
+      "alterna:5.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Mejora del factor de potencia.",
+       "apartadoCritico": "c"
+      },
+      "digital-combinacional:3.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Votación de un jurado.",
+       "apartadoCritico": "c"
+      },
+      "digital-combinacional:3.2": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Montacargas.",
+       "apartadoCritico": "c"
+      },
+      "digital-combinacional:3.3": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Bomba de un depósito (con indiferencias).",
+       "apartadoCritico": "c"
+      },
+      "digital-combinacional:5.1": {
+       "ce": [
+        "CE4"
+       ],
+       "contexto": "Contexto real (D-05 provisional): Alarma con puertas NAND.",
+       "apartadoCritico": "c"
+      }
+     },
+     "asignacion": null,
+     "escenarios": [
+      {
+       "id": "provisional-ponderado",
+       "autorizado": true,
+       "sorteo": "ponderado",
+       "aviso": "Modelo provisional 2026-27: la estructura sigue el documento informativo de la UCLM y los bloques se sortean por su peso orientativo. No es un examen modelo oficial. El bloque 8 (Proyectos, Informáticos y Sostenible) no entra en el sorteo.",
+       "bloques": [
+        "3",
+        "4",
+        "1",
+        "5"
+       ],
+       "plantilla": [
+        {
+         "tipo": "optativo",
+         "competencial": false
+        },
+        {
+         "tipo": "optativo",
+         "competencial": false
+        },
+        {
+         "tipo": "unico",
+         "competencial": true
+        },
+        {
+         "tipo": "unico",
+         "competencial": false
+        }
+       ]
+      }
+     ]
     }
    }
   ]
