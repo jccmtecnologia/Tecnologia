@@ -115,7 +115,7 @@ try:
    teacher=base+pau[0]+'/profesorado/pau/'
    page.goto(teacher)
    page.wait_for_selector('#profApp')
-   ok(page.locator('[data-tab="prof"]').count()==1 and page.locator('#profApp').inner_text().contains('Examen tipo PAU'),
+   ok(page.locator('[data-tab="prof"]').count()==1 and 'Examen tipo PAU' in page.locator('#profApp').inner_text(),
       'la herramienta PAU de Profesorado se abre desde su ruta F2 independiente')
   else:ok(True,'no hay simulacro PAU configurado; prueba específica no aplicable')
   browser.close()
