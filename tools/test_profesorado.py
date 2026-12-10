@@ -126,7 +126,7 @@ ok(pie == re.findall(r'<button[^>]*data-fx="fx-oficiales"[^>]*>.*?</button>', rd
 filas = re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', dlg[0] if dlg else '', re.S)
 nombres = [H.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<span class="fx-(?:sr|pend)">.*?</span>', '', a))).strip() for a, _ in filas]
 hrefs = [H.unescape(m.group(1)) if (m := re.search(r'<a href="([^"]*)"', a)) else None for a, _ in filas]
-ok(len(filas) == len(FILAS) == 13 and nombres == [f['nombre'] for f in FILAS], f'fuentes: las {len(filas)} filas son las fuentes oficiales del registro común, en su orden')
+ok(len(filas) == len(FILAS) == 14 and nombres == [f['nombre'] for f in FILAS], f'fuentes: las {len(filas)} filas son las fuentes oficiales del registro común, en su orden')
 ok(hrefs == [f['url'] for f in FILAS] and all(u is None or u.startswith('https://') for u in hrefs), 'fuentes: cada enlace es la urlOficial registrada (HTTPS) o ninguno')
 ok([H.unescape(d) for _, d in filas] == [f['descripcion'] for f in FILAS], 'fuentes: las descripciones coinciden con las del componente común')
 ok(re.findall(r'<th scope="col">(.*?)</th>', dlg[0] if dlg else '') == ['Link', 'Descripción'] and '<h2 id="fx-oficiales-t">Fuentes oficiales</h2>' in (dlg[0] if dlg else ''),
