@@ -126,6 +126,7 @@ def alterados(codigos):
 def imprimir(b, url_profesorado, idx):
     """La impresión de exámenes se comprueba en la vista docente independiente de F2."""
     ctx, pg, errs = nueva_pagina(b, url_profesorado)
+    pg.wait_for_selector('#profApp select[data-slot="0"]')
     pg.evaluate("window.print=()=>{}")
     pg.evaluate("(idx) => { __pau.T.idx = idx.slice(); }", idx)
     pg.click('#tPrint'); pg.wait_for_timeout(400)
