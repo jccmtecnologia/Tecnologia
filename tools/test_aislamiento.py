@@ -57,7 +57,8 @@ def esperados(sid, root=D):
         e |= {f'dist/descargas/{S}_{n}_un_archivo.html', f'dist/descargas/{S}_{n}_SCORM.zip', f'out/{S}_{n}_un_archivo.html', f'out/{S}_{n}_SCORM.zip'}
     if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'correspondencias.json')):   # F2: profesorado, calculadora (PR-M2), plantilla (PR-M3) y Mis evaluaciones (PR-M4a)
         e |= {f'dist/{sid}/profesorado/index.html', f'dist/{sid}/profesorado/calculadora/index.html', f'dist/{sid}/profesorado/evaluaciones/index.html',
-              f'dist/descargas/{S}_plantilla_evaluacion_criterios.xlsx'}   # PR-M3: plantilla .xlsx de la calculadora
+              f'dist/descargas/{S}_plantilla_evaluacion_criterios.xlsx'}
+        if subj.get('pau'): e.add(f'dist/{sid}/profesorado/pau/index.html')   # PR-M3: plantilla .xlsx de la calculadora
     return e
 def leer(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 def cargar(p): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}

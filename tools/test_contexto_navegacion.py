@@ -111,7 +111,12 @@ try:
   if pau:
    page.goto(base+pau[0]+'/'+pau[1]+'/?educapp_context=f2')
    page.wait_for_selector('.f1-context')
-   ok(page.locator('[data-tab="prof"]').count()==1,'PAU conserva su modo Profesorado y muestra el retorno contextual')
+   ok(page.locator('[data-tab="prof"]').count()==0,'el simulacro PAU de F1 no muestra la pestaña Profesorado')
+   teacher=base+pau[0]+'/profesorado/pau/'
+   page.goto(teacher)
+   page.wait_for_selector('#profApp')
+   ok(page.locator('[data-tab="prof"]').count()==1 and 'Examen tipo PAU' in page.locator('#profApp').inner_text(),
+      'la herramienta PAU de Profesorado se abre desde su ruta F2 independiente')
   else:ok(True,'no hay simulacro PAU configurado; prueba específica no aplicable')
   browser.close()
 finally:

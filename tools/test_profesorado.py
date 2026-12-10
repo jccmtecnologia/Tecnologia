@@ -137,7 +137,8 @@ ok('fx-consulta' not in HTML and 'Fuentes de consulta' not in HTML, 'fuentes: la
 sw = rd(os.path.join(DIST, 'sw.js'))
 assets = json.loads(re.search(r'const ASSETS = (\[.*?\]);', sw, re.S).group(1))
 ver = re.search(r"const VERSION = 'lab-tecnologia-([0-9a-f]+)'", sw).group(1)
-ok('./tei2/profesorado/' in assets, 'service worker: ./tei2/profesorado/ está en la lista de recursos precargados')
+ok('./tei2/profesorado/' in assets and './tei2/profesorado/pau/' in assets,
+   'service worker: mapa docente y PAU Profesorado están en la lista de recursos precargados')
 files = sorted(os.path.relpath(os.path.join(dd, f), DIST).replace(os.sep, '/') for dd, _, fs in os.walk(DIST) for f in fs if f not in ('sw.js', 'LEEME.txt') or dd != DIST)
 calc = hashlib.sha256(b''.join(rd(os.path.join(DIST, f), 'rb') for f in files)).hexdigest()[:10]
 ok(calc == ver, f'service worker: la versión ({ver}) es la huella de dist/ con la página incluida')
@@ -174,13 +175,15 @@ try:
     t0 = build_copia(lambda t: shutil.rmtree(os.path.join(t, 'src', 'tei2', 'f2'))); tmp.append(t0)
     a, b = huellas(t0), huellas(D)
     PREV = {'dist/tei2/index.html', 'dist/sw.js', 'dist/LEEME.txt', 'dist/tei2/profesorado/index.html',
-            'dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
+            'dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/tei2/profesorado/pau/index.html',
+            'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
             'out/Plataforma_Laboratorios_PWA.zip', 'dist/Docencia/F2/index.html'}
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
     ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
     ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
        and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b
        and 'dist/tei2/profesorado/evaluaciones/index.html' not in a and 'dist/tei2/profesorado/evaluaciones/index.html' in b
+       and 'dist/tei2/profesorado/pau/index.html' not in a and 'dist/tei2/profesorado/pau/index.html' in b
        and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' not in a and 'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx' in b,
        'no regresión: sin src/tei2/f2 no se generan la página del profesorado, la calculadora, Mis evaluaciones ni la plantilla')
     p0, p1 = rd(os.path.join(t0, 'dist', 'tei2', 'index.html')), rd(os.path.join(DIST, 'tei2', 'index.html'))

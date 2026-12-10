@@ -64,4 +64,12 @@ El alcance técnico, exclusiones, criterios de aceptación y pruebas están docu
 
 ## Decisión aprobada — navegación contextual F1/F2
 
-Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explícito educapp_context=f2. Las páginas F1 muestran una barra superior de retorno al índice F2 y conservan el contexto durante la navegación interna. F1 no incorpora enlaces a módulos F2 en su navegación ordinaria; se mantiene la excepción del simulacro PAU y el retorno contextual al índice docente. No se utilizan sesiones, almacenamiento persistente ni autenticación. La especificación y los criterios de aceptación están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La implementación se valida en la rama feat/f1-f2-contexto-navegacion; no se fusiona ni publica sin autorización expresa.
+Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explícito educapp_context=f2. Las páginas F1 muestran una barra superior de retorno al índice F2 y conservan el contexto durante la navegación interna. F1 no incorpora enlaces a módulos F2 en su navegación ordinaria; mantiene el simulacro PAU para el alumnado y el retorno contextual al índice docente. La preparación de exámenes PAU del profesorado se ofrece desde una vista independiente de F2. No se utilizan sesiones, almacenamiento persistente ni autenticación. La especificación y los criterios de aceptación están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La implementación se valida en la rama feat/f1-f2-contexto-navegacion; no se fusiona ni publica sin autorización expresa.
+
+
+## Decisión aprobada — separación del modo Profesorado PAU y posibilidad futura de Práctica PAU
+
+- El **Simulacro PAU** de F1 queda destinado al alumnado: simulación, práctica, autocorrección y consulta de criterios. No muestra la interfaz de preparación de exámenes del profesorado.
+- Las funciones de **Profesorado PAU** (selección y sorteo de problemas, generación de versiones, impresión de exámenes y hojas, solucionarios y rúbricas) se ofrecen desde una vista independiente dentro de F2, enlazada en el índice docente de cada asignatura que tenga PAU.
+- Esta separación organiza la navegación y la presentación; no constituye autenticación ni control de acceso. Las páginas estáticas de EducApp no incorporan cuentas ni autorización por roles.
+- Se contempla como posibilidad futura, sin prioridad, fecha, compromiso ni exigencia de ejecución, estudiar un elemento independiente **«Práctica PAU»** en F1. Su finalidad sería permitir al alumnado explorar y practicar distintos modelos o configuraciones de ejercicios. No forma parte de este cambio ni autoriza su desarrollo.
