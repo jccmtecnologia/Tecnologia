@@ -97,7 +97,7 @@ No forman parte de este scope:
 5. Cada hipervínculo del índice F2 resuelve a una página existente; los destinos no generados se representan con `—`.
 6. No aparece en el portal F1 el enlace explícito al mapa curricular F2.
 7. Las rutas actuales de mapa, calculadora y Mis evaluaciones permanecen intactas.
-8. Se conserva el modo Profesorado del simulacro PAU.
+8. El simulacro PAU de F1 no muestra la interfaz Profesorado; la vista docente equivalente se genera y enlaza exclusivamente desde F2.
 9. No cambian los datos, el almacenamiento ni los motores F1/F2.
 10. Las nuevas páginas funcionan en escritorio y móvil, son navegables por teclado y no introducen errores graves de accesibilidad.
 11. El build y las pruebas específicas terminan correctamente; la suite obligatoria de CI no presenta fallos.
@@ -184,3 +184,12 @@ El componente solo modifica enlaces internos del despliegue y excluye rutas /Doc
 - Prueba obligatoria: tools/test_contexto_navegacion.py, integrada en tools/test_all.sh.
 - Criterios: F1 directo sin barra; F1 desde F2 con barra en todas sus páginas; propagación por enlaces existentes y dinámicos; retorno con prefijo /Tecnologia/; F2 sin barra; enlaces externos y descargas intactos; PAU preservado.
 - Estado de esta ampliación: implementación en rama feat/f1-f2-contexto-navegacion; pendiente de CI y revisión. No fusionada ni publicada.
+
+
+## 11. Decisión aprobada — vistas PAU separadas por ámbito
+
+- F1 conserva el simulacro PAU para el alumnado (simulacro, ejercicios extra y criterios), sin pestaña ni interfaz de preparación docente.
+- F2 incorpora, por asignatura con PAU, una vista independiente en `/<asignatura>/profesorado/pau/` para generar exámenes, versiones y hojas imprimibles con solucionario y rúbrica. El índice F2 enlaza esa vista como capacidad docente.
+- La vista docente reutiliza los bancos y motores PAU existentes; no duplica datos ni altera la corrección del simulacro.
+- La separación es de navegación y presentación, no un mecanismo de seguridad: las rutas estáticas no autentican ni aplican roles.
+- Posibilidad futura sin prioridad ni exigencia: valorar un elemento «Práctica PAU» para F1, independiente de las herramientas de preparación docente. No se incluye en esta implementación.
