@@ -1,6 +1,6 @@
 {
   "schema": "educapp.f2.fuentes.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "nota": "Registro inicial de fuentes heredadas de los seis catálogos. No certifica vigencia jurídica ni aplicabilidad. Los datos legacy se conservan para el adaptador de compatibilidad.",
   "fuentes": [
     {
@@ -637,6 +637,20 @@
       ],
       "urlOficial": "https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187",
       "notaEstadoFuente": "El portal oficial de Educación de Castilla-La Mancha incluye la Orden 187/2022 en el apartado de evaluación de Bachillerato. Se incorpora el enlace ELI oficial; el texto y sus modificaciones siguen pendientes de cotejo."
+    },
+    {
+      "id": "uclm-pau-tin2-2026-27",
+      "tipo": "ficha-oficial",
+      "titulo": "Documento informativo sobre la prueba de Tecnología e Ingeniería II para la PAU, curso 2026-2027 (UCLM)",
+      "jurisdiccion": "universidad-uclm",
+      "publicacion": {
+        "boletin": "UCLM"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFEvAU/ReunionesMateria2627/InformacionMaterias/INFORMACION-TenologiaIngenieraII_26-27.ashx?la=la",
+      "origen": "registro",
+      "aliases": []
     }
   ],
   "bibliografia": []

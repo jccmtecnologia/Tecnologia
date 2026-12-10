@@ -34,7 +34,7 @@ SUBJ = {s: json.loads(rd(os.path.join(D, 'src', s, 'asignatura.json'))) for s in
 PROHIBIDAS = ('vigente', 'aplicable', 'verificad', 'cotejad', 'validad', 'acreditad')
 
 # ====================================================================== A. funciones puras
-ok(len(FILAS) == len(REG['fuentes']) == 13, f'oficiales: una fila por fuente del registro ({len(FILAS)} de {len(REG["fuentes"])})')
+ok(len(FILAS) == len(REG['fuentes']) == 14, f'oficiales: una fila por fuente del registro ({len(FILAS)} de {len(REG["fuentes"])})')
 ok([f['nombre'] for f in FILAS][:3] == ['Real Decreto 243/2022', 'Real Decreto 659/2023, de 18 de julio, Anexo VII', 'Real Decreto 658/2024, de 9 de julio, art. 2.28'],
    'oficiales: primero la normativa estatal, por fecha')
 grupos = [0 if d.startswith('Norma estatal') else 1 if d.startswith('Norma autonómica') else 2 if d.startswith('Corrección') else 3 for d in (f['descripcion'] for f in FILAS)]
@@ -44,10 +44,13 @@ by_t = {s['titulo']: s for s in REG['fuentes']}
 ok(all(f['url'] == by_t[f['nombre']].get('urlOficial') for f in FILAS), 'oficiales: cada enlace es exactamente la urlOficial registrada (o ninguno)')
 ok(not [f['nombre'] for f in FILAS if not f['url']], 'oficiales: todas las fuentes normativas identificadas con URL oficial HTTPS')
 ok(next(f for f in FILAS if f['nombre'].startswith('Ficha oficial'))['descripcion'].startswith('Documentación oficial no normativa'), 'oficiales: la ficha JCCM se describe como no normativa')
+uclm = next((f for f in FILAS if f['nombre'].startswith('Documento informativo sobre la prueba de Tecnología e Ingeniería II')), None)
+ok(uclm is not None and uclm['url'] == by_t[uclm['nombre']]['urlOficial'] and uclm['descripcion'] == 'Documentación oficial no normativa · UCLM',
+   'oficiales: el documento informativo UCLM 2026-27 aparece enlazado y descrito como no normativo')
 r2 = copy.deepcopy(REG); r2['fuentes'].append({'id': 'x', 'tipo': 'bibliografia-complementaria', 'titulo': 'Libro', 'urlOficial': 'https://e.es'})
 r2['fuentes'][0]['urlOficial'] = 'javascript:alert(1)'
 f2 = filas_oficiales(r2)
-ok(len(f2) == 13 and not any(f['nombre'] == 'Libro' for f in f2), 'oficiales: la bibliografía complementaria no entra en el conjunto oficial')
+ok(len(f2) == 14 and not any(f['nombre'] == 'Libro' for f in f2), 'oficiales: la bibliografía complementaria no entra en el conjunto oficial')
 ok(next(f for f in f2 if f['nombre'] == r2['fuentes'][0]['titulo'])['url'] is None, 'oficiales: una URL no HTTPS no se enlaza')
 ok(filas_oficiales({'fuentes': []}) == [], 'oficiales: registro vacío → sin filas')
 BUENA = {'schema': SCHEMA_CONSULTA, 'referencias': [{'nombre': 'JCCM', 'url': 'https://www.castillalamancha.es/', 'descripcion': 'Junta'}]}

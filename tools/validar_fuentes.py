@@ -87,6 +87,14 @@ def validate(registry, catalogs=None):
         if not isinstance(alternatives, list) or any(not isinstance(item, str) or not item.startswith("https://") for item in alternatives):
             errors.append("urlOficialAlternativas solo admite URLs HTTPS: " + sid)
         source_aliases = source.get("aliases")
+        origin = source.get("origen")
+        if origin is not None and origin != "registro":
+            errors.append("origen solo admite «registro»: " + sid)
+        if origin == "registro":
+            # Fuente añadida directamente al registro común (no heredada de un catálogo): sin alias obligatorio.
+            if source_aliases != []:
+                errors.append("Una fuente con origen «registro» debe declarar aliases vacío: " + sid)
+            continue
         if not isinstance(source_aliases, list) or not source_aliases:
             errors.append("Cada fuente inicial debe conservar al menos un alias: " + sid)
             continue
