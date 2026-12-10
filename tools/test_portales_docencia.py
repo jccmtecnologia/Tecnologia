@@ -96,7 +96,7 @@ for _, (codigo, sid, nombre) in CATALOGOS.items():
         (f'{sid}/pau/index.html', f'../../{sid}/pau/')
     ):
         if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
-            expected.add(route + ('?educapp_context=f2' if route.endswith('/pau/') else ''))
+            expected.add(route + ('?educapp_context=f2' if route == f'../../{sid}/pau/' else ''))
 # El enlace contextual de retorno a F1 (../../?educapp_context=f2) no pertenece
 # a la tabla de herramientas; su contrato se comprueba en test_contexto_navegacion.
 f2_links = {h for h in pf.hrefs if h.startswith('../../') and h not in ('../../', '../../?educapp_context=f2')}
