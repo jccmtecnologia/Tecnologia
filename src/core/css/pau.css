@@ -109,3 +109,13 @@ body.lt :is(.pau-code input,.pau-form input,.pau-form select,.pau-slot select,.p
 body.lt :is(.pau-f input,.pau-f select){background:#fff;color:var(--ink);border-color:var(--line)}
 body.lt .pau-fbi.ko{color:#a11a1a}body.lt .pau-fbi.ok{color:#11633f}
 body.lt .pau-tag{background:#d9f2e6;color:#11633f}body.lt .pau-tag.bad{background:#ffe8cc;color:#8a4a06}
+/* ---------- varias convocatorias (PR-08): selector, avisos y etiquetas del esquema v2 ---------- */
+.pau-convsel{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 12px;padding:10px 14px}
+.pau-convsel label{margin:0;font-weight:800;color:var(--cyan)}
+.pau-convsel select{background:#0b1626;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
+.pau-convsel p{margin:0;flex-basis:100%;font-size:13.5px}
+body.lt .pau-convsel select{background:#fff;color:var(--ink);border-color:var(--line)}
+.pau-aviso{margin:8px 0 10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--orange);background:rgba(var(--sink),.35);color:var(--ink);font-size:15px}
+.pau-cv{font-size:14px}.pau-cv b{color:var(--cyan)}
+.pau-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:700;vertical-align:middle;color:var(--muted)}
+.pau-tag.comp{border-color:var(--orange);color:var(--orange)}

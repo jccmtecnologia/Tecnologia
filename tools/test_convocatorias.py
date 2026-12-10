@@ -475,9 +475,19 @@ try:
     open(aj, 'w', encoding='utf-8').write(json.dumps(s, ensure_ascii=False, indent=1) + '\n')
     rc, out = build(t)
     pag1 = open(os.path.join(t, 'dist', 'tei2', 'pau', 'index.html'), 'rb').read() if rc == 0 else b'x'
-    ok(rc0 == 0 and rc == 0 and 'ERROR PAU' not in out and pag1 == pag0
+    # PR-08: PAU_CONVS lleva todas las convocatorias (el selector aparece en el navegador); el resto de la página, la
+    # configuración predeterminada (PAU_CFG) y la entrada de 2025-26 no cambian
+    sin_convs = lambda b: re.sub(rb'\nwindow\.PAU_CONVS=.*?;\n', b'\n', b, count=1, flags=re.S)
+    cv1 = pau_convs(t) if rc == 0 else None
+    cfg1 = pau_cfg(t)[0] if rc == 0 else None
+    ok(rc0 == 0 and rc == 0 and 'ERROR PAU' not in out and sin_convs(pag1) == sin_convs(pag0) and pag1 != pag0
+       and cv1 and cv1['predeterminada'] == '2025-26' and [c['id'] for c in cv1['convocatorias']] == ['2025-26', '2026-27']
+       and cv1['convocatorias'][0] == CONVS_ESPERADO['convocatorias'][0] and 'config' not in cv1['convocatorias'][0]
+       and cv1['convocatorias'][1]['estado'] == 'provisional' and cv1['convocatorias'][1]['congelacion'] is None
+       and cv1['convocatorias'][1]['config']['title'] == 'Simulacro PAU · prueba de convocatoria provisional'
+       and V.canon(cfg1) == V.canon(EST['cfg'])
        and sha_archivo(os.path.join(t, 'src', 'tei2', 'pau', '2025-26.json')) == SHA_CONG,
-       'provisional: añadir 2026-27 provisional no cambia el simulacro (página idéntica byte a byte) ni la congelación de 2025-26')
+       'provisional (PR-08): añadir 2026-27 provisional solo añade su entrada (con su config) a PAU_CONVS; 2025-26, PAU_CFG, el resto de la página y la congelación no cambian')
 finally:
     shutil.rmtree(t, ignore_errors=True)
 e, _ = val(sub(lambda s: nueva(s, esquema=2)))

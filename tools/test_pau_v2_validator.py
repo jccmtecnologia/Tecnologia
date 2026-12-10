@@ -196,3 +196,21 @@ print(f'✔ validar_pau v2: {len(validas)} configuraciones válidas y {len(mutat
       f'C1 pendientes en escenarios autorizados rechazados; C3 3 y 5 ejercicios rechazados; '
       f'C2 {len(posibles)} asignaciones posibles y {len(imposibles)} imposibles; '
       f'paridad con makeExamV2 en {len(casos)} configuraciones ({aceptadas} aceptadas, {sorteos} sorteos sin repetir)')
+
+# ---------------------------------------------------------------- PR-08: sorteo ponderado, aviso y nombre de bloque
+pond=copy.deepcopy(base)
+pond['bloques']['4']={'peso':5,'nombre':'Bloque cuatro','pool':{'a':['g2']}}
+pond['bloques']['1']['nombre']='Materiales'
+pond['escenarios'][0].update(sorteo='ponderado',aviso='Modelo provisional')
+err,_=check(pond); assert not err,err
+casos_pr08=[
+    ('sorteo desconocido', lambda x:x['escenarios'][0].update(sorteo='uniforme'), 'solo admite «ponderado»'),
+    ('ponderado con 3 bloques', lambda x:x['bloques'].pop('4'), 'necesita al menos 4 bloques'),
+    ('ponderado sin competenciales', lambda x:x.update(competenciales={}), 'ningún bloque tiene problemas marcados'),
+    ('aviso vacío', lambda x:x['escenarios'][0].update(aviso=' '), '.aviso: tiene que ser un texto'),
+    ('nombre de bloque vacío', lambda x:x['bloques']['1'].update(nombre=''), '.nombre: tiene que ser un texto'),
+]
+for n,mut,txt in casos_pr08:
+    bad=copy.deepcopy(pond); mut(bad); err,_=check(bad)
+    assert any(txt in e for e in err),(n,err)
+print(f'✔ validar_pau v2 (PR-08): sorteo ponderado con aviso y nombres de bloque válido; {len(casos_pr08)} defectos rechazados')

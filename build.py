@@ -209,23 +209,37 @@ def pau_data(sdir):
     return r.stdout
 
 def pau_convs(subj, sdir):
-    """window.PAU_CONVS (PR-05b): la convocatoria predeterminada (D-02) con id, esquema, estado y las listas congeladas
-    de sus huecos y de «Fuera del modelo» (src/<asignatura>/pau/<id>.json), que son lo que usa PAU_CONV.makeExam.
-    Huellas, metadatos y correcciones se quedan en el build. Solo la predeterminada: hasta que haya selector de
-    convocatoria (PR-08), añadir otra (p. ej. una provisional) no cambia la página. Llamar tras validate_pau sin errores."""
+    """window.PAU_CONVS (PR-05b, PR-08): todas las convocatorias, en el orden de asignatura.json, con id, esquema y estado.
+    La predeterminada (D-02) no repite su config (es PAU_CFG); las demás llevan la suya ("config"). Las del esquema 1
+    llevan las listas congeladas de sus huecos y de «Fuera del modelo» (src/<asignatura>/pau/<id>.json), que son lo que
+    usa PAU_CONV.makeExam; huellas, metadatos y correcciones se quedan en el build. Con una sola convocatoria el
+    resultado es el de PR-05b. Llamar tras validate_pau sin errores."""
     P = subj['pau']
-    c = next(c for c in P['convocatorias'] if c.get('id') == P['predeterminada'])
-    cg = None
-    if c.get('congelacion'):
-        f = leer_json(ruta_congelacion(sdir, c))
-        cg = {'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in f['huecos']],
-              'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in f['fueraDelModelo']]}
-    return {'predeterminada': c['id'], 'convocatorias': [{'id': c['id'], 'esquema': c['esquema'], 'estado': c['estado'], 'congelacion': cg}]}
+    out = []
+    for c in P['convocatorias']:
+        cg = None
+        if c.get('congelacion'):
+            f = leer_json(ruta_congelacion(sdir, c))
+            cg = {'huecos': [{'ejercicio': h['ejercicio'], 'opcion': h['opcion'], 'problemas': h['problemas']} for h in f['huecos']],
+                  'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in f['fueraDelModelo']]}
+        e = {'id': c['id'], 'esquema': c['esquema'], 'estado': c['estado'], 'congelacion': cg}
+        if c['id'] != P['predeterminada']:
+            e['config'] = c['config']
+        out.append(e)
+    return {'predeterminada': P['predeterminada'], 'convocatorias': out}
+
+def pau_extra(subj):
+    """«Fuera del modelo» de la página: el de la predeterminada o, si no lo tiene, el de la primera convocatoria que lo
+    tenga (pau.js oculta la pestaña en las convocatorias sin él)."""
+    P = subj['pau']
+    orden = sorted(P['convocatorias'], key=lambda c: c.get('id') != P['predeterminada'])
+    return next((c['config']['extra'] for c in orden if isinstance(c.get('config'), dict) and c['config'].get('extra')), None)
 
 def build_pau(subj, sdir, data, mode, vista='alumnado'):
     """Genera la vista de simulacro para F1 o la vista de preparación de exámenes para F2."""
     if vista not in ('alumnado', 'profesorado'): raise ValueError(f'Vista PAU desconocida: {vista}')
     P = config_predeterminada(subj)
+    XT = pau_extra(subj)
     up = '../../../' if vista == 'profesorado' else '../../'
     base = ('../../' if vista == 'profesorado' else '../') if mode == 'pwa' else (PLATFORM['url'] + subj['id'] + '/' if PLATFORM.get('url') else None)
     cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
@@ -245,10 +259,10 @@ def build_pau(subj, sdir, data, mode, vista='alumnado'):
     else:
         page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
                  'corrección por apartados y criterios oficiales.</p>\n' + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
-                 '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{P["extra"].get("icon", "⚡")} {esc(P["extra"].get("tab", "Bloque D"))}</button>\n' if P.get('extra') else '') +
+                 '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{XT.get("icon", "⚡")} {esc(XT.get("tab", "Bloque D"))}</button>\n' if XT else '') +
                  '<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
                  '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
-                 + (f'<section class="panel" id="extra"><h2>{esc(P["extra"]["name"])}</h2><div id="extraApp"></div></section>\n' if P.get('extra') else '') +
+                 + (f'<section class="panel" id="extra"><h2>{esc(XT["name"])}</h2><div id="extraApp"></div></section>\n' if XT else '') +
                  '<section class="panel" id="crit"><h2>Estructura y criterios</h2><div id="critApp"></div></section>\n')
     page += (f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES)
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}

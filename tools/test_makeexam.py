@@ -38,10 +38,12 @@ ok(r.returncode == 0 and 'OK: PAU_CONV.makeExam' in r.stdout, f'node · pau_conv
 src = open(os.path.join(D, 'src', 'core', 'js', 'pau.js'), encoding='utf-8').read()
 ok(not re.search(r'getRandomValues|Math\.random|const EX=|function draw|function encode|function decode|const AB=', src),
    'pau.js: no sortea ni codifica por su cuenta (sin getRandomValues, Math.random, EX, draw, encode, decode propios)')
-ok('mount(PAU_CONV.makeExam(Object.assign({},C,{id:CO.id,congelacion:CO.congelacion}),D));' in src and 'function mount(X){' in src
-   and 'const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL}=X,rnd=X.rng;' in src
-   and 'CO=CV.convocatorias.find(c=>c.id===CV.predeterminada)' in src,
-   'pau.js: la pantalla es mount(X) y recibe el examen de PAU_CONV.makeExam con la convocatoria predeterminada y sus listas congeladas')
+# PR-08: cada convocatoria se monta con PAU_CONV.convocatoria (makeExam para el esquema 1, con sus listas congeladas);
+# sin preferencia guardada se monta la predeterminada
+ok('PAU_CONV.convocatoria(c.esquema===2?Object.assign({},cfgDe(c),{id:c.id,esquema:2}):Object.assign({},cfgDe(c),{id:c.id,congelacion:c.congelacion}),D)' in src
+   and 'function mount(X,M){' in src and 'const {EX,SLOTS,P,MAX,encode,decode,draw,exam,penalty,XL}=X,rnd=X.rng;' in src
+   and 'porId(CV.predeterminada)' in src and 'const cfgDe=c=>c.id===CV.predeterminada?C0:' in src,
+   'pau.js: la pantalla es mount(X) y recibe el examen de PAU_CONV.convocatoria (makeExam con las listas congeladas en el esquema 1), por defecto la predeterminada')
 ok('expand' not in src and 'PAU_CONVS' in src,
    'pau.js: ya no expande grupos (los pools de los huecos y de «Fuera del modelo» vienen del examen)')
 bp = open(os.path.join(D, 'build.py'), encoding='utf-8').read()
