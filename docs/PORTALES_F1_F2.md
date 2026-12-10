@@ -179,6 +179,7 @@ El componente solo modifica enlaces internos del despliegue y excluye rutas /Doc
 ### Alcance y validación
 
 - Generadores afectados: portal_page, build_lab y build_pau; enlaces de entrada en Docencia, índice F2 y mapa F2.3.
+- Dependencias compartidas explícitas: src/core/js/contexto_f1.js y src/core/css/contexto_f1.css. Son el componente transversal de F1 y quedan como excepciones exactas en tools/guarda_f2.py; ningún otro archivo de src/core/ queda autorizado por esta excepción.
 - Exclusiones: motores, datos, almacenamiento funcional, manifiesto, service worker, rutas y modo Profesorado PAU.
 - Prueba obligatoria: tools/test_contexto_navegacion.py, integrada en tools/test_all.sh.
 - Criterios: F1 directo sin barra; F1 desde F2 con barra en todas sus páginas; propagación por enlaces existentes y dinámicos; retorno con prefijo /Tecnologia/; F2 sin barra; enlaces externos y descargas intactos; PAU preservado.

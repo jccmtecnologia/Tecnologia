@@ -25,15 +25,18 @@ F2_PAGINA = ('src/f2/',)
 F2_DATOS = ('src/curriculo/', 'src/tei2/f2/')
 F2_OTRAS = ('tools/test_profesorado.py', 'tools/validar_curriculo.py', 'tools/validar_correspondencias.py', 'tools/test_curriculo.py',
             'tools/guarda_f2.py', 'tools/test_guarda_f2.py', 'docs/F2/', 'docs/F2_')
-# rutas protegidas del núcleo y de PAU (F1): una rama de F2 no puede tocarlas
+# rutas protegidas del núcleo y de PAU (F1): una rama de F2 no puede tocarlas.
+# Excepciones exactas aprobadas para la navegación contextual F1/F2: son el componente
+# transversal que se carga únicamente en páginas F1; no autorizan otros cambios en src/core/.
 PROTEGIDAS = ('src/core/', 'src/tei2/asignatura.json', 'src/tei2/pau/', 'tools/fixtures/')
+PROTEGIDAS_EXCEPCIONES = ('src/core/css/contexto_f1.css', 'src/core/js/contexto_f1.js')
 REFS = ('origin/main', 'main')
 
 def _en(ruta, prefijos): return any(ruta == p.rstrip('/') or ruta.startswith(p) for p in prefijos)
 def es_lab_json(ruta):
     partes = ruta.split('/')
     return len(partes) == 4 and partes[0] == 'src' and partes[3] == 'lab.json'
-def es_protegida(ruta): return _en(ruta, PROTEGIDAS) or es_lab_json(ruta)
+def es_protegida(ruta): return (_en(ruta, PROTEGIDAS) and ruta not in PROTEGIDAS_EXCEPCIONES) or es_lab_json(ruta)
 def es_f2(ruta): return _en(ruta, F2_PAGINA + F2_DATOS + F2_OTRAS)
 
 def clasificar(rutas, estricta=None):
