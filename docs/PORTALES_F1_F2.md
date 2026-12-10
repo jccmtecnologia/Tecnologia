@@ -172,7 +172,7 @@ La aprobación de esta arquitectura no equivale a un PASS técnico. La ejecució
 
 El profesorado que entra en F1 desde F2 conserva un contexto explícito en la URL (educapp_context=f2). Todas las páginas PWA de F1 (portal raíz, portales de asignatura, laboratorios y PAU) muestran una barra superior «Volver a Docencia F2» y propagan el marcador a los enlaces internos de F1. El contexto no se guarda en localStorage, sessionStorage ni cookies.
 
-Los accesos desde /Docencia/, el índice /Docencia/F2/ y los mapas F2 a portales, laboratorios y simulacros PAU transmiten el marcador. El índice F2 y los módulos F2 quedan fuera del comportamiento visual de F1. Los enlaces a mapas, calculadoras y evaluaciones F2 no se añaden a la navegación de F1; el retorno contextual al índice F2 es la única excepción de navegación, además de la funcionalidad PAU integrada en F1.
+Los accesos desde /Docencia/, el índice /Docencia/F2/ y los mapas F2 a portales, laboratorios y simulacros PAU transmiten el marcador. El índice F2 y los módulos F2 quedan fuera del comportamiento visual de F1. Los enlaces a mapas, calculadoras, evaluaciones y herramientas PAU del profesorado no se añaden a la navegación de F1; el retorno contextual al índice F2 es la única excepción. El simulacro PAU de alumnado permanece en F1.
 
 El componente solo modifica enlaces internos del despliegue y excluye rutas /Docencia/, /profesorado/, descargas, enlaces externos y enlaces de nueva pestaña. No es un control de autorización: las rutas siguen siendo accesibles directamente.
 
@@ -180,7 +180,7 @@ El componente solo modifica enlaces internos del despliegue y excluye rutas /Doc
 
 - Generadores afectados: portal_page, build_lab y build_pau; enlaces de entrada en Docencia, índice F2 y mapa F2.3.
 - Dependencias compartidas explícitas: src/core/js/contexto_f1.js y src/core/css/contexto_f1.css. Son el componente transversal de F1 y quedan como excepciones exactas en tools/guarda_f2.py; ningún otro archivo de src/core/ queda autorizado por esta excepción.
-- Exclusiones: motores, datos, almacenamiento funcional, manifiesto, service worker, rutas y modo Profesorado PAU.
+- Exclusiones: cambios en los motores PAU y de corrección, datos, almacenamiento funcional, manifiesto y service worker. La nueva vista docente reutiliza el motor existente sin modificarlo.
 - Prueba obligatoria: tools/test_contexto_navegacion.py, integrada en tools/test_all.sh.
 - Criterios: F1 directo sin barra; F1 desde F2 con barra en todas sus páginas; propagación por enlaces existentes y dinámicos; retorno con prefijo /Tecnologia/; F2 sin barra; enlaces externos y descargas intactos; PAU preservado.
 - Estado de esta ampliación: implementación en rama feat/f1-f2-contexto-navegacion; pendiente de CI y revisión. No fusionada ni publicada.
