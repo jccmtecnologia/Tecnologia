@@ -161,7 +161,12 @@ try:
         hs = pg.evaluate("({p:document.querySelectorAll('#prRoot .pau-sheetp').length,s:document.querySelectorAll('#prRoot .pau-psol').length,fig:document.querySelectorAll('#prRoot .pau-sheetp svg').length})")
         ok(hs == {'p': 3, 's': 3, 'fig': 2}, f'profesorado: hoja de 3 problemas con soluciones al final y sus 2 figuras {hs}')
         pg.evaluate("document.body.classList.remove('pr-printing')")
-        pg.click('nav button[data-tab=crit]'); ok('−0,75' in pg.locator('#critApp').inner_text() and pg.locator('#critApp tbody tr').count() == 4, 'criterios: estructura y penalización por unidades')
+        # Los criterios siguen en la vista de alumnado F1; la vista docente F2 no duplica esa pestaña.
+        pg.goto(U + 'tei2/pau/')
+        pg.wait_for_selector('nav button[data-tab="crit"]')
+        pg.click('nav button[data-tab="crit"]')
+        pg.wait_for_selector('#critApp tbody tr')
+        ok('−0,75' in pg.locator('#critApp').inner_text() and pg.locator('#critApp tbody tr').count() == 4, 'criterios F1: estructura y penalización por unidades')
         # ---------- 4. enlaces al simulacro de cada laboratorio (#pau)
         pg.goto(U + 'tei2/materiales/#pau'); pg.wait_for_timeout(700)
         ok(pg.locator('#retos.active').count() == 1 and pg.locator('#retosApp [data-lab=evau].active').count() == 1, 'laboratorio: #pau abre el simulacro PAU del laboratorio')
