@@ -64,7 +64,7 @@ El alcance técnico, exclusiones, criterios de aceptación y pruebas están docu
 
 ## Decisión aprobada — navegación contextual F1/F2
 
-Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explícito educapp_context=f2. Las páginas F1 muestran una barra superior de retorno al índice F2 y conservan el contexto durante la navegación interna. F1 no incorpora enlaces a módulos F2 en su navegación ordinaria; se mantiene la excepción del simulacro PAU y el retorno contextual al índice docente. No se utilizan sesiones, almacenamiento persistente ni autenticación. La especificación y los criterios de aceptación están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La implementación se valida en la rama feat/f1-f2-contexto-navegacion; no se fusiona ni publica sin autorización expresa.
+Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explícito educapp_context=f2. Las páginas F1 muestran una barra superior de retorno al índice F2 y conservan el contexto durante la navegación interna. F1 no incorpora enlaces a módulos F2 en su navegación ordinaria; mantiene el simulacro PAU para el alumnado y el retorno contextual al índice docente. La preparación de exámenes PAU del profesorado se ofrece desde una vista independiente de F2. No se utilizan sesiones, almacenamiento persistente ni autenticación. La especificación y los criterios de aceptación están documentados en [Separación de portales F1/F2](PORTALES_F1_F2.md). La implementación se valida en la rama feat/f1-f2-contexto-navegacion; no se fusiona ni publica sin autorización expresa.
 
 
 ## Decisión aprobada — separación del modo Profesorado PAU y posibilidad futura de Práctica PAU
