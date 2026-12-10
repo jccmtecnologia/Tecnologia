@@ -296,11 +296,12 @@ class SelectorRulesTests(unittest.TestCase):
     def test_coverage_check_detects_a_test_missing_from_the_map(self):
         # control negativo de check_suite_coverage con un mapa sin las pruebas de TI I
         d = json.loads(json.dumps(DATA))
-        d["suite_tests"] = [x for x in d["suite_tests"] if x["id"] not in self.TI1_TESTS]
+        faltantes_esperados = {*self.TI1_TESTS, "test_contexto_navegacion"}
+        d["suite_tests"] = [x for x in d["suite_tests"] if x["id"] not in faltantes_esperados]
         d["global_test_set"] = [x["id"] for x in d["suite_tests"]]
         ok, missing, stale, missing_files = check_suite_coverage(DEFAULT_MAP.parents[2] / "tools" / "test_all.sh", d)
         self.assertFalse(ok)
-        self.assertEqual(sorted(missing), sorted(self.TI1_TESTS))
+        self.assertEqual(sorted(missing), sorted(faltantes_esperados))
         self.assertEqual(stale, [])
 
 

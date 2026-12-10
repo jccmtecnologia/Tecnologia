@@ -263,7 +263,7 @@ try:
         ok('borrador' in r and 'propuestas que el docente aún no ha validado' in r, 'resumen: aviso visible de borrador y propuesta')
         ok(all(s in r for s in ('Correspondencia curricular', 'Evidencia potencial', 'Evidencia real', 'Logro del criterio', 'no sustituye a EducamosCLM')),
            'resumen: distingue correspondencia, evidencia potencial, evidencia real y logro, y aclara que no sustituye a EducamosCLM')
-        ok(pg.locator('header a[href="../"]').count() == 1, 'resumen: enlace de retorno al portal de TEI II')
+        ok(pg.locator('header a[href="../?educapp_context=f2"]').count() == 1, 'resumen: enlace de retorno al portal de TEI II conserva el contexto F2')
         # ---------- currículo
         pg.click('#t-curriculo'); pg.wait_for_timeout(150)
         ids = set(pg.evaluate("[...document.querySelectorAll('#v-curriculo [data-el]')].map(e=>e.dataset.el)"))

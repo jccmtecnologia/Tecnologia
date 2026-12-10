@@ -168,7 +168,7 @@ function vLabs(p){
   if((F.criterio||F.estado||F.q)&&!cs.length)continue;n++;
   const L=LABS[l];
   p.append(h('section',{class:'card','data-lab':l},h('h3',null,labName(l),' ',h('span',{class:'id',text:`(lab:${l})`})),
-   h('p',{class:'ref'},`Bloque del laboratorio: ${L.bloque||'\u2014'} · `,h('a',{href:'../'+l+'/',text:'Abrir el laboratorio'})),
+   h('p',{class:'ref'},`Bloque del laboratorio: ${L.bloque||'\u2014'} · `,h('a',{href:'../'+l+'/?educapp_context=f2',text:'Abrir el laboratorio'})),
    all.length?cs.map(x=>corrCard(x,'lab')):h('p',{class:'empty',text:'Sin correspondencia registrada'})));
  }
  if(!n)p.append(h('p',{class:'empty',text:'Ningún laboratorio coincide con los filtros.'}))}

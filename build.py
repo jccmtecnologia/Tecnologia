@@ -166,7 +166,7 @@ def build_lab(subj, lab_dir, mode):
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
@@ -195,6 +195,7 @@ def build_lab(subj, lab_dir, mode):
         core('fuentes.js'),
         core('pwa.js'),
     ]
+    if mode == 'pwa': blocks.append(core('contexto_f1.js'))
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
     page += '</body></html>\n'
@@ -228,7 +229,7 @@ def build_pau(subj, sdir, data, mode):
     cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
     title = f'Simulacro PAU · {subj["name"]}'
     page = head(f'{title} · {PLATFORM["name"]}', f'Simulacro completo de la PAU de {subj["name"]} con corrección por rúbrica, y exámenes y hojas de problemas imprimibles para el profesorado.', mode, up, 'Simulacro PAU')
-    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
@@ -245,6 +246,7 @@ def build_pau(subj, sdir, data, mode):
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
               'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir)).replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau_store.js') + core('pau.js'),
               core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('fuentes.js'), core('pwa.js')]
+    if mode == 'pwa': blocks.append(core('contexto_f1.js'))
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
     return page + '</body></html>\n'
@@ -299,14 +301,14 @@ PORTAL_JS = r"""
 })();
 """
 
-def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta='', sid=None):
+def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta='', sid=None, contexto_f1=False):
     """consulta: ventana de fuentes de consulta (fx_consulta) del portal de una asignatura; el portal raíz no la lleva.
     sid: asignatura del portal (None en el portal raíz, que gestiona las claves de todas)."""
-    return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + '</style>\n</head>\n'
+    return (head(title, desc, 'pwa', up, PLATFORM['short']) + '<style>\n' + fonts_css('pwa', up) + CSS_PORTAL + (rd(CORE, 'css', 'contexto_f1.css') if contexto_f1 else '') + '</style>\n</head>\n'
             + body_open(f' data-sw="{up}sw.js" data-scope="{up}"', 'pwa', up) + SKIP + f'<header>\n{crumb}<h1>{h1}</h1>\n<p>{lead}</p>\n' + (FX_CTX if consulta else '') + INSTALL + theme(sid) +
             '</header>\n<main id="contenido" tabindex="-1">\n' + body + '</main>\n<footer>' + esc(PLATFORM['name']) +
             '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + FX_PIE + '</footer>\n' + FX_OFICIALES + consulta
-            + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + '</script>\n' + extra + '</body></html>\n')
+            + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + (rd(CORE, 'js', 'contexto_f1.js') if contexto_f1 else '') + '</script>\n' + extra + '</body></html>\n')
 
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
@@ -406,7 +408,7 @@ def build_profesorado(subj, sdir):
                  'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
             + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
-            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../?educapp_context=f2">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
             'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. No guarda datos funcionales ni envía información; solo conserva en este dispositivo tus preferencias de apariencia.</p>\n'
             '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
@@ -879,7 +881,7 @@ def construir(sids, opts):
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',
                        f'{esc(subj["course"])} · {esc(subj["region"])}. Elige un laboratorio.', body,
                        f'<a class="portal-link" href="../">← {esc(PLATFORM["name"])}</a>\n', extra,
-                       fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json')), sid))
+                       fx_consulta(subj['name'], os.path.join(sdir, 'consulta.json')), sid, True))
         docencia_row['capacidades']['laboratorio'] = f'../../{sid}/'
         subjects.append((subj, avail))
         if accesos: shortcuts.insert(0, {'name': subj['name'], 'url': f'./{sid}/', 'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192'}]})
@@ -888,19 +890,19 @@ def construir(sids, opts):
                     f'<p>{esc(s["intro"])}</p><div class="pt-act"><a class="btn primary" href="{s["id"]}/">Entrar</a></div></article>' for s, n in subjects)
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
-                   f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n'))
+                   f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n', contexto_f1=True))
 
     # Portales de entrada: F1 conserva la raíz; Docencia ofrece acceso a F1 y al índice de F2.
     docencia_body = ('<section class="panel active"><h2>Espacios de EducApp</h2><div class="pt-grid">'
                      '<article class="pt-card"><h3>🧪 F1 · Aprendizaje</h3><p>Laboratorios, simulacros y recursos para el aprendizaje.</p>'
-                     '<div class="pt-act"><a class="btn primary" href="../">Entrar en F1</a></div></article>'
+                     '<div class="pt-act"><a class="btn primary" href="../?educapp_context=f2">Entrar en F1</a></div></article>'
                      '<article class="pt-card"><h3>👩‍🏫 F2 · Docencia</h3><p>Mapas curriculares, calculadoras y herramientas de evaluación para el profesorado.</p>'
                      '<div class="pt-act"><a class="btn primary" href="F2/">Entrar en F2</a></div></article>'
                      '</div></section>\n')
     wr(os.path.join(DIST, 'Docencia', 'index.html'),
        portal_page('Docencia · ' + PLATFORM['name'], 'Acceso del profesorado a los espacios de aprendizaje y gestión docente.',
                    '../', '👩‍🏫 Docencia', 'Selecciona el espacio al que quieres acceder.', docencia_body,
-                   '<a class="portal-link" href="../">← Inicio F1</a>\n'))
+                   '<a class="portal-link" href="../?educapp_context=f2">← Inicio F1</a>\n'))
 
     # Inventario estructurado: cada catálogo debe estar registrado una sola vez.
     inventario = INVENTARIO_DOCENCIA.get('asignaturas', [])
@@ -936,10 +938,12 @@ def construir(sids, opts):
         if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, nombre, sid)):
             sys.exit(f'Entrada incompleta en inventario docente: {item!r}')
         enlaces = por_asignatura.get(sid, {})
-        celdas = ''.join(
-            f'<td><a href="{esc(enlaces[columna])}">{acciones[columna]}</a></td>' if enlaces.get(columna)
-            else '<td><span class="muted">—</span></td>'
-            for columna in capacidades)
+        def celda_capacidad(columna):
+            destino = enlaces.get(columna)
+            if not destino: return '<td><span class="muted">—</span></td>'
+            if columna in ('laboratorio', 'pau'): destino += '?educapp_context=f2'
+            return f'<td><a href="{esc(destino)}">{acciones[columna]}</a></td>'
+        celdas = ''.join(celda_capacidad(columna) for columna in capacidades)
         filas_docencia.append(
             f'<tr data-code="{esc(codigo)}" data-catalog-id="{esc(ident)}">'
             f'<td><code>{esc(codigo)}</code></td><th scope="row">{esc(nombre)}</th>{celdas}</tr>')
@@ -953,7 +957,7 @@ def construir(sids, opts):
     wr(os.path.join(DIST, 'Docencia', 'F2', 'index.html'),
        portal_page('F2 · Docencia · ' + PLATFORM['name'], 'Índice de herramientas docentes F2 por asignatura.',
                    '../../', 'F2 · Herramientas docentes', 'Mapas curriculares, calculadoras y evaluaciones disponibles.',
-                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../">F1</a>\n'))
+                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../?educapp_context=f2">F1</a>\n'))
     manifest = {'name': PLATFORM['name'], 'short_name': PLATFORM['short'], 'description': PLATFORM['description'], 'lang': 'es',
                 'start_url': './', 'scope': './', 'id': './', 'display': 'standalone', 'orientation': 'any',
                 'background_color': '#0b1220', 'theme_color': '#0b1220', 'categories': ['education'],

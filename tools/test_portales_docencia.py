@@ -45,8 +45,8 @@ root, docente, f2 = read('index.html'), read('Docencia/index.html'), read('Docen
 ok(bool(root), 'F1 conserva su portal raíz')
 ok(bool(docente) and bool(f2), 'se generan Docencia/ y Docencia/F2/')
 pd, pf = parse(docente), parse(f2)
-ok(pd.lang == 'es' and pd.h1 == 1 and '../' in pd.hrefs and 'F2/' in pd.hrefs,
-   'Docencia: idioma, encabezado y enlaces principales F1/F2')
+ok(pd.lang == 'es' and pd.h1 == 1 and '../?educapp_context=f2' in pd.hrefs and 'F2/' in pd.hrefs,
+   'Docencia: idioma, encabezado y enlaces principales F1/F2 con contexto al entrar en F1')
 ok(exists_from('Docencia/', '../') and exists_from('Docencia/', 'F2/'),
    'Docencia: ambos destinos existen y resuelven desde el subdirectorio')
 
@@ -85,15 +85,18 @@ ok(('Simulacro PAU' in headers) == bool(pau_configuradas),
 expected = set()
 for _, (codigo, sid, nombre) in CATALOGOS.items():
     if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
-        expected.add(f'../../{sid}/')
+        expected.add(f'../../{sid}/?educapp_context=f2')
     for sub, route in (
         (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
         (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
         (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/'),
         (f'{sid}/pau/index.html', f'../../{sid}/pau/')
     ):
-        if os.path.isfile(os.path.join(DIST, *sub.split('/'))): expected.add(route)
-f2_links = {h for h in pf.hrefs if h.startswith('../../') and h != '../../'}
+        if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
+            expected.add(route + ('?educapp_context=f2' if route.endswith('/pau/') else ''))
+# El enlace contextual de retorno a F1 (../../?educapp_context=f2) no pertenece
+# a la tabla de herramientas; su contrato se comprueba en test_contexto_navegacion.
+f2_links = {h for h in pf.hrefs if h.startswith('../../') and h not in ('../../', '../../?educapp_context=f2')}
 ok(expected == f2_links,
    f'F2: {len(expected)} enlaces directos a destinos realmente generados (sin rutas manuales ni enlaces sobrantes)')
 ok(all(exists_from('Docencia/F2/', h) for h in f2_links),
