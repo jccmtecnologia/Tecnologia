@@ -37,6 +37,7 @@ CAPACIDADES_DOCENCIA = {
     'calculadora': 'Calculadora',
     'evaluaciones': 'Evaluaciones',
     'pau': 'Simulacro PAU',
+    'pauProfesorado': 'PAU · Profesorado',
 }
 SKIN = ('palettes.css', 'settings.css', 'light.css', 'st-paper.css', 'st-doodle.css', 'st-sketch.css', 'st-rough.css')  # paletas y estilos (⚙)
 CSS_LAB = ''.join(rd(CORE, 'css', f) for f in ('base.css', 'glass.css', 'theory.css', 'print.css', 'plat.css', 'fuentes.css') + SKIN)
@@ -221,40 +222,48 @@ def pau_convs(subj, sdir):
               'fueraDelModelo': [{'lab': x['lab'], 'problemas': x['problemas']} for x in f['fueraDelModelo']]}
     return {'predeterminada': c['id'], 'convocatorias': [{'id': c['id'], 'esquema': c['esquema'], 'estado': c['estado'], 'congelacion': cg}]}
 
-def build_pau(subj, sdir, data, mode):
-    """Simulacro PAU completo (alumnado) y exámenes y hojas imprimibles (profesorado), con los bancos de los laboratorios."""
-    P = config_predeterminada(subj)     # configuración v1 de la convocatoria predeterminada (D-02: 2025-26)
-    up = '../../'
-    base = '../' if mode == 'pwa' else (PLATFORM['url'] + subj['id'] + '/' if PLATFORM.get('url') else None)
+def build_pau(subj, sdir, data, mode, vista='alumnado'):
+    """Genera la vista de simulacro para F1 o la vista de preparación de exámenes para F2."""
+    if vista not in ('alumnado', 'profesorado'): raise ValueError(f'Vista PAU desconocida: {vista}')
+    P = config_predeterminada(subj)
+    up = '../../../' if vista == 'profesorado' else '../../'
+    base = ('../../' if vista == 'profesorado' else '../') if mode == 'pwa' else (PLATFORM['url'] + subj['id'] + '/' if PLATFORM.get('url') else None)
     cfg = dict(P, subject=subj['id'], subjectName=subj['name'], region=subj['region'], labBase=base)
-    title = f'Simulacro PAU · {subj["name"]}'
-    page = head(f'{title} · {PLATFORM["name"]}', f'Simulacro completo de la PAU de {subj["name"]} con corrección por rúbrica, y exámenes y hojas de problemas imprimibles para el profesorado.', mode, up, 'Simulacro PAU')
-    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
+    title = ('Herramientas PAU · Profesorado' if vista == 'profesorado' else f'Simulacro PAU · {subj["name"]}')
+    desc = (f'Preparación de exámenes y hojas de problemas PAU para el profesorado de {subj["name"]}.' if vista == 'profesorado' else
+            f'Simulacro completo de la PAU de {subj["name"]}, con corrección por rúbrica.')
+    page = head(f'{title} · {PLATFORM["name"]}', desc, mode, up, title)
+    page += '<style>\n' + fonts_css(mode, up) + CSS_PAU.replace('@@PRINTHEAD@@', title) + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' and vista == 'alumnado' else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
-        page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
-    page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
-             'corrección por apartados y, para el profesorado, exámenes y hojas de problemas imprimibles con solucionario.</p>\n'
-             + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
-             '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{P["extra"].get("icon", "⚡")} {esc(P["extra"].get("tab", "Bloque D"))}</button>\n' if P.get('extra') else '') +
-             '<button data-tab="prof">🧑‍🏫 Profesorado</button>\n<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
-             '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
-             + (f'<section class="panel" id="extra"><h2>{esc(P["extra"]["name"])}</h2><div id="extraApp"></div></section>\n' if P.get('extra') else '') +
-             '<section class="panel" id="prof"><h2>Modo profesorado</h2><p>Genera exámenes tipo PAU y hojas de problemas listos para imprimir o guardar en PDF, con su solucionario.</p><div id="profApp"></div></section>\n'
-             '<section class="panel" id="crit"><h2>Estructura y criterios</h2><div id="critApp"></div></section>\n'
-             f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES)
+        page += (f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n' if vista == 'alumnado' else
+                 f'<a class="portal-link" href="../">← Profesorado · {esc(subj["name"])}</a>\n')
+    if vista == 'profesorado':
+        page += (f'<h1>Herramientas PAU · Profesorado</h1>\n<p>{esc(subj["name"])} · {esc(subj["course"])}. Prepara exámenes tipo PAU y hojas de problemas imprimibles con solucionario y rúbrica. '
+                 'Esta vista se ofrece desde el espacio F2; no forma parte de la navegación del alumnado.</p>\n' + theme(subj['id']) + '</header>\n'
+                 '<main id="contenido" tabindex="-1">\n<nav id="tabs">\n<button class="active" data-tab="prof">🧑‍🏫 Profesorado</button>\n</nav>\n'
+                 '<section class="panel active" id="prof"><h2>Preparación de exámenes</h2><div id="profApp"></div></section>\n')
+    else:
+        page += (f'<h1>Simulacro PAU</h1>\n<p>{esc(subj["name"])} · {esc(subj["region"])}. Un examen completo con la estructura del modelo de la UCLM, '
+                 'corrección por apartados y criterios oficiales.</p>\n' + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
+                 '<button class="active" data-tab="sim">📝 Simulacro</button>\n' + (f'<button data-tab="extra">{P["extra"].get("icon", "⚡")} {esc(P["extra"].get("tab", "Bloque D"))}</button>\n' if P.get('extra') else '') +
+                 '<button data-tab="crit">📏 Criterios</button>\n</nav>\n'
+                 '<section class="panel active" id="sim"><h2>Simulacro completo</h2><div id="simApp"></div></section>\n'
+                 + (f'<section class="panel" id="extra"><h2>{esc(P["extra"]["name"])}</h2><div id="extraApp"></div></section>\n' if P.get('extra') else '') +
+                 '<section class="panel" id="crit"><h2>Estructura y criterios</h2><div id="critApp"></div></section>\n')
+    page += (f'</main>\n<footer>{esc(PLATFORM["name"])}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES)
     pcfg = {'subject': subj['id'], 'lab': 'pau', 'mode': mode, 'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None}
     blocks = ['window.PLAT={cfg:' + js(pcfg) + '};\n' + core('plat.js') + core('nav.js'),
               'window.PAU_CFG=' + js(cfg).replace('</', '<\\/') + ';\nwindow.PAU_DATA=' + data.replace('</', '<\\/') + ';\nwindow.PAU_CONVS=' + js(pau_convs(subj, sdir)).replace('</', '<\\/') + ';\n' + core('pau_auto.js') + core('pau_conv.js') + core('pau_store.js') + core('pau.js'),
               core('settings.js') + core('backup.js') + core('sketchy.js') + core('chart.js'), core('fuentes.js'), core('pwa.js')]
-    if mode == 'pwa': blocks.append(core('contexto_f1.js'))
-    for b in blocks:
-        page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
+    if mode == 'pwa' and vista == 'alumnado': blocks.append(core('contexto_f1.js'))
+    for block in blocks:
+        page += '<script>\n' + block.rstrip('\n') + '\n</script>\n'
     return page + '</body></html>\n'
 
 PAU_CARD = ('<article class="pt-card pt-pau"><h3><span class="pt-ic">📝</span>Simulacro PAU completo</h3><div class="pt-chips"><span class="pt-chip ok">Nuevo</span>'
             '<span class="pt-chip">4 ejercicios · 90 minutos</span></div><p>El examen entero con la estructura del modelo de la UCLM: eliges opción, resuelves en papel '
             'con cuenta atrás y te corriges por apartados con los criterios oficiales. El profesorado puede imprimir exámenes y hojas de problemas con solucionario.</p>'
-            '<div class="pt-act"><a class="btn primary" href="pau/">Hacer un simulacro</a><a class="btn" href="pau/#prof">🧑‍🏫 Profesorado</a></div></article>')
+            '<div class="pt-act"><a class="btn primary" href="pau/">Hacer un simulacro</a></div></article>')
 
 # ------------------------------------------------------------------ índice del buscador y estadísticas para el portal
 def search_index(sdir):
@@ -814,8 +823,10 @@ def construir(sids, opts):
                 print(f'  {sid}/{m["id"]}: {len(page)//1024} KB · {st}')
             else:
                 cards.append(lab_card(subj, item, None, {}))
+        data_pau = None
         if subj.get('pau'):
-            data = pau_data(sdir)
+            data_pau = pau_data(sdir)
+            data = data_pau
             # convocatorias, configuración y congelación histórica: los errores paran el build (tools/validar_pau.py)
             errs, avisos = validate_pau(subj, json.loads(data), sdir=sdir)
             informe_pau(errs, avisos)
@@ -850,6 +861,11 @@ def construir(sids, opts):
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)
                 docencia_row['capacidades']['evaluaciones'] = f'../../{sid}/profesorado/evaluaciones/'
                 print(f'  {sid}/profesorado/evaluaciones: {len(ev)//1024} KB')
+        if prof and data_pau is not None:
+            pau_prof = build_pau(subj, sdir, data_pau, 'pwa', vista='profesorado')
+            wr(os.path.join(DIST, sid, 'profesorado', 'pau', 'index.html'), pau_prof)
+            docencia_row['capacidades']['pauProfesorado'] = f'../../{sid}/profesorado/pau/'
+            print(f'  {sid}/profesorado/pau: {len(pau_prof)//1024} KB')
         # La fila representa la asignatura aunque alguna o todas las herramientas F2 sigan pendientes.
         docencia_tools.append(docencia_row)
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
@@ -932,7 +948,7 @@ def construir(sids, opts):
                    if any(key in datos for datos in por_asignatura.values())]
     filas_docencia = []
     acciones = {'laboratorio': 'Ver laboratorios', 'mapa': 'Mapa curricular',
-                'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU'}
+                'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU', 'pauProfesorado': 'PAU · Profesorado'}
     for item in inventario:
         ident, codigo, nombre, sid = (item.get(k) for k in ('id', 'codigo', 'nombre', 'sid'))
         if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, nombre, sid)):
