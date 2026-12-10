@@ -139,8 +139,10 @@ try:
         pg.screenshot(path=f'{SH}/pau_bloqueD.png', full_page=True)
         pg.goto(U + 'tei2/pau/#crit'); pg.wait_for_timeout(300); ok('«Fuera del modelo»' in pg.locator('#critApp').inner_text() and 'estructuras, de corriente alterna, de electrónica combinacional o de electrónica secuencial' in pg.locator('#critApp').inner_text(), 'criterios: explican el ejercicio extra fuera del modelo')
         # ---------- 3. modo profesorado
-        pg.goto(U + 'tei2/pau/#prof'); pg.wait_for_timeout(500)
-        ok(pg.locator('#prof.active').count() == 1 and pg.locator('#profApp select[data-slot]').count() == 7, 'profesorado: #prof abre la pestaña con 7 huecos')
+        # La interfaz docente vive en F2; esperar al montaje real antes de usar sus controles.
+        pg.goto(U + 'tei2/profesorado/pau/')
+        pg.wait_for_selector('#profApp select[data-slot="0"]')
+        ok(pg.locator('#prof.active').count() == 1 and pg.locator('#profApp select[data-slot]').count() == 7, 'profesorado F2: vista independiente con 7 huecos')
         pg.select_option('#profApp select[data-slot="0"]', '2'); c1 = pg.locator('#tCode').inner_text()
         ok(pg.evaluate(f"__pau.decode('{c1}')[0]") == 2, 'profesorado: elegir un problema cambia el código del examen')
         pg.evaluate("window.print=()=>{}")
@@ -206,7 +208,7 @@ try:
         pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.classList.contains('skip')"), 'accesibilidad: el primer Tab lleva a «Saltar al contenido»')
         if os.path.exists(AXE):
             axe = open(AXE).read(); viol = {}
-            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/', 'tei2/digital-secuencial/', 'tei2/informaticos/', 'tei2/proyectos/', 'tei2/sostenible/']:
+            for u in ['', 'tei2/', 'tei2/pau/', 'tei2/profesorado/pau/', 'tei2/maquinas-termicas/', 'tei2/neumatica/', 'tei2/automaticos/', 'tei2/materiales/', 'tei2/alterna/', 'tei2/digital-combinacional/', 'tei2/estructuras/', 'tei2/digital-secuencial/', 'tei2/informaticos/', 'tei2/proyectos/', 'tei2/sostenible/']:
                 pg.goto(U + u); pg.wait_for_timeout(500)
                 tabs = pg.evaluate("[...document.querySelectorAll('nav#tabs button')].map(b=>b.dataset.tab)") or [None]
                 for t in tabs:
@@ -217,7 +219,7 @@ try:
             ok(not viol, f'accesibilidad (axe-core): sin fallos graves en portales, simulacro y laboratorios {list(viol.items())[:3]}')
             low = {}
             for sty in ['paper', 'doodle', 'sketch', 'rough']:
-                for u in ['tei2/', 'tei2/pau/#prof', 'tei2/materiales/#retos']:
+                for u in ['tei2/', 'tei2/profesorado/pau/', 'tei2/materiales/#retos']:
                     pg.goto(U + u); pg.evaluate(f"PLATSKIN.apply('{sty}','actual')"); pg.wait_for_timeout(500 if sty == 'rough' else 250)
                     pg.add_script_tag(content=axe)
                     n = pg.evaluate("axe.run(document,{runOnly:['color-contrast']}).then(r=>r.violations.flatMap(v=>v.nodes.map(n=>n.target.join(' '))))")
