@@ -79,7 +79,9 @@ for sid in (item['sid'] for item in INVENTARIO['asignaturas']):
     if os.path.isfile(config_path) and json.load(open(config_path, encoding='utf-8')).get('pau'):
         pau_configuradas.append(sid)
 ok(('Simulacro PAU' in headers) == bool(pau_configuradas),
-   'F2: columna PAU aparece solo cuando hay al menos un simulacro generado')
+   'F2: columna PAU de alumnado aparece solo cuando hay simulacro generado')
+ok(('PAU · Profesorado' in headers) == bool(pau_configuradas),
+   'F2: columna PAU · Profesorado aparece solo cuando se genera su vista docente')
 
 # Cada enlace se incluye solo si el build ha generado su destino.
 expected = set()
@@ -90,6 +92,7 @@ for _, (codigo, sid, nombre) in CATALOGOS.items():
         (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
         (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
         (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/'),
+        (f'{sid}/profesorado/pau/index.html', f'../../{sid}/profesorado/pau/'),
         (f'{sid}/pau/index.html', f'../../{sid}/pau/')
     ):
         if os.path.isfile(os.path.join(DIST, *sub.split('/'))):
@@ -117,8 +120,11 @@ for sid in platform['subjects']:
     cfg = json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8'))
     if cfg.get('pau'): pau_subjects.append(sid)
 pau_pages = [read(f'{sid}/pau/index.html') for sid in pau_subjects]
-ok(all(x and 'data-tab="prof"' in x and 'Modo profesorado' in x for x in pau_pages),
-   'se conserva el modo Profesorado en todas las asignaturas que configuran PAU')
+ok(all(x and 'data-tab="prof"' not in x and 'id="profApp"' not in x for x in pau_pages),
+   'F1: el simulacro PAU no muestra el modo ni la interfaz de Profesorado')
+pau_prof_pages = [read(f'{sid}/profesorado/pau/index.html') for sid in pau_subjects]
+ok(all(x and 'data-tab="prof"' in x and 'id="profApp"' in x and 'Preparación de exámenes' in x for x in pau_prof_pages),
+   'F2: la vista PAU de Profesorado se genera separada para todas las asignaturas con PAU')
 
 # 4. Integridad de los enlaces internos de los dos portales nuevos
 ok(all(exists_from('Docencia/', h) for h in pd.hrefs), 'Docencia: no hay enlaces internos rotos')
