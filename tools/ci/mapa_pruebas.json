@@ -743,5 +743,59 @@
   "prerequisites": [
     "build.py",
     "tools/gen_claves_pau.py"
-  ]
+  ],
+  "grupos_ci": {
+    "L1": [
+      "test_neumatica",
+      "test_automaticos",
+      "test_materiales",
+      "test_alterna"
+    ],
+    "L2": [
+      "test_digital",
+      "test_estructuras",
+      "test_secuencial"
+    ],
+    "L3": [
+      "test_ligeros",
+      "test_func"
+    ],
+    "PAU": [
+      "test_nucleo",
+      "test_validar_pau",
+      "test_convocatorias",
+      "test_pau_v1",
+      "test_makeexam",
+      "test_pau_multiconv",
+      "test_backup",
+      "test_pau_store",
+      "test_pau_v2",
+      "test_pau_v2_validator"
+    ],
+    "F2": [
+      "test_curriculo",
+      "test_catalogos",
+      "test_inventario_docencia",
+      "test_fuentes",
+      "test_fuentes_enlaces",
+      "test_guarda_f2",
+      "test_profesorado",
+      "test_portales_docencia",
+      "test_contexto_navegacion",
+      "test_motor_evaluacion",
+      "test_pesos",
+      "test_calculadora",
+      "test_plantilla",
+      "test_evaluaciones",
+      "test_modelo_evaluacion",
+      "test_copia"
+    ],
+    "TI1": [
+      "test_tei1_cc",
+      "test_tei1_mec",
+      "test_tei1_prog",
+      "test_aislamiento",
+      "test_build_seguro"
+    ]
+  }
 }

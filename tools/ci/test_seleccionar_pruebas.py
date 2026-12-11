@@ -443,5 +443,51 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
         self.assertEqual(rule["id"], "A20")
         self.assertTrue(unknown)
 
+
+class GruposFase3Tests(unittest.TestCase):
+    """CI-OPT-01 fase 3, paso 1: grupos_ci, cobertura, ejecutor por grupo (simulación) y duraciones."""
+
+    def setUp(self):
+        import ejecutar_grupo
+        self.E = ejecutar_grupo
+
+    def test_real_groups_cover_test_all_exactly(self):
+        ok, faltan, sobran, dup = self.E.cobertura()
+        self.assertTrue(ok, f"faltan={faltan}; sobran={sobran}; duplicadas={dup}")
+
+    def test_coverage_detects_missing_extra_and_duplicates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "test_all.sh"
+            script.write_text("for t in test_a test_b test_c; do\n  python3 tools/$t.py\ndone\n", encoding="utf-8")
+            d = {"grupos_ci": {"G1": ["test_a", "test_x"], "G2": ["test_a"]}}
+            ok, faltan, sobran, dup = self.E.cobertura(d, script)
+            self.assertFalse(ok)
+            self.assertEqual((faltan, sobran, dup), (["test_b", "test_c"], ["test_x"], ["test_a"]))
+
+    def test_executor_dry_run_fails_on_missing_mandatory_test(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "tools").mkdir()
+            (Path(tmp) / "tools" / "test_a.py").write_text("", encoding="utf-8")
+            d = {"grupos_ci": {"G": ["test_a", "test_falta"]}}
+            self.assertEqual(self.E.ejecutar("G", dry_run=True, root=tmp, d=d), 1)
+            self.assertEqual(self.E.ejecutar("NO", dry_run=True, root=tmp, d=d), 2)
+            d2 = {"grupos_ci": {"G": ["test_a"]}}
+            self.assertEqual(self.E.ejecutar("G", dry_run=True, root=tmp, d=d2), 0)
+
+    def test_node_tests_use_node(self):
+        self.assertEqual(self.E.comando("test_pau_v2"), ["node", "tools/test_pau_v2.mjs"])
+        self.assertEqual(self.E.comando("test_pesos"), ["python3", "tools/test_pesos.py"])
+
+    def test_durations_from_timestamped_log(self):
+        log = "\n".join(["10.0 + echo === test_a", "10.0 + python3 tools/test_a.py", "ok",
+                          "25.5 + python3 tools/test_b.py", "40.0 + node tools/test_pau_v2.mjs",
+                          "41.0 RESUMEN: PASS=3 FAIL=0 OMITIDAS=0"])
+        d = {"grupos_ci": {"G": ["test_a", "test_b"], "H": ["test_pau_v2", "test_sin"]}}
+        r = self.E.duraciones(log, d)
+        self.assertEqual(r["por_prueba"], {"test_a": 15.5, "test_b": 14.5, "test_pau_v2": 1.0})
+        self.assertEqual(r["por_grupo"]["G"], {"segundos": 30.0, "sin_medir": []})
+        self.assertEqual(r["por_grupo"]["H"], {"segundos": 1.0, "sin_medir": ["test_sin"]})
+        self.assertEqual(self.E.duraciones("", d)["total_medido"], 0)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
