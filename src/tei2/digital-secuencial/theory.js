@@ -28,6 +28,12 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre la parte <b>secuencial</b> del saber básico de electrónica digital del bloque D (Sistemas eléctricos y electrónicos) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>4.5</b>: experimentar y diseñar circuitos combinacionales y <b>secuenciales</b> físicos y simulados aplicando fundamentos de la electrónica digital, comprendiendo su funcionamiento en el diseño de soluciones tecnológicas.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 6 · Electrónica digital (D.2 y D.3):</b> peso orientativo de <b>14 sobre 100</b>.</li>
+<li><b>Solo teoría (D.3):</b> la diferencia entre circuitos combinacionales y secuenciales. No hay ejercicios prácticos de secuencial: los problemas del bloque 6 son de combinacional.</li>
+<li><b>En el simulacro:</b> este bloque no entra en el sorteo de la convocatoria 2026-27; se practica en este laboratorio.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM, curso 2025-26)
 <ul>
 <li><b>Peso:</b> la electrónica digital combinacional y la secuencial forman juntas el bloque 6 de la tabla de pesos, con <b>14 sobre 100</b>.</li>

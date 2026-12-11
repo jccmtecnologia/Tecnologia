@@ -21,6 +21,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el <b>módulo C.2 · Máquinas térmicas</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b>. Cada apartado trae explicación, fórmulas, un aviso de <b>errores típicos en la PAU</b> y enlaces al laboratorio y al test correspondientes. Usa la notación de los saberes básicos: focos caliente y frío, <b>Tc, Qc, Tf, Qf, W</b>.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 3 · Máquinas térmicas (C.2):</b> peso orientativo de <b>20 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> ciclo de Carnot (Tc, Tf, Qc, Qf, trabajo y rendimiento); cilindrada, diámetro, carrera y relación de compresión; potencia, par, velocidad angular, energía útil, consumo y rendimiento; frigoríficos y bombas de calor.</li><li><b>Solo teoría:</b> los procesos (isócoro, isobárico, isotermo y adiabático) y su diagrama p–V, los principios de la termodinámica, el ciclo de cuatro tiempos y los ciclos frigoríficos.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según los documentos de la UCLM de los cursos 2023-24 y 2025-26)
 <ul>
 <li>El módulo C.2 tiene el <b>mayor peso orientativo</b> de la tabla de bloques (20), así que es de los que más probabilidad tienen de salir.</li>

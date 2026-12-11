@@ -21,6 +21,9 @@ C. Build real con los datos de PR-09 (D-02, D-03, D-04 y D-05 del 10-12-2026):
 P. Herramientas PAU del profesorado con 2026-27 (PR-10): ?conv=, bloque por ejercicio a mano o por sorteo, combinaciones
    no válidas sin código ni impresión, problemas repetidos, versiones con los mismos bloques, impresión y solucionario
    con la convocatoria y su aviso, y el código abre el mismo examen en el simulacro del alumnado
+L. Textos de los laboratorios (PR-11): recuadro «PAU 2026-27» con su bloque y su peso en la teoría de los 11
+   laboratorios de TI II, los dos cursos en los pies de impresión, sin tocar los bancos (banco.js); en «Criterios» de
+   2026-27, enlace al documento oficial
 V. Validador: «inicial» inexistente o v2 sin escenario autorizado → error
 Uso: python3 tools/test_pau_multiconv.py   (necesita node, sympy y Playwright con Chrome; construye dist/ y la copia)
 """
@@ -97,9 +100,30 @@ try:
     x = copy.deepcopy(SUBJ); x['pau']['predeterminada'] = '2026-27'; e, _ = V.validate_pau(x, DATA)
     ok(any('D-02' in m for m in e), 'V: 2026-27 no puede ser la predeterminada (ancla de datos: oficial y congelada)')
 
+    # ---------------------------------------------------------------- L. textos de los laboratorios (PR-11)
+    BL = {'materiales': ('1', 14), 'estructuras': ('2', 12), 'maquinas-termicas': ('3', 20), 'neumatica': ('4', 14), 'alterna': ('5', 12),
+          'digital-combinacional': ('6', 14), 'digital-secuencial': ('6', 14), 'automaticos': ('7', 9),
+          'informaticos': ('8', 5), 'proyectos': ('8', 5), 'sostenible': ('8', 5)}
+    malos = []
+    for lab, (bq, w) in BL.items():
+        th = open(os.path.join(D, 'src', 'tei2', lab, 'theory.js'), encoding='utf-8').read()
+        m = re.search(r'<div class="evaubox evau2627">(.*?)</div>', th, re.S)
+        if not (m and th.count('evau2627') == 1 and f'<b>Bloque {bq} · ' in m.group(1) and f'<b>{w} sobre 100</b>' in m.group(1)
+                and th.index('evau2627') < th.index('Cómo se evalúa en la PAU de Castilla-La Mancha')
+                and (('no entra en el sorteo' in m.group(1)) == (bq == '8' or lab == 'digital-secuencial'))):
+            malos.append(lab)
+    ok(malos == [], f'L: los 11 laboratorios de TI II tienen un recuadro «PAU 2026-27» con su bloque y peso, antes del de 2025-26 {malos}')
+    pies = [l for l in ('estructuras', 'materiales', 'alterna', 'neumatica', 'automaticos', 'digital-secuencial', 'maquinas-termicas', 'digital-combinacional')
+            if '(cursos 2025-26 y 2026-27): compruébalos con la convocatoria vigente.' not in open(os.path.join(D, 'src', 'tei2', l, 'print.js'), encoding='utf-8').read()]
+    ok(pies == [], f'L: los pies de impresión citan los dos cursos {pies}')
+    r = subprocess.run(['git', 'diff', '--name-only', 'origin/main', '--', 'src/tei2/*/banco.js', 'src/tei2/pau/', 'tools/fixtures/'], cwd=D, capture_output=True, text=True)
+    ok(r.returncode == 0 and r.stdout.strip() == '', f'L: ningún banco de problemas, congelación ni fixture cambia respecto a main {r.stdout.split()[:4]}')
+
     # ---------------------------------------------------------------- A. una sola convocatoria
     rc, out = build(D)
     ok(rc == 0, 'C: build real' + ('' if rc == 0 else ' · ' + out[-400:]))
+    pg_alt = open(os.path.join(D, 'dist', 'tei2', 'alterna', 'index.html'), encoding='utf-8').read()
+    ok('evau2627' in pg_alt and 'PAU 2026-27' in pg_alt, 'L: el recuadro «PAU 2026-27» llega a la página publicada del laboratorio (alterna)')
     # A: copia con solo 2025-26
     ta = copia()
     aj = os.path.join(ta, 'src', 'tei2', 'asignatura.json')
@@ -274,6 +298,8 @@ try:
         ok([x[0] for x in bl] == ['1', '2', '3', '4', '5', '6', '7'] and [x[1] for x in bl] == [14, 12, 20, 14, 12, 14, 9]
            and [x[2] for x in bl] == [9, 15, 15, 15, 18, 18, 9] and [x[3] for x in bl] == [9, 3, 4, 4, 3, 4, 0],
            f'C2: 7 bloques (sin el 8) con los pesos de la Tabla 4.2, sus pools y sus competenciales {bl}')
+        href = p3.evaluate("(()=>{const a=document.querySelector('#critApp .pau-fuente a');return a?a.href:null})()")
+        ok(href == cv['convocatorias'][1]['config']['fuente']['url'], f'C2 (PR-11): «Criterios» de 2026-27 enlaza el documento oficial de la UCLM {href}')
         ok('Materiales y fabricación' in crit and 'documento 2026-27' in crit and 'UCLM' in crit and 'no entra en el sorteo' in crit,
            'C2: «Criterios» muestra los bloques, las referencias al documento 2026-27 y su fuente, que explica que el bloque 8 no entra en el sorteo')
         p3.click('nav#tabs [data-tab="sim"]')
@@ -385,5 +411,5 @@ finally:
     if ta: shutil.rmtree(ta, ignore_errors=True)
 
 if fails:
-    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09) y profesorado (PR-10)'); sys.exit(1)
-print('\nOK · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09) y profesorado (PR-10)')
+    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10) y textos (PR-11)'); sys.exit(1)
+print('\nOK · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10) y textos (PR-11)')

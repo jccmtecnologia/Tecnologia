@@ -26,7 +26,7 @@ const cover=function(mode){
  return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería II · C.2 Sistemas mecánicos</div><h1>Máquinas térmicas</h1><p class="pr-sub">Termodinámica, ciclos, motores y refrigeración, adaptado a la PAU de Castilla-La Mancha.</p><span class="pr-mode">${ext?'Versión extendida · apuntes completos':'Versión resumida · hoja de repaso'}</span></div>
  <div>${FIG.focos()}
  <div class="pr-strip"><div><b>Motor térmico</b>W = Qc − Qf<br>η = W/Qc<br>ηC = 1 − Tf/Tc</div><div><b>Máquina frigorífica</b>Qc = Qf + W<br>COPF = Qf/W<br>COPF,C = Tf/(Tc − Tf)</div><div><b>Bomba de calor</b>Qc = Qf + W<br>COPBC = Qc/W<br>COPBC,C = Tc/(Tc − Tf)</div></div></div>
- <div class="pr-foot">${ext?'Tres preguntas antes de usar una fórmula: ¿qué sistema analizo? ¿qué energía entra y cuál sale? ¿es una relación general o solo vale para una máquina reversible?<br>':''}Material didáctico original del Laboratorio de Máquinas Térmicas. Los criterios de la PAU proceden de la información de la materia de la UCLM (curso 2025-26): compruébalos con la convocatoria vigente.</div></div>`;
+ <div class="pr-foot">${ext?'Tres preguntas antes de usar una fórmula: ¿qué sistema analizo? ¿qué energía entra y cuál sale? ¿es una relación general o solo vale para una máquina reversible?<br>':''}Material didáctico original del Laboratorio de Máquinas Térmicas. Los criterios de la PAU proceden de la información de la materia de la UCLM (cursos 2025-26 y 2026-27): compruébalos con la convocatoria vigente.</div></div>`;
 };
 return {RES,cover,
  figCaps:{transf:'Las cuatro transformaciones en p–V.',focos:'Motor térmico, máquina frigorífica y bomba de calor.',carnot:'Ciclo de Carnot en p–V.',cuatro:'Diagrama p–V ideal de Otto y Diésel.'},

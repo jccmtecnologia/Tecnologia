@@ -21,6 +21,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Sistemas automáticos»</b> del bloque F de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha: sistemas en lazo abierto y cerrado, función de transferencia, simplificación de diagramas de bloques y estabilidad. Se relaciona con el criterio de evaluación <b>5.1</b>: comprender y simular procesos basados en sistemas automáticos de lazo abierto y cerrado, aplicando técnicas de simplificación y analizando su estabilidad.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 7 · Sistemas automáticos (F.1):</b> peso orientativo de <b>9 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> simplificar diagramas de bloques (serie, paralelo y realimentación, hasta cinco bloques); estabilidad por las raíces de la ecuación característica (hasta tres polos); estabilidad de una ecuación de segundo orden con un parámetro; función de transferencia de sistemas realimentados sencillos.</li><li><b>Solo teoría:</b> la función de transferencia, el concepto de estabilidad y los sistemas en lazo abierto y cerrado. Los reguladores no se mencionan.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo y el modelo de examen de la UCLM, curso 2025-26)
 <ul>
 <li><b>Estructura:</b> 4 ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 eliges la <b>opción a o la b</b>; el 4 es competencial, sin opciones. En el modelo, los sistemas automáticos son el <b>Ejercicio 2</b>. Peso orientativo del bloque: 9 sobre 100.</li>

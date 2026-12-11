@@ -28,6 +28,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Electrónica digital combinacional. Diseño y simplificación: mapas de Karnaugh. Experimentación en simuladores»</b> del bloque D (Sistemas eléctricos y electrónicos) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>4.5</b>: experimentar y diseñar circuitos combinacionales y secuenciales físicos y simulados aplicando fundamentos de la electrónica digital, comprendiendo su funcionamiento en el diseño de soluciones tecnológicas.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 6 · Electrónica digital (D.2 y D.3):</b> peso orientativo de <b>14 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos (D.2):</b> cambios de base (binario, decimal, octal y hexadecimal); simplificación por Karnaugh de hasta cuatro variables; diseño a partir de minitérminos o de la tabla de verdad, en DIN o ASA, también solo con NAND o NOR o con puertas de dos entradas; obtener la función de un enunciado de hasta cuatro entradas, con indiferencias.</li><li><b>Cambio respecto a 2025-26:</b> la electrónica digital ya forma parte del modelo de examen.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM, curso 2025-26)
 <ul>
 <li><b>Peso:</b> la electrónica digital combinacional y la secuencial forman el bloque 6 de la tabla de pesos, con <b>14 sobre 100</b>, lo mismo que materiales y que neumática.</li>

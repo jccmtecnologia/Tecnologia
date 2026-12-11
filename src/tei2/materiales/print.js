@@ -23,7 +23,7 @@ const cover=function(mode){
  return `<div class="pr-cover"><div><div class="pr-kicker">Tecnología e Ingeniería II · B · Materiales y ensayos</div><h1>Materiales y ensayos</h1><p class="pr-sub">Estructura cristalina, propiedades, ensayos de tracción, dureza y resiliencia, y tratamientos, adaptado a la PAU de Castilla-La Mancha.</p><span class="pr-mode">${ext?'Versión extendida · apuntes completos':'Versión resumida · hoja de repaso'}</span></div>
  <div>${FIG.curva()}
  <div class="pr-strip"><div><b>Tracción</b>σ = F/S₀<br>ε = ΔL/L₀<br>σ = E·ε</div><div><b>Dureza</b>HB = 2P/[πD(D − √(D² − d²))]<br>HV = 1,8544·P/d²<br>HRC = 100 − e/0,002</div><div><b>Charpy</b>E = mgL(cos β − cos α)<br>ρ = E/S<br>V: 80 mm² · U: 50 mm²</div></div></div>
- <div class="pr-foot">${ext?'Antes de entregar: ¿cada resultado lleva su unidad? ¿has pasado los GPa a MPa y los N a kp cuando toca? ¿has comparado con el dato del enunciado?<br>':''}Material didáctico original del Laboratorio de Materiales y Ensayos. Los criterios de la PAU proceden del documento informativo y del modelo de examen de la UCLM (curso 2025-26): compruébalos con la convocatoria vigente.</div></div>`;
+ <div class="pr-foot">${ext?'Antes de entregar: ¿cada resultado lleva su unidad? ¿has pasado los GPa a MPa y los N a kp cuando toca? ¿has comparado con el dato del enunciado?<br>':''}Material didáctico original del Laboratorio de Materiales y Ensayos. Los criterios de la PAU proceden del documento informativo y del modelo de examen de la UCLM (cursos 2025-26 y 2026-27): compruébalos con la convocatoria vigente.</div></div>`;
 };
 return {RES,cover,
  figCaps:{celdas:'Celdas BCC y FCC.',curva:'Diagrama σ–ε de un acero.',probeta:'Probeta de tracción.',brinell:'Ensayo Brinell.',charpy:'Péndulo de Charpy.'},

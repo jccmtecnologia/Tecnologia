@@ -99,6 +99,6 @@ evau:[
   s:`a) Fef = p·A·${fmt(k,2)} ⇒ A = ${Fr}/(${fmt(p*1e5,0)}·${fmt(k,2)}) = ${fmt(Amin*1e4,3)} cm² ⇒ D = ${fmt(Dmin,1)} mm<br>b) Se elige D = ${Dn} mm ⇒ Fef = ${fmt(p*1e5,0)}·${fmt(AR(Dn),7)}·${fmt(k,2)} = ${fmt(Fn,1)} N<br>c) V = A·L·(p + 1) = ${fmt(PI*(Dn/10)**2/4,3)}·${L}·${p+1} = ${fmt(Q/n*1000,1)} cm³ ; Q = ${fmt(Q,3)} L/min`}}]
 };
 return {LABS,NAME,GENERAL_PLAN,CH,first:'principios',
- evauIntro:'<p>En la PAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento; la <b>opción b</b> es de cálculo. Aquí tienes las dos, con la puntuación de cada apartado (2,5 puntos cada una): primero un esquema aleatorio de la simulación de circuitos y después los ejercicios de cálculo con datos aleatorios.</p>',
+ evauIntro:'<p>En la PAU de Castilla-La Mancha la neumática aparece en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 3; en 2026-27 es el bloque 4 y sale cuando lo toca el sorteo de bloques). La <b>opción a</b> pide nombrar los elementos de un esquema y explicar su funcionamiento; la <b>opción b</b> es de cálculo. Aquí tienes las dos, con la puntuación de cada apartado (2,5 puntos cada una): primero un esquema aleatorio de la simulación de circuitos y después los ejercicios de cálculo con datos aleatorios.</p>',
  evauHint:'Resuelve cada ejercicio como en el examen. ',tolNote:'Se admite un 1 % de error. '};
 };
