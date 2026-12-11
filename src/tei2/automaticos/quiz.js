@@ -64,6 +64,6 @@ calculos:[
   f:[{l:'K máximo',u:'',a:a*b}],s:`a₂·a₁ &gt; a₃·a₀ ⇒ ${a}·${b} &gt; K ⇒ 0 &lt; K &lt; ${a*b}`}}]
 };
 return {LABS,NAME,GENERAL_PLAN,CH,first:'lazos',
- evauIntro:'<p>En la PAU de Castilla-La Mancha los sistemas automáticos aparecen en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 2). La <b>opción a</b> pide el <b>rango de K</b> para que el sistema sea estable; la <b>opción b</b>, la <b>función de transferencia S/E</b> de un diagrama. Aquí tienes las dos, con datos y diagramas aleatorios y la puntuación de cada apartado (2,5 puntos cada una).</p>',
+ evauIntro:'<p>En la PAU de Castilla-La Mancha los sistemas automáticos aparecen en un ejercicio con <b>opción a o b</b> (en el modelo de 2025-26, el Ejercicio 2; en 2026-27 es el bloque 7 y sale cuando lo toca el sorteo de bloques). La <b>opción a</b> pide el <b>rango de K</b> para que el sistema sea estable; la <b>opción b</b>, la <b>función de transferencia S/E</b> de un diagrama. Aquí tienes las dos, con datos y diagramas aleatorios y la puntuación de cada apartado (2,5 puntos cada una).</p>',
  evauHint:'Resuelve cada ejercicio como en el examen. ',tolNote:'Se admite un 1 % de error. '};
 };

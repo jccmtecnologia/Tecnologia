@@ -22,6 +22,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Circuitos de corriente alterna. Triángulo de potencias. Cálculo, montaje o simulación»</b> del bloque D (Sistemas eléctricos y electrónicos) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>4.4</b>: interpretar y resolver circuitos de corriente alterna, mediante montajes o simulaciones, identificando sus elementos y comprendiendo su funcionamiento.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 5 · Corriente alterna (D.1):</b> peso orientativo de <b>12 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> magnitudes de una onda senoidal; impedancias R, L y C en serie y en paralelo; circuitos de una malla con un generador; triángulos de impedancias, tensiones e intensidades; potencias y factor de potencia.</li><li><b>Cambio respecto a 2025-26:</b> la alterna ya forma parte del modelo de examen. La trifásica no se menciona.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM, curso 2025-26)
 <ul>
 <li><b>Peso:</b> los circuitos de corriente alterna forman el bloque 5 de la tabla de pesos, con <b>12 sobre 100</b>: más que sistemas automáticos (9). La electrónica digital tiene otros 14.</li>

@@ -18,6 +18,12 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el bloque G (<b>Tecnología sostenible</b>) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha: el impacto social y ambiental de la tecnología, los informes de evaluación y la valoración crítica de la contribución de los proyectos a los Objetivos de Desarrollo Sostenible. Se relaciona con los criterios de evaluación <b>2.2</b> (valorar el impacto ambiental de materiales y procesos con informes sencillos) y <b>6.1</b> (analizar la responsabilidad social y la contribución a la sostenibilidad de la tecnología, incluida la eficiencia energética de materiales y procesos).</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 8 · Proyectos, sistemas informáticos emergentes y tecnología sostenible (A.1, E.1 y G.1):</b> peso orientativo de <b>5 sobre 100</b>.</li>
+<li><b>Solo teoría:</b> qué es el impacto social y ambiental, y la evaluación de impacto ambiental (EIA) y la evaluación ambiental estratégica (EAE).</li>
+<li><b>En el simulacro:</b> este bloque no entra en el sorteo de la convocatoria 2026-27; se practica en este laboratorio.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM)
 <ul>
 <li><b>Peso:</b> los bloques A, E y G van juntos en el último bloque de la tabla de pesos, con <b>5 sobre 100</b> entre los tres.</li>

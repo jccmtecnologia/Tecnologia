@@ -21,6 +21,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Materiales y fabricación»</b> del bloque B de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha, en lo que se refiere a la estructura interna de los materiales, sus propiedades, los ensayos y los tratamientos. Se relaciona con el criterio de evaluación <b>2.1</b>: analizar la idoneidad de los materiales técnicos en la fabricación de productos sostenibles y de calidad, estudiando su estructura interna, sus propiedades, los tratamientos de modificación y mejora de sus propiedades y sus aplicaciones.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 1 · Materiales y fabricación (B.1):</b> peso orientativo de <b>14 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> interpretar la curva de tracción y calcular tensión, deformación, alargamiento de rotura y estricción; dureza Brinell, Rockwell (HRB y HRC) y Vickers; resiliencia Charpy.</li><li><b>Solo teoría:</b> la estructura cristalina (BCC y FCC) y los tratamientos térmicos, termoquímicos y superficiales.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo y el modelo de examen de la UCLM, curso 2025-26)
 <ul>
 <li><b>Peso:</b> materiales y fabricación tiene un peso orientativo de <b>14 sobre 100</b>, como neumática e hidráulica y como la electrónica digital; solo la termodinámica (20) pesa más.</li>

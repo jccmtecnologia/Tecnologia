@@ -86,6 +86,6 @@ calculos:[
   s:`${N}/9,81 = ${fmt(N/9.81,2)} kp · ${HBkp}·9,81 = ${fmt(HBkp*9.81,1)} MPa (N/mm²)`}}]
 };
 return {LABS,NAME,GENERAL_PLAN,CH,first:'estructura',
- evauIntro:'<p>En la PAU de Castilla-La Mancha los materiales aparecen en el <b>Ejercicio 4, competencial y obligatorio</b> (en el modelo de 2025-26, el cable de un puente colgante: tensión máxima, deformación permanente y alargamiento unitario). Aquí tienes cuatro variantes con contexto real (tracción, Hooke, Brinell y Charpy) y datos aleatorios. Cada resultado numérico lleva su <b>selector de unidad</b>: se corrige el valor convertido y se cuentan los errores de unidades con el criterio de la UCLM.</p>',
+ evauIntro:'<p>En la PAU de Castilla-La Mancha los materiales aparecen en el <b>Ejercicio 4, competencial y obligatorio</b> (en el modelo de 2025-26, el cable de un puente colgante: tensión máxima, deformación permanente y alargamiento unitario; en 2026-27 son el bloque 1, que también puede salir como ejercicio con opciones). Aquí tienes cuatro variantes con contexto real (tracción, Hooke, Brinell y Charpy) y datos aleatorios. Cada resultado numérico lleva su <b>selector de unidad</b>: se corrige el valor convertido y se cuentan los errores de unidades con el criterio de la UCLM.</p>',
  evauTag:'4 variantes',evauHint:'Resuelve el ejercicio como en el examen, con fórmulas y unidades. ',tolNote:'Se admite un 1 % de error. '};
 };

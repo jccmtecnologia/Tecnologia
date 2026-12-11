@@ -22,6 +22,12 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el bloque A (<b>Proyectos de investigación y desarrollo</b>) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha: gestión y desarrollo de proyectos, técnicas y estrategias de trabajo en equipo, metodologías ágiles y difusión de la documentación técnica (elaboración, referencias y presentación). Se relaciona con los criterios de evaluación <b>1.1</b> (investigar y diseñar proyectos, seleccionando y referenciando la información), <b>1.2</b> (participar en la gestión de proyectos de mejora continua con un proceso iterativo) y <b>1.3</b> (colaborar en equipo desde el rol asignado, cuidando el bienestar del grupo).</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 8 · Proyectos, sistemas informáticos emergentes y tecnología sostenible (A.1, E.1 y G.1):</b> peso orientativo de <b>5 sobre 100</b>.</li>
+<li><b>Solo teoría:</b> estrategias y técnicas de trabajo en equipo (tormenta de ideas, Ishikawa, Kanban, OKR, mapa de empatía, retrospectiva) y conceptos de los métodos ágiles.</li>
+<li><b>En el simulacro:</b> este bloque no entra en el sorteo de la convocatoria 2026-27; se practica en este laboratorio.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM)
 <ul>
 <li><b>Peso:</b> los bloques A, E y G van juntos en el último bloque de la tabla de pesos, con <b>5 sobre 100</b> entre los tres.</li>

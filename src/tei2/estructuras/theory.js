@@ -25,6 +25,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Estructuras sencillas. Tipos de cargas, estabilidad y cálculos básicos. Montaje o simulación de ejemplos sencillos»</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>4.1</b>: calcular y montar estructuras sencillas, estudiando los tipos de cargas a los que se puedan ver sometidas y su estabilidad.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 2 · Estructuras (C.1):</b> peso orientativo de <b>12 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> diagrama de sólido libre, reacciones en los apoyos y tensiones en estructuras planas isostáticas (sistemas de barras y celosías) con cargas puntuales y peso propio; diagramas de cortantes y flectores de vigas apoyadas y en voladizo con una o dos cargas puntuales o con carga repartida.</li><li><b>Cambio respecto a 2025-26:</b> las estructuras ya forman parte del modelo de examen, incluidas las celosías. El vuelco no se menciona.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM, curso 2025-26)
 <ul>
 <li><b>Peso:</b> C.1 Estructuras es el bloque 2 de la tabla de pesos, con <b>12 sobre 100</b>, lo mismo que la corriente alterna.</li>

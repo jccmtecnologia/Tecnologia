@@ -20,6 +20,14 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Neumática e hidráulica: componentes y principios físicos. Descripción y análisis»</b> y los <b>esquemas característicos de aplicación</b> del bloque C (Sistemas mecánicos) de <b>Tecnología e Ingeniería II</b>. Corresponde al <b>criterio 4.3</b> del currículo de Castilla-La Mancha: interpretar y solucionar circuitos neumáticos e hidráulicos mediante montajes o simulaciones, documentar el funcionamiento de cada elemento y del sistema, y calcular sus parámetros.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 4 · Neumática e hidráulica (C.3 y C.4):</b> peso orientativo de <b>14 sobre 100</b>.</li>
+<li><b>Estructura del examen:</b> 4 ejercicios de 2,5 puntos. Dos tienen opción a o b, con las dos opciones del mismo bloque; los otros dos no tienen opciones y al menos uno es competencial. Los bloques cambian de un examen a otro y los de más peso salen más a menudo.</li>
+<li><b>Ejercicios prácticos:</b> caudal de aire; fuerza y consumo de cilindros; análisis o diseño de circuitos neumáticos con mando mecánico o neumático y válvulas Y y O, con una secuencia de dos cilindros como máximo y finales de carrera.</li><li><b>Solo teoría:</b> el tratamiento del aire, las válvulas y sus símbolos, los actuadores y, en hidráulica, sus ventajas e inconvenientes frente a la neumática. No hay cálculos de hidráulica.</li>
+<li><b>Unidades:</b> el error de unidad incluye el prefijo (de pico a tera). La penalización global es la misma que en 2025-26.</li>
+<li><b>Para practicar:</b> en el simulacro PAU elige la convocatoria «2026-27 · provisional». Sus bloques se sortean por su peso; no es un examen modelo oficial.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el modelo de examen y la información de la materia de la UCLM, curso 2025-26)
 <ul>
 <li><b>Estructura:</b> 4 ejercicios de 2,5 puntos. En los ejercicios 1, 2 y 3 eliges la <b>opción a o la b</b>; el 4 es competencial. En el modelo, la neumática es el <b>Ejercicio 3</b>.</li>

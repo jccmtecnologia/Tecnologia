@@ -24,10 +24,16 @@ const SEC=[
 /* ---------- 0 ---------- */
 {id:'inicio',g:0,t:'Ficha de la materia y ruta de estudio',html:()=>`
 <p>Este recorrido cubre el saber básico <b>«Inteligencia artificial, big data, bases de datos distribuidas y ciberseguridad»</b> del bloque E (Sistemas informáticos emergentes) de <b>Tecnología e Ingeniería II</b> en Castilla-La Mancha. Se relaciona con el criterio de evaluación <b>5.2</b>: conocer y evaluar sistemas informáticos emergentes y sus implicaciones en la seguridad de los datos, analizando modelos existentes.</p>
+<div class="evaubox evau2627"><b>📌 PAU 2026-27</b> (documento informativo de la UCLM para el curso 2026-27; más abajo, cómo era en 2025-26)
+<ul>
+<li><b>Bloque 8 · Proyectos, sistemas informáticos emergentes y tecnología sostenible (A.1, E.1 y G.1):</b> peso orientativo de <b>5 sobre 100</b>.</li>
+<li><b>Solo teoría:</b> amenazas y herramientas de ciberseguridad; aprendizaje automático, aprendizaje profundo y procesamiento del lenguaje natural; big data e internet de las cosas; bases de datos centralizadas y distribuidas.</li>
+<li><b>En el simulacro:</b> este bloque no entra en el sorteo de la convocatoria 2026-27; se practica en este laboratorio.</li>
+</ul></div>
 <div class="evaubox"><b>📌 Cómo se evalúa en la PAU de Castilla-La Mancha</b> (según el documento informativo de la UCLM)
 <ul>
 <li><b>Peso:</b> los bloques A, E y G van juntos en el último bloque de la tabla de pesos, con <b>5 sobre 100</b> entre los tres. Es poco, pero son preguntas de teoría que se responden en pocas líneas.</li>
-<li><b>Solo teoría:</b> el documento no da orientaciones para ejercicios prácticos de este bloque. El modelo de 2025-26 no trae ninguna cuestión, pero puede aparecer una pregunta corta dentro de un ejercicio.</li>
+<li><b>Solo teoría:</b> el documento no da orientaciones para ejercicios prácticos de este bloque. El modelo de 2025-26 no trae ninguna cuestión, pero puede aparecer una pregunta corta dentro de un ejercicio. En 2026-27 sigue siendo solo teoría.</li>
 <li><b>Ciberseguridad:</b> definición, amenazas habituales (denegación de servicio, phishing, malware, ingeniería social y ransomware) y herramientas de protección (antivirus, cortafuegos, servidor proxy, cifrado de extremo a extremo y escáner de vulnerabilidades).</li>
 <li><b>Inteligencia artificial:</b> aprendizaje automático (definición y tipos: supervisado, no supervisado, semisupervisado y por refuerzo), aprendizaje profundo (definición y tipos de datos de entrenamiento) y procesamiento del lenguaje natural (definición y ejemplo de chatbot).</li>
 <li><b>Big data:</b> concepto y las cinco V (volumen, velocidad, variedad, valor y veracidad), e Internet de las cosas.</li>
