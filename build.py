@@ -536,7 +536,7 @@ def build_calculadora(subj, sdir):
     correspondencias). Del catálogo, validado antes, toma sin transformar el id, código, padre y texto de competencias y
     criterios. Como F2.3, reutiliza solo el sistema visual común (skin.js, settings.js, sketchy.js): únicamente se persisten plat.style y
     plat.palette; el resto del estado vive en memoria y no hay red.
-    PR-M3: con los mismos datos genera la plantilla .xlsx (tools/plantilla_xlsx.py), que la página enlaza en descargas/.
+    PR-M3: con los mismos datos genera la plantilla .xlsx (desde M6-A1, src/f2/motor/libro_xlsx.js vía node), que la página enlaza en descargas/.
     Devuelve (html, nombre_xlsx, bytes_xlsx) o None."""
     datos = datos_motor(subj, sdir, 'Calculadora F2')
     if datos is None: return None

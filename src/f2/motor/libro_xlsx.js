@@ -1,5 +1,5 @@
 /* ===== F2_LIBRO: libro .xlsx de evaluación por criterios (M6-A) =====
-   Port a JavaScript de tools/plantilla_xlsx.py (PR-M3): un único generador para la plantilla publicada por el build (node) y,
+   Port a JavaScript del generador Python de PR-M3 (retirado en M6-A2): un único generador para la plantilla publicada por el build (node) y,
    en fases posteriores, para el libro de cada escenario de «Mis evaluaciones» (navegador). Diseño: proyecto, «M6-A · Libro
    Excel de evaluación del alumnado»; especificación: docs/EDUCAPP-ROADMAP.md (Propuesta funcional M6).
 
@@ -9,12 +9,19 @@
    F2_LIBRO.partes(datos, opciones) → [[nombre, texto XML]]   contenido del paquete, en orden
    F2_LIBRO.generar(datos, opciones) → Uint8Array             paquete .xlsx (ZIP)
      datos     el bloque que build_calculadora() embebe en la página: {catalogo, competencias, criterios, meta}.
-     opciones  valores de las celdas de entrada (mismas claves que plantilla_xlsx.generar(datos, prueba)):
-               pesos {id: n}, modo, paso, grupo [[etiqueta, {id: valor}]], alumno, objetivo, desde, hasta, manual {id: valor};
-               y comprimir(bytes) → bytes DEFLATE sin cabecera (opcional): sin él, las partes se guardan sin comprimir. */
+     opciones  valores de las celdas de entrada: pesos {id: n} (también «peso exportado»), modo, paso, precision (0.01, 0.1,
+               0.5 o 1; por defecto 0.01), grupo [[etiqueta, {id: valor}]], alumno, objetivo, desde, hasta, manual {id: valor};
+               filas (número de filas del grupo, de 1 a 500; por defecto 60); origen (texto de procedencia para Instrucciones;
+               si existe, los pesos se rotulan «exportados» en lugar de «iniciales»); y comprimir(bytes) → bytes DEFLATE sin
+               cabecera (opcional): sin él, las partes se guardan sin comprimir.
+
+   M6-A2 (sobre la plantilla de PR-M3): precisión de presentación configurable, nota parcial sobre lo evaluado y cobertura
+   (hojas Grupo y Alumno; misma regla que F2_PESOS.corteParcial), avisos explícitos (suma de pesos 0, valores fuera de escala),
+   criterios con peso 0 sombreados, columna de pesos exportados con aviso si los pesos en uso difieren, y grupo con N filas y
+   una fila final marcada: insertando filas por encima de ella se amplían todos los rangos, validaciones y referencias. */
 (function(G){
 'use strict';
-const FILAS_GRUPO=40, MODOS=['redondeo','exacto','truncamiento','intervalo'];
+const FILAS_GRUPO=60, FILAS_MAX=500, MODOS=['redondeo','exacto','truncamiento','intervalo'], PRECISIONES=[0.01,0.1,0.5,1];
 const NOMBRE='{SID}_plantilla_evaluacion_criterios.xlsx';
 const NORMAL=0, TITULO=1, CABECERA=2, ENTRADA=3, NUM2=4, PCT=5, TEXTO=6, AVISO=7, RESULTADO=8;
 
@@ -24,13 +31,14 @@ function col(n){let s='';while(n){const r=(n-1)%26;n=Math.floor((n-1)/26);s=Stri
 function x(s){
   return String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/>/g,'&gt;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 }
-/* Redondeo hacia arriba / abajo a 0,01 tolerando el ruido de coma flotante (como haciaArriba / haciaAbajo del motor). */
-function techo2(v){const c=`(${v}-0.000000001)`;return `IF(${c}<0,-ROUNDDOWN(-${c},2),ROUNDUP(${c},2))`;}
-function suelo2(v){const d=`(${v}+0.000000001)`;return `IF(${d}<0,-ROUNDUP(-${d},2),ROUNDDOWN(${d},2))`;}
+/* Redondeo hacia arriba / abajo a la precisión P (referencia a celda) tolerando el ruido de coma flotante, como haciaArriba /
+   haciaAbajo del motor: q = v/P; si q dista menos de 1e-9 de un entero, ese entero; si no, techo o suelo de q. */
+function techo(v,P){const c=`((${v})/${P}-0.000000001)`;return `IF(${c}<0,-ROUNDDOWN(-${c},0),ROUNDUP(${c},0))*${P}`;}
+function suelo(v,P){const d=`((${v})/${P}+0.000000001)`;return `IF(${d}<0,-ROUNDUP(-${d},0),ROUNDDOWN(${d},0))*${P}`;}
 
 const ordenCol=l=>[...l].reduce((s,ch)=>s*26+(ch.charCodeAt(0)-64),0);
 class Hoja{
-  constructor(nombre){this.nombre=nombre;this.celdas=new Map();this.anchos={};this.validaciones=[];this.unir=[];this.fijar=null;this.horizontal=false;}
+  constructor(nombre){this.nombre=nombre;this.celdas=new Map();this.anchos={};this.validaciones=[];this.unir=[];this.condicionales=[];this.fijar=null;this.horizontal=false;}
   v(ref,valor,estilo=NORMAL){this.celdas.set(ref,['v',valor,estilo]);}
   f(ref,formula,estilo=NUM2){this.celdas.set(ref,['f',formula.replace(/^=+/,''),estilo]);}
   vacia(ref,estilo){this.celdas.set(ref,['e',null,estilo]);}
@@ -63,6 +71,8 @@ class Hoja{
     }
     out.push('</sheetData>');
     if(this.unir.length)out.push(`<mergeCells count="${this.unir.length}">`+this.unir.map(u=>`<mergeCell ref="${u}"/>`).join('')+'</mergeCells>');
+    for(const [sqref,formula] of this.condicionales)
+      out.push(`<conditionalFormatting sqref="${sqref}"><cfRule type="expression" dxfId="0" priority="1"><formula>${x(formula)}</formula></cfRule></conditionalFormatting>`);
     if(this.validaciones.length)out.push(`<dataValidations count="${this.validaciones.length}">`+this.validaciones.join('')+'</dataValidations>');
     out.push('<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>');
     if(this.horizontal)out.push('<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>');
@@ -108,7 +118,9 @@ const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
   '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
   '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
   '<xf numFmtId="2" fontId="2" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
-  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'+
+  '<dxfs count="1"><dxf><font><color rgb="FF7F7F7F"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD9D9D9"/></patternFill></fill></dxf></dxfs>'+
+  '</styleSheet>';
 
 const tieneProp=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
 
@@ -117,9 +129,16 @@ function partes(datos,opciones){
   const crit=datos.criterios, comp=new Map(datos.competencias.map(c=>[c.id,c])), n=crit.length;
   const cat=datos.catalogo, meta=datos.meta;
   if(!n)throw new Error('el catálogo no tiene criterios');
-  const C1=10, CN=10+n-1, G0=4, GN=4+FILAS_GRUPO-1, A1=18, AN=18+n-1;
+  const filas=tieneProp(p,'filas')?p.filas:FILAS_GRUPO;
+  if(!Number.isInteger(filas)||filas<1||filas>FILAS_MAX)throw new Error(`número de filas del grupo no válido (1 a ${FILAS_MAX})`);
+  const precision=tieneProp(p,'precision')?p.precision:0.01;
+  if(!PRECISIONES.includes(precision))throw new Error('precisión no válida (0.01, 0.1, 0.5 o 1)');
+  const exportado=typeof p.origen==='string'&&p.origen.length>0;
+  const C1=10, CN=10+n-1, G0=4, GN=G0+filas-1, GS=GN+1, A1=20, AN=A1+n-1;   // GS: fila final marcada del grupo
   const vc=i=>col(2+i), VA=vc(0), VZ=vc(n-1);
-  const ccol=[0,1,2,3].map(k=>col(2+n+k));
+  const RES=['Pendientes','Nota (si están todos)','Nota parcial (sobre lo evaluado)','Cobertura (peso evaluado)',
+             'Nota mínima alcanzable','Nota máxima alcanzable','Avisos'];
+  const ccol=RES.map((_,k)=>col(2+n+k));
   const CFG="'Configuración'";
 
   // ---------------------------------------------------------------- Instrucciones
@@ -127,81 +146,112 @@ function partes(datos,opciones){
   const lineas=[
     ['Plantilla de evaluación por criterios · motor bidireccional',TITULO],
     [`Criterios: catálogo ${cat.id} · versión ${cat.version} (${cat.estado}) · ${meta.catalogoRuta} · huella ${meta.huella}`,TEXTO],
+    ...(exportado?[[p.origen,TEXTO]]:[]),
     ['',NORMAL],
     ['Qué es',CABECERA],
     ['Calcula la nota a partir de los criterios de evaluación y, para la nota que consideras que ha alcanzado un alumno o alumna, '+
      'la horquilla de valores compatible para cada criterio pendiente. Las horquillas se recalculan al ir fijando valores.',TEXTO],
     ['Cómo se usa',CABECERA],
-    ['1. Configuración: ajusta los pesos a los criterios de calificación de tu programación didáctica (empiezan iguales) y elige cómo '+
-     'interpretar la nota objetivo. Un criterio con peso 0 no interviene.',TEXTO],
-    ['2. Grupo: escribe una etiqueta por fila y los valores de los criterios (de 0 a 10). Vacío significa pendiente.',TEXTO],
+    [(exportado?'1. Configuración: los pesos son los del escenario exportado (columna «Peso exportado»); puedes cambiarlos en la columna «Peso», '+
+                'y un aviso indicará que ya no coinciden. '
+               :'1. Configuración: ajusta los pesos a los criterios de calificación de tu programación didáctica (empiezan iguales). ')+
+     'Elige cómo interpretar la nota objetivo y la precisión con la que se muestran las horquillas.',TEXTO],
+    ['2. Grupo: escribe una etiqueta por fila y los valores de los criterios (de 0 a 10). Para ampliar el grupo, inserta filas encima de la '+
+     'fila final marcada y copia en ellas la fila anterior: las fórmulas, validaciones y referencias se amplían solas.',TEXTO],
     ['3. Alumno: elige una etiqueta del grupo (o escribe valores manuales) y la nota objetivo. Verás el estado, la horquilla de cada '+
      'criterio pendiente y una propuesta común.',TEXTO],
+    ['Vacío, cero y peso cero',CABECERA],
+    ['Una celda vacía es un criterio pendiente: nunca cuenta como 0. Un 0 escrito es una calificación válida. Un criterio con peso 0 no '+
+     'interviene en ninguna nota ni horquilla (su columna aparece sombreada en Grupo).',TEXTO],
     ['Cómo se calcula',CABECERA],
-    ['La nota es la media de los valores ponderada por los pesos. Para una nota objetivo, la horquilla de un criterio pendiente es el '+
-     'intervalo de valores con el que el objetivo sigue siendo alcanzable si los demás pendientes se ajustan entre el mínimo y el máximo '+
-     'de la escala. Las horquillas no se pueden usar todas a la vez en su extremo: al fijar un criterio se recalculan las demás. '+
+    ['La nota es la media de los valores ponderada por los pesos, y solo aparece cuando no queda ningún criterio pendiente. Mientras haya '+
+     'pendientes, la nota parcial es la media ponderada de los criterios ya evaluados, con su cobertura (la parte del peso total que ya '+
+     'está evaluada): no es la nota final. Para una nota objetivo, la horquilla de un criterio pendiente es el intervalo de valores con '+
+     'el que el objetivo sigue siendo alcanzable si los demás pendientes se ajustan entre el mínimo y el máximo de la escala. Las '+
+     'horquillas son orientativas y no se pueden usar todas a la vez en su extremo: al fijar un criterio se recalculan las demás. '+
      'Es la misma regla que la calculadora web (docs/F2/MOTOR_BIDIRECCIONAL.md).',TEXTO],
     ['Límites',CABECERA],
     ['Las propuestas son orientativas: no son calificaciones oficiales ni sustituyen al cuaderno de evaluación de EducamosCLM. Decides tú.',AVISO],
-    ['Los datos que escribas se quedan en este archivo: guárdalo en un lugar seguro y evita datos identificativos que no necesites.',AVISO],
+    ['Este archivo es una copia de trabajo autónoma: no se sincroniza con EducApp. Los datos que escribas se quedan en él: guárdalo en '+
+     'un lugar seguro y evita datos identificativos que no necesites.',AVISO],
     ['Las celdas amarillas son de entrada; las demás contienen fórmulas.',TEXTO],
   ];
   lineas.forEach(([t,est],i)=>{if(t||est!==NORMAL)ins.v(`A${i+1}`,t,est);});
 
   // ---------------------------------------------------------------- Configuración
-  const cfg=new Hoja('Configuración'); cfg.anchos={1:30,2:14,3:90,4:10,5:10}; cfg.horizontal=true;
+  const cfg=new Hoja('Configuración'); cfg.anchos={1:30,2:14,3:90,4:10,5:10,6:10,7:22}; cfg.horizontal=true;
   cfg.v('A1','Configuración',TITULO);
-  cfg.v('A2','Los pesos empiezan iguales: son un punto de partida. Ajústalos a tu programación didáctica.',AVISO);
+  cfg.v('A2',exportado?'Los pesos son los del escenario exportado. Los resultados usan siempre la columna «Peso».'
+                      :'Los pesos empiezan iguales: son un punto de partida. Ajústalos a tu programación didáctica.',AVISO);
+  cfg.f('A3',`IF(SUMPRODUCT(--(D${C1}:D${CN}<>F${C1}:F${CN}))>0,"Atención: algún peso no coincide con el ${exportado?'exportado':'inicial'} `+
+             `(columna F). Los resultados usan la columna «Peso».","")`,AVISO);
   cfg.v('A4','Interpretación de la nota objetivo',CABECERA); cfg.v('B4',tieneProp(p,'modo')?p.modo:'redondeo',ENTRADA);
   cfg.v('C4','redondeo: «7» = de 6,5 a menos de 7,5 · exacto: 7,00 · truncamiento: de 7 a menos de 8 · intervalo: «desde» y «hasta» en la hoja Alumno',TEXTO);
   cfg.v('A5','Paso de la nota',CABECERA); cfg.v('B5',tieneProp(p,'paso')?p.paso:1,ENTRADA); cfg.v('C5','Para redondeo y truncamiento: 1 (notas enteras), 0,5 o 0,1.',TEXTO);
   cfg.v('A6','Escala: mínimo',CABECERA); cfg.v('B6',0,ENTRADA);
   cfg.v('A7','Escala: máximo',CABECERA); cfg.v('B7',10,ENTRADA);
+  cfg.v('A8','Precisión de las horquillas',CABECERA); cfg.v('B8',precision,ENTRADA);
+  cfg.v('C8','Las horquillas y la propuesta común se muestran a múltiplos de este valor: 0,01, 0,1, 0,5 o 1.',TEXTO);
   cfg.validaciones.push(lista('B4',MODOS,'Interpretación','Elige redondeo, exacto, truncamiento o intervalo.'),
-                        lista('B5',['1','0.5','0.1'],'Paso','Elige 1, 0,5 o 0,1.'));
-  ['Competencia específica','Criterio','Texto del criterio','Peso','%'].forEach((h,j)=>cfg.v(`${col(j+1)}9`,h,CABECERA));
+                        lista('B5',['1','0.5','0.1'],'Paso','Elige 1, 0,5 o 0,1.'),
+                        lista('B8',['0.01','0.1','0.5','1'],'Precisión','Elige 0,01, 0,1, 0,5 o 1.'));
+  ['Competencia específica','Criterio','Texto del criterio','Peso','%',exportado?'Peso exportado':'Peso inicial','Interviene']
+    .forEach((h,j)=>cfg.v(`${col(j+1)}9`,h,CABECERA));
   const pesos=p.pesos||{};
   crit.forEach((c,i)=>{
-    const r=C1+i, cp=comp.get(c.padre)||{};
+    const r=C1+i, cp=comp.get(c.padre)||{}, w=tieneProp(pesos,c.id)?pesos[c.id]:1;
     cfg.v(`A${r}`,`CE ${cp.codigo!==undefined?cp.codigo:''}`,TEXTO); cfg.v(`B${r}`,c.codigo,TEXTO);
     cfg.v(`C${r}`,c.texto||'(texto pendiente de cotejo)',TEXTO);
-    cfg.v(`D${r}`,tieneProp(pesos,c.id)?pesos[c.id]:1,ENTRADA);
+    cfg.v(`D${r}`,w,ENTRADA);
     cfg.f(`E${r}`,`IF(SUM($D$${C1}:$D$${CN})>0,D${r}/SUM($D$${C1}:$D$${CN}),"")`,PCT);
+    cfg.v(`F${r}`,w,NUM2);
+    cfg.f(`G${r}`,`IF(D${r}=0,"No interviene (peso 0)","Sí")`,NORMAL);
   });
   cfg.v(`C${CN+1}`,'Suma de pesos',CABECERA); cfg.f(`D${CN+1}`,`SUM(D${C1}:D${CN})`,NUM2);
+  cfg.f(`E${CN+1}`,`IF(SUM(D${C1}:D${CN})<=0,"La suma de pesos es 0: no hay nada que calcular","")`,AVISO);
   cfg.validaciones.push(mayorIgual(`D${C1}:D${CN}`,'0','Peso','El peso debe ser un número mayor o igual que 0.'));
-  const MODO=`${CFG}!$B$4`, PASO=`${CFG}!$B$5`, EMIN=`${CFG}!$B$6`, EMAX=`${CFG}!$B$7`;
+  const MODO=`${CFG}!$B$4`, PASO=`${CFG}!$B$5`, EMIN=`${CFG}!$B$6`, EMAX=`${CFG}!$B$7`, PREC=`${CFG}!$B$8`;
 
   // ---------------------------------------------------------------- Grupo
   const gr=new Hoja('Grupo'); gr.anchos={1:22};
   for(let i=0;i<n;i++)gr.anchos[2+i]=9;
-  for(let k=0;k<4;k++)gr.anchos[2+n+k]=13;
+  RES.forEach((_,k)=>{gr.anchos[2+n+k]=k===RES.length-1?24:13;});
   gr.fijar=[1,3]; gr.horizontal=true;
-  gr.v('A1','Grupo · valores de los criterios (vacío = pendiente)',TITULO);
+  gr.v('A1','Grupo · valores de los criterios (vacío = pendiente; 0 es una calificación)',TITULO);
   gr.v('A2','Peso',CABECERA); gr.v('A3','Alumno/a (etiqueta)',CABECERA);
   crit.forEach((c,i)=>{gr.f(`${vc(i)}2`,`${CFG}!D${C1+i}`,NUM2); gr.v(`${vc(i)}3`,c.codigo,CABECERA);});
-  ['Pendientes','Nota (si están todos)','Nota mínima alcanzable','Nota máxima alcanzable'].forEach((h,k)=>gr.v(`${ccol[k]}3`,h,CABECERA));
+  RES.forEach((h,k)=>gr.v(`${ccol[k]}3`,h,CABECERA));
   const grupo=p.grupo, PES=`$${VA}$2:$${VZ}$2`;
-  for(let j=0;j<FILAS_GRUPO;j++){
+  for(let j=0;j<filas;j++){
     const r=G0+j;
     const [etiqueta,vals]=(grupo&&j<grupo.length)?grupo[j]:[`Alumno/a ${j+1}`,{}];
     gr.v(`A${r}`,etiqueta,ENTRADA);
     crit.forEach((c,i)=>{if(tieneProp(vals,c.id))gr.v(`${vc(i)}${r}`,vals[c.id],ENTRADA); else gr.vacia(`${vc(i)}${r}`,ENTRADA);});
-    const V=`${VA}${r}:${VZ}${r}`, vacio=`COUNTA(${V})=0`, wp=`SUMPRODUCT(${PES},--(${V}=""))`;
+    const V=`${VA}${r}:${VZ}${r}`, vacio=`COUNTA(${V})=0`, W=`SUM(${PES})`;
+    const wp=`SUMPRODUCT(${PES},--(${V}=""))`, we=`SUMPRODUCT(${PES},--(${V}<>""))`, sp=`SUMPRODUCT(${PES},${V})`;
+    const fuera=`COUNTIF(${V},"<"&${EMIN})+COUNTIF(${V},">"&${EMAX})`, base=`OR(${vacio},${W}<=0,${fuera}>0)`;
     gr.f(`${ccol[0]}${r}`,`IF(${vacio},"",SUMPRODUCT(--(${V}=""),--(${PES}>0)))`,NORMAL);
-    gr.f(`${ccol[1]}${r}`,`IF(OR(${vacio},SUM(${PES})<=0),"",IF(${wp}=0,SUMPRODUCT(${PES},${V})/SUM(${PES}),""))`);
-    gr.f(`${ccol[2]}${r}`,`IF(OR(${vacio},SUM(${PES})<=0),"",(SUMPRODUCT(${PES},${V})+${EMIN}*${wp})/SUM(${PES}))`);
-    gr.f(`${ccol[3]}${r}`,`IF(OR(${vacio},SUM(${PES})<=0),"",(SUMPRODUCT(${PES},${V})+${EMAX}*${wp})/SUM(${PES}))`);
+    gr.f(`${ccol[1]}${r}`,`IF(${base},"",IF(${wp}=0,${sp}/${W},""))`,RESULTADO);
+    gr.f(`${ccol[2]}${r}`,`IF(OR(${base},${wp}=0,${we}=0),"",${sp}/${we})`);
+    gr.f(`${ccol[3]}${r}`,`IF(${base},"",${we}/${W})`,PCT);
+    gr.f(`${ccol[4]}${r}`,`IF(${base},"",(${sp}+${EMIN}*${wp})/${W})`);
+    gr.f(`${ccol[5]}${r}`,`IF(${base},"",(${sp}+${EMAX}*${wp})/${W})`);
+    gr.f(`${ccol[6]}${r}`,`IF(${vacio},"",IF(${W}<=0,"Suma de pesos 0",IF(${fuera}>0,"Valor fuera de la escala","")))`,NORMAL);
   }
-  gr.validaciones.push(decimal(`${VA}${G0}:${VZ}${GN}`,EMIN,EMAX,'Valor','El valor debe estar dentro de la escala (Configuración).'));
+  // fila final marcada: dentro de todos los rangos, de modo que insertar filas encima los amplía
+  gr.vacia(`A${GS}`,CABECERA);
+  gr.v(`${VA}${GS}`,'▲ Fin del grupo: inserta filas encima de esta para ampliarlo y copia en ellas la fila anterior',AVISO);
+  gr.unir.push(`${VA}${GS}:${ccol[ccol.length-1]}${GS}`);
+  gr.validaciones.push(decimal(`${VA}${G0}:${VZ}${GS}`,EMIN,EMAX,'Valor','El valor debe estar dentro de la escala (Configuración).'));
+  gr.condicionales.push([`${VA}${G0}:${VZ}${GS}`,`${VA}$2=0`]);
 
   // ---------------------------------------------------------------- Alumno
   // A código · B peso · C valor del grupo · D valor manual · E valor usado · F situación · G-H horquilla · I texto del criterio
   const al=new Hoja('Alumno'); al.horizontal=true;
   al.anchos={1:34,2:9,3:12,4:12,5:12,6:24,7:12,8:12,9:70,10:3,11:30,12:14};
   al.v('A1','Alumno · nota objetivo y horquillas por criterio',TITULO);
-  al.v('A2','Propuestas para el docente, no calificaciones oficiales. Precisión de las horquillas: 0,01.',AVISO); al.unir.push('A2:I2');
+  al.f('A2',`"Propuestas para el docente, no calificaciones oficiales. Horquillas orientativas (no simultáneas en sus extremos); precisión: "&SUBSTITUTE(${PREC}&"",".",",")&"."`,AVISO);
+  al.unir.push('A2:I2');
   const entradas=[['3','Alumno/a del grupo',p.alumno],['4','Nota objetivo',p.objetivo],
                   ['5','Objetivo «desde» (modo intervalo)',p.desde],['6','Objetivo «hasta» (modo intervalo)',p.hasta]];
   for(const [r,t,v] of entradas){
@@ -210,10 +260,11 @@ function partes(datos,opciones){
     for(const c of 'CDE')al.vacia(`${c}${r}`,ENTRADA);
   }
   al.f('A7',`"Interpretación: "&${MODO}&" (se cambia en Configuración)"`,NORMAL);
-  al.validaciones.push(listaRango('B3',`Grupo!$A$${G0}:$A$${GN}`,'Alumno/a','Elige una etiqueta de la hoja Grupo.'),
+  al.validaciones.push(listaRango('B3',`Grupo!$A$${G0}:$A$${GS}`,'Alumno/a','Elige una etiqueta de la hoja Grupo.'),
                        decimal('B4:B6',EMIN,EMAX,'Objetivo','La nota objetivo debe estar dentro de la escala.'));
   for(const [r,t] of [[9,'Estado'],[10,'Objetivo (intervalo)'],[11,'Nota (si están todos)'],[12,'Nota mínima alcanzable'],
-                      [13,'Nota máxima alcanzable'],[14,'Propuesta común para los pendientes']]){
+                      [13,'Nota máxima alcanzable'],[14,'Propuesta común para los pendientes'],[15,'Nota parcial (sobre lo evaluado)'],
+                      [16,'Cobertura (peso evaluado)']]){
     al.v(`A${r}`,t,CABECERA); al.unir.push(`B${r}:E${r}`);
   }
   const [P_,GR_,MAN_,US_]=['B','C','D','E'].map(c=>`${c}${A1}:${c}${AN}`);
@@ -226,7 +277,8 @@ function partes(datos,opciones){
     ['GMAX','Objetivo: máximo',`IF(${MODO}="intervalo",B6,IF(${MODO}="redondeo",B4+${PASO}/2,IF(${MODO}="truncamiento",B4+${PASO},B4)))`],
     ['GNOM','Objetivo: valor nominal',`IF(${MODO}="intervalo",(B5+B6)/2,B4)`],
     ['RLO','Resto necesario: mínimo',null],['RHI','Resto necesario: máximo',null],
-    ['COMPAT','Compatible',null],['UMIN','Propuesta: mínimo',null],['UMAX','Propuesta: máximo',null],['U','Propuesta: valor',null]];
+    ['COMPAT','Compatible',null],['UMIN','Propuesta: mínimo',null],['UMAX','Propuesta: máximo',null],['U','Propuesta: valor',null],
+    ['DEC','Decimales sin redondear',`IF(${PREC}>=1,2,IF(${PREC}>=0.1,3,4))`]];
   const K={}; calc.forEach(([clave],k)=>{K[clave]=`$L$${9+k}`;});
   const formulas={RLO:`MAX(${K.GMIN}*${K.W}-${K.SF},${EMIN}*${K.WP})`,
     RHI:`MIN(${K.GMAX}*${K.W}-${K.SF},${EMAX}*${K.WP})`,
@@ -241,19 +293,21 @@ function partes(datos,opciones){
   al.f('B10',`IF(${K.HAY},IF(${K.GMIN}=${K.GMAX},ROUND(${K.GMIN},4)&"",ROUND(${K.GMIN},4)&" – "&ROUND(${K.GMAX},4)`+
              `&IF(OR(${MODO}="redondeo",${MODO}="truncamiento")," (sin incluir el máximo)","")),"")`,NORMAL);
   al.f('B11',`IF(AND(${K.W}>0,${K.WP}=0,${K.FUERA}=0),${K.SF}/${K.W},"")`,RESULTADO);
-  al.f('B12',`IF(${K.W}>0,(${K.SF}+${EMIN}*${K.WP})/${K.W},"")`,NUM2);
-  al.f('B13',`IF(${K.W}>0,(${K.SF}+${EMAX}*${K.WP})/${K.W},"")`,NUM2);
-  const pmMin=techo2(K.UMIN), pmMax=suelo2(K.UMAX);
-  al.f('B14',`IF(AND(${K.COMPAT},${K.WP}>0),IF(${pmMin}>${pmMax},ROUND(${K.U},2),MIN(${pmMax},MAX(${pmMin},ROUND(${K.U},2)))),"")`,RESULTADO);
-  al.f('F14',`IF(AND(${K.COMPAT},${K.WP}>0),IF(${pmMin}>${pmMax},"aproximada",""),"")`,NORMAL);
+  al.f('B12',`IF(AND(${K.W}>0,${K.FUERA}=0),(${K.SF}+${EMIN}*${K.WP})/${K.W},"")`,NUM2);
+  al.f('B13',`IF(AND(${K.W}>0,${K.FUERA}=0),(${K.SF}+${EMAX}*${K.WP})/${K.W},"")`,NUM2);
+  const pmMin=techo(K.UMIN,PREC), pmMax=suelo(K.UMAX,PREC), uRed=`ROUND(${K.U}/${PREC},0)*${PREC}`;
+  al.f('B14',`IF(AND(${K.COMPAT},${K.WP}>0),IF(${pmMin}>${pmMax}+0.000000001,MIN(${EMAX},MAX(${EMIN},${uRed})),MIN(${pmMax},MAX(${pmMin},${uRed}))),"")`,RESULTADO);
+  al.f('F14',`IF(AND(${K.COMPAT},${K.WP}>0),IF(${pmMin}>${pmMax}+0.000000001,"aproximada",""),"")`,NORMAL);
+  al.f('B15',`IF(AND(${K.W}>0,${K.FUERA}=0,${K.WP}>0,${K.W}-${K.WP}>0),${K.SF}/(${K.W}-${K.WP}),"")`,RESULTADO);
+  al.f('B16',`IF(AND(${K.W}>0,${K.FUERA}=0),(${K.W}-${K.WP})/${K.W},"")`,PCT);
   ['Criterio','Peso','Valor del grupo','Valor manual','Valor usado','Situación','Horquilla: mínimo','Horquilla: máximo','Texto del criterio']
-    .forEach((h,j)=>al.v(`${col(j+1)}17`,h,CABECERA));
+    .forEach((h,j)=>al.v(`${col(j+1)}${A1-1}`,h,CABECERA));
   const manual=p.manual||{};
   crit.forEach((c,i)=>{
     const r=A1+i, gc=vc(i);
     al.v(`A${r}`,c.codigo,TEXTO);
     al.f(`B${r}`,`${CFG}!D${C1+i}`,NUM2);
-    const idx=`INDEX(Grupo!$${gc}$${G0}:$${gc}$${GN},MATCH($B$3,Grupo!$A$${G0}:$A$${GN},0))`;
+    const idx=`INDEX(Grupo!$${gc}$${G0}:$${gc}$${GS},MATCH($B$3,Grupo!$A$${G0}:$A$${GS},0))`;
     al.f(`C${r}`,`IF($B$3="","",IFERROR(IF(${idx}="","",${idx}),""))`,NUM2);
     if(tieneProp(manual,c.id))al.v(`D${r}`,manual[c.id],ENTRADA); else al.vacia(`D${r}`,ENTRADA);
     al.f(`E${r}`,`IF(D${r}<>"",D${r},C${r})`,NUM2);
@@ -261,12 +315,13 @@ function partes(datos,opciones){
     const pend=`AND(${K.COMPAT},E${r}="",B${r}>0)`;
     const mn=`MAX(${EMIN},(${K.RLO}-${EMAX}*(${K.WP}-B${r}))/B${r})`;
     const mx=`MIN(${EMAX},(${K.RHI}-${EMIN}*(${K.WP}-B${r}))/B${r})`;
-    const rmn=techo2(mn), rmx=suelo2(`MAX(${mn},${mx})`);
-    al.f(`G${r}`,`IF(${pend},IF(${rmn}>${rmx},ROUND(${mn},4),${rmn}),"")`,RESULTADO);
-    al.f(`H${r}`,`IF(${pend},IF(${rmn}>${rmx},ROUND(MAX(${mn},${mx}),4),${rmx}),"")`,RESULTADO);
+    const rmn=techo(mn,PREC), rmx=suelo(`MAX(${mn},${mx})`,PREC);
+    al.f(`G${r}`,`IF(${pend},IF(${rmn}>${rmx}+0.000000001,ROUND(${mn},${K.DEC}),${rmn}),"")`,RESULTADO);
+    al.f(`H${r}`,`IF(${pend},IF(${rmn}>${rmx}+0.000000001,ROUND(MAX(${mn},${mx}),${K.DEC}),${rmx}),"")`,RESULTADO);
     al.v(`I${r}`,c.texto||'(texto pendiente de cotejo)',TEXTO);
   });
   al.validaciones.push(decimal(MAN_,EMIN,EMAX,'Valor manual','El valor debe estar dentro de la escala (Configuración).'));
+  al.condicionales.push([`A${A1}:I${AN}`,`$B${A1}=0`]);
 
   const hojas=[ins,cfg,gr,al];
   // ---------------------------------------------------------------- paquete
@@ -324,5 +379,5 @@ function generar(datos,opciones){
   return zip(partes(datos,o),typeof o.comprimir==='function'?o.comprimir:null);
 }
 
-G.F2_LIBRO=Object.freeze({VERSION:'1.0.0',NOMBRE,FILAS_GRUPO,MODOS:Object.freeze(MODOS.slice()),col,partes,generar,crc32});
+G.F2_LIBRO=Object.freeze({VERSION:'2.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,crc32});
 })(typeof globalThis!=='undefined'?globalThis:this);
