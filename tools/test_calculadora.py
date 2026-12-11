@@ -131,12 +131,14 @@ try:
         pct = pg.locator(f'[data-pct="{IDS[0]}"]').inner_text()
         ok(pesos == ['1'] * len(CRIT) and pct == es(round(100 / len(CRIT), 1)) + ' %',
            f'inicio: pesos iguales (1) y porcentaje normalizado ({pct})')
+        ok('Nota parcial' not in txt('#r-cifras') and pg.locator('#r-parcial').is_hidden(), 'EV-D1: sin nada evaluado no hay nota parcial (los pendientes no son 0)')
         ok('Cálculo directo' in txt('#r-estado') and pg.locator('#c-modo').input_value() == 'redondeo',
            'inicio: sin nota objetivo, cálculo directo; interpretación por defecto «redondeo»')
         # ---------- cálculo directo: todos fijados
         for k, i in enumerate(IDS): poner(i, 5 + (k % 5))
         nota = sum(5 + (k % 5) for k in range(len(IDS))) / len(IDS)
         ok(f'Nota calculada{es(nota)}' in txt('#r-cifras').replace('\n', ''), f'directo: nota media ponderada {es(nota)}')
+        ok('Nota parcial' not in txt('#r-cifras') and pg.locator('#r-parcial').is_hidden(), 'EV-D1: con todo evaluado no se muestra nota parcial (solo la final)')
         pg.click('#b-borrar'); pg.wait_for_timeout(50)
         ok(pg.evaluate("[...document.querySelectorAll('[data-valor]')].every(e=>e.value==='')"), 'botón: «Borrar los valores» deja todos pendientes')
         # ---------- inverso exacto: 10 criterios en 6, objetivo 7 → los 4 pendientes en [8; 10], propuesta 9,5
@@ -147,6 +149,14 @@ try:
            f'inverso: con 10 criterios en 6 y objetivo 7, los pendientes quedan en [{es(ref[IDS[10]][0])}; {es(ref[IDS[10]][1])}] (referencia en Python)')
         ok('Propuesta común9,5' in txt('#r-cifras').replace('\n', '') and all(sit(i) == 'Fijado' for i in IDS[:10]) and sit(IDS[10]) == 'Pendiente',
            'inverso: propuesta común 9,5; situación de cada criterio (fijado o pendiente)')
+        # EV-D1: nota parcial sobre lo evaluado (10 criterios en 6 de 14, pesos iguales) = 6; 71,4 % del peso anual
+        ok('Nota parcial (sobre lo evaluado)6' in txt('#r-cifras').replace('\n', '') and '71,4 % del peso anual' in txt('#r-cifras')
+           and pg.locator('#r-parcial').is_visible() and pg.locator('#r-parcial summary').inner_text() == 'Qué entra en la nota parcial',
+           'EV-D1: con pendientes se muestra la nota parcial sobre lo evaluado (6) y su cobertura (71,4 %), sin contar los pendientes como 0')
+        pg.locator('#r-parcial summary').click()
+        dp = pg.locator('#d-parcial').inner_text()
+        ok(f'7,1 % → 10 % en este corte' in dp and 'pendiente' in dp and 'no son 0' in dp,
+           'EV-D1: se detallan los evaluados con su peso anual y el del corte (7,1 % → 10 %), los pendientes y la regla aplicada')
         poner(IDS[10], 8); vals[IDS[10]] = 8; ref = horq(pes, vals, 7, 7)
         ok(all(hq(i) == f'{es(ref[i][0])} – {es(ref[i][1])}' for i in IDS[11:]) and hq(IDS[10]) == '8',
            f'dinámico: al fijar otro criterio en 8, las horquillas de los pendientes se recalculan a [{es(ref[IDS[11]][0])}; {es(ref[IDS[11]][1])}]')

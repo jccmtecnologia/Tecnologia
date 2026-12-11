@@ -5,7 +5,8 @@
    calculadora por el fragmento de la URL (#caso=...), se validan y solo se guardan tras confirmarlos aquí. Los resultados son
    propuestas para el docente, no calificaciones oficiales.
    EV-C2: cada configuración y escenario muestra también su ponderación jerárquica derivada (peso de cada competencia), calculada
-   con F2_PESOS a partir de los pesos guardados; no se guarda nada nuevo (educapp.caso.v1 sin cambios). */
+   con F2_PESOS a partir de los pesos guardados; no se guarda nada nuevo (educapp.caso.v1 sin cambios).
+   EV-D1: los escenarios con criterios pendientes muestran su nota parcial sobre lo evaluado (F2_PESOS.corteParcial). */
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-eval').textContent);
@@ -51,6 +52,10 @@ function resumen(caso){
   if(r.estado==='error')partes.push('Revisa los datos');
   else{
     if(r.nota!==null&&r.nota!==undefined)partes.push('nota '+fmt(r.nota,p));
+    else{   // EV-D1: corte parcial sobre lo evaluado (los pendientes no cuentan como 0)
+      const cp=P.corteParcial({criterios:CRITG,pesos:v.caso.pesos,valores:v.caso.valores});
+      if(cp.ok&&cp.nota!==null)partes.push(`nota parcial ${fmt(cp.nota,p)} (${fmt(cp.cobertura,0.1)} % del peso evaluado)`);
+    }
     partes.push(`alcanzable ${fmt(r.alcanzable.min,p)} – ${fmt(r.alcanzable.max,p)}`);
     if(r.estado==='incompatible')partes.push('objetivo incompatible');
     if(r.propuesta)partes.push('propuesta común '+fmt(r.propuesta.mostrado,p)+(r.propuesta.aproximada?' (aproximada)':''));
