@@ -68,4 +68,5 @@ El grupo más largo (L1, unos 10 min históricos) más la preparación de cada r
 ## 5. Decisiones pendientes del usuario
 
 - Autorizar el paso 1 (solo medición, sin cambio de comportamiento de la CI).
-- Mientras no exista la fase 3, decidir si se sube `timeout-minutes` de 60 a 90 como medida temporal (cambio de una línea en `pages.yml`) para que el crecimiento de la suite no bloquee `main`.
+- ~~Subida temporal de `timeout-minutes`~~ **Decidido (11-12-2026):** 90 min como medida temporal hasta la fase 3 (PR «CI: timeout temporal de 90 min»).
+- **Paso 1 autorizado (11-12-2026).**
