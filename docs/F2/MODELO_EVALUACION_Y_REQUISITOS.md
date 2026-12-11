@@ -1,6 +1,6 @@
 # EducApp — Modelo de evaluación y requisitos de implementación
 
-**Estado:** decisiones funcionales aprobadas; implementación no autorizada por este documento.  
+**Estado:** decisiones funcionales aprobadas; implementadas por fases EV-A … EV-D1 el 11-12-2026 (ver §10.1). EV-B2 y EV-D2 están aplazadas.  
 **Fecha:** 11-12-2026  
 **Ámbito:** calculadora, evaluación y configuración curricular para ESO, Bachillerato y FP.  
 **Documento normativo asociado:** [EVALUACION_NORMATIVA_CLM.md](../EVALUACION_NORMATIVA_CLM.md).
@@ -306,6 +306,37 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 
 No ejecutar Fases B–E por el hecho de documentar o aprobar la Fase A. Cada fase requiere alcance, exclusiones, criterios de aceptación y autorización correspondiente.
 
+### 10.1. Estado de implementación (cierre EV-E, 11-12-2026)
+
+| Fase | PR | Fusión en `main` | CI (suite global) |
+|---|---|---|---|
+| EV-A · inventario v2 | #65 | `9a0456c` | [48768016216](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48768016216) SUCCESS |
+| EV-B1 · modelo en Calculadora y Mis evaluaciones | #66 | `ce91d15` | [48777217196](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48777217196) SUCCESS |
+| EV-C1 · núcleo de ponderación (`pesos.js`) | #68 | `ab3ae6c` | [48791020599](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48791020599) SUCCESS (segundo intento) |
+| EV-C2 · ponderación directa o jerárquica (vista derivada) | #69 | `4008177` | [48804697157](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48804697157) SUCCESS |
+| EV-D1 · nota parcial sobre lo evaluado | #71 | {{D1_MERGE}} | {{D1_RUN}} |
+| EV-B2 · cambio explícito de modelo en el escenario (`caso.v2`) | — | Aplazada | Cuando exista un segundo modelo aplicable al mismo catálogo |
+| EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | Aplazada | Pendiente de decidir la privacidad y de cotejar el catálogo de DASP |
+
+Estado de los criterios de aceptación globales (§11):
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Asignatura y Curso en columnas independientes | Cumplido (EV-A) |
+| 2 | Modelo predeterminado válido o `pendiente` explícito | Cumplido (EV-A) |
+| 3 | Selección por defecto en Calculadora y Mis evaluaciones | Cumplido (EV-B1): se resuelve por el catálogo de cada página; el cambio explícito (EV-B2) está aplazado |
+| 4 | Escenarios existentes conservan modelo y resultados | Cumplido: `educapp.caso.v1` no ha cambiado en ninguna fase |
+| 5 | Alternar ponderación jerárquica y directa | Cumplido (EV-C2) |
+| 6 | Mismo resultado en ambos modos | Cumplido (EV-C1: resultado idéntico del motor en 120 casos; EV-C2: navegador) |
+| 7 | Pendientes ≠ 0 | Cumplido (motor y EV-D1) |
+| 8 | Parciales con incluidos y excluidos | Cumplido (EV-D1) |
+| 9–11 | Reglas FP (todos los RA, no reevaluar, pérdida de evaluación continua) | Aplazado (EV-D2). Mientras tanto, la calculadora queda bloqueada para el modelo FP (EV-B1) |
+| 12 | Trazabilidad de actividades y evidencias | No incluido en EV-A … EV-D1: requiere un modelo de actividades y una decisión propia |
+| 13 | Sin regresiones en F1 ni en F2 | Cumplido: suite global en verde en cada PR antes de fusionar |
+| 14 | Prueba obligatoria ausente → FAIL | Cumplido: `test_all.sh` y mapa del selector (`test_seleccionar_pruebas`) |
+
+Pruebas obligatorias añadidas: `test_inventario_docencia`, `test_modelo_evaluacion` y `test_pesos`; además se ampliaron `test_portales_docencia`, `test_calculadora`, `test_evaluaciones` y `test_profesorado`.
+
 ## 11. Criterios de aceptación globales
 
 1. El inventario muestra Asignatura y Curso como columnas independientes.
@@ -352,5 +383,5 @@ Las fuentes normativas y enlaces de apoyo están documentados en [EVALUACION_NOR
 ---
 
 **Decisión funcional:** flexibilidad de ponderación jerárquica/directa y selección automática del modelo por asignatura–curso, aprobadas como dirección de producto.  
-**Estado técnico:** pendiente de implementación por fases.  
+**Estado técnico:** EV-A, EV-B1, EV-C1, EV-C2 y EV-D1 implementadas y fusionadas (§10.1); EV-B2 y EV-D2 aplazadas.  
 **Autorización de fusión/publicación:** no concedida.

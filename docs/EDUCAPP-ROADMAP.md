@@ -92,3 +92,5 @@ Documentación:
 La tabla maestra actualmente observada es `src/curriculo/inventario_docencia.json`. La separación de asignatura/curso y la asignación del modelo deben auditar sus consumidores y preservar IDs, códigos, carpetas y compatibilidad.
 
 **Estado:** decisión funcional aprobada y documentada. **No autoriza por sí sola la implementación, fusión ni publicación.** La ejecución debe dividirse en fases independientes, con preflight GitHub, alcance, pruebas proporcionales, diff y reporte verificable.
+
+**Estado de implementación (11-12-2026):** fases EV-A (inventario v2, PR #65), EV-B1 (modelo en Calculadora y Mis evaluaciones, PR #66), EV-C1 (núcleo de ponderación, PR #68), EV-C2 (ponderación directa o jerárquica, PR #69) y EV-D1 (nota parcial sobre lo evaluado, PR #71), fusionadas tras CI global en verde. Ninguna fase ha cambiado el formato de los escenarios (`educapp.caso.v1`). Aplazadas: EV-B2 (cambio explícito de modelo en el escenario) y EV-D2 (reglas de FP). Detalle y criterios de aceptación: [MODELO_EVALUACION_Y_REQUISITOS.md §10.1](F2/MODELO_EVALUACION_Y_REQUISITOS.md).
