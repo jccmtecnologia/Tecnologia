@@ -60,6 +60,15 @@ propuesta para revisar.
   - digital-combinacional 3.1 (votación de un jurado), 3.2 (montacargas), 3.3 (bomba de un depósito), 5.1 (alarma con puertas NAND).
 - Sistemas automáticos no tiene ninguno: el ejercicio competencial nunca sale de ese bloque.
 
+## Profesorado (PR-10)
+
+En «Herramientas PAU · Profesorado» hay el mismo selector de convocatoria (abre 2025-26, la predeterminada, o la de
+`?conv=<id>`; no guarda la elección). En 2026-27 el docente fija el bloque de cada ejercicio (el competencial solo
+ofrece bloques con problemas competenciales) o los sortea por peso, y después elige o sortea los problemas de cada
+hueco. Una combinación no válida (bloques repetidos o problema repetido) no da código ni se imprime. Las versiones
+impresas mantienen los bloques y cambian los problemas cuando se puede. La impresión y el solucionario dicen la
+convocatoria y, si es provisional, su aviso; el código abre el mismo examen en el simulacro del alumnado.
+
 ## Cómo se revisa o se cambia
 
 - Un problema fuera o dentro: `bloques.<n>.pool` (grupos) o `bloques.<n>.excluir` (`lab:id`).

@@ -11,13 +11,16 @@ B. Copia con 2025-26 y una convocatoria v2 SINTÉTICA (id 2099-00, provisional, 
    B4 la elección se recuerda al recargar (<asignatura>.pau.conv) y vuelve a montar su simulacro en curso
    B5 un código de la otra convocatoria se reconoce y se abre en la suya
    B6 corrección en papel de un examen v2 y guardado en su historial; sin errores de consola en todo el recorrido
-   B7 la vista del profesorado (F2) no muestra selector y sigue usando 2025-26
+   B7 la vista del profesorado (F2) tiene el selector, abre 2025-26 y no guarda la elección (PR-10)
    B8 archivo único (out/): el selector y la v2 funcionan igual
 C. Build real con los datos de PR-09 (D-02, D-03, D-04 y D-05 del 10-12-2026):
    C1 sin elección guardada se abre 2026-27 (inicial) con su aviso; 2025-26 sigue en el selector y es la predeterminada
    C2 «Criterios»: 7 bloques con su peso (sin el bloque 8) y la fuente UCLM 2026-27; códigos de la etiqueta 27
    C3 ?conv=2025-26 abre 2025-26 sin guardar nada; un simulacro de 2025-26 en curso sin elección guardada abre 2025-26
    C4 la vista del profesorado y el archivo único
+P. Herramientas PAU del profesorado con 2026-27 (PR-10): ?conv=, bloque por ejercicio a mano o por sorteo, combinaciones
+   no válidas sin código ni impresión, problemas repetidos, versiones con los mismos bloques, impresión y solucionario
+   con la convocatoria y su aviso, y el código abre el mismo examen en el simulacro del alumnado
 V. Validador: «inicial» inexistente o v2 sin escenario autorizado → error
 Uso: python3 tools/test_pau_multiconv.py   (necesita node, sympy y Playwright con Chrome; construye dist/ y la copia)
 """
@@ -233,8 +236,12 @@ try:
         pp = ctx.new_page(); perr = []
         pp.on('pageerror', lambda e: perr.append(str(e)))
         pp.goto(f'http://localhost:{PORT}{t}/dist/tei2/profesorado/pau/'); pp.wait_for_timeout(700)
-        ok(pp.locator('#pauConv').count() == 0 and pp.evaluate("__pau.examen.id") == '2025-26' and perr == [],
-           f'B7: la vista del profesorado no tiene selector y usa 2025-26 {perr[:2]}')
+        ok(pp.locator('#pauConv').count() == 1 and pp.input_value('#pauConv') == '2025-26' and pp.evaluate("__pau.examen.id") == '2025-26' and perr == [],
+           f'B7: la vista del profesorado tiene el selector y abre 2025-26 (la predeterminada) {perr[:2]}')
+        antes = pp.evaluate("localStorage.getItem('tei2.pau.conv')")
+        pp.select_option('#pauConv', CID); pp.wait_for_timeout(300)
+        ok(pp.evaluate("__pau.examen.id") == CID and pp.evaluate("localStorage.getItem('tei2.pau.conv')") == antes,
+           'B7: cambiar de convocatoria en el profesorado monta la otra y no guarda la elección')
         pp.close()
 
         # ---------------------------------------------------------------- B8. archivo único
@@ -302,11 +309,75 @@ try:
         # C4: profesorado y archivo único
         ctx5 = b.new_context(); p5 = ctx5.new_page()
         p5.goto(f'http://localhost:{PORT}{D}/dist/tei2/profesorado/pau/'); p5.wait_for_timeout(600)
-        ok(p5.locator('#pauConv').count() == 0 and p5.evaluate("__pau.examen.id") == '2025-26', 'C4: la vista del profesorado sigue con 2025-26 y sin selector')
+        ok(p5.input_value('#pauConv') == '2025-26' and p5.evaluate("__pau.examen.id") == '2025-26', 'C4: la vista del profesorado abre 2025-26 (la predeterminada)')
         p5.goto(f'http://localhost:{PORT}{D}/out/TEI2_simulacro_PAU_un_archivo.html'); p5.wait_for_timeout(800)
         ok(p5.input_value('#pauConv') == '2026-27' and 'Modelo provisional 2026-27' in p5.locator('#simApp').inner_text(),
            'C4: el archivo único también abre 2026-27 con su aviso')
         ctx5.close()
+
+        # ---------------------------------------------------------------- P. profesorado con 2026-27 (PR-10)
+        UP = f'http://localhost:{PORT}{D}/dist/tei2/profesorado/pau/'
+        ctx6 = b.new_context(viewport={'width': 1280, 'height': 900}); p6 = ctx6.new_page(); e6 = []
+        p6.on('pageerror', lambda e: e6.append(str(e))); p6.on('console', lambda m: m.type == 'error' and e6.append(m.text))
+        p6.goto(UP); p6.wait_for_timeout(600)
+        p6.evaluate("window.print=()=>{}")
+        p6.select_option('#pauConv', '2026-27'); p6.wait_for_timeout(400)
+        ok(p6.evaluate("__pau.examen.esquema") == 2 and p6.locator('#profApp [data-bloque]').count() == 4 and p6.locator('#profApp [data-slot]').count() == 6
+           and 'Modelo provisional 2026-27' in p6.locator('#profApp').inner_text() and claves(p6) == [],
+           f'P: en 2026-27 el docente ve 4 selectores de bloque, 6 huecos y el aviso; nada se guarda {claves(p6)}')
+        cb = p6.evaluate("[...document.querySelectorAll('#profApp [data-bloque=\"2\"] option')].map(o=>o.value)")
+        ob = p6.evaluate("[...document.querySelectorAll('#profApp [data-bloque=\"0\"] option')].map(o=>o.value)")
+        ok(cb == ['1', '2', '3', '4', '5', '6'] and ob == ['1', '2', '3', '4', '5', '6', '7'],
+           f'P: el ejercicio competencial solo ofrece bloques con problemas competenciales ({cb}); los demás, los 7 ({ob})')
+        for i, v in enumerate(['2', '5', '1', '7']):
+            p6.select_option(f'#profApp [data-bloque="{i}"]', v); p6.wait_for_timeout(150)
+        JS_EST = "({bs:__pau.examen.bloquesDe(__pau.T.idx),code:document.getElementById('tCode').textContent,err:document.getElementById('tErr').textContent,dis:document.getElementById('tPrint').disabled,slots:document.querySelectorAll('#profApp [data-slot]').length})"
+        st = p6.evaluate(JS_EST)
+        ok(st['bs'] == ['2', '5', '1', '7'] and st['code'].replace('-', '').startswith('27') and not st['dis'],
+           f'P: bloques elegidos a mano (2, 5, 1, 7) con código y la impresión disponible {st}')
+        labs = p6.evaluate("[...document.querySelectorAll('#profApp [data-slot]')].map(s=>s.options[0].textContent.split(' · ')[0])")
+        ok(labs[:2] == ['Estructuras'] * 2 and labs[2:4] == ['Corriente alterna'] * 2 and labs[4] == 'Materiales y ensayos' and labs[5] == 'Sistemas automáticos',
+           f'P: los huecos ofrecen los problemas de su bloque {labs}')
+        p6.select_option('#profApp [data-bloque="1"]', '2'); p6.wait_for_timeout(150)
+        st = p6.evaluate(JS_EST)
+        ok(st['code'] == '—' and 'bloques distintos' in st['err'] and st['dis'] and st['slots'] == 0,
+           f'P: dos ejercicios del mismo bloque → sin código, sin huecos y sin impresión, con el motivo {st}')
+        p6.select_option('#profApp [data-bloque="1"]', '5'); p6.wait_for_timeout(150)
+        v0 = p6.input_value('#profApp [data-slot="0"]'); p6.select_option('#profApp [data-slot="1"]', v0); p6.wait_for_timeout(100)
+        st = p6.evaluate(JS_EST)
+        ok(st['code'] == '—' and 'mismo problema' in st['err'] and st['dis'], f'P: el mismo problema en dos huecos → sin código ni impresión {st}')
+        p6.click('#tDrawP'); p6.wait_for_timeout(150)
+        st = p6.evaluate(JS_EST)
+        ok(st['bs'] == ['2', '5', '1', '7'] and st['code'] != '—' and st['err'] == '', f'P: «Sortear solo los problemas» mantiene los bloques y da un código válido {st}')
+        code_p = st['code']
+        p6.click('#tDraw'); p6.wait_for_timeout(150)
+        st2 = p6.evaluate(JS_EST)
+        ok(st2['code'] != '—' and len(set(st2['bs'])) == 4 and st2['bs'][2] != '7', f'P: «Sortear de nuevo» sortea bloques y problemas válidos {st2}')
+        for i, v in enumerate(['2', '5', '1', '7']):
+            p6.select_option(f'#profApp [data-bloque="{i}"]', v); p6.wait_for_timeout(100)
+        p6.evaluate("(c)=>{__pau.T.idx=__pau.examen.decode(c).slice()}", code_p)
+        p6.select_option('#tVer', '2'); p6.click('#tPrint'); p6.wait_for_timeout(400)
+        pr = p6.evaluate("(()=>{const r=document.getElementById('prRoot');return {n:r.querySelectorAll('section.pau-print').length,conv:[...r.querySelectorAll('.pr-conv')].map(x=>x.textContent),codes:[...r.querySelectorAll('.pau-hd b')].map(b=>b.textContent),txt:r.innerText}})()")
+        vs = [p6.evaluate("(c)=>{const i=__pau.examen.decode(c);return i?[__pau.examen.bloquesDe(i),__pau.examen.exam(i).flatMap(x=>x.opts.map(o=>o.p.lab+':'+o.p.id))]:null}", c) for c in pr['codes']]
+        comunes = len(set(vs[0][1]) & set(vs[1][1])) if len(vs) == 2 and all(vs) else -1
+        ok(pr['n'] == 4 and len(pr['codes']) == 2 and pr['codes'][0] == code_p and all(v and v[0] == ['2', '5', '1', '7'] for v in vs) and 0 <= comunes <= 2,
+           f"P: 2 versiones (examen y solucionario de cada una) con los mismos bloques y problemas distintos siempre que se puede {pr['codes']} · comunes {comunes}")
+        ok(len(pr['conv']) == 2 and all('Convocatoria 2026-27 · provisional' in x and 'Modelo provisional 2026-27' in x for x in pr['conv']),
+           f"P: la portada de cada versión dice «Convocatoria 2026-27 · provisional» con su aviso {pr['conv'][:1]}")
+        ok('Solucionario' in pr['txt'] and 'Estructuras · problema' in pr['txt'] and not BAD.search(pr['txt']), 'P: el solucionario nombra el laboratorio de cada problema y no hay valores rotos')
+        p6.select_option('#pauConv', '2025-26'); p6.wait_for_timeout(300); p6.evaluate("window.print=()=>{}"); p6.select_option('#tVer', '1'); p6.click('#tPrint'); p6.wait_for_timeout(300)
+        c25 = p6.evaluate("[...document.querySelectorAll('#prRoot .pr-conv')].map(x=>x.textContent)")
+        ok(c25 == ['Convocatoria 2025-26 · oficial'], f'P: la impresión de 2025-26 dice «Convocatoria 2025-26 · oficial» {c25}')
+        ok(e6 == [] and claves(p6) == [], f'P: sin errores de consola y sin escrituras en el almacenamiento {e6[:2]} {claves(p6)}')
+        ctx6.close()
+        ctx7 = b.new_context(); p7 = ctx7.new_page(); p7.goto(U3); p7.wait_for_timeout(600)
+        p7.fill('#pauCode', code_p); p7.click('#pauCodeF button[type=submit]'); p7.wait_for_timeout(300)
+        ok(p7.evaluate("__pau.S&&__pau.S.code") == code_p and p7.evaluate("__pau.examen.bloquesDe(__pau.S.idx)") == ['2', '5', '1', '7'],
+           f'P: el código del profesorado ({code_p}) abre el mismo examen en el simulacro del alumnado')
+        ctx7.close()
+        ctx8 = b.new_context(); p8 = ctx8.new_page(); p8.goto(UP + '?conv=2026-27'); p8.wait_for_timeout(600)
+        ok(p8.input_value('#pauConv') == '2026-27' and p8.evaluate("__pau.examen.esquema") == 2, 'P: ?conv=2026-27 abre el profesorado en 2026-27')
+        ctx8.close()
         b.close()
 finally:
     if S: S.terminate()
@@ -314,5 +385,5 @@ finally:
     if ta: shutil.rmtree(ta, ignore_errors=True)
 
 if fails:
-    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08) y 2026-27 provisional (PR-09)'); sys.exit(1)
-print('\nOK · interfaz multiconvocatoria (PR-08) y 2026-27 provisional (PR-09)')
+    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09) y profesorado (PR-10)'); sys.exit(1)
+print('\nOK · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09) y profesorado (PR-10)')

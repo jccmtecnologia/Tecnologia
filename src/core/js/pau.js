@@ -152,33 +152,51 @@ document.addEventListener('submit',e=>{if(e.target.id!=='pauCodeF')return;e.prev
    MODO PROFESORADO: examen imprimible con solucionario y hojas de problemas
    ===================================================================== */
 let T={idx:draw(),ver:1,sol:true,ink:true,centro:'',grupo:'',fecha:'',titulo:C.title};
-function slotSel(si){const s=SLOTS[si],e=EX[s.ex];
+/* PR-10: en una convocatoria v2 el docente elige el bloque de cada ejercicio (o los sortea) y después el problema de
+   cada hueco; los huecos salen de X.slotsDe(bloques). Una combinación no válida (bloques repetidos o el competencial en
+   un bloque sin problemas marcados) o dos huecos con el mismo problema no dan código ni se imprimen. */
+const bloquesT=()=>X.bloquesDe(T.idx).slice();
+let TB=ESQ===2?bloquesT():null,TERR='';
+function slotSel(si){if(ESQ===2)return slotSelV2(si);const s=SLOTS[si],e=EX[s.ex];
  return `<label class="pau-slot"><span>Ejercicio ${s.ex+1}${s.k?' · opción '+s.k:''}</span><select data-slot="${si}">${s.pool.map((pid,i)=>{const p=P[pid];return `<option value="${i}"${i===T.idx[si]?' selected':''}>${p.id} · ${esc(p.t)} (${esc(p.gn.replace(/^Simulación \d+ · /,''))})</option>`}).join('')}</select></label>`}
+function slotSelV2(si){const SL=X.bloquesValidos(TB)?X.slotsDe(TB):null;if(!SL)return '';const s=SL[si],v=T.idx[5+si];
+ return `<label class="pau-slot"><span>Ejercicio ${s.ex+1}${s.k?' · opción '+s.k:''}</span><select data-slot="${si}">${s.pool.map((pid,i)=>{const p=P[pid];return `<option value="${i}"${i===v?' selected':''}>${esc(D.labs[p.lab].short)} · ${p.id} · ${esc(p.t)}</option>`}).join('')}</select></label>`}
+function bloqueSel(i){const e=EX[i];
+ return `<label class="pau-slot"><span>Ejercicio ${i+1} · bloque${e.competencial?' (competencial)':''}</span><select data-bloque="${i}">${X.candidatos(i).map(b=>`<option value="${esc(b)}"${b===TB[i]?' selected':''}>${esc(b)} · ${esc(X.nombreBloque(b))}</option>`).join('')}</select></label>`}
+function slotsHtml(){if(ESQ!==2)return SLOTS.map((_,si)=>slotSel(si)).join('');
+ const ok=X.bloquesValidos(TB),n=ok?X.slotsDe(TB).length:0;
+ return `<div class="pau-bloques">${EX.map((_,i)=>bloqueSel(i)).join('')}</div>`+(ok?Array.from({length:n},(_,si)=>slotSel(si)).join(''):'')}
 function renderProf(){
  const app=$('profApp');if(!app)return;
  app.innerHTML=`<div class="card"><h3>Examen tipo PAU</h3><p>Elige un problema para cada hueco o sortéalos. Se imprime con la portada de instrucciones y, si quieres, con el solucionario y la rúbrica por apartados.</p>
   <div class="pau-form"><label>Título<input id="tTit" value="${esc(T.titulo)}"></label><label>Centro<input id="tCen" value="${esc(T.centro)}" placeholder="IES …"></label><label>Grupo<input id="tGru" value="${esc(T.grupo)}" placeholder="2.º Bachillerato A"></label><label>Fecha<input id="tFec" type="date" value="${esc(T.fecha)}"></label></div>
-  <div class="pau-slots">${SLOTS.map((_,si)=>slotSel(si)).join('')}</div>
-  <div class="pau-tools"><button class="btn" type="button" id="tDraw">🎲 Sortear de nuevo</button>
+  ${aviso}<div class="pau-slots">${slotsHtml()}</div>
+  <div class="pau-tools"><button class="btn" type="button" id="tDraw">🎲 Sortear de nuevo</button>${ESQ===2?'<button class="btn" type="button" id="tDrawP">🎲 Sortear solo los problemas</button>':''}
    <label class="pau-inl">Versiones<select id="tVer">${[1,2,3,4].map(n=>`<option${n===T.ver?' selected':''}>${n}</option>`).join('')}</select></label>
    <label class="pau-chk"><input type="checkbox" id="tSol"${T.sol?' checked':''}> Solucionario con rúbrica</label>
    <label class="pau-chk"><input type="checkbox" id="tInk"${T.ink?' checked':''}> Figuras en blanco (ahorra tinta)</label></div>
-  <p class="pau-codebox">Código de este examen: <b id="tCode">${encode(T.idx)}</b><br><span class="muted">El alumnado puede abrirlo en la pestaña Simulacro con este código y corregirse con la rúbrica. Con varias versiones, cada una lleva su propio código.</span></p>
-  <button class="btn primary" type="button" id="tPrint">🖨 Imprimir o guardar en PDF</button></div>
+  <p class="pau-codebox">Código de este examen: <b id="tCode">${codigoT()}</b><span class="pau-terr" id="tErr" role="status">${esc(TERR)}</span><br><span class="muted">El alumnado puede abrirlo en la pestaña Simulacro con este código y corregirse con la rúbrica. Con varias versiones, cada una lleva su propio código.</span></p>
+  <button class="btn primary" type="button" id="tPrint"${TERR?' disabled':''}>🖨 Imprimir o guardar en PDF</button></div>
  <div class="card" style="margin-top:14px"><h3>Hoja de problemas</h3><p>Marca los problemas que quieras de cualquier laboratorio para una hoja de ejercicios, un repaso o un examen de tema.</p>
   <div class="pau-form"><label>Título<input id="hTit" value="Hoja de problemas · ${esc(C.subjectName)}"></label><label>Soluciones<select id="hSol"><option value="end">Al final de la hoja</option><option value="in">Debajo de cada problema</option><option value="no">Sin soluciones</option></select></label></div>
   ${Object.values(D.labs).map(l=>`<details class="pau-pick"><summary>${l.icon||''} ${esc(l.short)} <span class="muted" data-cnt="${l.id}"></span></summary><p><button class="lnk" type="button" data-all="${l.id}">Marcar todos</button> · <button class="lnk" type="button" data-none="${l.id}">Ninguno</button></p>${l.groups.map(g=>`<fieldset><legend>${esc(g.n)}</legend>${g.p.map(p=>`<label class="pau-chk"><input type="checkbox" data-hp="${l.id}:${p.id}"> ${p.id} · ${esc(p.t)}</label>`).join('')}</fieldset>`).join('')}</details>`).join('')}
   <p class="muted" id="hMsg" role="status">Ningún problema marcado.</p><button class="btn primary" type="button" id="hPrint" disabled>🖨 Imprimir la hoja</button></div>`}
-function syncCode(){$('tCode').textContent=encode(T.idx)}
+/* código del examen del profesorado; en v2, vacío y con el motivo si la combinación no es válida */
+function codigoT(){if(ESQ!==2){TERR='';return encode(T.idx)}
+ if(!X.bloquesValidos(TB)){TERR=' Combinación de bloques no válida: los cuatro ejercicios tienen que ser de bloques distintos y el competencial, de un bloque con problemas competenciales.';return '—'}
+ try{const c=encode(T.idx);TERR='';return c}catch(e){TERR=' Dos huecos tienen el mismo problema: elige otro.';return '—'}}
+function syncCode(){$('tCode').textContent=codigoT();const er=$('tErr');if(er)er.textContent=TERR;const pb=$('tPrint');if(pb)pb.disabled=!!TERR}
 function hCount(){const n=document.querySelectorAll('#profApp [data-hp]:checked').length;$('hMsg').textContent=n?n+(n===1?' problema marcado.':' problemas marcados.'):'Ningún problema marcado.';$('hPrint').disabled=!n;
  Object.keys(D.labs).forEach(id=>{const k=document.querySelectorAll(`#profApp [data-hp^="${id}:"]:checked`).length;const el=document.querySelector(`#profApp [data-cnt="${id}"]`);if(el)el.textContent=k?'· '+k+' marcados':''})}
 document.addEventListener('change',e=>{const app=$('profApp');if(!app||!app.contains(e.target))return;const t=e.target;
- if(t.dataset.slot!=null){T.idx[+t.dataset.slot]=+t.value;return syncCode()}
+ if(t.dataset.bloque!=null){TB[+t.dataset.bloque]=t.value;if(X.bloquesValidos(TB))T.idx=X.drawCon(TB);renderProf();return}
+ if(t.dataset.slot!=null){T.idx[(ESQ===2?5:0)+(+t.dataset.slot)]=+t.value;return syncCode()}
  if(t.id==='tVer')T.ver=+t.value;if(t.id==='tSol')T.sol=t.checked;if(t.id==='tInk')T.ink=t.checked;
  if(t.dataset.hp!=null)hCount()},SIG);
 document.addEventListener('input',e=>{const m={tTit:'titulo',tCen:'centro',tGru:'grupo',tFec:'fecha'}[e.target.id];if(m)T[m]=e.target.value},SIG);
 document.addEventListener('click',e=>{const app=$('profApp');if(!app||!app.contains(e.target))return;const t=e.target;
- if(t.closest('#tDraw')){T.idx=draw();renderProf();return}
+ if(t.closest('#tDraw')){T.idx=draw();if(ESQ===2)TB=bloquesT();renderProf();return}
+ if(t.closest('#tDrawP')&&ESQ===2&&X.bloquesValidos(TB)){T.idx=X.drawCon(TB);renderProf();return}
  const all=t.closest('[data-all]'),none=t.closest('[data-none]');if(all||none){const id=(all||none).dataset[all?'all':'none'];document.querySelectorAll(`#profApp [data-hp^="${id}:"]`).forEach(c=>c.checked=!!all);return hCount()}
  if(t.closest('#tPrint'))return printExam();
  if(t.closest('#hPrint'))return printSheet()},SIG);
@@ -189,17 +207,23 @@ function printNow(html,ink){let r=$('prRoot');if(!r){r=document.createElement('d
  const done=()=>{document.body.classList.remove('pr-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  setTimeout(()=>{window.print();if(!('onafterprint' in window))setTimeout(done,500)},60)}
 const fecha=f=>f?new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'';
+/* PR-10: con varias convocatorias, la impresión dice cuál es (y, si es provisional, su aviso) en .pr-conv */
+const convPrint=()=>M.convPrint?`<div class="pr-conv">${esc(M.convPrint)}</div>`:'';
 function examPages(idx,v,nv){const X=exam(idx),code=encode(idx);
- const head=`<div class="pau-ph"><div class="pr-kicker">${esc(C.subjectName)} · ${esc(C.region)}</div><h1 class="pau-h1">${esc(T.titulo)}${nv>1?' · versión '+'ABCD'[v]:''}</h1>
+ const head=`<div class="pau-ph"><div class="pr-kicker">${esc(C.subjectName)} · ${esc(C.region)}</div>${convPrint()}<h1 class="pau-h1">${esc(T.titulo)}${nv>1?' · versión '+'ABCD'[v]:''}</h1>
   <table class="pau-hd"><tr><td>Nombre y apellidos</td><td colspan="3"></td></tr><tr><td>Centro</td><td>${esc(T.centro)}</td><td>Grupo</td><td>${esc(T.grupo)}</td></tr><tr><td>Fecha</td><td>${esc(fecha(T.fecha))}</td><td>Código</td><td><b>${code}</b></td></tr></table>
   <div class="pau-ins"><b>Instrucciones.</b> ${C.instructions} Unidades: ${unitsText}.</div></div>`;
  const body=X.map((x,i)=>`<div class="pau-pex"><h2>Ejercicio ${i+1} · ${esc(x.e.name)} <span class="pts">(${pts(x.e.pts)})</span></h2>${x.e.comp?'':`<p class="muted">Elige una opción, a o b.</p>`}${x.opts.map(o=>`<div class="pau-popt">${o.k?`<h3>${optName(o.k)}</h3>`:''}${o.p.enun}</div>`).join('')}</div>`).join('');
  const sol=!T.sol?'':`<div class="pau-solh"><div class="pr-kicker">Solucionario · uso del profesorado</div><h1 class="pau-h1">${esc(T.titulo)}${nv>1?' · versión '+'ABCD'[v]:''}</h1><p>Código <b>${code}</b>. Las soluciones son de elaboración propia a partir de los bancos de la plataforma. Rúbrica: cada apartado completo, a medias (mitad) o mal; los resultados encadenados se dan por buenos si el planteamiento es correcto. Unidades: ${unitsText}.</p></div>`+
-  X.map((x,i)=>x.opts.map(o=>`<div class="pau-psol"><h2>Ejercicio ${i+1}${o.k?' · '+optName(o.k).toLowerCase():''} · ${esc(o.p.t)}</h2><p class="muted">${esc(x.e.lab.short)} · problema ${o.p.id} · resultados clave: ${o.p.res}</p>${o.p.sol}
+  X.map((x,i)=>x.opts.map(o=>`<div class="pau-psol"><h2>Ejercicio ${i+1}${o.k?' · '+optName(o.k).toLowerCase():''} · ${esc(o.p.t)}</h2><p class="muted">${esc(D.labs[o.p.lab].short)} · problema ${o.p.id} · resultados clave: ${o.p.res}</p>${o.p.sol}
    <table class="pau-rubt"><thead><tr><th>Apartado</th><th>Puntos</th><th>Completo</th><th>A medias</th><th>Nota</th></tr></thead><tbody>${o.p.parts.map(pt=>`<tr><td>${pt.l}) ${pt.q}</td><td>${fmt(pt.p)}</td><td>${fmt(pt.p)}</td><td>${fmt(pt.p/2,3)}</td><td></td></tr>`).join('')}</tbody></table></div>`).join('')).join('');
  return `<section class="pau-print">${head}${body}</section>`+(sol?`<section class="pau-print">${sol}</section>`:'')}
-function printExam(){const vers=[T.idx.slice()];const used=new Set(T.idx.map((v,i)=>SLOTS[i].pool[v]));
- for(let v=1;v<T.ver;v++){const idx=draw(used);idx.forEach((x,i)=>used.add(SLOTS[i].pool[x]));vers.push(idx)}
+function printExam(){if(TERR)return;const vers=[T.idx.slice()];
+ if(ESQ===2){/* v2: las versiones mantienen los bloques y cambian los problemas siempre que se pueda */
+  const ids=idx=>X.exam(idx).flatMap(x=>x.opts.map(o=>o.p.lab+':'+o.p.id)),used=new Set(ids(T.idx));
+  for(let v=1;v<T.ver;v++){const idx=X.drawCon(TB,used);ids(idx).forEach(id=>used.add(id));vers.push(idx)}}
+ else{const used=new Set(T.idx.map((v,i)=>SLOTS[i].pool[v]));
+ for(let v=1;v<T.ver;v++){const idx=draw(used);idx.forEach((x,i)=>used.add(SLOTS[i].pool[x]));vers.push(idx)}}
  printNow(vers.map((idx,v)=>examPages(idx,v,vers.length)).join(''),T.ink)}
 function printSheet(){const ids=[...document.querySelectorAll('#profApp [data-hp]:checked')].map(c=>c.dataset.hp),mode=$('hSol').value,tit=$('hTit').value;
  const items=ids.map((id,n)=>{const p=P[id];return `<div class="pau-pex pau-sheetp"><h2>${n+1}. ${esc(p.t)} <span class="pts">(${pts(2.5)})</span></h2><p class="muted">${esc(D.labs[p.lab].short)} · problema ${p.id}</p>${p.enun}${mode==='in'?`<h4>Solución</h4>${p.sol}`:''}</div>`}).join('');
@@ -300,10 +324,10 @@ const BASE={subject:C0.subject,subjectName:C0.subjectName,region:C0.region,labBa
 const cfgDe=c=>c.id===CV.predeterminada?C0:Object.assign({},c.config,BASE);
 /* convocatorias que se pueden montar (una v2 sin escenario autorizado no aparece) */
 const RT=new Map();
-CV.convocatorias.forEach(c=>{if(!ALUMNADO&&c.esquema!==1)return;
+CV.convocatorias.forEach(c=>{
  try{RT.set(c.id,PAU_CONV.convocatoria(c.esquema===2?Object.assign({},cfgDe(c),{id:c.id,esquema:2}):Object.assign({},cfgDe(c),{id:c.id,congelacion:c.congelacion}),D))}
  catch(e){console.warn('PAU: la convocatoria '+c.id+' no se puede montar: '+e.message)}});
-const LISTA=CV.convocatorias.filter(c=>RT.has(c.id)),MULTI=ALUMNADO&&LISTA.length>1;
+const LISTA=CV.convocatorias.filter(c=>RT.has(c.id)),MULTI=LISTA.length>1;
 const CMAXALL=Math.max(14,...LISTA.map(c=>RT.get(c.id).codigoMax||14));
 const prefsC=window.PAU_STORE.shared(C0.subject);
 const porId=id=>LISTA.find(c=>c.id===id);
@@ -317,18 +341,20 @@ function montar(c,abrir){
  const tb=document.querySelector('nav#tabs [data-tab="extra"]'),pn=$('extra');
  if(tb&&pn){tb.hidden=pn.hidden=!C.extra;if(!C.extra&&tb.classList.contains('active')){const s=document.querySelector('nav#tabs [data-tab="sim"]');if(s)s.click()}}
  actual=mount(RT.get(c.id),MULTI?{multi:true,provisional:c.estado==='provisional',aviso:avisoDe(c),codigoMax:CMAXALL,
+  convPrint:'Convocatoria '+etiqueta(c)+(c.estado==='provisional'&&avisoDe(c)?'. '+avisoDe(c):''),
   buscar:code=>{const o=LISTA.find(x=>x.id!==c.id&&RT.get(x.id).decode(code));return o?o.id:null},
-  cambiar:(id,code)=>{const n=porId(id);if(!n)return;prefsC.set('conv',id);const sel=$('pauConv');if(sel)sel.value=id;montar(n,code)}}:{});
+  cambiar:(id,code)=>{const n=porId(id);if(!n)return;if(ALUMNADO)prefsC.set('conv',id);const sel=$('pauConv');if(sel)sel.value=id;montar(n,code)}}:{});
  /* abrir el código que venía de otra convocatoria (si no hay otro simulacro en curso en esta) */
  if(abrir&&window.__pau&&!window.__pau.S){const idx=window.__pau.decode(abrir);if(idx){const f=$('pauCode');if(f){f.value=abrir;const b=document.querySelector('#pauCodeF button');if(b)b.click()}}}
 }
 /* convocatoria al abrir la página del alumnado (PR-09, D-02), por orden: ?conv=<id> en la dirección (enlaces; no se
    guarda), la elegida antes en el selector, 2025-26 si tiene un simulacro en curso sin elección guardada, la «inicial»
-   de asignatura.json y la predeterminada. La vista del profesorado usa siempre la predeterminada (o la primera v1). */
+   de asignatura.json y la predeterminada. La vista del profesorado (PR-10) abre ?conv=<id> o la predeterminada, tiene
+   también el selector y no guarda la elección (no escribe en el almacenamiento). */
 const Q=(()=>{try{return new URLSearchParams(location.search).get('conv')}catch(_){return null}})();
 const CO=ALUMNADO?(porId(Q)||porId(prefsC.get('conv',null))||(prefsC.get('cur',null)?porId(CV.predeterminada):null)
- ||porId(CV.inicial)||porId(CV.predeterminada)||LISTA[0]):(porId(CV.predeterminada)||LISTA[0]);
-if(MULTI){const nav=$('tabs');if(nav)nav.insertAdjacentHTML('beforebegin',`<div class="pau-convsel card"><label for="pauConv">Convocatoria</label><select id="pauConv">${LISTA.map(c=>`<option value="${esc(c.id)}"${c.id===CO.id?' selected':''}>${esc(etiqueta(c))}</option>`).join('')}</select><p class="muted">Cada convocatoria guarda su propio simulacro en curso y su historial.</p></div>`);
- $('pauConv').addEventListener('change',e=>{const n=porId(e.target.value);if(!n)return;prefsC.set('conv',n.id);montar(n)})}
+ ||porId(CV.inicial)||porId(CV.predeterminada)||LISTA[0]):(porId(Q)||porId(CV.predeterminada)||LISTA[0]);
+if(MULTI){const nav=$('tabs');if(nav)nav.insertAdjacentHTML('beforebegin',`<div class="pau-convsel card"><label for="pauConv">Convocatoria</label><select id="pauConv">${LISTA.map(c=>`<option value="${esc(c.id)}"${c.id===CO.id?' selected':''}>${esc(etiqueta(c))}</option>`).join('')}</select><p class="muted">${ALUMNADO?'Cada convocatoria guarda su propio simulacro en curso y su historial.':'El examen, la impresión y el solucionario son de la convocatoria elegida; la hoja de problemas no depende de ella.'}</p></div>`);
+ $('pauConv').addEventListener('change',e=>{const n=porId(e.target.value);if(!n)return;if(ALUMNADO)prefsC.set('conv',n.id);montar(n)})}
 montar(CO);
 })();
