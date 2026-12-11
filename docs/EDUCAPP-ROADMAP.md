@@ -94,3 +94,103 @@ La tabla maestra actualmente observada es `src/curriculo/inventario_docencia.jso
 **Estado:** decisión funcional aprobada y documentada. **No autoriza por sí sola la implementación, fusión ni publicación.** La ejecución debe dividirse en fases independientes, con preflight GitHub, alcance, pruebas proporcionales, diff y reporte verificable.
 
 **Estado de implementación (11-12-2026):** fases EV-A (inventario v2, PR #65), EV-B1 (modelo en Calculadora y Mis evaluaciones, PR #66), EV-C1 (núcleo de ponderación, PR #68), EV-C2 (ponderación directa o jerárquica, PR #69) y EV-D1 (nota parcial sobre lo evaluado, PR #71), fusionadas tras CI global en verde. Ninguna fase ha cambiado el formato de los escenarios (`educapp.caso.v1`). Aplazadas: EV-B2 (cambio explícito de modelo en el escenario) y EV-D2 (reglas de FP). Detalle y criterios de aceptación: [MODELO_EVALUACION_Y_REQUISITOS.md §10.1](F2/MODELO_EVALUACION_Y_REQUISITOS.md).
+
+## Propuesta funcional M6 — Excel completo de evaluación del alumnado
+
+**Estado:** propuesta funcional acordada para documentar y solicitar estimación técnica. No autoriza por sí sola la implementación, fusión ni publicación.
+
+### Necesidad docente
+
+La exportación CSV actual de «Mis evaluaciones» sirve para intercambiar datos del escenario y sus criterios, pero no sustituye a un libro de trabajo con el que el docente pueda evaluar a un grupo completo y consultar los resultados individuales. Se propone generar un archivo Excel `.xlsx` directamente desde un escenario guardado, con la configuración curricular y las ponderaciones ya incorporadas.
+
+La referencia funcional aportada es `TEI2_plantilla_evaluacion_criterios.xlsx`, que contiene cuatro hojas: **Instrucciones**, **Configuración**, **Grupo** y **Alumno**. Debe tomarse como referencia de organización y experiencia de uso, no como obligación de copiar literalmente sus fórmulas o sus límites fijos de filas/columnas.
+
+### M6-A — Generación del libro Excel
+
+Desde «Mis evaluaciones», el docente podrá exportar un escenario como libro Excel de evaluación. El libro debe adaptarse al catálogo, versión, asignatura, curso, competencias y criterios del escenario seleccionado.
+
+#### Estructura funcional de referencia
+
+1. **Instrucciones**
+   - Explicar cómo configurar, introducir calificaciones y consultar resultados.
+   - Identificar asignatura, curso, modelo, catálogo y versión curricular de origen.
+   - Explicar el significado de celdas vacías, ceros, criterios sin peso y resultados parciales.
+   - Advertir que las propuestas y cálculos son herramientas de apoyo docente y no calificaciones oficiales ni sustituyen los sistemas institucionales.
+
+2. **Configuración**
+   - Incorporar competencias, códigos y textos de criterios del catálogo seleccionado.
+   - Incorporar los pesos efectivos del escenario, sin reinicializarlos ni sustituirlos por un reparto uniforme.
+   - Mostrar porcentajes normalizados cuando proceda.
+   - Reflejar el método de ponderación y las opciones de cálculo/escala que realmente utilice el escenario y soporte el motor.
+   - Identificar claramente los criterios con peso cero.
+
+3. **Grupo**
+   - Permitir introducir una etiqueta por alumno y una calificación por criterio.
+   - Una fila representa a un alumno; las columnas de criterios se generan dinámicamente según el catálogo.
+   - Calcular por alumno, como mínimo, criterios pendientes con peso, nota cuando esté completa, nota parcial sobre lo evaluado y límites mínimo/máximo alcanzables cuando sean aplicables.
+   - Permitir un número práctico de filas ampliable sin romper fórmulas, validaciones ni referencias.
+
+4. **Alumno**
+   - Permitir seleccionar un alumno del grupo y consultar su información de forma individual.
+   - Mostrar los valores fijados, el estado de cada criterio, los criterios pendientes y los resultados calculados.
+   - Incluir nota objetivo y horquillas por criterio pendiente cuando el escenario y el motor bidireccional lo permitan.
+   - Las horquillas deben recalcularse al cambiar valores, y explicarse como propuestas orientativas: no se pueden interpretar como valores simultáneamente alcanzables en todos sus extremos.
+
+### Reglas de cálculo y garantías
+
+- El Excel debe reproducir las reglas del motor de EducApp y su contrato documentado; no debe crear una fórmula paralela o simplificada.
+- Los pesos efectivos deben coincidir con los del escenario exportado, tanto si el modelo de origen usa ponderación directa como jerárquica.
+- Una celda vacía representa un criterio pendiente; nunca debe convertirse en cero.
+- Un cero introducido explícitamente es una calificación válida.
+- Un criterio con peso cero no interviene en la nota ni en las horquillas; debe distinguirse de un criterio evaluado con cero.
+- La nota parcial se calcula exclusivamente con los criterios evaluados que intervienen en el cálculo, y debe acompañarse de su cobertura para evitar confundirla con una nota final completa.
+- La nota completa solo se presenta como tal cuando se cumplen las condiciones del motor para una evaluación completa.
+- Los mínimos/máximos alcanzables deben respetar escala, pesos y valores ya fijados.
+- Los objetivos incompatibles, suma de pesos nula, datos fuera de escala y demás situaciones no calculables deben mostrarse explícitamente; nunca producir un resultado aparentemente válido.
+- Los redondeos, pasos y límites abiertos/cerrados deben ser coherentes con el modo de interpretación de objetivo del motor.
+- Las fórmulas y validaciones deben seguir funcionando al ampliar el grupo y al exportar asignaturas con distinto número de competencias y criterios.
+- El libro debe identificar catálogo y versión para mantener trazabilidad. No debe depender de que el catálogo siga siendo idéntico en futuras versiones.
+
+### Alcance y exclusiones
+
+- M6-A se limita inicialmente al modelo competencial ESO/Bachillerato ya soportado por el flujo de «Mis evaluaciones». La aplicabilidad a FP se estudiará cuando esté definida y validada la evaluación específica FP (EV-D2); no se debe asumir compatibilidad.
+- La exportación es una copia de trabajo autónoma: no sincroniza automáticamente cambios posteriores con EducApp.
+- La importación de calificaciones desde Excel a EducApp queda fuera de M6-A.
+- No sustituye a EducamosCLM ni presupone que EducamosCLM admita importar este archivo.
+- No introducir datos identificativos del alumnado que no sean necesarios. Las etiquetas de alumno deben ser suficientes para el uso local de la plantilla.
+- Mantener las exportaciones CSV existentes; el nuevo Excel las complementa, no las reemplaza.
+- No modificar F1 ni el motor PAU. El cambio pertenece a F2 y solo debe tocar componentes compartidos si la auditoría demuestra que es imprescindible.
+
+### Criterios de aceptación de M6-A
+
+1. La acción de exportación está disponible desde el escenario guardado y exporta el escenario seleccionado, no otro escenario activo o predeterminado.
+2. El archivo contiene las cuatro hojas de referencia y datos curriculares completos y trazables.
+3. Los códigos, textos, pesos y porcentajes coinciden con el catálogo y escenario exportados.
+4. Admite catálogos con diferente número de competencias y criterios, sin columnas sobrantes que confundan ni pérdida de criterios.
+5. Admite un grupo ampliable y calcula correctamente cada alumno de forma independiente.
+6. Las celdas de entrada están claramente diferenciadas y validadas según la escala configurada.
+7. Se distingue inequívocamente vacío, cero explícito y peso cero.
+8. Nota parcial, cobertura, nota completa, mínimos/máximos y horquillas coinciden con los resultados del motor web para los mismos casos.
+9. La hoja individual refleja al alumno seleccionado en Grupo y actualiza sus resultados al cambiar sus valores.
+10. Los errores y objetivos incompatibles se muestran de forma explícita, sin PASS ni notas ficticias.
+11. El libro se abre y recalcula correctamente en las aplicaciones ofimáticas objetivo que se declaren compatibles; las limitaciones de compatibilidad se documentan.
+12. Las exportaciones CSV actuales mantienen su comportamiento.
+
+### Validación propuesta
+
+- **Nivel 1:** pruebas específicas de generación, estructura, fórmulas, validaciones y ampliación dinámica del libro.
+- **Nivel 2:** regresión de F2 en «Mis evaluaciones» y del flujo de escenarios/exportaciones afectado.
+- **Nivel 3:** pruebas de contrato entre catálogo, escenario, ponderaciones y motor bidireccional; comparación automatizada de resultados Excel frente al motor web en casos representativos y límites.
+- **F1:** omitido si el diff confirma que no existe impacto; no ejecutar su regresión por rutina.
+- **Global:** según los hitos de CI vigentes y obligatoriamente antes de publicar producción. La omisión de una prueba debe quedar identificada como OMITIDA, nunca como PASS.
+
+Casos mínimos: todo pendiente; todos evaluados; mezcla de pendientes y ceros; criterios de peso cero; ponderación directa y jerárquica equivalentes; suma de pesos cero; valores fuera de escala; objetivo alcanzable e incompatible; límites de escala; distintos números de criterios; grupo ampliado; cambio de alumno seleccionado.
+
+### M6-B — Importación posterior (fuera de M6-A)
+
+Se podrá estudiar una fase independiente para importar desde el Excel las calificaciones introducidas por el docente a «Mis evaluaciones». Antes será necesario definir identificación estable del escenario y alumnado, validación de catálogo/versión, previsualización, resolución de conflictos, protección frente a duplicados y confirmación explícita de cambios. M6-B no debe bloquear ni ampliar el alcance de M6-A.
+
+### Encargo técnico sugerido
+
+Auditar primero el estado real de F2, el exportador CSV/JSON, el esquema de escenarios, el motor de ponderaciones y el motor bidireccional. Presentar propuesta de archivos afectados, dependencias, diseño de generación `.xlsx`, compatibilidad ofimática, pruebas y riesgos antes de implementar. Mantener el cambio en rama propia y no fusionar ni publicar sin autorización expresa.
+
