@@ -8,8 +8,12 @@ C. Con navegador (Playwright + Chrome): descargas (copia, un elemento, CSV resum
    exportar → borrar todo → importar, previsualización, «Añadir lo nuevo», «Reemplazar todo» con confirmación, cancelar sin cambios,
    archivos inválidos (otro formato, otro catálogo, volcado crudo, JSON roto) sin tocar nada, modo solo lectura con datos de otra versión,
    sin errores de consola ni peticiones externas.
+D. M6-A3 · libro Excel de un escenario (Playwright + LibreOffice, obligatorio): botón y selector de filas (30/60/120) solo en escenarios,
+   descarga del escenario elegido (no de otro), nombre de archivo, pesos, interpretación, paso, precisión, objetivo y valores del escenario,
+   nombre del escenario solo en Instrucciones (la nota libre no viaja), grupo con las filas elegidas; LibreOffice recalcula los libros
+   descargados y la hoja Alumno coincide con el motor web y con el corte parcial; sin modelo disponible no se ofrece; accesibilidad y móvil.
 Usa dist/ generado por build.py (tools/test_all.sh lo genera antes)."""
-import json, os, re, subprocess, sys, tempfile, time
+import io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(D, 'dist')
 PAGE = os.path.join(DIST, 'tei2', 'profesorado', 'evaluaciones', 'index.html')
@@ -224,6 +228,119 @@ try:
         ext = [u for u in reqs if not u.startswith(f'http://localhost:{PORT}/') and not u.startswith('blob:') and not u.startswith('data:')]
         ok(not ext, 'sin peticiones externas')
         ok(not errs, f'sin errores ni avisos de consola {errs[:2]}')
+
+        # ================================================================== D. M6-A3: libro Excel del escenario
+        ctx2 = b.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True)
+        q = ctx2.new_page(); errs2, reqs2 = [], []
+        q.on('pageerror', lambda e: errs2.append(str(e))); q.on('console', lambda x: x.type in ('error', 'warning') and errs2.append(x.text))
+        q.on('request', lambda r: reqs2.append(r.url))
+        def guardar2(h, nombre, tipo='esc', nota=''):
+            q.goto(PE + h); q.wait_for_selector('html[data-listo="1"]'); q.locator('#r-nombre').fill(nombre); q.locator('#r-nota').fill(nota)
+            q.click('#b-guardar-' + tipo); q.wait_for_timeout(150)
+        CA = dict(valores={IDS[0]: 6, IDS[1]: 7.5}, objetivo=7)
+        CB = dict(pesos={i: (0 if k == 2 else 1 + k % 3) for k, i in enumerate(IDS)}, valores={IDS[0]: 0, IDS[1]: 9, IDS[2]: 5, IDS[3]: 4.25},
+                  objetivo=6.5, modo='truncamiento', paso=0.5, precision=0.5)
+        CC = dict(valores={IDS[4]: 3}, objetivo={'min': 5, 'max': 6}, modo='intervalo', precision=0.1)
+        guardar2(hash_caso(**CA), 'Escenario A', nota='nota privada A')
+        guardar2(hash_caso(**CB), 'Escenario B', nota='nota privada B')
+        guardar2(hash_caso(**CC), 'Escenario C')
+        guardar2(hash_caso(pesos={i: 2 for i in IDS}), 'Solo pesos', tipo='cfg')
+        nesc = q.locator('#esc [data-xlsx]').count()
+        ok(nesc == 3 and q.locator('#cfg [data-xlsx]').count() == 0, f'libro: botón «Descargar libro Excel» en cada escenario ({nesc}) y no en las configuraciones')
+        sel0 = q.locator('#esc select[data-filas]').first
+        ok(sel0.evaluate('s=>[...s.options].map(o=>o.value).join()') == '30,60,120' and sel0.input_value() == '60',
+           'libro: selector de filas del grupo 30 / 60 / 120, con 60 por defecto')
+        def tarjeta_de(nombre): return q.locator('#esc li.item', has=q.locator('h3', has_text=nombre))
+        def bajar(nombre, filas=None):
+            t = tarjeta_de(nombre)
+            if filas: t.locator('select[data-filas]').select_option(str(filas))
+            with q.expect_download() as d: t.locator('[data-xlsx]').click()
+            dl = d.value; return dl.suggested_filename, open(dl.path(), 'rb').read(), t.get_attribute('data-item').split(':')[1]
+        libros = {}
+        for nombre, caso_, filas in (('Escenario B', CB, 120), ('Escenario A', CA, None), ('Escenario C', CC, 30)):
+            fn, cuerpo_x, ide = bajar(nombre, filas); libros[nombre] = (fn, cuerpo_x, caso_, filas or 60)
+            ok(re.fullmatch(rf'F2_evaluaciones_[A-Za-z0-9.-]+_v[\d.]+_[0-9a-f]+_libro_esc-{re.escape(ide[:8])}_{filas or 60}filas_\d{{4}}-\d{{2}}-\d{{2}}\.xlsx', fn),
+               f'libro {nombre}: nombre de archivo con catálogo, versión, huella, escenario, filas y fecha ({fn})')
+        ok('Libro Excel de «Escenario C» descargado (30 filas en Grupo)' in q.locator('#guardado').inner_text() and 'no se sincroniza' in q.locator('#guardado').inner_text(),
+           'libro: anuncio con el escenario, las filas y el aviso de copia autónoma')
+        def hoja(b_, k): return zipfile.ZipFile(io.BytesIO(b_)).read(f'xl/worksheets/sheet{k}.xml').decode('utf-8')
+        cel = lambda x, ref: ((re.search(rf'<c r="{ref}"(?:[^>]*/>|[^>]*>(.*?)</c>)', x, re.S) or [None, ''])[1] or '')
+        txt = lambda x, ref: re.sub(r'<[^>]+>', '', cel(x, ref))
+        num = lambda x, ref: (lambda m: float(m.group(1)) if m else None)(re.search(r'<v>([^<]*)</v>', cel(x, ref)))
+        for nombre, (fn, bx, caso_, filas) in libros.items():
+            zx = zipfile.ZipFile(io.BytesIO(bx))
+            ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno'],
+               f'libro {nombre}: paquete íntegro con las cuatro hojas')
+            ins_ = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', hoja(bx, 1), re.S))
+            ok(f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4)),
+               f'libro {nombre}: el nombre del escenario solo en Instrucciones; la nota libre no viaja')
+            cf, gx, ax = hoja(bx, 2), hoja(bx, 3), hoja(bx, 4)
+            pes = caso_.get('pesos', {i: 1 for i in IDS})
+            ok(all(num(cf, f'D{10 + k}') == pes[i] and num(cf, f'F{10 + k}') == pes[i] for k, i in enumerate(IDS)) and txt(cf, 'F9') == 'Peso exportado',
+               f'libro {nombre}: pesos del escenario en «Peso» y «Peso exportado» (sin reinicializar)')
+            ok(txt(cf, 'B4') == caso_.get('modo', 'redondeo') and num(cf, 'B5') == caso_.get('paso', 1) and num(cf, 'B8') == caso_.get('precision', 0.01),
+               f'libro {nombre}: interpretación, paso y precisión del escenario')
+            vals = caso_['valores']; cols = {i: chr(66 + k) for k, i in enumerate(IDS)}
+            ok(txt(gx, 'A4') == 'Alumno/a 1' and all(num(gx, f'{cols[i]}4') == vals.get(i) for i in IDS) and txt(ax, 'B3') == 'Alumno/a 1'
+               and len(re.findall(r'<row r="', gx)) == 3 + filas + 1,
+               f'libro {nombre}: valores del escenario en «Alumno/a 1» (vacío = pendiente, 0 escrito), seleccionada en Alumno; {filas} filas + fila final')
+            ob = caso_['objetivo']
+            ok((num(ax, 'B4') == ob and num(ax, 'B5') is None) if isinstance(ob, (int, float)) else (num(ax, 'B5') == ob['min'] and num(ax, 'B6') == ob['max'] and num(ax, 'B4') is None),
+               f'libro {nombre}: objetivo del escenario')
+        # LibreOffice recalcula los libros descargados: Alumno frente al motor web y al corte parcial
+        SOFFICE = shutil.which('soffice') or shutil.which('libreoffice')
+        ok(bool(SOFFICE), 'LibreOffice disponible (obligatorio para recalcular los libros descargados; la CI lo instala)')
+        if SOFFICE:
+            td = tempfile.mkdtemp(prefix='libro_esc_')
+            for k, (nombre, (fn, bx, caso_, filas)) in enumerate(libros.items()): open(os.path.join(td, f'l{k}.xlsx'), 'wb').write(bx)
+            rr = subprocess.run([SOFFICE, '--headless', '--norestore', f'-env:UserInstallation=file://{td}/perfil', '--calc', '--convert-to', 'xlsx', '--outdir',
+                                 os.path.join(td, 'calc')] + [os.path.join(td, f'l{k}.xlsx') for k in range(len(libros))], capture_output=True, text=True, timeout=600)
+            ok(rr.returncode == 0, f'LibreOffice recalcula los {len(libros)} libros descargados')
+            casos = [dict({'esquema': 'educapp.caso.v1', 'catalogo': {'id': CATID, 'version': CATV}, 'pesos': {i: 1 for i in IDS}, 'valores': {}, 'objetivo': 7,
+                           'modo': 'redondeo', 'paso': 1, 'precision': 0.01}, **c) for (_, _, c, _) in libros.values()]
+            hj = os.path.join(td, 'h.js'); open(hj, 'w').write(
+                "const fs=require('fs'),vm=require('vm');const c={};c.globalThis=c;vm.createContext(c);for(const f of process.argv.slice(2,5))vm.runInContext(fs.readFileSync(f,'utf8'),c);"
+                "const X=JSON.parse(fs.readFileSync(process.argv[5],'utf8'));const ids=X.ids;"
+                "process.stdout.write(JSON.stringify(X.casos.map(k=>({r:c.F2_MOTOR.calcular(c.F2_CASO.entrada(k,c.F2_MOTOR,ids)),"
+                "cp:c.F2_PESOS.corteParcial({criterios:X.crit,pesos:k.pesos,valores:k.valores})}))));")
+            xj = os.path.join(td, 'x.json'); json.dump({'ids': IDS, 'casos': casos, 'crit': [{'id': c['id'], 'grupo': c['padre']} for c in datos['criterios']]}, open(xj, 'w'))
+            esp = json.loads(subprocess.run(['node', hj, F['evaluacion.js'], F['caso.js'], os.path.join(D, 'src', 'f2', 'motor', 'pesos.js'), xj],
+                                            capture_output=True, text=True, check=True).stdout)
+            def valores_calc(path):
+                zz = zipfile.ZipFile(path); nm = zz.namelist()
+                ss = [re.sub(r'<[^>]+>', '', m) for m in re.findall(r'<si>(.*?)</si>', zz.read('xl/sharedStrings.xml').decode(), re.S)] if 'xl/sharedStrings.xml' in nm else []
+                x = zz.read('xl/worksheets/sheet4.xml').decode(); v = {}
+                for ref, at, body in re.findall(r'<c r="([A-Z]+\d+)"([^>]*?)(?:/>|>(.*?)</c>)', x, re.S):
+                    m = re.search(r'<v>(.*?)</v>', body or '', re.S); t = re.search(r't="(\w+)"', at)
+                    v[ref] = '' if not m else (ss[int(m.group(1))] if t and t.group(1) == 's' else (m.group(1) if t and t.group(1) in ('str', 'inlineStr', 'e') else float(m.group(1))))
+                return v
+            cerca = lambda a, b: (a in ('', None)) if b is None else (isinstance(a, float) and abs(a - b) <= 1e-6 * max(1, abs(b)))
+            EST = {'compatible': 'Objetivo compatible', 'incompatible': 'Objetivo incompatible', 'calculado': 'Sin nota objetivo: cálculo directo'}
+            for k, (nombre, (fn, bx, caso_, filas)) in enumerate(libros.items()):
+                A_ = valores_calc(os.path.join(td, 'calc', f'l{k}.xlsx')); r_, cp_ = esp[k]['r'], esp[k]['cp']
+                hq = r_.get('horquillas', {})
+                horq = all((A_.get(f'G{20 + j}', '') == '' and A_.get(f'H{20 + j}', '') == '') if i not in hq else
+                           (cerca(A_.get(f'G{20 + j}'), hq[i]['minMostrado']) and cerca(A_.get(f'H{20 + j}'), hq[i]['maxMostrado'])) for j, i in enumerate(IDS))
+                pendiente = any(i not in caso_['valores'] for i in IDS)
+                ok(A_.get('B9') == EST[r_['estado']] and cerca(A_.get('B12'), r_['alcanzable']['min']) and cerca(A_.get('B13'), r_['alcanzable']['max']) and horq
+                   and cerca(A_.get('B14'), r_['propuesta']['mostrado'] if r_.get('propuesta') else None)
+                   and cerca(A_.get('B15'), cp_['nota'] if pendiente else None) and cerca(A_.get('B16'), cp_['cobertura'] / 100),
+                   f'libro {nombre} recalculado: estado, alcanzable, horquillas, propuesta, nota parcial y cobertura coinciden con el motor web')
+            shutil.rmtree(td, ignore_errors=True)
+        # sin modelo disponible (p. ej. FP bloqueada, EV-B1) no se ofrece el libro
+        q.route(PE, lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8',
+                                                body=rd(PAGE).replace('"disponible": true', '"disponible": false', 1)))
+        q.goto(PE); q.wait_for_selector('html[data-listo="1"]')
+        ok(q.locator('#esc li.item').count() == 3 and q.locator('[data-xlsx]').count() == 0 and q.locator('select[data-filas]').count() == 0,
+           'libro: con el modelo no disponible, los escenarios se listan pero no se ofrece el libro Excel')
+        q.unroute(PE); q.goto(PE); q.wait_for_selector('html[data-listo="1"]')
+        if os.path.exists(AXE):
+            q.evaluate(rd(AXE)); viol = q.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']}).then(r=>r.violations.map(v=>v.id+':'+v.nodes.length))")
+            ok(viol == [], f'accesibilidad (axe) con los controles del libro: sin violaciones {viol}')
+        q.set_viewport_size({'width': 390, 'height': 800}); q.wait_for_timeout(150)
+        ov = q.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth'); ok(ov <= 0, f'móvil: sin desplazamiento horizontal con los controles del libro ({ov})')
+        ext2 = [u for u in reqs2 if not u.startswith(f'http://localhost:{PORT}/') and not u.startswith('blob:') and not u.startswith('data:')]
+        ok(not ext2 and not errs2, f'libro: sin peticiones externas ni errores de consola {ext2[:2]} {errs2[:2]}')
         b.close()
 finally:
     S.terminate()

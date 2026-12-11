@@ -52,3 +52,5 @@ ul.lista-imp li[data-imp=invalido]{color:var(--bad)}
 footer{max-width:1180px;margin:0 auto 30px;padding:14px 16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer code{color:var(--ink)}
 @media print{.no-print{display:none!important}body{background:#fff;color:#000}header,.panel,.item{background:#fff;color:#000}}
+.libro{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.libro label{flex-direction:row;align-items:center;gap:6px;font-size:14px}

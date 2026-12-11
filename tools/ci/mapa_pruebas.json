@@ -258,7 +258,7 @@
     {
       "id": "test_copia",
       "path": "tools/test_copia.py",
-      "scope": "F2 · Mis evaluaciones: copia de seguridad JSON, importación con previsualización y exportación CSV",
+      "scope": "F2 · Mis evaluaciones: copia de seguridad JSON, importación con previsualización, exportación CSV y libro Excel del escenario (M6-A3)",
       "required": true,
       "dependencies": []
     },
