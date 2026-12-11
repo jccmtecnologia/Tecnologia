@@ -316,3 +316,73 @@ assert.deepEqual([...wideExam.decode(wideValid.toLowerCase().replace(/(.{4})(?=.
 for(let k=0;k<2000;k++){const idx=[...wideExam.draw()];assert.deepEqual([...wideExam.decode(wideExam.encode(idx)).indices],idx)}
 console.log(`✔ PAU_CONV v2 · alfabeto: el código comunicado (27AABCABIACADAEAAAFT) y ${probados} pares de dos símbolos con I, O, 0 o 1 (${aparentes} parecían válidos) → null con checksum correcto; ${probados1} casos de un símbolo; los códigos válidos de dos símbolos siguen decodificándose`);
 console.log('✔ PAU_CONV v2: 10 000 códigos ida/vuelta, índices dentro de cada pool (encode y decode rechazan los de fuera), inválidos, índices dobles y sorteo ponderado');
+
+// ---------------------------------------------------------------- PR-08: PAU_CONV.convocatoria (examen de pantalla)
+// Esquema 1: el examen de makeExam tal cual, con codigoMax 14 (2025-26 no cambia; lo cubren test_pau_v1 y test_makeexam).
+// Esquema 2: examen «virtual» [escenario, b1..b4, i1..i6]; con «sorteo»: «ponderado», cuatro bloques distintos por peso.
+{
+/* los objetos del contexto vm tienen otros prototipos: se comparan como JSON */
+const eq=(a,b,m)=>assert.deepEqual(JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(b)),m);
+const L8=(id,n)=>({id,groups:[{k:'g',p:Array.from({length:n},(_,i)=>({id:String(i+1),t:id+(i+1),parts:[]}))}]});
+const labs8={};for(let b=1;b<=8;b++)labs8['l'+b]=L8('l'+b,b===8?3:12);
+const PESOS={1:14,2:12,3:20,4:14,5:12,6:14,7:9,8:5};
+const bl={};for(let b=1;b<=8;b++)bl[String(b)]={peso:PESOS[b],nombre:'Bloque nombre '+b,pool:{['l'+b]:['g']}};
+const conv8={id:'2099-00',esquema:2,units:base.units,codigo:{formato:'v2',etiqueta:'27',simbolosPorIndice:1},
+ reglas:base.reglas,bloques:bl,
+ competenciales:{'l1:1':{ce:['CE1'],contexto:'x',apartadoCritico:'a'},'l1:2':{ce:['CE1'],contexto:'x',apartadoCritico:'a'},'l3:5':{ce:['CE1'],contexto:'x',apartadoCritico:'a'}},
+ escenarios:[{id:'no',autorizado:false,bloques:['1','2','3','4'],plantilla:base.escenarios[0].plantilla},
+  {id:'pond',autorizado:true,sorteo:'ponderado',aviso:'Modelo provisional',bloques:['2','4','1','5'],plantilla:[
+  {tipo:'optativo',competencial:false},{tipo:'optativo',competencial:false},{tipo:'unico',competencial:true},{tipo:'unico',competencial:false}]}]};
+const d8={labs:labs8};
+const R=PAU.convocatoria(conv8,d8,{rng:seq(11)});
+assert.equal(R.esquema,2);assert.equal(R.escenario,1,'el primer escenario autorizado');assert.equal(R.ponderado,true);
+assert.equal(R.MAX,10);assert.equal(R.EX.length,4);eq(R.EX.map(e=>e.comp),[false,false,true,true]);
+eq(R.EX.map(e=>e.opts.map(o=>o.k).join('')),['ab','ab','','']);assert.equal(R.EX[2].competencial,true);
+assert.equal(R.codigoMax,17);assert.equal(R.aviso,'Modelo provisional');assert.equal(R.XL.length,0);
+eq(R.bloques.map(b=>[b.id,b.peso,b.problemas,b.competenciales]),[['1',14,12,2],['2',12,12,0],['3',20,12,1],['4',14,12,0],['5',12,12,0],['6',14,12,0],['7',9,12,0],['8',5,3,0]]);
+// reproducible con la misma secuencia
+const A=PAU.convocatoria(conv8,d8,{rng:seq(5)}),B=PAU.convocatoria(conv8,d8,{rng:seq(5)});
+for(let k=0;k<50;k++)eq([...A.draw()],[...B.draw()]);
+// 5000 sorteos: bloques distintos, competencial en un bloque con problemas marcados (1 o 3), problema competencial,
+// ida y vuelta del código (14 símbolos), exam() con el bloque y el nombre del bloque, problemas sin repetir
+const freq={};let comp1=0;
+for(let k=0;k<5000;k++){
+ const idx=R.draw();assert.equal(idx.length,11);assert.equal(idx[0],1);
+ const bs=R.bloquesDe(idx);assert.equal(new Set(bs).size,4);assert.ok(['1','3'].includes(bs[2]),'competencial en '+bs[2]);
+ bs.forEach(b=>{freq[b]=(freq[b]||0)+1});if(bs[2]==='1')comp1++;
+ const c=R.encode(idx);assert.equal(c.replaceAll('-','').length,14);eq([...R.decode(c)],[...idx]);
+ assert.equal(PAU.detect(c,conv8),2);
+ const ex=R.exam(idx);assert.equal(ex.length,4);
+ ex.forEach((x,i)=>{assert.equal(x.e.bloque,bs[i]);assert.equal(x.e.name,'Bloque nombre '+bs[i]);assert.equal(x.e.comp,i>=2);
+  x.opts.forEach(o=>assert.equal(o.p.lab,'l'+bs[i]))});
+ assert.ok(Object.prototype.hasOwnProperty.call(conv8.competenciales,ex[2].opts[0].p.lab+':'+ex[2].opts[0].p.id),'problema competencial');
+ assert.equal(ex[2].e.note,'Ejercicio competencial, sin opciones.');assert.equal(ex[3].e.note,'Ejercicio único, sin opciones.');
+ const ids=ex.flatMap(x=>x.opts.map(o=>o.p.lab+':'+o.p.id));assert.equal(new Set(ids).size,6);
+}
+// el peso influye: el bloque 3 (20) sale más que el 7 (9) y el 8 (5, solo 3 problemas) es el que menos
+assert.ok(freq['3']>freq['7']&&freq['7']>freq['8'],JSON.stringify(freq));
+assert.ok(comp1>0&&comp1<5000,'los dos bloques con competenciales reciben el ejercicio competencial');
+// decode: rechaza bloques que el escenario no produce, etiqueta, escenario no autorizado, códigos v1 y alterados
+const idx0=R.draw(),c0=R.encode(idx0).replaceAll('-','');
+const conBloques=(c,bs)=>{const s=c.slice(0,3)+bs.map(b=>PAU.AB[Number(b)-1]).join('')+c.slice(7,-1);return s+PAU.AB[[...s].reduce((a,ch,i)=>a+(PAU.AB.indexOf(ch)+1)*(i+3),7)%32]};
+const bs0=R.bloquesDe(idx0);
+assert.equal(R.decode(conBloques(c0,[bs0[0],bs0[0],bs0[2],bs0[3]])),null,'bloques repetidos');
+const noComp=['2','4','5','6','7'].filter(b=>!bs0.includes(b))[0];
+assert.equal(R.decode(conBloques(c0,[bs0[0],bs0[1],noComp,bs0[3]])),null,'competencial en un bloque sin problemas marcados');
+assert.equal(R.decode('28'+c0.slice(2)),null,'otra etiqueta');
+assert.equal(R.decode(c0.slice(0,2)+'A'+c0.slice(3)),null,'escenario 0 (no autorizado)');
+assert.equal(R.decode('ABCD-EFGH'),null,'código v1');
+for(let i=0;i<c0.length;i++){const alt=c0.slice(0,i)+(c0[i]==='A'?'B':'A')+c0.slice(i+1);assert.equal(R.decode(alt),null,'alterado '+i)}
+assert.throws(()=>R.encode([0,...idx0.slice(1)]),/mal formado/);
+// sin sorteo: los bloques del escenario y solo ellos
+const fijo={...conv8,escenarios:[{...conv8.escenarios[1],sorteo:undefined,bloques:['2','4','1','5']}]};delete fijo.escenarios[0].sorteo;
+const RF=PAU.convocatoria(fijo,d8,{rng:seq(3)});
+for(let k=0;k<200;k++){const idx=RF.draw();eq([...RF.bloquesDe(idx)],['2','4','1','5']);eq([...RF.decode(RF.encode(idx))],[...idx])}
+// errores: sin escenario autorizado, sorteo desconocido, esquema desconocido; v1 conserva makeExam con codigoMax 14
+assert.throws(()=>PAU.convocatoria({...conv8,escenarios:[conv8.escenarios[0]]},d8),/ningún escenario autorizado/);
+assert.throws(()=>PAU.convocatoria({...conv8,escenarios:[{...conv8.escenarios[1],sorteo:'uniforme'}]},d8),/no admitido/);
+assert.throws(()=>PAU.convocatoria({...conv8,esquema:3},d8),/esquema 3/);
+// imposible: competencial sin ningún bloque con problemas marcados → RangeError tras los intentos
+assert.throws(()=>PAU.convocatoria({...conv8,competenciales:{}},d8,{rng:seq(1)}).draw(),/sorteos de bloques/);
+console.log('✔ PAU_CONV.convocatoria (PR-08): esquema 2 con sorteo ponderado (5000 exámenes: bloques distintos, competencial en bloque marcado, peso, ida y vuelta), bloques fijos, decode estricto y errores');
+}

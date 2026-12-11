@@ -17,6 +17,7 @@
     "test_convocatorias",
     "test_pau_v1",
     "test_makeexam",
+    "test_pau_multiconv",
     "test_curriculo",
     "test_catalogos",
     "test_fuentes",
@@ -136,6 +137,13 @@
       "id": "test_makeexam",
       "path": "tools/test_makeexam.py",
       "scope": "F1 · motor de examen",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pau_multiconv",
+      "path": "tools/test_pau_multiconv.py",
+      "scope": "F1 · interfaz multiconvocatoria PAU",
       "required": true,
       "dependencies": []
     },
@@ -432,7 +440,8 @@
         "test_nucleo",
         "test_pau_store",
         "test_pau_v2",
-        "test_pau_v2_validator"
+        "test_pau_v2_validator",
+        "test_pau_multiconv"
       ]
     },
     {

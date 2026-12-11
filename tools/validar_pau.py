@@ -398,6 +398,8 @@ def reglas_v2(P, data, err, avi, pre):
         w=b.get('peso')
         if not isinstance(w,(int,float)) or isinstance(w,bool) or w<=0:
             err.append(f'{d}.peso: tiene que ser positivo')
+        if 'nombre' in b and (not isinstance(b['nombre'],str) or not b['nombre'].strip()):
+            err.append(f'{d}.nombre: tiene que ser un texto no vacío')
         pool=b.get('pool')
         if not isinstance(pool,dict) or not pool:
             err.append(f'{d}.pool: falta un pool no vacío'); continue
@@ -443,6 +445,20 @@ def reglas_v2(P, data, err, avi, pre):
             err.append(f'{d}.autorizado: tiene que ser booleano')
         if not isinstance(s.get('id'),str) or not s['id'].strip():
             err.append(f'{d}.id: falta identificador')
+        if 'aviso' in s and (not isinstance(s['aviso'],str) or not s['aviso'].strip()):
+            err.append(f'{d}.aviso: tiene que ser un texto no vacío')
+        # PR-08: «sorteo»: «ponderado» → cada examen sortea cuatro bloques distintos por su peso (PAU_CONV.convocatoria);
+        # los bloques del escenario son entonces un ejemplo válido (se comprueban igual que los de un escenario fijo)
+        if 'sorteo' in s and s['sorteo'] != 'ponderado':
+            err.append(f'{d}.sorteo: solo admite «ponderado» (o no declararlo: bloques fijos)')
+        if s.get('sorteo') == 'ponderado':
+            con_pool=[b for b in pool_ids if pool_ids[b]]
+            if len(con_pool) < ne:
+                err.append(f'{d}.sorteo: el sorteo ponderado necesita al menos {ne} bloques con problemas (hay {len(con_pool)})')
+            T0=s.get('plantilla') if isinstance(s.get('plantilla'),list) else []
+            if any(isinstance(x,dict) and x.get('competencial') is True for x in T0) and not any(
+                    any(pid in comp for pid in ids) for ids in pool_ids.values()):
+                err.append(f'{d}.sorteo: ningún bloque tiene problemas marcados como competenciales para el ejercicio competencial')
         T=s.get('plantilla')
         if not isinstance(T,list) or len(T)!=ne:
             err.append(f'{d}.plantilla: tiene que contener {ne} ejercicios'); continue

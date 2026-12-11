@@ -149,7 +149,8 @@ class SelectorRulesTests(unittest.TestCase):
         self.assertEqual(set(p["selected_tests"]), {
             "test_validar_pau", "test_convocatorias", "test_pau_v1",
             "test_makeexam", "test_backup", "test_nucleo",
-            "test_pau_store", "test_pau_v2", "test_pau_v2_validator"
+            "test_pau_store", "test_pau_v2", "test_pau_v2_validator",
+            "test_pau_multiconv"
         })
 
     def test_workflow_change_selects_global(self):
