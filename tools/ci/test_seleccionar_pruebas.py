@@ -52,8 +52,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A24": "tools/plantilla_xlsx.py",
             "A25": "src/tei1/mecanismos/theory.js",
             "A26": "src/tei1/programacion/theory.js",
+            "A27": "src/curriculo/inventario_docencia.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 27)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 28)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -63,6 +64,13 @@ class SelectorRulesTests(unittest.TestCase):
                 else:
                     self.assertFalse(unknown)
                     self.assertTrue(tests or rule.get("global") or rule.get("no_tests"))
+
+    def test_inventory_selects_its_contract_and_portal(self):
+        for path in ("src/curriculo/inventario_docencia.json", "tools/inventario_docencia.py"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertIn("test_inventario_docencia", p["selected_tests"])
+                self.assertIn("test_portales_docencia", p["selected_tests"])
 
     def test_assignment_config_is_global(self):
         p = self.plan(["src/tei2/asignatura.json"])

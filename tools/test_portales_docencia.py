@@ -37,7 +37,9 @@ def exists_from(base, href):
 
 # El mismo inventario estructurado que consume build.py: sin una segunda lista de materias.
 INVENTARIO = json.load(open(os.path.join(D, 'src', 'curriculo', 'inventario_docencia.json'), encoding='utf-8'))
-CATALOGOS = {item['id']: (item['codigo'], item['sid'], item['nombre'])
+sys.path.insert(0, os.path.join(D, 'tools'))
+import inventario_docencia as inv_docencia
+CATALOGOS = {item['id']: (item['codigo'], item['sid'], item['asignatura'], inv_docencia.etiqueta_curso(item))
              for item in INVENTARIO['asignaturas']}
 
 # 1. Salidas y accesos del portal selector
@@ -71,8 +73,19 @@ ok(pf.codes == [v[0] for v in CATALOGOS.values()],
 tabla_match = __import__('re').search(r'<table class="pt-dlt"[^>]*>(.*?)</table>', f2, __import__('re').S)
 tabla_f2 = tabla_match.group(1) if tabla_match else ''
 headers = [x.strip() for x in __import__('re').findall(r'<th scope="col">(.*?)</th>', tabla_f2)]
-ok(headers[:2] == ['Código', 'Asignatura'] and len(headers) >= 3,
+ok(headers[:3] == ['Código', 'Asignatura', 'Curso'] and len(headers) >= 4,
    f'F2: cabeceras de la tabla de capacidades, sin mezclar otras tablas de la página ({headers})')
+# Asignatura y Curso en celdas separadas; el curso es la etiqueta derivada de etapa/cursos/ciclo
+# y «nombre» solo aparece como atributo derivado de compatibilidad.
+filas_tabla = __import__('re').findall(
+    r'<tr data-code="([^"]+)" data-catalog-id="[^"]+" data-nombre="([^"]*)" data-modelo="([^"]*)">'
+    r'<td><code>[^<]+</code></td><th scope="row">([^<]*)</th><td>([^<]*)</td>', tabla_f2)
+esperadas = [(codigo, __import__('html').escape(f'{asignatura} ({curso})'),
+              next(i['modelo_evaluacion'] for i in INVENTARIO['asignaturas'] if i['codigo'] == codigo),
+              __import__('html').escape(asignatura), __import__('html').escape(curso))
+             for codigo, _, asignatura, curso in CATALOGOS.values()]
+ok(filas_tabla == esperadas,
+   'F2: cada fila muestra Asignatura y Curso por separado, con nombre y modelo derivados del inventario')
 pau_configuradas = []
 for sid in (item['sid'] for item in INVENTARIO['asignaturas']):
     config_path = os.path.join(D, 'src', sid, 'asignatura.json')
@@ -85,7 +98,7 @@ ok(('PAU · Profesorado' in headers) == bool(pau_configuradas),
 
 # Cada enlace se incluye solo si el build ha generado su destino.
 expected = set()
-for _, (codigo, sid, nombre) in CATALOGOS.items():
+for _, (codigo, sid, asignatura, curso) in CATALOGOS.items():
     if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
         expected.add(f'../../{sid}/?educapp_context=f2')
     for sub, route in (

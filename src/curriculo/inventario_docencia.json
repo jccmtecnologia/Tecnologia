@@ -1,46 +1,68 @@
 {
-  "schema": "educapp.docencia.inventario.v1",
+  "schema": "educapp.docencia.inventario.v2",
   "asignaturas": [
     {
       "id": "clm-d82-2022.desd",
       "codigo": "DESD",
-      "nombre": "Desarrollo Digital (2.º ESO)",
+      "asignatura": "Desarrollo Digital",
+      "etapa": "ESO",
+      "cursos": [2],
+      "modelo_evaluacion": "competencial",
       "sid": "desd"
     },
     {
       "id": "clm-d82-2022.pror",
       "codigo": "PROR",
-      "nombre": "Proyectos de Robótica (4.º ESO)",
+      "asignatura": "Proyectos de Robótica",
+      "etapa": "ESO",
+      "cursos": [4],
+      "modelo_evaluacion": "competencial",
       "sid": "pror"
     },
     {
       "id": "clm-d82-2022.tecd",
       "codigo": "TECD",
-      "nombre": "Tecnología y Digitalización (ESO)",
+      "asignatura": "Tecnología y Digitalización",
+      "etapa": "ESO",
+      "cursos": [1, 3],
+      "modelo_evaluacion": "competencial",
       "sid": "tecd"
     },
     {
       "id": "clm-d83-2022.dsdo",
       "codigo": "DSDO",
-      "nombre": "Desarrollo Digital (1.º Bachillerato)",
+      "asignatura": "Desarrollo Digital",
+      "etapa": "Bachillerato",
+      "cursos": [1],
+      "modelo_evaluacion": "competencial",
       "sid": "dsdo"
     },
     {
       "id": "clm-d83-2022.ti1",
       "codigo": "TIN1",
-      "nombre": "Tecnología e Ingeniería I (1.º Bachillerato)",
+      "asignatura": "Tecnología e Ingeniería I",
+      "etapa": "Bachillerato",
+      "cursos": [1],
+      "modelo_evaluacion": "competencial",
       "sid": "tei1"
     },
     {
       "id": "clm-d83-2022.ti",
       "codigo": "TIN2",
-      "nombre": "Tecnología e Ingeniería II (2.º Bachillerato)",
+      "asignatura": "Tecnología e Ingeniería II",
+      "etapa": "Bachillerato",
+      "cursos": [2],
+      "modelo_evaluacion": "competencial",
       "sid": "tei2"
     },
     {
       "id": "clm-rd659-2023.dasp",
       "codigo": "DASP",
-      "nombre": "Digitalización aplicada a los sectores productivos (CFGS)",
+      "asignatura": "Digitalización aplicada a los sectores productivos",
+      "etapa": "CFGS",
+      "cursos": [1],
+      "ciclo": "Técnico Superior en Mecatrónica Industrial",
+      "modelo_evaluacion": "fp_resultados_aprendizaje",
       "sid": "dasp"
     }
   ]

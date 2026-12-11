@@ -51,14 +51,17 @@ La tabla maestra deberá presentar, como mínimo, dos columnas independientes:
 
 Los valores de ejemplo reproducen la información identificable en el inventario actual. Los casos genéricos («ESO», «CFGS») deben contrastarse con el catálogo curricular antes de asignarles un curso más específico; no se debe inferir ni inventar un curso.
 
-Campos recomendados del inventario:
+Campos del inventario (esquema `educapp.docencia.inventario.v2`, Fase A, validado por `tools/inventario_docencia.py`):
 - id: identificador curricular estable, conservarlo salvo migración justificada.
 - codigo: código corto, conservarlo.
 - asignatura: denominación de la asignatura/módulo, sin curso embebido.
-- curso: curso o nivel de impartición explícito.
+- etapa: `ESO`, `Bachillerato`, `CFGM` o `CFGS`.
+- cursos: lista ordenada de cursos de impartición (enteros), contrastada con el alcance del catálogo cuando lo declara (p. ej. TECD: 1 y 3).
+- ciclo: solo en FP, denominación del ciclo según el catálogo.
+- modelo_evaluacion: `competencial`, `fp_resultados_aprendizaje` o `pendiente`; debe corresponder a la etapa y a la estructura del catálogo. `pendiente` no detiene el build: genera un aviso y las herramientas deben bloquear el cálculo de esa asignatura (Fase B).
 - sid: identificador técnico de la asignatura/carpeta, conservarlo.
-- modelo_evaluacion: identificador del modelo predeterminado.
-- opcionalmente familia_ensenanza o etapa, si no puede derivarse de forma inequívoca y estable de los datos existentes.
+
+La etiqueta visible del curso («1.º y 3.º ESO», «1.º CFGS · <ciclo>») se genera a partir de etapa, cursos y ciclo; no se guarda. `nombre` («Asignatura (curso)») se conserva solo como etiqueta derivada de compatibilidad generada en el build; no es fuente de verdad y su retirada se hará en una PR posterior. Ni `nombre` ni un `curso` de texto libre se guardan en el inventario.
 
 La interfaz de la tabla maestra debe mostrar Asignatura y Curso en columnas distintas. Evitar mantener una segunda tabla manual de asignaturas o una duplicación divergente de la fuente maestra.
 
