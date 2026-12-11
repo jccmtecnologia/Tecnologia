@@ -7,7 +7,10 @@
    EV-C2: dos formas de ponderar (src/f2/motor/pesos.js, F2_PESOS). «Directa»: peso de cada criterio. «Jerárquica»: peso de cada
    competencia específica y reparto interno de sus criterios (%). La jerárquica es una vista derivada: el caso sigue guardando
    solo el peso efectivo de cada criterio (educapp.caso.v1, sin cambios), de modo que cambiar de forma no cambia el resultado.
-   Una suma distinta de 100 % es un error visible; solo se reescala con el botón «Ajustar a 100 %» (normalización explícita). */
+   Una suma distinta de 100 % es un error visible; solo se reescala con el botón «Ajustar a 100 %» (normalización explícita).
+   EV-D1: con criterios pendientes, «nota parcial sobre lo evaluado» (F2_PESOS.corteParcial): los pendientes no cuentan como 0 y
+   se muestra qué entra, qué queda fuera, los pesos anuales y los del corte y la regla. No cambia la ponderación anual ni se guarda
+   nada nuevo: cada corte (p. ej. «1.ª evaluación») se conserva como escenario con nombre en Mis evaluaciones. */
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-calc').textContent);
@@ -187,6 +190,11 @@ function calcular(){
     if(r.propuesta)cif.push(['Propuesta común',fmt(r.propuesta.mostrado,p)+(r.propuesta.aproximada?' (aproximada)':''),
       'Mismo valor para todos los pendientes; es una referencia, no una recomendación.']);
   }
+  const corte=r.estado!=='error'?corteParcialActual():null;
+  if(corte&&corte.nota!==null&&(r.nota===null||r.nota===undefined))
+    cif.unshift(['Nota parcial (sobre lo evaluado)',fmt(corte.nota,p),
+      `Sobre ${corte.incluidos.length} criterios evaluados (${fmt(corte.cobertura,0.1)} % del peso anual). Los pendientes no cuentan: no es la nota final.`]);
+  pintarParcial(corte&&corte.nota!==null&&(r.nota===null||r.nota===undefined)?corte:null,p);
   $('r-cifras').replaceChildren(...cif.map(([t,v,d])=>h('div',{class:'cifra'},h('span',{text:t}),h('b',{text:v}),h('span',{text:d}))));
   const lista=[...(r.errores||[]).map(e=>e.mensaje),...st.jerAvisos,...(r.avisos||[]).map(a=>a.mensaje)];
   $('r-avisos').replaceChildren(...lista.map(t=>h('li',{text:t})));
@@ -213,6 +221,24 @@ function calcular(){
   });
   $('estado-sr').textContent=ESTADOS[r.estado]+(r.propuesta?`. Propuesta común ${fmt(r.propuesta.mostrado,p)}.`:'.');
   actualizarGuardar();
+}
+
+/* ---------- EV-D1: corte parcial (solo en memoria) ---------- */
+const CODC=new Map(CRIT.map(c=>[c.id,c.codigo]));
+function corteParcialActual(){
+  const valores={}; CRIT.forEach(c=>{const v=num(st.valores[c.id]);if(v!==null)valores[c.id]=v;});
+  const r=P.corteParcial({criterios:CRITG,pesos:pesosNumericos(),valores,escala:ESCALA});
+  return r.ok?r:null;
+}
+function pintarParcial(c,p){
+  const w=$('r-parcial'); if(!w)return;
+  if(!c){w.replaceChildren();w.hidden=true;return;}
+  w.hidden=false;
+  w.replaceChildren(h('details',{class:'como',id:'d-parcial'},h('summary',{},'Qué entra en la nota parcial'),
+    h('p',{class:'muted',text:c.regla}),
+    h('p',{text:'Evaluados: '+c.incluidos.map(x=>`${CODC.get(x.id)} = ${fmt(x.valor,p)} (peso anual ${fmt(x.pesoAnual,0.1)} % → ${fmt(x.pesoCorte,0.1)} % en este corte)`).join(' · ')}),
+    h('p',{text:'Fuera de este corte: '+(c.excluidos.length?c.excluidos.map(x=>`${CODC.get(x.id)} (${x.motivo==='pendiente'?'pendiente':'sin peso'})`).join(' · '):'ninguno')}),
+    h('p',{class:'muted',text:'Para conservar este corte (por ejemplo, «1.ª evaluación»), guárdalo en Mis evaluaciones con ese nombre. La ponderación anual no cambia.'})));
 }
 
 /* ---------- PR-M4a: intercambio con «Mis evaluaciones» (solo por la URL; la calculadora no escribe nada) ---------- */

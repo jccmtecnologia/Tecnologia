@@ -12,6 +12,7 @@
    F2_PESOS.desdeJerarquica({criterios, grupos, internos}, opciones)    → resultado
    F2_PESOS.aJerarquica({criterios, efectivos})                         → {ok, errores, avisos, grupos, internos}
    F2_PESOS.aMetodo(efectivos, criterios)                               → [{id, peso}] en el orden del catálogo
+   F2_PESOS.corteParcial({criterios, pesos, valores, escala})           → nota parcial sobre lo evaluado (EV-D1)
 
    criterios  [{id, grupo}] del catálogo, en su orden (grupo = id de su competencia o RA).
    opciones   {normalizar:true} reescala explícitamente una suma distinta de 100 y lo informa como aviso;
@@ -157,5 +158,35 @@ function aMetodo(efectivos,criterios){
   return congelar(out);
 }
 
-G.F2_PESOS=Object.freeze({VERSION,EPS,TOTAL,desdeDirecta,desdeJerarquica,aJerarquica,aMetodo});
+/* EV-D1 · Corte parcial (MODELO_EVALUACION_Y_REQUISITOS §6.1-§6.2 y §7): valoración sobre los criterios ya evaluados, sin convertir
+   en 0 los pendientes. Los pesos del corte son los pesos anuales de los incluidos renormalizados a 100; la ponderación anual no se
+   modifica. Devuelve {ok, errores, nota (null si no hay ninguno evaluado), incluidos:[{id, valor, pesoAnual, pesoCorte}],
+   excluidos:[{id, motivo:'pendiente'|'peso-0', pesoAnual}], cobertura (% del peso anual que ya está evaluado), regla}.
+   pesos: en cualquier unidad (se reescalan a 100 para informar); valores: {id: número dentro de la escala}. */
+function corteParcial(entrada){
+  const errores=[];
+  if(!esObj(entrada))return congelar({ok:false,errores:[error('entrada-invalida','La entrada no es un objeto.')]});
+  const e=estructura(entrada.criterios); errores.push(...e.errores);
+  const pesos=validarMapa(entrada.pesos,e.ids,'pesos',errores);
+  const esc=entrada.escala===undefined?{min:0,max:10}:entrada.escala;
+  if(!esObj(esc)||!num(esc.min)||!num(esc.max)||!(esc.min<esc.max))errores.push(error('escala-invalida','La escala necesita min y max numéricos, con min < max.'));
+  const valores=esObj(entrada.valores)?entrada.valores:(entrada.valores===undefined?{}:null);
+  if(valores===null)errores.push(error('valores-invalidos','Los valores no son un objeto.'));
+  else for(const k of Object.keys(valores)){
+    if(!e.ids.includes(k))errores.push(error('clave-desconocida',`Valor de un criterio que no es del catálogo: ${k}.`,{id:k}));
+    else if(!num(valores[k])||valores[k]<esc.min||valores[k]>esc.max)errores.push(error('valor-invalido',`El valor de ${k} debe estar entre ${esc.min} y ${esc.max}.`,{id:k}));
+  }
+  if(errores.length)return congelar({ok:false,errores});
+  const W=suma(e.ids.map(id=>pesos[id]));
+  if(!(W>0))return congelar({ok:false,errores:[error('sin-pesos','Todos los pesos son 0: no hay nada que ponderar.')]});
+  const incl=e.ids.filter(id=>pesos[id]>0&&id in valores), WI=suma(incl.map(id=>pesos[id]));
+  const incluidos=incl.map(id=>({id,valor:valores[id],pesoAnual:pesos[id]/W*TOTAL,pesoCorte:pesos[id]/WI*TOTAL}));
+  const excluidos=e.ids.filter(id=>!incl.includes(id)).map(id=>({id,motivo:pesos[id]>0?'pendiente':'peso-0',pesoAnual:pesos[id]/W*TOTAL}));
+  return congelar({ok:true,errores,incluidos,excluidos,
+    nota:incl.length?suma(incl.map(id=>pesos[id]*valores[id]))/WI:null,
+    cobertura:WI/W*TOTAL,
+    regla:'Media ponderada de los criterios evaluados; sus pesos anuales se reescalan a 100 % en este corte. Los pendientes no cuentan (no son 0).'});
+}
+
+G.F2_PESOS=Object.freeze({VERSION,EPS,TOTAL,desdeDirecta,desdeJerarquica,aJerarquica,aMetodo,corteParcial});
 })(typeof globalThis!=='undefined'?globalThis:this);

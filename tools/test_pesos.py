@@ -14,6 +14,8 @@ Especificación: docs/F2/MODELO_EVALUACION_Y_REQUISITOS.md §5.1-§5.2 y §7. Si
 6. Equivalencia de resultado: el motor (evaluacion.js) devuelve exactamente lo mismo con la configuración directa y
    con la jerárquica equivalente, y la nota coincide con la referencia exacta.
 7. Catálogo real de TI II: reparto jerárquico igual → efectivos que suman 100.
+8. EV-D1, corte parcial: nota sobre lo evaluado sin convertir pendientes en 0, pesos del corte renormalizados, cobertura,
+   exclusiones con motivo, errores, igualdad con el motor cuando todo está evaluado y contraste con fracciones exactas.
 
 Uso: python3 tools/test_pesos.py   (necesita node)
 """
@@ -73,8 +75,14 @@ for k in range(120):
     valores = {c['id']: rnd.choice([0, 2.5, 4, 5, 6.75, 8, 10]) for c in crit}
     ref = {c['id']: Fr(grupos[c['grupo']]) * Fr(internos[c['id']]) / 100 for c in crit}
     nota = sum(ref[i] * Fr(str(valores[i])) for i in ref) / 100
+    parcial = {i: v for i, v in valores.items() if rnd.random() < 0.5}
+    inc = [i for i in parcial if ref[i] > 0]
+    wi = sum(ref[i] for i in inc)
+    nota_parcial = float(sum(ref[i] * Fr(str(parcial[i])) for i in inc) / wi) if inc else None
+    cobertura = float(wi / sum(ref.values()) * 100)
     aleatorios.append({'criterios': crit, 'grupos': grupos, 'internos': internos, 'valores': valores,
-                       'ref': {i: float(v) for i, v in ref.items()}, 'nota': float(nota)})
+                       'ref': {i: float(v) for i, v in ref.items()}, 'nota': float(nota),
+                       'parcial': parcial, 'notaParcial': nota_parcial, 'cobertura': cobertura, 'nIncluidos': len(inc)})
 
 TI = json.load(open(os.path.join(D, 'src', 'curriculo', 'clm-d83-2022', 'ti.json'), encoding='utf-8'))
 TI_CRIT = [{'id': e['id'], 'grupo': e['padre']} for e in TI['elementos'] if e['tipo'] == 'criterio']
@@ -202,6 +210,45 @@ chk(t.ok&&cerca(suma(t.efectivos),100)&&crit.every(c=>cerca(t.efectivos[c.id],(1
 const m=P.aMetodo(t.efectivos,crit);
 chk(Array.isArray(m)&&m.length===crit.length&&m.every((x,i)=>x.id===crit[i].id),'aMetodo conserva el orden del catálogo');
 chk(P.aMetodo({a:-1},[{id:'a'}])===null&&P.aMetodo({},[{id:'a'}])===null,'aMetodo rechaza pesos ausentes o negativos');
+// 8. EV-D1 · corte parcial
+const cr=[{id:'a',grupo:'g1'},{id:'b',grupo:'g1'},{id:'c',grupo:'g2'},{id:'d',grupo:'g2'}];
+const cp=P.corteParcial({criterios:cr,pesos:{a:2,b:1,c:1,d:0},valores:{a:6,b:8,d:9}});
+chk(cp.ok&&cerca(cp.nota,20/3)&&cp.incluidos.map(x=>x.id).join()==='a,b'&&cerca(cp.incluidos[0].pesoCorte,200/3)&&cerca(cp.incluidos[0].pesoAnual,50)
+    &&cerca(cp.cobertura,75)&&JSON.stringify(cp.excluidos.map(x=>[x.id,x.motivo]))==='[["c","pendiente"],["d","peso-0"]]',
+    'corte parcial: a=6 (peso 2) y b=8 (peso 1) → 6,67; pesos del corte 66,7 % y 33,3 %; cobertura 75 %; c pendiente y d sin peso, excluidos con motivo');
+const vacio=P.corteParcial({criterios:cr,pesos:{a:1,b:1,c:1,d:1},valores:{}});
+chk(vacio.ok&&vacio.nota===null&&vacio.incluidos.length===0&&vacio.cobertura===0&&vacio.excluidos.every(x=>x.motivo==='pendiente'),
+    'corte parcial sin nada evaluado: nota nula (no 0), cobertura 0 %');
+chk(/no son 0/.test(cp.regla),'corte parcial: la regla aplicada se explica (los pendientes no son 0)');
+const errsP=[
+  [P.corteParcial({criterios:cr,pesos:{a:1,b:1,c:1,d:1},valores:{a:11}}),'valor-invalido','valor fuera de la escala'],
+  [P.corteParcial({criterios:cr,pesos:{a:1,b:1,c:1,d:1},valores:{z:5}}),'clave-desconocida','valor de un criterio ajeno'],
+  [P.corteParcial({criterios:cr,pesos:{a:0,b:0,c:0,d:0},valores:{a:5}}),'sin-pesos','todos los pesos a 0'],
+  [P.corteParcial({criterios:cr,pesos:{a:-1,b:1,c:1,d:1},valores:{a:5}}),'peso-negativo','peso negativo'],
+  [P.corteParcial({criterios:cr,pesos:{a:1,b:1,c:1,d:1},valores:7}),'valores-invalidos','valores que no son un objeto'],
+];
+for(const [r,c,m] of errsP)chk(!r.ok&&cod(r).includes(c),`corte parcial rechaza: ${m} (${c})`);
+let dP=0,dC=0,dS=0,dM=0,nP=0;
+for(const e of DATOS.aleatorios){
+  const crit=e.criterios, jer=P.desdeJerarquica({criterios:crit,grupos:e.grupos,internos:e.internos});
+  if(!jer.ok){dP++;continue;}
+  const r=P.corteParcial({criterios:crit,pesos:jer.efectivos,valores:e.parcial});
+  if(!r.ok){dP++;continue;}
+  if(e.notaParcial===null?r.nota!==null:!cerca(r.nota,e.notaParcial))dP++;
+  if(!cerca(r.cobertura,e.cobertura))dC++;
+  if(r.incluidos.length!==e.nIncluidos||(r.incluidos.length&&!cerca(r.incluidos.reduce((t,x)=>t+x.pesoCorte,0),100)))dS++;
+  if(r.nota!==null)nP++;
+  const todo=P.corteParcial({criterios:crit,pesos:jer.efectivos,valores:e.valores});
+  const ids=crit.map(c=>c.id), mot=M.calcular({metodo:{esquema:'educapp.metodo.v1',catalogo:{id:'x',version:'1'},criterios:P.aMetodo(jer.efectivos,crit)},criteriosCatalogo:ids,valores:e.valores});
+  if(!(todo.ok&&cerca(todo.nota,mot.nota)&&cerca(todo.cobertura,100)))dM++;
+}
+chk(dP===0,`corte parcial: la nota coincide con la referencia exacta (${nP} cortes con nota)`);
+chk(dC===0,'corte parcial: la cobertura coincide con la referencia exacta');
+chk(dS===0,'corte parcial: los pesos del corte de los incluidos suman 100 %');
+chk(dM===0,'corte parcial con todo evaluado: misma nota que el motor y cobertura 100 %');
+const entCP=deepFreeze({criterios:cr,pesos:{a:2,b:1,c:1,d:0},valores:{a:6}});
+let okCP=true; try{const r1=P.corteParcial(entCP),r2=P.corteParcial(entCP);okCP=deepFrozen(r1)&&JSON.stringify(r1)===JSON.stringify(r2);}catch(x){okCP=false;}
+chk(okCP,'corte parcial: puro (entradas congeladas, resultado congelado y determinista)');
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -219,4 +266,4 @@ with tempfile.TemporaryDirectory() as tmp:
 if fails:
     print(f'\nPonderación (EV-C1): {len(fails)} fallo(s)')
     sys.exit(1)
-print('\nPonderación (EV-C1): directa ↔ jerárquica sin cambio de resultado · OK')
+print('\nPonderación (EV-C1/D1): directa ↔ jerárquica sin cambio de resultado y corte parcial · OK')

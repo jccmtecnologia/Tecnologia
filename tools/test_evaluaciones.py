@@ -260,6 +260,10 @@ try:
         res = pg.locator('#recibido .resumen').inner_text()
         ok(m_alc and f'alcanzable {m_alc.group(1)}' in res and m_prop and f'propuesta común {m_prop.group(1)}' in res and 'Objetivo 7 (redondeo)' in res,
            f'recepción: el resumen de Mis evaluaciones coincide con el de la calculadora ({m_alc and m_alc.group(1)}, propuesta {m_prop and m_prop.group(1)})')
+        # EV-D1: nota parcial sobre lo evaluado (3 criterios de peso 1 sobre un total de 15) = 7,5 y 20 % del peso
+        m_par = re.search(r'Nota parcial \(sobre lo evaluado\)\s*([\d,]+)', calc_cifras)
+        ok(m_par and m_par.group(1) == '7,5' and 'nota parcial 7,5 (20 % del peso evaluado)' in res,
+           f'EV-D1: la nota parcial (7,5; 20 % del peso anual evaluado) coincide en la calculadora y en Mis evaluaciones ({m_par and m_par.group(1)})')
         pg.click('#b-guardar-esc'); pg.wait_for_timeout(100)
         ok('Escribe un nombre' in pg.locator('#guardado').inner_text() and claves() == [], 'guardar sin nombre: se avisa y no se guarda nada')
         pg.locator('#r-nombre').fill('Caso tipo 3T'); pg.locator('#r-nota').fill('Prueba de la calculadora'); pg.click('#b-guardar-esc'); pg.wait_for_timeout(200)
