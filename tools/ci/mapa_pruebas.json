@@ -28,6 +28,7 @@
     "test_portales_docencia",
     "test_contexto_navegacion",
     "test_motor_evaluacion",
+    "test_pesos",
     "test_calculadora",
     "test_plantilla",
     "test_evaluaciones",
@@ -216,6 +217,13 @@
       "id": "test_motor_evaluacion",
       "path": "tools/test_motor_evaluacion.py",
       "scope": "F2 · motor de evaluación bidireccional",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pesos",
+      "path": "tools/test_pesos.py",
+      "scope": "F2 · núcleo de ponderación directa y jerárquica (EV-C1)",
       "required": true,
       "dependencies": []
     },
@@ -619,6 +627,7 @@
       ],
       "tests": [
         "test_motor_evaluacion",
+        "test_pesos",
         "test_calculadora",
         "test_plantilla",
         "test_evaluaciones",

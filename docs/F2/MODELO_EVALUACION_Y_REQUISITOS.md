@@ -285,6 +285,8 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 - Pruebas matemáticas de equivalencia, normalización, casos límite y pesos pendientes.
 - Mantener regresión de la calculadora existente.
 
+**EV-C1 (núcleo, 11-12-2026):** `src/f2/motor/pesos.js` (`F2_PESOS`) convierte la autoría directa y la jerárquica en el mapa canónico de pesos efectivos por criterio (suma 100) y la jerárquica de vuelta, sin cambiar los efectivos. Las sumas distintas de 100 son error salvo normalización explícita (`{normalizar:true}`), que se informa como aviso con su factor. Un grupo con peso 0 no interviene y se avisa. El motor (`evaluacion.js`) no cambia: recibe los efectivos como `criterios:[{id, peso}]`. La interfaz, el formato de escenario y exportar/importar corresponden a EV-C2.
+
 ### Fase D — Temporalidad y modelo FP
 - Añadir estados de RA y regla de no reevaluación tras superación.
 - Condición de módulo superado solo con todos los RA alcanzados.
