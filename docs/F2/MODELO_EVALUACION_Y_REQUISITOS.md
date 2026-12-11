@@ -1,0 +1,343 @@
+# EducApp — Modelo de evaluación y requisitos de implementación
+
+**Estado:** decisiones funcionales aprobadas; implementación no autorizada por este documento.  
+**Fecha:** 11-12-2026  
+**Ámbito:** calculadora, evaluación y configuración curricular para ESO, Bachillerato y FP.  
+**Documento normativo asociado:** [EVALUACION_NORMATIVA_CLM.md](../EVALUACION_NORMATIVA_CLM.md).
+
+## 1. Objetivo
+
+Definir un modelo flexible y trazable que permita al docente configurar la evaluación de cada asignatura y curso conforme a su marco curricular, su programación didáctica y la normativa aplicable.
+
+El motor matemático podrá reutilizar componentes, pero los modelos curriculares y las condiciones de superación deben permanecer diferenciados:
+
+- **ESO y Bachillerato:** competencias específicas → criterios de evaluación → evidencias/actividades.
+- **FP (grados D y E):** módulo profesional → resultados de aprendizaje (RA) → criterios de evaluación → evidencias/actividades.
+
+No se debe forzar FP dentro de la estructura de competencias específicas de ESO/Bachillerato.
+
+## 2. Decisiones funcionales aprobadas
+
+1. EducApp admitirá **ponderación jerárquica y ponderación directa**.
+2. La ponderación jerárquica permitirá asignar peso a cada competencia específica (ESO/Bachillerato) o RA (FP), y distribuirlo entre sus criterios.
+3. La ponderación directa permitirá asignar a cada criterio su peso global.
+4. Ambas configuraciones deberán producir resultados equivalentes cuando expresen los mismos pesos globales y se apliquen idénticas reglas de cálculo, normalización y restricciones.
+5. La configuración de asignatura debe separar **asignatura** y **curso** en dos campos/columnas distintos en la tabla maestra.
+6. Cada combinación asignatura–curso tendrá asignado un **modelo de evaluación predeterminado**.
+7. Al abrir Calculadora o Mis evaluaciones, el modelo predeterminado se seleccionará automáticamente según la asignatura y curso elegidos.
+8. El docente podrá cambiar el modelo cuando proceda; el cambio será explícito, visible y quedará asociado a la configuración/escenario, sin alterar el modelo predeterminado del catálogo.
+9. La programación del curso, los resultados parciales y la evaluación final deben mantenerse separados.
+10. No se autoriza modificar, fusionar ni publicar código por el mero hecho de que este documento esté aprobado.
+
+## 3. Separación de asignatura y curso en el inventario maestro
+
+### 3.1. Estado observado
+
+En la referencia consultada, el archivo src/curriculo/inventario_docencia.json contiene registros con campos como id, codigo, nombre y sid. El campo nombre mezcla en algunas filas la asignatura y el curso entre paréntesis, por ejemplo «Desarrollo Digital (2.º ESO)» o «Tecnología e Ingeniería I (1.º Bachillerato)».
+
+### 3.2. Cambio de modelo de datos propuesto
+
+La tabla maestra deberá presentar, como mínimo, dos columnas independientes:
+
+| Asignatura | Curso |
+|---|---|
+| Desarrollo Digital | 2.º ESO |
+| Proyectos de Robótica | 4.º ESO |
+| Tecnología y Digitalización | ESO — curso por concretar en catálogo |
+| Desarrollo Digital | 1.º Bachillerato |
+| Tecnología e Ingeniería I | 1.º Bachillerato |
+| Tecnología e Ingeniería II | 2.º Bachillerato |
+| Digitalización aplicada a los sectores productivos | CFGS — ciclo/curso por concretar |
+
+Los valores de ejemplo reproducen la información identificable en el inventario actual. Los casos genéricos («ESO», «CFGS») deben contrastarse con el catálogo curricular antes de asignarles un curso más específico; no se debe inferir ni inventar un curso.
+
+Campos recomendados del inventario:
+- id: identificador curricular estable, conservarlo salvo migración justificada.
+- codigo: código corto, conservarlo.
+- asignatura: denominación de la asignatura/módulo, sin curso embebido.
+- curso: curso o nivel de impartición explícito.
+- sid: identificador técnico de la asignatura/carpeta, conservarlo.
+- modelo_evaluacion: identificador del modelo predeterminado.
+- opcionalmente familia_ensenanza o etapa, si no puede derivarse de forma inequívoca y estable de los datos existentes.
+
+La interfaz de la tabla maestra debe mostrar Asignatura y Curso en columnas distintas. Evitar mantener una segunda tabla manual de asignaturas o una duplicación divergente de la fuente maestra.
+
+### 3.3. Compatibilidad
+
+Antes de cambiar el esquema:
+- localizar todos los consumidores de inventario_docencia.json;
+- identificar si nombre se usa para presentación, claves, rutas, búsqueda o exportaciones;
+- conservar id, codigo y sid;
+- proporcionar una migración o compatibilidad transitoria para los consumidores que aún lean nombre;
+- no cambiar rutas ni IDs por separar la etiqueta de curso;
+- validar que el inventario sigue siendo único y consistente con los catálogos curriculares.
+
+No borrar nombre hasta confirmar mediante búsqueda y pruebas que ningún consumidor lo necesita. Si se conserva temporalmente, definirlo como etiqueta derivada y no como segunda fuente de verdad.
+
+## 4. Modelo de evaluación predeterminado por asignatura y curso
+
+### 4.1. Identificadores recomendados
+
+- competencial: para ESO y Bachillerato.
+- fp_resultados_aprendizaje: para FP de grados D y E bajo la Orden 201/2024.
+
+Los identificadores son internos de EducApp. No deben presentarse como terminología legal oficial.
+
+### 4.2. Asignación predeterminada
+
+El inventario maestro asignará modelo_evaluacion a cada registro asignatura–curso. Como regla inicial:
+- ESO → competencial.
+- Bachillerato → competencial.
+- FP grados D/E → fp_resultados_aprendizaje.
+
+La asignación se debe confirmar por fila con el catálogo curricular y la etapa real. No inferir FP solo por una etiqueta genérica ni asignar modelo sin fuente.
+
+### 4.3. Comportamiento al abrir Calculadora y Mis evaluaciones
+
+1. El usuario elige o llega con una asignatura y curso identificados.
+2. La aplicación consulta el registro maestro.
+3. Selecciona automáticamente el modelo_evaluacion asignado.
+4. Muestra claramente el modelo activo.
+5. Carga los elementos curriculares compatibles con ese modelo.
+6. Si el docente cambia el modelo, solicita/permite el cambio de forma explícita y lo guarda en el escenario o configuración docente correspondiente.
+7. Al volver a abrir un escenario existente, prevalece la configuración guardada de ese escenario, no un nuevo valor por defecto.
+8. Si falta la asignación o no se puede resolver el modelo, no elegir uno silenciosamente: mostrar error/estado pendiente y bloquear el cálculo que dependa de ese dato.
+
+El modelo predeterminado no debe impedir la flexibilidad docente, pero tampoco debe permitir que un cambio accidental mezcle catálogos incompatibles.
+
+## 5. Configuración de ponderaciones
+
+### 5.1. Modos de configuración
+
+**Jerárquica**
+- ESO/Bachillerato: competencia específica → criterios.
+- FP: RA → criterios.
+- Los pesos internos de los criterios deben sumar el 100 % del grupo al que pertenecen, salvo que se defina y documente otra convención de normalización.
+
+**Directa**
+- El docente asigna el peso global a cada criterio dentro de la materia/módulo.
+- La suma y normalización se muestran explícitamente.
+
+La selección de modo es una preferencia de configuración. No debe crear dos motores de cálculo ni dos fuentes de ponderación.
+
+### 5.2. Modelo canónico interno
+
+Convertir ambos modos a un mapa canónico de pesos efectivos por criterio: criterion_effective_weight[criterion_id].
+
+En modo jerárquico:
+peso_global_criterio = peso_grupo × peso_interno_criterio
+
+En modo directo:
+peso_global_criterio = peso_directo_criterio
+
+La conversión debe preservar la semántica y la precisión decimal. Evitar errores de coma flotante en sumas porcentuales; utilizar una estrategia decimal o una tolerancia explícita y probada.
+
+No mantener simultáneamente valores globales y jerárquicos editables sin una regla de precedencia. Al cambiar de modo:
+- conservar los pesos efectivos;
+- recalcular la representación del modo de destino;
+- mostrar cualquier ajuste de normalización;
+- no cambiar la nota resultante por el mero cambio de interfaz.
+
+### 5.3. Actividades y evidencias
+
+Cada actividad/instrumento podrá asociarse a uno o varios criterios; cada criterio podrá recibir evidencias de varias actividades.
+
+Distinguir:
+- criterion_weight: peso curricular del criterio.
+- evidence_aggregation_method: método de agregación de evidencias del criterio.
+- activity_weight: contribución de una actividad dentro del criterio, si la programación utiliza ponderación de actividades.
+
+El peso de una actividad no debe modificar el peso curricular del criterio ni duplicar el peso cuando una misma actividad evalúa varios criterios.
+
+Los métodos de agregación disponibles (media, media ponderada, última evidencia u otros) deben ser configurables solo si el modelo actual y la programación los respaldan. No introducir métodos nuevos por defecto ni cambiar silenciosamente el comportamiento existente.
+
+## 6. Temporalidad y estados
+
+### 6.1. Separación de niveles temporales
+
+- Configuración/ponderación del curso: programación anual.
+- Registro de evidencias: continuo.
+- Evaluaciones parciales: cortes informativos del progreso.
+- Evaluación final: valoración global del curso conforme a la programación.
+
+La ponderación anual no se reescribe al generar un informe trimestral.
+
+### 6.2. Estados para ESO/Bachillerato
+
+Como mínimo:
+- no planificado;
+- planificado/no iniciado;
+- trabajado/sin evidencia suficiente;
+- evaluado;
+- pendiente de recuperación o nueva evidencia, cuando proceda.
+
+Los criterios no evaluados aún no reciben cero por defecto. El cálculo parcial debe identificar el subconjunto de criterios con evidencias válidas y explicar la normalización que aplique.
+
+No afirmar que todos los criterios o competencias deben evaluarse en cada trimestre.
+
+### 6.3. Estados para FP
+
+Como mínimo:
+- no iniciado;
+- en proceso / evidencia pendiente;
+- evaluado no superado;
+- superado;
+- pendiente de recuperación, cuando proceda.
+
+Reglas:
+- el módulo solo se marca superado cuando se cumplen las condiciones normativas de todos los RA;
+- un RA superado no vuelve a evaluarse;
+- conservar evidencias y trazabilidad de la superación;
+- permitir registrar qué RA son requisito de acceso a la fase de formación en empresa;
+- modelar el supuesto de pérdida del derecho a evaluación continua conforme a la Orden 55/2026: prueba completa de todos los RA mediante sus criterios, sin reutilizar calificaciones parciales anteriores a la pérdida del derecho.
+
+## 7. Reglas de cálculo y garantías
+
+1. Nunca convertir null, pendiente o no trabajado en cero.
+2. Diferenciar nota calculada de condición de superación del módulo FP.
+3. Aplicar las mismas reglas de agregación en los dos modos de ponderación.
+4. Los pesos negativos o inválidos deben producir un error visible.
+5. La suma no válida debe requerir corrección o normalización explícita; no corregir silenciosamente.
+6. Mostrar pesos originales y efectivos.
+7. Mostrar qué criterios/RA entran en cada cálculo y cuáles quedan fuera.
+8. No redondear resultados intermedios salvo que la programación lo exija; redondear al presentar el resultado final según regla documentada.
+9. Mantener trazabilidad desde la calificación hasta actividad/evidencia, criterio y competencia/RA.
+10. La decisión final y la revisión docente permanecen en manos del profesor.
+11. No afirmar compatibilidad con el Cuaderno de Evaluación oficial de EducamosCLM sin una verificación específica de sus reglas o formato.
+12. No mezclar ni reutilizar estructuras curriculares incompatibles entre ESO/Bachillerato y FP.
+
+## 8. Interfaz y experiencia docente
+
+- Mostrar Asignatura y Curso por separado.
+- Mostrar el modelo de evaluación activo y por qué se ha seleccionado (asignación del catálogo).
+- Permitir cambiar entre ponderación jerárquica y directa.
+- Mantener una vista clara de equivalencia de pesos globales por criterio.
+- Mostrar el peso del grupo superior y el peso interno cuando el modo es jerárquico.
+- En modo directo, mostrar el peso global de cada criterio.
+- Permitir volver al modo anterior sin alterar el resultado.
+- Mostrar estados pendientes sin confundirlos con suspensos.
+- En FP, mostrar el estado de cada RA y la condición de superación del módulo de forma inequívoca.
+- Los cambios de configuración deben guardarse por escenario/curso/asignatura según el modelo de persistencia existente; no sobrescribir la programación maestra desde una calculadora de alumno.
+
+## 9. Alcance, exclusiones y dependencias
+
+### Incluido en la futura especificación técnica
+- inventario maestro de asignaturas y cursos;
+- asignación del modelo predeterminado;
+- selección del modelo en Calculadora y Mis evaluaciones;
+- dos modos de configuración de ponderaciones;
+- normalización canónica por criterio;
+- estados y temporalidad;
+- reglas FP para RA y pérdida de evaluación continua;
+- trazabilidad y pruebas.
+
+### Excluido salvo aprobación posterior
+- autenticación o roles;
+- sincronización con EducamosCLM;
+- exportación oficial a EducamosCLM;
+- cambios en F1 o en el motor PAU;
+- rediseño de catálogos curriculares o confirmación de conformidad docente de elementos curriculares;
+- cambios globales de almacenamiento o arquitectura no imprescindibles;
+- nuevas fórmulas de evaluación no previstas en la programación.
+
+### Dependencias que deben identificarse antes de implementar
+- inventario src/curriculo/inventario_docencia.json;
+- catálogos curriculares JSON por materia y versión;
+- generadores de mapa curricular;
+- calculadora F2;
+- Mis evaluaciones;
+- formatos de escenarios guardados/importados/exportados;
+- validadores de catálogos;
+- pruebas específicas y contratos entre módulos.
+
+El implementador debe consultar el estado real de main, ramas, PR, commits y CI antes de actuar. Este documento no sustituye ese preflight.
+
+## 10. Plan de implementación propuesto para Claude
+
+No ejecutar todo como un único cambio transversal. Dividir en entregas pequeñas y verificables:
+
+### Fase A — Inventario y modelo predeterminado
+- Auditar todos los consumidores del inventario.
+- Separar asignatura y curso en campos y columnas.
+- Asignar modelo_evaluacion a cada fila con evidencia del catálogo.
+- Mantener IDs y rutas.
+- Añadir compatibilidad/migración necesaria.
+- Pruebas de esquema, unicidad, mapeo y consumidores.
+
+### Fase B — Selector automático de modelo
+- Al abrir Calculadora, resolver el modelo a partir de asignatura+curso.
+- Repetir en Mis evaluaciones.
+- Persistir override solo donde corresponda (escenario/configuración docente).
+- Reabrir escenarios con su modelo guardado.
+- Pruebas de selección, ausencia de mapping, cambios y persistencia.
+
+### Fase C — Ponderación directa y jerárquica
+- Definir el modelo canónico de pesos efectivos.
+- Incorporar selector de modo.
+- Implementar conversión bidireccional sin cambio de resultado.
+- Pruebas matemáticas de equivalencia, normalización, casos límite y pesos pendientes.
+- Mantener regresión de la calculadora existente.
+
+### Fase D — Temporalidad y modelo FP
+- Añadir estados de RA y regla de no reevaluación tras superación.
+- Condición de módulo superado solo con todos los RA alcanzados.
+- Incorporar régimen de prueba completa por pérdida de evaluación continua.
+- Pruebas específicas FP y contratos con escenarios/importaciones/exportaciones.
+
+### Fase E — Integración y cierre
+- Validar interacciones entre calculadora y Mis evaluaciones.
+- Validar compatibilidad de escenarios previos.
+- Ejecutar regresión de F2 y contratos afectados.
+- Ejecutar suite global en los hitos de CI establecidos y antes de producción.
+- Presentar diff, rama/commit, archivos, pruebas PASS/FAIL/OMITIDA, duración, regresiones y riesgos.
+
+No ejecutar Fases B–E por el hecho de documentar o aprobar la Fase A. Cada fase requiere alcance, exclusiones, criterios de aceptación y autorización correspondiente.
+
+## 11. Criterios de aceptación globales
+
+1. El inventario muestra Asignatura y Curso como columnas independientes.
+2. Cada fila tiene un modelo predeterminado válido o un estado explícito pendiente.
+3. Calculadora y Mis evaluaciones seleccionan el modelo asignado por defecto.
+4. Los escenarios existentes mantienen su modelo y sus resultados.
+5. El docente puede alternar entre ponderación jerárquica y directa.
+6. Los dos modos equivalentes producen exactamente el mismo resultado dentro de la precisión definida.
+7. Los criterios pendientes no se convierten en cero.
+8. Las evaluaciones parciales muestran los elementos incluidos y excluidos.
+9. FP impide superar un módulo si no se han alcanzado todos los RA.
+10. FP no vuelve a evaluar RA superados.
+11. La pérdida de evaluación continua activa el tratamiento completo previsto en la Orden 55/2026.
+12. Las actividades y evidencias mantienen trazabilidad con los criterios.
+13. No hay regresiones en F1 ni en módulos F2 ajenos al scope.
+14. Las pruebas obligatorias ausentes provocan FAIL explícito; OMITIDA nunca cuenta como PASS.
+
+## 12. Protocolo de trabajo y reporte obligatorio
+
+Antes de cada fase:
+- rama y HEAD real;
+- PR abiertas y su estado;
+- CI relevante;
+- archivos y módulos afectados;
+- dependencias compartidas;
+- criterios de aceptación y pruebas.
+
+Al finalizar:
+- rama y commit;
+- diff y archivos;
+- pruebas ejecutadas, omitidas y motivo;
+- resultado PASS / FAIL / OMITIDA;
+- duración por prueba y total, si está disponible;
+- regresiones detectadas;
+- riesgos y limitaciones;
+- PR creada para revisión.
+
+No fusionar ni publicar sin autorización expresa. Una CI correcta no implica que la PR esté integrada.
+
+## 13. Fuentes
+
+Las fuentes normativas y enlaces de apoyo están documentados en [EVALUACION_NORMATIVA_CLM.md](../EVALUACION_NORMATIVA_CLM.md). La guía de EducamosCLM citada allí se refiere al Entorno de Aprendizaje y no debe tomarse como especificación del Cuaderno de Evaluación.
+
+---
+
+**Decisión funcional:** flexibilidad de ponderación jerárquica/directa y selección automática del modelo por asignatura–curso, aprobadas como dirección de producto.  
+**Estado técnico:** pendiente de implementación por fases.  
+**Autorización de fusión/publicación:** no concedida.
