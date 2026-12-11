@@ -1,46 +1,60 @@
 {
-  "schema": "educapp.docencia.inventario.v1",
+  "schema": "educapp.docencia.inventario.v2",
   "asignaturas": [
     {
       "id": "clm-d82-2022.desd",
       "codigo": "DESD",
-      "nombre": "Desarrollo Digital (2.º ESO)",
+      "asignatura": "Desarrollo Digital",
+      "curso": "2.º ESO",
+      "modelo_evaluacion": "competencial",
       "sid": "desd"
     },
     {
       "id": "clm-d82-2022.pror",
       "codigo": "PROR",
-      "nombre": "Proyectos de Robótica (4.º ESO)",
+      "asignatura": "Proyectos de Robótica",
+      "curso": "4.º ESO",
+      "modelo_evaluacion": "competencial",
       "sid": "pror"
     },
     {
       "id": "clm-d82-2022.tecd",
       "codigo": "TECD",
-      "nombre": "Tecnología y Digitalización (ESO)",
+      "asignatura": "Tecnología y Digitalización",
+      "curso": "1.º y 3.º ESO",
+      "modelo_evaluacion": "competencial",
       "sid": "tecd"
     },
     {
       "id": "clm-d83-2022.dsdo",
       "codigo": "DSDO",
-      "nombre": "Desarrollo Digital (1.º Bachillerato)",
+      "asignatura": "Desarrollo Digital",
+      "curso": "1.º Bachillerato",
+      "modelo_evaluacion": "competencial",
       "sid": "dsdo"
     },
     {
       "id": "clm-d83-2022.ti1",
       "codigo": "TIN1",
-      "nombre": "Tecnología e Ingeniería I (1.º Bachillerato)",
+      "asignatura": "Tecnología e Ingeniería I",
+      "curso": "1.º Bachillerato",
+      "modelo_evaluacion": "competencial",
       "sid": "tei1"
     },
     {
       "id": "clm-d83-2022.ti",
       "codigo": "TIN2",
-      "nombre": "Tecnología e Ingeniería II (2.º Bachillerato)",
+      "asignatura": "Tecnología e Ingeniería II",
+      "curso": "2.º Bachillerato",
+      "modelo_evaluacion": "competencial",
       "sid": "tei2"
     },
     {
       "id": "clm-rd659-2023.dasp",
       "codigo": "DASP",
-      "nombre": "Digitalización aplicada a los sectores productivos (CFGS)",
+      "asignatura": "Digitalización aplicada a los sectores productivos",
+      "curso": "1.º CFGS · Mecatrónica Industrial",
+      "modelo_evaluacion": "fp_resultados_aprendizaje",
       "sid": "dasp"
     }
   ]
