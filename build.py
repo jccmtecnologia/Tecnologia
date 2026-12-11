@@ -967,9 +967,12 @@ def construir(sids, opts):
     acciones = {'laboratorio': 'Ver laboratorios', 'mapa': 'Mapa curricular',
                 'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU', 'pauProfesorado': 'PAU · Profesorado'}
     for item in inventario:
-        ident, codigo, nombre, sid = (item.get(k) for k in ('id', 'codigo', 'nombre', 'sid'))
-        if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, nombre, sid)):
+        ident, codigo, asignatura, curso, modelo, sid = (
+            item.get(k) for k in ('id', 'codigo', 'asignatura', 'curso', 'modelo_evaluacion', 'sid'))
+        if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, asignatura, curso, modelo, sid)):
             sys.exit(f'Entrada incompleta en inventario docente: {item!r}')
+        if modelo not in ('competencial', 'fp_resultados_aprendizaje'):
+            sys.exit(f'Modelo de evaluación no admitido en inventario docente: {item!r}')
         enlaces = por_asignatura.get(sid, {})
         def celda_capacidad(columna):
             destino = enlaces.get(columna)
@@ -979,10 +982,11 @@ def construir(sids, opts):
         celdas = ''.join(celda_capacidad(columna) for columna in capacidades)
         filas_docencia.append(
             f'<tr data-code="{esc(codigo)}" data-catalog-id="{esc(ident)}">'
-            f'<td><code>{esc(codigo)}</code></td><th scope="row">{esc(nombre)}</th>{celdas}</tr>')
+            f'<td><code>{esc(codigo)}</code></td><th scope="row">{esc(asignatura)}</th>'
+            f'<td>{esc(curso)}</td>{celdas}</tr>')
     cabeceras = ''.join(f'<th scope="col">{CAPACIDADES_DOCENCIA[c]}</th>' for c in capacidades)
     tabla_docencia = ('<div class="pt-table-wrap" style="overflow-x:auto"><table class="pt-dlt" style="min-width:760px"><thead><tr>'
-                      '<th scope="col">Código</th><th scope="col">Asignatura</th>' + cabeceras
+                      '<th scope="col">Código</th><th scope="col">Asignatura</th><th scope="col">Curso</th>' + cabeceras
                       + '</tr></thead><tbody>' + ''.join(filas_docencia) + '</tbody></table></div>')
     f2_body = ('<section class="panel active"><h2>Herramientas docentes</h2>'
                '<p>Acceso a las herramientas curriculares y de evaluación disponibles por asignatura.</p>'
