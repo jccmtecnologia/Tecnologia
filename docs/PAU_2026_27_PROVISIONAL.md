@@ -17,9 +17,10 @@ No se ha revisado ningún examen modelo de 2026-27.
 | D-04 | Lo que pide la UCLM; con la ampliación; **sin el bloque 8** | Pools de la tabla de abajo. El bloque 8 no se declara en `bloques`: no entra en el sorteo. Sus laboratorios, bancos y datos no cambian (restricción de disponibilidad en el contexto PAU, no eliminación) |
 | D-05 | Competenciales: precedente 2025-26 y problemas con contexto real | 27 problemas marcados (tabla de abajo); provisional hasta PR-14 |
 
-Siguen pendientes: D-06 y D-07 (prefijos y equivalentes; el desplegable de unidades es el de 2025-26 hasta PR-12),
-D-08 (expresión escrita, no se aplica), D-09 (dos opciones respondidas: en pantalla se corrige la marcada), D-10
-(problemas nuevos de estructuras) y D-12 (tamaño del archivo único: 950 KB con esta PR).
+| D-06 / D-07 (PR-12) | Prefijos solo en 2026-27; equivalentes valen con aviso | `correccion = {motor: v2, prefijos: error-de-unidad, equivalentes: aviso}`. El desplegable de 2026-27 añade a cada unidad raíz los prefijos del SI de pico a tera. El número correcto de la unidad pedida escrito con otro prefijo (o con otra unidad de la misma magnitud sin convertir) cuenta como bueno y como **error de unidad** (penalización global). Una unidad equivalente con el valor bien convertido se acepta, con un aviso. 2025-26 no cambia (mismo desplegable y misma corrección) |
+
+Siguen pendientes: D-08 (expresión escrita, no se aplica), D-09 (dos opciones respondidas: en pantalla se corrige la
+marcada), D-10 (problemas nuevos de estructuras) y D-12 (tamaño del archivo único: unos 950 KB).
 
 ## Estructura
 
@@ -27,6 +28,7 @@ D-08 (expresión escrita, no se aplica), D-09 (dos opciones respondidas: en pant
 - Cada simulacro sortea 4 bloques distintos con probabilidad proporcional a su peso (Tabla 4.2); el ejercicio
   competencial va a un bloque del sorteo que tenga problemas marcados como competenciales.
 - Código de examen v2 de 14 símbolos con la etiqueta `27`; 90 minutos; penalización por unidades de la Tabla 4.4.
+- Unidades (PR-12): prefijos de pico a tera; prefijo equivocado = error de unidad; equivalentes con aviso.
 
 ## Bloques y pools
 

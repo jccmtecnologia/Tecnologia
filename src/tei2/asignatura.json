@@ -300,7 +300,7 @@
        "ref": "documento 2026-27, apartado 4.3, p. 8"
       },
       {
-       "texto": "Los errores de unidades, que incluyen el prefijo (de pico a tera), restan de forma global: 1 error, nada; 2 o 3, 0,25; 4 o 5, 0,5; 6 o más, 0,75. En este simulacro el desplegable de unidades sigue siendo el de 2025-26 hasta la PR-12.",
+       "texto": "Los errores de unidades, que incluyen el prefijo (de pico a tera), restan de forma global: 1 error, nada; 2 o 3, 0,25; 4 o 5, 0,5; 6 o más, 0,75. En pantalla, el número de la unidad pedida escrito con otro prefijo cuenta como error de unidad; una unidad equivalente con el valor bien convertido se acepta, con un aviso (D-07 provisional).",
        "ref": "documento 2026-27, apartado 4.3 y Tabla 4.4, p. 8"
       },
       {
@@ -328,8 +328,8 @@
      },
      "correccion": {
       "motor": "v2",
-      "prefijos": "pendiente",
-      "equivalentes": "pendiente"
+      "prefijos": "error-de-unidad",
+      "equivalentes": "aviso"
      },
      "reglas": {
       "ejercicios": 4,

@@ -39,6 +39,8 @@ const prefs=window.PAU_STORE.shared(C.subject);
 /* PR-08: cada montaje registra sus manejadores con esta señal; al cambiar de convocatoria se desmonta entero */
 const AC=new AbortController(),SIG={signal:AC.signal};
 const ESQ=X.esquema,CID=X.id;   /* renderSim tiene su propia X (el examen en curso) */
+/* PR-12: motor de unidades de la convocatoria (v2 solo si declara correccion.prefijos = "error-de-unidad") */
+const AUO=ESQ===2&&X.conf&&X.conf.correccion&&X.conf.correccion.prefijos==='error-de-unidad'?{motor:'v2',equivalentes:X.conf.correccion.equivalentes}:undefined;
 /* longitud del campo del código: con varias convocatorias, la del código más largo de todas, para poder pegar el de
    otra convocatoria y que se reconozca (buscar); con una sola, la de la suya (14 en v1, como siempre) */
 const CMAX=Math.max(X.codigoMax||14,M.codigoMax||0);
@@ -58,9 +60,9 @@ let mode=prefs.get('mode','auto');if(!AU)mode='paper';
 function startExam(idx){S={code:encode(idx),idx,t0:Date.now(),ch:EX.map(e=>e.comp?'':'a'),phase:'run',marks:EX.map(()=>({})),units:0,mode:AU?mode:'paper',ans:{}};save();renderSim();scrollTo({top:0,behavior:'smooth'})}
 const isAuto=()=>S&&S.mode==='auto'&&AU;
 /* enunciado de la opción elegida y, en pantalla, sus campos de respuesta */
-const optBody=(o,i)=>enunHtml(o.p)+(isAuto()?AU.formHtml(o.p,`${i}|${o.k}`,S.ans,S.code):'');
+const optBody=(o,i)=>enunHtml(o.p)+(isAuto()?AU.formHtml(o.p,`${i}|${o.k}`,S.ans,S.code,AUO):'');
 /* corrección automática al entregar: rellena la rúbrica y el contador de unidades (se pueden ajustar después) */
-function autoGrade(){let u=0;exam(S.idx).forEach((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const r=AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code);u+=r.units;
+function autoGrade(){let u=0;exam(S.idx).forEach((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const r=AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code,AUO);u+=r.units;
  Object.entries(r.parts).forEach(([l,v])=>{if(v.mark!=null)S.marks[i][l]=v.mark})});S.units=u;S.autoUnits=u}
 
 function left(){return C.minutes*60-Math.floor((Date.now()-S.t0)/1000)}
@@ -98,7 +100,7 @@ function renderSim(){
  X.map((x,i)=>{const o=x.opts.find(o=>o.k===S.ch[i])||x.opts[0];const other=x.opts.find(q=>q!==o);
   return `<section class="card pau-ex" data-ex="${i}">${exHead(x,i+1)}<p class="pau-chosen">${x.e.comp?'':optName(o.k)+' · '}<b>${esc(o.p.t)}</b> <span class="muted">(${esc(D.labs[o.p.lab].short)} · problema ${o.p.id})</span></p>
   <details><summary>Ver el enunciado</summary>${enunHtml(o.p)}</details><h4>Solución</h4><div class="pau-sol">${o.p.sol}</div>
-  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${(()=>{const G=isAuto()?AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code):null;return o.p.parts.map(pt=>{const m=S.marks[i][pt.l],g=G&&G.parts[pt.l];
+  <div class="pau-rub" role="group" aria-label="Rúbrica del ejercicio ${i+1}">${(()=>{const G=isAuto()?AU.grade(o.p,`${i}|${o.k}`,S.ans,S.code,AUO):null;return o.p.parts.map(pt=>{const m=S.marks[i][pt.l],g=G&&G.parts[pt.l];
    const fb=g&&g.fields.length?`<div class="pau-fb">${g.fields.map(f=>`<div class="pau-fbi ${f.frac>=0.999?'ok':'ko'}">${f.msg}</div>`).join('')}<div class="pau-auto">Corrección automática: <b>${g.mark===1?'completo':g.mark===0.5?'a medias':'mal'}</b></div></div>`:'';
    return `<div class="pau-row"><span class="pau-q"><b>${pt.l})</b> ${pt.q} <span class="pts">${fmt(pt.p)} p</span></span>${fb}<span class="pau-mk">${[[1,'✔ Completo'],[.5,'½ A medias'],[0,'✘ Mal o en blanco']].map(([v,t])=>`<button type="button" data-mk="${i}|${pt.l}|${v}" aria-pressed="${m===v}">${t}</button>`).join('')}</span></div>`}).join('')})()}
   <div class="pau-sub">Ejercicio ${i+1}: <b>${fmt(sc.per[i],3)}</b> / ${fmt(x.e.pts)}</div></div>

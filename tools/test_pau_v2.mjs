@@ -386,3 +386,40 @@ assert.throws(()=>PAU.convocatoria({...conv8,esquema:3},d8),/esquema 3/);
 assert.throws(()=>PAU.convocatoria({...conv8,competenciales:{}},d8,{rng:seq(1)}).draw(),/sorteos de bloques/);
 console.log('✔ PAU_CONV.convocatoria (PR-08): esquema 2 con sorteo ponderado (5000 exámenes: bloques distintos, competencial en bloque marcado, peso, ida y vuelta), bloques fijos, decode estricto y errores');
 }
+
+// ---------------------------------------------------------------- PR-12: motor v2 de unidades (pau_auto.js)
+// Sin opciones, pau_auto es el de 2025-26 (lo cubren test_pau_v1 y correccion.json). Con {motor:'v2'}: catálogo con los
+// prefijos de pico a tera sobre la unidad raíz; número de la unidad pedida con otro prefijo → bueno + error de unidad;
+// unidad equivalente bien convertida → buena con aviso; otra magnitud o sin unidad → error de unidad, como en v1.
+{
+const CL=JSON.parse(readFileSync('src/tei2/pau_claves.json','utf8'));
+const wU={PAU_DATA:{units:CL.units,wrong:CL.wrong}};
+vm.runInNewContext(readFileSync('src/core/js/pau_auto.js','utf8'),{window:wU,console,Math,JSON,Object,Array,String,Number,Map,Set,isFinite,Function});
+const AU=wU.PAU_AUTO,V2={motor:'v2',equivalentes:'aviso'};
+const L1=[...AU.unitList({m:'energia'},'s')],L2=[...AU.unitList({m:'energia'},'s',V2)];
+assert.ok(!L1.includes('TJ')&&!L1.includes('pJ'),'v1 sin prefijos nuevos');
+for(const u of ['pJ','nJ','µJ','mJ','cJ','dJ','daJ','hJ','kJ','MJ','GJ','TJ','J','Wh','kWh','cal','kcal'])assert.ok(L2.includes(u),'v2 incluye '+u);
+assert.equal(L2.filter(u=>u==='kJ').length,1,'sin duplicados');
+assert.deepEqual([...AU.unitList({m:'temp'},'s',V2)].sort(),[...AU.unitList({m:'temp'},'s')].sort(),'temperatura sin prefijos');
+assert.deepEqual([...AU.unitList({m:'energia'},'s')],L1,'v1 estable');
+const prob=(u,m,f)=>({parts:[{l:'a',p:2.5}],k:{d:{},p:{a:[{t:'num',l:'R',f,u,m}]}}});
+const g=(p,val,uu,o)=>{const r=AU.grade(p,'0|a',{'0|a|a|0':val,'0|a|a|0|u':uu},'S',o);return {ok:r.parts.a.mark===1,u:r.units,msg:r.parts.a.fields[0].msg}};
+const E=prob('J','energia','5000'),Tm=prob('°C','temp','25'),Pk=prob('kW','potencia','2.5');
+let r=g(E,'5000','J',V2);assert.ok(r.ok&&r.u===0&&!/aviso/.test(r.msg),'unidad pedida');
+r=g(E,'5','kJ',V2);assert.ok(r.ok&&r.u===0&&/aviso: unidad equivalente/.test(r.msg),'equivalente con aviso');
+r=g(E,'5','kJ');assert.ok(r.ok&&r.u===0&&!/aviso/.test(r.msg),'v1: equivalente sin aviso (como 2025-26)');
+r=g(E,'5','kJ',{motor:'v2',equivalentes:'pendiente'});assert.ok(r.ok&&r.u===0&&!/aviso/.test(r.msg),'v2 con equivalentes pendiente: se acepta sin aviso');
+r=g(E,'5000','kJ',V2);assert.ok(r.ok&&r.u===1&&/prefijo o unidad sin convertir/.test(r.msg),'prefijo equivocado: bueno + error de unidad');
+r=g(E,'5000','kJ');assert.ok(!r.ok&&r.u===0,'v1: prefijo equivocado = número mal (como 2025-26)');
+r=g(E,'5000','TJ',V2);assert.ok(r.ok&&r.u===1,'prefijo nuevo (TJ) también');
+r=g(E,'0.005','MJ',V2);assert.ok(r.ok&&r.u===0&&/aviso/.test(r.msg),'MJ convertido');
+r=g(E,'5000','W',V2);assert.ok(r.ok&&r.u===1&&/no es de esta magnitud/.test(r.msg),'otra magnitud: error de unidad');
+r=g(E,'5000','',V2);assert.ok(r.ok&&r.u===1&&/falta la unidad/.test(r.msg),'sin unidad: error de unidad');
+r=g(E,'4000','J',V2);assert.ok(!r.ok&&r.u===0,'número mal');
+r=g(E,'4','kJ',V2);assert.ok(!r.ok&&r.u===0,'número mal en otra unidad');
+r=g(Tm,'298.15','K',V2);assert.ok(r.ok&&r.u===0&&/aviso/.test(r.msg),'temperatura equivalente');
+r=g(Pk,'2500','W',V2);assert.ok(r.ok&&r.u===0&&/aviso/.test(r.msg),'kW pedido, W convertido');
+r=g(Pk,'2.5','MW',V2);assert.ok(r.ok&&r.u===1,'kW pedido, MW sin convertir');
+const h=AU.formHtml(E,'0|a',{},'S',V2);assert.ok(h.includes('>TJ<')&&!AU.formHtml(E,'0|a',{},'S').includes('>TJ<'),'el desplegable v2 lleva TJ; el v1, no');
+console.log('✔ PAU_AUTO v2 (PR-12): catálogo pico–tera sin duplicados, prefijo equivocado = error de unidad con el valor bueno, equivalentes con aviso, otra magnitud o sin unidad = error; sin opciones, igual que 2025-26');
+}

@@ -24,6 +24,8 @@ P. Herramientas PAU del profesorado con 2026-27 (PR-10): ?conv=, bloque por ejer
 L. Textos de los laboratorios (PR-11): recuadro «PAU 2026-27» con su bloque y su peso en la teoría de los 11
    laboratorios de TI II, los dos cursos en los pies de impresión, sin tocar los bancos (banco.js); en «Criterios» de
    2026-27, enlace al documento oficial
+U. Unidades (PR-12): en un simulacro de 2026-27 en pantalla los desplegables llevan el catálogo v2 (pico–tera); en
+   2025-26, el de siempre; la corrección marca el prefijo equivocado como error de unidad
 V. Validador: «inicial» inexistente o v2 sin escenario autorizado → error
 Uso: python3 tools/test_pau_multiconv.py   (necesita node, sympy y Playwright con Chrome; construye dist/ y la copia)
 """
@@ -341,6 +343,35 @@ try:
            'C4: el archivo único también abre 2026-27 con su aviso')
         ctx5.close()
 
+        # ---------------------------------------------------------------- U. unidades v2 (PR-12)
+        ctxu = b.new_context(viewport={'width': 1280, 'height': 900}); pu = ctxu.new_page(); eu = []
+        pu.on('pageerror', lambda e: eu.append(str(e))); pu.on('dialog', lambda d: d.accept())
+        pu.goto(U3); pu.wait_for_timeout(600)
+        pu.check('input[name=pauMode][value=auto]')
+        cu = pu.evaluate("__pau.examen.encode(__pau.examen.drawCon(['3','4','1','5']))")
+        pu.fill('#pauCode', cu); pu.click('#pauCodeF button[type=submit]'); pu.wait_for_timeout(400)
+        ops = pu.evaluate("[...document.querySelectorAll('#simApp select[data-a$=\"|u\"]')].map(s=>[...s.options].map(o=>o.textContent))")
+        ok(len(ops) > 0 and any(any(x in o for x in ('TJ', 'TW', 'TPa', 'TN', 'Tm')) for o in ops), f'U: en 2026-27 los desplegables de unidades llevan los prefijos hasta tera ({len(ops)} desplegables)')
+        # un campo con unidad: respuesta correcta en su unidad, y el mismo número con otro prefijo
+        res = pu.evaluate("""(()=>{const S=__pau.S,X=__pau.examen.exam(S.idx);
+          for(let i=0;i<X.length;i++){const o=X[i].opts.find(o=>o.k===S.ch[i])||X[i].opts[0];const k=o.p.k;if(!k)continue;
+            for(const pt of o.p.parts)for(const [j,f] of (k.p[pt.l]||[]).entries()){if(f.t!=='num'||!f.u||!/^(k|M)?(J|W|N|Pa)$/.test(f.u)||f.ev)continue;
+              const A=PAU_AUTO.solve(o.p,i+'|'+o.k),key=i+'|'+o.k+'|'+pt.l+'|'+j,base=f.u.replace(/^(k|M)/,''),otro=f.u===base?'k'+base:base;
+              const B=Object.assign({},A);B[key+'|u']=otro;
+              const g1=PAU_AUTO.grade(o.p,i+'|'+o.k,A,S.code,{motor:'v2'}),g2=PAU_AUTO.grade(o.p,i+'|'+o.k,B,S.code,{motor:'v2'}),g0=PAU_AUTO.grade(o.p,i+'|'+o.k,B,S.code);
+              return {u:f.u,otro,ok1:g1.parts[pt.l].mark,u1:g1.units,ok2:g2.parts[pt.l].fields[j].frac,u2:g2.units,ok0:g0.parts[pt.l].fields[j].frac,u0:g0.units}}}
+          return null})()""")
+        ok(res is None or (res['ok1'] == 1 and res['u1'] == 0 and res['ok2'] == 1 and res['u2'] == 1 and res['ok0'] == 0 and res['u0'] == 0),
+           f'U: con el motor v2, el número de la unidad pedida con otro prefijo es bueno y error de unidad; con el de 2025-26, número mal {res}')
+        pu.select_option('#pauConv', '2025-26'); pu.wait_for_timeout(300)
+        if pu.evaluate("!!__pau.S"):
+            pu.click('#pauQuit'); pu.wait_for_timeout(300)
+        pu.check('input[name=pauMode][value=auto]'); pu.click('#pauGo'); pu.wait_for_timeout(400)
+        ops1 = pu.evaluate("[...document.querySelectorAll('#simApp select[data-a$=\"|u\"]')].map(s=>[...s.options].map(o=>o.textContent))")
+        ok(len(ops1) > 0 and not any(any(x in o for x in ('TJ', 'TW', 'TPa', 'TN', 'Tm', 'pJ')) for o in ops1), f'U: en 2025-26 los desplegables siguen siendo los de siempre ({len(ops1)})')
+        ok(eu == [], f'U: sin errores {eu[:2]}')
+        ctxu.close()
+
         # ---------------------------------------------------------------- P. profesorado con 2026-27 (PR-10)
         UP = f'http://localhost:{PORT}{D}/dist/tei2/profesorado/pau/'
         ctx6 = b.new_context(viewport={'width': 1280, 'height': 900}); p6 = ctx6.new_page(); e6 = []
@@ -411,5 +442,5 @@ finally:
     if ta: shutil.rmtree(ta, ignore_errors=True)
 
 if fails:
-    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10) y textos (PR-11)'); sys.exit(1)
-print('\nOK · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10) y textos (PR-11)')
+    print(f'\nFALLAN {len(fails)} · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10), textos (PR-11) y unidades (PR-12)'); sys.exit(1)
+print('\nOK · interfaz multiconvocatoria (PR-08), 2026-27 provisional (PR-09), profesorado (PR-10), textos (PR-11) y unidades (PR-12)')

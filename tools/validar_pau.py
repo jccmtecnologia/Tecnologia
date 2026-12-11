@@ -368,6 +368,13 @@ def reglas_v2(P, data, err, avi, pre):
     corr=P.get('correccion')
     if not isinstance(corr,dict) or corr.get('motor')!='v2':
         err.append(f'{pre}.correccion.motor: tiene que ser v2')
+    # PR-12: prefijos «error-de-unidad» activa el motor v2 de unidades en pau_auto.js (pico–tera, D-06); equivalentes
+    # «aviso» las acepta con un aviso (D-07). «pendiente» = como 2025-26
+    if isinstance(corr,dict):
+        if corr.get('prefijos','pendiente') not in ('pendiente','error-de-unidad'):
+            err.append(f'{pre}.correccion.prefijos: «pendiente» o «error-de-unidad»')
+        if corr.get('equivalentes','pendiente') not in ('pendiente','aviso'):
+            err.append(f'{pre}.correccion.equivalentes: «pendiente» o «aviso»')
     reglas=P.get('reglas')
     if not isinstance(reglas,dict):
         err.append(f'{pre}.reglas: falta el objeto de reglas'); reglas={}
