@@ -3,13 +3,21 @@
    Almacenamiento: solo F2_ALMACEN (prefijo educapp.f2.motor.); la apariencia la gestiona skin.js (plat.style, plat.palette).
    Sin red. El texto de los datos y de las etiquetas libres se pinta SIEMPRE con textContent. Los casos llegan desde la
    calculadora por el fragmento de la URL (#caso=...), se validan y solo se guardan tras confirmarlos aquí. Los resultados son
-   propuestas para el docente, no calificaciones oficiales. */
+   propuestas para el docente, no calificaciones oficiales.
+   EV-C2: cada configuración y escenario muestra también su ponderación jerárquica derivada (peso de cada competencia), calculada
+   con F2_PESOS a partir de los pesos guardados; no se guarda nada nuevo (educapp.caso.v1 sin cambios). */
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-eval').textContent);
-const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA;
+const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA, P=window.F2_PESOS;
 const IDS=D.criterios.map(c=>c.id), CAT={id:D.catalogo.id,version:D.catalogo.version};
 const COD=new Map(D.criterios.map(c=>[c.id,c.codigo]));
+const CRITG=D.criterios.map(c=>({id:c.id,grupo:c.padre})), CODG=new Map(D.competencias.map(g=>[g.id,g.codigo]));
+/* Peso de cada competencia (%) derivado de los pesos guardados; null si no se puede derivar (p. ej. todo a 0). */
+function porCompetencia(pesos){
+  const d=P.desdeDirecta({criterios:CRITG,pesos},{normalizar:true}); if(!d.ok)return null;
+  const j=P.aJerarquica({criterios:CRITG,efectivos:d.efectivos}); return j.ok?j.grupos:null;
+}
 const $=id=>document.getElementById(id);
 function h(tag,attrs,...kids){
   const e=document.createElement(tag);
@@ -144,6 +152,10 @@ function tarjeta(tipo,r){
   if(res.ok&&tipo==='cfg'){
     const dist=IDS.filter(id=>caso.pesos[id]!==1);
     detalle.push(h('p',{class:'muted',text:dist.length?'Pesos distintos de 1: '+dist.map(id=>`${COD.get(id)} = ${fmt(caso.pesos[id],0.01)}`).join(' · '):'Todos los pesos son 1.'}));
+  }
+  if(res.ok){
+    const g=porCompetencia(caso.pesos);
+    if(g)detalle.push(h('p',{class:'muted','data-por-competencia':'',text:'Peso por competencia: '+Object.keys(g).map(id=>`CE${CODG.get(id)||id} ${fmt(g[id],0.1)} %`).join(' · ')}));
   }
   const clave=tipo+':'+r.id;
   const nombre=h('input',{type:'text',maxlength:String(A.LIMITES.nombre),value:r.nombre,id:'n-'+clave,'data-edit-nombre':clave});

@@ -3,7 +3,7 @@
 
 Especificación: docs/F2/MODELO_EVALUACION_Y_REQUISITOS.md §5.1-§5.2 y §7. Sin navegador ni build: node y Python.
 
-1. Estático: sin DOM, almacenamiento, red, reloj ni azar; en EV-C1 ninguna página de dist/ lo incluye todavía.
+1. Estático: sin DOM, almacenamiento, red, reloj ni azar; desde EV-C2 solo lo incluyen la calculadora y Mis evaluaciones.
 2. Pureza (node, contexto vm sin window ni document; Math.random lanza): API y resultados congelados, entradas
    congeladas sin escrituras, resultados deterministas.
 3. Ejemplos del documento normativo: CE1 40 % × 1.1 50 % = 20 %; RA1 30 % × RA1.a 40 % = 12 %.
@@ -41,7 +41,7 @@ if os.path.isdir(dist):
         for f in files:
             if f.endswith('.html') and 'F2_PESOS' in open(os.path.join(base, f), encoding='utf-8', errors='ignore').read():
                 incluido.append(os.path.relpath(os.path.join(base, f), D))
-ok(not incluido, f'EV-C1: el núcleo aún no se incluye en ninguna página ({incluido or "ninguna"}); la interfaz es EV-C2')
+ok(sorted(incluido) == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html'], f'EV-C2: el núcleo solo se incluye en la calculadora y en Mis evaluaciones ({incluido})')
 
 # ---------------------------------------------------------------- casos (Python, semilla fija) y referencia exacta
 rnd = random.Random(20261211)

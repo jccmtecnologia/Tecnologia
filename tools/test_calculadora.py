@@ -49,9 +49,10 @@ SKIN, ROUGH = rdc('src', 'core', 'js', 'skin.js'), rdc('src', 'core', 'vendor', 
 AJUSTES = rdc('src', 'core', 'js', 'settings.js') + rdc('src', 'core', 'js', 'sketchy.js')
 CALCJS, FXJS = rdc('src', 'f2', 'calculadora.js'), rdc('src', 'core', 'js', 'fuentes.js')
 CASOJS = rdc('src', 'f2', 'motor', 'caso.js')   # PR-M4a: formato de intercambio con «Mis evaluaciones» (puro)
+PESOSJS = rdc('src', 'f2', 'motor', 'pesos.js')   # EV-C2: ponderación directa ↔ jerárquica (puro)
 ok(MOTOR in scripts, 'motor: el código embebido es idéntico a src/f2/motor/evaluacion.js')
-ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, CALCJS, FXJS, AJUSTES],
-   'página: scripts skin.js, rough.js, motor, caso.js, calculadora.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
+ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, PESOSJS, CALCJS, FXJS, AJUSTES],
+   'página: scripts skin.js, rough.js, motor, caso.js, pesos.js, calculadora.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
 TEMAS = rdc('src', 'f2', 'profesorado-temas.css')
 ok(len(styles) == 1 and rdc('src', 'f2', 'calculadora.css') in styles[0] and rdc('src', 'core', 'css', 'fuentes.css') in styles[0] and styles[0].endswith(TEMAS),
    'página: un único bloque de estilos con calculadora.css, fuentes.css y el adaptador de temas sin cambios, este último al final')
@@ -176,6 +177,44 @@ try:
         poner(IDS[0], 6)
         ok(pg.locator('#estado-sr').get_attribute('role') == 'status' and 'Objetivo compatible' in pg.locator('#estado-sr').text_content(),
            'accesibilidad: el resultado se anuncia en una región role="status"')
+        # ---------- EV-C2: ponderación jerárquica (vista derivada; mismo resultado)
+        def jsnum(x):
+            r = repr(round(x, 4)); return r[:-2] if r.endswith('.0') else r
+        GR = [g['id'] for g in COMP if any(c['padre'] == g['id'] for c in CRIT)]
+        NG = {g: sum(1 for c in CRIT if c['padre'] == g) for g in GR}
+        antes = [hq(i) for i in IDS[10:]]
+        pg.select_option('#c-pond', 'jerarquica'); pg.wait_for_timeout(50)
+        gv = pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-grupo]')].map(e=>[e.dataset.grupo,e.value]))")
+        iv = pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-interno]')].map(e=>[e.dataset.interno,e.value]))")
+        ok(pg.locator('[data-peso]').count() == 0 and gv == {g: jsnum(NG[g] / len(CRIT) * 100) for g in GR}
+           and iv == {c['id']: jsnum(100 / NG[c['padre']]) for c in CRIT} and pg.locator('#b-normalizar').is_visible(),
+           'jerárquica: peso de cada competencia (% del total) y reparto interno de sus criterios derivados de los pesos actuales')
+        ok([hq(i) for i in IDS[10:]] == antes and 'Objetivo compatible' in txt('#r-estado') and 'del total' in pg.locator(f'[data-pct="{IDS[0]}"]').inner_text(),
+           'jerárquica: cambiar de forma no cambia el resultado (mismas horquillas)')
+        pg.click('#b-iguales'); pg.wait_for_timeout(50)
+        pj = {c['id']: (100 / len(GR)) / NG[c['padre']] for c in CRIT}; refj = horq(pj, vals, 7, 7)
+        ok(all(hq(i) == f'{es(refj[i][0])} – {es(refj[i][1])}' for i in IDS[10:]) and pg.locator(f'[data-grupo="{GR[0]}"]').input_value() == jsnum(100 / len(GR)),
+           f'jerárquica: «Pesos iguales» reparte por igual entre competencias y dentro de cada una; horquillas [{es(refj[IDS[10]][0])}; {es(refj[IDS[10]][1])}] (referencia en Python)')
+        pg.locator(f'[data-grupo="{GR[0]}"]').fill('50')
+        ok('Revisa los datos' in txt('#r-estado') and 'no 100' in txt('#r-avisos') and pg.locator('#b-guardar').get_attribute('aria-disabled') == 'true',
+           'jerárquica: si las competencias no suman 100 % se explica, no se calcula y no se puede guardar')
+        pg.select_option('#c-pond', 'directa'); pg.wait_for_timeout(50)
+        ok(pg.locator('#c-pond').input_value() == 'jerarquica' and 'antes de volver a la forma directa' in txt('#r-avisos'),
+           'jerárquica: no se vuelve a la forma directa con pesos no válidos (sin correcciones silenciosas)')
+        pg.click('#b-normalizar'); pg.wait_for_timeout(50)
+        tot = 50 + (len(GR) - 1) * 100 / len(GR)
+        pn = {c['id']: ((50 if c['padre'] == GR[0] else 100 / len(GR)) / tot * 100) / NG[c['padre']] for c in CRIT}; refn = horq(pn, vals, 7, 7)
+        ok('Objetivo compatible' in txt('#r-estado') and 'reescalado' in txt('#r-avisos')
+           and all(hq(i) == f'{es(refn[i][0])} – {es(refn[i][1])}' for i in IDS[10:]),
+           'jerárquica: «Ajustar a 100 %» reescala de forma explícita, lo avisa y el cálculo coincide con la referencia')
+        despues = [hq(i) for i in IDS[10:]]
+        pg.select_option('#c-pond', 'directa'); pg.wait_for_timeout(50)
+        ok(pg.locator('[data-grupo]').count() == 0 and pg.locator('[data-peso]').count() == len(CRIT) and [hq(i) for i in IDS[10:]] == despues
+           and pg.locator('#b-normalizar').is_hidden(),
+           'directa: al volver se conservan los pesos efectivos y el resultado')
+        pg.click('#b-iguales'); pg.wait_for_timeout(50)
+        ok(pg.evaluate("[...document.querySelectorAll('[data-peso]')].every(e=>e.value==='1')") and [hq(i) for i in IDS[10:]] == antes,
+           'directa: «Pesos iguales» devuelve el estado inicial')
         # ---------- sin almacenamiento, sin errores, sin red
         acc = pg.evaluate('window.__f2acc.slice()') + pg.evaluate('window.__f2bad.slice()')
         ok(not acc, f'almacenamiento: sin accesos funcionales; solo se admiten plat.style y plat.palette {acc[:3]}')

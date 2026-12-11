@@ -287,6 +287,8 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 
 **EV-C1 (núcleo, 11-12-2026):** `src/f2/motor/pesos.js` (`F2_PESOS`) convierte la autoría directa y la jerárquica en el mapa canónico de pesos efectivos por criterio (suma 100) y la jerárquica de vuelta, sin cambiar los efectivos. Las sumas distintas de 100 son error salvo normalización explícita (`{normalizar:true}`), que se informa como aviso con su factor. Un grupo con peso 0 no interviene y se avisa. El motor (`evaluacion.js`) no cambia: recibe los efectivos como `criterios:[{id, peso}]`. La interfaz, el formato de escenario y exportar/importar corresponden a EV-C2.
 
+**EV-C2 (interfaz, decisión del 11-12-2026: vista derivada, sin `caso.v2`):** la Calculadora ofrece «Forma de ponderar»: directa (peso de cada criterio) o jerárquica (peso de cada competencia y reparto interno de sus criterios, en %). La jerárquica se deriva de los pesos guardados con `F2_PESOS`. Editarla recalcula los pesos efectivos, y el caso sigue guardando solo esos pesos (`educapp.caso.v1` sin cambios), así que cambiar de forma no cambia el resultado. Una suma distinta de 100 % bloquea el cálculo y el guardado hasta corregirla o pulsar «Ajustar a 100 %» (normalización explícita, con aviso). No se puede volver a la forma directa con pesos jerárquicos no válidos. Mis evaluaciones muestra en cada configuración y escenario el peso por competencia derivado. No se recuerda el modo usado ni el reparto interno de una competencia con peso 0.
+
 ### Fase D — Temporalidad y modelo FP
 - Añadir estados de RA y regla de no reevaluación tras superación.
 - Condición de módulo superado solo con todos los RA alcanzados.
