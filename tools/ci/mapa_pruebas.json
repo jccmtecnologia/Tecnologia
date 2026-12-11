@@ -20,6 +20,7 @@
     "test_pau_multiconv",
     "test_curriculo",
     "test_catalogos",
+    "test_inventario_docencia",
     "test_fuentes",
     "test_fuentes_enlaces",
     "test_guarda_f2",
@@ -158,6 +159,13 @@
       "id": "test_catalogos",
       "path": "tools/test_catalogos.py",
       "scope": "F2 · catálogos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_inventario_docencia",
+      "path": "tools/test_inventario_docencia.py",
+      "scope": "F2 · inventario docente (asignatura, etapa, cursos y modelo de evaluación)",
       "required": true,
       "dependencies": []
     },
@@ -555,6 +563,18 @@
       "description": "Generadores de bancos de laboratorios F1",
       "dynamic": "generator_tests",
       "pattern_regex": "^tools/gen_banco_[A-Za-z0-9_]+\\.py$"
+    },
+    {
+      "id": "A27",
+      "description": "Inventario docente F2 y su validador (EV-A): lo consumen build.py y el índice /Docencia/F2/; va antes de A15 para no perder la prueba del portal",
+      "exact": [
+        "src/curriculo/inventario_docencia.json",
+        "tools/inventario_docencia.py"
+      ],
+      "tests": [
+        "test_inventario_docencia",
+        "test_portales_docencia"
+      ]
     },
     {
       "id": "A15",
