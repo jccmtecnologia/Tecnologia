@@ -616,14 +616,15 @@
     },
     {
       "id": "A24",
-      "description": "Motor de evaluación bidireccional de F2: motor, calculadora, plantilla .xlsx y Mis evaluaciones (PR-M1 a PR-M4a); va antes de A16 para que src/f2/motor/, src/f2/calculadora.* y src/f2/evaluaciones.* no caigan en la regla general de src/f2/",
+      "description": "Motor de evaluación bidireccional de F2: motor, calculadora, plantilla .xlsx (generador JS F2_LIBRO desde M6-A1) y Mis evaluaciones (PR-M1 a PR-M4a); va antes de A16 para que src/f2/motor/, src/f2/calculadora.* y src/f2/evaluaciones.* no caigan en la regla general de src/f2/",
       "patterns": [
         "src/f2/motor/",
         "src/f2/calculadora.",
         "src/f2/evaluaciones."
       ],
       "exact": [
-        "tools/plantilla_xlsx.py"
+        "tools/plantilla_xlsx.py",
+        "tools/gen_libro_xlsx.js"
       ],
       "tests": [
         "test_motor_evaluacion",
