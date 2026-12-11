@@ -1,33 +1,37 @@
 #!/usr/bin/env python3
-"""Pruebas de PR-M3: plantilla .xlsx del motor de evaluación bidireccional.
+"""Pruebas del libro .xlsx del motor de evaluación (PR-M3 → M6-A1 → M6-A2).
 
-M6-A1: el generador es src/f2/motor/libro_xlsx.js (F2_LIBRO), el mismo módulo que usará el navegador; el build lo ejecuta con
-node (tools/gen_libro_xlsx.js). tools/plantilla_xlsx.py queda solo como oráculo temporal: las partes XML del paquete deben ser
-idénticas byte a byte a las suyas con los mismos datos (plantilla publicada y los 22 escenarios). Se retira en M6-A2.
+El generador es src/f2/motor/libro_xlsx.js (F2_LIBRO), el mismo módulo que usará el navegador; el build lo ejecuta con node
+(tools/gen_libro_xlsx.js). Desde M6-A2 no hay generador Python: el oráculo es el motor web (F2_MOTOR.calcular para la hoja
+Alumno y F2_PESOS.corteParcial para la nota parcial y la cobertura) y una referencia aritmética en Python para la hoja Grupo.
 
 A. Sin hoja de cálculo: el archivo de dist/descargas/ es el que genera el módulo con los datos de la calculadora (salida
-   determinista), paquete OOXML mínimo sin macros ni vínculos externos, recálculo al abrir, hojas y criterios idénticos
-   al catálogo, procedencia (versión y huella), valores iniciales (pesos iguales, interpretación «redondeo»), solo
-   funciones estándar (sin LET, LAMBDA ni matrices dinámicas) y enlace desde la calculadora.
-B. Con LibreOffice Calc (obligatorio: la CI lo instala; si falta, la prueba FALLA, no se omite): se generan escenarios con
-   valores de entrada, LibreOffice los recalcula y se comparan los resultados de la hoja Alumno con el motor web
-   (src/f2/motor/evaluacion.js, en node) y los de la hoja Grupo con una referencia en Python: estado, objetivo, nota,
-   nota alcanzable, horquillas, propuesta común y su marca de aproximada.
+   determinista), paquete OOXML mínimo sin macros ni vínculos externos, recálculo al abrir, hojas y criterios idénticos al
+   catálogo, procedencia, valores iniciales, solo funciones estándar; M6-A2: precisión, columnas de nota parcial, cobertura y
+   avisos, criterios de peso 0 sombreados, peso exportado con aviso, grupo de N filas (30, 60 y 120) con una fila final marcada
+   que queda dentro de todos los rangos, validaciones y referencias (insertar filas encima la amplía), y rechazo de opciones
+   no válidas.
+B. Con LibreOffice Calc (obligatorio: la CI lo instala; si falta, la prueba FALLA, no se omite): se generan escenarios (los casos
+   mínimos de la especificación M6 y escenarios aleatorios con semilla fija, con distintas precisiones, números de criterios y
+   filas), LibreOffice los recalcula y se comparan Alumno y Grupo con el motor web.
 Usa dist/ generado por build.py (tools/test_all.sh lo genera antes)."""
 import io, json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(D, 'tools'))
-import plantilla_xlsx as PY   # oráculo temporal (M6-A1)
 LIBRO = os.path.join(D, 'src', 'f2', 'motor', 'libro_xlsx.js')
+MOTOR = os.path.join(D, 'src', 'f2', 'motor', 'evaluacion.js')
+PESOS = os.path.join(D, 'src', 'f2', 'motor', 'pesos.js')
 _HARNESS = r'''
 const fs=require('fs'),vm=require('vm'),zlib=require('zlib');
 const [libro,entrada,salida]=process.argv.slice(2);
 const ctx={TextEncoder,Uint8Array,Uint32Array,Map,Object,String,Number,Array,Error,JSON,Math};ctx.globalThis=ctx;vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(libro,'utf8'),ctx,{filename:'libro_xlsx.js'});
 const L=ctx.F2_LIBRO, E=JSON.parse(fs.readFileSync(entrada,'utf8'));
-if(E.constantes){fs.writeFileSync(salida,JSON.stringify({FILAS_GRUPO:L.FILAS_GRUPO,NOMBRE:L.NOMBRE}));process.exit(0);}
+if(E.constantes){fs.writeFileSync(salida,JSON.stringify({FILAS_GRUPO:L.FILAS_GRUPO,FILAS_MAX:L.FILAS_MAX,NOMBRE:L.NOMBRE}));process.exit(0);}
 const comp=b=>new Uint8Array(zlib.deflateRawSync(Buffer.from(b)));
-E.trabajos.forEach((t,k)=>fs.writeFileSync(salida+'.'+k,Buffer.from(L.generar(E.datos,(t&&t._almacenado)?{}:Object.assign({},t||{},{comprimir:comp})))));
+E.trabajos.forEach((t,k)=>{
+  try{fs.writeFileSync(salida+'.'+k,Buffer.from(L.generar(E.datos,(t&&t._almacenado)?Object.assign({},t):Object.assign({},t||{},{comprimir:comp}))));}
+  catch(e){fs.writeFileSync(salida+'.'+k+'.err',String(e&&e.message));}
+});
 '''
 def _node(entrada):
     tmpd = tempfile.mkdtemp(prefix='libro_'); h, e, o = (os.path.join(tmpd, n) for n in ('h.js', 'e.json', 'o'))
@@ -35,22 +39,22 @@ def _node(entrada):
     subprocess.run(['node', h, LIBRO, e, o], check=True, capture_output=True, text=True)
     return tmpd, o
 def generar_lote(datos, pruebas):
-    """Genera con F2_LIBRO (node) un .xlsx por prueba; devuelve la lista de bytes."""
+    """Genera con F2_LIBRO (node) un .xlsx por prueba; devuelve bytes, o la cadena del error si el módulo lo rechaza."""
     tmpd, o = _node({'datos': datos, 'trabajos': list(pruebas)})
-    return [open(f'{o}.{k}', 'rb').read() for k in range(len(pruebas))]
-def generar(datos, prueba=None): return generar_lote(datos, [prueba])[0]
+    return [open(f'{o}.{k}', 'rb').read() if os.path.exists(f'{o}.{k}') else 'ERROR: ' + open(f'{o}.{k}.err', encoding='utf-8').read()
+            for k in range(len(pruebas))]
 _tmpd, _o = _node({'constantes': True}); _K = json.load(open(_o, encoding='utf-8'))
-FILAS_GRUPO, NOMBRE = _K['FILAS_GRUPO'], _K['NOMBRE']
-def partes_iguales(b_js, b_py):
-    """Partes XML idénticas byte a byte; solo se tolera que Python escriba 7.0 y JS 7 en las celdas numéricas."""
-    zj, zp = zipfile.ZipFile(io.BytesIO(b_js)), zipfile.ZipFile(io.BytesIO(b_py))
-    if zj.namelist() != zp.namelist(): return False
-    norm = lambda t: re.sub(rb'<v>(-?\d+)\.0</v>', rb'<v>\1</v>', t)
-    return all(norm(zj.read(n)) == norm(zp.read(n)) for n in zp.namelist())
+FILAS_GRUPO, FILAS_MAX, NOMBRE = _K['FILAS_GRUPO'], _K['FILAS_MAX'], _K['NOMBRE']
+def partes_iguales(a, b):
+    za, zb = zipfile.ZipFile(io.BytesIO(a)), zipfile.ZipFile(io.BytesIO(b))
+    return za.namelist() == zb.namelist() and all(za.read(n) == zb.read(n) for n in za.namelist())
+def col(n):
+    s = ''
+    while n: n, r = divmod(n - 1, 26); s = chr(65 + r) + s
+    return s
 DIST = os.path.join(D, 'dist')
 XLSX = os.path.join(DIST, 'descargas', NOMBRE.format(SID='TEI2'))
 CALC = os.path.join(DIST, 'tei2', 'profesorado', 'calculadora', 'index.html')
-MOTOR = os.path.join(D, 'src', 'f2', 'motor', 'evaluacion.js')
 fails = []
 def ok(c, m):
     print(('✔ ' if c else '✘ ') + m)
@@ -59,15 +63,23 @@ def ok(c, m):
 HTML = open(CALC, encoding='utf-8').read()
 DATOS = json.loads(re.search(r'<script type="application/json" id="f2-calc">(.*?)</script>', HTML, re.S).group(1))
 CRIT = DATOS['criterios']; IDS = [c['id'] for c in CRIT]; N = len(CRIT)
+def datos_n(n):
+    """Catálogo recortado a los n primeros criterios (otro número de competencias y criterios)."""
+    cr = CRIT[:n]; padres = {c['padre'] for c in cr}
+    return {**DATOS, 'criterios': cr, 'competencias': [c for c in DATOS['competencias'] if c['id'] in padres]}
+C1, G0, A1 = 10, 4, 20                     # primeras filas de datos: Configuración, Grupo, Alumno
+def gs(filas): return G0 + filas           # fila final marcada del grupo
+
+def xml_de(b, parte): return zipfile.ZipFile(io.BytesIO(b)).read(parte).decode('utf-8')
+celda = lambda xml, ref: (re.search(rf'<c r="{ref}"[^>]*>(.*?)</c>', xml, re.S) or [None, ''])[1]
+texto = lambda xml, ref: re.sub(r'<[^>]+>', '', celda(xml, ref)).replace('&quot;', '"').replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
 
 # ====================================================================== A. estático
 ok(os.path.exists(XLSX), f'build: existe dist/descargas/{os.path.basename(XLSX)}')
 B = open(XLSX, 'rb').read() if os.path.exists(XLSX) else b''
-_g1, _g2 = generar_lote(DATOS, [None, None])
+_g1, _g2, _alm = generar_lote(DATOS, [None, None, {'_almacenado': True}])
 ok(B == _g1 and _g1 == _g2, 'determinista: el archivo publicado es el que genera F2_LIBRO (node) con los datos de la calculadora, byte a byte')
-ok(partes_iguales(B, PY.generar(DATOS)), 'M6-A1: las partes XML de la plantilla publicada son idénticas byte a byte a las de PR-M3 (tools/plantilla_xlsx.py)')
 ok(zipfile.ZipFile(XLSX).testzip() is None, 'paquete ZIP íntegro (CRC de todas las partes)')
-_alm = generar_lote(DATOS, [{'_almacenado': True}])[0]
 ok(zipfile.ZipFile(io.BytesIO(_alm)).testzip() is None and partes_iguales(_alm, B) and len(_alm) > len(B),
    'sin compresor (como en el navegador): ZIP almacenado, íntegro y con las mismas partes')
 z = zipfile.ZipFile(XLSX)
@@ -81,30 +93,74 @@ ok('vbaProject' not in todo and 'externalLink' not in todo and 'TargetMode="Exte
 wb = z.read('xl/workbook.xml').decode()
 ok(re.findall(r'<sheet name="([^"]+)"', wb) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno'] and 'fullCalcOnLoad="1"' in wb,
    'libro: hojas Instrucciones, Configuración, Grupo y Alumno; recalcula al abrir')
-def textos(hoja): return [re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', z.read(f'xl/worksheets/{hoja}.xml').decode(), re.S)]
-cfg = z.read('xl/worksheets/sheet2.xml').decode()
-celda = lambda xml, ref: (re.search(rf'<c r="{ref}"[^>]*>(.*?)</c>', xml, re.S) or [None, ''])[1]
-codigos = [re.sub(r'<[^>]+>', '', celda(cfg, f'B{10 + i}')) for i in range(N)]
-txt = [re.sub(r'<[^>]+>', '', celda(cfg, f'C{10 + i}')).replace('&quot;', '"').replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>') for i in range(N)]
-ok(codigos == [c['codigo'] for c in CRIT] and txt == [c['texto'] for c in CRIT],
+cfg, gr, al = (z.read(f'xl/worksheets/sheet{k}.xml').decode() for k in (2, 3, 4))
+ok([texto(cfg, f'B{C1 + i}') for i in range(N)] == [c['codigo'] for c in CRIT] and [texto(cfg, f'C{C1 + i}') for i in range(N)] == [c['texto'] for c in CRIT],
    f'Configuración: los {N} criterios del catálogo, con su código y texto, en su orden')
-ok(all(re.search(r'<v>1</v>', celda(cfg, f'D{10 + i}')) for i in range(N)) and 'redondeo' in celda(cfg, 'B4'),
-   'Configuración: pesos iniciales iguales (1) e interpretación por defecto «redondeo»')
-ins = ' '.join(textos('sheet1'))
+ok(all(celda(cfg, f'D{C1 + i}') == '<v>1</v>' and celda(cfg, f'F{C1 + i}') == '<v>1</v>' for i in range(N)) and 'redondeo' in celda(cfg, 'B4')
+   and texto(cfg, 'F9') == 'Peso inicial', 'Configuración: pesos iniciales iguales (1), también en «Peso inicial», e interpretación por defecto «redondeo»')
+ok(texto(cfg, 'A8') == 'Precisión de las horquillas' and celda(cfg, 'B8') == '<v>0.01</v>' and '0.01,0.1,0.5,1' in cfg.replace('&quot;', '"'),
+   'M6-A2 · Configuración: precisión de las horquillas configurable (0,01 por defecto; lista 0,01 · 0,1 · 0,5 · 1)')
+ok(all('No interviene (peso 0)' in celda(cfg, f'G{C1 + i}') for i in range(N)) and texto(cfg, 'G9') == 'Interviene',
+   'M6-A2 · Configuración: columna «Interviene» que identifica los criterios con peso 0')
+ok('SUMPRODUCT(--(D10:D%d&lt;&gt;F10:F%d))' % (C1 + N - 1, C1 + N - 1) in celda(cfg, 'A3'),
+   'M6-A2 · Configuración: aviso visible si algún peso en uso difiere del inicial o exportado')
+ins = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', z.read('xl/worksheets/sheet1.xml').decode(), re.S))
 ok(DATOS['catalogo']['version'] in ins and DATOS['meta']['huella'] in ins and DATOS['meta']['catalogoRuta'] in ins
    and 'no son calificaciones oficiales' in ins and 'EducamosCLM' in ins,
    'Instrucciones: procedencia (ruta, versión y huella del catálogo) y límites (propuestas no oficiales; EducamosCLM)')
+ok(all(t in ins for t in ('nunca cuenta como 0', 'Un 0 escrito es una calificación válida', 'peso 0 no interviene', 'nota parcial',
+                          'cobertura', 'inserta filas encima de la fila final marcada', 'no se sincroniza')),
+   'M6-A2 · Instrucciones: vacío ≠ 0, peso 0, nota parcial y cobertura, ampliación del grupo y copia autónoma')
 formulas = ' '.join(re.findall(r'<f>(.*?)</f>', todo, re.S))
 funciones = set(re.findall(r'([A-Z][A-Z0-9.]*)\(', formulas))
 PERMITIDAS = {'SUM', 'SUMPRODUCT', 'IF', 'AND', 'OR', 'NOT', 'MIN', 'MAX', 'INDEX', 'MATCH', 'COUNTA', 'COUNTIF', 'ISNUMBER',
-              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR'}
+              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR', 'SUBSTITUTE', 'SUMIF'}
 ok(funciones <= PERMITIDAS and '_xlfn' not in formulas, f'fórmulas: solo funciones estándar {sorted(funciones - PERMITIDAS)}')
-ok(len(re.findall(r'<row r="', z.read('xl/worksheets/sheet3.xml').decode())) == 3 + FILAS_GRUPO and 'state="frozen"' in z.read('xl/worksheets/sheet3.xml').decode(),
-   f'Grupo: {FILAS_GRUPO} filas para el alumnado, con etiquetas y cabeceras inmovilizadas')
-al_xml = z.read('xl/worksheets/sheet4.xml').decode()
-cab = [re.sub(r'<[^>]+>', '', celda(al_xml, f'{c}17')) for c in 'ABCDEFGHI']
-ok(cab == ['Criterio', 'Peso', 'Valor del grupo', 'Valor manual', 'Valor usado', 'Situación', 'Horquilla: mínimo', 'Horquilla: máximo', 'Texto del criterio'],
-   'Alumno: las horquillas van antes que el texto del criterio (visibles sin desplazarse)')
+cab_g = [texto(gr, f'{col(2 + N + k)}3') for k in range(7)]
+ok(cab_g == ['Pendientes', 'Nota (si están todos)', 'Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)',
+             'Nota mínima alcanzable', 'Nota máxima alcanzable', 'Avisos'],
+   'M6-A2 · Grupo: pendientes, nota completa, nota parcial, cobertura, mínima, máxima y avisos por alumno')
+ok('<conditionalFormatting sqref="B4:%s%d"><cfRule type="expression" dxfId="0" priority="1"><formula>B$2=0</formula>' % (col(1 + N), gs(FILAS_GRUPO)) in gr
+   and '<dxfs count="1">' in z.read('xl/styles.xml').decode() and f'<conditionalFormatting sqref="A{A1}:I{A1 + N - 1}">' in al,
+   'M6-A2 · criterios con peso 0 sombreados en Grupo (columna entera) y en Alumno (fila)')
+
+def estructura(b, filas, n):
+    """Grupo con `filas` filas + la fila final marcada; todo rango que recorre el grupo termina en esa fila."""
+    g, a = xml_de(b, 'xl/worksheets/sheet3.xml'), xml_de(b, 'xl/worksheets/sheet4.xml'); fin = gs(filas)
+    filas_xml = len(re.findall(r'<row r="', g)) == 3 + filas + 1 and 'Fin del grupo' in texto(g, f'B{fin}')
+    etiquetas = texto(g, f'A{G0 + filas - 1}') == f'Alumno/a {filas}' and f'<c r="A{fin + 1}"' not in g
+    rangos = re.findall(r'Grupo!\$[A-Z]+\$(\d+):\$[A-Z]+\$(\d+)', a)
+    rangos_ok = bool(rangos) and all(int(i) == G0 and int(f) == fin for i, f in rangos)
+    sq = re.findall(r'sqref="([^"]+)"', g)
+    sq_ok = f'B{G0}:{col(1 + n)}{fin}' in sq and all(int(re.findall(r'\d+', s)[-1]) == fin for s in sq if ':' in s) \
+            and f'Grupo!$A${G0}:$A${fin}' in a
+    return filas_xml and etiquetas and rangos_ok and sq_ok
+ok(estructura(B, FILAS_GRUPO, N), f'M6-A2 · Grupo: {FILAS_GRUPO} filas y fila final marcada dentro de todos los rangos, validaciones y referencias (ampliable)')
+_f30, _f120, *_mal = generar_lote(DATOS, [{'filas': 30}, {'filas': 120}, {'filas': 0}, {'filas': FILAS_MAX + 1}, {'filas': 2.5},
+                                          {'precision': 0.2}, {'precision': '0.1'}])
+ok(estructura(_f30, 30, N) and estructura(_f120, 120, N), 'M6-A2 · Grupo de 30 y 120 filas: misma estructura, rangos hasta la fila final marcada')
+ok(all(isinstance(m, str) and m.startswith('ERROR') for m in _mal), f'M6-A2 · opciones no válidas rechazadas (filas 0, {FILAS_MAX + 1} o 2,5; precisión 0,2 o texto)')
+_o1, _n1 = generar_lote(datos_n(1), [{'origen': 'Exportado de «Mis evaluaciones»: escenario «Prueba 3.º B» (12/12/2026).',
+                                     'pesos': {IDS[0]: 2.5}}, None])
+ins_o = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', xml_de(_o1, 'xl/worksheets/sheet1.xml'), re.S))
+cfg_o = xml_de(_o1, 'xl/worksheets/sheet2.xml')
+ok('escenario «Prueba 3.º B»' in ins_o and texto(cfg_o, 'F9') == 'Peso exportado' and celda(cfg_o, 'F10') == '<v>2.5</v>'
+   and celda(cfg_o, 'D10') == '<v>2.5</v>' and 'exportado' in celda(cfg_o, 'A3') and 'Peso exportado' not in xml_de(_n1, 'xl/worksheets/sheet2.xml'),
+   'M6-A2 · origen: Instrucciones identifica el escenario; los pesos se rotulan «Peso exportado» y el aviso se refiere a ellos')
+_c1 = xml_de(_n1, 'xl/worksheets/sheet2.xml')
+ok(texto(_c1, 'C11') == 'Suma de pesos' and texto(_c1, 'A14') == 'CE ' + DATOS['competencias'][0]['codigo'] and '<c r="A15"' not in _c1
+   and texto(xml_de(_n1, 'xl/worksheets/sheet3.xml'), 'C3') == 'Pendientes',
+   'M6-A2 · catálogo de un solo criterio: una fila de criterio y una de competencia en Configuración, sin columnas sobrantes en Grupo')
+COMPS = [c for c in DATOS['competencias'] if any(x['padre'] == c['id'] for x in CRIT)]
+K0 = C1 + N + 2
+ok(texto(cfg, f'A{K0}').startswith('Peso por competencia') and [texto(cfg, f'A{K0 + 1 + k}') for k in range(len(COMPS))] == ['CE ' + c['codigo'] for c in COMPS]
+   and all('SUMIF(' in celda(cfg, f'E{K0 + 1 + k}') for k in range(len(COMPS))),
+   f'M6-A2 · Configuración: peso de cada una de las {len(COMPS)} competencias, derivado de sus criterios')
+ok(all(DATOS['modelo'][k] in ins for k in ('asignatura', 'curso', 'etiqueta')), 'M6-A2 · Instrucciones: asignatura, curso y modelo de evaluación')
+ok(len(re.findall(r'<row r="', al)) >= A1 - 1 + N and [texto(al, f'A{r}') for r in (15, 16)] == ['Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)']
+   and [texto(al, f'{c}{A1 - 1}') for c in 'ABCDEFGHI'] == ['Criterio', 'Peso', 'Valor del grupo', 'Valor manual', 'Valor usado', 'Situación',
+                                                         'Horquilla: mínimo', 'Horquilla: máximo', 'Texto del criterio'],
+   'Alumno: nota parcial y cobertura; las horquillas van antes que el texto del criterio (visibles sin desplazarse)')
 ok(all('orientation="landscape"' in z.read(f'xl/worksheets/sheet{k}.xml').decode() for k in (2, 3, 4)),
    'impresión: Configuración, Grupo y Alumno en horizontal, ajustadas al ancho')
 ok(HTML.count(f'href="../../../descargas/{os.path.basename(XLSX)}"') == 1, 'calculadora: enlaza la plantilla una vez')
@@ -115,43 +171,85 @@ ok(bool(SOFFICE), 'LibreOffice disponible (obligatorio para recalcular las fórm
 if not SOFFICE:
     print(f'\nplantilla F2 · {len(fails)} FALLOS'); sys.exit(1)
 
-rnd = random.Random(20261208)
+rnd = random.Random(20261211)
 def g(vals): return [(f'Alumno/a {j + 1}', v) for j, v in enumerate(vals)]
 ANA = {i: 6 for i in IDS[:10]}
-ESC = []   # (nombre, prueba)
-ESC.append(('exacto', {'modo': 'exacto', 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 7}))
-ESC.append(('redondeo', {'modo': 'redondeo', 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 7}))
-ESC.append(('truncamiento', {'modo': 'truncamiento', 'paso': 0.5, 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 7}))
-ESC.append(('intervalo', {'modo': 'intervalo', 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'desde': 5, 'hasta': 6}))
-ESC.append(('incompatible', {'modo': 'exacto', 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 9.5}))
-ESC.append(('sin-objetivo', {'grupo': [('Ana', ANA)], 'alumno': 'Ana'}))
-ESC.append(('completo', {'grupo': [('Ana', {i: 5 + k % 5 for k, i in enumerate(IDS)})], 'alumno': 'Ana', 'objetivo': 7}))
-ESC.append(('fuera-escala', {'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 7, 'manual': {IDS[0]: 12}}))
-ESC.append(('pesos-cero', {'pesos': {i: 0 for i in IDS}, 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 7}))
-ESC.append(('redondeo-techo', {'modo': 'redondeo', 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 5}))   # el máximo del objetivo limita
-ESC.append(('truncamiento-techo', {'modo': 'truncamiento', 'paso': 0.5, 'grupo': [('Ana', ANA)], 'alumno': 'Ana', 'objetivo': 4.5}))
-ESC.append(('manual-sin-grupo', {'modo': 'exacto', 'manual': {i: 7 for i in IDS[:6]}, 'objetivo': 8}))
+ESC = []   # (nombre, prueba); prueba admite además 'n' (criterios del catálogo) y '_editar' {id: peso escrito en Configuración}
+def e(nombre, **pr): ESC.append((nombre, pr))
+# casos mínimos de la especificación M6 y límites
+e('exacto', modo='exacto', grupo=[('Ana', ANA)], alumno='Ana', objetivo=7)
+e('redondeo', modo='redondeo', grupo=[('Ana', ANA)], alumno='Ana', objetivo=7)
+e('truncamiento', modo='truncamiento', paso=0.5, grupo=[('Ana', ANA)], alumno='Ana', objetivo=7)
+e('intervalo', modo='intervalo', grupo=[('Ana', ANA)], alumno='Ana', desde=5, hasta=6)
+e('incompatible', modo='exacto', grupo=[('Ana', ANA)], alumno='Ana', objetivo=9.5)
+e('sin-objetivo', grupo=[('Ana', ANA)], alumno='Ana')
+e('todo-pendiente', grupo=[('Ana', {}), ('Bea', ANA)], alumno='Ana', objetivo=6)
+e('todos-evaluados', grupo=[('Ana', {i: 5 + k % 5 for k, i in enumerate(IDS)})], alumno='Ana', objetivo=7)
+e('ceros-y-pendientes', grupo=[('Ana', {i: (0 if k % 2 else 7) for k, i in enumerate(IDS[:9])})], alumno='Ana', objetivo=5)
+e('peso-cero', pesos={**{i: 2 for i in IDS}, IDS[0]: 0, IDS[3]: 0}, grupo=[('Ana', {IDS[0]: 9, IDS[1]: 0, IDS[2]: 4})], alumno='Ana', objetivo=5)
+e('peso-cero-solo-pendientes', pesos={i: (1 if i in IDS[:4] else 0) for i in IDS}, grupo=[('Ana', {i: 8 for i in IDS[:4]})], alumno='Ana', objetivo=8)
+e('pesos-fraccionarios', pesos={i: round(100 / N * (1 + k % 3) / 2, 6) for k, i in enumerate(IDS)}, grupo=[('Ana', ANA)], alumno='Ana', objetivo=6.5)
+e('fuera-escala-manual', grupo=[('Ana', ANA)], alumno='Ana', objetivo=7, manual={IDS[0]: 12})
+e('fuera-escala-grupo', grupo=[('Ana', {**ANA, IDS[1]: -1}), ('Bea', ANA)], alumno='Bea', objetivo=7)
+e('pesos-cero', pesos={i: 0 for i in IDS}, grupo=[('Ana', ANA)], alumno='Ana', objetivo=7)
+e('redondeo-techo', modo='redondeo', grupo=[('Ana', ANA)], alumno='Ana', objetivo=5)
+e('truncamiento-techo', modo='truncamiento', paso=0.5, grupo=[('Ana', ANA)], alumno='Ana', objetivo=4.5)
+e('limite-max', modo='exacto', grupo=[('Ana', {i: 10 for i in IDS[:5]})], alumno='Ana', objetivo=10)
+e('limite-min', modo='exacto', grupo=[('Ana', {i: 0 for i in IDS[:5]})], alumno='Ana', objetivo=0)
+e('manual-sin-grupo', modo='exacto', manual={i: 7 for i in IDS[:6]}, objetivo=8)
+e('cambio-alumno-1', grupo=[('Ana', ANA), ('Bea', {i: 3 for i in IDS[:12]})], alumno='Ana', objetivo=6)
+e('cambio-alumno-2', grupo=[('Ana', ANA), ('Bea', {i: 3 for i in IDS[:12]})], alumno='Bea', objetivo=6)
+e('peso-editado', grupo=[('Ana', ANA)], alumno='Ana', objetivo=7, _editar={IDS[0]: 3, IDS[5]: 0})
+# precisión (§4.7) en cada modo
+e('prec-0.1', modo='redondeo', precision=0.1, grupo=[('Ana', ANA)], alumno='Ana', objetivo=7)
+e('prec-0.5', modo='truncamiento', paso=0.5, precision=0.5, grupo=[('Ana', ANA)], alumno='Ana', objetivo=6.5)
+e('prec-1', modo='intervalo', precision=1, grupo=[('Ana', ANA)], alumno='Ana', desde=5.2, hasta=5.4)
+e('prec-1-exacto', modo='exacto', precision=1, grupo=[('Ana', {IDS[0]: 7})], alumno='Ana', objetivo=6.33)
+# distinto número de criterios y grupos de distinto tamaño (la alumna elegida al final del grupo ampliado)
+e('un-criterio', n=1, modo='exacto', grupo=[('Ana', {})], alumno='Ana', objetivo=4)
+e('tres-criterios', n=3, grupo=[('Ana', {IDS[0]: 5})], alumno='Ana', objetivo=6, precision=0.5)
+e('grupo-30', filas=30, grupo=g([{i: (j % 11) for i in IDS[: 1 + j % N]} for j in range(30)]), alumno='Alumno/a 30', objetivo=6)
+e('grupo-120', filas=120, grupo=g([{i: round((j * 7 + k) % 101 / 10, 1) for k, i in enumerate(IDS) if (j + k) % 3} for j in range(120)]),
+  alumno='Alumno/a 118', objetivo=5)
 for k in range(10):
-    pesos = {i: rnd.choice([0, 1, 1, 2, 3, 5, 10, 2.5]) for i in IDS}
-    if not any(pesos.values()): pesos[IDS[0]] = 1
-    grupo = g([{i: round(rnd.uniform(0, 10), rnd.choice([0, 1, 2])) for i in IDS if rnd.random() < 0.55} for _ in range(FILAS_GRUPO)])
-    j = rnd.randrange(FILAS_GRUPO)
+    n = rnd.choice([N, N, N, 5, 2])
+    ids = IDS[:n]
+    pesos = {i: rnd.choice([0, 1, 1, 2, 3, 5, 10, 2.5]) for i in ids}
+    if not any(pesos.values()): pesos[ids[0]] = 1
+    filas = rnd.choice([30, FILAS_GRUPO])
+    grupo = g([{i: round(rnd.uniform(0, 10), rnd.choice([0, 1, 2])) for i in ids if rnd.random() < 0.55} for _ in range(filas)])
+    j = rnd.randrange(filas)
     modo = rnd.choice(['exacto', 'redondeo', 'truncamiento', 'intervalo'])
-    pr = {'pesos': pesos, 'modo': modo, 'paso': rnd.choice([1, 0.5, 0.1]), 'grupo': grupo, 'alumno': grupo[j][0],
-          'manual': {i: round(rnd.uniform(0, 10), 1) for i in IDS if rnd.random() < 0.15}}
+    pr = {'n': n, 'filas': filas, 'pesos': pesos, 'modo': modo, 'paso': rnd.choice([1, 0.5, 0.1]), 'precision': rnd.choice([0.01, 0.01, 0.1, 0.5, 1]),
+          'grupo': grupo, 'alumno': grupo[j][0], 'manual': {i: round(rnd.uniform(0, 10), 1) for i in ids if rnd.random() < 0.15}}
     if modo == 'intervalo':
         a, b = sorted(round(rnd.uniform(2, 9), 1) for _ in range(2)); pr['desde'], pr['hasta'] = a, b
     else: pr['objetivo'] = round(rnd.uniform(1, 9.5), rnd.choice([0, 1]))
     ESC.append((f'aleatorio-{k}', pr))
 
+def ids_de(pr): return IDS[:pr.get('n', N)]
+def pesos_de(pr):
+    """Pesos efectivos: los generados y, encima, los editados a mano en Configuración."""
+    return {i: pr.get('_editar', {}).get(i, pr.get('pesos', {}).get(i, 1)) for i in ids_de(pr)}
 tmp = tempfile.mkdtemp(prefix='plantilla_')
-_lote = generar_lote(DATOS, [pr for _, pr in ESC])
-for (nombre, pr), b in zip(ESC, _lote): open(os.path.join(tmp, nombre + '.xlsx'), 'wb').write(b)
-_dif = [n for (n, pr), b in zip(ESC, _lote) if not partes_iguales(b, PY.generar(DATOS, pr))]
-ok(not _dif, f'M6-A1: en los {len(ESC)} escenarios, las partes XML de F2_LIBRO son idénticas a las de PR-M3 ({_dif or "todas"})')
+for n in sorted({pr.get('n', N) for _, pr in ESC}):
+    lote = [(nm, pr) for nm, pr in ESC if pr.get('n', N) == n]
+    for (nm, pr), b in zip(lote, generar_lote(datos_n(n), [{k: v for k, v in pr.items() if k not in ('n', '_editar')} for _, pr in lote])):
+        if pr.get('_editar'):   # el docente cambia pesos en Configuración: se reescribe la celda D del criterio
+            zin = zipfile.ZipFile(io.BytesIO(b)); buf = io.BytesIO(); zout = zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED)
+            for parte in zin.namelist():
+                d = zin.read(parte)
+                if parte == 'xl/worksheets/sheet2.xml':
+                    s = d.decode()
+                    for i, w in pr['_editar'].items():
+                        r = C1 + IDS.index(i); s, k2 = re.subn(rf'(<c r="D{r}"[^>]*>)<v>[^<]*</v>', rf'\g<1><v>{w}</v>', s); assert k2 == 1
+                    d = s.encode()
+                zout.writestr(parte, d)
+            zout.close(); b = buf.getvalue()
+        open(os.path.join(tmp, nm + '.xlsx'), 'wb').write(b)
 out = os.path.join(tmp, 'calc')
 r = subprocess.run([SOFFICE, '--headless', '--norestore', f'-env:UserInstallation=file://{tmp}/perfil', '--calc', '--convert-to', 'xlsx',
-                    '--outdir', out] + [os.path.join(tmp, n + '.xlsx') for n, _ in ESC], capture_output=True, text=True, timeout=600)
+                    '--outdir', out] + [os.path.join(tmp, n + '.xlsx') for n, _ in ESC], capture_output=True, text=True, timeout=900)
 ok(r.returncode == 0 and all(os.path.exists(os.path.join(out, n + '.xlsx')) for n, _ in ESC),
    f'LibreOffice recalcula los {len(ESC)} escenarios {r.stderr[-200:] if r.returncode else ""}')
 
@@ -172,24 +270,34 @@ def leer(path):
         hojas[nombre] = vals
     return hojas
 
-# motor web (node) con las mismas entradas efectivas que la hoja Alumno
+# motor web (node) con las mismas entradas efectivas que la hoja Alumno; corteParcial para la hoja Alumno y cada fila de Grupo
+def valores_alumno(pr):
+    fila = dict(pr.get('grupo') or []).get(pr.get('alumno'), {}) if pr.get('alumno') else {}
+    return {**fila, **pr.get('manual', {})}
 def entrada_motor(pr):
-    pes = pr.get('pesos', {}); fila = dict(pr.get('grupo') or []).get(pr.get('alumno'), {}) if pr.get('alumno') else {}
-    vals = {**fila, **pr.get('manual', {})}
-    modo = pr.get('modo', 'redondeo')
+    pes, modo = pesos_de(pr), pr.get('modo', 'redondeo')
     e = {'metodo': {'esquema': 'educapp.metodo.v1', 'catalogo': {'id': DATOS['catalogo']['id'], 'version': DATOS['catalogo']['version']},
-                    'escala': {'min': 0, 'max': 10}, 'objetivo': {'modo': modo, 'paso': pr.get('paso', 1)}, 'precision': 0.01,
-                    'criterios': [{'id': i, 'peso': pes.get(i, 1)} for i in IDS]},
-         'criteriosCatalogo': IDS, 'valores': vals, 'modo': modo}
+                    'escala': {'min': 0, 'max': 10}, 'objetivo': {'modo': modo, 'paso': pr.get('paso', 1)}, 'precision': pr.get('precision', 0.01),
+                    'criterios': [{'id': i, 'peso': pes[i]} for i in ids_de(pr)]},
+         'criteriosCatalogo': ids_de(pr), 'valores': valores_alumno(pr), 'modo': modo}
     if modo == 'intervalo' and 'desde' in pr: e['objetivo'] = {'min': pr['desde'], 'max': pr['hasta']}
     elif 'objetivo' in pr: e['objetivo'] = pr['objetivo']
     return e
-fc = os.path.join(tmp, 'entradas.json'); json.dump({n: entrada_motor(pr) for n, pr in ESC}, open(fc, 'w'))
+def entrada_corte(pr, vals):
+    return {'criterios': [{'id': c['id'], 'grupo': c['padre']} for c in CRIT[:pr.get('n', N)]], 'pesos': pesos_de(pr), 'valores': vals}
+cortes = {}
+for nm, pr in ESC:
+    cortes[nm + '|alumno'] = entrada_corte(pr, valores_alumno(pr))
+    for j, (_, vals) in enumerate(pr.get('grupo') or []): cortes[f'{nm}|{j}'] = entrada_corte(pr, vals)
+fc = os.path.join(tmp, 'entradas.json'); json.dump({'motor': {n: entrada_motor(pr) for n, pr in ESC}, 'cortes': cortes}, open(fc, 'w'))
 HARN = "const fs=require('fs'),vm=require('vm');const c={};c.globalThis=c;vm.createContext(c);" \
-       "vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),c);const E=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));" \
-       "const o={};for(const k in E)o[k]=c.F2_MOTOR.calcular(E[k]);process.stdout.write(JSON.stringify(o));"
+       "vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),c);vm.runInContext(fs.readFileSync(process.argv[3],'utf8'),c);" \
+       "const E=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));const o={motor:{},cortes:{}};" \
+       "for(const k in E.motor)o.motor[k]=c.F2_MOTOR.calcular(E.motor[k]);for(const k in E.cortes)o.cortes[k]=c.F2_PESOS.corteParcial(E.cortes[k]);" \
+       "process.stdout.write(JSON.stringify(o));"
 fh = os.path.join(tmp, 'h.js'); open(fh, 'w').write(HARN)
-RM = json.loads(subprocess.run(['node', fh, MOTOR, fc], capture_output=True, text=True, check=True).stdout)
+RES = json.loads(subprocess.run(['node', fh, MOTOR, PESOS, fc], capture_output=True, text=True, check=True).stdout)
+RM, CP = RES['motor'], RES['cortes']
 
 ESTADO = {'compatible': 'Objetivo compatible', 'incompatible': 'Objetivo incompatible', 'calculado': 'Sin nota objetivo: cálculo directo'}
 def cerca(a, b, tol=1e-6):
@@ -198,50 +306,78 @@ def cerca(a, b, tol=1e-6):
 dif = {}
 def marca(clave, esc, det=''): dif.setdefault(clave, []).append(f'{esc}{det}')
 for nombre, pr in ESC:
-    h = leer(os.path.join(out, nombre + '.xlsx')); A = h['Alumno']; m = RM[nombre]
+    h = leer(os.path.join(out, nombre + '.xlsx')); A = h['Alumno']; m = RM[nombre]; ids = ids_de(pr); n = len(ids); pes = pesos_de(pr)
+    W = sum(pes.values())
+    aviso = h['Configuración'].get('A3', '')
+    # Configuración: peso por competencia (derivado) frente a la suma de los pesos de sus criterios
+    comps = [c for c in DATOS['competencias'] if any(x['padre'] == c['id'] for x in CRIT[:n])]
+    for k, cp_ in enumerate(comps):
+        esp_k = sum(pes[x['id']] for x in CRIT[:n] if x['padre'] == cp_['id']) / W if W > 0 else ''
+        if not cerca(h['Configuración'].get(f'E{C1 + n + 3 + k}', ''), esp_k): marca('competencias', nombre, f' (CE {cp_["codigo"]})')
+    if bool(pr.get('_editar')) != bool(aviso): marca('aviso de pesos', nombre, f' ({aviso!r})')
+    # Alumno: nota parcial y cobertura frente a corteParcial (se muestran solo con datos válidos; la parcial, solo con pendientes)
+    va = valores_alumno(pr); cp = CP[nombre + '|alumno']
+    wp = sum(pes[i] for i in ids if i not in va)
+    esp_p = cp['nota'] if cp['ok'] and wp > 0 and cp['nota'] is not None else ''
+    esp_c = cp['cobertura'] / 100 if cp['ok'] else ''
+    if not (cerca(A.get('B15', ''), esp_p) and cerca(A.get('B16', ''), esp_c)):
+        marca('parcial', nombre, f' (Alumno: {A.get("B15")}, {A.get("B16")} / {esp_p}, {esp_c})')
     est = A.get('B9', '')
     if m['estado'] == 'error':
         esperado = 'Revisa los pesos' if any(e['codigo'] == 'suma-pesos-cero' for e in m['errores']) else 'Revisa los valores'
         if not est.startswith(esperado): marca('estado', nombre, f' ({est} / {m["errores"][0]["codigo"]})')
-        continue
-    if est != ESTADO[m['estado']]: marca('estado', nombre, f' ({est} / {m["estado"]})'); continue
-    if not (cerca(A.get('B12'), m['alcanzable']['min']) and cerca(A.get('B13'), m['alcanzable']['max'])): marca('alcanzable', nombre)
-    if not cerca(A.get('B11'), m['nota']): marca('nota', nombre, f' ({A.get("B11")} / {m["nota"]})')
-    for k, i in enumerate(IDS):
-        r = 18 + k; hq = m.get('horquillas', {}).get(i)
-        if hq is None:
-            if A.get(f'G{r}', '') != '' or A.get(f'H{r}', '') != '': marca('horquillas', nombre, f' ({i} debería estar vacía)')
-        elif not (cerca(A.get(f'G{r}'), hq['minMostrado'], 1e-9) and cerca(A.get(f'H{r}'), hq['maxMostrado'], 1e-9)):
-            marca('horquillas', nombre, f' ({i}: {A.get(f"G{r}")}–{A.get(f"H{r}")} / {hq["minMostrado"]}–{hq["maxMostrado"]})')
-        sit = 'No interviene (peso 0)' if pr.get('pesos', {}).get(i, 1) == 0 else ('Fijado' if i in m['entradas']['fijados'] or any(x['id'] == i for x in m['entradas']['fijados']) else 'Pendiente')
-        if A.get(f'F{r}') != sit: marca('situación', nombre, f' ({i}: {A.get(f"F{r}")} / {sit})')
-    p = m.get('propuesta')
-    if p is None:
-        if A.get('B14', '') != '': marca('propuesta', nombre)
+        if any(A.get(c, '') != '' for c in ('B11', 'B12', 'B13', 'B14')): marca('estado', nombre, ' (resultados con datos no calculables)')
+    elif est != ESTADO[m['estado']]: marca('estado', nombre, f' ({est} / {m["estado"]})')
     else:
-        if not cerca(A.get('B14'), p['mostrado'], 1e-9): marca('propuesta', nombre, f' ({A.get("B14")} / {p["mostrado"]})')
-        if (A.get('F14', '') == 'aproximada') != p['aproximada']: marca('aproximada', nombre)
-    if m.get('objetivo'):
-        o = m['objetivo']; t = A.get('B10', ''); f4 = lambda v: ('%.4f' % v).rstrip('0').rstrip('.')
-        esp = f4(o['min']) if o['min'] == o['max'] else f'{f4(o["min"])} – {f4(o["max"])}' + (' (sin incluir el máximo)' if o['maxAbierto'] else '')
-        if t != esp: marca('objetivo', nombre, f' ({t!r} / {esp!r})')
-    # Grupo frente a Python
-    G = h['Grupo']; pes = pr.get('pesos', {}); W = sum(pes.get(i, 1) for i in IDS)
+        if not (cerca(A.get('B12'), m['alcanzable']['min']) and cerca(A.get('B13'), m['alcanzable']['max'])): marca('alcanzable', nombre)
+        if not cerca(A.get('B11'), m['nota']): marca('nota', nombre, f' ({A.get("B11")} / {m["nota"]})')
+        for k, i in enumerate(ids):
+            r = A1 + k; hq = m.get('horquillas', {}).get(i)
+            if hq is None:
+                if A.get(f'G{r}', '') != '' or A.get(f'H{r}', '') != '': marca('horquillas', nombre, f' ({i} debería estar vacía)')
+            elif not (cerca(A.get(f'G{r}'), hq['minMostrado'], 1e-9) and cerca(A.get(f'H{r}'), hq['maxMostrado'], 1e-9)):
+                marca('horquillas', nombre, f' ({i}: {A.get(f"G{r}")}–{A.get(f"H{r}")} / {hq["minMostrado"]}–{hq["maxMostrado"]})')
+            sit = 'No interviene (peso 0)' if pes[i] == 0 else ('Fijado' if i in va else 'Pendiente')
+            if A.get(f'F{r}') != sit: marca('situación', nombre, f' ({i}: {A.get(f"F{r}")} / {sit})')
+        if A.get(f'A{A1 + n}', '') != '': marca('situación', nombre, ' (fila sobrante en Alumno)')
+        p = m.get('propuesta')
+        if p is None:
+            if A.get('B14', '') != '': marca('propuesta', nombre)
+        else:
+            if not cerca(A.get('B14'), p['mostrado'], 1e-9): marca('propuesta', nombre, f' ({A.get("B14")} / {p["mostrado"]})')
+            if (A.get('F14', '') == 'aproximada') != p['aproximada']: marca('aproximada', nombre)
+        if m.get('objetivo'):
+            o = m['objetivo']; t = A.get('B10', ''); f4 = lambda v: ('%.4f' % v).rstrip('0').rstrip('.')
+            esp = f4(o['min']) if o['min'] == o['max'] else f'{f4(o["min"])} – {f4(o["max"])}' + (' (sin incluir el máximo)' if o['maxAbierto'] else '')
+            if t != esp: marca('objetivo', nombre, f' ({t!r} / {esp!r})')
+    # Grupo: referencia aritmética y corteParcial, fila a fila
+    G = h['Grupo']; cc = [col(2 + n + k) for k in range(7)]
     for j, (et, vals) in enumerate(pr.get('grupo') or []):
-        r = 4 + j; cols = [chr(66 + k) if k < 25 else 'A' + chr(66 + k - 26) for k in range(N)]
-        pend = sum(1 for i in IDS if i not in vals and pes.get(i, 1) > 0)
-        WP = sum(pes.get(i, 1) for i in IDS if i not in vals); SF = sum(pes.get(i, 1) * v for i, v in vals.items())
-        from plantilla_xlsx import col   # col() es idéntica en F2_LIBRO (A1)
-        cP, cN, cMin, cMax = (col(2 + N + k) for k in range(4))
+        r = G0 + j; got = [G.get(f'{c}{r}', '') for c in cc]
         if not vals:
-            if any(G.get(f'{c}{r}', '') != '' for c in (cP, cN, cMin, cMax)): marca('grupo', nombre, f' (fila {r} vacía)')
+            if any(v != '' for v in got): marca('grupo', nombre, f' (fila {r} vacía: {got})')
             continue
-        esper = [pend, SF / W if WP == 0 else '', (SF + 0 * WP) / W, (SF + 10 * WP) / W]
-        got = [G.get(f'{c}{r}', '') for c in (cP, cN, cMin, cMax)]
-        if not all(cerca(a, b) if b != '' else a == '' for a, b in zip(got, esper)): marca('grupo', nombre, f' (fila {r}: {got} / {esper})')
+        fuera = any(v < 0 or v > 10 for v in vals.values())
+        pend = sum(1 for i in ids if i not in vals and pes[i] > 0)
+        WP = sum(pes[i] for i in ids if i not in vals); SF = sum(pes[i] * v for i, v in vals.items())
+        cpj = CP[f'{nombre}|{j}']
+        if W <= 0 or fuera:
+            esper = [pend, '', '', '', '', '', 'Suma de pesos 0' if W <= 0 else 'Valor fuera de la escala']
+        else:
+            esper = [pend, SF / W if WP == 0 else '', cpj['nota'] if WP > 0 and cpj['nota'] is not None else '', cpj['cobertura'] / 100,
+                     SF / W, (SF + 10 * WP) / W, '']
+        if (W > 0 and not fuera) != cpj['ok']: marca('grupo', nombre, f' (fila {r}: corteParcial ok={cpj["ok"]})')
+        if not all(cerca(a, b) if b != '' and not isinstance(b, str) else a == b for a, b in zip(got, esper)):
+            marca('grupo', nombre, f' (fila {r}: {got} / {esper})')
 
-ok(len(ESC) >= 22, f'escenarios: {len(ESC)} (12 fijos y 10 aleatorios con semilla fija; {sum(1 for _, p in ESC if p.get("grupo"))} con grupo)')
-for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'grupo'):
+casos = {'todo-pendiente', 'todos-evaluados', 'ceros-y-pendientes', 'peso-cero', 'pesos-fraccionarios', 'pesos-cero', 'fuera-escala-manual',
+         'fuera-escala-grupo', 'exacto', 'incompatible', 'limite-max', 'limite-min', 'un-criterio', 'tres-criterios', 'grupo-120',
+         'cambio-alumno-1', 'cambio-alumno-2'}
+ok(casos <= {n for n, _ in ESC} and len(ESC) >= 40,
+   f'escenarios: {len(ESC)} (casos mínimos de la especificación M6, límites, precisiones, 1, 3 y {N} criterios, grupos de 30 a 120 filas y 10 aleatorios con semilla fija)')
+ok(RM['cambio-alumno-1']['nota'] != RM['cambio-alumno-2']['nota'] or RM['cambio-alumno-1']['alcanzable'] != RM['cambio-alumno-2']['alcanzable'],
+   'cambio de alumno: los dos escenarios dan resultados distintos (la hoja Alumno sigue a la etiqueta elegida)')
+for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'parcial', 'grupo', 'aviso de pesos', 'competencias'):
     ok(clave not in dif, f'LibreOffice frente al motor web · {clave} coincide' + (f' ({len(dif[clave])}: {dif[clave][:2]})' if clave in dif else ''))
 shutil.rmtree(tmp, ignore_errors=True)
 print(f'\nplantilla F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')

@@ -49,7 +49,7 @@ class SelectorRulesTests(unittest.TestCase):
             "A21": "src/tei2/consulta.json",
             "A22": "src/tei1/asignatura.json",
             "A23": "src/tei1/corriente-continua/theory.js",
-            "A24": "tools/plantilla_xlsx.py",
+            "A24": "tools/gen_libro_xlsx.js",
             "A25": "src/tei1/mecanismos/theory.js",
             "A26": "src/tei1/programacion/theory.js",
             "A27": "src/curriculo/inventario_docencia.json",
@@ -426,7 +426,7 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
     def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
         esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado"}
         for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
-                     "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/plantilla_xlsx.py"):
+                     "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/gen_libro_xlsx.js"):
             with self.subTest(ruta=ruta):
                 rule, tests, unknown = match_rule(ruta, DATA)
                 self.assertEqual(rule["id"], "A24")
@@ -436,8 +436,14 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
         self.assertEqual(set(tests), {"test_profesorado"})
-    def test_plantilla_es_ambito_f2(self):
+    def test_generador_python_retirado_sigue_en_a24(self):
+        """M6-A2 retiró tools/plantilla_xlsx.py: su baja debe clasificarse en A24 (F2), no como ruta indeterminada."""
+        rule, tests, unknown = match_rule("tools/plantilla_xlsx.py", DATA)
+        self.assertEqual(rule["id"], "A24")
+        self.assertFalse(unknown)
         self.assertEqual(classify_scope("tools/plantilla_xlsx.py"), "F2")
+    def test_generador_del_libro_es_ambito_f2(self):
+        self.assertEqual(classify_scope("tools/gen_libro_xlsx.js"), "F2")
     def test_otra_herramienta_nueva_sigue_siendo_indeterminada(self):
         rule, tests, unknown = match_rule("tools/plantilla_otra.py", DATA)
         self.assertEqual(rule["id"], "A20")
