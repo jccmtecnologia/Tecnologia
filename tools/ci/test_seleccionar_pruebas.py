@@ -436,6 +436,12 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
         self.assertEqual(set(tests), {"test_profesorado"})
+    def test_generador_python_retirado_sigue_en_a24(self):
+        """M6-A2 retiró tools/plantilla_xlsx.py: su baja debe clasificarse en A24 (F2), no como ruta indeterminada."""
+        rule, tests, unknown = match_rule("tools/plantilla_xlsx.py", DATA)
+        self.assertEqual(rule["id"], "A24")
+        self.assertFalse(unknown)
+        self.assertEqual(classify_scope("tools/plantilla_xlsx.py"), "F2")
     def test_generador_del_libro_es_ambito_f2(self):
         self.assertEqual(classify_scope("tools/gen_libro_xlsx.js"), "F2")
     def test_otra_herramienta_nueva_sigue_siendo_indeterminada(self):
