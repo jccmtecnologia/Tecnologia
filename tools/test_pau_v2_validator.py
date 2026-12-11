@@ -214,3 +214,11 @@ for n,mut,txt in casos_pr08:
     bad=copy.deepcopy(pond); mut(bad); err,_=check(bad)
     assert any(txt in e for e in err),(n,err)
 print(f'✔ validar_pau v2 (PR-08): sorteo ponderado con aviso y nombres de bloque válido; {len(casos_pr08)} defectos rechazados')
+
+# ---------------------------------------------------------------- PR-12: valores de correccion.prefijos y equivalentes
+for n,mut,txt in [('prefijos desconocido', lambda x:x['correccion'].update(prefijos='siempre'), 'correccion.prefijos'),
+                  ('equivalentes desconocido', lambda x:x['correccion'].update(equivalentes='error'), 'correccion.equivalentes')]:
+    bad=copy.deepcopy(base); mut(bad); err,_=check(bad)
+    assert any(txt in e for e in err),(n,err)
+ok12=copy.deepcopy(base); ok12['correccion'].update(prefijos='error-de-unidad',equivalentes='aviso'); err,_=check(ok12); assert not err,err
+print('✔ validar_pau v2 (PR-12): prefijos «pendiente»/«error-de-unidad» y equivalentes «pendiente»/«aviso»; otros valores rechazados')

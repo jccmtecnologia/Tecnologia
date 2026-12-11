@@ -7,7 +7,13 @@
      alumno (resultado encadenado)
    · expresión: se compara numéricamente en varios puntos; ecuación característica: igual salvo un factor constante
    · desplegable, casillas (aciertos − fallos, proporcional), un desplegable por elemento, rango de K (cada extremo cuenta la mitad)
-   El apartado queda «completo» si todo está bien, «a medias» si al menos una cuarta parte está bien y «mal» si no. */
+   El apartado queda «completo» si todo está bien, «a medias» si al menos una cuarta parte está bien y «mal» si no.
+   PR-12 · corrección v2 de unidades (opción o={motor:'v2'}; solo la piden las convocatorias con
+   correccion.prefijos = "error-de-unidad", como 2026-27; sin o, todo es exactamente como en 2025-26):
+   · catálogo: el de 2025-26 más la unidad raíz de cada magnitud con los prefijos del SI de pico a tera
+   · un número correcto en la unidad pedida pero escrito con otro prefijo o unidad de la misma magnitud (sin convertir)
+     cuenta como bueno y como error de unidad (penaliza en la tabla global)
+   · una unidad equivalente con el valor bien convertido vale; con equivalentes = "aviso", con un aviso (D-07 provisional) */
 window.PAU_AUTO=(function(){
 'use strict';
 const D=window.PAU_DATA||{},U=D.units||{},W=D.wrong||{};
@@ -30,7 +36,17 @@ function num(s){if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;
 const uinfo=(m,l)=>{const u=(U[m]||[]).find(x=>x[0]===l);return u?{f:u[1],o:u[2]||0}:null};
 const toRef=(v,m,l)=>{const u=uinfo(m,l);return u?v*u.f+u.o:NaN};
 const fromRef=(r,m,l)=>{const u=uinfo(m,l);return u?(r-u.o)/u.f:NaN};
-const unitList=(f,seed)=>{const L=(U[f.m]||[]).map(u=>u[0]).concat(W[f.m]||[]);return order(L.length,seed).map(i=>L[i])};
+const unitList=(f,seed,o)=>{if(o&&o.motor==='v2')return unitList2(f,seed);const L=(U[f.m]||[]).map(u=>u[0]).concat(W[f.m]||[]);return order(L.length,seed).map(i=>L[i])};
+/* ---------- PR-12: catálogo v2 (prefijos de pico a tera sobre la unidad raíz de cada magnitud) ---------- */
+const PREF=[['p',1e-12],['n',1e-9],['µ',1e-6],['m',1e-3],['c',1e-2],['d',1e-1],['da',10],['h',100],['k',1e3],['M',1e6],['G',1e9],['T',1e12]];
+const RAIZ={energia:'J',potencia:'W',presion:'Pa',fuerza:'N',long:'m',tiempo:'s',masa:'g',volt:'V',corriente:'A',imped:'Ω',
+ potact:'W',reactiva:'var',aparente:'VA',frec:'Hz',capac:'F',induc:'H',tension:'Pa'};
+const U2={};
+function cat2(m){if(U2[m])return U2[m];const L=(U[m]||[]).map(u=>u.slice()),r=RAIZ[m],base=r&&L.find(u=>u[0]===r&&!(u[2]));
+ if(base)PREF.forEach(([p,f])=>{const l=p+r;if(!L.some(u=>u[0]===l))L.push([l,base[1]*f])});
+ return U2[m]=L}
+const uinfo2=(m,l)=>{const u=cat2(m).find(x=>x[0]===l);return u?{f:u[1],o:u[2]||0}:null};
+const unitList2=(f,seed)=>{const L=cat2(f.m).map(u=>u[0]).concat(W[f.m]||[]);return order(L.length,seed).map(i=>L[i])};
 /* ---------- expresiones: análisis descendente propio (sin eval del texto del alumno) ---------- */
 function compile(src,vars){
  let s=String(src||'').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3')
@@ -63,9 +79,9 @@ function proportional(a,b,vars,seed){const fa=compile(a,vars),fb=compile(b,vars)
 
 /* ---------- campos de respuesta ---------- */
 const PH={expr:'Ej.: G1*G2/(1+G1*G2*H1)',eq:'Ej.: s^2+(4-K)s+3+4K = 0'};
-function fieldHtml(f,key,A,seed){const v=k=>esc(A[k]!=null?A[k]:'');const lab=`<span class="pau-fl">${esc(f.l)}</span>`;
+function fieldHtml(f,key,A,seed,o){const v=k=>esc(A[k]!=null?A[k]:'');const lab=`<span class="pau-fl">${esc(f.l)}</span>`;
  if(f.t==='num')return `<div class="pau-f">${lab}<span class="pau-in"><input data-a="${key}" inputmode="decimal" autocomplete="off" value="${v(key)}" aria-label="${esc(f.l)}">`+
-  (f.u?`<select data-a="${key}|u" aria-label="Unidad de ${esc(f.l)}"><option value="">unidad…</option>${unitList(f,seed+key).map(u=>`<option${A[key+'|u']===u?' selected':''}>${esc(u)}</option>`).join('')}</select>`:'')+`</span></div>`;
+  (f.u?`<select data-a="${key}|u" aria-label="Unidad de ${esc(f.l)}"><option value="">unidad…</option>${unitList(f,seed+key,o).map(u=>`<option${A[key+'|u']===u?' selected':''}>${esc(u)}</option>`).join('')}</select>`:'')+`</span></div>`;
  if(f.t==='set')return `<div class="pau-f">${lab}<span class="pau-in">${f.a.map((_,j)=>`<input data-a="${key}|${j}" inputmode="decimal" autocomplete="off" value="${v(key+'|'+j)}" aria-label="${esc(f.l)} (${j+1})">`).join('')}</span></div>`;
  if(f.t==='sel'){const ord=f.o.length>2&&!/^\d/.test(f.o[0])?order(f.o.length,seed+key):[...f.o.keys()];
   return `<div class="pau-f pau-fw">${lab}<select data-a="${key}" aria-label="${esc(f.l)}"><option value="">Elige…</option>${ord.map(j=>`<option value="${j}"${String(A[key])===String(j)?' selected':''}>${esc(f.o[j])}</option>`).join('')}</select></div>`}
@@ -74,12 +90,13 @@ function fieldHtml(f,key,A,seed){const v=k=>esc(A[k]!=null?A[k]:'');const lab=`<
  if(f.t==='expr'||f.t==='eq')return `<div class="pau-f pau-fw">${lab}<input data-a="${key}" class="pau-expr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${PH[f.t]}" value="${v(key)}" aria-label="${esc(f.l)}"><span class="pau-hint">Usa ^ para las potencias; puedes omitir el signo de multiplicar: 4K, (s+1)(s+3).</span></div>`;
  if(f.t==='range')return `<div class="pau-f pau-fw">${lab}<span class="pau-in pau-rg">${esc(f.v)} entre <input data-a="${key}|lo" inputmode="decimal" autocomplete="off" value="${v(key+'|lo')}" aria-label="Límite inferior"> y <input data-a="${key}|hi" inputmode="decimal" autocomplete="off" value="${v(key+'|hi')}" aria-label="Límite superior"></span><span class="pau-hint">Deja un extremo vacío si no tiene límite por ese lado.</span></div>`;
  return ''}
-function formHtml(p,pre,A,seed){if(!p.k)return `<p class="muted pau-nokey">Este problema todavía no tiene respuestas en pantalla: corrígelo con la rúbrica.</p>`;
+function formHtml(p,pre,A,seed,o){if(!p.k)return `<p class="muted pau-nokey">Este problema todavía no tiene respuestas en pantalla: corrígelo con la rúbrica.</p>`;
  return `<div class="pau-ans"><h4>Tus respuestas</h4>`+p.parts.map(pt=>`<div class="pau-ap"><div class="pau-aph"><b>${pt.l})</b> <span class="pts">${String(pt.p).replace('.',',')} p</span></div>`+
-  (p.k.p[pt.l]||[]).map((f,j)=>fieldHtml(f,`${pre}|${pt.l}|${j}`,A,seed)).join('')+`</div>`).join('')+`</div>`}
+  (p.k.p[pt.l]||[]).map((f,j)=>fieldHtml(f,`${pre}|${pt.l}|${j}`,A,seed,o)).join('')+`</div>`).join('')+`</div>`}
 
 /* ---------- corrección ---------- */
-function grade(p,pre,A,seed){
+function grade(p,pre,A,seed,o){
+ const V2=!!(o&&o.motor==='v2'),ui=V2?uinfo2:uinfo;
  const out={parts:{},units:0};if(!p.k)return out;
  const kv=Object.assign({},p.k.d),sv=Object.assign({},p.k.d),exprK={},exprS={};
  const evalAt=(src,at)=>{if(!src)return NaN;const f=compile(src,Object.keys(at));return f?f(at):NaN};
@@ -91,19 +108,23 @@ function grade(p,pre,A,seed){
     let k=f.ev?evalAt(exprK[f.ev],f.at):evalF(f.f,kv),ks=f.ev?evalAt(exprS[f.ev],f.at):evalF(f.f,sv);
     if(f.n)kv[f.n]=k;
     const x=num(A[key]),uu=A[key+'|u']||'',unitShown=f.u?` ${f.u}`:'';
-    let ok=false,chained=false,unitErr=false,inU=NaN;
+    let ok=false,chained=false,unitErr=false,inU=NaN,equiv=false,prefijo=false;
     if(isFinite(x)){
      if(!f.u){ok=tolOK(x,k,f);if(!ok&&isFinite(ks)&&!tolOK(ks,k,f)&&tolOK(x,ks,f)){ok=chained=true}inU=x}
-     else{const valid=uinfo(f.m,uu);
-      if(valid){inU=fromRef(toRef(x,f.m,uu),f.m,f.u)}else{unitErr=true;inU=x}
-      ok=tolOK(inU,k,f);if(!ok&&isFinite(ks)&&!tolOK(ks,k,f)&&tolOK(inU,ks,f)){ok=chained=true}}
+     else{const valid=ui(f.m,uu);
+      if(valid){inU=V2?(x*valid.f+valid.o-ui(f.m,f.u).o)/ui(f.m,f.u).f:fromRef(toRef(x,f.m,uu),f.m,f.u)}else{unitErr=true;inU=x}
+      ok=tolOK(inU,k,f);if(!ok&&isFinite(ks)&&!tolOK(ks,k,f)&&tolOK(inU,ks,f)){ok=chained=true}
+      /* PR-12 (v2): el número de la unidad pedida con otro prefijo o unidad de la misma magnitud sin convertir: el valor
+         cuenta como bueno y la unidad como error; una unidad equivalente bien convertida vale con un aviso */
+      if(V2&&valid&&uu!==f.u){if(!ok&&tolOK(x,k,f)){ok=true;unitErr=true;prefijo=true;inU=x}else if(ok&&o.equivalentes==='aviso')equiv=true}}
      if(unitErr)out.units++}
     if(f.n)sv[f.n]=isFinite(inU)?inU:k;
     r.frac=ok?1:0;
     const yours=isFinite(x)?`${esc(A[key])}${uu?' '+esc(uu):''}`:'sin responder';
     r.msg=`${ok?'✔':'✘'} ${esc(f.l)}: <b>${yours}</b>`+(ok?(chained?` <span class="pau-tag">encadenado</span> con tus resultados anteriores sale ${nice(ks)}${unitShown}`:'')
      :` · correcto: ${f.raw!=null?esc(f.raw):nice(k)}${unitShown}`+(isFinite(ks)&&!tolOK(ks,k,f)?` (con tus resultados anteriores, ${nice(ks)}${unitShown})`:''))+
-     (unitErr&&isFinite(x)?` <span class="pau-tag bad">unidad: ${uu?'«'+esc(uu)+'» no es de esta magnitud':'falta la unidad'}</span>`:'')}
+     (unitErr&&isFinite(x)?` <span class="pau-tag bad">unidad: ${prefijo?'el número es el de '+esc(f.u)+', no el de «'+esc(uu)+'» (prefijo o unidad sin convertir)':uu?'«'+esc(uu)+'» no es de esta magnitud':'falta la unidad'}</span>`:'')+
+     (equiv?` <span class="pau-tag">aviso: unidad equivalente («${esc(uu)}» en lugar de ${esc(f.u)}); se acepta</span>`:'')}
    else if(f.t==='set'){const ins=f.a.map((_,q)=>num(A[`${key}|${q}`])),used=new Set();let hit=0;
     f.a.forEach(k=>{const q=ins.findIndex((x,ix)=>!used.has(ix)&&isFinite(x)&&Math.abs(x-k)<=f.tol);if(q>=0){used.add(q);hit++}});
     r.frac=hit/f.a.length;r.msg=`${hit===f.a.length?'✔':'✘'} ${esc(f.l)}: <b>${ins.filter(isFinite).map(nice).join(' y ')||'sin responder'}</b>`+(hit===f.a.length?'':` · correcto: ${f.a.map(nice).join(' y ')}`)}
