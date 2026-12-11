@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Pruebas de PR-M3: plantilla .xlsx del motor de evaluación bidireccional (tools/plantilla_xlsx.py).
+"""Pruebas de PR-M3: plantilla .xlsx del motor de evaluación bidireccional.
+
+M6-A1: el generador es src/f2/motor/libro_xlsx.js (F2_LIBRO), el mismo módulo que usará el navegador; el build lo ejecuta con
+node (tools/gen_libro_xlsx.js). tools/plantilla_xlsx.py queda solo como oráculo temporal: las partes XML del paquete deben ser
+idénticas byte a byte a las suyas con los mismos datos (plantilla publicada y los 22 escenarios). Se retira en M6-A2.
 
 A. Sin hoja de cálculo: el archivo de dist/descargas/ es el que genera el módulo con los datos de la calculadora (salida
    determinista), paquete OOXML mínimo sin macros ni vínculos externos, recálculo al abrir, hojas y criterios idénticos
@@ -10,10 +14,39 @@ B. Con LibreOffice Calc (obligatorio: la CI lo instala; si falta, la prueba FALL
    (src/f2/motor/evaluacion.js, en node) y los de la hoja Grupo con una referencia en Python: estado, objetivo, nota,
    nota alcanzable, horquillas, propuesta común y su marca de aproximada.
 Usa dist/ generado por build.py (tools/test_all.sh lo genera antes)."""
-import json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
+import io, json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(D, 'tools'))
-from plantilla_xlsx import generar, FILAS_GRUPO, NOMBRE
+import plantilla_xlsx as PY   # oráculo temporal (M6-A1)
+LIBRO = os.path.join(D, 'src', 'f2', 'motor', 'libro_xlsx.js')
+_HARNESS = r'''
+const fs=require('fs'),vm=require('vm'),zlib=require('zlib');
+const [libro,entrada,salida]=process.argv.slice(2);
+const ctx={TextEncoder,Uint8Array,Uint32Array,Map,Object,String,Number,Array,Error,JSON,Math};ctx.globalThis=ctx;vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(libro,'utf8'),ctx,{filename:'libro_xlsx.js'});
+const L=ctx.F2_LIBRO, E=JSON.parse(fs.readFileSync(entrada,'utf8'));
+if(E.constantes){fs.writeFileSync(salida,JSON.stringify({FILAS_GRUPO:L.FILAS_GRUPO,NOMBRE:L.NOMBRE}));process.exit(0);}
+const comp=b=>new Uint8Array(zlib.deflateRawSync(Buffer.from(b)));
+E.trabajos.forEach((t,k)=>fs.writeFileSync(salida+'.'+k,Buffer.from(L.generar(E.datos,(t&&t._almacenado)?{}:Object.assign({},t||{},{comprimir:comp})))));
+'''
+def _node(entrada):
+    tmpd = tempfile.mkdtemp(prefix='libro_'); h, e, o = (os.path.join(tmpd, n) for n in ('h.js', 'e.json', 'o'))
+    open(h, 'w', encoding='utf-8').write(_HARNESS); json.dump(entrada, open(e, 'w', encoding='utf-8'), ensure_ascii=False)
+    subprocess.run(['node', h, LIBRO, e, o], check=True, capture_output=True, text=True)
+    return tmpd, o
+def generar_lote(datos, pruebas):
+    """Genera con F2_LIBRO (node) un .xlsx por prueba; devuelve la lista de bytes."""
+    tmpd, o = _node({'datos': datos, 'trabajos': list(pruebas)})
+    return [open(f'{o}.{k}', 'rb').read() for k in range(len(pruebas))]
+def generar(datos, prueba=None): return generar_lote(datos, [prueba])[0]
+_tmpd, _o = _node({'constantes': True}); _K = json.load(open(_o, encoding='utf-8'))
+FILAS_GRUPO, NOMBRE = _K['FILAS_GRUPO'], _K['NOMBRE']
+def partes_iguales(b_js, b_py):
+    """Partes XML idénticas byte a byte; solo se tolera que Python escriba 7.0 y JS 7 en las celdas numéricas."""
+    zj, zp = zipfile.ZipFile(io.BytesIO(b_js)), zipfile.ZipFile(io.BytesIO(b_py))
+    if zj.namelist() != zp.namelist(): return False
+    norm = lambda t: re.sub(rb'<v>(-?\d+)\.0</v>', rb'<v>\1</v>', t)
+    return all(norm(zj.read(n)) == norm(zp.read(n)) for n in zp.namelist())
 DIST = os.path.join(D, 'dist')
 XLSX = os.path.join(DIST, 'descargas', NOMBRE.format(SID='TEI2'))
 CALC = os.path.join(DIST, 'tei2', 'profesorado', 'calculadora', 'index.html')
@@ -30,7 +63,13 @@ CRIT = DATOS['criterios']; IDS = [c['id'] for c in CRIT]; N = len(CRIT)
 # ====================================================================== A. estático
 ok(os.path.exists(XLSX), f'build: existe dist/descargas/{os.path.basename(XLSX)}')
 B = open(XLSX, 'rb').read() if os.path.exists(XLSX) else b''
-ok(B == generar(DATOS) and generar(DATOS) == generar(DATOS), 'determinista: el archivo publicado es el que genera el módulo con los datos de la calculadora, byte a byte')
+_g1, _g2 = generar_lote(DATOS, [None, None])
+ok(B == _g1 and _g1 == _g2, 'determinista: el archivo publicado es el que genera F2_LIBRO (node) con los datos de la calculadora, byte a byte')
+ok(partes_iguales(B, PY.generar(DATOS)), 'M6-A1: las partes XML de la plantilla publicada son idénticas byte a byte a las de PR-M3 (tools/plantilla_xlsx.py)')
+ok(zipfile.ZipFile(XLSX).testzip() is None, 'paquete ZIP íntegro (CRC de todas las partes)')
+_alm = generar_lote(DATOS, [{'_almacenado': True}])[0]
+ok(zipfile.ZipFile(io.BytesIO(_alm)).testzip() is None and partes_iguales(_alm, B) and len(_alm) > len(B),
+   'sin compresor (como en el navegador): ZIP almacenado, íntegro y con las mismas partes')
 z = zipfile.ZipFile(XLSX)
 partes = sorted(z.namelist())
 ok(partes == sorted(['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/styles.xml',
@@ -106,7 +145,10 @@ for k in range(10):
     ESC.append((f'aleatorio-{k}', pr))
 
 tmp = tempfile.mkdtemp(prefix='plantilla_')
-for nombre, pr in ESC: open(os.path.join(tmp, nombre + '.xlsx'), 'wb').write(generar(DATOS, pr))
+_lote = generar_lote(DATOS, [pr for _, pr in ESC])
+for (nombre, pr), b in zip(ESC, _lote): open(os.path.join(tmp, nombre + '.xlsx'), 'wb').write(b)
+_dif = [n for (n, pr), b in zip(ESC, _lote) if not partes_iguales(b, PY.generar(DATOS, pr))]
+ok(not _dif, f'M6-A1: en los {len(ESC)} escenarios, las partes XML de F2_LIBRO son idénticas a las de PR-M3 ({_dif or "todas"})')
 out = os.path.join(tmp, 'calc')
 r = subprocess.run([SOFFICE, '--headless', '--norestore', f'-env:UserInstallation=file://{tmp}/perfil', '--calc', '--convert-to', 'xlsx',
                     '--outdir', out] + [os.path.join(tmp, n + '.xlsx') for n, _ in ESC], capture_output=True, text=True, timeout=600)
@@ -189,7 +231,7 @@ for nombre, pr in ESC:
         r = 4 + j; cols = [chr(66 + k) if k < 25 else 'A' + chr(66 + k - 26) for k in range(N)]
         pend = sum(1 for i in IDS if i not in vals and pes.get(i, 1) > 0)
         WP = sum(pes.get(i, 1) for i in IDS if i not in vals); SF = sum(pes.get(i, 1) * v for i, v in vals.items())
-        from plantilla_xlsx import col
+        from plantilla_xlsx import col   # col() es idéntica en F2_LIBRO (A1)
         cP, cN, cMin, cMax = (col(2 + N + k) for k in range(4))
         if not vals:
             if any(G.get(f'{c}{r}', '') != '' for c in (cP, cN, cMin, cMax)): marca('grupo', nombre, f' (fila {r} vacía)')

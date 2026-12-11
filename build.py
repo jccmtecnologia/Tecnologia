@@ -519,6 +519,17 @@ def datos_motor(subj, sdir, etq):
     datos['modelo'] = modelo_motor(cat_id, etq)
     return datos
 
+NOMBRE_PLANTILLA = '{SID}_plantilla_evaluacion_criterios.xlsx'
+def generar_libro_xlsx(datos):
+    """M6-A1: .xlsx de la plantilla con src/f2/motor/libro_xlsx.js (node + zlib de node). Determinista."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dp, out = os.path.join(tmp, 'datos.json'), os.path.join(tmp, 'plantilla.xlsx')
+        with open(dp, 'w', encoding='utf-8') as fh: json.dump(datos, fh, ensure_ascii=False)
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'gen_libro_xlsx.js'), dp, out], capture_output=True, text=True)
+        if r.returncode != 0: sys.exit(f'Plantilla .xlsx: node falló: {r.stderr.strip()[:500]}')
+        with open(out, 'rb') as fh: return fh.read()
+
 def build_calculadora(subj, sdir):
     """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
     (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
@@ -533,8 +544,8 @@ def build_calculadora(subj, sdir):
     # EV-B1: con el modelo pendiente o sin cálculo disponible, la página solo informa (sin motor, sin plantilla): devuelve (html, None, None).
     xlsx_nombre = xlsx = None
     if modelo['disponible']:
-        from plantilla_xlsx import generar as generar_plantilla, NOMBRE as NOMBRE_PLANTILLA
-        xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_plantilla(datos)
+        # M6-A1: la plantilla la genera el mismo módulo JS que usará el navegador (src/f2/motor/libro_xlsx.js), vía node.
+        xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_libro_xlsx(datos)
     xlsx_kb = max(1, len(xlsx) // 1024) if xlsx else 0
     css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
     caso = rd(SRC, 'f2', 'motor', 'caso.js')   # PR-M4a: formato de intercambio con «Mis evaluaciones» (puro, sin almacenamiento)
