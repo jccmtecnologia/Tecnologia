@@ -109,3 +109,4 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 3. Decidir por separado si se autoriza la fase 2. La implementación actual no omite ni sustituye pruebas. La observación de 15–20 ejecuciones debe comenzar tras integrar esta fase.
 4. Decidir por separado si `cancel-in-progress` debe dejar de aplicarse a `main` (R12).
 5. Valorar en un scope independiente las correcciones R1–R3, R6 y R7; no forman parte de esta fase.
+6. Propuesta de activación parcial (fase 2 en ramas, puerta antes de fusionar) y prioridad de la fase 3: [`CI-OPT-01_ACTIVACION_PARCIAL.md`](CI-OPT-01_ACTIVACION_PARCIAL.md) (11-12-2026, sin implementar).
