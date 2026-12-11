@@ -37,7 +37,7 @@ def exists_from(base, href):
 
 # El mismo inventario estructurado que consume build.py: sin una segunda lista de materias.
 INVENTARIO = json.load(open(os.path.join(D, 'src', 'curriculo', 'inventario_docencia.json'), encoding='utf-8'))
-CATALOGOS = {item['id']: (item['codigo'], item['sid'], item['nombre'])
+CATALOGOS = {item['id']: (item['codigo'], item['sid'], item['asignatura'], item['curso'])
              for item in INVENTARIO['asignaturas']}
 
 # 1. Salidas y accesos del portal selector
@@ -71,7 +71,7 @@ ok(pf.codes == [v[0] for v in CATALOGOS.values()],
 tabla_match = __import__('re').search(r'<table class="pt-dlt"[^>]*>(.*?)</table>', f2, __import__('re').S)
 tabla_f2 = tabla_match.group(1) if tabla_match else ''
 headers = [x.strip() for x in __import__('re').findall(r'<th scope="col">(.*?)</th>', tabla_f2)]
-ok(headers[:2] == ['Código', 'Asignatura'] and len(headers) >= 3,
+ok(headers[:3] == ['Código', 'Asignatura', 'Curso'] and len(headers) >= 4,
    f'F2: cabeceras de la tabla de capacidades, sin mezclar otras tablas de la página ({headers})')
 pau_configuradas = []
 for sid in (item['sid'] for item in INVENTARIO['asignaturas']):
@@ -85,7 +85,7 @@ ok(('PAU · Profesorado' in headers) == bool(pau_configuradas),
 
 # Cada enlace se incluye solo si el build ha generado su destino.
 expected = set()
-for _, (codigo, sid, nombre) in CATALOGOS.items():
+for _, (codigo, sid, asignatura, curso) in CATALOGOS.items():
     if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
         expected.add(f'../../{sid}/?educapp_context=f2')
     for sub, route in (
