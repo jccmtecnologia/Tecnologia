@@ -5,7 +5,8 @@
       "id": "clm-d82-2022.desd",
       "codigo": "DESD",
       "asignatura": "Desarrollo Digital",
-      "curso": "2.º ESO",
+      "etapa": "ESO",
+      "cursos": [2],
       "modelo_evaluacion": "competencial",
       "sid": "desd"
     },
@@ -13,7 +14,8 @@
       "id": "clm-d82-2022.pror",
       "codigo": "PROR",
       "asignatura": "Proyectos de Robótica",
-      "curso": "4.º ESO",
+      "etapa": "ESO",
+      "cursos": [4],
       "modelo_evaluacion": "competencial",
       "sid": "pror"
     },
@@ -21,7 +23,8 @@
       "id": "clm-d82-2022.tecd",
       "codigo": "TECD",
       "asignatura": "Tecnología y Digitalización",
-      "curso": "1.º y 3.º ESO",
+      "etapa": "ESO",
+      "cursos": [1, 3],
       "modelo_evaluacion": "competencial",
       "sid": "tecd"
     },
@@ -29,7 +32,8 @@
       "id": "clm-d83-2022.dsdo",
       "codigo": "DSDO",
       "asignatura": "Desarrollo Digital",
-      "curso": "1.º Bachillerato",
+      "etapa": "Bachillerato",
+      "cursos": [1],
       "modelo_evaluacion": "competencial",
       "sid": "dsdo"
     },
@@ -37,7 +41,8 @@
       "id": "clm-d83-2022.ti1",
       "codigo": "TIN1",
       "asignatura": "Tecnología e Ingeniería I",
-      "curso": "1.º Bachillerato",
+      "etapa": "Bachillerato",
+      "cursos": [1],
       "modelo_evaluacion": "competencial",
       "sid": "tei1"
     },
@@ -45,7 +50,8 @@
       "id": "clm-d83-2022.ti",
       "codigo": "TIN2",
       "asignatura": "Tecnología e Ingeniería II",
-      "curso": "2.º Bachillerato",
+      "etapa": "Bachillerato",
+      "cursos": [2],
       "modelo_evaluacion": "competencial",
       "sid": "tei2"
     },
@@ -53,7 +59,9 @@
       "id": "clm-rd659-2023.dasp",
       "codigo": "DASP",
       "asignatura": "Digitalización aplicada a los sectores productivos",
-      "curso": "1.º CFGS · Mecatrónica Industrial",
+      "etapa": "CFGS",
+      "cursos": [1],
+      "ciclo": "Técnico Superior en Mecatrónica Industrial",
       "modelo_evaluacion": "fp_resultados_aprendizaje",
       "sid": "dasp"
     }

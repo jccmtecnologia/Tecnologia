@@ -15,6 +15,7 @@ sys.path.append(os.path.join(ROOT, 'tools'))
 from validar_pau import validate_pau, config_predeterminada, informe as informe_pau, ruta_congelacion, leer_json
 from validar_fuentes import load_registry, validate as validar_fuentes
 from fuentes_enlaces import filas_oficiales, cargar_consulta
+import inventario_docencia as inv_docencia
 SRC, DIST, OUT = (os.path.join(ROOT, d) for d in ('src', 'dist', 'out'))
 CORE = os.path.join(SRC, 'core')
 
@@ -939,11 +940,6 @@ def construir(sids, opts):
 
     # Inventario estructurado: cada catálogo debe estar registrado una sola vez.
     inventario = INVENTARIO_DOCENCIA.get('asignaturas', [])
-    ids_inventario = [item.get('id') for item in inventario]
-    sids_inventario = [item.get('sid') for item in inventario]
-    if (not inventario or len(ids_inventario) != len(set(ids_inventario))
-            or len(sids_inventario) != len(set(sids_inventario))):
-        sys.exit('Inventario docente vacío o con identificadores/carpeta duplicados')
     catalogos = {}
     raiz_catalogos = os.path.join(SRC, 'curriculo')
     for base, _, archivos in os.walk(raiz_catalogos):
@@ -955,11 +951,14 @@ def construir(sids, opts):
             ident = catalogo.get('id')
             if ident:
                 if ident in catalogos: sys.exit(f'Catálogo curricular duplicado: {ident}')
-                catalogos[ident] = ruta
-    if set(ids_inventario) != set(catalogos):
-        sys.exit('Inventario docente y catálogos curriculares no coinciden: '
-                 f'faltan={sorted(set(catalogos)-set(ids_inventario))}; '
-                 f'sin catálogo={sorted(set(ids_inventario)-set(catalogos))}')
+                catalogos[ident] = catalogo
+    # Esquema v2 (tools/inventario_docencia.py): asignatura, etapa, cursos y modelo por fila,
+    # contrastado con la estructura de cada catálogo. Un modelo «pendiente» solo avisa.
+    errores_inv, avisos_inv = inv_docencia.validar(INVENTARIO_DOCENCIA, catalogos)
+    if errores_inv:
+        sys.exit('Inventario docente no válido:\n  ' + '\n  '.join(errores_inv))
+    for aviso in avisos_inv:
+        print('AVISO inventario docente:', aviso)
     por_asignatura = {fila['sid']: fila['capacidades'] for fila in docencia_tools}
     capacidades = [key for key in CAPACIDADES_DOCENCIA
                    if any(key in datos for datos in por_asignatura.values())]
@@ -967,12 +966,8 @@ def construir(sids, opts):
     acciones = {'laboratorio': 'Ver laboratorios', 'mapa': 'Mapa curricular',
                 'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU', 'pauProfesorado': 'PAU · Profesorado'}
     for item in inventario:
-        ident, codigo, asignatura, curso, modelo, sid = (
-            item.get(k) for k in ('id', 'codigo', 'asignatura', 'curso', 'modelo_evaluacion', 'sid'))
-        if not all(isinstance(v, str) and v.strip() for v in (ident, codigo, asignatura, curso, modelo, sid)):
-            sys.exit(f'Entrada incompleta en inventario docente: {item!r}')
-        if modelo not in ('competencial', 'fp_resultados_aprendizaje'):
-            sys.exit(f'Modelo de evaluación no admitido en inventario docente: {item!r}')
+        ident, codigo, asignatura, sid = (item[k] for k in ('id', 'codigo', 'asignatura', 'sid'))
+        curso = inv_docencia.etiqueta_curso(item)
         enlaces = por_asignatura.get(sid, {})
         def celda_capacidad(columna):
             destino = enlaces.get(columna)
@@ -981,7 +976,8 @@ def construir(sids, opts):
             return f'<td><a href="{esc(destino)}">{acciones[columna]}</a></td>'
         celdas = ''.join(celda_capacidad(columna) for columna in capacidades)
         filas_docencia.append(
-            f'<tr data-code="{esc(codigo)}" data-catalog-id="{esc(ident)}">'
+            f'<tr data-code="{esc(codigo)}" data-catalog-id="{esc(ident)}" '
+            f'data-nombre="{esc(inv_docencia.nombre_derivado(item))}" data-modelo="{esc(item["modelo_evaluacion"])}">'
             f'<td><code>{esc(codigo)}</code></td><th scope="row">{esc(asignatura)}</th>'
             f'<td>{esc(curso)}</td>{celdas}</tr>')
     cabeceras = ''.join(f'<th scope="col">{CAPACIDADES_DOCENCIA[c]}</th>' for c in capacidades)
