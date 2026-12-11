@@ -53,9 +53,15 @@ jobs:
           F2_GUARDA_ESTRICTA: "1"
         run: |
           LOG="$RUNNER_TEMP/ci-opt-01-test-all.log"
+          LOG_TS="$RUNNER_TEMP/ci-opt-01-test-all-ts.log"
           set +e
-          sh -x tools/test_all.sh > "$LOG" 2>&1
-          RESULT=$?
+          # CI-OPT-01 fase 3, paso 1: la misma ejecución de test_all.sh; cada línea se copia además, con su marca de tiempo,
+          # en LOG_TS solo para medir duraciones. El resultado sigue siendo el código de salida de test_all.sh.
+          sh -x tools/test_all.sh 2>&1 | python3 -u -c 'import sys,time
+          f=open(sys.argv[1],"w")
+          for l in iter(sys.stdin.readline,""):
+              sys.stdout.write(l); f.write("%.1f %s" % (time.time(),l)); f.flush()' "$LOG_TS" > "$LOG"
+          RESULT=${PIPESTATUS[0]}
           cat "$LOG"
           echo "exit_code=$RESULT" >> "$GITHUB_OUTPUT"
           exit "$RESULT"
@@ -71,12 +77,21 @@ jobs:
             exit 1
           fi
           python3 tools/ci/seleccionar_pruebas.py --compare-log "$LOG" --suite-exit-code "$SUITE_EXIT_CODE" --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Duraciones por prueba y por grupo (CI-OPT-01 fase 3, paso 1; informativo)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/ci/ejecutar_grupo.py --duraciones "$RUNNER_TEMP/ci-opt-01-test-all-ts.log" --summary "$GITHUB_STEP_SUMMARY" --output "$RUNNER_TEMP/ci-opt-01-duraciones.json"
+      - name: Cobertura de los grupos de la fase 3 (unión de grupos_ci = test_all.sh)
+        if: always()
+        run: python3 tools/ci/ejecutar_grupo.py --cobertura
       - name: Guardar informe del modo sombra
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: ci-opt-01-shadow-${{ github.run_id }}
-          path: ${{ runner.temp }}/ci-opt-01-shadow.json
+          path: |
+            ${{ runner.temp }}/ci-opt-01-shadow.json
+            ${{ runner.temp }}/ci-opt-01-duraciones.json
           if-no-files-found: warn
       - name: Verificar integridad del selector y su informe
         if: always()
