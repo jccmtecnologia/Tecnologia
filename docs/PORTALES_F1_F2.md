@@ -66,7 +66,7 @@ La inspección de `main` apunta al siguiente conjunto mínimo:
 
 | Archivo | Cambio previsto |
 |---|---|
-| `src/curriculo/inventario_docencia.json` | Fuente técnica única de código, nombre, ID curricular y carpeta de cada asignatura docente. |\n| `build.py` | Generar `Docencia/index.html` y `Docencia/F2/index.html`; registrar capacidades generadas por asignatura y construir la tabla; retirar el enlace curricular del portal F1. |
+| `src/curriculo/inventario_docencia.json` | Fuente técnica única de código, asignatura, etapa, cursos, modelo de evaluación, ID curricular y carpeta de cada asignatura docente (esquema v2; el curso visible y el nombre se derivan en el build). |\n| `build.py` | Generar `Docencia/index.html` y `Docencia/F2/index.html`; registrar capacidades generadas por asignatura y construir la tabla; retirar el enlace curricular del portal F1. |
 | `tools/test_portales_docencia.py` | Nueva prueba específica de generación, rutas y navegación de ambos portales. |
 | `tools/test_all.sh` | Registrar la nueva prueba como obligatoria, sin omisiones silenciosas. |
 | `docs/PORTALES_F1_F2.md` | Esta especificación y trazabilidad. |
