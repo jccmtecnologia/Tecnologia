@@ -314,7 +314,7 @@ No ejecutar Fases B–E por el hecho de documentar o aprobar la Fase A. Cada fas
 | EV-B1 · modelo en Calculadora y Mis evaluaciones | #66 | `ce91d15` | [48777217196](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48777217196) SUCCESS |
 | EV-C1 · núcleo de ponderación (`pesos.js`) | #68 | `ab3ae6c` | [48791020599](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48791020599) SUCCESS (segundo intento) |
 | EV-C2 · ponderación directa o jerárquica (vista derivada) | #69 | `4008177` | [48804697157](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48804697157) SUCCESS |
-| EV-D1 · nota parcial sobre lo evaluado | #71 | {{D1_MERGE}} | {{D1_RUN}} |
+| EV-D1 · nota parcial sobre lo evaluado | #71 | `1782d1f` | [48814840536](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48814840536) SUCCESS |
 | EV-B2 · cambio explícito de modelo en el escenario (`caso.v2`) | — | Aplazada | Cuando exista un segundo modelo aplicable al mismo catálogo |
 | EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | Aplazada | Pendiente de decidir la privacidad y de cotejar el catálogo de DASP |
 
