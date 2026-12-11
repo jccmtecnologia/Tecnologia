@@ -458,6 +458,43 @@ def build_profesorado(subj, sdir):
             '<script type="application/json" id="f2-datos">' + js(datos).replace('<', '\\u003c') + '</script>\n'
             f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
+# EV-B1: modelo de evaluación de las páginas del motor, resuelto desde el inventario docente (tools/inventario_docencia.py) por el
+# catálogo de la página. Cada página está ligada a un único catálogo, así que el modelo no se guarda en los casos: se deduce del
+# catálogo que ya llevan. Solo el modelo competencial tiene hoy cálculo; «pendiente» y FP (Fase D) bloquean la calculadora.
+MODELOS_MOTOR_DISPONIBLES = ('competencial',)
+ETIQUETAS_MODELO = {
+    'competencial': 'Competencial (competencias específicas → criterios de evaluación)',
+    'fp_resultados_aprendizaje': 'FP (resultados de aprendizaje → criterios de evaluación)',
+    'pendiente': 'Pendiente de asignar',
+}
+MOTIVOS_BLOQUEO = {
+    'pendiente': 'El modelo de evaluación de esta asignatura está pendiente de asignar en el inventario docente. '
+                 'La calculadora queda bloqueada hasta que se asigne; no se elige un modelo por defecto.',
+    'fp_resultados_aprendizaje': 'Modelo no disponible todavía: el cálculo por resultados de aprendizaje de FP (superación de todos los RA, '
+                                 'RA no reevaluables) se incorporará en una fase posterior. La calculadora queda bloqueada para no aplicar '
+                                 'reglas de otro modelo.',
+}
+
+def modelo_motor(cat_id, etq):
+    """Modelo de evaluación del catálogo cat_id según el inventario docente: {id, etiqueta, disponible, motivo, asignatura, curso}."""
+    fila = next((f for f in INVENTARIO_DOCENCIA.get('asignaturas', []) if f.get('id') == cat_id), None)
+    if fila is None: sys.exit(f'{etq}: el catálogo {cat_id} no figura en el inventario docente')
+    modelo = fila['modelo_evaluacion']
+    if modelo not in ETIQUETAS_MODELO: sys.exit(f'{etq}: modelo de evaluación sin etiqueta: {modelo}')
+    disponible = modelo in MODELOS_MOTOR_DISPONIBLES
+    return {'id': modelo, 'etiqueta': ETIQUETAS_MODELO[modelo], 'disponible': disponible,
+            'motivo': '' if disponible else MOTIVOS_BLOQUEO[modelo],
+            'asignatura': fila['asignatura'], 'curso': inv_docencia.etiqueta_curso(fila)}
+
+def bloque_modelo(m):
+    """Aviso visible del modelo activo y de por qué se ha seleccionado (sin elección silenciosa)."""
+    html_m = (f'<div class="note" id="modelo-evaluacion" data-modelo="{esc(m["id"])}" data-disponible="{"si" if m["disponible"] else "no"}">'
+              f'<p><strong>Modelo de evaluación:</strong> {esc(m["etiqueta"])}. Asignado por el inventario docente a '
+              f'{esc(m["asignatura"])} ({esc(m["curso"])}). Los casos guardados usan el modelo de su catálogo.</p></div>\n')
+    if not m['disponible']:
+        html_m += f'<div class="warn" id="modelo-bloqueo" role="alert"><p><strong>Cálculo bloqueado.</strong> {esc(m["motivo"])}</p></div>\n'
+    return html_m
+
 def datos_motor(subj, sdir, etq):
     """Datos del catálogo para las páginas del motor de evaluación (calculadora y Mis evaluaciones). El catálogo, deducido de las
     correspondencias de F2.3 y validado antes, aporta sin transformar id, código, padre y texto de competencias y criterios.
@@ -479,6 +516,7 @@ def datos_motor(subj, sdir, etq):
              'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
     if not datos['criterios']: sys.exit(f'{etq}: el catálogo {cat_id} no tiene criterios')
+    datos['modelo'] = modelo_motor(cat_id, etq)
     return datos
 
 def build_calculadora(subj, sdir):
@@ -491,22 +529,39 @@ def build_calculadora(subj, sdir):
     Devuelve (html, nombre_xlsx, bytes_xlsx) o None."""
     datos = datos_motor(subj, sdir, 'Calculadora F2')
     if datos is None: return None
-    from plantilla_xlsx import generar as generar_plantilla, NOMBRE as NOMBRE_PLANTILLA
-    xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_plantilla(datos)
-    xlsx_kb = max(1, len(xlsx) // 1024)
+    modelo = datos['modelo']
+    # EV-B1: con el modelo pendiente o sin cálculo disponible, la página solo informa (sin motor, sin plantilla): devuelve (html, None, None).
+    xlsx_nombre = xlsx = None
+    if modelo['disponible']:
+        from plantilla_xlsx import generar as generar_plantilla, NOMBRE as NOMBRE_PLANTILLA
+        xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_plantilla(datos)
+    xlsx_kb = max(1, len(xlsx) // 1024) if xlsx else 0
     css, code, motor = rd(SRC, 'f2', 'calculadora.css'), rd(SRC, 'f2', 'calculadora.js'), rd(SRC, 'f2', 'motor', 'evaluacion.js')
     caso = rd(SRC, 'f2', 'motor', 'caso.js')   # PR-M4a: formato de intercambio con «Mis evaluaciones» (puro, sin almacenamiento)
     # Fuentes oficiales y sistema visual común: igual que F2.3.
     if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
     fx_js = rd(CORE, 'js', 'fuentes.js')
     theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
-    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+    scripts_calc = (motor, caso, code) if modelo['disponible'] else ()
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {' '.join(sha(x) for x in scripts_calc)} {sha(fx_js)} {sha(settings_code)}; "
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
     estado = datos['catalogo']['estado']
     aviso_cat = ('' if estado == 'publicado' else
                  f'<div class="warn"><p><strong>Catálogo en estado «{esc(estado)}».</strong> Sus elementos pueden cambiar hasta su publicación.</p></div>\n')
+    pie = (f'<footer>{esc(PLATFORM["name"])} · F2, calculadora del motor de evaluación bidireccional (piloto). Criterios: '
+           f'<code>{esc(datos["meta"]["catalogoRuta"])}</code>, versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
+           + FX_OFICIALES)
+    if not modelo['disponible']:
+        return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: '
+                     'bloqueada hasta disponer de un modelo de evaluación con cálculo.', 'pwa', '../../../', 'Calculadora')
+                + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
+                '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+                f'<header>\n{theme_widget}<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Calculadora de evaluación por criterios</h1>\n'
+                f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}.</p>\n</header>\n'
+                '<main id="contenido" tabindex="-1">\n' + aviso_cat + bloque_modelo(modelo) + '</main>\n' + pie +
+                f'<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n'), None, None
     return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: '
                  'nota a partir de los criterios de evaluación y horquillas por criterio para una nota objetivo. No es un cuaderno de evaluación.',
                  'pwa', '../../../', 'Calculadora')
@@ -518,7 +573,7 @@ def build_calculadora(subj, sdir):
             'actualizan al ir fijando valores. Las propuestas no son calificaciones oficiales: decides tú. No guarda datos funcionales ni envía información '
             '(al cerrarla se pierde lo escrito); solo conserva en este dispositivo tus preferencias de apariencia. Para conservar un caso, '
             'usa «Guardar en Mis evaluaciones».</p>\n<p class="calc-link"><a href="../evaluaciones/">📁 Mis evaluaciones</a> · configuraciones y escenarios guardados en este navegador.</p>\n</header>\n'
-            '<main id="contenido" tabindex="-1">\n' + aviso_cat +
+            '<main id="contenido" tabindex="-1">\n' + aviso_cat + bloque_modelo(modelo) +
             '<div id="caso-aviso" role="status" hidden></div>\n'
             '<div class="note"><p><strong>Pesos iniciales iguales.</strong> Son un punto de partida: ajústalos a los criterios de calificación de '
             'tu programación didáctica. Un criterio con peso 0 no interviene.</p></div>\n'
@@ -578,6 +633,7 @@ def build_evaluaciones(subj, sdir):
             '<main id="contenido" tabindex="-1">\n'
             '<div class="note"><p><strong>Privacidad.</strong> No escribas nombres ni datos que identifiquen al alumnado: el motor no los necesita. '
             'Los datos se guardan sin cifrar en este navegador; en un equipo compartido, bórralos al terminar.</p></div>\n'
+            + bloque_modelo(datos['modelo']) +
             '<p class="guardado" id="guardado" role="status" aria-live="polite">Los cambios se guardan al confirmarlos.</p>\n'
             '<div class="warn" id="aviso-almacen" hidden></div>\n<div id="contenido-dinamico"></div>\n</main>\n'
             f'<footer>{esc(PLATFORM["name"])} · F2, Mis evaluaciones (piloto). Criterios: <code>{esc(datos["meta"]["catalogoRuta"])}</code>, '
@@ -870,10 +926,13 @@ def construir(sids, opts):
                 calc_html, xlsx_nombre, xlsx = calc
                 wr(os.path.join(DIST, sid, 'profesorado', 'calculadora', 'index.html'), calc_html)
                 docencia_row['capacidades']['calculadora'] = f'../../{sid}/profesorado/calculadora/'
-                # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker)
-                os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
-                with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
-                print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · descargas/{xlsx_nombre}: {len(xlsx)//1024} KB')
+                # PR-M3: plantilla .xlsx en descargas/ (no la precarga el service worker). EV-B1: no se genera si el modelo bloquea el cálculo.
+                if xlsx:
+                    os.makedirs(os.path.join(DIST, 'descargas'), exist_ok=True)
+                    with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
+                    print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · descargas/{xlsx_nombre}: {len(xlsx)//1024} KB')
+                else:
+                    print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · cálculo bloqueado por el modelo de evaluación (sin plantilla)')
                 # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
                 ev = build_evaluaciones(subj, sdir)
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)

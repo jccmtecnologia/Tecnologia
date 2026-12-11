@@ -274,6 +274,10 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 - Reabrir escenarios con su modelo guardado.
 - Pruebas de selección, ausencia de mapping, cambios y persistencia.
 
+**División aprobada (11-12-2026):**
+- **EV-B1 (sin cambio de formato):** cada página del motor está ligada a un único catálogo, de modo que el modelo se resuelve en el build desde el inventario (catálogo → inventario → modelo) y se muestra con su origen. Con `pendiente` o un modelo sin cálculo disponible (hoy FP), la calculadora se bloquea (sin motor, caso ni plantilla) y Mis evaluaciones avisa y conserva sus datos. Los casos `educapp.caso.v1` no cambian: su modelo se deduce del catálogo que ya llevan.
+- **EV-B2 (aplazada):** cambio explícito de modelo guardado en el escenario (`caso.v2` y migración de v1). Se abordará cuando exista un segundo modelo aplicable al mismo catálogo, porque aplicar el modelo FP a un catálogo competencial (o al revés) mezclaría estructuras incompatibles (§4.3).
+
 ### Fase C — Ponderación directa y jerárquica
 - Definir el modelo canónico de pesos efectivos.
 - Incorporar selector de modo.
