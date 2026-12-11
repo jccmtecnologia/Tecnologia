@@ -226,7 +226,10 @@ def pau_convs(subj, sdir):
         if c['id'] != P['predeterminada']:
             e['config'] = c['config']
         out.append(e)
-    return {'predeterminada': P['predeterminada'], 'convocatorias': out}
+    r = {'predeterminada': P['predeterminada'], 'convocatorias': out}
+    if 'inicial' in P:               # PR-09 (D-02): la que abre el simulacro del alumnado; la predeterminada no cambia
+        r['inicial'] = P['inicial']
+    return r
 
 def pau_extra(subj):
     """«Fuera del modelo» de la página: el de la predeterminada o, si no lo tiene, el de la primera convocatoria que lo

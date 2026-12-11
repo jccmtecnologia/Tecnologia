@@ -105,7 +105,9 @@ caso('clave desconocida en un ejercicio', ej(0, 'competencial', True), aviso='co
 caso('referencia repetida', lambda P: P['exercises'][0]['a'].append('frio'), aviso='repetidos')
 
 def pool_grande(d):
-    g = next(g for g in d['labs']['neumatica']['groups'] if g['k'] == 'cilindros')
+    # «hidraulica» está en el ejercicio 3b de 2025-26 y fuera de los pools de 2026-27 (PR-09): así el caso prueba solo
+    # la regla de 2025-26 y no el mismo desbordamiento en el bloque 4 de 2026-27
+    g = next(g for g in d['labs']['neumatica']['groups'] if g['k'] == 'hidraulica')
     base = g['p'][0]
     g['p'] += [dict(base, id=f'99.{i}', t=f'relleno {i}') for i in range(40)]
 caso('pool de más de 32 problemas', mut_data=pool_grande, espera='admite 32')
