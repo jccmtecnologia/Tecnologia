@@ -73,3 +73,22 @@ Al entrar en F1 desde F2, el contexto se transmite mediante el parámetro explí
 - Las funciones de **Profesorado PAU** (selección y sorteo de problemas, generación de versiones, impresión de exámenes y hojas, solucionarios y rúbricas) se ofrecen desde una vista independiente dentro de F2, enlazada en el índice docente de cada asignatura que tenga PAU.
 - Esta separación organiza la navegación y la presentación; no constituye autenticación ni control de acceso. Las páginas estáticas de EducApp no incorporan cuentas ni autorización por roles.
 - Se contempla como posibilidad futura, sin prioridad, fecha, compromiso ni exigencia de ejecución, estudiar un elemento independiente **«Práctica PAU»** en F1. Su finalidad sería permitir al alumnado explorar y practicar distintos modelos o configuraciones de ejercicios. No forma parte de este cambio ni autoriza su desarrollo.
+
+## Decisión aprobada — marco de evaluación y flexibilidad de ponderaciones
+
+Se aprueba como dirección funcional de EducApp el modelo de evaluación diferenciado para ESO, Bachillerato y FP, con posibilidad de ponderación jerárquica o directa y selección automática del modelo por asignatura y curso.
+
+- ESO y Bachillerato: modelo competencial basado en competencias específicas y criterios de evaluación.
+- FP (grados D y E): modelo basado en módulos, resultados de aprendizaje y criterios de evaluación, con las condiciones específicas de superación de RA.
+- El docente podrá elegir ponderación jerárquica (competencia/RA → criterios) o directa (peso global por criterio). Ambas representaciones deben converger en los mismos pesos efectivos y producir el mismo resultado cuando las reglas sean equivalentes.
+- El inventario maestro separará asignatura y curso en campos/columnas distintos y asignará un modelo de evaluación predeterminado a cada combinación.
+- Al abrir Calculadora y Mis evaluaciones se seleccionará por defecto el modelo de la asignatura/curso. El docente podrá cambiarlo explícitamente; los escenarios existentes conservarán su configuración.
+- La programación anual, el seguimiento parcial y la evaluación final se mantendrán diferenciados. Los criterios pendientes no se convierten en cero. FP conservará la regla de todos los RA alcanzados y de no reevaluar RA superados.
+
+Documentación:
+- Marco normativo y explicación para el profesorado: [docs/EVALUACION_NORMATIVA_CLM.md](EVALUACION_NORMATIVA_CLM.md).
+- Requisitos técnicos, fases, dependencias, exclusiones y criterios de aceptación para implementación: [docs/F2/MODELO_EVALUACION_Y_REQUISITOS.md](F2/MODELO_EVALUACION_Y_REQUISITOS.md).
+
+La tabla maestra actualmente observada es `src/curriculo/inventario_docencia.json`. La separación de asignatura/curso y la asignación del modelo deben auditar sus consumidores y preservar IDs, códigos, carpetas y compatibilidad.
+
+**Estado:** decisión funcional aprobada y documentada. **No autoriza por sí sola la implementación, fusión ni publicación.** La ejecución debe dividirse en fases independientes, con preflight GitHub, alcance, pruebas proporcionales, diff y reporte verificable.
