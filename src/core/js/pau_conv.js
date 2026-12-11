@@ -242,12 +242,15 @@ function makeExamV2(conv,data,opts){
   /* Sorteo hueco a hueco, una llamada a rng por hueco. Solo son candidatos los problemas que dejan una asignación de
      problemas distintos para los huecos que faltan (emparejamiento), así que una elección temprana nunca deja a otro
      hueco sin problema. Cuando ningún candidato bloquea a los demás, el resultado es el mismo que el del sorteo voraz. */
-  const draw=()=>{
+  /* PR-10: draw(avoid) prefiere problemas que no estén en avoid (versiones de un examen impreso); si en un hueco no
+     queda ninguno, usa los demás. Sin avoid, el sorteo es exactamente el de siempre (mismas llamadas a rng). */
+  const draw=(avoid)=>{
     const chosen=new Set(),out=[];
     SLOTS.forEach((slot,i)=>{
       const resto=TODOS.slice(i+1),M=emparejar(SLOTS,resto,chosen),usados=new Set(M?M.keys():[]);
       const vale=id=>!chosen.has(id)&&M!==null&&(!usados.has(id)||emparejar(SLOTS,resto,new Set([...chosen,id]))!==null);
-      const free=slot.pool.map((id,k)=>({id,i:k})).filter(x=>vale(x.id));
+      let free=slot.pool.map((id,k)=>({id,i:k})).filter(x=>vale(x.id));
+      if(avoid&&avoid.size){const f2=free.filter(x=>!avoid.has(x.id));if(f2.length)free=f2}
       if(!free.length)throw new RangeError('PAU_CONV.makeExamV2: no existe asignación de problemas distintos para todos los huecos');
       const pick=free[Math.floor(rnd()*free.length)];
       chosen.add(pick.id);out.push(pick.i);
@@ -358,7 +361,15 @@ function convocatoria(conv,data,opts){
     :bs.join(',')===esc.bloques.map(String).join(',');
   const parte=idx=>{if(!Array.isArray(idx)||idx.length!==5+6||idx[0]!==si)throw new TypeError('PAU_CONV: examen v2 mal formado');
     return {bloques:idx.slice(1,5).map(String),indices:idx.slice(5)}};
-  const draw=()=>{const bs=sortear(),X=sub(bs);return [si,...bs.map(Number),...X.draw()]};
+  const draw=(avoid)=>{const bs=sortear(),X=sub(bs);return [si,...bs.map(Number),...X.draw(avoid)]};
+  /* PR-10 (profesorado): bloques que admite cada ejercicio, validez de una combinación, sus huecos y un sorteo de
+     problemas con los bloques fijados (avoid: problemas ya usados en otras versiones) */
+  const conPool=Object.keys(C.bloques||{}).filter(b=>INFO.some(x=>x.id===b&&x.problemas>0));
+  const candidatos=i=>T[i]&&T[i].competencial===true?conPool.filter(b=>conComp.has(b)):conPool.slice();
+  const bloquesValidos=bs=>{const bl=(bs||[]).map(String);if(bl.length!==T.length||!admite(bl))return false;try{sub(bl);return true}catch(e){return false}};
+  const slotsDe=bs=>sub(bs.map(String)).SLOTS;
+  const drawCon=(bs,avoid)=>{const bl=bs.map(String);if(!bloquesValidos(bl))throw new RangeError('PAU_CONV: combinación de bloques no válida: '+bl.join(','));
+    return [si,...bl.map(Number),...sub(bl).draw(avoid)]};
   const encode=idx=>{const p=parte(idx);return sub(p.bloques).encode(p.indices)};
   const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   const decode=raw=>{const s=clean(raw);
@@ -381,7 +392,7 @@ function convocatoria(conv,data,opts){
   const id=opts.id!==undefined?opts.id:(C.id!==undefined?C.id:null);
   return Object.freeze({id,esquema:2,conf:C,escenario:si,ponderado,EX,SLOTS:Object.freeze([]),P:Object.freeze(P),
     MAX:EX.reduce((a,e)=>a+e.pts,0),encode,decode,draw,exam,penalty,XL:Object.freeze([]),rng:rnd,codigoMax,
-    bloquesDe:idx=>Object.freeze(parte(idx).bloques),nombreBloque:nombre,
+    bloquesDe:idx=>Object.freeze(parte(idx).bloques),nombreBloque:nombre,candidatos,bloquesValidos,slotsDe,drawCon,
     bloques:Object.freeze(INFO.sort((a,b)=>Number(a.id)-Number(b.id))),aviso:typeof esc.aviso==='string'?esc.aviso:null});
 }
 

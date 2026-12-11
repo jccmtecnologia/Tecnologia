@@ -132,6 +132,14 @@ def imprimir(b, url_profesorado, idx):
     pg.click('#tPrint'); pg.wait_for_timeout(400)
     html = pg.evaluate("document.getElementById('prRoot').innerHTML")
     ctx.close()
+    # PR-10: con varias convocatorias la portada dice cuál es (.pr-conv). Tiene que ser exactamente la de 2025-26 y
+    # aparecer una vez por examen; se quita solo ese elemento antes de comparar con el fixture (que no cambia)
+    etiqueta = '<div class="pr-conv">Convocatoria 2025-26 · oficial</div>'
+    if 'pr-conv' in html:
+        n = html.count(etiqueta)
+        if n != html.count('pr-conv') or n != html.count('<section class="pau-print"><div class="pau-ph">'):
+            errs.append(f'impresión: etiqueta de convocatoria inesperada ({n} de {html.count("pr-conv")})')
+        html = html.replace(etiqueta, '')
     return html, errs
 
 def capturar_guardados(b, url, cods):

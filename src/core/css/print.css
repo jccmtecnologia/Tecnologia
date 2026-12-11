@@ -35,6 +35,8 @@
 #prRoot .muted{color:#5d6b7c}
 #prRoot .pr-cover{height:250mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
 #prRoot .pr-kicker{font-size:9pt;letter-spacing:.22em;text-transform:uppercase;color:#b3590a;font-weight:700}
+/* PR-10: convocatoria del examen impreso (y aviso si es provisional) */
+#prRoot .pr-conv{font-size:9pt;margin:2pt 0 4pt;padding:3pt 6pt;border-left:3pt solid #b3590a;color:#222}
 #prRoot .pr-sub{font-size:13pt;color:#3a4b5e;margin:0 0 14pt}
 #prRoot .pr-mode{display:inline-block;margin-top:8pt;padding:3pt 12pt;border-radius:99pt;background:#0b3a5e;color:#fff;font-weight:700;font-size:10pt}
 #prRoot .pr-cover svg{max-height:84mm}
