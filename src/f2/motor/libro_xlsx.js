@@ -145,6 +145,7 @@ function partes(datos,opciones){
   const ins=new Hoja('Instrucciones'); ins.anchos={1:110};
   const lineas=[
     ['Plantilla de evaluación por criterios · motor bidireccional',TITULO],
+    ...(datos.modelo?[[`${datos.modelo.asignatura} · ${datos.modelo.curso} · modelo de evaluación: ${datos.modelo.etiqueta}`,TEXTO]]:[]),
     [`Criterios: catálogo ${cat.id} · versión ${cat.version} (${cat.estado}) · ${meta.catalogoRuta} · huella ${meta.huella}`,TEXTO],
     ...(exportado?[[p.origen,TEXTO]]:[]),
     ['',NORMAL],
@@ -210,6 +211,14 @@ function partes(datos,opciones){
   cfg.v(`C${CN+1}`,'Suma de pesos',CABECERA); cfg.f(`D${CN+1}`,`SUM(D${C1}:D${CN})`,NUM2);
   cfg.f(`E${CN+1}`,`IF(SUM(D${C1}:D${CN})<=0,"La suma de pesos es 0: no hay nada que calcular","")`,AVISO);
   cfg.validaciones.push(mayorIgual(`D${C1}:D${CN}`,'0','Peso','El peso debe ser un número mayor o igual que 0.'));
+  // peso de cada competencia derivado de los pesos de sus criterios (vista jerárquica, informativa; EV-C2)
+  const comps=datos.competencias.filter(cp=>crit.some(c=>c.padre===cp.id)), K0=CN+3;
+  cfg.v(`A${K0}`,'Peso por competencia (derivado de los pesos de sus criterios)',CABECERA); cfg.v(`E${K0}`,'%',CABECERA);
+  comps.forEach((cp,k)=>{
+    const r=K0+1+k;
+    cfg.v(`A${r}`,`CE ${cp.codigo}`,TEXTO); cfg.v(`C${r}`,cp.texto||'',TEXTO);
+    cfg.f(`E${r}`,`IF(SUM($D$${C1}:$D$${CN})>0,SUMIF($A$${C1}:$A$${CN},A${r},$D$${C1}:$D$${CN})/SUM($D$${C1}:$D$${CN}),"")`,PCT);
+  });
   const MODO=`${CFG}!$B$4`, PASO=`${CFG}!$B$5`, EMIN=`${CFG}!$B$6`, EMAX=`${CFG}!$B$7`, PREC=`${CFG}!$B$8`;
 
   // ---------------------------------------------------------------- Grupo

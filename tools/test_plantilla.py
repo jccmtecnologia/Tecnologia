@@ -114,7 +114,7 @@ ok(all(t in ins for t in ('nunca cuenta como 0', 'Un 0 escrito es una calificaci
 formulas = ' '.join(re.findall(r'<f>(.*?)</f>', todo, re.S))
 funciones = set(re.findall(r'([A-Z][A-Z0-9.]*)\(', formulas))
 PERMITIDAS = {'SUM', 'SUMPRODUCT', 'IF', 'AND', 'OR', 'NOT', 'MIN', 'MAX', 'INDEX', 'MATCH', 'COUNTA', 'COUNTIF', 'ISNUMBER',
-              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR', 'SUBSTITUTE'}
+              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR', 'SUBSTITUTE', 'SUMIF'}
 ok(funciones <= PERMITIDAS and '_xlfn' not in formulas, f'fórmulas: solo funciones estándar {sorted(funciones - PERMITIDAS)}')
 cab_g = [texto(gr, f'{col(2 + N + k)}3') for k in range(7)]
 ok(cab_g == ['Pendientes', 'Nota (si están todos)', 'Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)',
@@ -147,8 +147,16 @@ cfg_o = xml_de(_o1, 'xl/worksheets/sheet2.xml')
 ok('escenario «Prueba 3.º B»' in ins_o and texto(cfg_o, 'F9') == 'Peso exportado' and celda(cfg_o, 'F10') == '<v>2.5</v>'
    and celda(cfg_o, 'D10') == '<v>2.5</v>' and 'exportado' in celda(cfg_o, 'A3') and 'Peso exportado' not in xml_de(_n1, 'xl/worksheets/sheet2.xml'),
    'M6-A2 · origen: Instrucciones identifica el escenario; los pesos se rotulan «Peso exportado» y el aviso se refiere a ellos')
-ok(len(re.findall(r'<row r="', xml_de(_n1, 'xl/worksheets/sheet2.xml'))) == 9 + 1 + 1 and texto(xml_de(_n1, 'xl/worksheets/sheet3.xml'), 'C3') == 'Pendientes',
-   'M6-A2 · catálogo de un solo criterio: una fila en Configuración y ninguna columna sobrante en Grupo')
+_c1 = xml_de(_n1, 'xl/worksheets/sheet2.xml')
+ok(texto(_c1, 'C11') == 'Suma de pesos' and texto(_c1, 'A14') == 'CE ' + DATOS['competencias'][0]['codigo'] and '<c r="A15"' not in _c1
+   and texto(xml_de(_n1, 'xl/worksheets/sheet3.xml'), 'C3') == 'Pendientes',
+   'M6-A2 · catálogo de un solo criterio: una fila de criterio y una de competencia en Configuración, sin columnas sobrantes en Grupo')
+COMPS = [c for c in DATOS['competencias'] if any(x['padre'] == c['id'] for x in CRIT)]
+K0 = C1 + N + 2
+ok(texto(cfg, f'A{K0}').startswith('Peso por competencia') and [texto(cfg, f'A{K0 + 1 + k}') for k in range(len(COMPS))] == ['CE ' + c['codigo'] for c in COMPS]
+   and all('SUMIF(' in celda(cfg, f'E{K0 + 1 + k}') for k in range(len(COMPS))),
+   f'M6-A2 · Configuración: peso de cada una de las {len(COMPS)} competencias, derivado de sus criterios')
+ok(all(DATOS['modelo'][k] in ins for k in ('asignatura', 'curso', 'etiqueta')), 'M6-A2 · Instrucciones: asignatura, curso y modelo de evaluación')
 ok(len(re.findall(r'<row r="', al)) >= A1 - 1 + N and [texto(al, f'A{r}') for r in (15, 16)] == ['Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)']
    and [texto(al, f'{c}{A1 - 1}') for c in 'ABCDEFGHI'] == ['Criterio', 'Peso', 'Valor del grupo', 'Valor manual', 'Valor usado', 'Situación',
                                                          'Horquilla: mínimo', 'Horquilla: máximo', 'Texto del criterio'],
@@ -301,6 +309,11 @@ for nombre, pr in ESC:
     h = leer(os.path.join(out, nombre + '.xlsx')); A = h['Alumno']; m = RM[nombre]; ids = ids_de(pr); n = len(ids); pes = pesos_de(pr)
     W = sum(pes.values())
     aviso = h['Configuración'].get('A3', '')
+    # Configuración: peso por competencia (derivado) frente a la suma de los pesos de sus criterios
+    comps = [c for c in DATOS['competencias'] if any(x['padre'] == c['id'] for x in CRIT[:n])]
+    for k, cp_ in enumerate(comps):
+        esp_k = sum(pes[x['id']] for x in CRIT[:n] if x['padre'] == cp_['id']) / W if W > 0 else ''
+        if not cerca(h['Configuración'].get(f'E{C1 + n + 3 + k}', ''), esp_k): marca('competencias', nombre, f' (CE {cp_["codigo"]})')
     if bool(pr.get('_editar')) != bool(aviso): marca('aviso de pesos', nombre, f' ({aviso!r})')
     # Alumno: nota parcial y cobertura frente a corteParcial (se muestran solo con datos válidos; la parcial, solo con pendientes)
     va = valores_alumno(pr); cp = CP[nombre + '|alumno']
@@ -364,7 +377,7 @@ ok(casos <= {n for n, _ in ESC} and len(ESC) >= 40,
    f'escenarios: {len(ESC)} (casos mínimos de la especificación M6, límites, precisiones, 1, 3 y {N} criterios, grupos de 30 a 120 filas y 10 aleatorios con semilla fija)')
 ok(RM['cambio-alumno-1']['nota'] != RM['cambio-alumno-2']['nota'] or RM['cambio-alumno-1']['alcanzable'] != RM['cambio-alumno-2']['alcanzable'],
    'cambio de alumno: los dos escenarios dan resultados distintos (la hoja Alumno sigue a la etiqueta elegida)')
-for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'parcial', 'grupo', 'aviso de pesos'):
+for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'parcial', 'grupo', 'aviso de pesos', 'competencias'):
     ok(clave not in dif, f'LibreOffice frente al motor web · {clave} coincide' + (f' ({len(dif[clave])}: {dif[clave][:2]})' if clave in dif else ''))
 shutil.rmtree(tmp, ignore_errors=True)
 print(f'\nplantilla F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
