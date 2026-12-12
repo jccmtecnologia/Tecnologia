@@ -1,0 +1,53 @@
+# Desarrollo Digital (DSDO): laboratorios y aislamiento
+
+**Estado:** Desarrollo Digital (`src/dsdo/`), materia optativa de 1.º de Bachillerato (Decreto 83/2022), es la tercera asignatura de la plataforma.
+
+- **Disponible:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2).
+- **Anunciados** (tarjeta «próximamente» en el portal de la asignatura), en este orden de trabajo: A Dispositivos y sistemas operativos, D Programación de dispositivos, E Seguridad digital, C Producción digital de contenidos y F Ciudadanía digital.
+
+La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de Desarrollo Digital.
+
+## Decisiones del profesor (12-12-2026)
+
+1. Un laboratorio por bloque de saberes (A a F).
+2. Orden: B → A → D → E, y después C y F.
+3. Todos los laboratorios completos (teoría, simulaciones, calculadora, banco, test de al menos 10 preguntas por apartado, retos, ayuda e impresión). Sin simulacro: la materia no tiene prueba de acceso asociada.
+4. Programación (bloque D): copia deliberada e independiente del intérprete del laboratorio de Programación de TI I. Un cambio en TI I no afecta a Desarrollo Digital.
+5. Catálogo curricular y F2 (correspondencias, profesorado, calculadora) al final de los seis laboratorios.
+6. Entrega: la primera PR crea la asignatura junto con el laboratorio B, para no publicar una asignatura vacía; después, una PR por laboratorio.
+7. Valores heredados de TI I: asignatura independiente, `"accesosDirectos": false` (no aporta accesos directos a la PWA), laboratorios que no consumen el catálogo y sin cambios en TI I, TI II, F1, PAU ni F2.
+
+## Qué contiene
+
+- `src/dsdo/asignatura.json`: bloques A–F y los seis laboratorios (uno disponible y cinco anunciados).
+- `src/dsdo/redes/`:
+  - Teoría: 13 apartados (internet y capas TCP/IP, servicios en línea, direcciones y NAT, subredes, redes locales, tipos de conexión, configuración del router, velocidad, IoT, cuestiones resueltas, banco y resumen).
+  - Cuatro simulaciones: direcciones IP y máscaras (32 bits, red, difusión, rango, misma red), red doméstica (router con DHCP y cuatro dispositivos con IP automática o fija, diagnóstico y tres escenarios), servicios en línea y velocidad (reparto de la conexión y tiempo de descarga) e IoT (volumen de datos y panel de 24 h con alarmas por umbral).
+  - Calculadora de seis cálculos: unidades de datos (SI y binarias), tiempo de transferencia, subred de una dirección, máscara para N equipos, consumo de streaming y datos de un sistema IoT.
+  - Banco de 8 problemas, 62 preguntas y 15 generadores de retos. Ayudas e impresión.
+  - Motor propio `net.js` (funciones puras), declarado en `libs`.
+- `src/platform.json` añade `dsdo` después de `tei1`.
+- `tools/test_dsdo_redes.py`, obligatoria en `tools/test_all.sh` y registrada en el mapa de CI (`global_test_set`, `suite_tests`, grupo `DSDO`). Un cambio solo en `src/dsdo/redes/` selecciona `test_dsdo_redes`, `test_aislamiento` y `test_build_seguro` (regla A29); `src/dsdo/asignatura.json` es configuración compartida (regla A28, global); cualquier otra ruta bajo `src/dsdo/` cae en la regla conservadora A20 hasta que su laboratorio tenga regla propia.
+- `build.py` no cambia: la asignatura se genera con el mecanismo común.
+
+## Garantías demostradas (pruebas locales)
+
+| Garantía | Prueba |
+|---|---|
+| El motor coincide con el módulo `ipaddress` de Python en 500 direcciones y prefijos (red, difusión, rango, equipos, máscara, tipo), y en la máscara para N equipos | `test_dsdo_redes` |
+| La simulación 1 coincide con `ipaddress` en 40 direcciones, incluida la comprobación de misma red y los casos límite (dirección no válida, de red y de difusión) | `test_dsdo_redes` |
+| El diagnóstico de la red doméstica coincide con un modelo independiente en los tres escenarios y en 60 redes aleatorias (DHCP, IP fijas, conflictos, puerta de enlace, rango agotado) | `test_dsdo_redes` |
+| El reparto de la conexión, los tiempos de descarga, el volumen de datos IoT y las alarmas coinciden con modelos independientes | `test_dsdo_redes` |
+| Calculadora, banco de problemas, cuestiones resueltas y 200 enunciados de retos coinciden con modelos independientes | `test_dsdo_redes` |
+| Funciona en móvil (360 px) y como archivo único sin servidor | `test_dsdo_redes` |
+| Los artefactos de TI II y de TI I no cambian al añadir Desarrollo Digital; Desarrollo Digital es idéntica en el build completo y en el selectivo, y solo existe cuando se pide | `test_aislamiento` B |
+| El manifiesto de la PWA no cambia (Desarrollo Digital no aporta accesos directos) | `test_aislamiento` B |
+| Desarrollo Digital guarda con el prefijo `dsdo.`; su copia del progreso no lleva claves de TI I ni de TI II, y restaurar allí no las escribe | `test_aislamiento` B (navegador) |
+| Los laboratorios no consumen el catálogo `dsdo.json`: alterarlo no cambia ningún artefacto; no se genera página de profesorado | `test_aislamiento` C |
+
+## Pendiente
+
+- **Conformidad docente** del catálogo de Desarrollo Digital y de los contenidos de los laboratorios.
+- **Los cinco laboratorios anunciados**, uno por PR.
+- **Catálogo y F2** de Desarrollo Digital, al terminar los seis laboratorios.
+- El selector de CI clasifica `src/dsdo/` con el ámbito informativo «otros» (`classify_scope` de `tools/ci/seleccionar_pruebas.py`); no cambia qué pruebas se seleccionan.
