@@ -1,0 +1,121 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Producir contenidos digitales es más que manejar programas: hay que <b>elegir buenas fuentes</b>, organizar los datos en una <b>hoja de cálculo</b> o una <b>base de datos</b>, saber cuánto ocupan y cómo se comprimen la <b>imagen, el sonido y el vídeo</b>, diseñar piezas en <b>3D</b> y <b>publicar</b> el resultado. Aquí vas a calcular con fórmulas, consultar una biblioteca, estimar el peso de tus archivos y preparar una pieza para la impresora 3D.</p>
+<div class="grid">
+<div class="card"><h3>📊 Hoja de cálculo</h3><p>Edita celdas y fórmulas, mira cómo cambian las referencias al copiarlas y entiende los mensajes de error.</p><div class="formula">=SUMA(D2:D5) · $F$2</div></div>
+<div class="card"><h3>🗂️ Fuentes y bases de datos</h3><p>Valora la fiabilidad de una fuente y consulta la base de datos de una biblioteca con filtros y orden.</p><div class="formula">SELECT … WHERE … ORDER BY</div></div>
+<div class="card"><h3>🎞️ Multimedia</h3><p>Calcula cuánto ocupan una imagen, un audio y un vídeo, cuánto se comprimen y cuánto tardan en subirse.</p><div class="formula">bytes = ancho · alto · bits / 8</div></div>
+<div class="card"><h3>🧊 3D y animación</h3><p>Calcula el volumen de una pieza, cuánto material y tiempo necesita la impresora 3D y anima un objeto fotograma a fotograma.</p><div class="formula">V = π · r² · h</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un buen contenido empieza por una <b>buena fuente</b>: quién lo dice, cuándo, con qué datos y con qué intención.</li>
+<li>El formato importa: la misma foto puede ocupar 6 MB o 300 kB según cómo se guarde, y la <b>compresión con pérdida</b> no se puede deshacer.</li>
+<li>Lo que publicas lleva tu nombre: cita las fuentes, respeta las licencias y piensa en quién lo va a ver.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada control y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C</b>: recorrido teórico del bloque de producción digital de contenidos, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul>
+<p class="muted">Los libros, fuentes, plataformas y precios de las simulaciones son inventados u orientativos.</p></div>
+</section>
+
+<section class="panel" id="hoja">
+<h2>Simulación 1 · Hoja de cálculo</h2>
+<p>Cada <b>celda</b> se nombra por su columna y su fila (B3). Una celda puede guardar un texto, un número o una <b>fórmula</b>, que empieza por «=». Haz clic en una celda para ver lo que guarda, cámbialo en la barra de fórmulas y copia la fórmula a otra celda para ver qué referencias se mueven y cuáles no.</p>
+<div class="lab">
+<div class="card">
+<label for="hjEj">Ejemplo</label><select id="hjEj"><option value="viaje">Presupuesto de un viaje de estudios</option><option value="notas">Notas de una clase</option><option value="vacia">Hoja vacía</option></select>
+<label for="hjFx">Barra de fórmulas · celda <b id="hjCel" class="mono">E2</b></label><input id="hjFx" type="text" class="mono" autocomplete="off" spellcheck="false">
+<label><input id="hjVer" type="checkbox"> Ver las fórmulas en lugar de los resultados</label>
+<div class="vrow"><div><label for="hjCp">Copiar la celda seleccionada a</label><input id="hjCp" type="text" class="mono" value="E3" autocomplete="off"></div><div><label>&nbsp;</label><button class="btn" type="button" id="hjCpB">📋 Copiar y pegar</button></div></div>
+<p id="hjTxt"></p>
+</div>
+<div class="card"><h3>Hoja</h3><div id="hjGrid" class="tblwrap"></div><p class="muted">Funciones disponibles: SUMA, PROMEDIO, MAX, MIN, CONTAR, CONTAR.SI, SI, REDONDEAR y ABS. Los argumentos se separan con «;» y los decimales con coma.</p></div>
+</div>
+<div class="kgrid" id="hjKp"></div>
+</section>
+
+<section class="panel" id="datos">
+<h2>Simulación 2 · Fuentes y bases de datos</h2>
+<p>Antes de usar una información, valora su <b>fiabilidad</b>. Después, organízala: una <b>base de datos</b> guarda <b>registros</b> (filas) con los mismos <b>campos</b> (columnas) y permite <b>consultarlos</b> con condiciones. La consulta se escribe en <b>SQL</b>, el lenguaje de las bases de datos.</p>
+<div class="lab">
+<div class="card"><h3>¿Es fiable esta fuente?</h3>
+<label for="ftEj">Fuente de ejemplo</label><select id="ftEj"><option value="">— marca tú las casillas —</option><option value="0">Web de un centro de investigación con autoría, fecha e informe enlazado</option><option value="1">Blog sin firma que vende un suplemento «milagroso»</option><option value="2">Vídeo viral sin fecha que cita «un estudio»</option></select>
+<div id="ftChk"></div>
+<div class="kgrid" id="ftKp"></div>
+</div>
+<div class="card"><h3>Consulta a la biblioteca</h3>
+<div class="vrow"><div><label for="dbC1">Campo</label><select id="dbC1"></select></div><div><label for="dbO1">Operador</label><select id="dbO1"></select></div><div><label for="dbV1">Valor</label><input id="dbV1" type="text" value="Novela"></div></div>
+<label for="dbNx">Segunda condición</label><select id="dbNx"><option value="">— ninguna —</option><option value="Y">Y (AND): se cumplen las dos</option><option value="O">O (OR): se cumple alguna</option></select>
+<div class="vrow"><div><label for="dbC2">Campo</label><select id="dbC2"></select></div><div><label for="dbO2">Operador</label><select id="dbO2"></select></div><div><label for="dbV2">Valor</label><input id="dbV2" type="text" value="250"></div></div>
+<div class="vrow"><div><label for="dbOr">Ordenar por</label><select id="dbOr"></select></div><div><label for="dbDi">Sentido</label><select id="dbDi"><option value="ASC">Ascendente</option><option value="DESC">Descendente</option></select></div></div>
+<label>Campos que se muestran</label><div id="dbFs"></div>
+</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Consulta en SQL y resultado</h3><pre id="dbSql" class="mono"></pre><div id="dbTab" class="tblwrap"></div></div>
+<div class="kgrid" id="dbKp"></div>
+</section>
+
+<section class="panel" id="multimedia">
+<h2>Simulación 3 · Imagen, sonido y vídeo</h2>
+<p>Una <b>imagen</b> es una cuadrícula de píxeles; un <b>sonido</b>, una lista de muestras; un <b>vídeo</b>, una sucesión de imágenes. Sin comprimir ocupan muchísimo: los <b>códecs</b> reducen el tamaño, con o sin pérdida de calidad. Calcula cuánto ocupan tus archivos y cuánto tardan en subirse a una plataforma.</p>
+<div class="mmcol">
+<div class="card"><h3>🖼️ Imagen</h3>
+<label for="imR">Resolución</label><select id="imR"></select>
+<div class="vrow"><div><label for="imW">Ancho (px)</label><input id="imW" type="text" value="1920" inputmode="numeric"></div><div><label for="imH">Alto (px)</label><input id="imH" type="text" value="1080" inputmode="numeric"></div></div>
+<label for="imB">Profundidad de color</label><select id="imB"><option value="1">1 bit (blanco y negro)</option><option value="8">8 bits (256 colores o grises)</option><option value="16">16 bits</option><option value="24" selected>24 bits (color real)</option><option value="32">32 bits (con transparencia)</option></select>
+<div class="vrow"><div><label for="imZ">Relación de compresión</label><input id="imZ" type="text" value="10" inputmode="decimal"></div><div><label for="imP">Impresión (ppp)</label><input id="imP" type="text" value="300" inputmode="numeric"></div></div>
+<div class="kgrid" id="imKp"></div></div>
+<div class="card"><h3>🎵 Sonido</h3>
+<label for="auF">Frecuencia de muestreo</label><select id="auF"><option value="8000">8 000 Hz (teléfono)</option><option value="22050">22 050 Hz</option><option value="44100" selected>44 100 Hz (CD)</option><option value="48000">48 000 Hz (vídeo)</option></select>
+<div class="vrow"><div><label for="auB">Bits por muestra</label><select id="auB"><option>8</option><option selected>16</option><option>24</option></select></div><div><label for="auC">Canales</label><select id="auC"><option value="1">1 (mono)</option><option value="2" selected>2 (estéreo)</option></select></div></div>
+<div class="vrow"><div><label for="auS">Duración (s)</label><input id="auS" type="text" value="180" inputmode="decimal"></div><div><label for="auK">MP3 (kbit/s)</label><select id="auK"><option>64</option><option selected>128</option><option>192</option><option>320</option></select></div></div>
+<div class="svgstage" id="auFig"></div>
+<div class="kgrid" id="auKp"></div></div>
+<div class="card"><h3>🎬 Vídeo y publicación</h3>
+<label for="viR">Resolución</label><select id="viR"></select>
+<div class="vrow"><div><label for="viF">Fotogramas por segundo</label><select id="viF"><option>24</option><option>25</option><option selected>30</option><option>60</option></select></div><div><label for="viS">Duración (s)</label><input id="viS" type="text" value="60" inputmode="decimal"></div></div>
+<div class="vrow"><div><label for="viM">Tasa del códec (Mbit/s)</label><input id="viM" type="text" value="8" inputmode="decimal"></div><div><label for="viU">Subida (Mbit/s)</label><input id="viU" type="text" value="10" inputmode="decimal"></div></div>
+<label for="viL">Límite de la plataforma «RedClase» (MB)</label><input id="viL" type="text" value="100" inputmode="numeric">
+<div class="svgstage" id="viFig"></div>
+<div class="kgrid" id="viKp"></div><p id="viTxt"></p></div>
+</div>
+</section>
+
+<section class="panel" id="modelado">
+<h2>Simulación 4 · Modelado 3D, impresión y animación</h2>
+<p>Un modelo 3D se construye combinando <b>formas básicas</b>. Antes de imprimirlo conviene saber su <b>volumen</b>, cuánto <b>material</b> gasta según el porcentaje de <b>relleno</b>, cuánto cuesta y cuánto tarda. En una <b>animación</b>, el programa calcula los fotogramas intermedios entre dos posiciones clave.</p>
+<div class="lab">
+<div class="card">
+<label for="mdF">Forma</label><select id="mdF"></select>
+<div id="mdDs"></div>
+<label for="mdK">Escala: <b id="mdKV">100</b> %</label><input id="mdK" type="range" min="25" max="200" step="5" value="100">
+<div class="vrow"><div><label for="mdM">Material</label><select id="mdM"></select></div><div><label for="mdR">Relleno: <b id="mdRV">20</b> %</label><input id="mdR" type="range" min="10" max="100" step="5" value="20"></div></div>
+<div class="vrow"><div><label for="mdP">Precio (€/kg)</label><input id="mdP" type="text" value="20" inputmode="decimal"></div><div><label for="mdQ">Caudal (cm³/h)</label><input id="mdQ" type="text" value="12" inputmode="decimal"></div></div>
+</div>
+<div class="card"><h3>Pieza</h3><div class="svgstage" id="mdFig"></div></div>
+</div>
+<div class="kgrid" id="mdKp"></div>
+<div class="lab" style="margin-top:14px">
+<div class="card"><h3>🎞️ Animación por fotogramas clave</h3>
+<div class="vrow"><div><label for="anF">Fotogramas por segundo</label><select id="anF"><option>12</option><option selected>24</option><option>30</option></select></div><div><label for="anS">Duración (s)</label><input id="anS" type="text" value="2" inputmode="decimal"></div></div>
+<div class="vrow"><div><label for="anX0">Posición inicial (px)</label><input id="anX0" type="text" value="40" inputmode="numeric"></div><div><label for="anX1">Posición final (px)</label><input id="anX1" type="text" value="460" inputmode="numeric"></div></div>
+<label for="anN">Fotograma: <b id="anNV">0</b></label><input id="anN" type="range" min="0" max="48" step="1" value="0">
+</div>
+<div class="card"><h3>Línea de tiempo</h3><div class="svgstage" id="anFig"></div></div>
+</div>
+<div class="kgrid" id="anKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: imagen, sonido, vídeo y subida, impresión 3D, escala de una pieza y copia de una fórmula de hoja de cálculo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🖼️ Imagen</h3><div class="vrow"><div><label for="c1w">Ancho (px)</label><input id="c1w" type="text" value="4000" inputmode="numeric"></div><div><label for="c1h">Alto (px)</label><input id="c1h" type="text" value="3000" inputmode="numeric"></div><div><label for="c1b">Bits</label><input id="c1b" type="text" value="24" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🎵 Sonido</h3><div class="vrow"><div><label for="c2f">Muestreo (Hz)</label><input id="c2f" type="text" value="44100" inputmode="numeric"></div><div><label for="c2b">Bits</label><input id="c2b" type="text" value="16" inputmode="numeric"></div><div><label for="c2c">Canales</label><input id="c2c" type="text" value="2" inputmode="numeric"></div><div><label for="c2s">Duración (s)</label><input id="c2s" type="text" value="60" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🎬 Vídeo y subida</h3><div class="vrow"><div><label for="c3m">Tasa (Mbit/s)</label><input id="c3m" type="text" value="8" inputmode="decimal"></div><div><label for="c3s">Duración (s)</label><input id="c3s" type="text" value="120" inputmode="decimal"></div><div><label for="c3u">Subida (Mbit/s)</label><input id="c3u" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🧊 Impresión 3D (PLA)</h3><div class="vrow"><div><label for="c4v">Volumen (cm³)</label><input id="c4v" type="text" value="50" inputmode="decimal"></div><div><label for="c4r">Relleno (%)</label><input id="c4r" type="text" value="20" inputmode="decimal"></div><div><label for="c4p">Precio (€/kg)</label><input id="c4p" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>📐 Escala de una pieza</h3><div class="vrow"><div><label for="c5v">Volumen (cm³)</label><input id="c5v" type="text" value="24" inputmode="decimal"></div><div><label for="c5k">Escala (%)</label><input id="c5k" type="text" value="150" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>📋 Copiar una fórmula</h3><label for="c6f">Fórmula</label><input id="c6f" type="text" value="=B2*$F$2+C$1" class="mono"><div class="vrow"><div><label for="c6r">Filas (↓ +, ↑ −)</label><input id="c6r" type="text" value="3" inputmode="numeric"></div><div><label for="c6c">Columnas (→ +, ← −)</label><input id="c6c" type="text" value="1" inputmode="numeric"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

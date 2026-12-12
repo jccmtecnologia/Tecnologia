@@ -45,6 +45,8 @@
     "test_dsdo_dispositivos",
     "test_dsdo_programacion",
     "test_dsdo_seguridad",
+    "test_dsdo_contenidos",
+    "test_dsdo_ciudadania",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -340,6 +342,20 @@
       "id": "test_dsdo_seguridad",
       "path": "tools/test_dsdo_seguridad.py",
       "scope": "Desarrollo Digital · laboratorio de seguridad digital",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dsdo_contenidos",
+      "path": "tools/test_dsdo_contenidos.py",
+      "scope": "Desarrollo Digital · laboratorio de producción digital de contenidos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dsdo_ciudadania",
+      "path": "tools/test_dsdo_ciudadania.py",
+      "scope": "Desarrollo Digital · laboratorio de ciudadanía digital",
       "required": true,
       "dependencies": []
     },
@@ -812,6 +828,30 @@
       ]
     },
     {
+      "id": "A33",
+      "description": "Laboratorio de producción digital de contenidos de Desarrollo Digital (rutas desconocidas bajo src/dsdo/ caen en A20)",
+      "patterns": [
+        "src/dsdo/contenidos/"
+      ],
+      "tests": [
+        "test_dsdo_contenidos",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A34",
+      "description": "Laboratorio de ciudadanía digital de Desarrollo Digital (rutas desconocidas bajo src/dsdo/ caen en A20)",
+      "patterns": [
+        "src/dsdo/ciudadania/"
+      ],
+      "tests": [
+        "test_dsdo_ciudadania",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -891,7 +931,9 @@
       "test_dsdo_redes",
       "test_dsdo_dispositivos",
       "test_dsdo_programacion",
-      "test_dsdo_seguridad"
+      "test_dsdo_seguridad",
+      "test_dsdo_contenidos",
+      "test_dsdo_ciudadania"
     ]
   }
 }
