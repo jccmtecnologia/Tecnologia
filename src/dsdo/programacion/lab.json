@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "programacion",
+ "icon": "💻",
+ "title": "Laboratorio de Programación de Dispositivos",
+ "short": "Programación de dispositivos",
+ "block": "D",
+ "card": "Editor con ejecución paso a paso, diagramas de flujo comparados con su programa en Python, algoritmos de ordenación y búsqueda, y pruebas y depuración de funciones; con teoría, test y retos.",
+ "saberes": "D · Programación de dispositivos (D.01 a D.05): herramientas, estructuras básicas de un lenguaje, datos, variables, operaciones, funciones, bucles y condicionales, diagramas de flujo, y algoritmos, diseño de aplicaciones y depuración.",
+ "criterio": "4.2",
+ "docTitle": "Laboratorio de Programación de Dispositivos · Desarrollo Digital",
+ "description": "Laboratorio interactivo de programación para Desarrollo Digital (1.º Bachillerato): editor con ejecución paso a paso en un subconjunto de Python, diagramas de flujo, algoritmos de búsqueda y ordenación, y pruebas y depuración, con teoría, test y retos.",
+ "h1": "💻 Laboratorio de Programación de Dispositivos",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Escribe y ejecuta programas paso a paso, recorre diagramas de flujo, compara algoritmos de búsqueda y ordenación, y encuentra errores con casos de prueba.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Programación de dispositivos<br>Uso educativo. Los programas se ejecutan en un intérprete propio de un subconjunto de Python, copia independiente del de Tecnología e Ingeniería I.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría D"},
+  {"id": "editor", "label": "Editor"},
+  {"id": "flujo", "label": "Diagramas de flujo"},
+  {"id": "alg", "label": "Algoritmos"},
+  {"id": "depura", "label": "Depuración"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Programación de dispositivos",
+  "p": "Herramientas, estructura de un programa, datos y operadores, condicionales y bucles, funciones, diagramas de flujo, pseudocódigo, algoritmos de búsqueda y ordenación, diseño de aplicaciones y depuración, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["prog.js", "alg.js"],
+ "scripts": ["util.js", "prog.js", "alg.js", "figs.js", "sims_editor.js", "sims_flujo.js", "sims_alg.js", "sims_depura.js", "sims_calculos.js"]
+}

@@ -1,0 +1,105 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Programar es explicarle a una máquina, paso a paso y sin ambigüedades, cómo resolver un problema. Primero se piensa el <b>algoritmo</b> (con un diagrama de flujo o en pseudocódigo), después se escribe en un <b>lenguaje de programación</b> y, por último, se <b>prueba</b> y se <b>depura</b>. Aquí vas a escribir y ejecutar programas en un subconjunto de Python, recorrer diagramas de flujo, comparar algoritmos de búsqueda y ordenación, y encontrar errores con casos de prueba.</p>
+<div class="grid">
+<div class="card"><h3>⌨️ Editor y ejecución</h3><p>Escribe un programa, ejecútalo y síguelo línea a línea viendo cómo cambian las variables.</p><div class="formula">s = s + i</div></div>
+<div class="card"><h3>🔀 Diagramas de flujo</h3><p>Recorre seis diagramas con tus datos de entrada y compáralos con su programa equivalente en Python.</p><div class="formula">◇ decisión → sí / no</div></div>
+<div class="card"><h3>📊 Algoritmos</h3><p>Ordena una lista por burbuja o selección y compara la búsqueda lineal con la binaria.</p><div class="formula">binaria ≤ ⌊log₂ n⌋ + 1</div></div>
+<div class="card"><h3>🐞 Pruebas y depuración</h3><p>Seis funciones con un error: descubre con casos de prueba de qué tipo es y compáralas con su versión corregida.</p><div class="formula">esperado = obtenido</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un <b>algoritmo</b> es una secuencia finita y ordenada de pasos que resuelve un problema. No depende del lenguaje: el mismo algoritmo se puede escribir en Python, en bloques o con un diagrama de flujo.</li>
+<li>Todo programa combina tres estructuras: <b>secuencia</b> (una instrucción tras otra), <b>selección</b> (if: elegir un camino) y <b>repetición</b> (for y while: repetir).</li>
+<li>Un programa sin probar no está terminado: los <b>casos de prueba</b> comparan el resultado esperado con el obtenido, sobre todo en los valores límite.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada control y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido teórico del bloque de programación de dispositivos, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul>
+<p class="muted">Los programas se ejecutan en un intérprete propio de un subconjunto de Python (números, cadenas, booleanos, if, while, for con range, funciones y print). No admite listas ni input.</p></div>
+</section>
+
+<section class="panel" id="editor">
+<h2>Simulación 1 · Editor y ejecución paso a paso</h2>
+<p>Escribe un programa o elige un ejemplo, pulsa <b>Ejecutar</b> y recórrelo paso a paso: verás qué línea se ejecuta, el <b>estado</b> de las variables y lo que se escribe en pantalla. Si hay un error, el intérprete indica su tipo y la línea.</p>
+<div class="lab">
+<div class="card">
+<label for="edEj">Ejemplo</label><select id="edEj"></select>
+<label for="edSrc">Programa (sangría con 4 espacios)</label><textarea id="edSrc" class="code" spellcheck="false" aria-label="Programa"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="edRun">▶ Ejecutar</button><button class="btn" type="button" id="edIni">⏮ Inicio</button><button class="btn" type="button" id="edAtr">◀ Atrás</button><button class="btn" type="button" id="edSig">Paso ▶</button><button class="btn" type="button" id="edFin">Fin ⏭</button></div>
+<p id="edPos" class="muted"></p>
+</div>
+<div class="card"><h3>Línea a línea</h3><pre id="edCod" class="code" aria-label="Código ejecutado"></pre><div id="edEst" class="tblwrap"></div><p id="edNota"></p><p><b>Salida:</b></p><pre id="edOut" class="code" aria-label="Salida del programa"></pre></div>
+</div>
+<div class="kgrid" id="edKp"></div>
+</section>
+
+<section class="panel" id="flujo">
+<h2>Simulación 2 · Diagramas de flujo</h2>
+<p>Un <b>diagrama de flujo</b> representa un algoritmo con símbolos normalizados unidos por flechas. Elige un diagrama, escribe los datos de entrada y recórrelo: el símbolo activo se ilumina y la tabla muestra el valor de cada variable. Al lado tienes el <b>programa equivalente</b> en Python, que se ejecuta con los mismos datos para comprobar que el resultado coincide.</p>
+<div class="lab">
+<div class="card">
+<label for="fjSel">Diagrama</label><select id="fjSel"></select>
+<div id="fjEnt" class="vrow"></div>
+<div class="playbar"><button class="btn" type="button" id="fjIni">⏮ Inicio</button><button class="btn" type="button" id="fjAtr">◀ Atrás</button><button class="btn" type="button" id="fjSig">Paso ▶</button><button class="btn" type="button" id="fjFin">Fin ⏭</button></div>
+<p id="fjPos" class="muted"></p><p id="fjNota"></p>
+<div id="fjVar" class="tblwrap"></div>
+<h3>Programa equivalente</h3><pre id="fjPy" class="code" aria-label="Programa equivalente en Python"></pre>
+</div>
+<div class="card"><h3>Diagrama</h3><div class="svgstage" id="fjFig"></div><p id="fjTxt"></p></div>
+</div>
+<div class="kgrid" id="fjKp"></div>
+</section>
+
+<section class="panel" id="alg">
+<h2>Simulación 3 · Algoritmos de ordenación y búsqueda</h2>
+<p>Hay muchos algoritmos para el mismo problema y no todos son igual de <b>eficientes</b>. Ordena una lista paso a paso y cuenta comparaciones e intercambios. Después, busca un número en una lista ordenada y compara la búsqueda <b>lineal</b> (uno a uno) con la <b>binaria</b> (por la mitad).</p>
+<h3>A · Ordenación</h3>
+<div class="lab">
+<div class="card">
+<label for="alL">Lista de números (separados por comas)</label><input id="alL" type="text" value="5, 3, 8, 1, 9, 2" class="mono">
+<label for="alM">Método</label><select id="alM"><option value="burbuja">Burbuja: intercambia vecinos desordenados</option><option value="seleccion">Selección: busca el menor y lo coloca</option></select>
+<div class="playbar"><button class="btn" type="button" id="alIni">⏮ Inicio</button><button class="btn" type="button" id="alAtr">◀ Atrás</button><button class="btn" type="button" id="alSig">Pasada ▶</button><button class="btn" type="button" id="alFin">Fin ⏭</button></div>
+<p id="alPos" class="muted"></p>
+</div>
+<div class="card"><h3>Lista</h3><div class="svgstage" id="alFig"></div><p id="alTxt"></p></div>
+</div>
+<div class="kgrid" id="alKp"></div>
+<h3>B · Búsqueda</h3>
+<div class="lab">
+<div class="card">
+<label for="buN">Tamaño de la lista: <b id="buNV">12</b> (múltiplos de 3: 3, 6, 9…)</label><input id="buN" type="range" min="4" max="40" step="1" value="12">
+<label for="buX">Número que se busca</label><input id="buX" type="text" value="27" inputmode="numeric" class="mono">
+</div>
+<div class="card"><h3>Búsqueda binaria paso a paso</h3><div class="svgstage" id="buFig"></div><p id="buTxt"></p></div>
+</div>
+<div class="kgrid" id="buKp"></div>
+</section>
+
+<section class="panel" id="depura">
+<h2>Simulación 4 · Pruebas y depuración</h2>
+<p>Cada caso es una <b>función</b> con un error. Las <b>pruebas</b> la llaman con datos de los que se conoce el resultado. Compara la versión con error con la corregida y clasifica el error: de <b>sintaxis</b> (no arranca), de <b>ejecución</b> (se interrumpe) o <b>lógico</b> (termina, pero da un resultado erróneo).</p>
+<div class="lab">
+<div class="card">
+<label for="dpC">Caso</label><select id="dpC"></select>
+<label for="dpV">Versión del programa</label><select id="dpV"><option value="mal">Versión con error</option><option value="bien">Versión corregida</option></select>
+<pre id="dpCod" class="code" aria-label="Código de la función"></pre>
+<label for="dpT">¿Qué tipo de error tiene la versión con error?</label><select id="dpT"><option value="sintaxis">De sintaxis</option><option value="ejecucion">De ejecución</option><option value="logico">Lógico</option></select>
+<div class="playbar"><button class="btn" type="button" id="dpChk">✔ Comprobar</button></div><p id="dpRes"></p>
+</div>
+<div class="card"><h3>Resultado de las pruebas</h3><div id="dpTab" class="tblwrap"></div><p id="dpTxt"></p></div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: evaluar una expresión, recorrer un range, comparaciones de búsqueda y de ordenación, tabla de verdad y máximo común divisor por Euclides.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🧮 Evaluar una expresión</h3><label for="c1e">Expresión de Python</label><input id="c1e" type="text" value="17 // 5 + 17 % 5 * 2" class="mono"><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🔁 Valores de range</h3><div class="vrow"><div><label for="c2a">Inicio</label><input id="c2a" type="text" value="2" inputmode="numeric"></div><div><label for="c2b">Fin (no incluido)</label><input id="c2b" type="text" value="20" inputmode="numeric"></div><div><label for="c2c">Paso</label><input id="c2c" type="text" value="3" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔎 Comparaciones de una búsqueda</h3><label for="c3n">Elementos de la lista</label><input id="c3n" type="text" value="1000" inputmode="numeric"><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📊 Comparaciones de una ordenación</h3><label for="c4n">Elementos de la lista</label><input id="c4n" type="text" value="10" inputmode="numeric"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>✅ Tabla de verdad</h3><label for="c5e">Expresión con A y B</label><input id="c5e" type="text" value="A and not B" class="mono"><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>➗ MCD por Euclides</h3><div class="vrow"><div><label for="c6a">a</label><input id="c6a" type="text" value="252" inputmode="numeric"></div><div><label for="c6b">b</label><input id="c6b" type="text" value="105" inputmode="numeric"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

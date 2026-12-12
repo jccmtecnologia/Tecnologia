@@ -2,8 +2,8 @@
 
 **Estado:** Desarrollo Digital (`src/dsdo/`), materia optativa de 1.º de Bachillerato (Decreto 83/2022), es la tercera asignatura de la plataforma.
 
-- **Disponibles:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2) y Dispositivos y sistemas operativos (bloque A, criterio 1.1; también 1.3).
-- **Anunciados** (tarjeta «próximamente» en el portal de la asignatura), en este orden de trabajo: D Programación de dispositivos, E Seguridad digital, C Producción digital de contenidos y F Ciudadanía digital.
+- **Disponibles:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2) Dispositivos y sistemas operativos (bloque A, criterio 1.1; también 1.3) y Programación de dispositivos (bloque D, criterio 4.2; también 4.1).
+- **Anunciados** (tarjeta «próximamente» en el portal de la asignatura), en este orden de trabajo: E Seguridad digital, C Producción digital de contenidos y F Ciudadanía digital.
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de Desarrollo Digital.
 
@@ -30,8 +30,13 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Teoría: 13 apartados (Von Neumann y rendimiento, representación de la información, memoria y almacenamiento, placa base y periféricos, montaje y averías, móviles e IoT, sistemas operativos, instalación, configuración, cuestiones resueltas, banco y resumen).
   - Cuatro simulaciones: arquitectura (ciclo de instrucción en 4 fases y rendimiento teórico de CPU y RAM), datos y almacenamiento (cambio de base, tamaño de imágenes, capacidad en GB y GiB, tiempo de copia por interfaz), montaje y averías (compatibilidad de zócalo, memoria y fuente con componentes ficticios; diagnóstico de seis averías) y sistemas operativos (requisitos mínimos oficiales de Windows 11, Ubuntu Desktop 26.04 LTS y ChromeOS Flex consultados en diciembre de 2026, sistema de archivos de un pendrive y permisos de Linux).
   - Calculadora de seis cálculos (cambio de base, imagen, ancho de banda de la RAM, batería, fuente y permisos), banco de 8 problemas, 62 preguntas y 15 generadores de retos. Motor propio `dev.js`, declarado en `libs`.
+- `src/dsdo/programacion/` (PR DSDO-3):
+  - Teoría: 14 apartados (herramientas, estructura de un programa, datos y operadores, condicionales y bucles, funciones, diagramas de flujo, pseudocódigo, algoritmos, diseño de aplicaciones, pruebas y depuración, cuestiones resueltas, banco y resumen).
+  - Cuatro simulaciones: editor con ejecución paso a paso (7 ejemplos o código propio), seis diagramas de flujo recorridos símbolo a símbolo y comparados con su programa en Python, ordenación (burbuja y selección) y búsqueda (lineal y binaria), y seis funciones con error para clasificar (sintaxis, ejecución, lógico) con sus casos de prueba.
+  - Calculadora de seis cálculos (expresión, range, comparaciones de búsqueda y de ordenación, tabla de verdad, MCD por Euclides), banco de 8 problemas, 62 preguntas y 15 generadores de retos.
+  - `prog.js` es una **copia deliberada e independiente** del intérprete de TI I (`src/tei1/programacion/prog.js` en `168ab06`), con una cabecera que lo indica; `alg.js` es el motor propio (algoritmos y diagramas). Un cambio en el intérprete de TI I no selecciona ni afecta a esta prueba, y al revés.
 - `src/platform.json` añade `dsdo` después de `tei1`.
-- `tools/test_dsdo_redes.py` y `tools/test_dsdo_dispositivos.py`, obligatorias en `tools/test_all.sh` y registradas en el mapa de CI (`global_test_set`, `suite_tests`, grupo `DSDO`). Un cambio solo en `src/dsdo/redes/` selecciona `test_dsdo_redes`, `test_aislamiento` y `test_build_seguro` (regla A29); uno en `src/dsdo/dispositivos/`, `test_dsdo_dispositivos` con las dos mismas (regla A30); `src/dsdo/asignatura.json` es configuración compartida (regla A28, global); cualquier otra ruta bajo `src/dsdo/` cae en la regla conservadora A20 hasta que su laboratorio tenga regla propia.
+- `tools/test_dsdo_redes.py`, `tools/test_dsdo_dispositivos.py` y `tools/test_dsdo_programacion.py`, obligatorias en `tools/test_all.sh` y registradas en el mapa de CI (`global_test_set`, `suite_tests`, grupo `DSDO`). Un cambio solo en `src/dsdo/redes/` selecciona `test_dsdo_redes`, `test_aislamiento` y `test_build_seguro` (regla A29); uno en `src/dsdo/dispositivos/`, `test_dsdo_dispositivos` con las dos mismas (regla A30); uno en `src/dsdo/programacion/`, `test_dsdo_programacion` (regla A31); `src/dsdo/asignatura.json` es configuración compartida (regla A28, global); cualquier otra ruta bajo `src/dsdo/` cae en la regla conservadora A20 hasta que su laboratorio tenga regla propia.
 - `build.py` no cambia: la asignatura se genera con el mecanismo común.
 
 ## Garantías demostradas (pruebas locales)
@@ -46,6 +51,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 | Funciona en móvil (360 px) y como archivo único sin servidor | `test_dsdo_redes`, `test_dsdo_dispositivos` |
 | El motor de dispositivos coincide con `bin`, `hex` y `oct` de Python en 500 números, con `stat.filemode` en los 512 permisos y con un modelo independiente en los 768 montajes posibles | `test_dsdo_dispositivos` |
 | Las cuatro simulaciones, la calculadora, el banco, las cuestiones resueltas y 200 enunciados de retos de dispositivos coinciden con modelos independientes (requisitos de los tres sistemas en 50 equipos, sistema de archivos en 40 casos) | `test_dsdo_dispositivos` |
+| El intérprete de programación es una copia propia (no un enlace) y da la misma salida o el mismo tipo de error que Python real en los 7 ejemplos y en 6 programas de prueba; los 6 diagramas de flujo coinciden con su programa ejecutado en Python con 25 entradas aleatorias cada uno; las 6 funciones con error se comportan igual que en Python; ordenación, búsqueda, calculadora (frente a `eval`, `range` y `math.gcd`) y 210 enunciados de retos coinciden con modelos independientes | `test_dsdo_programacion` |
 | Los artefactos de TI II y de TI I no cambian al añadir Desarrollo Digital; Desarrollo Digital es idéntica en el build completo y en el selectivo, y solo existe cuando se pide | `test_aislamiento` B |
 | El manifiesto de la PWA no cambia (Desarrollo Digital no aporta accesos directos) | `test_aislamiento` B |
 | Desarrollo Digital guarda con el prefijo `dsdo.`; su copia del progreso no lleva claves de TI I ni de TI II, y restaurar allí no las escribe | `test_aislamiento` B (navegador) |
@@ -54,7 +60,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 ## Pendiente
 
 - **Conformidad docente** del catálogo de Desarrollo Digital y de los contenidos de los laboratorios.
-- **Los cuatro laboratorios anunciados**, uno por PR.
+- **Los tres laboratorios anunciados**, uno por PR.
 - Los requisitos mínimos de los sistemas operativos cambian con cada versión: revisarlos en cada curso.
 - **Catálogo y F2** de Desarrollo Digital, al terminar los seis laboratorios.
 - El selector de CI clasifica `src/dsdo/` con el ámbito informativo «otros» (`classify_scope` de `tools/ci/seleccionar_pruebas.py`); no cambia qué pruebas se seleccionan.

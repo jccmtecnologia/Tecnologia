@@ -43,6 +43,7 @@
     "test_tei1_prog",
     "test_dsdo_redes",
     "test_dsdo_dispositivos",
+    "test_dsdo_programacion",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -324,6 +325,13 @@
       "id": "test_dsdo_dispositivos",
       "path": "tools/test_dsdo_dispositivos.py",
       "scope": "Desarrollo Digital · laboratorio de dispositivos y sistemas operativos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dsdo_programacion",
+      "path": "tools/test_dsdo_programacion.py",
+      "scope": "Desarrollo Digital · laboratorio de programación de dispositivos",
       "required": true,
       "dependencies": []
     },
@@ -772,6 +780,18 @@
       ]
     },
     {
+      "id": "A31",
+      "description": "Laboratorio de programación de dispositivos de Desarrollo Digital, con su copia propia del intérprete (rutas desconocidas bajo src/dsdo/ caen en A20)",
+      "patterns": [
+        "src/dsdo/programacion/"
+      ],
+      "tests": [
+        "test_dsdo_programacion",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -849,7 +869,8 @@
     ],
     "DSDO": [
       "test_dsdo_redes",
-      "test_dsdo_dispositivos"
+      "test_dsdo_dispositivos",
+      "test_dsdo_programacion"
     ]
   }
 }
