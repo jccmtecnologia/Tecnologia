@@ -269,10 +269,10 @@ try:
         num = lambda x, ref: (lambda m: float(m.group(1)) if m else None)(re.search(r'<v>([^<]*)</v>', cel(x, ref)))
         for nombre, (fn, bx, caso_, filas) in libros.items():
             zx = zipfile.ZipFile(io.BytesIO(bx))
-            ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno'],
-               f'libro {nombre}: paquete íntegro con las cuatro hojas')
+            ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno', 'Plan', 'Evidencias'],
+               f'libro {nombre}: paquete íntegro con las seis hojas (M6-C1: Plan y Evidencias)')
             ins_ = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', hoja(bx, 1), re.S))
-            ok(f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4)),
+            ok(f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4, 5, 6)),
                f'libro {nombre}: el nombre del escenario solo en Instrucciones; la nota libre no viaja')
             cf, gx, ax = hoja(bx, 2), hoja(bx, 3), hoja(bx, 4)
             pes = caso_.get('pesos', {i: 1 for i in IDS})
@@ -280,10 +280,13 @@ try:
                f'libro {nombre}: pesos del escenario en «Peso» y «Peso exportado» (sin reinicializar)')
             ok(txt(cf, 'B4') == caso_.get('modo', 'redondeo') and num(cf, 'B5') == caso_.get('paso', 1) and num(cf, 'B8') == caso_.get('precision', 0.01),
                f'libro {nombre}: interpretación, paso y precisión del escenario')
-            vals = caso_['valores']; cols = {i: chr(66 + k) for k, i in enumerate(IDS)}
-            ok(txt(gx, 'A4') == 'Alumno/a 1' and all(num(gx, f'{cols[i]}4') == vals.get(i) for i in IDS) and txt(ax, 'B3') == 'Alumno/a 1'
+            vals = caso_['valores']; exv = hoja(bx, 6); codigo_ = {c['id']: c['codigo'] for c in datos['criterios']}
+            filas_ev = [(txt(exv, f'A{r}'), txt(exv, f'B{r}'), txt(exv, f'D{r}'), txt(exv, f'E{r}'), num(exv, f'F{r}')) for r in range(5, 5 + len(vals) + 1)]
+            esperadas = [('Alumno/a 1', 'Valores iniciales', codigo_[i], 'realizada', vals[i]) for i in IDS if i in vals] + [('', '', '', '', None)]
+            ok(txt(gx, 'A4') == 'Alumno/a 1' and filas_ev == esperadas and txt(ax, 'B3') == 'Alumno/a 1'
                and len(re.findall(r'<row r="', gx)) == 3 + filas + 1,
-               f'libro {nombre}: valores del escenario en «Alumno/a 1» (vacío = pendiente, 0 escrito), seleccionada en Alumno; {filas} filas + fila final')
+               f'libro {nombre}: valores del escenario como evidencias realizadas de «Alumno/a 1» (vacío = pendiente, 0 escrito), '
+               f'seleccionada en Alumno; {filas} filas + fila final')
             ob = caso_['objetivo']
             ok((num(ax, 'B4') == ob and num(ax, 'B5') is None) if isinstance(ob, (int, float)) else (num(ax, 'B5') == ob['min'] and num(ax, 'B6') == ob['max'] and num(ax, 'B4') is None),
                f'libro {nombre}: objetivo del escenario')

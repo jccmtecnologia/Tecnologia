@@ -85,15 +85,16 @@ ok(zipfile.ZipFile(io.BytesIO(_alm)).testzip() is None and partes_iguales(_alm, 
 z = zipfile.ZipFile(XLSX)
 partes = sorted(z.namelist())
 ok(partes == sorted(['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/styles.xml',
-                     'xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml', 'xl/worksheets/sheet3.xml', 'xl/worksheets/sheet4.xml']),
-   'paquete: solo libro, estilos y cuatro hojas (sin macros, vínculos externos, imágenes ni metadatos personales)')
+                     'xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml', 'xl/worksheets/sheet3.xml', 'xl/worksheets/sheet4.xml',
+                     'xl/worksheets/sheet5.xml', 'xl/worksheets/sheet6.xml']),
+   'paquete: solo libro, estilos y seis hojas (sin macros, vínculos externos, imágenes ni metadatos personales)')
 todo = ''.join(z.read(p).decode('utf-8') for p in partes)
 ok('vbaProject' not in todo and 'externalLink' not in todo and 'TargetMode="External"' not in todo and 'macroEnabled' not in todo,
    'seguridad: sin macros ni referencias externas')
 wb = z.read('xl/workbook.xml').decode()
-ok(re.findall(r'<sheet name="([^"]+)"', wb) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno'] and 'fullCalcOnLoad="1"' in wb,
-   'libro: hojas Instrucciones, Configuración, Grupo y Alumno; recalcula al abrir')
-cfg, gr, al = (z.read(f'xl/worksheets/sheet{k}.xml').decode() for k in (2, 3, 4))
+ok(re.findall(r'<sheet name="([^"]+)"', wb) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno', 'Plan', 'Evidencias'] and 'fullCalcOnLoad="1"' in wb,
+   'libro: hojas Instrucciones, Configuración, Grupo, Alumno y (M6-C1) Plan y Evidencias; recalcula al abrir')
+cfg, gr, al, pl, ev = (z.read(f'xl/worksheets/sheet{k}.xml').decode() for k in (2, 3, 4, 5, 6))
 ok([texto(cfg, f'B{C1 + i}') for i in range(N)] == [c['codigo'] for c in CRIT] and [texto(cfg, f'C{C1 + i}') for i in range(N)] == [c['texto'] for c in CRIT],
    f'Configuración: los {N} criterios del catálogo, con su código y texto, en su orden')
 ok(all(celda(cfg, f'D{C1 + i}') == '<v>1</v>' and celda(cfg, f'F{C1 + i}') == '<v>1</v>' for i in range(N)) and 'redondeo' in celda(cfg, 'B4')
@@ -109,24 +110,38 @@ ok(DATOS['catalogo']['version'] in ins and DATOS['meta']['huella'] in ins and DA
    and 'no son calificaciones oficiales' in ins and 'EducamosCLM' in ins,
    'Instrucciones: procedencia (ruta, versión y huella del catálogo) y límites (propuestas no oficiales; EducamosCLM)')
 ok(all(t in ins for t in ('nunca cuenta como 0', 'Un 0 escrito es una calificación válida', 'peso 0 no interviene', 'nota parcial',
-                          'cobertura', 'inserta filas encima de la fila final marcada', 'no se sincroniza')),
+                          'cobertura', 'inserta filas encima de su fila final marcada', 'no se sincroniza')),
    'M6-A2 · Instrucciones: vacío ≠ 0, peso 0, nota parcial y cobertura, ampliación del grupo y copia autónoma')
+ok(all(t in ins for t in ('3. Plan:', '4. Evidencias:', '«no realizada»', 'multiplica el peso común de esa evidencia', 'justificación es obligatoria',
+                          'Nunca cambia la nota ni el peso del criterio', 'nota provisional', '«Valor manual» es una simulación',
+                          'no se escriben aquí: se calculan desde la hoja Evidencias')),
+   'M6-C1 · Instrucciones: Plan, Evidencias, estados, excepción como factor con justificación, nota provisional y simulación')
 formulas = ' '.join(re.findall(r'<f>(.*?)</f>', todo, re.S))
 funciones = set(re.findall(r'([A-Z][A-Z0-9.]*)\(', formulas))
 PERMITIDAS = {'SUM', 'SUMPRODUCT', 'IF', 'AND', 'OR', 'NOT', 'MIN', 'MAX', 'INDEX', 'MATCH', 'COUNTA', 'COUNTIF', 'ISNUMBER',
-              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR', 'SUBSTITUTE', 'SUMIF'}
+              'ROUND', 'ROUNDUP', 'ROUNDDOWN', 'IFERROR', 'SUBSTITUTE', 'SUMIF', 'SUMIFS', 'COUNTIFS'}
 ok(funciones <= PERMITIDAS and '_xlfn' not in formulas, f'fórmulas: solo funciones estándar {sorted(funciones - PERMITIDAS)}')
 cab_g = [texto(gr, f'{col(2 + N + k)}3') for k in range(7)]
 ok(cab_g == ['Pendientes', 'Nota (si están todos)', 'Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)',
              'Nota mínima alcanzable', 'Nota máxima alcanzable', 'Avisos'],
    'M6-A2 · Grupo: pendientes, nota completa, nota parcial, cobertura, mínima, máxima y avisos por alumno')
 ok('<conditionalFormatting sqref="B4:%s%d"><cfRule type="expression" dxfId="0" priority="1"><formula>B$2=0</formula>' % (col(1 + N), gs(FILAS_GRUPO)) in gr
-   and '<dxfs count="1">' in z.read('xl/styles.xml').decode() and f'<conditionalFormatting sqref="A{A1}:I{A1 + N - 1}">' in al,
+   and '<dxfs count="2">' in z.read('xl/styles.xml').decode() and f'<conditionalFormatting sqref="A{A1}:M{A1 + N - 1}">' in al,
    'M6-A2 · criterios con peso 0 sombreados en Grupo (columna entera) y en Alumno (fila)')
 
-def estructura(b, filas, n):
-    """Grupo con `filas` filas + la fila final marcada; todo rango que recorre el grupo termina en esa fila."""
+def estructura(b, filas, n, fp=40, fe=1000):
+    """Grupo con `filas` filas + la fila final marcada; todo rango que recorre el grupo termina en esa fila. M6-C1: lo mismo para
+    Plan (fp filas) y Evidencias (fe filas), y las referencias entre hojas llegan a sus filas finales."""
     g, a = xml_de(b, 'xl/worksheets/sheet3.xml'), xml_de(b, 'xl/worksheets/sheet4.xml'); fin = gs(filas)
+    p_, e_ = xml_de(b, 'xl/worksheets/sheet5.xml'), xml_de(b, 'xl/worksheets/sheet6.xml'); fpl, fev = 5 + fp, 5 + fe
+    plan_ok = len(re.findall(r'<row r="', p_)) == 3 + fp + 1 and 'Fin del plan' in texto(p_, f'B{fpl}') \
+              and all(int(re.findall(r'\d+', s)[-1]) in (fpl, fpl - 1) for s in re.findall(r'sqref="([^"]+)"', p_) if ':' in s)
+    ev_ok = len(re.findall(r'<row r="', e_)) == 3 + fe + 1 and 'Fin de las evidencias' in texto(e_, f'B{fev}') \
+            and all(int(re.findall(r'\d+', s)[-1]) in (fev, fev - 1) for s in re.findall(r'sqref="([^"]+)"', e_) if ':' in s)
+    refs = re.findall(r'(Grupo|Plan|Evidencias)!\$[A-Z]+\$(\d+):\$[A-Z]+\$(\d+)', g + a + p_ + e_)
+    fines = {'Grupo': fin, 'Plan': fpl, 'Evidencias': fev}
+    refs_ok = {h for h, _, _ in refs} == {'Grupo', 'Plan', 'Evidencias'} and all(int(i) in (4, 5) and int(f) == fines[h] for h, i, f in refs)
+    if not (plan_ok and ev_ok and refs_ok): return False
     filas_xml = len(re.findall(r'<row r="', g)) == 3 + filas + 1 and 'Fin del grupo' in texto(g, f'B{fin}')
     etiquetas = texto(g, f'A{G0 + filas - 1}') == f'Alumno/a {filas}' and f'<c r="A{fin + 1}"' not in g
     rangos = re.findall(r'Grupo!\$[A-Z]+\$(\d+):\$[A-Z]+\$(\d+)', a)
@@ -135,11 +150,26 @@ def estructura(b, filas, n):
     sq_ok = f'B{G0}:{col(1 + n)}{fin}' in sq and all(int(re.findall(r'\d+', s)[-1]) == fin for s in sq if ':' in s) \
             and f'Grupo!$A${G0}:$A${fin}' in a
     return filas_xml and etiquetas and rangos_ok and sq_ok
-ok(estructura(B, FILAS_GRUPO, N), f'M6-A2 · Grupo: {FILAS_GRUPO} filas y fila final marcada dentro de todos los rangos, validaciones y referencias (ampliable)')
-_f30, _f120, *_mal = generar_lote(DATOS, [{'filas': 30}, {'filas': 120}, {'filas': 0}, {'filas': FILAS_MAX + 1}, {'filas': 2.5},
-                                          {'precision': 0.2}, {'precision': '0.1'}])
-ok(estructura(_f30, 30, N) and estructura(_f120, 120, N), 'M6-A2 · Grupo de 30 y 120 filas: misma estructura, rangos hasta la fila final marcada')
-ok(all(isinstance(m, str) and m.startswith('ERROR') for m in _mal), f'M6-A2 · opciones no válidas rechazadas (filas 0, {FILAS_MAX + 1} o 2,5; precisión 0,2 o texto)')
+ok(estructura(B, FILAS_GRUPO, N), f'M6-A2/C1 · Grupo ({FILAS_GRUPO}), Plan (40) y Evidencias (1000): filas finales marcadas dentro de todos los rangos, validaciones y referencias (ampliables)')
+_f30, _f120, _fpe, *_mal = generar_lote(DATOS, [{'filas': 30}, {'filas': 120}, {'filas': 30, 'filasPlan': 12, 'filasEvidencias': 70},
+    {'filas': 0}, {'filas': FILAS_MAX + 1}, {'filas': 2.5}, {'precision': 0.2}, {'precision': '0.1'},
+    {'filasPlan': 0}, {'filasEvidencias': 20001}, {'plan': [{'prueba': 'X', 'criterio': 'no-existe', 'peso': 1}]},
+    {'evidencias': [{'alumno': 'A', 'prueba': 'X', 'criterio': IDS[0], 'estado': 'realizada', 'nota': 5, 'fecha': '2026-02-30'}]},
+    {'filasEvidencias': 1, 'evidencias': [{'alumno': 'A', 'prueba': 'X', 'criterio': IDS[0], 'estado': 'realizada', 'nota': 5}] * 2}])
+ok(estructura(_f30, 30, N) and estructura(_f120, 120, N) and estructura(_fpe, 30, N, 12, 70),
+   'M6-A2/C1 · Grupo de 30 y 120 filas, Plan y Evidencias de otro tamaño: misma estructura, rangos hasta las filas finales')
+ok(all(isinstance(m, str) and m.startswith('ERROR') for m in _mal),
+   f'opciones no válidas rechazadas (filas 0, {FILAS_MAX + 1} o 2,5; precisión 0,2 o texto; filasPlan 0; filasEvidencias 20001; '
+   'criterio desconocido; fecha inexistente; más evidencias que filas)')
+ok([texto(pl, f'{c}4') for c in 'ABCDE'] == ['Prueba / evidencia', 'Criterio', 'Peso común', 'Texto del criterio', 'Validación']
+   and [texto(ev, f'{col(k)}4') for k in range(1, 16)] == ['Alumno/a', 'Prueba / evidencia', 'Fecha', 'Criterio', 'Estado', 'Nota', 'Peso común',
+       'Aplicar excepción', 'Factor individual', 'Justificación de la excepción', 'Peso efectivo', 'Validación', 'Nota × peso', 'Peso realizado',
+       'Peso planificado']
+   and '"realizada,no realizada,anulada"' in ev.replace('&quot;', '"') and '"Sí,No"' in ev.replace('&quot;', '"')
+   and '<formula1>0.1</formula1><formula2>10</formula2>' in ev and 'dxfId="1"' in ev and 'dxfId="1"' in pl,
+   'M6-C1 · Plan y Evidencias: columnas, listas de estado y de excepción, factor de 0,1 a 10 y filas con errores resaltadas')
+ok(all('SUMIFS(Evidencias!$M$5:$M$1005' in celda(gr, f'{col(2 + i)}4') for i in range(N)) and '<c r="B4" s="3"' not in gr,
+   'M6-C1 · Grupo: los valores de los criterios son fórmulas que consolidan Evidencias (ya no son celdas de entrada)')
 _o1, _n1 = generar_lote(datos_n(1), [{'origen': 'Exportado de «Mis evaluaciones»: escenario «Prueba 3.º B» (12/12/2026).',
                                      'pesos': {IDS[0]: 2.5}}, None])
 ins_o = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', xml_de(_o1, 'xl/worksheets/sheet1.xml'), re.S))
@@ -158,9 +188,12 @@ ok(texto(cfg, f'A{K0}').startswith('Peso por competencia') and [texto(cfg, f'A{K
    f'M6-A2 · Configuración: peso de cada una de las {len(COMPS)} competencias, derivado de sus criterios')
 ok(all(DATOS['modelo'][k] in ins for k in ('asignatura', 'curso', 'etiqueta')), 'M6-A2 · Instrucciones: asignatura, curso y modelo de evaluación')
 ok(len(re.findall(r'<row r="', al)) >= A1 - 1 + N and [texto(al, f'A{r}') for r in (15, 16)] == ['Nota parcial (sobre lo evaluado)', 'Cobertura (peso evaluado)']
-   and [texto(al, f'{c}{A1 - 1}') for c in 'ABCDEFGHI'] == ['Criterio', 'Peso', 'Valor del grupo', 'Valor manual', 'Valor usado', 'Situación',
-                                                         'Horquilla: mínimo', 'Horquilla: máximo', 'Texto del criterio'],
-   'Alumno: nota parcial y cobertura; las horquillas van antes que el texto del criterio (visibles sin desplazarse)')
+   and [texto(al, f'{c}{A1 - 1}') for c in 'ABCDEFGHIJKLM'] == ['Criterio', 'Peso', 'Valor del grupo', 'Valor manual (simulación)', 'Valor usado',
+       'Situación', 'Horquilla: mínimo', 'Horquilla: máximo', 'Nota provisional (evidencias)', 'Cobertura del criterio',
+       'Evidencias (realizadas / planificadas)', 'Estado de las evidencias', 'Texto del criterio']
+   and texto(al, 'T8') == 'Cálculo intermedio' and all(f'<c r="{c}{r}"' not in al for c in 'NOPQRS' for r in range(8, A1 + N)),
+   'Alumno: nota parcial y cobertura; horquillas, nota provisional y estado de las evidencias antes del texto; cálculo intermedio en T:U, '
+   'fuera de las columnas de la tabla (N-R libres para M6-C2)')
 ok(all('orientation="landscape"' in z.read(f'xl/worksheets/sheet{k}.xml').decode() for k in (2, 3, 4)),
    'impresión: Configuración, Grupo y Alumno en horizontal, ajustadas al ancho')
 ok(HTML.count(f'href="../../../descargas/{os.path.basename(XLSX)}"') == 1, 'calculadora: enlaza la plantilla una vez')
@@ -227,7 +260,90 @@ for k in range(10):
     else: pr['objetivo'] = round(rnd.uniform(1, 9.5), rnd.choice([0, 1]))
     ESC.append((f'aleatorio-{k}', pr))
 
+# M6-C1 · evidencias (casos de aceptación §8): Plan con pesos comunes, estados, excepciones como factor, filas no válidas
+I0, I1, I2 = IDS[0], IDS[1], IDS[2]
+def ev_(al, pr_, cr, est, nota=None, **kw): return {'alumno': al, 'prueba': pr_, 'criterio': cr, 'estado': est, 'nota': nota, **kw}
+PLAN3 = [{'prueba': 'Examen', 'criterio': I0, 'peso': 30}, {'prueba': 'Proyecto', 'criterio': I0, 'peso': 50}, {'prueba': 'Práctica', 'criterio': I0, 'peso': 20}]
+EV3 = [ev_('Ana', 'Examen', I0, 'realizada', 6, fecha='2026-12-01'), ev_('Ana', 'Proyecto', I0, 'no realizada'), ev_('Ana', 'Práctica', I0, 'no realizada'),
+       ev_('Bea', 'Examen', I0, 'realizada', 6), ev_('Bea', 'Proyecto', I0, 'realizada', 8), ev_('Bea', 'Práctica', I0, 'realizada', 7)]
+G2 = [('Ana', {}), ('Bea', {})]
+e('ev-tres-pruebas', grupo=G2, plan=PLAN3, evidencias=EV3, alumno='Ana', objetivo=7)
+e('ev-tres-pruebas-bea', grupo=G2, plan=PLAN3, evidencias=EV3, alumno='Bea', objetivo=7)
+e('ev-tres-pruebas-modificado', grupo=G2, plan=PLAN3, alumno='Ana', objetivo=7,
+  evidencias=[ev_('Ana', 'Proyecto', I0, 'realizada', 8) if (x['alumno'], x['prueba']) == ('Ana', 'Proyecto') else x for x in EV3])
+e('ev-varios-criterios', grupo=[('Ana', {})], alumno='Ana', objetivo=6,
+  plan=[{'prueba': 'Proyecto', 'criterio': I0, 'peso': 50}, {'prueba': 'Proyecto', 'criterio': I1, 'peso': 2}, {'prueba': 'Examen', 'criterio': I1, 'peso': 1}],
+  evidencias=[ev_('Ana', 'Proyecto', I0, 'realizada', 8), ev_('Ana', 'Proyecto', I1, 'realizada', 5), ev_('Ana', 'Examen', I1, 'realizada', 9)])
+PLAN2 = PLAN3[:2]
+e('ev-excepcion', grupo=G2, plan=PLAN2, alumno='Ana', objetivo=6,
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 4), ev_('Ana', 'Proyecto', I0, 'realizada', 7, excepcion=True, factor=1.2, justificacion='Ajuste de acceso registrado'),
+              ev_('Bea', 'Examen', I0, 'realizada', 4), ev_('Bea', 'Proyecto', I0, 'realizada', 7)])
+e('ev-excepcion-invalida', grupo=[('Ana', {}), ('Bea', {}), ('Cris', {})], plan=PLAN2, alumno='Ana', objetivo=6,
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 4), ev_('Ana', 'Proyecto', I0, 'realizada', 7, excepcion=True, factor=20, justificacion='x'),
+              ev_('Bea', 'Examen', I0, 'realizada', 4), ev_('Bea', 'Proyecto', I0, 'realizada', 7, excepcion=True, factor=2),
+              ev_('Cris', 'Examen', I0, 'realizada', 9), ev_('Cris', 'Proyecto', I0, 'realizada', 3)])
+e('ev-anulada-y-sin-evidencias', grupo=[('Ana', {}), ('Bea', {}), ('Cris', {})], plan=PLAN2, alumno='Bea', objetivo=5,
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 5), ev_('Ana', 'Proyecto', I0, 'anulada'), ev_('Bea', 'Examen', I0, 'no realizada')])
+e('ev-sin-evidencias', grupo=[('Ana', {}), ('Bea', {}), ('Cris', {})], plan=PLAN2, alumno='Cris', objetivo=5,
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 5)])
+e('ev-pesos-cero', grupo=[('Ana', {I1: 6})], plan=[{'prueba': 'Examen', 'criterio': I0, 'peso': 0}], alumno='Ana', objetivo=6,
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 7)])
+e('ev-filas-invalidas', grupo=[(x, {}) for x in ('Ana', 'Bea', 'Cris', 'Dani', 'Eva')], alumno='Eva', objetivo=6,
+  plan=[{'prueba': 'Examen', 'criterio': I0, 'peso': 1}, {'prueba': 'Examen', 'criterio': I0, 'peso': 1}, {'prueba': 'Proyecto', 'criterio': I1, 'peso': -1},
+        {'prueba': 'Trabajo', 'criterio': I2, 'peso': 1}],
+  evidencias=[ev_('Ana', 'Examen', I0, 'realizada', 5), ev_('Ana', 'Proyecto', I1, 'realizada', 6), ev_('Ana', 'Trabajo', I2, 'hecha', 6),
+              ev_('Bea', 'Trabajo', I2, 'realizada', 11), ev_('Cris', 'Trabajo', I2, 'no realizada', 4),
+              ev_('Dani', 'Trabajo', I2, 'realizada', 6), ev_('Dani', 'Trabajo', I2, 'realizada', 6), ev_('Eva', 'Trabajo', I2, 'realizada', 7),
+              ev_('Zoe', 'Trabajo', I2, 'realizada', 5)])
+
 def ids_de(pr): return IDS[:pr.get('n', N)]
+def consolidar(pr):
+    """Referencia de la consolidación de M6-C1 (misma regla que las fórmulas de Evidencias, Grupo y Alumno).
+    Devuelve: valores fijados por etiqueta, etiquetas con filas no válidas y detalle por (etiqueta, criterio)."""
+    plan, evid = [], []
+    if pr.get('grupo'):
+        usados = set()
+        for et, vals in pr['grupo']:
+            for i in IDS:
+                if i in vals: usados.add(i); evid.append(ev_(et, 'Valores iniciales', i, 'realizada', vals[i]))
+        plan += [{'prueba': 'Valores iniciales', 'criterio': i, 'peso': 1} for i in IDS if i in usados]
+    plan += pr.get('plan', []); evid += pr.get('evidencias', [])
+    etiquetas = [et for et, _ in pr.get('grupo') or []]
+    def plan_ok(x):
+        return x['prueba'] != '' and sum(1 for y in plan if (y['prueba'], y['criterio']) == (x['prueba'], x['criterio'])) == 1 \
+               and isinstance(x['peso'], (int, float)) and x['peso'] >= 0
+    validos = [x for x in plan if plan_ok(x)]
+    def comun(x):
+        m = [y for y in validos if (y['prueba'], y['criterio']) == (x['prueba'], x['criterio'])]
+        return m[0]['peso'] if len(m) == 1 else None
+    filas = []
+    for x in evid:
+        nota, est = x.get('nota'), x['estado']
+        exc = bool(x.get('excepcion')); fac = x.get('factor')
+        ok_ = (x['alumno'] in etiquetas and x['prueba'] != '' and comun(x) is not None
+               and sum(1 for y in evid if (y['alumno'], y['prueba'], y['criterio']) == (x['alumno'], x['prueba'], x['criterio'])) == 1
+               and est in ('realizada', 'no realizada', 'anulada')
+               and not (est == 'realizada' and not (isinstance(nota, (int, float)) and 0 <= nota <= 10))
+               and not (est != 'realizada' and nota not in (None, ''))
+               and not (exc and not (isinstance(fac, (int, float)) and 0.1 <= fac <= 10))
+               and not (exc and not x.get('justificacion')))
+        k = comun(x) * (fac if exc else 1) if ok_ else None
+        filas.append((x, ok_, k))
+    valores, errores, det = {et: {} for et in etiquetas}, set(), {}
+    for et in etiquetas:
+        if any(not ok_ for x, ok_, _ in filas if x['alumno'] == et): errores.add(et)
+        for i in IDS:
+            fs_ = [(x, ok_, k) for x, ok_, k in filas if x['alumno'] == et and x['criterio'] == i]
+            inv = sum(1 for _, ok_, _ in fs_ if not ok_)
+            real = [(x, k) for x, ok_, k in fs_ if ok_ and x['estado'] == 'realizada']
+            pend = sum(1 for x, ok_, _ in fs_ if ok_ and x['estado'] == 'no realizada')
+            w = sum(k for _, k in real); npond = sum(x['nota'] * k for x, k in real)
+            wp = sum(k for x, ok_, k in fs_ if ok_ and x['estado'] != 'anulada')
+            det[(et, i)] = {'inv': inv, 'pend': pend, 'w': w, 'np': npond, 'wp': wp, 'tot': len(fs_), 'nreal': len(real),
+                            'nplan': sum(1 for x, ok_, _ in fs_ if ok_ and x['estado'] != 'anulada')}
+            if not inv and not pend and w > 0: valores[et][i] = npond / w
+    return valores, errores, det
+CONS = {nm: consolidar(pr) for nm, pr in ESC}
 def pesos_de(pr):
     """Pesos efectivos: los generados y, encima, los editados a mano en Configuración."""
     return {i: pr.get('_editar', {}).get(i, pr.get('pesos', {}).get(i, 1)) for i in ids_de(pr)}
@@ -235,6 +351,7 @@ tmp = tempfile.mkdtemp(prefix='plantilla_')
 for n in sorted({pr.get('n', N) for _, pr in ESC}):
     lote = [(nm, pr) for nm, pr in ESC if pr.get('n', N) == n]
     for (nm, pr), b in zip(lote, generar_lote(datos_n(n), [{k: v for k, v in pr.items() if k not in ('n', '_editar')} for _, pr in lote])):
+        assert not isinstance(b, str), (nm, b)
         if pr.get('_editar'):   # el docente cambia pesos en Configuración: se reescribe la celda D del criterio
             zin = zipfile.ZipFile(io.BytesIO(b)); buf = io.BytesIO(); zout = zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED)
             for parte in zin.namelist():
@@ -271,15 +388,15 @@ def leer(path):
     return hojas
 
 # motor web (node) con las mismas entradas efectivas que la hoja Alumno; corteParcial para la hoja Alumno y cada fila de Grupo
-def valores_alumno(pr):
-    fila = dict(pr.get('grupo') or []).get(pr.get('alumno'), {}) if pr.get('alumno') else {}
+def valores_alumno(pr, nm):
+    fila = CONS[nm][0].get(pr.get('alumno'), {}) if pr.get('alumno') else {}
     return {**fila, **pr.get('manual', {})}
-def entrada_motor(pr):
+def entrada_motor(pr, nm):
     pes, modo = pesos_de(pr), pr.get('modo', 'redondeo')
     e = {'metodo': {'esquema': 'educapp.metodo.v1', 'catalogo': {'id': DATOS['catalogo']['id'], 'version': DATOS['catalogo']['version']},
                     'escala': {'min': 0, 'max': 10}, 'objetivo': {'modo': modo, 'paso': pr.get('paso', 1)}, 'precision': pr.get('precision', 0.01),
                     'criterios': [{'id': i, 'peso': pes[i]} for i in ids_de(pr)]},
-         'criteriosCatalogo': ids_de(pr), 'valores': valores_alumno(pr), 'modo': modo}
+         'criteriosCatalogo': ids_de(pr), 'valores': valores_alumno(pr, nm), 'modo': modo}
     if modo == 'intervalo' and 'desde' in pr: e['objetivo'] = {'min': pr['desde'], 'max': pr['hasta']}
     elif 'objetivo' in pr: e['objetivo'] = pr['objetivo']
     return e
@@ -287,9 +404,9 @@ def entrada_corte(pr, vals):
     return {'criterios': [{'id': c['id'], 'grupo': c['padre']} for c in CRIT[:pr.get('n', N)]], 'pesos': pesos_de(pr), 'valores': vals}
 cortes = {}
 for nm, pr in ESC:
-    cortes[nm + '|alumno'] = entrada_corte(pr, valores_alumno(pr))
-    for j, (_, vals) in enumerate(pr.get('grupo') or []): cortes[f'{nm}|{j}'] = entrada_corte(pr, vals)
-fc = os.path.join(tmp, 'entradas.json'); json.dump({'motor': {n: entrada_motor(pr) for n, pr in ESC}, 'cortes': cortes}, open(fc, 'w'))
+    cortes[nm + '|alumno'] = entrada_corte(pr, valores_alumno(pr, nm))
+    for j, (et, _) in enumerate(pr.get('grupo') or []): cortes[f'{nm}|{j}'] = entrada_corte(pr, CONS[nm][0][et])
+fc = os.path.join(tmp, 'entradas.json'); json.dump({'motor': {n: entrada_motor(pr, n) for n, pr in ESC}, 'cortes': cortes}, open(fc, 'w'))
 HARN = "const fs=require('fs'),vm=require('vm');const c={};c.globalThis=c;vm.createContext(c);" \
        "vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),c);vm.runInContext(fs.readFileSync(process.argv[3],'utf8'),c);" \
        "const E=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));const o={motor:{},cortes:{}};" \
@@ -316,7 +433,18 @@ for nombre, pr in ESC:
         if not cerca(h['Configuración'].get(f'E{C1 + n + 3 + k}', ''), esp_k): marca('competencias', nombre, f' (CE {cp_["codigo"]})')
     if bool(pr.get('_editar')) != bool(aviso): marca('aviso de pesos', nombre, f' ({aviso!r})')
     # Alumno: nota parcial y cobertura frente a corteParcial (se muestran solo con datos válidos; la parcial, solo con pendientes)
-    va = valores_alumno(pr); cp = CP[nombre + '|alumno']
+    va = valores_alumno(pr, nombre); cp = CP[nombre + '|alumno']
+    # M6-C1 · Alumno: nota provisional, cobertura, recuento y estado de las evidencias del alumno/a elegido, por criterio
+    if pr.get('alumno'):
+        for k, i in enumerate(ids):
+            d = CONS[nombre][2].get((pr['alumno'], i)); r = A1 + k
+            esp = ['' if d['inv'] or d['w'] <= 0 else d['np'] / d['w'], '' if d['inv'] or d['wp'] <= 0 else d['w'] / d['wp'],
+                   f"{d['nreal']} / {d['nplan']}",
+                   'Revisa Evidencias' if d['inv'] else 'Sin evidencias' if d['tot'] == 0 else 'Provisional' if d['pend'] else
+                   'No calculable (pesos 0)' if d['w'] <= 0 else 'Completa']
+            got = [A.get(f'{c}{r}', '') for c in 'IJKL']
+            if not (cerca(got[0], esp[0]) and cerca(got[1], esp[1]) and got[2:] == esp[2:]):
+                marca('evidencias en Alumno', nombre, f' ({i}: {got} / {esp})')
     wp = sum(pes[i] for i in ids if i not in va)
     esp_p = cp['nota'] if cp['ok'] and wp > 0 and cp['nota'] is not None else ''
     esp_c = cp['cobertura'] / 100 if cp['ok'] else ''
@@ -352,8 +480,17 @@ for nombre, pr in ESC:
             if t != esp: marca('objetivo', nombre, f' ({t!r} / {esp!r})')
     # Grupo: referencia aritmética y corteParcial, fila a fila
     G = h['Grupo']; cc = [col(2 + n + k) for k in range(7)]
-    for j, (et, vals) in enumerate(pr.get('grupo') or []):
-        r = G0 + j; got = [G.get(f'{c}{r}', '') for c in cc]
+    for j, (et, _) in enumerate(pr.get('grupo') or []):
+        r = G0 + j; got = [G.get(f'{c}{r}', '') for c in cc]; vals = CONS[nombre][0][et]; err_ev = et in CONS[nombre][1]
+        # M6-C1 · los valores de los criterios en Grupo son la consolidación de Evidencias
+        if not all(cerca(G.get(f'{col(2 + k)}{r}', ''), vals.get(i, '')) for k, i in enumerate(ids)):
+            marca('consolidación en Grupo', nombre, f' (fila {r}: {[G.get(f"{col(2 + k)}{r}", "") for k, i in enumerate(ids)]} / {vals})')
+        if err_ev:
+            pend_ = sum(1 for i in ids if i not in vals and pes[i] > 0) if vals else ''
+            esper = [pend_, '', '', '', '', '', 'Revisa Evidencias: hay filas con errores']
+            if not all((cerca(a, b) if isinstance(b, (int, float)) else a == b) for a, b in zip(got, esper)):
+                marca('grupo', nombre, f' (fila {r}: {got} / {esper})')
+            continue
         if not vals:
             if any(v != '' for v in got): marca('grupo', nombre, f' (fila {r} vacía: {got})')
             continue
@@ -374,10 +511,21 @@ casos = {'todo-pendiente', 'todos-evaluados', 'ceros-y-pendientes', 'peso-cero',
          'fuera-escala-grupo', 'exacto', 'incompatible', 'limite-max', 'limite-min', 'un-criterio', 'tres-criterios', 'grupo-120',
          'cambio-alumno-1', 'cambio-alumno-2'}
 ok(casos <= {n for n, _ in ESC} and len(ESC) >= 40,
-   f'escenarios: {len(ESC)} (casos mínimos de la especificación M6, límites, precisiones, 1, 3 y {N} criterios, grupos de 30 a 120 filas y 10 aleatorios con semilla fija)')
+   f'escenarios: {len(ESC)} (casos mínimos de M6 y de M6-C1 §8, límites, precisiones, 1, 3 y {N} criterios, grupos de 30 a 120 filas y 10 aleatorios con semilla fija)')
+def _g(nm, fila, k=0): return leer(os.path.join(out, nm + '.xlsx'))['Grupo'].get(f'{col(2 + k)}{G0 + fila}', '')
+_alu = lambda nm, ref: leer(os.path.join(out, nm + '.xlsx'))['Alumno'].get(ref, '')
+ok(_g('ev-tres-pruebas', 0) == '' and cerca(_alu('ev-tres-pruebas', f'I{A1}'), 6.0) and cerca(_g('ev-tres-pruebas', 1), 7.2)
+   and _g('ev-tres-pruebas-modificado', 0) == '' and cerca(_alu('ev-tres-pruebas-modificado', f'I{A1}'), 7.25)
+   and cerca(_g('ev-excepcion', 0), 6.0) and cerca(_g('ev-excepcion', 1), 5.875) and _g('ev-excepcion-invalida', 0) == ''
+   and cerca(_g('ev-excepcion-invalida', 2), 5.25) and cerca(_g('ev-anulada-y-sin-evidencias', 0), 5.0) and _g('ev-pesos-cero', 0) == ''
+   and cerca(_g('ev-varios-criterios', 0, 0), 8.0) and cerca(_g('ev-varios-criterios', 0, 1), (5 * 2 + 9) / 3) and cerca(_g('ev-filas-invalidas', 4, 2), 7.0),
+   'M6-C1 · valores calculados a mano: provisional 6,0 no fijado, 7,2 con tres pruebas, al registrar una pendiente la provisional pasa a 7,25 '
+   'y sigue sin fijarse mientras quede otra, '
+   'excepción ×1,2 (6,0 frente a 5,875), excepciones no válidas bloquean, anulada excluida, peso 0 no calculable, una prueba en dos criterios')
 ok(RM['cambio-alumno-1']['nota'] != RM['cambio-alumno-2']['nota'] or RM['cambio-alumno-1']['alcanzable'] != RM['cambio-alumno-2']['alcanzable'],
    'cambio de alumno: los dos escenarios dan resultados distintos (la hoja Alumno sigue a la etiqueta elegida)')
-for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'parcial', 'grupo', 'aviso de pesos', 'competencias'):
+for clave in ('estado', 'objetivo', 'nota', 'alcanzable', 'horquillas', 'situación', 'propuesta', 'aproximada', 'parcial', 'grupo', 'aviso de pesos',
+              'competencias', 'consolidación en Grupo', 'evidencias en Alumno'):
     ok(clave not in dif, f'LibreOffice frente al motor web · {clave} coincide' + (f' ({len(dif[clave])}: {dif[clave][:2]})' if clave in dif else ''))
 shutil.rmtree(tmp, ignore_errors=True)
 print(f'\nplantilla F2 · {"TODO OK" if not fails else str(len(fails)) + " FALLOS"}')
