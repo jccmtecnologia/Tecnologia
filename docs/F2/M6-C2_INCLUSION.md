@@ -1,6 +1,6 @@
 # M6-C2 — Especificación funcional de inclusión y sugerencias pedagógicas
 
-**Estado:** especificación funcional para revisión; no autoriza implementación, fusión ni publicación.  
+**Estado:** especificación funcional con las decisiones del 12-12-2026 (§2 bis). Implementación autorizada como fase C2-A, tras M6-C1, en rama y PR propias con fusión solo con CI en verde.  
 **Ámbito:** F2 · libro Excel de evaluación generado por EducApp (M6-A).  
 **Dependencias:** M6-A (generación del libro) y M6-C1 (evidencias y consolidación por criterio).  
 **Separación:** M6-B (importación del libro cumplimentado a EducApp) queda aplazada hasta terminar y validar M6-C.
@@ -25,6 +25,15 @@ Los factores o ajustes pedagógicos se presentan como **sugerencias**, no como o
 
 La expresión «Aplicar» en la interfaz, si se conserva, debe referirse exclusivamente a **registrar que el docente adopta una medida pedagógica**. Nunca debe significar aplicar un multiplicador a una nota o ponderación. Se recomienda rotular el control «Medida adoptada» o «Registrar medida».
 
+## 2 bis. Decisiones del 12-12-2026 (enmienda)
+
+1. **Un único factor operativo, el de M6-C1.** El docente puede expresar una excepción individual en la hoja Evidencias como factor que multiplica el **peso común de esa evidencia** para ese alumno (0,1 a 10, justificación obligatoria; M6-C1 §2 bis). Es la única vía por la que un factor entra en un cálculo, y nunca multiplica la nota ni el peso curricular del criterio.
+2. **El factor orientativo de Inclusión y Medidas sigue siendo una sugerencia.** No interviene en ninguna fórmula ni se traslada solo a Evidencias; si el docente decide aplicarlo, lo registra explícitamente como excepción en Evidencias, con su justificación.
+3. **Registro individual en la hoja «Medidas».** Los datos pedagógicos por alumno se guardan en una tabla larga (alumno × criterio: situación o barrera, medida, factor orientativo, medida adoptada, justificación, fuente) y la tabla de criterios de Alumno los **muestra** para el alumno seleccionado. Así no se pierden ni se reasignan al cambiar de alumno (defecto del prototipo, donde eran celdas de entrada en Alumno). Inclusión sigue siendo global y sin datos individuales.
+4. **Catálogo de Inclusión versionado:** `src/f2/inclusion.json`, que referencia identificadores del registro común de fuentes y se valida con pruebas.
+
+Las secciones siguientes se leen con estas decisiones: donde dicen que un factor «no se utiliza en ninguna fórmula», se refieren al factor orientativo de Inclusión y Medidas.
+
 ## 3. Organización de la información en el libro
 
 ### 3.1. Hoja Inclusión — consulta global
@@ -42,7 +51,7 @@ No debe contener nombres, identificadores, diagnósticos ni registros individual
 
 ### 3.2. Hoja Alumno — detalle individual por criterio
 
-La información individual se incorpora a la tabla superior de criterios de la hoja **Alumno** ya existente, sin crear una hoja independiente por alumno ni desplazar el detalle a una pestaña separada.
+La información individual se **muestra** en la tabla superior de criterios de la hoja **Alumno** ya existente, sin crear una hoja por alumno. Se **registra** en la hoja «Medidas» (§2 bis), una tabla común a todo el grupo, para que cada dato quede asociado a su alumno.
 
 Para cada criterio se contemplan estos campos:
 1. **Situación/barrera observada:** descripción funcional y contextual, evitando etiquetas innecesarias.
@@ -103,6 +112,8 @@ Fuentes identificadas para esta fase:
 - **jccm-guia-dea-dislexia-2025** — guía JCCM sobre dislexia y otras dificultades de aprendizaje.
 - **uclm-protocolo-adaptaciones-pau** — protocolo UCLM de adaptaciones para las pruebas de acceso a la Universidad.
 - **jccm-informe-sistema-educativo-2021-2023** — informe del Sistema Educativo de Castilla-La Mancha 2021-2023.
+- **o158-2025-unidad-altas-capacidades** — Orden 158/2025, de la Unidad para la atención al alumnado con altas capacidades/talento.
+- **jccm-guia-altas-capacidades-2025** — guía JCCM «Mejora de la respuesta educativa inclusiva para el alumnado con altas capacidades/talento».
 
 La inclusión de estas referencias identifica fuentes para consulta; no certifica por sí sola vigencia consolidada, aplicabilidad a un caso concreto ni que un documento establezca factores numéricos de calificación. En particular, los protocolos de acceso universitario no deben extrapolarse automáticamente a la evaluación ordinaria de otras etapas.
 
@@ -118,10 +129,10 @@ M6-C1 consolida las notas de varias evidencias dentro de cada criterio. M6-C2 a�
 ## 9. Criterios de aceptación
 
 1. La hoja Inclusión es global y no contiene registros de alumnos.
-2. La hoja Alumno incorpora el detalle individual dentro de la tabla superior de criterios existente.
+2. La hoja Alumno muestra el detalle individual del alumno seleccionado dentro de la tabla superior de criterios existente; el registro está en la hoja Medidas y cambiar de alumno muestra sus propios datos.
 3. Cada medida individual queda vinculada al criterio correspondiente.
 4. El docente puede dejar sin completar todos los campos pedagógicos sin afectar a cálculos o exportación.
-5. Los factores se identifican claramente como sugerencias no normativas y nunca se aplican automáticamente.
+5. Los factores orientativos de Inclusión y Medidas se identifican como sugerencias no normativas y nunca se aplican automáticamente; solo el factor de excepción que el docente registra en Evidencias (M6-C1) modifica el peso de esa evidencia.
 6. Cambiar o borrar un factor sugerido no modifica ninguna nota, peso, porcentaje, cobertura, horquilla ni estado.
 7. Marcar una medida como adoptada solo cambia su estado informativo.
 8. No se infieren situaciones ni factores a partir de nacionalidad, idioma familiar o diagnósticos supuestos.
