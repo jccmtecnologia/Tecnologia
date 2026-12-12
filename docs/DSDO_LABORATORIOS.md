@@ -2,8 +2,8 @@
 
 **Estado:** Desarrollo Digital (`src/dsdo/`), materia optativa de 1.º de Bachillerato (Decreto 83/2022), es la tercera asignatura de la plataforma.
 
-- **Disponibles:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2), Dispositivos y sistemas operativos (bloque A, criterio 1.1; también 1.3), Programación de dispositivos (bloque D, criterio 4.2; también 4.1), Seguridad digital (bloque E, criterio 5.1) y Producción digital de contenidos (bloque C, criterio 3.2; también 3.1 y 3.3).
-- **Anunciados** (tarjeta «próximamente» en el portal de la asignatura), en este orden de trabajo: F Ciudadanía digital.
+- **Disponibles:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2), Dispositivos y sistemas operativos (bloque A, criterio 1.1; también 1.3), Programación de dispositivos (bloque D, criterio 4.2; también 4.1), Seguridad digital (bloque E, criterio 5.1), Producción digital de contenidos (bloque C, criterio 3.2; también 3.1 y 3.3) y Ciudadanía digital (bloque F, criterio 6.1; también 6.2 y 6.3).
+- Los seis laboratorios, uno por bloque, están disponibles; quedan el catálogo curricular y las funcionalidades F2 de la asignatura.
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de Desarrollo Digital.
 
@@ -44,8 +44,12 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
   - Teoría: 14 apartados (fuentes de información, hoja de cálculo, funciones y errores, bases de datos y SQL, imagen, sonido, vídeo, modelado e impresión 3D, animación y realidad virtual y aumentada, publicación en línea, cuestiones resueltas, banco y resumen), 9 figuras.
   - Cuatro simulaciones: hoja de cálculo de 6 × 8 celdas con fórmulas al estilo español (SUMA, PROMEDIO, MAX, MIN, CONTAR, CONTAR.SI, SI, REDONDEAR, ABS; referencias relativas, absolutas y mixtas; copia de fórmulas; seis tipos de error), fiabilidad de fuentes y consultas SQL a una biblioteca inventada de 15 libros, tamaño de imagen, sonido y vídeo con compresión y subida a una plataforma inventada, y volumen, impresión 3D y animación por fotogramas clave.
   - Calculadora de seis cálculos, banco de 8 problemas, 62 preguntas y 15 generadores de retos. Motor propio `cont.js` (analizador de fórmulas en árbol, consultas, multimedia y 3D), declarado en `libs`.
+- `src/dsdo/ciudadania/` (PR DSDO-6):
+  - Teoría: 14 apartados (libertad de expresión y netiqueta, noticias falsas, propiedad intelectual y licencias, software libre, datos personales y obsolescencia programada, inteligencia artificial, sesgos, gestiones administrativas, comercio electrónico, huella de carbono digital, cuestiones resueltas, banco y resumen), 8 figuras.
+  - Cuatro simulaciones: noticias falsas (6 titulares inventados para clasificar y modelo de difusión con número de reproducción y verificación), licencias Creative Commons (constructor y combinación de dos obras con la tabla de compatibilidad), un detector automático de bulos con 40 mensajes inventados (umbral, matriz de confusión por grupos y brecha de falsos positivos con datos desequilibrados o equilibrados) y trámites y huella (factura con tres tipos de IVA, descuento y redondeo al céntimo; huella de carbono anual con valores orientativos editables).
+  - Calculadora de seis cálculos, banco de 8 problemas, 62 preguntas y 15 generadores de retos. Motor propio `ciu.js`, declarado en `libs`.
 - `src/platform.json` añade `dsdo` después de `tei1`.
-- `tools/test_dsdo_redes.py`, `tools/test_dsdo_dispositivos.py`, `tools/test_dsdo_programacion.py`, `tools/test_dsdo_seguridad.py` y `tools/test_dsdo_contenidos.py`, obligatorias en `tools/test_all.sh` y registradas en el mapa de CI (`global_test_set`, `suite_tests`, grupo `DSDO`). Un cambio solo en `src/dsdo/redes/` selecciona `test_dsdo_redes`, `test_aislamiento` y `test_build_seguro` (regla A29); uno en `src/dsdo/dispositivos/`, `test_dsdo_dispositivos` con las dos mismas (regla A30); uno en `src/dsdo/programacion/`, `test_dsdo_programacion` (regla A31); uno en `src/dsdo/seguridad/`, `test_dsdo_seguridad` (regla A32); uno en `src/dsdo/contenidos/`, `test_dsdo_contenidos` (regla A33); `src/dsdo/asignatura.json` es configuración compartida (regla A28, global); cualquier otra ruta bajo `src/dsdo/` cae en la regla conservadora A20 hasta que su laboratorio tenga regla propia.
+- `tools/test_dsdo_redes.py`, `tools/test_dsdo_dispositivos.py`, `tools/test_dsdo_programacion.py`, `tools/test_dsdo_seguridad.py`, `tools/test_dsdo_contenidos.py` y `tools/test_dsdo_ciudadania.py`, obligatorias en `tools/test_all.sh` y registradas en el mapa de CI (`global_test_set`, `suite_tests`, grupo `DSDO`). Un cambio solo en `src/dsdo/redes/` selecciona `test_dsdo_redes`, `test_aislamiento` y `test_build_seguro` (regla A29); uno en `src/dsdo/dispositivos/`, `test_dsdo_dispositivos` con las dos mismas (regla A30); uno en `src/dsdo/programacion/`, `test_dsdo_programacion` (regla A31); uno en `src/dsdo/seguridad/`, `test_dsdo_seguridad` (regla A32); uno en `src/dsdo/contenidos/`, `test_dsdo_contenidos` (regla A33); uno en `src/dsdo/ciudadania/`, `test_dsdo_ciudadania` (regla A34); `src/dsdo/asignatura.json` es configuración compartida (regla A28, global); cualquier otra ruta bajo `src/dsdo/` cae en la regla conservadora A20 hasta que su laboratorio tenga regla propia.
 - `build.py` no cambia: la asignatura se genera con el mecanismo común.
 
 ## Garantías demostradas (pruebas locales)
@@ -65,6 +69,8 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 | Las cuatro simulaciones, la calculadora, el banco, las cuestiones resueltas y 150 enunciados de retos de seguridad coinciden con modelos independientes; ningún enlace apunta a un dominio real; no se guarda ninguna contraseña | `test_dsdo_seguridad` |
 | La hoja de cálculo coincide con un analizador de fórmulas independiente escrito en Python en 3754 fórmulas de 222 hojas (2 de ejemplo y 220 aleatorias, con los 6 tipos de error); la copia de fórmulas coincide en 309 casos; 402 consultas (filtros, Y/O, orden, campos y SQL) y las 64 combinaciones de fiabilidad coinciden con el modelo | `test_dsdo_contenidos` |
 | Las cuatro simulaciones, la calculadora, los ejemplos de la teoría, el banco, las cuestiones resueltas y 150 enunciados de retos de contenidos coinciden con modelos independientes | `test_dsdo_contenidos` |
+| Las 49 combinaciones de licencias coinciden con la tabla de compatibilidad de Creative Commons escrita a mano en la prueba; 400 difusiones, las métricas del detector con 101 umbrales en los dos conjuntos de datos, 400 facturas (con decimal exacto y redondeo al céntimo) y 200 huellas coinciden con modelos independientes | `test_dsdo_ciudadania` |
+| Las cuatro simulaciones, la calculadora, los ejemplos de la teoría, el banco, las cuestiones resueltas y 150 enunciados de retos de ciudadanía coinciden con modelos independientes | `test_dsdo_ciudadania` |
 | Los artefactos de TI II y de TI I no cambian al añadir Desarrollo Digital; Desarrollo Digital es idéntica en el build completo y en el selectivo, y solo existe cuando se pide | `test_aislamiento` B |
 | El manifiesto de la PWA no cambia (Desarrollo Digital no aporta accesos directos) | `test_aislamiento` B |
 | Desarrollo Digital guarda con el prefijo `dsdo.`; su copia del progreso no lleva claves de TI I ni de TI II, y restaurar allí no las escribe | `test_aislamiento` B (navegador) |
@@ -73,7 +79,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 ## Pendiente
 
 - **Conformidad docente** del catálogo de Desarrollo Digital y de los contenidos de los laboratorios.
-- **Los tres laboratorios anunciados**, uno por PR.
+- Los consumos y factores de emisión del laboratorio de ciudadanía digital son orientativos: revisarlos en cada curso.
 - Los requisitos mínimos de los sistemas operativos cambian con cada versión: revisarlos en cada curso.
 - **Catálogo y F2** de Desarrollo Digital, al terminar los seis laboratorios.
 - El selector de CI clasifica `src/dsdo/` con el ámbito informativo «otros» (`classify_scope` de `tools/ci/seleccionar_pruebas.py`); no cambia qué pruebas se seleccionan.

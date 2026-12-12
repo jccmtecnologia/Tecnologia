@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "ciudadania",
+ "icon": "⚖️",
+ "title": "Laboratorio de Ciudadanía Digital",
+ "short": "Ciudadanía digital",
+ "block": "F",
+ "card": "Difusión de bulos y tipos de texto, licencias Creative Commons y su combinación, métricas y sesgos de un detector automático, factura con IVA y huella de carbono digital; con teoría, test y retos.",
+ "saberes": "F · Ciudadanía digital (F.01 a F.06): libertad de expresión, etiqueta digital y noticias falsas; propiedad intelectual, licencias, cesión de datos, software libre y obsolescencia programada; inteligencia artificial y sesgos; gestiones administrativas; comercio electrónico, pagos y criptomonedas; y huella de carbono digital.",
+ "criterio": "6.1",
+ "docTitle": "Laboratorio de Ciudadanía Digital · Desarrollo Digital",
+ "description": "Laboratorio interactivo de ciudadanía digital para Desarrollo Digital (1.º Bachillerato): libertad de expresión y netiqueta, noticias falsas, propiedad intelectual y licencias Creative Commons, software libre, datos personales y obsolescencia, inteligencia artificial y sesgos, trámites en línea, comercio electrónico y huella de carbono digital, con teoría, test y retos.",
+ "h1": "⚖️ Laboratorio de Ciudadanía Digital",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Frena un bulo, mezcla obras con licencias Creative Commons, mide el sesgo de un detector automático, revisa una factura y calcula tu huella de carbono digital.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Ciudadanía digital<br>Uso educativo. Titulares, mensajes, comercios y datos inventados; consumos y emisiones orientativos. No sustituye el asesoramiento jurídico.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría F"},
+  {"id": "bulos", "label": "Noticias y bulos"},
+  {"id": "licencias", "label": "Licencias"},
+  {"id": "ia", "label": "IA y sesgos"},
+  {"id": "tramites", "label": "Trámites y huella"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Ciudadanía digital",
+  "p": "Libertad de expresión y etiqueta, noticias falsas, propiedad intelectual y licencias, software libre, datos personales y obsolescencia, inteligencia artificial y sesgos, trámites en línea, comercio electrónico y huella de carbono digital, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["ciu.js"],
+ "scripts": ["util.js", "ciu.js", "figs.js", "sims_bulos.js", "sims_licencias.js", "sims_ia.js", "sims_tramites.js", "sims_calculos.js"]
+}

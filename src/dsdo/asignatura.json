@@ -20,6 +20,6 @@
   {"id": "programacion", "block": "D"},
   {"id": "seguridad", "block": "E"},
   {"id": "contenidos", "block": "C"},
-  {"id": "ciudadania", "block": "F", "icon": "⚖️", "short": "Ciudadanía digital", "card": "Etiqueta y noticias falsas, licencias y software libre, inteligencia artificial, administración y comercio electrónico, huella de carbono."}
+  {"id": "ciudadania", "block": "F"}
  ]
 }
