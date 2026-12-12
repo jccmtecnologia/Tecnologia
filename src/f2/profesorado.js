@@ -108,7 +108,7 @@ function corrCard(x,modo){
   h('h4',{text:'Evidencia potencial (no es evidencia real ni logro)'}),
   h('ul',null,(x.evidenciaPotencial||[]).map(e=>h('li',null,h('code',{text:e}),': '+(EVID[e]||'tipo no reconocido')))),
   h('p',null,h('strong',{text:'Autoevaluación del alumnado: '}),x.autoevaluacion?'sí. Se presenta aparte; nunca se suma a la evidencia objetiva.':'no registrada.'),
-  x.codigoPAU?h('p',{class:'ref',text:'Código PAU (informativo, no curricular): '+x.codigoPAU}):null)}
+  x.codigoPAU?h('p',{class:'ref',text:(META.sinPAU?'Bloque de saberes: ':'Código PAU (informativo, no curricular): ')+x.codigoPAU}):null)}
 function sinCorr(c){const m=PEND.get(c.id);return h('div',{class:'card','data-sin':c.id},h('p',{class:'empty',text:'Sin correspondencia registrada'}),
  h('p',{class:'muted',text:m?'Pendiente en el catálogo: '+m:'Ninguna actividad tiene una correspondencia registrada con este criterio.'}))}
 
@@ -204,7 +204,7 @@ function isoLocal(d){const z=-d.getTimezoneOffset(),s=z>=0?'+':'-',p=n=>String(M
  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${s}${p(Math.trunc(z/60))}:${p(z%60)}`}
 const AVISO='Correspondencia curricular; no es evidencia real ni logro del criterio; ninguna cobertura es completa';
 function csvCorrespondencias(todas,gen){
- const head=['generado','catalogo_id','catalogo_version','catalogo_estado','correspondencias_version','correspondencias_estado','datos_huella','correspondencia_id','actividad_id','laboratorio','elemento_id','criterio_codigo','criterio_texto','estado','validacion_fecha','validacion_persona','origen','alcance','trabaja','no_trabaja','justificacion','evidencia_potencial','autoevaluacion','lectura_provisional','codigo_pau','aviso'];
+ const head=['generado','catalogo_id','catalogo_version','catalogo_estado','correspondencias_version','correspondencias_estado','datos_huella','correspondencia_id','actividad_id','laboratorio','elemento_id','criterio_codigo','criterio_texto','estado','validacion_fecha','validacion_persona','origen','alcance','trabaja','no_trabaja','justificacion','evidencia_potencial','autoevaluacion','lectura_provisional',(META.sinPAU?'bloque':'codigo_pau'),'aviso'];
  const base=[gen,CAT.id,CAT.version,CAT.estado,CORR.version,CORR.estado,META.huella];
  const rows=[];
  for(const c of CRIT){
