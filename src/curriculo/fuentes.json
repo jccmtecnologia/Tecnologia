@@ -1,7 +1,7 @@
 {
   "schema": "educapp.f2.fuentes.v1",
-  "version": "1.1.0",
-  "nota": "Registro inicial de fuentes heredadas de los seis catálogos. No certifica vigencia jurídica ni aplicabilidad. Los datos legacy se conservan para el adaptador de compatibilidad.",
+  "version": "1.2.0",
+  "nota": "Registro común de fuentes oficiales y heredadas. La inclusión de una fuente identifica su procedencia y enlace; no certifica por sí sola vigencia jurídica, aplicabilidad a un contenido concreto ni cotejo íntegro.",
   "fuentes": [
     {
       "id": "d82-2022",
@@ -651,6 +651,87 @@
       "urlOficial": "https://www.uclm.es/-/media/Files/A04-Gestion-Academica/PDFEstudiantes/PDFEvAU/ReunionesMateria2627/InformacionMaterias/INFORMACION-TenologiaIngenieraII_26-27.ashx?la=la",
       "origen": "registro",
       "aliases": []
+    },
+    {
+      "id": "d85-2018-inclusion",
+      "tipo": "norma",
+      "titulo": "Decreto 85/2018, de 20 de noviembre — inclusión educativa en Castilla-La Mancha",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 229,
+        "fecha": "2018-11-23"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2085-2018.pdf",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Norma autonómica identificada en el portal oficial de Educación JCCM. Referencia para medidas de inclusión, evaluación psicopedagógica, dictamen y Plan de Trabajo. La incorporación al registro no certifica por sí sola su vigencia consolidada ni su aplicabilidad concreta."
+    },
+    {
+      "id": "jccm-evaluacion-psicopedagogica-modelos-2026",
+      "tipo": "ficha-oficial",
+      "titulo": "Evaluación psicopedagógica e inclusión educativa — documentación y modelos oficiales",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "Educación JCCM",
+        "fecha": "2026-05-26"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/2026-05/EVALUACI%C3%93N%20PSICOPEDAG%C3%93GICA-Inclusi%C3%B3n26052026.pdf",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Presentación oficial que identifica documentación del proceso (informe psicopedagógico, dictamen, opinión familiar, informe del equipo docente y Plan de Trabajo) e incluye modelos. Consultar el procedimiento y los documentos vigentes en EducamosCLM."
+    },
+    {
+      "id": "jccm-guia-dea-dislexia-2025",
+      "tipo": "ficha-oficial",
+      "titulo": "Guía para la prevención y atención educativa del alumnado con dislexia y otras dificultades de aprendizaje",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "Educación JCCM",
+        "fecha": "2025-11-07"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/2025-11/07-11-2025-GUI%CC%81A%20definitiva%20DEA%20JCCM%202025-CLM.pdf",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Guía oficial de orientación preventiva y respuesta educativa para dislexia y otras dificultades de aprendizaje. Documento de orientación, no norma que establezca factores numéricos de calificación."
+    },
+    {
+      "id": "uclm-protocolo-adaptaciones-pau",
+      "tipo": "ficha-oficial",
+      "titulo": "Protocolo UCLM de adaptaciones para las pruebas de acceso a la Universidad",
+      "jurisdiccion": "universidad-uclm",
+      "publicacion": {
+        "boletin": "UCLM"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://www.uclm.es/-/media/Files/A04-Gestion-Academica/Orientadores/Protocolo-adaptaciones-EvAU_UCLM.ashx?la=es",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Protocolo institucional para solicitar y aplicar adaptaciones en la EvAU. Distinguir de las reglas ordinarias de evaluación de ESO, Bachillerato y FP; verificar versión y convocatoria."
+    },
+    {
+      "id": "jccm-informe-sistema-educativo-2021-2023",
+      "tipo": "ficha-oficial",
+      "titulo": "Informe del Sistema Educativo en Castilla-La Mancha 2021-2023",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "Consejo Escolar de Castilla-La Mancha",
+        "fecha": "2026-03"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/2026-03/Informe%20Situaci%C3%B3n%20del%20Ssitema%20Educativo%20en%20Castilla-La%20Mancha%202021-2023.pdf",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Informe institucional con análisis del sistema educativo 2021-2023, incluyendo igualdad de oportunidades, atención a la diversidad y altas capacidades. Fuente de contexto, no norma."
     }
   ],
   "bibliografia": []
