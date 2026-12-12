@@ -181,7 +181,7 @@ def build_lab(subj, lab_dir, mode):
     retos = f'<section class="panel" id="retos">\n<h2>{rp["h2"]}</h2>\n<p>{rp["p"]}</p>\n<div id="retosApp"></div>\n</section>\n'
     page += secs[0] + teoria + ''.join(secs[1:]) + retos
     page += f'</main>\n<footer>{m["footer"]}<br>{LICENSE_HTML}{FX_PIE}</footer>\n' + FX_OFICIALES + fx_consulta(m['short'], os.path.join(lab_dir, 'consulta.json'))
-    cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode,
+    cfg = {'subject': subj['id'], 'lab': m['id'], 'mode': mode, 'pau': bool(subj.get('pau')),
            'sw': up + 'sw.js' if mode == 'pwa' else None, 'scope': up if mode == 'pwa' else None,
            'portal': '../' if mode == 'pwa' else None,
            'url': PLATFORM.get('url', '') + subj['id'] + '/' + m['id'] + '/' if PLATFORM.get('url') else None}

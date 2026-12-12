@@ -60,7 +60,7 @@ Antes de eliminar una duplicación hay que demostrar que la abstracción común 
 
 | Contrato | Productor | Consumidores | Prueba |
 |---|---|---|---|
-| `PLAT.cfg` (`subject`, `lab`, `mode`, `sw`, `scope`…) | `build.py` | `plat.js`, `nav.js`, `pwa.js` | `test_aislamiento` B (prefijo por asignatura) |
+| `PLAT.cfg` (`subject`, `lab`, `mode`, `pau`, `sw`, `scope`…) | `build.py` | `plat.js`, `nav.js`, `pwa.js`, `help.js` y `print.js` (`pau`: la asignatura tiene simulacro PAU; si no, «Problemas resueltos» y sin mención a la PAU) | `test_aislamiento` B (prefijo por asignatura), `test_nucleo` (NUC-PAU) |
 | `PLAT.store` → `<asignatura>.<laboratorio>.<dato>`; migración desde `LAB.meta.legacy` | `plat.js` | todos los laboratorios | `test_aislamiento` B |
 | `data-keys` del panel ⚙ (prefijos que copia y restaura `backup.js`) | `build.py`, `theme(sid)` | `backup.js` | `test_aislamiento` B, `test_backup` |
 | `plat.style`, `plat.palette` (apariencia, común a todas) | `skin.js`, `settings.js` | todas las páginas | `test_nucleo` |
