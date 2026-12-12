@@ -1,0 +1,21 @@
+/* ===== Laboratorio de seguridad digital (Desarrollo Digital) ===== */
+.svgstage{background:#0a1524;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px}
+.svgstage svg{display:block;width:100%;height:auto}
+body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgba(var(--sink),.30));border:1px solid rgba(var(--hi),.16)}
+.calcout{margin-top:10px;font-size:14px}.calcout p{margin:6px 0}
+.edok{color:var(--green)}.edko{color:var(--red)}
+.panel input[type=text],.panel textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
+body.glass .panel :is(input[type=text],textarea){background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}
+body.lt .panel :is(input[type=text],textarea){background:#fff}
+.calcgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tblwrap{overflow-x:auto;margin:8px 0}.tblwrap table{width:100%;border-collapse:collapse;font-size:14px}
+.tblwrap th,.tblwrap td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tblwrap th:first-child,.tblwrap td:first-child{text-align:left}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.vrow label{margin-top:6px}
+.kfig{max-width:520px;margin:0 auto}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.lab>.card{min-width:0}
+
+.tblwrap.wrap td,.tblwrap.wrap th{white-space:normal}
+#csBf{max-height:360px;overflow-y:auto}
