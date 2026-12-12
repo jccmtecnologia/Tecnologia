@@ -624,15 +624,16 @@ def build_evaluaciones(subj, sdir):
     """Página estática tei2/profesorado/evaluaciones/ (PR-M4a): «Mis evaluaciones», configuraciones y escenarios del motor guardados en
     el navegador del docente (src/f2/evaluaciones.js, src/f2/motor/almacen.js). Mismos datos de catálogo que la calculadora. Es la única
     página de F2 que escribe datos funcionales, y solo bajo el prefijo educapp.f2.motor.; la apariencia sigue siendo plat.style y
-    plat.palette. Sin red (connect-src 'none'). Devuelve el html o None."""
+    plat.palette. Sin red (connect-src 'none'). M6-A3: embebe F2_LIBRO (src/f2/motor/libro_xlsx.js) para descargar cada escenario como
+    libro Excel generado en el navegador. Devuelve el html o None."""
     datos = datos_motor(subj, sdir, 'Mis evaluaciones F2')
     if datos is None: return None
     css, code = rd(SRC, 'f2', 'evaluaciones.css'), rd(SRC, 'f2', 'evaluaciones.js')
-    motor, caso, almacen, copia, pesos = (rd(SRC, 'f2', 'motor', f) for f in ('evaluacion.js', 'caso.js', 'almacen.js', 'copia.js', 'pesos.js'))
+    motor, caso, almacen, copia, pesos, libro = (rd(SRC, 'f2', 'motor', f) for f in ('evaluacion.js', 'caso.js', 'almacen.js', 'copia.js', 'pesos.js', 'libro_xlsx.js'))
     if not FX_OFICIALES: sys.exit('Mis evaluaciones F2: falta la ventana de fuentes oficiales (fx_preparar)')
     fx_js = rd(CORE, 'js', 'fuentes.js')
     theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
-    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(almacen)} {sha(copia)} {sha(pesos)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(almacen)} {sha(copia)} {sha(pesos)} {sha(libro)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
@@ -656,7 +657,7 @@ def build_evaluaciones(subj, sdir):
             f'versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
             + FX_OFICIALES +
             '<script type="application/json" id="f2-eval">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{motor}</script>\n<script>{caso}</script>\n<script>{almacen}</script>\n<script>{copia}</script>\n<script>{pesos}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
+            f'<script>{motor}</script>\n<script>{caso}</script>\n<script>{almacen}</script>\n<script>{copia}</script>\n<script>{pesos}</script>\n<script>{libro}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT

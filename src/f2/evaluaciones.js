@@ -6,11 +6,14 @@
    propuestas para el docente, no calificaciones oficiales.
    EV-C2: cada configuración y escenario muestra también su ponderación jerárquica derivada (peso de cada competencia), calculada
    con F2_PESOS a partir de los pesos guardados; no se guarda nada nuevo (educapp.caso.v1 sin cambios).
-   EV-D1: los escenarios con criterios pendientes muestran su nota parcial sobre lo evaluado (F2_PESOS.corteParcial). */
+   EV-D1: los escenarios con criterios pendientes muestran su nota parcial sobre lo evaluado (F2_PESOS.corteParcial).
+   M6-A3: cada escenario se puede descargar como libro Excel de evaluación (F2_LIBRO, generado en el navegador, sin red), con sus
+   pesos, interpretación, paso, precisión, objetivo y valores; el nombre del escenario solo aparece en la hoja Instrucciones. */
 (function(){
 'use strict';
 const D=JSON.parse(document.getElementById('f2-eval').textContent);
-const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA, P=window.F2_PESOS;
+const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA, P=window.F2_PESOS, L=window.F2_LIBRO;
+const LIBRO=!!(L&&D.modelo&&D.modelo.disponible), FILAS_LIBRO=[30,60,120];   // M6-A3: sin modelo disponible (p. ej. FP bloqueada), sin libro
 const IDS=D.criterios.map(c=>c.id), CAT={id:D.catalogo.id,version:D.catalogo.version};
 const COD=new Map(D.criterios.map(c=>[c.id,c.codigo]));
 const CRITG=D.criterios.map(c=>({id:c.id,grupo:c.padre})), CODG=new Map(D.competencias.map(g=>[g.id,g.codigo]));
@@ -69,7 +72,7 @@ const fechaLeg=iso=>{const d=new Date(iso);return Number.isNaN(d.getTime())?'':d
 const dia=()=>new Date().toISOString().slice(0,10);
 const nombreBase=()=>`F2_evaluaciones_${D.catalogo.id.replace(/[^A-Za-z0-9.-]+/g,'-')}_v${D.catalogo.version}_${D.meta.huella}`;
 function descargar(nombre,contenido,tipo){
-  const u=URL.createObjectURL(new Blob([contenido],{type:tipo+';charset=utf-8'})), a=h('a',{href:u,download:nombre});
+  const u=URL.createObjectURL(new Blob([contenido],{type:typeof contenido==='string'?tipo+';charset=utf-8':tipo})), a=h('a',{href:u,download:nombre});
   document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
 const ahoraISO=()=>new Date().toISOString();
@@ -86,6 +89,22 @@ async function exportarCrudo(){
   try{descargar(`${nombreBase()}_datos_tal_cual_${dia()}.json`,K.texto(K.crearCrudo(await almacen.volcado(),ahoraISO())),'application/json');
     anunciar('Datos descargados tal cual. Este archivo sirve para conservarlos; no se puede importar.');}
   catch(e){anunciar('No se pudieron leer los datos para descargarlos: '+(e&&e.message?e.message:'error del navegador')+'.',true);}
+}
+/* M6-A3 · libro Excel del escenario: la fila «Alumno/a 1» de Grupo lleva sus valores y la hoja Alumno la selecciona. */
+function opcionesLibro(r,caso,filas){
+  const o={pesos:caso.pesos,modo:caso.modo,paso:caso.paso,precision:caso.precision,filas,grupo:[['Alumno/a 1',caso.valores]],alumno:'Alumno/a 1',
+    origen:`Exportado de «Mis evaluaciones» (EducApp): escenario «${r.nombre}», modificado el ${fechaLeg(r.modificada)}; libro generado el ${fechaLeg(ahoraISO())}. `+
+      'Pesos, interpretación, paso, precisión, objetivo y valores son los del escenario; sus valores están en la fila «Alumno/a 1» de Grupo.'};
+  const ob=caso.objetivo;
+  if(typeof ob==='number')o.objetivo=ob; else if(ob)Object.assign(o,{desde:ob.min,hasta:ob.max});
+  return o;
+}
+function exportarLibro(r,caso,filas){
+  try{
+    descargar(`${nombreBase()}_libro_esc-${r.id.slice(0,8)}_${filas}filas_${dia()}.xlsx`,L.generar(D,opcionesLibro(r,caso,filas)),
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    anunciar(`Libro Excel de «${r.nombre}» descargado (${filas} filas en Grupo). Es una copia de trabajo: no se sincroniza con Mis evaluaciones. No escribas en él datos que identifiquen al alumnado.`);
+  }catch(e){anunciar('No se pudo generar el libro Excel: '+(e&&e.message?e.message:'error del navegador')+'.',true);}
 }
 /* ---------- importación (PR-M4b): previsualización antes de tocar nada ---------- */
 function elegirArchivo(f){
@@ -166,6 +185,13 @@ function tarjeta(tipo,r){
   const nombre=h('input',{type:'text',maxlength:String(A.LIMITES.nombre),value:r.nombre,id:'n-'+clave,'data-edit-nombre':clave});
   const nota=h('textarea',{maxlength:String(A.LIMITES.nota),rows:'2',id:'t-'+clave,'data-edit-nota':clave});
   nota.value=r.nota;
+  let libro=null;
+  if(LIBRO&&res.ok&&tipo==='esc'){
+    const filas=h('select',{id:'x-'+clave,'data-filas':clave},FILAS_LIBRO.map(n=>h('option',{value:String(n),selected:n===L.FILAS_GRUPO},String(n))));
+    libro=h('span',{class:'libro',role:'group','aria-label':'Libro Excel del escenario'},
+      h('label',{for:'x-'+clave},'Filas del grupo',filas),
+      h('button',{class:'btn',type:'button','data-xlsx':clave,onclick:()=>exportarLibro(r,caso,Number(filas.value))},'Descargar libro Excel (.xlsx)'));
+  }
   return h('li',{class:'item','data-item':clave},
     h('h3',{text:r.nombre}),
     h('p',{class:'tipo muted',text:`${etiqueta} · ${fechaLeg(r.modificada)}`}),
@@ -180,6 +206,7 @@ function tarjeta(tipo,r){
         h('label',{for:'t-'+clave},'Nota (sin nombres ni datos del alumnado)',nota),
         h('button',{class:'btn',type:'button','data-guardar-edicion':clave,
           onclick:()=>ejecutar(()=>almacen.actualizar(tipo,r.id,{nombre:nombre.value,nota:nota.value}),'Cambios guardados.')},'Guardar cambios')),
+      libro,
       h('button',{class:'btn',type:'button','data-exportar':clave,onclick:()=>exportarCopia(tipo==='esc'?{cfgs:[],escs:[r]}:{cfgs:[r],escs:[]},tipo+'-'+r.id.slice(0,8),'Copia de «'+r.nombre+'» descargada.')},'Exportar'),
       bloqueConfirmar(clave,'Eliminar',()=>ejecutar(()=>almacen.borrar(tipo,r.id),'Elemento eliminado.'))));
 }

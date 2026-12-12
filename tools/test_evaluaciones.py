@@ -29,6 +29,7 @@ def rd(p, mode='r'):
 rdc = lambda *r: rd(os.path.join(D, *r))
 CASOJS, ALMJS, COPJS = rdc('src', 'f2', 'motor', 'caso.js'), rdc('src', 'f2', 'motor', 'almacen.js'), rdc('src', 'f2', 'motor', 'copia.js')
 PESOSJS = rdc('src', 'f2', 'motor', 'pesos.js')   # EV-C2: ponderación jerárquica derivada (peso por competencia)
+LIBROJS = rdc('src', 'f2', 'motor', 'libro_xlsx.js')   # M6-A3: libro Excel de cada escenario
 MOTOR, EVJS, EVCSS = rdc('src', 'f2', 'motor', 'evaluacion.js'), rdc('src', 'f2', 'evaluaciones.js'), rdc('src', 'f2', 'evaluaciones.css')
 CAT = json.loads(rd(CATP, 'rb'))
 CAMPOS = ('id', 'codigo', 'padre', 'texto')
@@ -164,8 +165,8 @@ scripts = re.findall(r'<script(?![^>]*application/json)[^>]*>(.*?)</script>', HT
 styles = re.findall(r'<style>(.*?)</style>', HTML, re.S)
 SKIN, ROUGH = rdc('src', 'core', 'js', 'skin.js'), rdc('src', 'core', 'vendor', 'rough.js')
 AJUSTES, FXJS = rdc('src', 'core', 'js', 'settings.js') + rdc('src', 'core', 'js', 'sketchy.js'), rdc('src', 'core', 'js', 'fuentes.js')
-ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, ALMJS, COPJS, PESOSJS, EVJS, FXJS, AJUSTES],
-   'página: skin.js, rough.js, motor, caso.js, almacen.js, copia.js, pesos.js, evaluaciones.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
+ok(scripts == ['\n' + SKIN.rstrip('\n') + '\n', '\n' + ROUGH.rstrip('\n') + '\n', MOTOR, CASOJS, ALMJS, COPJS, PESOSJS, LIBROJS, EVJS, FXJS, AJUSTES],
+   'página: skin.js, rough.js, motor, caso.js, almacen.js, copia.js, pesos.js, libro_xlsx.js, evaluaciones.js, fuentes.js y settings.js + sketchy.js embebidos tal cual y en ese orden')
 ok(len(styles) == 1 and EVCSS in styles[0] and styles[0].endswith(rdc('src', 'f2', 'profesorado-temas.css')),
    'página: un único bloque de estilos con evaluaciones.css y el adaptador de temas sin cambios, este último al final')
 csp_m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', HTML); csp = csp_m.group(1) if csp_m else ''
@@ -176,7 +177,10 @@ ok(dirs.get('default-src') == ["'none'"] and dirs.get('connect-src') == ["'none'
    "CSP: default-src, connect-src y form-action 'none'; sin unsafe-inline ni unsafe-eval")
 ok(dirs.get('script-src', []) == [sha(s) for s in scripts] and dirs.get('style-src', []) == [sha(s) for s in styles],
    f'CSP: cada script ({len(scripts)}) y estilo ({len(styles)}) autorizado por su huella, en orden, y nada más')
-ok(not re.search(r'\sstyle="', HTML) and not re.search(r'\son[a-z]+="', HTML), 'CSP: sin atributos style ni manejadores en línea')
+# M6-A3: el marcado se revisa sin el cuerpo de los scripts (libro_xlsx.js escribe XML de OOXML, p. ej. <left style="thin">, que no es HTML)
+MARCADO = re.sub(r'(<script[^>]*>).*?(</script>)', r'\1\2', HTML, flags=re.S)
+ok(not re.search(r'\sstyle="', MARCADO) and not re.search(r'\son[a-z]+="', MARCADO) and not re.search(r"setAttribute\(\s*['\"](style|on)", EVJS),
+   'CSP: sin atributos style ni manejadores en línea (marcado y evaluaciones.js)')
 quita = lambda t: re.sub(r'/\*.*?\*/', '', t, flags=re.S)
 prohib = ('sessionStorage', 'indexedDB', 'cookie', 'fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'eval(', 'document.write', 'new Function')
 for nombre, codigo in (('evaluaciones.js', EVJS), ('almacen.js', ALMJS), ('caso.js', CASOJS)):
