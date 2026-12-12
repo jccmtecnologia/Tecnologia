@@ -1,6 +1,6 @@
 # M6-C1 — Especificación funcional de evidencias y consolidación por criterio
 
-**Estado:** especificación funcional preparada para revisión; no autoriza implementación ni fusión.  
+**Estado:** especificación funcional con las decisiones del 12-12-2026 (§2 bis). La implementación se autorizó por fases (C1-A libro, C1-B EducApp), cada una en su rama y PR, con fusión solo con CI en verde.  
 **Ámbito:** F2 · libro Excel de evaluación generado por EducApp (M6-A).  
 **Dependencias:** M6-A (exportación/generación del libro); modelo de ponderaciones y nota parcial EV-C1/EV-C2/EV-D1.  
 **Separación:** M6-B es la capacidad futura de importar a EducApp los datos de un libro Excel cumplimentado. M6-C1 no implementa importación. M6-C2 abordará inclusión y ajustes pedagógicos.
@@ -20,7 +20,7 @@ La suma de los pesos de las evidencias de un criterio no debe alterar el peso cu
 
 1. Un criterio puede tener varias evidencias/pruebas por alumno.
 2. Una prueba puede evaluar varios criterios; su nota y su peso se registran por separado para cada criterio.
-3. El docente define un peso común para el grupo y puede introducir excepciones individuales (opción C).
+3. El docente define un peso común para el grupo y puede introducir excepciones individuales (opción C), expresadas como un factor que multiplica el peso común de esa evidencia (§2 bis).
 4. La excepción individual debe ser explícita, visible y justificable; no sustituye silenciosamente el peso común.
 5. La nota provisional se calcula con las evidencias realizadas hasta ese momento, normalizando sus pesos disponibles.
 6. Las pruebas no realizadas no son cero, no entran en el denominador y no penalizan la nota provisional.
@@ -29,6 +29,18 @@ La suma de los pesos de las evidencias de un criterio no debe alterar el peso cu
 9. Nota provisional y cobertura/estado de evaluación son datos distintos: una nota provisional no convierte el criterio en completado.
 10. No se aplica automáticamente ningún factor pedagógico o de adaptación en M6-C1. La inclusión y las medidas pedagógicas pertenecen a M6-C2 y no deben alterar notas por inferencia.
 11. La revisión y decisión final corresponden al docente.
+
+## 2 bis. Decisiones del 12-12-2026 (enmienda)
+
+1. **Dónde se registran:** solo en el libro. EducApp genera las hojas «Plan» y «Evidencias»; no se crean ni cambian formatos guardados en el navegador (`educapp.caso.v1` y registros de Mis evaluaciones intactos). La importación sigue siendo M6-B.
+2. **Plan:** tabla prueba × criterio con su **peso común**, definido una sola vez. Las filas de Evidencias obtienen el peso común del Plan; no se escribe por fila.
+3. **Evidencias:** tabla larga (alumno, prueba, fecha, criterio, estado, nota, excepción, factor, peso efectivo, justificación, validación). Estados: **realizada**, **no realizada** (evidencia planificada aún pendiente para ese alumno) y **anulada**.
+4. **Cuándo la nota cuenta como fijada:** la nota consolidada entra como valor del criterio en Grupo y Alumno cuando el alumno tiene al menos una evidencia realizada con peso efectivo positivo y **ninguna «no realizada»** en ese criterio. Hasta entonces se muestran la nota provisional y la cobertura del criterio, y el criterio sigue **pendiente** para la nota, las horquillas y la nota parcial.
+5. **Excepción individual:** se expresa como **factor** que multiplica el peso común de esa evidencia y ese alumno (peso efectivo = peso común × factor) cuando «Aplicar excepción» = Sí. El factor está entre 0,1 y 10 y la justificación es obligatoria. Nunca multiplica la nota ni el peso curricular del criterio. Una excepción sin justificación o con factor fuera de rango invalida la fila y bloquea la consolidación de ese alumno y criterio con un aviso.
+6. **Un solo tipo de libro:** todos los libros (plantilla estática y exportación desde Mis evaluaciones) incluyen Plan y Evidencias. Las celdas de criterio de Grupo dejan de ser entrada manual: son el resultado de la consolidación.
+7. **Escenario exportado desde Mis evaluaciones:** sus valores se cargan como evidencias realizadas de «Alumno/a 1» en una prueba «Escenario exportado» con peso común 1, para que Grupo y Alumno los muestren como en M6-A.
+8. **Cobertura del criterio:** Σ peso efectivo de las realizadas / Σ peso efectivo de las realizadas y no realizadas; las anuladas no cuentan.
+9. **Alumno:** se conserva la columna «Valor manual» como **simulación** claramente rotulada; no escribe en Evidencias ni en Grupo. El cálculo intermedio de Alumno se traslada para que ninguna columna nueva lo pise (defecto detectado en el prototipo).
 
 ## 3. Modelo de datos funcional
 
@@ -40,12 +52,12 @@ Cada registro de evidencia debe identificar, como mínimo:
 - fecha, si se conoce;
 - estado: realizada / no realizada / anulada;
 - nota obtenida, solo cuando esté realizada;
-- peso común de la prueba dentro del criterio;
+- peso común de la prueba dentro del criterio (obtenido del Plan);
 - indicador de excepción individual;
-- peso individual, cuando la excepción esté activada;
-- justificación de la excepción, cuando proceda.
+- factor individual, cuando la excepción esté activada (0,1 a 10);
+- justificación de la excepción, obligatoria si está activada.
 
-El peso efectivo de una evidencia será el peso común si no existe excepción, o el peso individual si la excepción está activada y contiene un valor válido.
+El peso efectivo de una evidencia será el peso común si no existe excepción, o el peso común multiplicado por el factor individual si la excepción está activada y es válida.
 
 No inferir excepciones a partir de la situación personal, nacionalidad, diagnóstico o medida pedagógica del alumno.
 
@@ -67,7 +79,7 @@ Reglas complementarias:
 - Los pesos planificados de pruebas futuras no reducen la nota provisional actual.
 - Si no hay evidencias válidas, el criterio permanece sin nota (pendiente), no a cero.
 - Si todas las evidencias realizadas tienen peso cero, mostrar error/estado no calculable; no producir una nota.
-- Rechazar pesos negativos, notas fuera de la escala configurada, celdas vacías ambiguas y excepciones activadas sin peso válido.
+- Rechazar pesos negativos, notas fuera de la escala configurada, celdas vacías ambiguas y excepciones activadas sin factor válido o sin justificación.
 - No redondear resultados intermedios; aplicar la precisión y regla de presentación definidas por el motor/libro.
 - La cobertura del criterio y la cobertura curricular global se muestran separadas de la nota provisional. No inventar un porcentaje de cobertura basado solo en el número de pruebas: debe usar pesos/planificación explícitos si se define esa métrica.
 
@@ -95,10 +107,10 @@ Columnas funcionales recomendadas:
 4. Criterio (selector/ID).
 5. Nota.
 6. Estado de realización.
-7. Peso común (%).
+7. Peso común (del Plan, solo lectura).
 8. ¿Aplicar excepción individual?
-9. Peso individual (%).
-10. Peso efectivo (%).
+9. Factor individual (0,1 a 10).
+10. Peso efectivo.
 11. Justificación de excepción.
 12. Nota/estado de validación.
 
@@ -126,7 +138,7 @@ Las fórmulas deben identificar de forma inequívoca la combinación alumno + cr
 ## 6. Interfaz de pesos comunes y excepciones (opción C)
 
 - Cada combinación prueba + criterio dispone de un peso común para el grupo.
-- La excepción individual se configura por alumno y evidencia/criterio, no modifica el peso común del resto del grupo.
+- La excepción individual se configura por alumno y evidencia/criterio mediante un factor sobre el peso común; no modifica el peso común del resto del grupo.
 - La interfaz debe mostrar claramente peso común, excepción activada y peso efectivo.
 - Si no se activa la excepción, el peso individual se ignora.
 - Cambiar el peso común recalcula a los alumnos sin excepción; no sobrescribe sus excepciones activas.
