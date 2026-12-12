@@ -261,9 +261,14 @@ try:
             fn, cuerpo_x, ide = bajar(nombre, filas); libros[nombre] = (fn, cuerpo_x, caso_, filas or 60)
             ok(re.fullmatch(rf'F2_evaluaciones_[A-Za-z0-9.-]+_v[\d.]+_[0-9a-f]+_libro_esc-{re.escape(ide[:8])}_{filas or 60}filas_\d{{4}}-\d{{2}}-\d{{2}}\.xlsx', fn),
                f'libro {nombre}: nombre de archivo con catálogo, versión, huella, escenario, filas y fecha ({fn})')
-        ok('Libro Excel de «Escenario C» descargado (30 filas en Grupo)' in q.locator('#guardado').inner_text() and 'no se sincroniza' in q.locator('#guardado').inner_text(),
+        q.wait_for_timeout(100)
+        ok('Libro Excel de «Escenario C» descargado (30 filas en Grupo; sus valores, como evidencias de «Alumno/a 1»)' in q.locator('#guardado').inner_text() and 'no se sincroniza' in q.locator('#guardado').inner_text(),
            'libro: anuncio con el escenario, las filas y el aviso de copia autónoma')
         def hoja(b_, k): return zipfile.ZipFile(io.BytesIO(b_)).read(f'xl/worksheets/sheet{k}.xml').decode('utf-8')
+        # M6-C1-B: el navegador comprime el libro con CompressionStream (DEFLATE) y lo deja íntegro
+        ok(all(i.compress_type == zipfile.ZIP_DEFLATED for b_ in (v[1] for v in libros.values()) for i in zipfile.ZipFile(io.BytesIO(b_)).infolist())
+           and all(len(v[1]) < 600_000 for v in libros.values()),
+           f'libro: comprimido en el navegador (DEFLATE en todas las partes; {", ".join(str(len(v[1]) // 1024) + " KB" for v in libros.values())})')
         cel = lambda x, ref: ((re.search(rf'<c r="{ref}"(?:[^>]*/>|[^>]*>(.*?)</c>)', x, re.S) or [None, ''])[1] or '')
         txt = lambda x, ref: re.sub(r'<[^>]+>', '', cel(x, ref))
         num = lambda x, ref: (lambda m: float(m.group(1)) if m else None)(re.search(r'<v>([^<]*)</v>', cel(x, ref)))
@@ -272,7 +277,7 @@ try:
             ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno', 'Plan', 'Evidencias'],
                f'libro {nombre}: paquete íntegro con las seis hojas (M6-C1: Plan y Evidencias)')
             ins_ = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', hoja(bx, 1), re.S))
-            ok(f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4, 5, 6)),
+            ok('prueba «Escenario exportado»' in ins_ and f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4, 5, 6)),
                f'libro {nombre}: el nombre del escenario solo en Instrucciones; la nota libre no viaja')
             cf, gx, ax = hoja(bx, 2), hoja(bx, 3), hoja(bx, 4)
             pes = caso_.get('pesos', {i: 1 for i in IDS})
@@ -282,7 +287,7 @@ try:
                f'libro {nombre}: interpretación, paso y precisión del escenario')
             vals = caso_['valores']; exv = hoja(bx, 6); codigo_ = {c['id']: c['codigo'] for c in datos['criterios']}
             filas_ev = [(txt(exv, f'A{r}'), txt(exv, f'B{r}'), txt(exv, f'D{r}'), txt(exv, f'E{r}'), num(exv, f'F{r}')) for r in range(5, 5 + len(vals) + 1)]
-            esperadas = [('Alumno/a 1', 'Valores iniciales', codigo_[i], 'realizada', vals[i]) for i in IDS if i in vals] + [('', '', '', '', None)]
+            esperadas = [('Alumno/a 1', 'Escenario exportado', codigo_[i], 'realizada', vals[i]) for i in IDS if i in vals] + [('', '', '', '', None)]
             ok(txt(gx, 'A4') == 'Alumno/a 1' and filas_ev == esperadas and txt(ax, 'B3') == 'Alumno/a 1'
                and len(re.findall(r'<row r="', gx)) == 3 + filas + 1,
                f'libro {nombre}: valores del escenario como evidencias realizadas de «Alumno/a 1» (vacío = pendiente, 0 escrito), '
@@ -330,6 +335,15 @@ try:
                    and cerca(A_.get('B15'), cp_['nota'] if pendiente else None) and cerca(A_.get('B16'), cp_['cobertura'] / 100),
                    f'libro {nombre} recalculado: estado, alcanzable, horquillas, propuesta, nota parcial y cobertura coinciden con el motor web')
             shutil.rmtree(td, ignore_errors=True)
+        # sin CompressionStream (navegadores antiguos) el libro se guarda sin comprimir y sigue siendo válido
+        q3 = ctx2.new_page(); q3.add_init_script('delete window.CompressionStream;')
+        q3.goto(PE); q3.wait_for_selector('html[data-listo="1"]')
+        with q3.expect_download() as d3: q3.locator('#esc li.item', has=q3.locator('h3', has_text='Escenario A')).locator('[data-xlsx]').click()
+        b3 = open(d3.value.path(), 'rb').read(); z3 = zipfile.ZipFile(io.BytesIO(b3))
+        ok(z3.testzip() is None and all(i.compress_type == zipfile.ZIP_STORED for i in z3.infolist())
+           and [n for n in z3.namelist()] == [n for n in zipfile.ZipFile(io.BytesIO(libros['Escenario A'][1])).namelist()],
+           'libro sin CompressionStream: ZIP almacenado, íntegro y con las mismas partes')
+        q3.close()
         # sin modelo disponible (p. ej. FP bloqueada, EV-B1) no se ofrece el libro
         q.route(PE, lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8',
                                                 body=rd(PAGE).replace('"disponible": true', '"disponible": false', 1)))
