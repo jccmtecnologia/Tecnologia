@@ -63,7 +63,7 @@ La ausencia de catálogo en esta matriz no significa que la materia carezca de c
 
 En el corte de esta matriz, `src/platform.json` declara `tei2`, `tei1` y `dsdo`. Por tanto:
 
-- TIN1, TIN2 y DSDO son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; y Seguridad digital, bloque E; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
+- TIN1, TIN2 y DSDO son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; Seguridad digital, bloque E; y Producción digital de contenidos, bloque C; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
 - La declaración de TIN1/TIN2 no implica que ambas dispongan de las mismas funcionalidades F2: la generación de profesorado/calculadora depende de que exista el contrato de correspondencias de la materia.
 - DESD, DASP, PROR y TECD existen como catálogos curriculares en el repositorio, pero no están declarados como materias de la PWA en este corte.
 - DSDO no dispone todavía de funcionalidades F2 (correspondencias, profesorado ni calculadora): se abordarán cuando estén los seis laboratorios.

@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "contenidos",
+ "icon": "🎬",
+ "title": "Laboratorio de Producción Digital de Contenidos",
+ "short": "Producción digital de contenidos",
+ "block": "C",
+ "card": "Fiabilidad de las fuentes, hoja de cálculo con fórmulas y referencias, consultas SQL a una base de datos, tamaño de imagen, sonido y vídeo, impresión 3D y animación por fotogramas; con teoría, test y retos.",
+ "saberes": "C · Producción digital de contenidos (C.01 a C.05): selección de fuentes de información, hoja de cálculo y base de datos, edición multimedia (imagen, sonido y vídeo), modelado 3D y animación, realidad virtual y aumentada, y publicación en plataformas en línea y redes sociales.",
+ "criterio": "3.2",
+ "docTitle": "Laboratorio de Producción Digital de Contenidos · Desarrollo Digital",
+ "description": "Laboratorio interactivo de producción digital de contenidos para Desarrollo Digital (1.º Bachillerato): fuentes de información, hoja de cálculo, bases de datos y SQL, imagen, sonido y vídeo digitales, modelado e impresión 3D, animación, realidad virtual y aumentada, y publicación en línea, con teoría, test y retos.",
+ "h1": "🎬 Laboratorio de Producción Digital de Contenidos",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Calcula con fórmulas, consulta una base de datos, estima cuánto ocupan tus fotos, audios y vídeos, prepara una pieza para la impresora 3D y anima un objeto.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Producción digital de contenidos<br>Uso educativo. Libros, fuentes y plataformas inventados; precios, caudales y tasas orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría C"},
+  {"id": "hoja", "label": "Hoja de cálculo"},
+  {"id": "datos", "label": "Fuentes y bases de datos"},
+  {"id": "multimedia", "label": "Multimedia"},
+  {"id": "modelado", "label": "3D y animación"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Producción digital de contenidos",
+  "p": "Fuentes de información, hoja de cálculo, funciones y gráficos, bases de datos, imagen, sonido y vídeo digitales, modelado e impresión 3D, animación, realidad virtual y aumentada, y publicación en línea, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["cont.js"],
+ "scripts": ["util.js", "cont.js", "figs.js", "sims_hoja.js", "sims_datos.js", "sims_multimedia.js", "sims_modelado.js", "sims_calculos.js"]
+}
