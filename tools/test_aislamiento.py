@@ -1,4 +1,4 @@
-"""Aislamiento de laboratorios, asignaturas, almacenamiento y publicación (TI I junto a TI II).
+"""Aislamiento de laboratorios, asignaturas, almacenamiento y publicación (TI I y Desarrollo Digital junto a TI II).
 
 Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni out/ del repositorio):
   A. Laboratorios: un laboratorio que no compila no deja artefactos a medias, no cambia los de los demás (tampoco los de otro
@@ -8,7 +8,8 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      cambian solo los artefactos compartidos que se enumeran. Las claves de almacenamiento no se cruzan (comprobado en el
      navegador con PLAT.store y la copia del progreso). Una asignatura mal configurada se diagnostica antes de escribir nada.
      Un build selectivo o tolerante es de validación: no puede escribir en dist/ ni out/ y queda marcado como no publicable.
-  C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado.
+  C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado. Desarrollo Digital tampoco consume su
+     catálogo (dsdo.json) ni genera página de profesorado, y solo existe cuando se pide.
   D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
   E. Navegador: un error que solo aparece al ejecutar el laboratorio no lo detecta el build; lo detecta la carga en el navegador.
 Requiere node, Playwright y Google Chrome (como el resto de pruebas de navegador)."""
@@ -71,12 +72,13 @@ try:
     print('— D. Requisitos de la prueba')
     req = ['src/tei1/asignatura.json', 'src/tei1/corriente-continua/lab.json', 'src/tei1/corriente-continua/theory.js',
            'src/tei1/corriente-continua/sims_ohm.js', 'src/tei2/asignatura.json', 'src/tei2/alterna/lab.json', 'src/tei2/alterna/theory.js',
+           'src/dsdo/asignatura.json', 'src/dsdo/redes/lab.json', 'src/dsdo/redes/theory.js',
            'tools/test_all.sh', '.github/workflows/pages.yml', 'tools/search_index.js', 'tools/stats.js']
     falta = [r for r in req if not os.path.exists(os.path.join(D, r))]
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_dsdo_redes'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
@@ -86,24 +88,27 @@ try:
     cat = os.path.join(R, 'src/curriculo/clm-d83-2022/ti1.json')
     habia_catalogo = os.path.exists(cat)   # el catálogo de TI I (F2, PR-T1a) puede estar o no en esta rama
     rf = build(R, *salida('completo')); rs = build(R, '--subjects', 'tei2', *salida('solo2')); ra = build(R, '--subjects', 'tei2,tei1', *salida('ambas'))
-    ok(rf.returncode == 0 and rs.returncode == 0 and ra.returncode == 0,
-       f'builds completo, solo TI II y TI II + TI I correctos {[r.stderr[-300:] for r in (rf, rs, ra) if r.returncode]}')
-    hf, hs, ha = (huellas(os.path.join(T, n)) for n in ('completo', 'solo2', 'ambas'))
-    e2, e1 = esperados('tei2', R), esperados('tei1', R)
+    rd = build(R, '--subjects', 'dsdo', *salida('solo_dsdo'))
+    ok(rf.returncode == 0 and rs.returncode == 0 and ra.returncode == 0 and rd.returncode == 0,
+       f'builds completo, solo TI II, TI II + TI I y solo Desarrollo Digital correctos {[r.stderr[-300:] for r in (rf, rs, ra, rd) if r.returncode]}')
+    hf, hs, ha, hd = (huellas(os.path.join(T, n)) for n in ('completo', 'solo2', 'ambas', 'solo_dsdo'))
+    e2, e1, e3 = esperados('tei2', R), esperados('tei1', R), esperados('dsdo', R)
     ok(set(de(hf, 'tei2')) == e2 and len(e2) >= 50, f'el build completo genera exactamente los {len(e2)} artefactos funcionales esperados de TI II')
     ok(de(hs, 'tei2') == de(hf, 'tei2') == de(ha, 'tei2'),
        f'TI II idéntica byte a byte en el build completo, solo TI II y TI II + TI I ({len(de(hf, "tei2"))} artefactos)')
     ok(set(de(hf, 'tei1')) == e1 and de(hf, 'tei1') == de(ha, 'tei1') and not de(hs, 'tei1'),
        f'TI I ({len(e1)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo')
-    otros = {k for k in set(hf) | set(hs) if k not in de(hf, 'tei2') and k not in de(hf, 'tei1') and k not in de(hs, 'tei2')}
+    ok(set(de(hf, 'dsdo')) == e3 and len(e3) >= 6 and de(hf, 'dsdo') == de(hd, 'dsdo') and not de(hs, 'dsdo') and not de(ha, 'dsdo'),
+       f'Desarrollo Digital ({len(e3)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo')
+    otros = {k for k in set(hf) | set(hs) if k not in de(hf, 'tei2') and k not in de(hf, 'tei1') and k not in de(hf, 'dsdo') and k not in de(hs, 'tei2')}
     dif = {k for k in otros if hf.get(k) != hs.get(k)}
     ok(dif <= COMPARTIDOS and {'dist/index.html', 'dist/sw.js'} <= dif and 'dist/manifest.webmanifest' not in dif,
-       f'al añadir TI I solo cambian artefactos compartidos identificados (el manifiesto no cambia: TI I no añade accesos directos): {sorted(dif)}')
-    ok(not [k for k in otros if k not in COMPARTIDOS and hf.get(k) != hs.get(k)], 'iconos, fuentes y librerías comunes idénticos con y sin TI I')
+       f'al añadir TI I y Desarrollo Digital solo cambian artefactos compartidos identificados (el manifiesto no cambia: no añaden accesos directos): {sorted(dif)}')
+    ok(not [k for k in otros if k not in COMPARTIDOS and hf.get(k) != hs.get(k)], 'iconos, fuentes y librerías comunes idénticos con y sin TI I y Desarrollo Digital')
     mf, ms, ma = (cargar(os.path.join(T, n, 'dist/manifest.webmanifest')) for n in ('completo', 'solo2', 'ambas'))
-    ok(mf.get('shortcuts') and mf['shortcuts'] == ms['shortcuts'] == ma['shortcuts'] and not any('/tei1/' in x['url'] for x in mf['shortcuts']),
-       f'accesos directos de la PWA: los de TI II sin cambios ({len(mf.get("shortcuts", []))}) y TI I no aporta ninguno (decisión pendiente)')
-    ok({k: v for k, v in mf.items() if k != 'shortcuts'} == {k: v for k, v in ms.items() if k != 'shortcuts'}, 'el resto del manifiesto es idéntico con y sin TI I')
+    ok(mf.get('shortcuts') and mf['shortcuts'] == ms['shortcuts'] == ma['shortcuts'] and not any('/tei1/' in x['url'] or '/dsdo/' in x['url'] for x in mf['shortcuts']),
+       f'accesos directos de la PWA: los de TI II sin cambios ({len(mf.get("shortcuts", []))}) y ni TI I ni Desarrollo Digital aportan ninguno (decisión pendiente)')
+    ok({k: v for k, v in mf.items() if k != 'shortcuts'} == {k: v for k, v in ms.items() if k != 'shortcuts'}, 'el resto del manifiesto es idéntico con y sin TI I y Desarrollo Digital')
     if habia_catalogo:
         # con el catálogo presente: cambiar su contenido curricular no cambia ningún artefacto de TI I ni de TI II
         c = json.load(open(cat, encoding='utf-8'))
@@ -116,6 +121,15 @@ try:
     else:
         ok(rf.returncode == 0 and set(de(hf, 'tei1')) == e1, 'TI I se compila completa sin el catálogo curricular de F2 (clm-d83-2022/ti1.json no está en esta rama)')
     ok(not os.path.exists(os.path.join(T, 'completo/dist/tei1/profesorado')), 'TI I no genera página de profesorado (F2) ni depende de ella')
+    catd = os.path.join(R, 'src/curriculo/clm-d83-2022/dsdo.json')
+    if ok(os.path.exists(catd), 'existe el catálogo curricular de Desarrollo Digital (F2) para comprobar que los laboratorios no lo consumen'):
+        c = json.load(open(catd, encoding='utf-8'))
+        for el in c['elementos']: el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
+        json.dump(c, open(catd, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        rcd = build(R, '--subjects', 'dsdo', *salida('catalogo_dsdo_alterado')); hcd = huellas(os.path.join(T, 'catalogo_dsdo_alterado'))
+        ok(rcd.returncode == 0 and de(hcd, 'dsdo') == de(hf, 'dsdo'), 'Desarrollo Digital no consume su catálogo curricular de F2: alterar dsdo.json no cambia ningún artefacto de la asignatura')
+        shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/dsdo.json'), catd)
+    ok(not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado')), 'Desarrollo Digital no genera página de profesorado (F2) ni depende de ella')
     # marca de validación
     bv = lambda n: os.path.join(T, n, 'dist', 'BUILD_VALIDACION.json')
     ok(not os.path.exists(bv('completo')), 'el build completo no lleva marca de validación')
@@ -129,7 +143,7 @@ try:
     print('— B. Claves de almacenamiento')
     dist = os.path.join(T, 'completo', 'dist'); malos = []
     paginas = [os.path.join(dp, f) for dp, _, fs in os.walk(dist) for f in fs if f == 'index.html']
-    claves_ok = {'tei1': 'tei1.,plat.', 'tei2': 'tei2.,plat.,mt_'}
+    claves_ok = {'tei1': 'tei1.,plat.', 'tei2': 'tei2.,plat.,mt_', 'dsdo': 'dsdo.,plat.'}
     revisadas = 0
     for p in paginas:
         rel = os.path.relpath(p, dist).replace(os.sep, '/'); sid = rel.split('/')[0]; h = leer(p)
@@ -141,13 +155,13 @@ try:
             if dk != [claves_ok[sid]]: malos.append((rel, dk))
             for cfg in re.findall(r'window\.PLAT=\{cfg:(\{.*?\})\};', h):
                 if json.loads(cfg).get('subject') != sid: malos.append((rel, 'subject', cfg[:80]))
-    for sid, fn in (('tei1', 'TEI1_corriente-continua_un_archivo.html'), ('tei2', 'TEI2_alterna_un_archivo.html')):
+    for sid, fn in (('tei1', 'TEI1_corriente-continua_un_archivo.html'), ('tei2', 'TEI2_alterna_un_archivo.html'), ('dsdo', 'DSDO_redes_un_archivo.html')):
         dk = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', leer(os.path.join(T, 'completo', 'out', fn)))
         revisadas += 1
         if dk != [claves_ok[sid]]: malos.append((fn, dk))
     ok(not malos and revisadas >= 16, f'{revisadas} páginas: cada una guarda en su asignatura (PLAT.cfg.subject) y su copia del progreso solo abarca sus prefijos {malos[:3]}')
     raiz = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', leer(os.path.join(dist, 'index.html')))
-    ok(raiz == ['tei2.,tei1.,plat.,mt_'], f'el portal raíz gestiona las claves de todas las asignaturas {raiz}')
+    ok(raiz == ['tei2.,tei1.,dsdo.,plat.,mt_'], f'el portal raíz gestiona las claves de todas las asignaturas {raiz}')
 
     # ---------------------------------------------------------------- B. claves de almacenamiento (navegador)
     from playwright.sync_api import sync_playwright
@@ -183,6 +197,17 @@ try:
         antes1 = pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')")
         n2 = pg.evaluate("""()=>__backup.restore({app:'labs-tecnologia-clm',v:1,keys:{'tei1.corriente-continua.best':'{"teoria":0}','tei2.alterna.best':'{"teoria":7}'}})""")
         ok(n2 == 1 and pg.evaluate("()=>localStorage.getItem('tei1.corriente-continua.best')") == antes1, 'restaurar desde TI II no escribe claves de TI I')
+        # Desarrollo Digital: guarda con su prefijo, su copia no lleva claves de TI I ni de TI II y restaurar allí no las escribe
+        antes_d = pg.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o}")
+        pg.goto(URL + 'dsdo/redes/'); pg.wait_for_timeout(700)
+        ok(pg.evaluate("()=>PLAT.store.get('best','SIN-DATOS')") == 'SIN-DATOS', 'Desarrollo Digital no hereda progreso de TI I ni de TI II')
+        pg.evaluate("()=>PLAT.store.set('best',{teoria:6})")
+        ok(pg.evaluate("()=>localStorage.getItem('dsdo.redes.best')") == '{"teoria":6}', 'Desarrollo Digital guarda su progreso con el prefijo dsdo.redes.')
+        cold = pg.evaluate('()=>Object.keys(__backup.collect().keys)')
+        ok(cold and all(k.startswith(('dsdo.', 'plat.')) for k in cold), f'la copia del progreso hecha en Desarrollo Digital solo contiene sus claves y las de apariencia ({len(cold)})')
+        nd = pg.evaluate("""()=>__backup.restore({app:'labs-tecnologia-clm',v:1,keys:{'tei1.corriente-continua.best':'{"teoria":1}','tei2.alterna.best':'{"teoria":2}','mt_best':'{"y":1}','dsdo.redes.theory':'{"ip":true}'}})""")
+        despues_d = pg.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('dsdo.')&&!k.startsWith('plat.'))o[k]=localStorage.getItem(k)}return o}")
+        ok(nd == 1 and despues_d == {k: v for k, v in antes_d.items() if not k.startswith(('dsdo.', 'plat.'))}, f'restaurar desde Desarrollo Digital solo escribe sus claves; ninguna de TI I, TI II ni mt_* cambia ({nd} escrita)')
         ok(not errs, f'sin errores de página en la prueba de almacenamiento {errs[:2]}')
         br.close()
     srv.shutdown()
@@ -230,7 +255,7 @@ try:
     # recursos declarados = recursos existentes = recursos incrustados
     CONV = {'lab.json', 'panels.html', 'lab.css', 'consulta.json', 'banco.js', 'figs.js', 'theory.js', 'print.js', 'quiz_bank.js', 'quiz.js', 'help.js'}
     malos, n_labs = [], 0
-    for sid in ('tei1', 'tei2'):
+    for sid in ('tei1', 'tei2', 'dsdo'):
         for item in json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8'))['labs']:
             ldir = os.path.join(D, 'src', sid, item['id'])
             if not os.path.exists(os.path.join(ldir, 'lab.json')): continue

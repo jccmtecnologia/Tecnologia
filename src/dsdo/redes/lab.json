@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "redes",
+ "icon": "🌐",
+ "title": "Laboratorio de Redes y Sistemas Interconectados",
+ "short": "Redes e internet",
+ "block": "B",
+ "card": "Direcciones IP y máscaras, configuración de una red doméstica con DHCP, velocidad y servicios en línea, e internet de las cosas con volumen de datos y monitorización; con teoría, test y retos.",
+ "saberes": "B · Sistemas interconectados (B.01 a B.03): fundamentos de internet y servicios en línea, redes de dispositivos en el ámbito local y doméstico, tipos de conexión y salida a internet, y dispositivos IoT: conexión, almacenamiento y monitorización de datos.",
+ "criterio": "2.1",
+ "docTitle": "Laboratorio de Redes y Sistemas Interconectados · Desarrollo Digital",
+ "description": "Laboratorio interactivo de redes para Desarrollo Digital (1.º Bachillerato): internet y servicios en línea, direcciones IP, máscaras y subredes, configuración de una red doméstica con DHCP, tipos de conexión, velocidad y consumo de datos, e internet de las cosas, con teoría, test y retos.",
+ "h1": "🌐 Laboratorio de Redes y Sistemas Interconectados",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Calcula direcciones y subredes, configura una red de casa para que todo salga a internet, reparte la velocidad entre los servicios en línea y monitoriza los datos de una red de sensores.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Sistemas interconectados<br>Uso educativo. Las tasas de los servicios y las velocidades de cada medio son orientativas.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría B"},
+  {"id": "ip", "label": "Direcciones IP"},
+  {"id": "casa", "label": "Red doméstica"},
+  {"id": "vel", "label": "Servicios y velocidad"},
+  {"id": "iot", "label": "IoT y datos"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Redes, internet e IoT",
+  "p": "Internet y sus capas, servicios en línea, direcciones IP y subredes, redes locales, tipos de conexión, configuración del router, velocidad e internet de las cosas, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["net.js"],
+ "scripts": ["util.js", "net.js", "figs.js", "sims_ip.js", "sims_casa.js", "sims_vel.js", "sims_iot.js", "sims_calculos.js"]
+}

@@ -1,0 +1,112 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Cada vez que ves un vídeo, envías un mensaje o un sensor sube un dato a la nube, la información viaja troceada en paquetes por una cadena de redes interconectadas. Aquí vas a entender cómo se identifica cada dispositivo, cómo se configura una red de casa para que todo salga a internet, cuánta velocidad necesitan los servicios en línea y cuántos datos genera un sistema de internet de las cosas.</p>
+<div class="grid">
+<div class="card"><h3>🔢 Direcciones IP</h3><p>Escribe una dirección y una máscara: verás sus 32 bits, la red a la que pertenece, la difusión y cuántos equipos caben.</p><div class="formula">equipos = 2<sup>32 − prefijo</sup> − 2</div></div>
+<div class="card"><h3>🏠 Red doméstica</h3><p>Configura el router y cuatro dispositivos con IP automática (DHCP) o fija, y descubre cuáles salen a internet y por qué fallan los demás.</p><div class="formula">misma red + puerta de enlace = internet</div></div>
+<div class="card"><h3>📶 Servicios y velocidad</h3><p>Reparte la velocidad contratada entre vídeos, videollamadas y juegos, y calcula cuánto tarda una descarga.</p><div class="formula">t = tamaño · 8 / velocidad</div></div>
+<div class="card"><h3>🌡️ IoT y datos</h3><p>Una red de sensores envía lecturas a la nube: calcula el volumen de datos y vigila las alarmas en un panel de 24 horas.</p><div class="formula">mensajes/día = sensores · 86 400 / intervalo</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Cada dispositivo conectado tiene una <b>dirección IP</b>; la <b>máscara</b> indica qué parte de la dirección es la red y qué parte el equipo. Dos equipos se ven directamente si están en la misma red.</li>
+<li>Para salir a internet, un equipo necesita además una <b>puerta de enlace</b> (el router) y un servidor <b>DNS</b> que traduzca nombres en direcciones. El <b>DHCP</b> del router lo reparte todo automáticamente.</li>
+<li>La velocidad se mide en <b>bits por segundo</b> (Mbit/s) y los archivos en <b>bytes</b> (MB, GB): un byte son 8 bits, así que 100 Mbit/s descargan como mucho 12,5 MB por segundo.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido teórico del bloque de sistemas interconectados, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="ip">
+<h2>Simulación 1 · Direcciones IP y máscaras</h2>
+<p>Una dirección IPv4 son <b>32 bits</b> escritos como cuatro números de 0 a 255. La <b>máscara</b> (o su prefijo, /24, /26…) separa la <b>parte de red</b> de la <b>parte de equipo</b>. Escribe una dirección, mueve el prefijo y compara con un segundo equipo para saber si están en la misma red.</p>
+<div class="lab">
+<div class="card">
+<label for="ipIn">Dirección IP del equipo</label><input id="ipIn" type="text" value="192.168.1.37" inputmode="decimal" class="mono">
+<label for="ipP">Prefijo de la máscara: <b id="ipPV">/24</b> · <span id="ipMV" class="mono">255.255.255.0</span></label><input id="ipP" type="range" min="8" max="30" step="1" value="24">
+<label for="ip2">Dirección de otro equipo</label><input id="ip2" type="text" value="192.168.1.200" inputmode="decimal" class="mono">
+<div class="playbar"><button class="btn" type="button" id="ipRes">↺ Valores del ejemplo</button></div>
+<p id="ipTxt"></p>
+</div>
+<div class="card"><h3>Los 32 bits de la dirección</h3><div class="svgstage" id="ipFig"></div><div id="ipTab"></div></div>
+</div>
+<div class="kgrid" id="ipKp"></div>
+</section>
+
+<section class="panel" id="casa">
+<h2>Simulación 2 · Configura una red doméstica</h2>
+<p>El <b>router</b> une la red de casa con internet y, con su servidor <b>DHCP</b>, presta direcciones a los dispositivos que lo piden. Algunos equipos, como una impresora o una cámara, suelen llevar una <b>IP fija</b>. Configura el router y los cuatro dispositivos y mira cuáles salen a internet.</p>
+<div class="lab">
+<div class="card">
+<h3>Router</h3>
+<div class="vrow"><div><label for="rtIp">IP del router (puerta de enlace)</label><input id="rtIp" type="text" value="192.168.1.1" inputmode="decimal" class="mono"></div>
+<div><label for="rtP">Máscara</label><select id="rtP"><option value="24" selected>/24 · 255.255.255.0</option><option value="25">/25 · 255.255.255.128</option><option value="26">/26 · 255.255.255.192</option><option value="27">/27 · 255.255.255.224</option><option value="28">/28 · 255.255.255.240</option></select></div></div>
+<div class="vrow"><div><label for="rtIni">DHCP desde .<b id="rtIniV">100</b></label><input id="rtIni" type="range" min="2" max="254" step="1" value="100"></div>
+<div><label for="rtFin">hasta .<b id="rtFinV">199</b></label><input id="rtFin" type="range" min="2" max="254" step="1" value="199"></div></div>
+<label for="csEsc">Escenario de partida</label><select id="csEsc"><option value="bien">Todo bien configurado</option><option value="errores">Cuatro errores típicos</option><option value="pequena">Red /28 con pocas direcciones</option></select>
+<div class="playbar"><button class="btn" type="button" id="csCarga">↺ Cargar el escenario</button></div>
+<h3 style="margin-top:12px">Dispositivos</h3>
+<div class="devrow"><b class="devn">Portátil</b><div><label for="dvM0">Modo</label><select id="dvM0"><option value="dhcp">DHCP</option><option value="fija">Fija</option></select></div><div><label for="dvI0">IP fija</label><input id="dvI0" type="text" value="" class="mono"></div><div><label for="dvG0">Puerta de enlace</label><input id="dvG0" type="text" value="" class="mono"></div></div>
+<div class="devrow"><b class="devn">Móvil</b><div><label for="dvM1">Modo</label><select id="dvM1"><option value="dhcp">DHCP</option><option value="fija">Fija</option></select></div><div><label for="dvI1">IP fija</label><input id="dvI1" type="text" value="" class="mono"></div><div><label for="dvG1">Puerta de enlace</label><input id="dvG1" type="text" value="" class="mono"></div></div>
+<div class="devrow"><b class="devn">Impresora</b><div><label for="dvM2">Modo</label><select id="dvM2"><option value="dhcp">DHCP</option><option value="fija" selected>Fija</option></select></div><div><label for="dvI2">IP fija</label><input id="dvI2" type="text" value="192.168.1.20" class="mono"></div><div><label for="dvG2">Puerta de enlace</label><input id="dvG2" type="text" value="192.168.1.1" class="mono"></div></div>
+<div class="devrow"><b class="devn">Cámara IP</b><div><label for="dvM3">Modo</label><select id="dvM3"><option value="dhcp">DHCP</option><option value="fija" selected>Fija</option></select></div><div><label for="dvI3">IP fija</label><input id="dvI3" type="text" value="192.168.1.30" class="mono"></div><div><label for="dvG3">Puerta de enlace</label><input id="dvG3" type="text" value="192.168.1.1" class="mono"></div></div>
+</div>
+<div class="card"><h3>Esquema de la red</h3><div class="svgstage" id="csFig"></div><p id="csTxt"></p></div>
+</div>
+<div class="kgrid" id="csKp"></div>
+<div class="card"><h3>Diagnóstico de cada dispositivo</h3><div id="csTab"></div></div>
+</section>
+
+<section class="panel" id="vel">
+<h2>Simulación 3 · Servicios en línea y velocidad</h2>
+<p>Los servicios en línea comparten la velocidad de bajada contratada. Indica cuántos se usan a la vez y comprueba si la conexión se satura. Después calcula cuánto tarda una descarga con la velocidad que queda libre. Las tasas de cada servicio son <b>orientativas</b>.</p>
+<div class="lab">
+<div class="card">
+<label for="vlB">Velocidad de bajada contratada: <b id="vlBV">100</b> Mbit/s</label><input id="vlB" type="range" min="10" max="1000" step="10" value="100">
+<div class="vrow"><div><label for="vlSd">Vídeos SD: <b id="vlSdV">0</b></label><input id="vlSd" type="range" min="0" max="6" step="1" value="0"></div>
+<div><label for="vlHd">Vídeos HD: <b id="vlHdV">2</b></label><input id="vlHd" type="range" min="0" max="6" step="1" value="2"></div>
+<div><label for="vlUhd">Vídeos 4K: <b id="vlUhdV">1</b></label><input id="vlUhd" type="range" min="0" max="6" step="1" value="1"></div></div>
+<div class="vrow"><div><label for="vlLl">Videollamadas: <b id="vlLlV">2</b></label><input id="vlLl" type="range" min="0" max="6" step="1" value="2"></div>
+<div><label for="vlJu">Juegos en línea: <b id="vlJuV">0</b></label><input id="vlJu" type="range" min="0" max="6" step="1" value="0"></div>
+<div><label for="vlMu">Música: <b id="vlMuV">1</b></label><input id="vlMu" type="range" min="0" max="6" step="1" value="1"></div></div>
+<label for="vlA">Archivo que se descarga a la vez: <b id="vlAV">4</b> GB</label><input id="vlA" type="range" min="0.5" max="50" step="0.5" value="4">
+<div class="playbar"><button class="btn" type="button" id="vlRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Reparto de la conexión</h3><div class="svgstage" id="vlFig"></div><p id="vlTxt"></p></div>
+</div>
+<div class="kgrid" id="vlKp"></div>
+<div class="card"><h3>Tasa y consumo de cada servicio</h3><div id="vlTab"></div></div>
+</section>
+
+<section class="panel" id="iot">
+<h2>Simulación 4 · IoT: datos y monitorización</h2>
+<p>Una red de sensores de temperatura envía una lectura cada cierto tiempo a un servidor en la nube, que guarda los datos y los muestra en un panel. Calcula el volumen de datos que genera el sistema y ajusta el umbral para que avise cuando hace demasiado calor.</p>
+<div class="lab">
+<div class="card">
+<label for="itS">Sensores: <b id="itSV">10</b></label><input id="itS" type="range" min="1" max="50" step="1" value="10">
+<label for="itInt">Intervalo entre lecturas</label><select id="itInt"><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option><option value="900" selected>15 minutos</option><option value="1800">30 minutos</option><option value="3600">1 hora</option></select>
+<label for="itB">Tamaño de cada mensaje: <b id="itBV">100</b> bytes</label><input id="itB" type="range" min="20" max="500" step="10" value="100">
+<div class="vrow"><div><label for="itBase">Temperatura media: <b id="itBaseV">21</b> ºC</label><input id="itBase" type="range" min="15" max="25" step="0.5" value="21"></div>
+<div><label for="itA">Variación diaria: <b id="itAV">4</b> ºC</label><input id="itA" type="range" min="0" max="8" step="0.5" value="4"></div></div>
+<label for="itU">Umbral de alarma: <b id="itUV">24</b> ºC</label><input id="itU" type="range" min="18" max="30" step="0.5" value="24">
+<div class="playbar"><button class="btn" type="button" id="itRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Panel de monitorización · sensor 1 · 24 h</h3><div class="svgstage" id="itFig"></div><p id="itTxt"></p></div>
+</div>
+<div class="kgrid" id="itKp"></div>
+<div class="kgrid" id="itKp2"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: unidades de datos, tiempo de una transferencia, subred de una dirección, máscara para un número de equipos, consumo de vídeo en streaming y volumen de datos de un sistema IoT. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔁 Unidades de datos</h3><div class="vrow"><div><label for="c1v">Valor</label><input id="c1v" type="text" value="1" inputmode="decimal"></div><div><label for="c1de">De</label><select id="c1de"></select></div><div><label for="c1a">A</label><select id="c1a"></select></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⏱️ Tiempo de transferencia</h3><div class="vrow"><div><label for="c2t">Tamaño</label><input id="c2t" type="text" value="700" inputmode="decimal"></div><div><label for="c2u">Unidad</label><select id="c2u"><option>MB</option><option>GB</option><option>MiB</option><option>GiB</option></select></div><div><label for="c2v">Velocidad (Mbit/s)</label><input id="c2v" type="text" value="50" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔢 Subred de una dirección</h3><div class="vrow"><div><label for="c3ip">Dirección IP</label><input id="c3ip" type="text" value="172.16.45.200" inputmode="decimal" class="mono"></div><div><label for="c3p">Prefijo o máscara</label><input id="c3p" type="text" value="20" inputmode="decimal" class="mono"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🧩 Máscara para N equipos</h3><label for="c4n">Equipos que debe admitir la red</label><input id="c4n" type="text" value="50" inputmode="decimal"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🎬 Consumo de streaming</h3><div class="vrow"><div><label for="c5r">Tasa (Mbit/s)</label><input id="c5r" type="text" value="5" inputmode="decimal"></div><div><label for="c5h">Horas al día</label><input id="c5h" type="text" value="2" inputmode="decimal"></div><div><label for="c5d">Días</label><input id="c5d" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🌡️ Datos de un sistema IoT</h3><div class="vrow"><div><label for="c6s">Sensores</label><input id="c6s" type="text" value="20" inputmode="decimal"></div><div><label for="c6i">Intervalo (s)</label><input id="c6i" type="text" value="60" inputmode="decimal"></div><div><label for="c6b">Bytes por mensaje</label><input id="c6b" type="text" value="200" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

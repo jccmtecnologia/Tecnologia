@@ -53,8 +53,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A25": "src/tei1/mecanismos/theory.js",
             "A26": "src/tei1/programacion/theory.js",
             "A27": "src/curriculo/inventario_docencia.json",
+            "A28": "src/dsdo/asignatura.json",
+            "A29": "src/dsdo/redes/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 28)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 30)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -254,6 +256,24 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertNotIn("test_tei1_mec", p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A26")
                 self.assertFalse(p["global_required"])
+
+    def test_dsdo_redes_change_selects_its_own_test_only(self):
+        for path in ("src/dsdo/redes/theory.js", "src/dsdo/redes/net.js", "src/dsdo/redes/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
+                self.assertEqual(set(p["selected_tests"]), {"test_dsdo_redes", "test_aislamiento", "test_build_seguro"})
+                self.assertFalse({"test_tei1_cc", "test_tei1_mec", "test_tei1_prog"} & set(p["selected_tests"]))
+                self.assertEqual(p["path_decisions"][0]["rule"], "A29")
+                self.assertFalse(p["global_required"])
+
+    def test_dsdo_shared_config_and_unknown_paths_are_global(self):
+        p = self.plan(["src/dsdo/asignatura.json"])
+        self.assertTrue(p["global_required"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A28")
+        p = self.plan(["src/dsdo/seguridad/theory.js"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+        self.assertTrue(p["global_required"])
 
     def test_ti1_mecanismos_change_selects_its_own_test_not_the_cc_one(self):
         for path in ("src/tei1/mecanismos/theory.js", "src/tei1/mecanismos/mec.js", "src/tei1/mecanismos/lab.json"):
