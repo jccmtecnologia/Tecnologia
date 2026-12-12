@@ -517,7 +517,28 @@ def datos_motor(subj, sdir, etq):
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
     if not datos['criterios']: sys.exit(f'{etq}: el catálogo {cat_id} no tiene criterios')
     datos['modelo'] = modelo_motor(cat_id, etq)
+    datos['inclusion'] = inclusion_libro(etq)
     return datos
+
+def inclusion_libro(etq):
+    """M6-C2: catálogo orientativo de la hoja Inclusión (src/f2/inclusion.json) con sus fuentes resueltas en el registro común.
+    Valida el esquema y que toda fuente citada exista en src/curriculo/fuentes.json; no contiene datos de alumnado."""
+    inc = json.loads(rd(SRC, 'f2', 'inclusion.json'))
+    if inc.get('esquema') != 'educapp.inclusion.v1': sys.exit(f'{etq}: src/f2/inclusion.json no es educapp.inclusion.v1')
+    reg = {f['id']: f for f in load_registry(ROOT)['fuentes']}
+    def fuentes(ids, donde):
+        faltan = [i for i in ids if i not in reg]
+        if faltan: sys.exit(f'{etq}: src/f2/inclusion.json cita fuentes que no están en el registro ({donde}): {faltan}')
+        return [{'id': i, 'titulo': reg[i]['titulo'], 'url': reg[i].get('urlOficial', '')} for i in ids]
+    areas, vistos = [], set()
+    for a in inc.get('areas', []):
+        campos_ = ('id', 'titulo', 'barreras', 'acceso', 'metodologia', 'evaluacion')
+        if any(not isinstance(a.get(k), str) or not a[k].strip() for k in campos_) or a['id'] in vistos:
+            sys.exit(f'{etq}: src/f2/inclusion.json: área incompleta o repetida ({a.get("id")})')
+        vistos.add(a['id']); areas.append({**{k: a[k] for k in campos_}, 'fuentes': fuentes(a.get('fuentes', []), a['id'])})
+    if not areas: sys.exit(f'{etq}: src/f2/inclusion.json no tiene áreas')
+    cautelas = [{'texto': c['texto'], 'fuentes': fuentes(c.get('fuentes', []), 'cautelas')} for c in inc.get('cautelas', [])]
+    return {'version': inc['version'], 'nota': inc['nota'], 'cautelas': cautelas, 'areas': areas}
 
 NOMBRE_PLANTILLA = '{SID}_plantilla_evaluacion_criterios.xlsx'
 def generar_libro_xlsx(datos):
