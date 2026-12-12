@@ -27,7 +27,7 @@ function toc(){let h='<h3>Índice</h3><ul class="pr-toc" style="padding:0">',g=-
 function build(mode){
  let h=cover(mode);
  if(mode==='ext'){
-  h+=`<div class="pr-toc"><h2>Cómo usar estos apuntes</h2><p>Cada apartado explica las fórmulas generales antes de sus simplificaciones, indica las unidades y marca los errores típicos de la PAU. Los problemas resueltos están desplegados: intenta resolverlos antes de leer la solución.</p>${tip('Método para cualquier problema: <b>esquema → datos con unidades → fórmula → despeje → sustitución → resultado con unidad → comprobación</b>.')}${toc()}</div>`;
+  h+=`<div class="pr-toc"><h2>Cómo usar estos apuntes</h2><p>Cada apartado explica las fórmulas generales antes de sus simplificaciones, indica las unidades y marca los errores típicos${PLAT.cfg.pau?' de la PAU':''}. Los problemas resueltos están desplegados: intenta resolverlos antes de leer la solución.</p>${tip('Método para cualquier problema: <b>esquema → datos con unidades → fórmula → despeje → sustitución → resultado con unidad → comprobación</b>.')}${toc()}</div>`;
   SEC.forEach((s,i)=>{h+=`<section class="pr-sec"><h2>${i?i+'. ':''}${s.t}</h2><div class="pr-badges">${badges(s)}</div>${body(s)}</section>`});
  }else{
   const ini=SEC[0].html().replace('<!--MAPA-->','');

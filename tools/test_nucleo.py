@@ -255,6 +255,23 @@ LMSSetValue(k,v){LOG[k]=v;return 'true'},LMSCommit(){LOG.commits=(LOG.commits||0
             S2.terminate()
         ok(log.get('init') == 1 and log.get('cmi.core.lesson_status') == 'completed', f'SCORM: se inicia en el aula virtual y queda completado {log}')
         ok(raw == '72', f'SCORM: envía la mejor nota (72 de 100) y no la rebaja ({raw})')
+        # ---------- NUC-PAU: los textos de la PAU solo aparecen en las asignaturas con simulacro PAU
+        plat = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
+        sids = [x if isinstance(x, str) else x['id'] for x in plat['subjects']]
+        malos, vistos = [], {True: 0, False: 0}
+        for sid in sids:
+            asig = json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8')); con_pau = bool(asig.get('pau'))
+            for lab in asig['labs']:
+                lid = lab['id']
+                if not os.path.exists(os.path.join(D, 'dist', sid, lid, 'index.html')): continue
+                pg.goto(f'{U}{sid}/{lid}/'); pg.wait_for_timeout(350)
+                r = pg.evaluate("({pau:PLAT.cfg.pau,b:[...document.querySelectorAll('.gotest [data-b]')].map(x=>x.textContent.trim()),pr:window.__printBuild?window.__printBuild('ext'):''})")
+                botones_ok = all(t == ('📋 Problemas tipo PAU →' if con_pau else '📋 Problemas resueltos →') for t in r['b'])
+                intro = re.search(r'Cómo usar estos apuntes</h2><p>(.*?)</p>', r['pr'] or '')
+                intro_ok = intro is None or (('errores típicos de la PAU' in intro.group(1)) == con_pau and 'errores típicos' in intro.group(1))
+                if r['pau'] is not con_pau or not botones_ok or not intro_ok: malos.append((sid, lid, r['pau'], r['b'][:1], intro.group(1)[-60:] if intro else None))
+                if r['b']: vistos[con_pau] += 1
+        ok(not malos and vistos[True] > 0 and vistos[False] > 0, f'NUC-PAU: «Problemas tipo PAU» y los errores típicos «de la PAU» solo en asignaturas con PAU; en las demás, «Problemas resueltos» ({vistos[True]} labs con PAU y {vistos[False]} sin PAU con banco) {malos[:2]}')
         b.close()
 finally:
     S.terminate(); shutil.rmtree(tmp, ignore_errors=True)
