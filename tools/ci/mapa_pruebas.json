@@ -44,6 +44,7 @@
     "test_dsdo_redes",
     "test_dsdo_dispositivos",
     "test_dsdo_programacion",
+    "test_dsdo_seguridad",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -332,6 +333,13 @@
       "id": "test_dsdo_programacion",
       "path": "tools/test_dsdo_programacion.py",
       "scope": "Desarrollo Digital · laboratorio de programación de dispositivos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dsdo_seguridad",
+      "path": "tools/test_dsdo_seguridad.py",
+      "scope": "Desarrollo Digital · laboratorio de seguridad digital",
       "required": true,
       "dependencies": []
     },
@@ -792,6 +800,18 @@
       ]
     },
     {
+      "id": "A32",
+      "description": "Laboratorio de seguridad digital de Desarrollo Digital (rutas desconocidas bajo src/dsdo/ caen en A20)",
+      "patterns": [
+        "src/dsdo/seguridad/"
+      ],
+      "tests": [
+        "test_dsdo_seguridad",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -870,7 +890,8 @@
     "DSDO": [
       "test_dsdo_redes",
       "test_dsdo_dispositivos",
-      "test_dsdo_programacion"
+      "test_dsdo_programacion",
+      "test_dsdo_seguridad"
     ]
   }
 }

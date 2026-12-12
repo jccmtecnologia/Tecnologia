@@ -1,0 +1,113 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La seguridad digital tiene tres frentes: proteger los <b>dispositivos</b> frente al software malicioso, proteger los <b>datos</b> y la identidad en internet, y proteger a las <b>personas</b> de los riesgos para su bienestar. Aquí vas a medir la fuerza de una contraseña, cifrar y resumir mensajes, detectar fraudes, revisar la configuración de un perfil y calcular tu tiempo de pantalla.</p>
+<div class="grid">
+<div class="card"><h3>🔑 Contraseñas</h3><p>Calcula la entropía de una contraseña, cuánto tardaría un ataque de fuerza bruta y qué patrones la debilitan.</p><div class="formula">bits = longitud · log₂ conjunto</div></div>
+<div class="card"><h3>🔒 Cifrado y hash</h3><p>Cifra con César, rómpelo por fuerza bruta y comprueba el efecto avalancha de una función hash real (SHA-256).</p><div class="formula">C = (P + k) mod 27</div></div>
+<div class="card"><h3>🎣 Malware y fraudes</h3><p>Decide qué mensajes son fraudes y analiza enlaces sospechosos señal a señal.</p><div class="formula">urgencia + enlace raro = alerta</div></div>
+<div class="card"><h3>🛡️ Privacidad y bienestar</h3><p>Revisa la configuración de un perfil, mide su riesgo y calcula tu tiempo de pantalla.</p><div class="formula">riesgo = Σ ajustes peligrosos</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La seguridad es una cadena: falla por el eslabón más débil, que muchas veces es una contraseña reutilizada o un clic precipitado.</li>
+<li>Lo que se publica deja <b>huella digital</b>: es difícil de borrar y otras personas pueden copiarlo y difundirlo.</li>
+<li>Si algo en la red te hace daño o te preocupa, <b>pide ayuda</b> a una persona adulta de confianza o al centro educativo. En España, el <b>017</b> es la línea gratuita y confidencial de ayuda en ciberseguridad; ante un peligro inmediato, el <b>112</b>.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada control y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría E</b>: recorrido teórico del bloque de seguridad digital, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul>
+<p class="muted">Nada de lo que escribas aquí sale de tu dispositivo ni se guarda. Aun así, no escribas tus contraseñas reales: prueba con otras parecidas.</p></div>
+</section>
+
+<section class="panel" id="claves">
+<h2>Simulación 1 · Fuerza de una contraseña</h2>
+<p>La <b>entropía</b> mide cuántas contraseñas tendría que probar un atacante por <b>fuerza bruta</b>: depende de la longitud y de los tipos de caracteres. Pero las personas usamos patrones, y los atacantes prueban primero los <b>diccionarios</b> de contraseñas conocidas. Escribe una contraseña inventada y mira cuánto resistiría.</p>
+<div class="lab">
+<div class="card">
+<label for="pwIn">Contraseña de prueba (no uses la tuya)</label><input id="pwIn" type="text" value="Gato2024" autocomplete="off" spellcheck="false" class="mono">
+<label for="pwAt">Tipo de ataque</label><select id="pwAt"></select>
+<label for="pwEj">Ejemplos</label><select id="pwEj"><option value="">— elige un ejemplo —</option><option>123456</option><option>Gato2024</option><option>gatoazul</option><option>G4t0-Azul!</option><option>caballo correcto pila grapa</option><option>Tr3n.Luna.Pino.Salto</option></select>
+<p id="pwTxt"></p>
+</div>
+<div class="card"><h3>Composición</h3><div id="pwTab" class="tblwrap"></div><ul id="pwPat"></ul></div>
+</div>
+<div class="kgrid" id="pwKp"></div>
+</section>
+
+<section class="panel" id="cifrado">
+<h2>Simulación 2 · Cifrado y funciones hash</h2>
+<p>El <b>cifrado</b> transforma un mensaje para que solo lo lea quien tiene la <b>clave</b>. El de César desplaza cada letra k posiciones: con solo 27 claves posibles, se rompe probándolas todas. Una <b>función hash</b> como SHA-256 resume cualquier texto en 256 bits; no se puede invertir y un cambio mínimo cambia la mitad de los bits.</p>
+<h3>A · Cifrado César</h3>
+<div class="lab">
+<div class="card">
+<label for="csTx">Mensaje</label><input id="csTx" type="text" value="NOS VEMOS EN LA BIBLIOTECA" class="mono">
+<label for="csK">Clave (desplazamiento): <b id="csKV">3</b></label><input id="csK" type="range" min="0" max="26" step="1" value="3">
+<p>Cifrado: <b id="csOut" class="mono"></b></p>
+</div>
+<div class="card"><h3>Ataque por fuerza bruta</h3><div id="csBf" class="tblwrap"></div></div>
+</div>
+<h3>B · Resumen SHA-256 y efecto avalancha</h3>
+<div class="lab">
+<div class="card">
+<label for="hsA">Texto A</label><input id="hsA" type="text" value="Pago de 10 euros" class="mono">
+<label for="hsB">Texto B (cámbiale un solo carácter)</label><input id="hsB" type="text" value="Pago de 18 euros" class="mono">
+</div>
+<div class="card"><h3>Resúmenes</h3><p class="mono" style="overflow-wrap:anywhere">A: <span id="hsHA"></span></p><p class="mono" style="overflow-wrap:anywhere">B: <span id="hsHB"></span></p><p id="hsTxt"></p></div>
+</div>
+<div class="kgrid" id="hsKp"></div>
+</section>
+
+<section class="panel" id="fraude">
+<h2>Simulación 3 · Malware, phishing y enlaces</h2>
+<p>El <b>phishing</b> suplanta a una entidad de confianza para robar datos o dinero. Sus señales: <b>urgencia</b>, premios o amenazas, peticiones de datos o pagos y <b>enlaces</b> que no llevan al sitio oficial. Todos los nombres y dominios de esta simulación son <b>inventados</b>.</p>
+<h3>A · ¿Fraude o mensaje legítimo?</h3>
+<div class="lab">
+<div class="card"><div id="phMsg"></div>
+<div class="playbar"><button class="btn" type="button" id="phF">🚩 Es un fraude</button><button class="btn" type="button" id="phL">✅ Es legítimo</button><button class="btn" type="button" id="phN">Siguiente ▶</button></div>
+<p class="muted">Aciertos: <b id="phPts">0 de 0</b></p></div>
+<div class="card"><h3>Explicación</h3><div id="phOut"><p class="muted">Decide y verás las señales.</p></div></div>
+</div>
+<h3>B · Analiza un enlace</h3>
+<div class="lab">
+<div class="card">
+<label for="urIn">Enlace</label><input id="urIn" type="text" value="http://banco-ejemplo.verificar.cuenta.acceso-seguro.example/login" class="mono" spellcheck="false">
+<label for="urEj">Ejemplos</label><select id="urEj"><option value="">— elige un ejemplo —</option><option>https://www.banco-ejemplo.example/clientes</option><option>http://banco-ejemplo.verificar.cuenta.acceso-seguro.example/login</option><option>https://www.banco-ejemplo.example@192.0.2.44/acceso</option><option>https://paqueteria-rap1da.example/pago</option><option>https://xn--bnco-ejemplo-9fb.example/</option><option>http://203.0.113.9/premio/movil-gratis</option></select>
+</div>
+<div class="card"><h3>Señales de alerta</h3><div id="urOut"></div></div>
+</div>
+<div class="kgrid" id="urKp"></div>
+</section>
+
+<section class="panel" id="privacidad">
+<h2>Simulación 4 · Privacidad, huella digital y bienestar</h2>
+<p>Las redes sociales permiten decidir quién ve lo que publicas. Marca la configuración de un perfil y mira su riesgo. Después, calcula el tiempo que pasas ante la pantalla: el descanso, el sueño y la actividad física también forman parte de la seguridad.</p>
+<h3>A · Configuración de un perfil</h3>
+<div class="lab">
+<div class="card" id="pvCfg"></div>
+<div class="card"><h3>Riesgo del perfil</h3><div class="svgstage" id="pvFig"></div><ul id="pvRec"></ul></div>
+</div>
+<div class="kgrid" id="pvKp"></div>
+<h3>B · Tiempo de pantalla</h3>
+<div class="lab">
+<div class="card">
+<label for="btH">Horas de pantalla al día (ocio): <b id="btHV">4</b></label><input id="btH" type="range" min="0" max="12" step="0.5" value="4">
+<label for="btN">Notificaciones al día: <b id="btNV">120</b></label><input id="btN" type="range" min="0" max="400" step="10" value="120">
+<label for="btD">Horas despierto al día: <b id="btDV">16</b></label><input id="btD" type="range" min="12" max="18" step="0.5" value="16">
+</div>
+<div class="card"><h3>Tu semana</h3><p id="btTxt"></p></div>
+</div>
+<div class="kgrid" id="btKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: entropía, tiempo de un ataque de fuerza bruta, combinaciones de un PIN, cifrado César, resumen SHA-256 y probabilidad de acertar un código de un solo uso.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔢 Entropía</h3><div class="vrow"><div><label for="c1l">Longitud</label><input id="c1l" type="text" value="12" inputmode="numeric"></div><div><label for="c1n">Tamaño del conjunto</label><input id="c1n" type="text" value="62" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⏱️ Fuerza bruta</h3><div class="vrow"><div><label for="c2b">Bits de entropía</label><input id="c2b" type="text" value="40" inputmode="decimal"></div><div><label for="c2v">Intentos por segundo</label><input id="c2v" type="text" value="1e10" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔐 Combinaciones de un PIN</h3><div class="vrow"><div><label for="c3n">Cifras</label><input id="c3n" type="text" value="4" inputmode="numeric"></div><div><label for="c3k">Intentos permitidos</label><input id="c3k" type="text" value="3" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔤 Cifrado César</h3><div class="vrow"><div><label for="c4t">Texto</label><input id="c4t" type="text" value="HOLA" class="mono"></div><div><label for="c4k">Clave</label><input id="c4k" type="text" value="5" inputmode="numeric"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>#️⃣ SHA-256</h3><label for="c5t">Texto</label><input id="c5t" type="text" value="abc" class="mono"><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>📲 Código de un solo uso</h3><div class="vrow"><div><label for="c6d">Cifras del código</label><input id="c6d" type="text" value="6" inputmode="numeric"></div><div><label for="c6k">Intentos</label><input id="c6k" type="text" value="5" inputmode="numeric"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

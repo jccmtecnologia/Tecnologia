@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "seguridad",
+ "icon": "🔐",
+ "title": "Laboratorio de Seguridad Digital",
+ "short": "Seguridad digital",
+ "block": "E",
+ "card": "Fuerza de las contraseñas, cifrado César y resúmenes SHA-256, detección de phishing y enlaces sospechosos, privacidad de un perfil y tiempo de pantalla; con teoría, test y retos.",
+ "saberes": "E · Seguridad digital (E.01 a E.03): seguridad en dispositivos frente al software malicioso, privacidad de los datos, identidad y huella digital y configuración de redes sociales, y seguridad de las personas: hiperconexión, reputación y violencia en la red.",
+ "criterio": "5.1",
+ "docTitle": "Laboratorio de Seguridad Digital · Desarrollo Digital",
+ "description": "Laboratorio interactivo de seguridad digital para Desarrollo Digital (1.º Bachillerato): malware y defensa de los dispositivos, contraseñas y verificación en dos pasos, cifrado y funciones hash, phishing, privacidad, huella digital, bienestar y violencia en la red, con teoría, test y retos.",
+ "h1": "🔐 Laboratorio de Seguridad Digital",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Mide la fuerza de una contraseña, cifra y resume mensajes, detecta fraudes, revisa la privacidad de un perfil y calcula tu tiempo de pantalla.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Seguridad digital<br>Uso educativo. Mensajes, marcas y dominios inventados; velocidades de ataque orientativas. Ayuda en ciberseguridad: 017. Emergencias: 112.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría E"},
+  {"id": "claves", "label": "Contraseñas"},
+  {"id": "cifrado", "label": "Cifrado y hash"},
+  {"id": "fraude", "label": "Malware y fraudes"},
+  {"id": "privacidad", "label": "Privacidad y bienestar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Seguridad digital",
+  "p": "Amenazas y malware, defensa de los dispositivos, contraseñas y autenticación, cifrado y funciones hash, fraudes, privacidad, identidad y huella digital, bienestar y violencia en la red, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["sec.js"],
+ "scripts": ["util.js", "sec.js", "figs.js", "sims_claves.js", "sims_cifrado.js", "sims_fraude.js", "sims_privacidad.js", "sims_calculos.js"]
+}
