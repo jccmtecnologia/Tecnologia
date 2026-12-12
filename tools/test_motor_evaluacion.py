@@ -44,7 +44,9 @@ DIST = os.path.join(D, 'dist')
 if os.path.isdir(DIST):
     con = sorted(os.path.relpath(os.path.join(dd, f), D).replace(os.sep, '/') for raiz in (DIST, os.path.join(D, 'out'))
                  for dd, _, fs in os.walk(raiz) for f in fs if f.endswith('.html') and 'G.F2_MOTOR=' in open(os.path.join(dd, f), encoding='utf-8', errors='ignore').read())
-    ok(con == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html'], f'build: el motor solo está en la calculadora y en Mis evaluaciones {con[:4]}')
+    # DSDO-7: cualquier asignatura con src/<asignatura>/f2/correspondencias.json tiene calculadora y Mis evaluaciones
+    ok(con == sorted(f'dist/{sid}/profesorado/{p}/index.html' for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects']
+       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones')), f'build: el motor solo está en la calculadora y en Mis evaluaciones de las asignaturas con F2 {con[:4]}')
 else:
     print('· build: no hay dist/ (se genera con build.py); se omite la comprobación de páginas')
 

@@ -385,6 +385,15 @@ def tema_f2(css_pagina, up):
     scripts = re.findall(r'<script>(.*?)</script>', body, re.S)
     return css, body, widget, ajustes, scripts, sha
 
+def validar_catalogo_f2(cat):
+    """Validador del catálogo de una página F2: el específico de TI II (tools/validar_curriculo.py) para clm-d83-2022.ti, como hasta
+    ahora, y el estructural común (tools/validar_catalogos.py) para el resto de catálogos (DSDO-7). Devuelve (errores, avisos)."""
+    if cat.get('id') == 'clm-d83-2022.ti':
+        from validar_curriculo import validate
+    else:
+        from validar_catalogos import validate
+    return validate(cat)
+
 def build_profesorado(subj, sdir):
     """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
     Embebe sin transformar el catálogo curricular (src/curriculo/<norma>/<materia>.json, deducido del id de los elementos)
@@ -393,7 +402,6 @@ def build_profesorado(subj, sdir):
     plat.style y plat.palette); no carga plat.js ni PLAT.store ni lógica funcional del alumnado. Devuelve el HTML o None."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
-    from validar_curriculo import validate as validar_catalogo
     from validar_correspondencias import validate as validar_corr, load_labs
     from validar_fuentes import load_registry, validate as validar_fuentes, legacy_sources
     corr_b = open(cp, 'rb').read(); corr = json.loads(corr_b)
@@ -404,7 +412,7 @@ def build_profesorado(subj, sdir):
     kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
     cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
     if cat.get('id') != cat_id: sys.exit(f'F2.3: {kp} no es el catálogo {cat_id}')
-    errs, _ = validar_catalogo(cat)
+    errs, _ = validar_catalogo_f2(cat)
     registro = load_registry(ROOT)
     errs += validar_fuentes(registro)
     if errs: sys.exit('F2.3: datos curriculares/fuentes no válidos:\n  ' + '\n  '.join(errs))
@@ -417,6 +425,8 @@ def build_profesorado(subj, sdir):
                               for i in subj['labs'] if i['id'] in labs},
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'correspondenciasRuta': os.path.relpath(cp, ROOT).replace(os.sep, '/'),
                       'huella': hashlib.sha256(cat_b + corr_b).hexdigest()[:12]}}
+    # DSDO-7: en las asignaturas sin PAU, el código del bloque se presenta como «Bloque de saberes» (TI II no cambia: no lleva la marca)
+    if not subj.get('pau'): datos['meta']['sinPAU'] = True
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
     # Fuentes oficiales (PR-B): la misma ventana y el mismo componente común (src/core/css/fuentes.css, ya dentro de CSS_PORTAL, y
     # src/core/js/fuentes.js: solo abre y cierra el <dialog>, sin almacenamiento ni red). Sin «Fuentes de consulta»: esta página no
@@ -501,14 +511,13 @@ def datos_motor(subj, sdir, etq):
     etq: prefijo de los mensajes de error. Devuelve None si la asignatura no tiene src/<asignatura>/f2/."""
     cp = os.path.join(sdir, 'f2', 'correspondencias.json')
     if not os.path.exists(cp): return None
-    from validar_curriculo import validate as validar_catalogo
     ids = {'.'.join(c['elemento'].split('.')[:2]) for c in json.loads(rd(cp))['correspondencias']}
     if len(ids) != 1: sys.exit(f'{etq}: las correspondencias no apuntan a un único catálogo')
     cat_id = ids.pop(); norma, materia = cat_id.split('.')
     kp = os.path.join(SRC, 'curriculo', norma, materia + '.json')
     cat_b = open(kp, 'rb').read(); cat = json.loads(cat_b)
     if cat.get('id') != cat_id: sys.exit(f'{etq}: {kp} no es el catálogo {cat_id}')
-    errs, _ = validar_catalogo(cat)
+    errs, _ = validar_catalogo_f2(cat)
     if errs: sys.exit(f'{etq}: catálogo no válido:\n  ' + '\n  '.join(errs))
     campos = lambda e: {k: e.get(k) for k in ('id', 'codigo', 'padre', 'texto')}
     datos = {'catalogo': {'id': cat['id'], 'version': cat['version'], 'estado': cat['estado']},
