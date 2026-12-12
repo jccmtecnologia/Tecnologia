@@ -18,12 +18,22 @@
    M6-A2 (sobre la plantilla de PR-M3): precisión de presentación configurable, nota parcial sobre lo evaluado y cobertura
    (hojas Grupo y Alumno; misma regla que F2_PESOS.corteParcial), avisos explícitos (suma de pesos 0, valores fuera de escala),
    criterios con peso 0 sombreados, columna de pesos exportados con aviso si los pesos en uso difieren, y grupo con N filas y
-   una fila final marcada: insertando filas por encima de ella se amplían todos los rangos, validaciones y referencias. */
+   una fila final marcada: insertando filas por encima de ella se amplían todos los rangos, validaciones y referencias.
+
+   M6-C1 (docs/F2/M6-C1_EVIDENCIAS.md, §2 bis): hojas Plan (prueba × criterio con su peso común) y Evidencias (una fila por
+   alumno/a, prueba y criterio, con estado realizada / no realizada / anulada, nota y excepción individual como factor sobre el
+   peso común). Los valores de los criterios en Grupo se calculan desde Evidencias: nota = Σ(nota × peso efectivo) / Σ(peso
+   efectivo) de las realizadas válidas, y solo cuentan como fijados cuando no queda ninguna evidencia «no realizada» ni filas con
+   errores; antes, Alumno muestra la nota provisional y la cobertura. Opciones: plan [{prueba, criterio (id), peso}],
+   evidencias [{alumno, prueba, criterio (id), estado, nota, fecha 'AAAA-MM-DD', excepcion, factor, justificacion}], filasPlan
+   (1 a 500; 40), filasEvidencias (1 a 20000; por defecto 1000 o lo necesario más un 20 %) y pruebaInicial (nombre de la
+   prueba con la que se cargan los valores de «grupo»: cada valor es una evidencia realizada con peso común 1). */
 (function(G){
 'use strict';
 const FILAS_GRUPO=60, FILAS_MAX=500, MODOS=['redondeo','exacto','truncamiento','intervalo'], PRECISIONES=[0.01,0.1,0.5,1];
+const FILAS_PLAN=40, FILAS_EVIDENCIAS=1000, FILAS_EV_MAX=20000, ESTADOS=['realizada','no realizada','anulada'], FACTOR_MIN=0.1, FACTOR_MAX=10;
 const NOMBRE='{SID}_plantilla_evaluacion_criterios.xlsx';
-const NORMAL=0, TITULO=1, CABECERA=2, ENTRADA=3, NUM2=4, PCT=5, TEXTO=6, AVISO=7, RESULTADO=8;
+const NORMAL=0, TITULO=1, CABECERA=2, ENTRADA=3, NUM2=4, PCT=5, TEXTO=6, AVISO=7, RESULTADO=8, FECHA=9;
 
 /* 1 → A, 27 → AA */
 function col(n){let s='';while(n){const r=(n-1)%26;n=Math.floor((n-1)/26);s=String.fromCharCode(65+r)+s;}return s;}
@@ -71,8 +81,8 @@ class Hoja{
     }
     out.push('</sheetData>');
     if(this.unir.length)out.push(`<mergeCells count="${this.unir.length}">`+this.unir.map(u=>`<mergeCell ref="${u}"/>`).join('')+'</mergeCells>');
-    for(const [sqref,formula] of this.condicionales)
-      out.push(`<conditionalFormatting sqref="${sqref}"><cfRule type="expression" dxfId="0" priority="1"><formula>${x(formula)}</formula></cfRule></conditionalFormatting>`);
+    for(const [sqref,formula,dxf] of this.condicionales)
+      out.push(`<conditionalFormatting sqref="${sqref}"><cfRule type="expression" dxfId="${dxf||0}" priority="1"><formula>${x(formula)}</formula></cfRule></conditionalFormatting>`);
     if(this.validaciones.length)out.push(`<dataValidations count="${this.validaciones.length}">`+this.validaciones.join('')+'</dataValidations>');
     out.push('<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>');
     if(this.horizontal)out.push('<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>');
@@ -108,7 +118,7 @@ const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
   '<borders count="2"><border/><border><left style="thin"><color rgb="FFB4B4B4"/></left><right style="thin"><color rgb="FFB4B4B4"/></right>'+
   '<top style="thin"><color rgb="FFB4B4B4"/></top><bottom style="thin"><color rgb="FFB4B4B4"/></bottom></border></borders>'+
   '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
-  '<cellXfs count="9">'+
+  '<cellXfs count="10">'+
   '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
   '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
   '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
@@ -118,11 +128,24 @@ const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
   '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
   '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
   '<xf numFmtId="2" fontId="2" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+  '<xf numFmtId="14" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyProtection="1"><protection locked="0"/></xf>'+
   '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'+
-  '<dxfs count="1"><dxf><font><color rgb="FF7F7F7F"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD9D9D9"/></patternFill></fill></dxf></dxfs>'+
+  '<dxfs count="2"><dxf><font><color rgb="FF7F7F7F"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFD9D9D9"/></patternFill></fill></dxf>'+
+  '<dxf><font><color rgb="FF9C0006"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf></dxfs>'+
   '</styleSheet>';
 
 const tieneProp=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+/* 'AAAA-MM-DD' → número de serie de fecha de la hoja de cálculo (días desde 30-12-1899), sin usar el reloj ni Date. */
+function serieFecha(f){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(f));
+  const a=m?+m[1]:0, me=m?+m[2]:0, d=m?+m[3]:0, bis=(a%4===0&&a%100!==0)||a%400===0;
+  const dias=[31,bis?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(!m||a<1900||me<1||me>12||d<1||d>dias[me-1])throw new Error('fecha no válida (AAAA-MM-DD): '+f);
+  // días desde el 1-3-0000 (algoritmo civil de Howard Hinnant) menos los del 30-12-1899
+  const civil=(y,mm,dd)=>{y-=mm<=2?1:0;const era=Math.floor(y/400),yoe=y-era*400,doy=Math.floor((153*(mm+(mm>2?-3:9))+2)/5)+dd-1;
+    return era*146097+yoe*365+Math.floor(yoe/4)-Math.floor(yoe/100)+doy;};
+  return civil(a,me,d)-civil(1899,12,30);
+}
 
 function partes(datos,opciones){
   const p=opciones||{};
@@ -134,7 +157,29 @@ function partes(datos,opciones){
   const precision=tieneProp(p,'precision')?p.precision:0.01;
   if(!PRECISIONES.includes(precision))throw new Error('precisión no válida (0.01, 0.1, 0.5 o 1)');
   const exportado=typeof p.origen==='string'&&p.origen.length>0;
+  const porId=new Map(crit.map(c=>[c.id,c]));
+  const codigo=id=>{if(!porId.has(id))throw new Error('criterio desconocido: '+id);return porId.get(id).codigo;};
+  // M6-C1: los valores de «grupo» se cargan como evidencias realizadas de una prueba inicial con peso común 1
+  const pruebaInicial=typeof p.pruebaInicial==='string'&&p.pruebaInicial?p.pruebaInicial:'Valores iniciales';
+  const plan=[], evid=[];
+  if(p.grupo){
+    const usados=new Set();
+    for(const [etiqueta,vals] of p.grupo)for(const c of crit)if(tieneProp(vals,c.id)){
+      usados.add(c.id); evid.push({alumno:etiqueta,prueba:pruebaInicial,criterio:c.id,estado:'realizada',nota:vals[c.id]});
+    }
+    for(const c of crit)if(usados.has(c.id))plan.push({prueba:pruebaInicial,criterio:c.id,peso:1});
+  }
+  for(const e of p.plan||[])plan.push(e);
+  for(const e of p.evidencias||[])evid.push(e);
+  const filasPlan=tieneProp(p,'filasPlan')?p.filasPlan:Math.max(FILAS_PLAN,plan.length);
+  const filasEv=tieneProp(p,'filasEvidencias')?p.filasEvidencias:Math.min(FILAS_EV_MAX,Math.max(FILAS_EVIDENCIAS,Math.ceil(evid.length*1.2)));
+  if(!Number.isInteger(filasPlan)||filasPlan<1||filasPlan>FILAS_MAX)throw new Error(`número de filas del plan no válido (1 a ${FILAS_MAX})`);
+  if(!Number.isInteger(filasEv)||filasEv<1||filasEv>FILAS_EV_MAX)throw new Error(`número de filas de evidencias no válido (1 a ${FILAS_EV_MAX})`);
+  if(plan.length>filasPlan)throw new Error('el plan tiene más pruebas que filas');
+  if(evid.length>filasEv)throw new Error('hay más evidencias que filas');
   const C1=10, CN=10+n-1, G0=4, GN=G0+filas-1, GS=GN+1, A1=20, AN=A1+n-1;   // GS: fila final marcada del grupo
+  const P0=5, PS=P0+filasPlan, E0=5, ES=E0+filasEv;                          // PS, ES: filas finales marcadas de Plan y Evidencias
+  const EV=c=>`Evidencias!$${c}$${E0}:$${c}$${ES}`, PL=c=>`Plan!$${c}$${P0}:$${c}$${PS}`, CODIGOS=`'Configuración'!$B$${C1}:$B$${CN}`;
   const vc=i=>col(2+i), VA=vc(0), VZ=vc(n-1);
   const RES=['Pendientes','Nota (si están todos)','Nota parcial (sobre lo evaluado)','Cobertura (peso evaluado)',
              'Nota mínima alcanzable','Nota máxima alcanzable','Avisos'];
@@ -157,13 +202,28 @@ function partes(datos,opciones){
                 'y un aviso indicará que ya no coinciden. '
                :'1. Configuración: ajusta los pesos a los criterios de calificación de tu programación didáctica (empiezan iguales). ')+
      'Elige cómo interpretar la nota objetivo y la precisión con la que se muestran las horquillas.',TEXTO],
-    ['2. Grupo: escribe una etiqueta por fila y los valores de los criterios (de 0 a 10). Para ampliar el grupo, inserta filas encima de la '+
-     'fila final marcada y copia en ellas la fila anterior: las fórmulas, validaciones y referencias se amplían solas.',TEXTO],
-    ['3. Alumno: elige una etiqueta del grupo (o escribe valores manuales) y la nota objetivo. Verás el estado, la horquilla de cada '+
-     'criterio pendiente y una propuesta común.',TEXTO],
+    ['2. Grupo: escribe una etiqueta por fila (sin datos identificativos innecesarios). Los valores de los criterios no se escriben aquí: '+
+     'se calculan desde la hoja Evidencias. Si cambias una etiqueta, cámbiala también en Evidencias.',TEXTO],
+    ['3. Plan: una fila por prueba y criterio que evalúa, con su peso común dentro de ese criterio (la misma prueba puede evaluar varios '+
+     'criterios con pesos distintos). Cambiar un peso común recalcula a todo el grupo.',TEXTO],
+    ['4. Evidencias: una fila por alumno/a, prueba y criterio, elegidos en las listas. Estado: «realizada» (con nota), «no realizada» '+
+     '(planificada y aún pendiente) o «anulada». La columna Validación indica si la fila es correcta.',TEXTO],
+    ['5. Excepción individual: con «Aplicar excepción» = Sí, el factor (de 0,1 a 10) multiplica el peso común de esa evidencia solo para '+
+     'ese alumno/a, y la justificación es obligatoria. Nunca cambia la nota ni el peso del criterio. Sin justificación, la fila no es válida.',TEXTO],
+    ['6. Alumno: elige una etiqueta del grupo y la nota objetivo. Verás el estado, la horquilla de cada criterio pendiente, una propuesta '+
+     'común y, por criterio, la nota provisional, la cobertura y el estado de sus evidencias. «Valor manual» es una simulación: no '+
+     'cambia Evidencias ni Grupo.',TEXTO],
+    ['Para ampliar Grupo, Plan o Evidencias, inserta filas encima de su fila final marcada y copia en ellas la fila anterior: las fórmulas, '+
+     'validaciones y referencias se amplían solas.',TEXTO],
     ['Vacío, cero y peso cero',CABECERA],
     ['Una celda vacía es un criterio pendiente: nunca cuenta como 0. Un 0 escrito es una calificación válida. Un criterio con peso 0 no '+
-     'interviene en ninguna nota ni horquilla (su columna aparece sombreada en Grupo).',TEXTO],
+     'interviene en ninguna nota ni horquilla (su columna aparece sombreada en Grupo). Una evidencia «no realizada» o «anulada» no cuenta '+
+     'como 0 ni entra en la media.',TEXTO],
+    ['Cómo se consolidan las evidencias',CABECERA],
+    ['La nota de un criterio es la media de las notas de sus evidencias realizadas ponderada por el peso efectivo (el común o, con '+
+     'excepción, el común por el factor). Mientras quede alguna evidencia «no realizada», es una nota provisional: se ve en Alumno, pero '+
+     'el criterio sigue pendiente en Grupo y en el cálculo. Cuando no queda ninguna, el criterio cuenta como evaluado. Una fila con '+
+     'errores bloquea el criterio de ese alumno/a hasta corregirla.',TEXTO],
     ['Cómo se calcula',CABECERA],
     ['La nota es la media de los valores ponderada por los pesos, y solo aparece cuando no queda ningún criterio pendiente. Mientras haya '+
      'pendientes, la nota parcial es la media ponderada de los criterios ya evaluados, con su cobertura (la parte del peso total que ya '+
@@ -226,7 +286,7 @@ function partes(datos,opciones){
   for(let i=0;i<n;i++)gr.anchos[2+i]=9;
   RES.forEach((_,k)=>{gr.anchos[2+n+k]=k===RES.length-1?24:13;});
   gr.fijar=[1,3]; gr.horizontal=true;
-  gr.v('A1','Grupo · valores de los criterios (vacío = pendiente; 0 es una calificación)',TITULO);
+  gr.v('A1','Grupo · valores de los criterios calculados desde Evidencias (vacío = pendiente; 0 es una calificación)',TITULO);
   gr.v('A2','Peso',CABECERA); gr.v('A3','Alumno/a (etiqueta)',CABECERA);
   crit.forEach((c,i)=>{gr.f(`${vc(i)}2`,`${CFG}!D${C1+i}`,NUM2); gr.v(`${vc(i)}3`,c.codigo,CABECERA);});
   RES.forEach((h,k)=>gr.v(`${ccol[k]}3`,h,CABECERA));
@@ -235,29 +295,36 @@ function partes(datos,opciones){
     const r=G0+j;
     const [etiqueta,vals]=(grupo&&j<grupo.length)?grupo[j]:[`Alumno/a ${j+1}`,{}];
     gr.v(`A${r}`,etiqueta,ENTRADA);
-    crit.forEach((c,i)=>{if(tieneProp(vals,c.id))gr.v(`${vc(i)}${r}`,vals[c.id],ENTRADA); else gr.vacia(`${vc(i)}${r}`,ENTRADA);});
-    const V=`${VA}${r}:${VZ}${r}`, vacio=`COUNTA(${V})=0`, W=`SUM(${PES})`;
+    crit.forEach((c,i)=>{
+      const al_=`$A${r}`, cr=`${vc(i)}$3`, w=`SUMIFS(${EV('N')},${EV('A')},${al_},${EV('D')},${cr})`;
+      const inv=`COUNTIFS(${EV('A')},${al_},${EV('D')},${cr},${EV('L')},"<>OK")`;
+      const pend=`COUNTIFS(${EV('A')},${al_},${EV('D')},${cr},${EV('E')},"no realizada")`;
+      gr.f(`${vc(i)}${r}`,`IF(OR(${al_}="",${inv}>0,${pend}>0,${w}<=0),"",SUMIFS(${EV('M')},${EV('A')},${al_},${EV('D')},${cr})/${w})`,NUM2);
+    });
+    const V=`${VA}${r}:${VZ}${r}`, vacio=`SUMPRODUCT(--(${V}<>""))=0`, W=`SUM(${PES})`;
+    const errEv=`COUNTIFS(${EV('A')},$A${r},${EV('L')},"<>OK")`;
     const wp=`SUMPRODUCT(${PES},--(${V}=""))`, we=`SUMPRODUCT(${PES},--(${V}<>""))`, sp=`SUMPRODUCT(${PES},${V})`;
-    const fuera=`COUNTIF(${V},"<"&${EMIN})+COUNTIF(${V},">"&${EMAX})`, base=`OR(${vacio},${W}<=0,${fuera}>0)`;
+    const fuera=`COUNTIF(${V},"<"&${EMIN})+COUNTIF(${V},">"&${EMAX})`, base=`OR(${vacio},${W}<=0,${fuera}>0,${errEv}>0)`;
     gr.f(`${ccol[0]}${r}`,`IF(${vacio},"",SUMPRODUCT(--(${V}=""),--(${PES}>0)))`,NORMAL);
     gr.f(`${ccol[1]}${r}`,`IF(${base},"",IF(${wp}=0,${sp}/${W},""))`,RESULTADO);
     gr.f(`${ccol[2]}${r}`,`IF(OR(${base},${wp}=0,${we}=0),"",${sp}/${we})`);
     gr.f(`${ccol[3]}${r}`,`IF(${base},"",${we}/${W})`,PCT);
     gr.f(`${ccol[4]}${r}`,`IF(${base},"",(${sp}+${EMIN}*${wp})/${W})`);
     gr.f(`${ccol[5]}${r}`,`IF(${base},"",(${sp}+${EMAX}*${wp})/${W})`);
-    gr.f(`${ccol[6]}${r}`,`IF(${vacio},"",IF(${W}<=0,"Suma de pesos 0",IF(${fuera}>0,"Valor fuera de la escala","")))`,NORMAL);
+    gr.f(`${ccol[6]}${r}`,`IF(${errEv}>0,"Revisa Evidencias: hay filas con errores",IF(${vacio},"",IF(${W}<=0,"Suma de pesos 0",IF(${fuera}>0,"Valor fuera de la escala",""))))`,NORMAL);
   }
   // fila final marcada: dentro de todos los rangos, de modo que insertar filas encima los amplía
   gr.vacia(`A${GS}`,CABECERA);
   gr.v(`${VA}${GS}`,'▲ Fin del grupo: inserta filas encima de esta para ampliarlo y copia en ellas la fila anterior',AVISO);
   gr.unir.push(`${VA}${GS}:${ccol[ccol.length-1]}${GS}`);
-  gr.validaciones.push(decimal(`${VA}${G0}:${VZ}${GS}`,EMIN,EMAX,'Valor','El valor debe estar dentro de la escala (Configuración).'));
   gr.condicionales.push([`${VA}${G0}:${VZ}${GS}`,`${VA}$2=0`]);
 
   // ---------------------------------------------------------------- Alumno
-  // A código · B peso · C valor del grupo · D valor manual · E valor usado · F situación · G-H horquilla · I texto del criterio
+  // A código · B peso · C valor del grupo · D valor manual (simulación) · E valor usado · F situación · G-H horquilla ·
+  // I nota provisional · J cobertura del criterio · K evidencias · L estado de las evidencias · M texto del criterio.
+  // N-R quedan para el detalle pedagógico (M6-C2); el cálculo intermedio va en T:U para que ninguna columna lo pise.
   const al=new Hoja('Alumno'); al.horizontal=true;
-  al.anchos={1:34,2:9,3:12,4:12,5:12,6:24,7:12,8:12,9:70,10:3,11:30,12:14};
+  al.anchos={1:34,2:9,3:12,4:12,5:12,6:24,7:12,8:12,9:12,10:12,11:12,12:22,13:70,19:3,20:30,21:14};
   al.v('A1','Alumno · nota objetivo y horquillas por criterio',TITULO);
   al.f('A2',`"Propuestas para el docente, no calificaciones oficiales. Horquillas orientativas (no simultáneas en sus extremos); precisión: "&SUBSTITUTE(${PREC}&"",".",",")&"."`,AVISO);
   al.unir.push('A2:I2');
@@ -288,15 +355,15 @@ function partes(datos,opciones){
     ['RLO','Resto necesario: mínimo',null],['RHI','Resto necesario: máximo',null],
     ['COMPAT','Compatible',null],['UMIN','Propuesta: mínimo',null],['UMAX','Propuesta: máximo',null],['U','Propuesta: valor',null],
     ['DEC','Decimales sin redondear',`IF(${PREC}>=1,2,IF(${PREC}>=0.1,3,4))`]];
-  const K={}; calc.forEach(([clave],k)=>{K[clave]=`$L$${9+k}`;});
+  const K={}; calc.forEach(([clave],k)=>{K[clave]=`$U$${9+k}`;});
   const formulas={RLO:`MAX(${K.GMIN}*${K.W}-${K.SF},${EMIN}*${K.WP})`,
     RHI:`MIN(${K.GMAX}*${K.W}-${K.SF},${EMAX}*${K.WP})`,
     COMPAT:`AND(${K.W}>0,${K.FUERA}=0,${K.HAY},${K.RLO}<=${K.RHI}+0.000000001*MAX(1,${K.W}))`,
     UMIN:`IF(${K.WP}>0,MIN(${K.RLO},${K.RHI})/${K.WP},"")`,
     UMAX:`IF(${K.WP}>0,MAX(${K.RLO},${K.RHI})/${K.WP},"")`,
     U:`IF(${K.WP}>0,MIN(${K.UMAX},MAX(${K.UMIN},(${K.GNOM}*${K.W}-${K.SF})/${K.WP})),"")`};
-  al.v('K8','Cálculo intermedio',CABECERA); al.v('L8','Valor',CABECERA);
-  calc.forEach(([clave,t,fml],k)=>{al.v(`K${9+k}`,t,TEXTO); al.f(`L${9+k}`,fml||formulas[clave],NUM2);});
+  al.v('T8','Cálculo intermedio',CABECERA); al.v('U8','Valor',CABECERA);
+  calc.forEach(([clave,t,fml],k)=>{al.v(`T${9+k}`,t,TEXTO); al.f(`U${9+k}`,fml||formulas[clave],NUM2);});
   al.f('B9',`IF(${K.W}<=0,"Revisa los pesos: la suma es 0",IF(${K.FUERA}>0,"Revisa los valores: hay alguno fuera de la escala",`+
             `IF(NOT(${K.HAY}),"Sin nota objetivo: cálculo directo",IF(${K.COMPAT},"Objetivo compatible","Objetivo incompatible"))))`,RESULTADO);
   al.f('B10',`IF(${K.HAY},IF(${K.GMIN}=${K.GMAX},ROUND(${K.GMIN},4)&"",ROUND(${K.GMIN},4)&" – "&ROUND(${K.GMAX},4)`+
@@ -309,7 +376,8 @@ function partes(datos,opciones){
   al.f('F14',`IF(AND(${K.COMPAT},${K.WP}>0),IF(${pmMin}>${pmMax}+0.000000001,"aproximada",""),"")`,NORMAL);
   al.f('B15',`IF(AND(${K.W}>0,${K.FUERA}=0,${K.WP}>0,${K.W}-${K.WP}>0),${K.SF}/(${K.W}-${K.WP}),"")`,RESULTADO);
   al.f('B16',`IF(AND(${K.W}>0,${K.FUERA}=0),(${K.W}-${K.WP})/${K.W},"")`,PCT);
-  ['Criterio','Peso','Valor del grupo','Valor manual','Valor usado','Situación','Horquilla: mínimo','Horquilla: máximo','Texto del criterio']
+  ['Criterio','Peso','Valor del grupo','Valor manual (simulación)','Valor usado','Situación','Horquilla: mínimo','Horquilla: máximo',
+   'Nota provisional (evidencias)','Cobertura del criterio','Evidencias (realizadas / planificadas)','Estado de las evidencias','Texto del criterio']
     .forEach((h,j)=>al.v(`${col(j+1)}${A1-1}`,h,CABECERA));
   const manual=p.manual||{};
   crit.forEach((c,i)=>{
@@ -327,12 +395,95 @@ function partes(datos,opciones){
     const rmn=techo(mn,PREC), rmx=suelo(`MAX(${mn},${mx})`,PREC);
     al.f(`G${r}`,`IF(${pend},IF(${rmn}>${rmx}+0.000000001,ROUND(${mn},${K.DEC}),${rmn}),"")`,RESULTADO);
     al.f(`H${r}`,`IF(${pend},IF(${rmn}>${rmx}+0.000000001,ROUND(MAX(${mn},${mx}),${K.DEC}),${rmx}),"")`,RESULTADO);
-    al.v(`I${r}`,c.texto||'(texto pendiente de cotejo)',TEXTO);
+    // evidencias del alumno/a seleccionado en este criterio (M6-C1)
+    const k=`$B$3,${EV('D')},$A${r}`, w=`SUMIFS(${EV('N')},${EV('A')},${k})`, wp=`SUMIFS(${EV('O')},${EV('A')},${k})`;
+    const inv=`COUNTIFS(${EV('A')},${k},${EV('L')},"<>OK")`, tot=`COUNTIFS(${EV('A')},${k})`;
+    const pendE=`COUNTIFS(${EV('A')},${k},${EV('E')},"no realizada",${EV('L')},"OK")`;
+    al.f(`I${r}`,`IF(OR($B$3="",${inv}>0,${w}<=0),"",SUMIFS(${EV('M')},${EV('A')},${k})/${w})`,NUM2);
+    al.f(`J${r}`,`IF(OR($B$3="",${inv}>0,${wp}<=0),"",${w}/${wp})`,PCT);
+    al.f(`K${r}`,`IF($B$3="","",COUNTIFS(${EV('A')},${k},${EV('E')},"realizada",${EV('L')},"OK")&" / "&COUNTIFS(${EV('A')},${k},${EV('E')},"<>anulada",${EV('L')},"OK"))`,NORMAL);
+    al.f(`L${r}`,`IF($B$3="","",IF(${inv}>0,"Revisa Evidencias",IF(${tot}=0,"Sin evidencias",IF(${pendE}>0,"Provisional",`+
+                 `IF(${w}<=0,"No calculable (pesos 0)","Completa")))))`,NORMAL);
+    al.v(`M${r}`,c.texto||'(texto pendiente de cotejo)',TEXTO);
   });
   al.validaciones.push(decimal(MAN_,EMIN,EMAX,'Valor manual','El valor debe estar dentro de la escala (Configuración).'));
-  al.condicionales.push([`A${A1}:I${AN}`,`$B${A1}=0`]);
+  al.condicionales.push([`A${A1}:M${AN}`,`$B${A1}=0`]);
 
-  const hojas=[ins,cfg,gr,al];
+  // ---------------------------------------------------------------- Plan (M6-C1)
+  const pl=new Hoja('Plan'); pl.anchos={1:30,2:10,3:12,4:60,5:34}; pl.fijar=[0,4];
+  pl.v('A1','Plan · pruebas y evidencias previstas, con su peso común en cada criterio',TITULO);
+  pl.v('A2','El peso común se aplica a todo el grupo; las excepciones individuales se registran en Evidencias.',AVISO);
+  ['Prueba / evidencia','Criterio','Peso común','Texto del criterio','Validación'].forEach((h,j)=>pl.v(`${col(j+1)}4`,h,CABECERA));
+  for(let j=0;j<filasPlan;j++){
+    const r=P0+j, e=plan[j];
+    if(e){pl.v(`A${r}`,String(e.prueba),ENTRADA); pl.v(`B${r}`,codigo(e.criterio),ENTRADA); pl.v(`C${r}`,e.peso,ENTRADA);}
+    else for(const c of 'ABC')pl.vacia(`${c}${r}`,ENTRADA);
+    pl.f(`D${r}`,`IF(B${r}="","",IFERROR(INDEX('Configuración'!$C$${C1}:$C$${CN},MATCH(B${r},${CODIGOS},0)),""))`,TEXTO);
+    pl.f(`E${r}`,`IF(AND(A${r}="",B${r}="",C${r}=""),"",IF(A${r}="","Falta la prueba",IF(COUNTIF(${CODIGOS},B${r})=0,"Criterio desconocido",`+
+                 `IF(COUNTIFS(${PL('A')},A${r},${PL('B')},B${r})>1,"Prueba y criterio repetidos",IF(OR(NOT(ISNUMBER(C${r})),C${r}<0),"Peso común no válido","OK")))))`,NORMAL);
+  }
+  pl.vacia(`A${PS}`,CABECERA);
+  pl.v(`B${PS}`,'▲ Fin del plan: inserta filas encima de esta para ampliarlo y copia en ellas la fila anterior',AVISO);
+  pl.unir.push(`B${PS}:E${PS}`);
+  pl.validaciones.push(listaRango(`B${P0}:B${PS}`,CODIGOS,'Criterio','Elige un criterio de la lista.'),
+                       mayorIgual(`C${P0}:C${PS}`,'0','Peso común','El peso común debe ser un número mayor o igual que 0.'));
+  pl.condicionales.push([`A${P0}:E${PS-1}`,`AND($E${P0}<>"",$E${P0}<>"OK")`,1]);
+
+  // ---------------------------------------------------------------- Evidencias (M6-C1)
+  // A alumno/a · B prueba · C fecha · D criterio · E estado · F nota · G peso común · H aplicar excepción · I factor ·
+  // J justificación · K peso efectivo · L validación · M nota × peso · N peso realizado · O peso planificado (M-O, auxiliares)
+  const ev=new Hoja('Evidencias'); ev.fijar=[0,4];
+  ev.anchos={1:22,2:26,3:12,4:10,5:14,6:9,7:11,8:11,9:10,10:40,11:11,12:38,13:12,14:12,15:12};
+  ev.v('A1','Evidencias · una fila por alumno/a, prueba y criterio',TITULO);
+  ev.v('A2','«No realizada» = planificada y pendiente: no cuenta como 0. La excepción multiplica el peso común de esa evidencia '+
+            '(factor de 0,1 a 10) y exige justificación; nunca cambia la nota ni el peso del criterio.',AVISO);
+  ['Alumno/a','Prueba / evidencia','Fecha','Criterio','Estado','Nota','Peso común','Aplicar excepción','Factor individual',
+   'Justificación de la excepción','Peso efectivo','Validación','Nota × peso','Peso realizado','Peso planificado']
+    .forEach((h,j)=>ev.v(`${col(j+1)}4`,h,CABECERA));
+  for(let j=0;j<filasEv;j++){
+    const r=E0+j, e=evid[j];
+    if(e){
+      ev.v(`A${r}`,String(e.alumno),ENTRADA); ev.v(`B${r}`,String(e.prueba),ENTRADA);
+      if(e.fecha)ev.v(`C${r}`,serieFecha(e.fecha),FECHA); else ev.vacia(`C${r}`,FECHA);
+      ev.v(`D${r}`,codigo(e.criterio),ENTRADA); ev.v(`E${r}`,String(e.estado),ENTRADA);
+      if(e.nota!==undefined&&e.nota!==null&&e.nota!=='')ev.v(`F${r}`,e.nota,ENTRADA); else ev.vacia(`F${r}`,ENTRADA);
+      ev.v(`H${r}`,e.excepcion?'Sí':'No',ENTRADA);
+      if(e.factor!==undefined&&e.factor!==null&&e.factor!=='')ev.v(`I${r}`,e.factor,ENTRADA); else ev.vacia(`I${r}`,ENTRADA);
+      if(e.justificacion)ev.v(`J${r}`,String(e.justificacion),ENTRADA); else ev.vacia(`J${r}`,ENTRADA);
+    } else {
+      for(const c of 'ABDEFHIJ')ev.vacia(`${c}${r}`,ENTRADA); ev.vacia(`C${r}`,FECHA);
+    }
+    ev.f(`G${r}`,`IF(COUNTIFS(${PL('A')},B${r},${PL('B')},D${r},${PL('E')},"OK")=1,SUMIFS(${PL('C')},${PL('A')},B${r},${PL('B')},D${r},${PL('E')},"OK"),"")`,NUM2);
+    ev.f(`K${r}`,`IF(L${r}="OK",G${r}*IF(H${r}="Sí",I${r},1),"")`,NUM2);
+    ev.f(`L${r}`,`IF(AND(A${r}="",B${r}="",D${r}="",E${r}="",F${r}=""),"",`+
+      `IF(A${r}="","Falta el alumno/a",IF(COUNTIF(Grupo!$A$${G0}:$A$${GS},A${r})=0,"Alumno/a no está en Grupo",`+
+      `IF(COUNTIF(${CODIGOS},D${r})=0,"Criterio desconocido",IF(B${r}="","Falta la prueba",`+
+      `IF(COUNTIFS(${PL('A')},B${r},${PL('B')},D${r},${PL('E')},"OK")<>1,"Prueba y criterio no están en Plan (o su fila no es válida)",`+
+      `IF(COUNTIFS(${EV('A')},A${r},${EV('B')},B${r},${EV('D')},D${r})>1,"Evidencia duplicada",`+
+      `IF(AND(E${r}<>"realizada",E${r}<>"no realizada",E${r}<>"anulada"),"Estado no válido",`+
+      `IF(AND(E${r}="realizada",OR(NOT(ISNUMBER(F${r})),F${r}<${EMIN},F${r}>${EMAX})),"Nota no válida",`+
+      `IF(AND(E${r}<>"realizada",F${r}<>""),"Nota en una evidencia no realizada o anulada",`+
+      `IF(AND(H${r}<>"",H${r}<>"Sí",H${r}<>"No"),"Aplicar excepción: Sí o No",`+
+      `IF(AND(H${r}="Sí",OR(NOT(ISNUMBER(I${r})),I${r}<${FACTOR_MIN},I${r}>${FACTOR_MAX})),"Factor no válido (0,1 a 10)",`+
+      `IF(AND(H${r}="Sí",J${r}=""),"Falta la justificación de la excepción","OK")))))))))))))`,NORMAL);
+    ev.f(`M${r}`,`IF(AND(L${r}="OK",E${r}="realizada"),F${r}*K${r},"")`,NUM2);
+    ev.f(`N${r}`,`IF(AND(L${r}="OK",E${r}="realizada"),K${r},"")`,NUM2);
+    ev.f(`O${r}`,`IF(AND(L${r}="OK",E${r}<>"anulada"),K${r},"")`,NUM2);
+  }
+  ev.vacia(`A${ES}`,CABECERA);
+  ev.v(`B${ES}`,'▲ Fin de las evidencias: inserta filas encima de esta para ampliarlas y copia en ellas la fila anterior',AVISO);
+  ev.unir.push(`B${ES}:L${ES}`);
+  ev.validaciones.push(
+    listaRango(`A${E0}:A${ES}`,`Grupo!$A$${G0}:$A$${GS}`,'Alumno/a','Elige una etiqueta de la hoja Grupo.'),
+    listaRango(`B${E0}:B${ES}`,`Plan!$A$${P0}:$A$${PS}`,'Prueba','Elige una prueba de la hoja Plan.'),
+    listaRango(`D${E0}:D${ES}`,CODIGOS,'Criterio','Elige un criterio de la lista.'),
+    lista(`E${E0}:E${ES}`,ESTADOS,'Estado','Elige realizada, no realizada o anulada.'),
+    decimal(`F${E0}:F${ES}`,EMIN,EMAX,'Nota','La nota debe estar dentro de la escala (Configuración).'),
+    lista(`H${E0}:H${ES}`,['Sí','No'],'Aplicar excepción','Elige Sí o No.'),
+    decimal(`I${E0}:I${ES}`,String(FACTOR_MIN),String(FACTOR_MAX),'Factor','El factor debe estar entre 0,1 y 10.'));
+  ev.condicionales.push([`A${E0}:L${ES-1}`,`AND($L${E0}<>"",$L${E0}<>"OK")`,1]);
+
+  const hojas=[ins,cfg,gr,al,pl,ev];
   // ---------------------------------------------------------------- paquete
   const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
     '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
@@ -388,5 +539,5 @@ function generar(datos,opciones){
   return zip(partes(datos,o),typeof o.comprimir==='function'?o.comprimir:null);
 }
 
-G.F2_LIBRO=Object.freeze({VERSION:'2.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,crc32});
+G.F2_LIBRO=Object.freeze({VERSION:'3.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,FILAS_PLAN,FILAS_EVIDENCIAS,FILAS_EV_MAX,ESTADOS:Object.freeze(ESTADOS.slice()),FACTOR_MIN,FACTOR_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,crc32});
 })(typeof globalThis!=='undefined'?globalThis:this);
