@@ -7,7 +7,7 @@
  "block": "A",
  "card": "Arquitectura de Von Neumann y rendimiento, binario y almacenamiento, montaje de un ordenador y diagnóstico de averías, dispositivos móviles e IoT, y sistemas operativos: requisitos, sistemas de archivos y permisos; con teoría, test y retos.",
  "saberes": "A · Dispositivos digitales y sistemas operativos (A.01 a A.03): arquitectura de ordenadores (elementos, montaje y resolución de problemas), dispositivos móviles y conectados (IoT) y sistemas operativos: tipos, instalación y configuración.",
- "criterio": "1.1",
+ "criterio": "1.1 y 1.3",
  "docTitle": "Laboratorio de Dispositivos y Sistemas Operativos · Desarrollo Digital",
  "description": "Laboratorio interactivo de dispositivos digitales para Desarrollo Digital (1.º Bachillerato): arquitectura de Von Neumann y rendimiento, representación de la información y almacenamiento, montaje y averías, dispositivos móviles e IoT, y sistemas operativos (requisitos, particiones, sistemas de archivos y permisos), con teoría, test y retos.",
  "h1": "🖥️ Laboratorio de Dispositivos y Sistemas Operativos",

@@ -2,7 +2,7 @@
 
 **Estado:** Desarrollo Digital (`src/dsdo/`), materia optativa de 1.º de Bachillerato (Decreto 83/2022), es la tercera asignatura de la plataforma.
 
-- **Disponibles:** Redes y sistemas interconectados (bloque B, criterio 2.1; también 1.2), Dispositivos y sistemas operativos (bloque A, criterio 1.1; también 1.3), Programación de dispositivos (bloque D, criterio 4.2; también 4.1), Seguridad digital (bloque E, criterio 5.1), Producción digital de contenidos (bloque C, criterio 3.2; también 3.1 y 3.3) y Ciudadanía digital (bloque F, criterio 6.1; también 6.2 y 6.3).
+- **Disponibles:** Redes y sistemas interconectados (bloque B, criterios 1.2 y 2.1), Dispositivos y sistemas operativos (bloque A, criterios 1.1 y 1.3), Programación de dispositivos (bloque D, criterios 4.1 y 4.2), Seguridad digital (bloque E, criterios 5.1, 5.2 y 5.3), Producción digital de contenidos (bloque C, criterios 3.1, 3.2 y 3.3) y Ciudadanía digital (bloque F, criterios 6.1, 6.2 y 6.3). El campo `criterio` de cada `lab.json` los declara todos: entre los seis laboratorios cubren los 15 criterios de la materia.
 - Los seis laboratorios, uno por bloque, están disponibles; quedan el catálogo curricular y las funcionalidades F2 de la asignatura.
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de Desarrollo Digital.
