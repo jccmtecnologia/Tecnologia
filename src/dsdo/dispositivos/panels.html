@@ -1,0 +1,134 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un ordenador, un móvil o un sensor conectado tienen la misma estructura: un procesador que ejecuta instrucciones, una memoria que guarda datos y programas, y unos dispositivos de entrada, salida y almacenamiento. Por encima, el sistema operativo reparte esos recursos entre las aplicaciones. Aquí vas a medir el rendimiento de un equipo, calcular cuánto ocupan los datos, montar un ordenador sin errores, diagnosticar averías y comprobar si un equipo cumple los requisitos de un sistema operativo.</p>
+<div class="grid">
+<div class="card"><h3>🧠 Arquitectura y rendimiento</h3><p>Sigue el ciclo de instrucción en la máquina de Von Neumann y calcula el rendimiento teórico del procesador y de la memoria.</p><div class="formula">GIPS = GHz · núcleos · IPC</div></div>
+<div class="card"><h3>💾 Datos y almacenamiento</h3><p>Pasa números a binario y hexadecimal, calcula cuánto ocupa una foto y cuánto tarda una copia según la interfaz.</p><div class="formula">bytes = ancho · alto · bits/píxel / 8</div></div>
+<div class="card"><h3>🔧 Montaje y averías</h3><p>Elige procesador, placa, memoria, gráfica y fuente, y comprueba la compatibilidad. Después, diagnostica averías típicas.</p><div class="formula">fuente ≥ consumo · 1,3</div></div>
+<div class="card"><h3>🐧 Sistemas operativos</h3><p>Comprueba los requisitos de Windows, Ubuntu y ChromeOS Flex, elige el sistema de archivos de un pendrive y calcula permisos de Linux.</p><div class="formula">rwx r-x r-- = 754</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>El <b>hardware</b> es la parte física (procesador, memoria, discos, periféricos) y el <b>software</b>, los programas. El <b>sistema operativo</b> es el software que gestiona el hardware y hace de intermediario con las aplicaciones.</li>
+<li>Todo se guarda en <b>binario</b>: un bit vale 0 o 1, y 8 bits forman un byte. Con n bits se representan 2<sup>n</sup> valores distintos.</li>
+<li>La <b>RAM</b> es rápida pero se borra al apagar; el <b>almacenamiento</b> (SSD, disco duro, memoria de un móvil) es más lento pero conserva los datos.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido teórico del bloque de dispositivos digitales y sistemas operativos, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="arq">
+<h2>Simulación 1 · Arquitectura y rendimiento</h2>
+<p>En la <b>arquitectura de Von Neumann</b> el procesador (unidad de control, ALU y registros) lee de la memoria las instrucciones y los datos a través de los <b>buses</b>. Avanza el ciclo de instrucción paso a paso y calcula el rendimiento teórico del procesador y de la memoria RAM.</p>
+<div class="lab">
+<div class="card"><h3>Ciclo de instrucción</h3><div class="svgstage" id="arFig"></div>
+<div class="playbar"><button class="btn" type="button" id="arPaso">▶ Paso siguiente</button><button class="btn" type="button" id="arIni">↺ Reiniciar</button></div><p id="arFase"></p></div>
+<div class="card">
+<label for="arGhz">Frecuencia del procesador: <b id="arGhzV">3,5</b> GHz</label><input id="arGhz" type="range" min="1" max="5.5" step="0.1" value="3.5">
+<label for="arN">Núcleos: <b id="arNV">8</b></label><input id="arN" type="range" min="1" max="16" step="1" value="8">
+<label for="arIpc">Instrucciones por ciclo (IPC): <b id="arIpcV">4</b></label><input id="arIpc" type="range" min="1" max="8" step="1" value="4">
+<div class="vrow"><div><label for="arMts">Memoria RAM</label><select id="arMts"><option value="2400">DDR4-2400</option><option value="3200">DDR4-3200</option><option value="4800">DDR5-4800</option><option value="5600" selected>DDR5-5600</option><option value="6400">DDR5-6400</option></select></div>
+<div><label for="arCan">Canales</label><select id="arCan"><option value="1">1 (un módulo)</option><option value="2" selected>2 (dos módulos)</option></select></div></div>
+<div class="playbar"><button class="btn" type="button" id="arRes">↺ Valores del ejemplo</button></div>
+<p id="arTxt"></p>
+</div>
+</div>
+<div class="kgrid" id="arKp"></div>
+</section>
+
+<section class="panel" id="datos">
+<h2>Simulación 2 · Datos y almacenamiento</h2>
+<p>Los datos se guardan en binario. Convierte un número, calcula cuánto ocupa una foto sin comprimir, cuántas caben en una memoria y cuánto se tarda en copiarlas según la <b>interfaz</b>. Las velocidades reales son <b>orientativas</b>.</p>
+<div class="lab">
+<div class="card">
+<label for="daN">Número decimal (0 a 65 535)</label><input id="daN" type="text" value="200" inputmode="numeric" class="mono">
+<div id="daTab"></div>
+<div class="vrow"><div><label for="daRes">Resolución de la foto</label><select id="daRes"><option value="1280x720">1280 × 720 (HD)</option><option value="1920x1080">1920 × 1080 (Full HD)</option><option value="3840x2160">3840 × 2160 (4K)</option><option value="4000x3000" selected>4000 × 3000 (12 Mpx)</option><option value="8000x6000">8000 × 6000 (48 Mpx)</option></select></div>
+<div><label for="daBpp">Profundidad de color</label><select id="daBpp"><option value="8">8 bits (256 colores)</option><option value="16">16 bits</option><option value="24" selected>24 bits (color real)</option><option value="32">32 bits (con transparencia)</option></select></div></div>
+<div class="vrow"><div><label for="daCap">Capacidad de la memoria</label><select id="daCap"><option>32</option><option selected>64</option><option>128</option><option>256</option><option>512</option><option>1000</option></select></div>
+<div><label for="daRsv">Reservado por el sistema: <b id="daRsvV">8</b> GB</label><input id="daRsv" type="range" min="0" max="30" step="1" value="8"></div></div>
+<div class="vrow"><div><label for="daIf">Interfaz de la copia</label><select id="daIf"></select></div>
+<div><label for="daGb">Datos que se copian: <b id="daGbV">10</b> GB</label><input id="daGb" type="range" min="1" max="200" step="1" value="10"></div></div>
+<div class="playbar"><button class="btn" type="button" id="daReset">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>El número en bits</h3><div class="svgstage" id="daFig"></div><p id="daTxt"></p></div>
+</div>
+<div class="kgrid" id="daKp"></div>
+</section>
+
+<section class="panel" id="montaje">
+<h2>Simulación 3 · Montaje y averías</h2>
+<p>Al montar un ordenador hay que comprobar que el procesador encaja en el <b>zócalo</b> de la placa, que la placa admite el tipo de <b>memoria</b> y que la <b>fuente</b> da potencia de sobra. Elige los componentes y revisa el informe. Después, diagnostica averías típicas.</p>
+<h3>A · Compatibilidad de componentes</h3>
+<div class="lab">
+<div class="card">
+<label for="mtCpu">Procesador</label><select id="mtCpu"></select>
+<label for="mtPlaca">Placa base</label><select id="mtPlaca"></select>
+<div class="vrow"><div><label for="mtRam">Memoria RAM</label><select id="mtRam"><option value="ddr4">DDR4</option><option value="ddr5" selected>DDR5</option></select></div>
+<div><label for="mtFuente">Fuente de alimentación</label><select id="mtFuente"></select></div></div>
+<label for="mtGpu">Tarjeta gráfica</label><select id="mtGpu"></select>
+<div class="playbar"><button class="btn" type="button" id="mtRes">↺ Montaje del ejemplo</button></div>
+</div>
+<div class="card"><h3>Informe del montaje</h3><div class="svgstage" id="mtFig"></div><ul id="mtLista"></ul></div>
+</div>
+<div class="kgrid" id="mtKp"></div>
+<h3>B · Diagnóstico de averías</h3>
+<div class="lab">
+<div class="card">
+<label for="avSint">Síntoma</label><select id="avSint"></select>
+<label for="avCausa">¿Cuál es la causa más probable?</label><select id="avCausa"></select>
+<div class="playbar"><button class="btn" type="button" id="avChk">✔ Comprobar</button><button class="btn" type="button" id="avNew">🎲 Otro síntoma</button></div>
+<p class="muted">Aciertos: <b id="avPts">0 de 0</b></p>
+</div>
+<div class="card"><h3>Resultado</h3><div id="avOut"><p class="muted">Elige la causa y pulsa «Comprobar».</p></div></div>
+</div>
+</section>
+
+<section class="panel" id="so">
+<h2>Simulación 4 · Sistemas operativos</h2>
+<p>Antes de instalar un sistema operativo se comprueban sus <b>requisitos</b>. Después se eligen el <b>sistema de archivos</b> de cada unidad y los <b>permisos</b> de los archivos. Los requisitos son los oficiales mínimos (consultados en diciembre de 2026) y pueden cambiar.</p>
+<h3>A · Requisitos de instalación</h3>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="soGhz">Procesador: <b id="soGhzV">1,8</b> GHz</label><input id="soGhz" type="range" min="0.8" max="4" step="0.1" value="1.8"></div>
+<div><label for="soN">Núcleos: <b id="soNV">2</b></label><input id="soN" type="range" min="1" max="8" step="1" value="2"></div></div>
+<div class="vrow"><div><label for="soRam">RAM</label><select id="soRam"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>16</option></select></div>
+<div><label for="soDisco">Disco libre: <b id="soDiscoV">128</b> GB</label><input id="soDisco" type="range" min="8" max="512" step="8" value="128"></div></div>
+<div class="vrow"><div><label for="soTpm">TPM 2.0 <input id="soTpm" type="checkbox"></label></div><div><label for="soUefi">UEFI con arranque seguro <input id="soUefi" type="checkbox" checked></label></div></div>
+<div class="playbar"><button class="btn" type="button" id="soRes">↺ Equipo del ejemplo</button></div>
+</div>
+<div class="card"><h3>¿Se puede instalar?</h3><div id="soTab"></div><p id="soTxt"></p></div>
+</div>
+<h3>B · Sistema de archivos de un pendrive</h3>
+<div class="lab">
+<div class="card">
+<label for="fsTam">Archivo más grande que se guardará: <b id="fsTamV">6</b> GB</label><input id="fsTam" type="range" min="0.5" max="64" step="0.5" value="6">
+<p class="muted" style="margin-bottom:0">Debe leerse y escribirse en:</p>
+<div class="vrow"><div><label for="fsWin">Windows <input id="fsWin" type="checkbox" checked></label></div><div><label for="fsMac">macOS <input id="fsMac" type="checkbox" checked></label></div><div><label for="fsLin">Linux <input id="fsLin" type="checkbox" checked></label></div></div>
+</div>
+<div class="card"><h3>Sistemas de archivos válidos</h3><div id="fsTab"></div><p id="fsTxt"></p></div>
+</div>
+<h3>C · Permisos de un archivo en Linux</h3>
+<div class="lab">
+<div class="card"><div id="pmGrid" class="tblwrap"><table><thead><tr><th>Quién</th><th>Leer (r)</th><th>Escribir (w)</th><th>Ejecutar (x)</th></tr></thead><tbody>
+<tr><td>Propietario (u)</td><td><input type="checkbox" id="pmUr" checked aria-label="Propietario: leer"></td><td><input type="checkbox" id="pmUw" checked aria-label="Propietario: escribir"></td><td><input type="checkbox" id="pmUx" checked aria-label="Propietario: ejecutar"></td></tr>
+<tr><td>Grupo (g)</td><td><input type="checkbox" id="pmGr" checked aria-label="Grupo: leer"></td><td><input type="checkbox" id="pmGw" aria-label="Grupo: escribir"></td><td><input type="checkbox" id="pmGx" checked aria-label="Grupo: ejecutar"></td></tr>
+<tr><td>Otros (o)</td><td><input type="checkbox" id="pmOr" checked aria-label="Otros: leer"></td><td><input type="checkbox" id="pmOw" aria-label="Otros: escribir"></td><td><input type="checkbox" id="pmOx" aria-label="Otros: ejecutar"></td></tr></tbody></table></div></div>
+<div class="card"><h3>Resultado</h3><p id="pmTxt"></p></div>
+</div>
+<div class="kgrid" id="pmKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: cambio de base, tamaño de una imagen, ancho de banda de la memoria, autonomía de una batería, fuente de alimentación y permisos de Linux. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔢 Cambio de base</h3><label for="c1n">Número decimal</label><input id="c1n" type="text" value="2026" inputmode="numeric"><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🖼️ Tamaño de una imagen</h3><div class="vrow"><div><label for="c2w">Ancho (px)</label><input id="c2w" type="text" value="1920" inputmode="numeric"></div><div><label for="c2h">Alto (px)</label><input id="c2h" type="text" value="1080" inputmode="numeric"></div><div><label for="c2b">Bits por píxel</label><input id="c2b" type="text" value="24" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⚡ Ancho de banda de la RAM</h3><div class="vrow"><div><label for="c3m">Velocidad (MT/s)</label><input id="c3m" type="text" value="3200" inputmode="numeric"></div><div><label for="c3c">Canales</label><input id="c3c" type="text" value="2" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔋 Autonomía de una batería</h3><div class="vrow"><div><label for="c4m">Capacidad (mAh)</label><input id="c4m" type="text" value="5000" inputmode="numeric"></div><div><label for="c4v">Tensión (V)</label><input id="c4v" type="text" value="3,85" inputmode="decimal"></div><div><label for="c4w">Consumo medio (W)</label><input id="c4w" type="text" value="1,5" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🔌 Fuente de alimentación</h3><div class="vrow"><div><label for="c5c">Procesador (W)</label><input id="c5c" type="text" value="105" inputmode="numeric"></div><div><label for="c5g">Gráfica (W)</label><input id="c5g" type="text" value="220" inputmode="numeric"></div><div><label for="c5o2">Resto (W)</label><input id="c5o2" type="text" value="60" inputmode="numeric"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🐧 Permisos de Linux</h3><label for="c6p">Permisos en octal o simbólicos (754 o rwxr-xr--)</label><input id="c6p" type="text" value="644" class="mono"><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

@@ -42,6 +42,7 @@
     "test_tei1_mec",
     "test_tei1_prog",
     "test_dsdo_redes",
+    "test_dsdo_dispositivos",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -316,6 +317,13 @@
       "id": "test_dsdo_redes",
       "path": "tools/test_dsdo_redes.py",
       "scope": "Desarrollo Digital · laboratorio de redes y sistemas interconectados",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dsdo_dispositivos",
+      "path": "tools/test_dsdo_dispositivos.py",
+      "scope": "Desarrollo Digital · laboratorio de dispositivos y sistemas operativos",
       "required": true,
       "dependencies": []
     },
@@ -752,6 +760,18 @@
       ]
     },
     {
+      "id": "A30",
+      "description": "Laboratorio de dispositivos y sistemas operativos de Desarrollo Digital (rutas desconocidas bajo src/dsdo/ caen en A20)",
+      "patterns": [
+        "src/dsdo/dispositivos/"
+      ],
+      "tests": [
+        "test_dsdo_dispositivos",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -828,7 +848,8 @@
       "test_build_seguro"
     ],
     "DSDO": [
-      "test_dsdo_redes"
+      "test_dsdo_redes",
+      "test_dsdo_dispositivos"
     ]
   }
 }
