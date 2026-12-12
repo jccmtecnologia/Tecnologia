@@ -27,11 +27,17 @@
    errores; antes, Alumno muestra la nota provisional y la cobertura. Opciones: plan [{prueba, criterio (id), peso}],
    evidencias [{alumno, prueba, criterio (id), estado, nota, fecha 'AAAA-MM-DD', excepcion, factor, justificacion}], filasPlan
    (1 a 500; 40), filasEvidencias (1 a 20000; por defecto 1000 o lo necesario más un 20 %) y pruebaInicial (nombre de la
-   prueba con la que se cargan los valores de «grupo»: cada valor es una evidencia realizada con peso común 1). */
+   prueba con la que se cargan los valores de «grupo»: cada valor es una evidencia realizada con peso común 1).
+
+   M6-C2 (docs/F2/M6-C2_INCLUSION.md, §2 bis): hoja Inclusión, catálogo global de consulta sin datos de alumnado (datos.inclusion,
+   generado en el build desde src/f2/inclusion.json con sus fuentes del registro común), y hoja Medidas, registro pedagógico por
+   alumno/a y criterio (situación o barrera, medida, factor orientativo, medida adoptada, justificación, fuente) que la tabla de
+   Alumno muestra para el alumno/a elegido (columnas N-R). Nada de esto interviene en ningún cálculo. Opciones: medidas
+   [{alumno, criterio (id), situacion, medida, factor, adoptada, justificacion, fuente}] y filasMedidas (1 a 2000; 200). */
 (function(G){
 'use strict';
 const FILAS_GRUPO=60, FILAS_MAX=500, MODOS=['redondeo','exacto','truncamiento','intervalo'], PRECISIONES=[0.01,0.1,0.5,1];
-const FILAS_PLAN=40, FILAS_EVIDENCIAS=1000, FILAS_EV_MAX=20000, ESTADOS=['realizada','no realizada','anulada'], FACTOR_MIN=0.1, FACTOR_MAX=10;
+const FILAS_MEDIDAS=200, FILAS_MED_MAX=2000, FILAS_PLAN=40, FILAS_EVIDENCIAS=1000, FILAS_EV_MAX=20000, ESTADOS=['realizada','no realizada','anulada'], FACTOR_MIN=0.1, FACTOR_MAX=10;
 const NOMBRE='{SID}_plantilla_evaluacion_criterios.xlsx';
 const NORMAL=0, TITULO=1, CABECERA=2, ENTRADA=3, NUM2=4, PCT=5, TEXTO=6, AVISO=7, RESULTADO=8, FECHA=9;
 
@@ -96,6 +102,9 @@ function numero(v){if(!Number.isFinite(v))throw new Error('número no finito en 
 const lista=(rango,opciones,titulo,mensaje)=>
   `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="${x(titulo)}" error="${x(mensaje)}" sqref="${rango}">`+
   `<formula1>"${x(opciones.join(','))}"</formula1></dataValidation>`;
+/* Lista de sugerencias que admite también texto libre (sin mensaje de error). */
+const listaAbierta=(rango,origen)=>
+  `<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="${rango}"><formula1>${x(origen)}</formula1></dataValidation>`;
 const listaRango=(rango,origen,titulo,mensaje)=>
   `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="${x(titulo)}" error="${x(mensaje)}" sqref="${rango}">`+
   `<formula1>${x(origen)}</formula1></dataValidation>`;
@@ -177,8 +186,15 @@ function partes(datos,opciones){
   if(!Number.isInteger(filasEv)||filasEv<1||filasEv>FILAS_EV_MAX)throw new Error(`número de filas de evidencias no válido (1 a ${FILAS_EV_MAX})`);
   if(plan.length>filasPlan)throw new Error('el plan tiene más pruebas que filas');
   if(evid.length>filasEv)throw new Error('hay más evidencias que filas');
+  const medidas=p.medidas||[];
+  const filasMed=tieneProp(p,'filasMedidas')?p.filasMedidas:Math.max(FILAS_MEDIDAS,medidas.length);
+  if(!Number.isInteger(filasMed)||filasMed<1||filasMed>FILAS_MED_MAX)throw new Error(`número de filas de medidas no válido (1 a ${FILAS_MED_MAX})`);
+  if(medidas.length>filasMed)throw new Error('hay más medidas que filas');
+  const inc=datos.inclusion||{version:'',nota:'',cautelas:[],areas:[]};
   const C1=10, CN=10+n-1, G0=4, GN=G0+filas-1, GS=GN+1, A1=20, AN=A1+n-1;   // GS: fila final marcada del grupo
   const P0=5, PS=P0+filasPlan, E0=5, ES=E0+filasEv;                          // PS, ES: filas finales marcadas de Plan y Evidencias
+  const M0=5, MS=M0+filasMed, I0=6, IN=I0+inc.areas.length-1;                // MS: fila final marcada de Medidas
+  const MD=c=>`Medidas!$${c}$${M0}:$${c}$${MS}`;
   const EV=c=>`Evidencias!$${c}$${E0}:$${c}$${ES}`, PL=c=>`Plan!$${c}$${P0}:$${c}$${PS}`, CODIGOS=`'Configuración'!$B$${C1}:$B$${CN}`;
   const vc=i=>col(2+i), VA=vc(0), VZ=vc(n-1);
   const RES=['Pendientes','Nota (si están todos)','Nota parcial (sobre lo evaluado)','Cobertura (peso evaluado)',
@@ -215,6 +231,12 @@ function partes(datos,opciones){
      'cambia Evidencias ni Grupo.',TEXTO],
     ['Para ampliar Grupo, Plan o Evidencias, inserta filas encima de su fila final marcada y copia en ellas la fila anterior: las fórmulas, '+
      'validaciones y referencias se amplían solas.',TEXTO],
+    ['7. Inclusión y Medidas: Inclusión es un catálogo global de consulta (sin datos de alumnado). En Medidas se registra, por alumno/a y '+
+     'criterio, la situación o barrera observada, la medida o sugerencia, un factor orientativo, si la medida se ha adoptado y su '+
+     'justificación; Alumno lo muestra para el alumno/a elegido. Nada de esto cambia notas, pesos, horquillas ni el estado de los '+
+     'criterios: el factor orientativo no se aplica; para aplicar un factor, registra una excepción en Evidencias con su justificación.',TEXTO],
+    ['Describe barreras observadas y apoyos, no etiquetes a la persona; no infieras necesidades por nacionalidad, procedencia o lengua '+
+     'familiar ni escribas diagnósticos clínicos: el libro es una copia de trabajo local.',AVISO],
     ['Vacío, cero y peso cero',CABECERA],
     ['Una celda vacía es un criterio pendiente: nunca cuenta como 0. Un 0 escrito es una calificación válida. Un criterio con peso 0 no '+
      'interviene en ninguna nota ni horquilla (su columna aparece sombreada en Grupo). Una evidencia «no realizada» o «anulada» no cuenta '+
@@ -324,7 +346,7 @@ function partes(datos,opciones){
   // I nota provisional · J cobertura del criterio · K evidencias · L estado de las evidencias · M texto del criterio.
   // N-R quedan para el detalle pedagógico (M6-C2); el cálculo intermedio va en T:U para que ninguna columna lo pise.
   const al=new Hoja('Alumno'); al.horizontal=true;
-  al.anchos={1:34,2:9,3:12,4:12,5:12,6:24,7:12,8:12,9:12,10:12,11:12,12:22,13:70,19:3,20:30,21:14};
+  al.anchos={1:34,2:9,3:12,4:12,5:12,6:24,7:12,8:12,9:12,10:12,11:12,12:22,13:70,14:26,15:34,16:12,17:11,18:34,19:3,20:30,21:14};
   al.v('A1','Alumno · nota objetivo y horquillas por criterio',TITULO);
   al.f('A2',`"Propuestas para el docente, no calificaciones oficiales. Horquillas orientativas (no simultáneas en sus extremos); precisión: "&SUBSTITUTE(${PREC}&"",".",",")&"."`,AVISO);
   al.unir.push('A2:I2');
@@ -377,7 +399,8 @@ function partes(datos,opciones){
   al.f('B15',`IF(AND(${K.W}>0,${K.FUERA}=0,${K.WP}>0,${K.W}-${K.WP}>0),${K.SF}/(${K.W}-${K.WP}),"")`,RESULTADO);
   al.f('B16',`IF(AND(${K.W}>0,${K.FUERA}=0),(${K.W}-${K.WP})/${K.W},"")`,PCT);
   ['Criterio','Peso','Valor del grupo','Valor manual (simulación)','Valor usado','Situación','Horquilla: mínimo','Horquilla: máximo',
-   'Nota provisional (evidencias)','Cobertura del criterio','Evidencias (realizadas / planificadas)','Estado de las evidencias','Texto del criterio']
+   'Nota provisional (evidencias)','Cobertura del criterio','Evidencias (realizadas / planificadas)','Estado de las evidencias','Texto del criterio',
+   'Situación o barrera (Medidas)','Medida o sugerencia','Factor orientativo (no se aplica)','Medida adoptada','Justificación / seguimiento']
     .forEach((h,j)=>al.v(`${col(j+1)}${A1-1}`,h,CABECERA));
   const manual=p.manual||{};
   crit.forEach((c,i)=>{
@@ -405,6 +428,12 @@ function partes(datos,opciones){
     al.f(`L${r}`,`IF($B$3="","",IF(${inv}>0,"Revisa Evidencias",IF(${tot}=0,"Sin evidencias",IF(${pendE}>0,"Provisional",`+
                  `IF(${w}<=0,"No calculable (pesos 0)","Completa")))))`,NORMAL);
     al.v(`M${r}`,c.texto||'(texto pendiente de cotejo)',TEXTO);
+    // M6-C2: registro de Medidas del alumno/a elegido en este criterio (solo lectura; no interviene en ningún cálculo)
+    const pos=`MATCH($B$3&"|"&$A${r},${MD('J')},0)`;
+    [['N','C',TEXTO],['O','D',TEXTO],['P','E',NUM2],['Q','F',NORMAL],['R','G',TEXTO]].forEach(([dst,src,est])=>{
+      const v=`INDEX(${MD(src)},${pos})`;
+      al.f(`${dst}${r}`,`IF($B$3="","",IFERROR(IF(${v}="","",${v}),""))`,est);
+    });
   });
   al.validaciones.push(decimal(MAN_,EMIN,EMAX,'Valor manual','El valor debe estar dentro de la escala (Configuración).'));
   al.condicionales.push([`A${A1}:M${AN}`,`$B${A1}=0`]);
@@ -483,7 +512,66 @@ function partes(datos,opciones){
     decimal(`I${E0}:I${ES}`,String(FACTOR_MIN),String(FACTOR_MAX),'Factor','El factor debe estar entre 0,1 y 10.'));
   ev.condicionales.push([`A${E0}:L${ES-1}`,`AND($L${E0}<>"",$L${E0}<>"OK")`,1]);
 
-  const hojas=[ins,cfg,gr,al,pl,ev];
+  // ---------------------------------------------------------------- Medidas (M6-C2)
+  // A alumno/a · B criterio · C situación o barrera · D medida · E factor orientativo · F adoptada · G justificación · H fuente ·
+  // I validación · J clave alumno|criterio (auxiliar, para la vista de Alumno)
+  const md=new Hoja('Medidas'); md.fijar=[0,4];
+  md.anchos={1:22,2:10,3:30,4:40,5:12,6:11,7:40,8:30,9:36,10:18};
+  md.v('A1','Medidas · registro pedagógico por alumno/a y criterio',TITULO);
+  md.v('A2','Orientativo: no cambia notas, pesos, horquillas ni el estado de los criterios. El factor orientativo no se aplica; '+
+            'para aplicar un factor, registra una excepción en Evidencias. Sin diagnósticos clínicos.',AVISO);
+  ['Alumno/a','Criterio','Situación o barrera observada','Medida o sugerencia','Factor orientativo (no se aplica)','Medida adoptada',
+   'Justificación / seguimiento','Fuente (registro EducApp)','Validación','Clave']
+    .forEach((h,j)=>md.v(`${col(j+1)}4`,h,CABECERA));
+  for(let j=0;j<filasMed;j++){
+    const r=M0+j, e=medidas[j];
+    if(e){
+      md.v(`A${r}`,String(e.alumno),ENTRADA); md.v(`B${r}`,codigo(e.criterio),ENTRADA);
+      for(const [c,k] of [['C','situacion'],['D','medida'],['G','justificacion'],['H','fuente']])
+        if(e[k])md.v(`${c}${r}`,String(e[k]),ENTRADA); else md.vacia(`${c}${r}`,ENTRADA);
+      if(e.factor!==undefined&&e.factor!==null&&e.factor!=='')md.v(`E${r}`,e.factor,ENTRADA); else md.vacia(`E${r}`,ENTRADA);
+      if(e.adoptada===undefined||e.adoptada===null)md.vacia(`F${r}`,ENTRADA); else md.v(`F${r}`,e.adoptada?'Sí':'No',ENTRADA);
+    } else for(const c of 'ABCDEFGH')md.vacia(`${c}${r}`,ENTRADA);
+    md.f(`I${r}`,`IF(AND(A${r}="",B${r}="",C${r}="",D${r}="",E${r}="",F${r}="",G${r}=""),"",`+
+      `IF(A${r}="","Falta el alumno/a",IF(COUNTIF(Grupo!$A$${G0}:$A$${GS},A${r})=0,"Alumno/a no está en Grupo",`+
+      `IF(COUNTIF(${CODIGOS},B${r})=0,"Criterio desconocido",`+
+      `IF(COUNTIFS(${MD('A')},A${r},${MD('B')},B${r})>1,"Ya hay una fila para este alumno/a y criterio",`+
+      `IF(AND(E${r}<>"",OR(NOT(ISNUMBER(E${r})),E${r}<${FACTOR_MIN},E${r}>${FACTOR_MAX})),"Factor orientativo no válido (0,1 a 10)",`+
+      `IF(AND(F${r}<>"",F${r}<>"Sí",F${r}<>"No"),"Medida adoptada: Sí o No","OK")))))))`,NORMAL);
+    md.f(`J${r}`,`IF(I${r}="OK",A${r}&"|"&B${r},"")`,NORMAL);
+  }
+  md.vacia(`A${MS}`,CABECERA);
+  md.v(`B${MS}`,'▲ Fin de las medidas: inserta filas encima de esta para ampliarlas y copia en ellas la fila anterior',AVISO);
+  md.unir.push(`B${MS}:I${MS}`);
+  md.validaciones.push(
+    listaRango(`A${M0}:A${MS}`,`Grupo!$A$${G0}:$A$${GS}`,'Alumno/a','Elige una etiqueta de la hoja Grupo.'),
+    listaRango(`B${M0}:B${MS}`,CODIGOS,'Criterio','Elige un criterio de la lista.'),
+    decimal(`E${M0}:E${MS}`,String(FACTOR_MIN),String(FACTOR_MAX),'Factor orientativo','El factor orientativo debe estar entre 0,1 y 10.'),
+    lista(`F${M0}:F${MS}`,['Sí','No'],'Medida adoptada','Elige Sí o No.'));
+  if(inc.areas.length)md.validaciones.push(listaAbierta(`C${M0}:C${MS}`,`'Inclusión'!$A$${I0}:$A$${IN}`));
+  md.condicionales.push([`A${M0}:I${MS-1}`,`AND($I${M0}<>"",$I${M0}<>"OK")`,1]);
+
+  // ---------------------------------------------------------------- Inclusión (M6-C2): catálogo global, sin datos de alumnado
+  const ic=new Hoja('Inclusión'); ic.fijar=[1,5]; ic.horizontal=true;
+  ic.anchos={1:30,2:40,3:40,4:40,5:40,6:44};
+  ic.v('A1','Inclusión educativa · catálogo global de consulta',TITULO);
+  ic.v('A2',(inc.nota||'Catálogo no disponible.')+' No contiene alumnado ni sustituye el Plan de Trabajo ni la intervención de orientación.',AVISO);
+  ic.unir.push('A2:F2');
+  if(inc.version)ic.v('A3',`Catálogo de inclusión EducApp · versión ${inc.version}`,TEXTO);
+  ['Área','Barreras que pueden observarse','Medidas de acceso','Sugerencias metodológicas','Posibles ajustes de la evaluación','Fuentes (registro EducApp)']
+    .forEach((h,j)=>ic.v(`${col(j+1)}5`,h,CABECERA));
+  const fuentesTxt=fs=>fs.map(f=>`${f.titulo} [${f.id}]`).join('; ');
+  inc.areas.forEach((a,k)=>{
+    const r=I0+k;
+    [a.titulo,a.barreras,a.acceso,a.metodologia,a.evaluacion,fuentesTxt(a.fuentes)].forEach((t,j)=>ic.v(`${col(j+1)}${r}`,t,TEXTO));
+  });
+  const C0=I0+inc.areas.length+1;
+  ic.v(`A${C0}`,'Cautelas',CABECERA);
+  inc.cautelas.forEach((c,k)=>{
+    const r=C0+1+k; ic.v(`A${r}`,c.texto+(c.fuentes.length?` (${fuentesTxt(c.fuentes)})`:''),AVISO); ic.unir.push(`A${r}:F${r}`);
+  });
+
+  const hojas=[ins,cfg,gr,al,pl,ev,md,ic];
   // ---------------------------------------------------------------- paquete
   const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
     '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
@@ -545,5 +633,5 @@ function empaquetar(lista,comprimidas){
   return zip(lista,comprimidas?(_,i)=>comprimidas[i]:null);
 }
 
-G.F2_LIBRO=Object.freeze({VERSION:'3.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,FILAS_PLAN,FILAS_EVIDENCIAS,FILAS_EV_MAX,ESTADOS:Object.freeze(ESTADOS.slice()),FACTOR_MIN,FACTOR_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,empaquetar,crc32});
+G.F2_LIBRO=Object.freeze({VERSION:'4.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,FILAS_PLAN,FILAS_EVIDENCIAS,FILAS_EV_MAX,ESTADOS:Object.freeze(ESTADOS.slice()),FACTOR_MIN,FACTOR_MAX,FILAS_MEDIDAS,FILAS_MED_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,empaquetar,crc32});
 })(typeof globalThis!=='undefined'?globalThis:this);

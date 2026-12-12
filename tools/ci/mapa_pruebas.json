@@ -624,7 +624,8 @@
       ],
       "exact": [
         "tools/gen_libro_xlsx.js",
-        "tools/plantilla_xlsx.py"
+        "tools/plantilla_xlsx.py",
+        "src/f2/inclusion.json"
       ],
       "tests": [
         "test_motor_evaluacion",

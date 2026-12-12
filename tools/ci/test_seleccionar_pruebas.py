@@ -436,6 +436,12 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
         self.assertEqual(set(tests), {"test_profesorado"})
+    def test_catalogo_de_inclusion_en_a24(self):
+        """M6-C2: src/f2/inclusion.json alimenta la hoja Inclusión del libro: lo cubren las pruebas del motor F2 (A24), no solo profesorado."""
+        rule, tests, unknown = match_rule("src/f2/inclusion.json", DATA)
+        self.assertEqual(rule["id"], "A24")
+        self.assertIn("test_plantilla", tests)
+        self.assertEqual(classify_scope("src/f2/inclusion.json"), "F2")
     def test_generador_python_retirado_sigue_en_a24(self):
         """M6-A2 retiró tools/plantilla_xlsx.py: su baja debe clasificarse en A24 (F2), no como ruta indeterminada."""
         rule, tests, unknown = match_rule("tools/plantilla_xlsx.py", DATA)

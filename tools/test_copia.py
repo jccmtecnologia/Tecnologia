@@ -274,10 +274,10 @@ try:
         num = lambda x, ref: (lambda m: float(m.group(1)) if m else None)(re.search(r'<v>([^<]*)</v>', cel(x, ref)))
         for nombre, (fn, bx, caso_, filas) in libros.items():
             zx = zipfile.ZipFile(io.BytesIO(bx))
-            ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno', 'Plan', 'Evidencias'],
-               f'libro {nombre}: paquete íntegro con las seis hojas (M6-C1: Plan y Evidencias)')
+            ok(zx.testzip() is None and re.findall(r'<sheet name="([^"]+)"', zx.read('xl/workbook.xml').decode()) == ['Instrucciones', 'Configuración', 'Grupo', 'Alumno', 'Plan', 'Evidencias', 'Medidas', 'Inclusión'],
+               f'libro {nombre}: paquete íntegro con las ocho hojas (M6-C1: Plan y Evidencias; M6-C2: Medidas e Inclusión)')
             ins_ = ' '.join(re.sub(r'<[^>]+>', '', t) for t in re.findall(r'<is>(.*?)</is>', hoja(bx, 1), re.S))
-            ok('prueba «Escenario exportado»' in ins_ and f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4, 5, 6)),
+            ok('prueba «Escenario exportado»' in ins_ and f'escenario «{nombre}»' in ins_ and 'nota privada' not in bx.decode('latin-1') and all(f'«{nombre}»' not in hoja(bx, k) for k in (2, 3, 4, 5, 6, 7, 8)),
                f'libro {nombre}: el nombre del escenario solo en Instrucciones; la nota libre no viaja')
             cf, gx, ax = hoja(bx, 2), hoja(bx, 3), hoja(bx, 4)
             pes = caso_.get('pesos', {i: 1 for i in IDS})
