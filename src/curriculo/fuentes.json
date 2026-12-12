@@ -732,6 +732,40 @@
       "origen": "registro",
       "aliases": [],
       "notaEstadoFuente": "Informe institucional con análisis del sistema educativo 2021-2023, incluyendo igualdad de oportunidades, atención a la diversidad y altas capacidades. Fuente de contexto, no norma."
+    },
+    {
+      "id": "o158-2025-unidad-altas-capacidades",
+      "tipo": "norma",
+      "titulo": "Orden 158/2025, de 24 de octubre — Unidad para la atención al alumnado con altas capacidades/talento en Castilla-La Mancha",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "DOCM",
+        "numero": 212,
+        "fecha": "2025-11-03"
+      },
+      "situacionNormativa": "desconocida",
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/sites/default/files/2025-11/ORDEN%20158-2025%20de%2024%20de%20octubre%2C%20organizaci%C3%B3n%20y%20funcionamiento%20Unidad%20de%20altas%20capacidades_0.pdf",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Orden de la Consejería de Educación, Cultura y Deportes que crea y regula la Unidad para la atención al alumnado con altas capacidades/talento (estructura de asesoramiento). No regula la calificación ni establece factores numéricos. La incorporación al registro no certifica por sí sola su vigencia consolidada ni su aplicabilidad concreta."
+    },
+    {
+      "id": "jccm-guia-altas-capacidades-2025",
+      "tipo": "ficha-oficial",
+      "titulo": "Guía «Mejora de la respuesta educativa inclusiva para el alumnado con altas capacidades/talento»",
+      "jurisdiccion": "autonomica-clm",
+      "publicacion": {
+        "boletin": "Educación JCCM",
+        "fecha": "2025"
+      },
+      "aplicabilidad": "pendiente-determinar",
+      "estadoCotejo": "identificada",
+      "urlOficial": "https://educacion.castillalamancha.es/inclusion-convivencia/altas-capacidades/guia-aacc-recursos",
+      "origen": "registro",
+      "aliases": [],
+      "notaEstadoFuente": "Guía oficial de la Consejería (32 preguntas en cuatro bloques: conceptualización, desarrollo socioemocional, identificación y respuesta educativa). El enlace apunta a la página oficial que la publica junto con sus recursos. Documento de orientación, no norma que establezca factores numéricos de calificación."
     }
   ],
   "bibliografia": []
