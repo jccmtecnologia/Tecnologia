@@ -262,8 +262,11 @@ with sync_playwright() as p:
     ok(claves and all(k.startswith(('dsdo.', 'plat.')) for k in claves), f'el laboratorio solo guarda claves dsdo.* y plat.* {claves[:6]}')
     # ---- portales
     pg.goto(f'http://localhost:{PORT}/dsdo/'); pg.wait_for_timeout(500)
-    ok(pg.locator('.pt-card:not(.off)').count() == 1 and pg.locator('.pt-card.off').count() == 5 and 'problemas resueltos' in pg.locator('.pt-card').first.inner_text() and 'Bloque B' in pg.locator('.pt-card').first.inner_text(),
-       'portal de Desarrollo Digital: Redes disponible y los otros cinco laboratorios anunciados')
+    import json as _j
+    _labs = _j.load(open(os.path.join(D, 'src/dsdo/asignatura.json'), encoding='utf-8'))['labs']; _disp = sum(os.path.exists(os.path.join(D, 'src/dsdo', l['id'], 'lab.json')) for l in _labs)
+    cards = pg.locator('.pt-card:not(.off)').all_inner_texts()
+    ok(len(cards) == _disp and pg.locator('.pt-card.off').count() == len(_labs) - _disp and any('Bloque B' in c and 'Redes' in c and 'problemas resueltos' in c for c in cards),
+       f'portal de Desarrollo Digital: Redes disponible, {_disp} laboratorios disponibles y {len(_labs) - _disp} anunciados, como declara asignatura.json')
     pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500); body = pg.inner_text('body')
     ok(all(x in body for x in ('Tecnología e Ingeniería I', 'Tecnología e Ingeniería II', 'Desarrollo Digital')), 'portal raíz con TI I, TI II y Desarrollo Digital')
     # ---- móvil y un solo archivo

@@ -1,0 +1,38 @@
+{
+ "subject": "dsdo",
+ "id": "dispositivos",
+ "icon": "🖥️",
+ "title": "Laboratorio de Dispositivos y Sistemas Operativos",
+ "short": "Dispositivos y sistemas operativos",
+ "block": "A",
+ "card": "Arquitectura de Von Neumann y rendimiento, binario y almacenamiento, montaje de un ordenador y diagnóstico de averías, dispositivos móviles e IoT, y sistemas operativos: requisitos, sistemas de archivos y permisos; con teoría, test y retos.",
+ "saberes": "A · Dispositivos digitales y sistemas operativos (A.01 a A.03): arquitectura de ordenadores (elementos, montaje y resolución de problemas), dispositivos móviles y conectados (IoT) y sistemas operativos: tipos, instalación y configuración.",
+ "criterio": "1.1",
+ "docTitle": "Laboratorio de Dispositivos y Sistemas Operativos · Desarrollo Digital",
+ "description": "Laboratorio interactivo de dispositivos digitales para Desarrollo Digital (1.º Bachillerato): arquitectura de Von Neumann y rendimiento, representación de la información y almacenamiento, montaje y averías, dispositivos móviles e IoT, y sistemas operativos (requisitos, particiones, sistemas de archivos y permisos), con teoría, test y retos.",
+ "h1": "🖥️ Laboratorio de Dispositivos y Sistemas Operativos",
+ "lead": "Desarrollo Digital · 1.º Bachillerato. Sigue el ciclo de instrucción, calcula cuánto ocupan los datos, monta un ordenador sin errores, diagnostica averías y prepara la instalación de un sistema operativo.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Dispositivos digitales y sistemas operativos<br>Uso educativo. Componentes ficticios; requisitos de los sistemas operativos consultados en diciembre de 2026 y velocidades orientativas.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A"},
+  {"id": "arq", "label": "Arquitectura"},
+  {"id": "datos", "label": "Datos y almacenamiento"},
+  {"id": "montaje", "label": "Montaje y averías"},
+  {"id": "so", "label": "Sistemas operativos"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Dispositivos y sistemas operativos",
+  "p": "Arquitectura de Von Neumann, representación de la información, memoria y almacenamiento, placa base y periféricos, montaje y averías, dispositivos móviles e IoT, y sistemas operativos: tipos, instalación y configuración, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["dev.js"],
+ "scripts": ["util.js", "dev.js", "figs.js", "sims_arq.js", "sims_datos.js", "sims_montaje.js", "sims_so.js", "sims_calculos.js"]
+}
