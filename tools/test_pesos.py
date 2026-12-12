@@ -43,7 +43,8 @@ if os.path.isdir(dist):
         for f in files:
             if f.endswith('.html') and 'F2_PESOS' in open(os.path.join(base, f), encoding='utf-8', errors='ignore').read():
                 incluido.append(os.path.relpath(os.path.join(base, f), D))
-ok(sorted(incluido) == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html'], f'EV-C2: el núcleo solo se incluye en la calculadora y en Mis evaluaciones ({incluido})')
+ok(sorted(incluido) == sorted(f'dist/{sid}/profesorado/{p}/index.html' for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects']
+       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones')), f'EV-C2: el núcleo solo se incluye en la calculadora y en Mis evaluaciones de las asignaturas con F2 ({incluido})')   # DSDO-7: genérico por asignatura
 
 # ---------------------------------------------------------------- casos (Python, semilla fija) y referencia exacta
 rnd = random.Random(20261211)
