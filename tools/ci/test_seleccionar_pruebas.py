@@ -58,8 +58,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A30": "src/dsdo/dispositivos/theory.js",
             "A31": "src/dsdo/programacion/theory.js",
             "A32": "src/dsdo/seguridad/theory.js",
+            "A33": "src/dsdo/contenidos/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 33)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 34)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -293,6 +294,14 @@ class SelectorRulesTests(unittest.TestCase):
                 p = self.plan([path])
                 self.assertEqual(set(p["selected_tests"]), {"test_dsdo_seguridad", "test_aislamiento", "test_build_seguro"})
                 self.assertEqual(p["path_decisions"][0]["rule"], "A32")
+                self.assertFalse(p["global_required"])
+
+    def test_dsdo_contenidos_change_selects_its_own_test_only(self):
+        for path in ("src/dsdo/contenidos/theory.js", "src/dsdo/contenidos/cont.js", "src/dsdo/contenidos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dsdo_contenidos", "test_aislamiento", "test_build_seguro"})
+                self.assertEqual(p["path_decisions"][0]["rule"], "A33")
                 self.assertFalse(p["global_required"])
 
     def test_dsdo_shared_config_and_unknown_paths_are_global(self):
