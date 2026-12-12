@@ -56,8 +56,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A28": "src/dsdo/asignatura.json",
             "A29": "src/dsdo/redes/theory.js",
             "A30": "src/dsdo/dispositivos/theory.js",
+            "A31": "src/dsdo/programacion/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 31)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 32)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -276,6 +277,14 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertNotIn("test_dsdo_redes", p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A30")
                 self.assertFalse(p["global_required"])
+
+    def test_dsdo_programacion_copy_is_independent_from_ti1(self):
+        p = self.plan(["src/dsdo/programacion/prog.js"])
+        self.assertEqual(set(p["selected_tests"]), {"test_dsdo_programacion", "test_aislamiento", "test_build_seguro"})
+        self.assertEqual(p["path_decisions"][0]["rule"], "A31")
+        self.assertFalse(p["global_required"])
+        p = self.plan(["src/tei1/programacion/prog.js"])
+        self.assertNotIn("test_dsdo_programacion", p["selected_tests"])
 
     def test_dsdo_shared_config_and_unknown_paths_are_global(self):
         p = self.plan(["src/dsdo/asignatura.json"])
