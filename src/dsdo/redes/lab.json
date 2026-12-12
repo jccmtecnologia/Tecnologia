@@ -7,7 +7,7 @@
  "block": "B",
  "card": "Direcciones IP y máscaras, configuración de una red doméstica con DHCP, velocidad y servicios en línea, e internet de las cosas con volumen de datos y monitorización; con teoría, test y retos.",
  "saberes": "B · Sistemas interconectados (B.01 a B.03): fundamentos de internet y servicios en línea, redes de dispositivos en el ámbito local y doméstico, tipos de conexión y salida a internet, y dispositivos IoT: conexión, almacenamiento y monitorización de datos.",
- "criterio": "2.1",
+ "criterio": "1.2 y 2.1",
  "docTitle": "Laboratorio de Redes y Sistemas Interconectados · Desarrollo Digital",
  "description": "Laboratorio interactivo de redes para Desarrollo Digital (1.º Bachillerato): internet y servicios en línea, direcciones IP, máscaras y subredes, configuración de una red doméstica con DHCP, tipos de conexión, velocidad y consumo de datos, e internet de las cosas, con teoría, test y retos.",
  "h1": "🌐 Laboratorio de Redes y Sistemas Interconectados",
