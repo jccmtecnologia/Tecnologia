@@ -93,18 +93,32 @@ async function exportarCrudo(){
 /* M6-A3 · libro Excel del escenario: la fila «Alumno/a 1» de Grupo lleva sus valores y la hoja Alumno la selecciona. */
 function opcionesLibro(r,caso,filas){
   const o={pesos:caso.pesos,modo:caso.modo,paso:caso.paso,precision:caso.precision,filas,grupo:[['Alumno/a 1',caso.valores]],alumno:'Alumno/a 1',
+    pruebaInicial:'Escenario exportado',
     origen:`Exportado de «Mis evaluaciones» (EducApp): escenario «${r.nombre}», modificado el ${fechaLeg(r.modificada)}; libro generado el ${fechaLeg(ahoraISO())}. `+
-      'Pesos, interpretación, paso, precisión, objetivo y valores son los del escenario; sus valores están en la fila «Alumno/a 1» de Grupo.'};
+      'Pesos, interpretación, paso, precisión, objetivo y valores son los del escenario; sus valores están en Evidencias como evidencias '+
+      'realizadas de «Alumno/a 1» en la prueba «Escenario exportado» (Plan, peso común 1).'};
   const ob=caso.objetivo;
   if(typeof ob==='number')o.objetivo=ob; else if(ob)Object.assign(o,{desde:ob.min,hasta:ob.max});
   return o;
 }
-function exportarLibro(r,caso,filas){
+/* M6-C1-B · DEFLATE sin cabecera con CompressionStream si el navegador lo ofrece; si no, el libro se guarda sin comprimir. */
+async function deflate(bytes){
+  const s=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function exportarLibro(r,caso,filas,boton){
+  if(boton)boton.disabled=true;
   try{
-    descargar(`${nombreBase()}_libro_esc-${r.id.slice(0,8)}_${filas}filas_${dia()}.xlsx`,L.generar(D,opcionesLibro(r,caso,filas)),
+    const partes=L.partes(D,opcionesLibro(r,caso,filas)), te=new TextEncoder();
+    let comprimidas=null;
+    if(typeof CompressionStream==='function'){
+      try{comprimidas=await Promise.all(partes.map(([,t])=>deflate(te.encode(t))));}catch(_){comprimidas=null;}
+    }
+    descargar(`${nombreBase()}_libro_esc-${r.id.slice(0,8)}_${filas}filas_${dia()}.xlsx`,L.empaquetar(partes,comprimidas),
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    anunciar(`Libro Excel de «${r.nombre}» descargado (${filas} filas en Grupo). Es una copia de trabajo: no se sincroniza con Mis evaluaciones. No escribas en él datos que identifiquen al alumnado.`);
+    anunciar(`Libro Excel de «${r.nombre}» descargado (${filas} filas en Grupo; sus valores, como evidencias de «Alumno/a 1»). Es una copia de trabajo: no se sincroniza con Mis evaluaciones. No escribas en él datos que identifiquen al alumnado.`);
   }catch(e){anunciar('No se pudo generar el libro Excel: '+(e&&e.message?e.message:'error del navegador')+'.',true);}
+  finally{if(boton)boton.disabled=false;}
 }
 /* ---------- importación (PR-M4b): previsualización antes de tocar nada ---------- */
 function elegirArchivo(f){
@@ -190,7 +204,7 @@ function tarjeta(tipo,r){
     const filas=h('select',{id:'x-'+clave,'data-filas':clave},FILAS_LIBRO.map(n=>h('option',{value:String(n),selected:n===L.FILAS_GRUPO},String(n))));
     libro=h('span',{class:'libro',role:'group','aria-label':'Libro Excel del escenario'},
       h('label',{for:'x-'+clave},'Filas del grupo',filas),
-      h('button',{class:'btn',type:'button','data-xlsx':clave,onclick:()=>exportarLibro(r,caso,Number(filas.value))},'Descargar libro Excel (.xlsx)'));
+      h('button',{class:'btn',type:'button','data-xlsx':clave,onclick:ev=>exportarLibro(r,caso,Number(filas.value),ev.currentTarget)},'Descargar libro Excel (.xlsx)'));
   }
   return h('li',{class:'item','data-item':clave},
     h('h3',{text:r.nombre}),

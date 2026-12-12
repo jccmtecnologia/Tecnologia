@@ -516,7 +516,7 @@ function zip(entradas,comprimir){
   const u16=v=>[v&0xFF,(v>>>8)&0xFF], u32=v=>[v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF];
   for(const [nombre,texto] of entradas){
     const n=utf8(nombre), datos=utf8(texto), crc=crc32(datos);
-    const metodo=comprimir?8:0, cuerpo=comprimir?comprimir(datos):datos;
+    const metodo=comprimir?8:0, cuerpo=comprimir?comprimir(datos,trozos.length/3):datos;
     const flags=0x0800;   // nombres en UTF-8
     const local=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(flags),...u16(metodo),...u16(DOS_HORA),...u16(DOS_FECHA),
       ...u32(crc),...u32(cuerpo.length),...u32(datos.length),...u16(n.length),...u16(0)]);
@@ -538,6 +538,12 @@ function generar(datos,opciones){
   const o=opciones||{};
   return zip(partes(datos,o),typeof o.comprimir==='function'?o.comprimir:null);
 }
+/* M6-C1-B · empaqueta partes ya calculadas. comprimidas (opcional): un Uint8Array DEFLATE sin cabecera por parte, en el mismo
+   orden, para cuando la compresión es asíncrona (CompressionStream del navegador). Sin ellas, ZIP almacenado. */
+function empaquetar(lista,comprimidas){
+  if(comprimidas&&comprimidas.length!==lista.length)throw new Error('falta la compresión de alguna parte');
+  return zip(lista,comprimidas?(_,i)=>comprimidas[i]:null);
+}
 
-G.F2_LIBRO=Object.freeze({VERSION:'3.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,FILAS_PLAN,FILAS_EVIDENCIAS,FILAS_EV_MAX,ESTADOS:Object.freeze(ESTADOS.slice()),FACTOR_MIN,FACTOR_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,crc32});
+G.F2_LIBRO=Object.freeze({VERSION:'3.0.0',NOMBRE,FILAS_GRUPO,FILAS_MAX,FILAS_PLAN,FILAS_EVIDENCIAS,FILAS_EV_MAX,ESTADOS:Object.freeze(ESTADOS.slice()),FACTOR_MIN,FACTOR_MAX,MODOS:Object.freeze(MODOS.slice()),PRECISIONES:Object.freeze(PRECISIONES.slice()),col,partes,generar,empaquetar,crc32});
 })(typeof globalThis!=='undefined'?globalThis:this);
