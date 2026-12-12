@@ -36,6 +36,10 @@ caso(['src/f2/profesorado.js', 'src/tei2/alterna/lab.json'], 'FAIL', 'mixto: pá
 caso(['src/f2/profesorado.js', 'tools/fixtures/pau_v1/x.json'], 'FAIL', 'mixto: página F2 + fixtures PAU', contiene=['tools/fixtures/pau_v1/x.json'])
 caso(['src/f2/profesorado.js', 'src/curriculo/clm-d83-2022/ti.json'], 'FAIL', 'regla de PR-03: la página F2 y sus datos de origen no cambian en la misma rama',
      contiene=['src/f2/profesorado.js', 'src/curriculo/clm-d83-2022/ti.json'])
+caso(['src/curriculo/clm-d83-2022/dsdo.json', 'src/dsdo/f2/correspondencias.json', 'tools/test_dsdo_f2.py'], 'PASS', 'solo F2 de Desarrollo Digital (catálogo, correspondencias y su prueba, DSDO-7)')
+caso(['src/f2/profesorado.js', 'src/dsdo/f2/correspondencias.json'], 'FAIL', 'DSDO-7: la página F2 y las correspondencias de Desarrollo Digital no cambian en la misma rama',
+     contiene=['src/f2/profesorado.js', 'src/dsdo/f2/correspondencias.json'])
+caso(['src/dsdo/f2/correspondencias.json', 'src/dsdo/redes/lab.json'], 'FAIL', 'DSDO-7: datos F2 de Desarrollo Digital + un lab.json', contiene=['src/dsdo/redes/lab.json'])
 caso(None, 'OMITIDA', 'sin cambios conocidos: OMITIDA, no PASS')
 caso(None, 'FAIL', 'sin cambios conocidos en modo estricto (F2_GUARDA_ESTRICTA=1): FAIL', estricta=True)
 ok(not G.es_protegida('src/core2/x.js') and G.es_protegida('src/core/js/pau.js') and not G.es_f2('docs/F1.md') and G.es_f2('docs/F2/README.md'),

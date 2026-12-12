@@ -47,6 +47,7 @@
     "test_dsdo_seguridad",
     "test_dsdo_contenidos",
     "test_dsdo_ciudadania",
+    "test_dsdo_f2",
     "test_aislamiento",
     "test_build_seguro"
   ],
@@ -360,6 +361,13 @@
       "dependencies": []
     },
     {
+      "id": "test_dsdo_f2",
+      "path": "tools/test_dsdo_f2.py",
+      "scope": "Desarrollo Digital · catálogo publicado y F2 (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
+      "required": true,
+      "dependencies": []
+    },
+    {
       "id": "test_aislamiento",
       "path": "tools/test_aislamiento.py",
       "scope": "TI I/TI II/Desarrollo Digital · aislamiento de laboratorios, asignaturas y almacenamiento",
@@ -642,6 +650,21 @@
       ]
     },
     {
+      "id": "A36",
+      "description": "Catálogo curricular de Desarrollo Digital: lo leen sus páginas F2 (antes que A15, que cubre el resto de src/curriculo/)",
+      "exact": [
+        "src/curriculo/clm-d83-2022/dsdo.json"
+      ],
+      "tests": [
+        "test_curriculo",
+        "test_catalogos",
+        "test_fuentes",
+        "test_profesorado",
+        "test_fuentes_enlaces",
+        "test_dsdo_f2"
+      ]
+    },
+    {
       "id": "A15",
       "description": "Datos y validadores curriculares F2",
       "patterns": [
@@ -683,7 +706,8 @@
         "test_evaluaciones",
         "test_copia",
         "test_profesorado",
-        "test_modelo_evaluacion"
+        "test_modelo_evaluacion",
+        "test_dsdo_f2"
       ]
     },
     {
@@ -693,7 +717,8 @@
         "src/f2/"
       ],
       "tests": [
-        "test_profesorado"
+        "test_profesorado",
+        "test_dsdo_f2"
       ]
     },
     {
@@ -852,6 +877,20 @@
       ]
     },
     {
+      "id": "A35",
+      "description": "F2 de Desarrollo Digital: correspondencias de los laboratorios con el catálogo publicado (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
+      "patterns": [
+        "src/dsdo/f2/"
+      ],
+      "tests": [
+        "test_dsdo_f2",
+        "test_profesorado",
+        "test_portales_docencia",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -933,7 +972,8 @@
       "test_dsdo_programacion",
       "test_dsdo_seguridad",
       "test_dsdo_contenidos",
-      "test_dsdo_ciudadania"
+      "test_dsdo_ciudadania",
+      "test_dsdo_f2"
     ]
   }
 }

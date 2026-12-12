@@ -16,6 +16,8 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 5. Catálogo curricular y F2 (correspondencias, profesorado, calculadora) al final de los seis laboratorios.
 6. Entrega: la primera PR crea la asignatura junto con el laboratorio B, para no publicar una asignatura vacía; después, una PR por laboratorio.
 7. Valores heredados de TI I: asignatura independiente, `"accesosDirectos": false` (no aporta accesos directos a la PWA), laboratorios que no consumen el catálogo y sin cambios en TI I, TI II, F1, PAU ni F2.
+8. Textos del núcleo (NUC-PAU): en las asignaturas sin PAU, el botón del banco dice «Problemas resueltos» y los apuntes no nombran la PAU.
+9. DSDO-7 (formulario de las 21:05): publicar ya el catálogo con conformidad general, sin revisión elemento a elemento; F2 completo (mapa curricular, calculadora y Mis evaluaciones, como TI II); autonomía hasta fusionar con CI verde, tocando el núcleo de F2 solo en lo imprescindible.
 
 ## Qué contiene
 
@@ -76,10 +78,18 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 | Desarrollo Digital guarda con el prefijo `dsdo.`; su copia del progreso no lleva claves de TI I ni de TI II, y restaurar allí no las escribe | `test_aislamiento` B (navegador) |
 | Los laboratorios no consumen el catálogo `dsdo.json`: alterarlo no cambia ningún artefacto; no se genera página de profesorado | `test_aislamiento` C |
 
+## F2 de Desarrollo Digital (DSDO-7)
+
+- `src/curriculo/clm-d83-2022/dsdo.json` pasa a **publicado** (v0.2.0). En `pendientesDocentes` consta que la conformidad fue general, sin cotejo docente elemento a elemento.
+- `src/dsdo/f2/correspondencias.json` (en borrador, 15 correspondencias **propuestas**): cada criterio, con el laboratorio de su bloque; el criterio 1.2 (conectar y gestionar dispositivos en línea), con Redes. Cada correspondencia declara lo que se trabaja, lo que no (y por qué), la justificación, la evidencia potencial (objetiva autoadministrada: tests y retos) y su alcance (9 amplias y 6 parciales, deducidas de sus componentes). Una entrada SCORM por laboratorio.
+- El campo `criterio` de cada `lab.json` declara ahora todos sus criterios (paridad exigida por el validador de correspondencias): Redes 1.2 y 2.1; Dispositivos 1.1 y 1.3; Programación 4.1 y 4.2; Seguridad 5.1, 5.2 y 5.3; Contenidos 3.1, 3.2 y 3.3; Ciudadanía 6.1, 6.2 y 6.3.
+- El build genera, con el mecanismo común de TI II, `dsdo/profesorado/` (mapa curricular), `dsdo/profesorado/calculadora/`, `dsdo/profesorado/evaluaciones/` y `descargas/DSDO_plantilla_evaluacion_criterios.xlsx`. No hay vista PAU.
+- Cambios imprescindibles en el núcleo de F2: `build.py` valida el catálogo con el validador común (`tools/validar_catalogos.py`) salvo el de TI II, que conserva el suyo, y marca `sinPAU` en los datos del mapa de las asignaturas sin PAU; `src/f2/profesorado.js` muestra entonces «Bloque de saberes» en lugar de «Código PAU» (TI II no cambia).
+- Prueba `tools/test_dsdo_f2.py` (regla A35 para `src/dsdo/f2/` y A36 para el catálogo de DSDO; también la seleccionan los cambios en `src/f2/` y en el motor).
+
 ## Pendiente
 
-- **Conformidad docente** del catálogo de Desarrollo Digital y de los contenidos de los laboratorios.
+- **Cotejo docente detallado** del catálogo (publicado con conformidad general) y **validación** de las 15 correspondencias propuestas.
 - Los consumos y factores de emisión del laboratorio de ciudadanía digital son orientativos: revisarlos en cada curso.
 - Los requisitos mínimos de los sistemas operativos cambian con cada versión: revisarlos en cada curso.
-- **Catálogo y F2** de Desarrollo Digital, al terminar los seis laboratorios.
 - El selector de CI clasifica `src/dsdo/` con el ámbito informativo «otros» (`classify_scope` de `tools/ci/seleccionar_pruebas.py`); no cambia qué pruebas se seleccionan.

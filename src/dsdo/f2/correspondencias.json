@@ -1,0 +1,520 @@
+{
+ "esquema": "f2.correspondencias.v1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "correspondencias": [
+  {
+   "id": "corr-0001",
+   "actividad": "lab:dispositivos",
+   "elemento": "clm-d83-2022.dsdo.1.cr.1.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Componentes y funciones de un ordenador: arquitectura de Von Neumann, memoria y almacenamiento",
+    "Compatibilidad de componentes en un montaje simulado",
+    "Diagnóstico de seis averías típicas y su solución"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Manipular, montar y reparar un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las simulaciones de arquitectura, montaje y averías trabajan la identificación de componentes y la resolución razonada de problemas; la manipulación de un equipo físico queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0002",
+   "actividad": "lab:dispositivos",
+   "elemento": "clm-d83-2022.dsdo.1.cr.1.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Requisitos mínimos de tres sistemas operativos",
+    "Particiones y sistemas de archivos",
+    "Permisos de archivos en Linux"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Instalar, actualizar y configurar un sistema operativo en un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practican las decisiones previas a una instalación y la configuración de permisos y sistemas de archivos; la instalación real se hace fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0003",
+   "actividad": "lab:redes",
+   "elemento": "clm-d83-2022.dsdo.1.cr.1.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Servicios en línea y consumo de datos",
+    "Dispositivos IoT conectados y lectura de sus datos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Elegir y gestionar plataformas reales de publicación de información",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Conectar y gestionar dispositivos reales en línea",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio trabaja el consumo de servicios en línea y los dispositivos conectados, pero no la selección y gestión de plataformas de publicación, que se aborda en otros laboratorios y en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0004",
+   "actividad": "lab:redes",
+   "elemento": "clm-d83-2022.dsdo.1.cr.2.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Direcciones IP, máscaras y subredes",
+    "Red doméstica con DHCP e IP fijas y diagnóstico de fallos",
+    "Velocidad, reparto de la conexión y tiempo de descarga"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Montar y configurar una red física con cableado y puntos de acceso",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las simulaciones cubren la planificación lógica de una red local y su diagnóstico; el montaje físico y la configuración de equipos reales quedan fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0005",
+   "actividad": "lab:contenidos",
+   "elemento": "clm-d83-2022.dsdo.1.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Criterios de fiabilidad de una fuente",
+    "Consultas con filtros y orden a una base de datos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Buscar información en internet con buscadores reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se valora la fiabilidad de fuentes y se seleccionan datos con consultas; la búsqueda real en internet se practica fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0006",
+   "actividad": "lab:contenidos",
+   "elemento": "clm-d83-2022.dsdo.1.cr.3.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Hoja de cálculo con fórmulas, funciones y referencias",
+    "Tamaño, formatos y compresión de imagen, sonido y vídeo",
+    "Modelado e impresión 3D y animación por fotogramas clave"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Crear y editar contenidos con programas de edición reales",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Respetar derechos de autor y licencias en una creación propia",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "El laboratorio trabaja las decisiones técnicas de la producción de contenidos, pero no la creación de una obra propia con sus licencias, que se aborda en el laboratorio de ciudadanía digital.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0007",
+   "actividad": "lab:contenidos",
+   "elemento": "clm-d83-2022.dsdo.1.cr.3.3",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Requisitos de una plataforma de publicación y tiempo de subida",
+    "Accesibilidad, privacidad y derechos al publicar"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Trabajo colaborativo con permisos y control de versiones",
+     "motivo": "solo-conocimiento"
+    },
+    {
+     "componente": "Publicar y colaborar en un entorno en línea real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se preparan contenidos para su publicación y se estudian las normas de los entornos colaborativos, pero el intercambio real en un entorno colaborativo no se practica en la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0008",
+   "actividad": "lab:programacion",
+   "elemento": "clm-d83-2022.dsdo.1.cr.4.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Lenguajes interpretados y compilados y sus entornos",
+    "Depuración de errores de sintaxis, de ejecución y lógicos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comparar entornos de programación reales según su rendimiento y el dispositivo",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Investigar entre distintas soluciones de programación",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se trabajan las herramientas y la depuración con un intérprete integrado; la comparación crítica entre entornos reales no se realiza en la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0009",
+   "actividad": "lab:programacion",
+   "elemento": "clm-d83-2022.dsdo.1.cr.4.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Programas en Python ejecutados paso a paso",
+    "Diagramas de flujo y su programa equivalente",
+    "Algoritmos de búsqueda y ordenación"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Proponer licencias de uso y criterios de accesibilidad y durabilidad para un programa propio",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Desarrollar un programa propio en grupo",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se diseñan y prueban programas y algoritmos sencillos, pero no se proponen licencias ni criterios de accesibilidad y durabilidad para un desarrollo propio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0010",
+   "actividad": "lab:seguridad",
+   "elemento": "clm-d83-2022.dsdo.1.cr.5.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Tipos de software malicioso y medidas preventivas y correctivas",
+    "Contraseñas, verificación en dos pasos y cifrado"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Instalar y configurar programas de protección en un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio trabaja las medidas de seguridad y su fundamento; la instalación y configuración de programas de protección se hace en un equipo real, fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0011",
+   "actividad": "lab:seguridad",
+   "elemento": "clm-d83-2022.dsdo.1.cr.5.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Riesgo de la configuración de un perfil y medidas para reducirlo",
+    "Identidad, huella digital y privacidad de los datos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Configurar cuentas reales de redes sociales, buscadores y espacios de trabajo",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analiza y corrige la configuración de un perfil inventado; la configuración de cuentas reales queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0012",
+   "actividad": "lab:seguridad",
+   "elemento": "clm-d83-2022.dsdo.1.cr.5.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Detección de fraudes, phishing y enlaces sospechosos",
+    "Tiempo de pantalla e interrupciones",
+    "Situaciones de violencia digital y dónde pedir ayuda"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Promover prácticas seguras ante otras personas",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se identifican riesgos para la seguridad y el bienestar con casos inventados; la promoción de prácticas seguras ante la comunidad se realiza fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0013",
+   "actividad": "lab:ciudadania",
+   "elemento": "clm-d83-2022.dsdo.1.cr.6.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Licencias Creative Commons y combinación de obras",
+    "Sesgos de un clasificador automático por grupos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Aplicar licencias a obras propias publicadas",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se trabajan las licencias, la propiedad intelectual y los sesgos en el manejo de datos con casos inventados; la publicación de obras propias con su licencia queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "F",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0014",
+   "actividad": "lab:ciudadania",
+   "elemento": "clm-d83-2022.dsdo.1.cr.6.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Factura con tipos de IVA y descuento",
+    "Huella de carbono digital"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Impacto psicosocial del comercio electrónico y brecha digital",
+     "motivo": "solo-conocimiento"
+    },
+    {
+     "componente": "Realizar trámites reales con certificado digital",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se calculan los elementos de una factura y el impacto ambiental de lo digital; los trámites reales, el impacto psicosocial y la brecha digital se tratan solo en la teoría.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "F",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0015",
+   "actividad": "lab:ciudadania",
+   "elemento": "clm-d83-2022.dsdo.1.cr.6.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Distinguir bulo, noticia, opinión y sátira",
+    "Difusión de un bulo y efecto de verificar antes de compartir"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Analizar la ideología y la intencionalidad de mensajes reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analizan mensajes inventados y la propagación de la desinformación; el análisis de mensajes reales y su contexto ideológico se realiza fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "F",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  }
+ ],
+ "scorm": [
+  {
+   "actividad": "scorm:redes",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.1.2",
+    "clm-d83-2022.dsdo.1.cr.2.1"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:dispositivos",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.1.1",
+    "clm-d83-2022.dsdo.1.cr.1.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:programacion",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.4.1",
+    "clm-d83-2022.dsdo.1.cr.4.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:seguridad",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.5.1",
+    "clm-d83-2022.dsdo.1.cr.5.2",
+    "clm-d83-2022.dsdo.1.cr.5.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:contenidos",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.3.1",
+    "clm-d83-2022.dsdo.1.cr.3.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:ciudadania",
+   "recomendada": [
+    "clm-d83-2022.dsdo.1.cr.6.1",
+    "clm-d83-2022.dsdo.1.cr.6.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  }
+ ]
+}
