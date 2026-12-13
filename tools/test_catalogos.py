@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas específicas de los catálogos curriculares de F2.1 (cinco en borrador y TI I publicado)."""
+"""Pruebas específicas de los catálogos curriculares de F2.1 (cuatro en borrador; TI I y Desarrollo Digital publicados)."""
 import copy
 import json
 import os
@@ -41,8 +41,8 @@ def run():
                   for kind in ("competencia", "criterio", "bloque", "resultado-aprendizaje")}
         actual["saberes"] = sum(len(item.get("saberes", [])) for item in data["elementos"] if item.get("tipo") == "bloque")
         expect(actual == expected, f"{name}: recuentos {actual}; esperados {expected}")
-        esperado = "publicado" if name == "TIN1" else "borrador"
-        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026; el resto sigue en borrador hasta la conformidad docente)")
+        esperado = "publicado" if name in ("TIN1", "DSDO") else "borrador"
+        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026 y DSDO el 12-12-2026; el resto sigue en borrador hasta la conformidad docente)")
         expect(all(item.get("verificacion", {}).get("estado") == "cotejado" for item in data["elementos"]),
                f"{name}: hay elementos sin cotejo documental")
     expect(loaded["TECD"].get("alcance", {}).get("cursosDeOferta") == ["1º ESO", "3º ESO"],
@@ -81,6 +81,16 @@ def run():
     expect([item["codigo"] for item in tin1["elementos"] if item["tipo"] == "bloque"] == list("ABCDEFG"), "TIN1: bloques A-G")
     expect({f["id"]: f["estado"] for f in tin1["fuentes"]} == {"d83-2022": "cotejada", "corr-d83-2024": "revisada", "d19-2024": "revisada"},
            "TIN1: fuentes normativas con su estado de revisión")
+
+    # Desarrollo Digital (DSDO): publicado (v0.2.0, decisión del profesor del 12-12-2026: conformidad general, sin revisión elemento a elemento)
+    dsdo = loaded["DSDO"]
+    expect(dsdo["version"] == "0.2.0" and not dsdo["pendientes"] and not dsdo["pendientesFuentes"],
+           "DSDO: versión 0.2.0 sin pendientes de elementos ni de fuentes")
+    expect(not any("Conformidad docente final" in t for t in dsdo["pendientesDocentes"]) and any("conformidad general el 12-12-2026" in t for t in dsdo["pendientesDocentes"]),
+           "DSDO: la conformidad docente final ya no figura como pendiente y consta que fue general, sin cotejo elemento a elemento")
+    expect(sorted(i["codigo"] for i in dsdo["elementos"] if i["tipo"] == "criterio") == ["1.1", "1.2", "1.3", "2.1", "3.1", "3.2", "3.3", "4.1", "4.2", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3"]
+           and [i["codigo"] for i in dsdo["elementos"] if i["tipo"] == "bloque"] == list("ABCDEF"),
+           "DSDO: criterios 1.1-6.3 y bloques A-F")
 
     # ARQ-01 (vigilancia): las competencias de TI I y TI II están duplicadas a propósito (decisión del 8-12-2026: «duplicar y vigilar»).
     # Cinco son idénticas; la 4 difiere solo por el artículo «la» (TI I conserva el literal oficial «de la ingeniería»).
@@ -129,7 +139,7 @@ def run():
     expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
            "N-07: no publicar con fuentes normativas pendientes")
 
-    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos en borrador (incluido TI I), vigilancia ARQ-01 y 7 pruebas negativas OK.")
+    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos (TI I y DSDO publicados), vigilancia ARQ-01 y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":

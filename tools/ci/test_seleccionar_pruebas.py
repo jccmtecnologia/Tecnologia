@@ -60,8 +60,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A32": "src/dsdo/seguridad/theory.js",
             "A33": "src/dsdo/contenidos/theory.js",
             "A34": "src/dsdo/ciudadania/theory.js",
+            "A35": "src/dsdo/f2/correspondencias.json",
+            "A36": "src/curriculo/clm-d83-2022/dsdo.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 35)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 37)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -182,7 +184,7 @@ class SelectorRulesTests(unittest.TestCase):
 
     def test_mixed_docs_and_f2_is_union_not_docs_noop(self):
         p = self.plan(["docs/nota.md", "src/f2/profesorado.js"])
-        self.assertEqual(set(p["selected_tests"]), {"test_profesorado"})
+        self.assertEqual(set(p["selected_tests"]), {"test_profesorado", "test_dsdo_f2"})
         self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
 
     def test_unknown_route_forces_global_and_indeterminate(self):
@@ -312,6 +314,19 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(set(p["selected_tests"]), {"test_dsdo_ciudadania", "test_aislamiento", "test_build_seguro"})
                 self.assertEqual(p["path_decisions"][0]["rule"], "A34")
                 self.assertFalse(p["global_required"])
+
+    def test_dsdo_f2_change_selects_f2_and_portal_tests(self):
+        p = self.plan(["src/dsdo/f2/correspondencias.json"])
+        self.assertEqual(set(p["selected_tests"]), {"test_dsdo_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+        self.assertEqual(p["path_decisions"][0]["rule"], "A35")
+        self.assertFalse(p["global_required"])
+        for path in ("src/curriculo/clm-d83-2022/dsdo.json", "src/f2/profesorado.js", "src/f2/motor/evaluacion.js"):
+            with self.subTest(path=path):
+                self.assertIn("test_dsdo_f2", self.plan([path])["selected_tests"])
+        self.assertEqual(self.plan(["src/curriculo/clm-d83-2022/dsdo.json"])["path_decisions"][0]["rule"], "A36")
+        for path in ("src/curriculo/clm-d83-2022/ti.json", "src/curriculo/clm-d83-2022/ti1.json"):
+            with self.subTest(path=path):
+                self.assertNotIn("test_dsdo_f2", self.plan([path])["selected_tests"])
 
     def test_dsdo_shared_config_and_unknown_paths_are_global(self):
         p = self.plan(["src/dsdo/asignatura.json"])
@@ -490,7 +505,7 @@ FALLAN: test_pau_v2_validator
 class MotorEvaluacionF2Tests(unittest.TestCase):
     """PR-M3 y PR-M4a: el motor de evaluación de F2 (motor, caso, almacén, calculadora, Mis evaluaciones y plantilla .xlsx) tiene su regla A24, antes de A16."""
     def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
-        esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado"}
+        esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2"}   # DSDO-7: DSDO también usa el motor
         for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
                      "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/gen_libro_xlsx.js"):
             with self.subTest(ruta=ruta):
@@ -501,7 +516,7 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
     def test_profesorado_sigue_en_a16(self):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
-        self.assertEqual(set(tests), {"test_profesorado"})
+        self.assertEqual(set(tests), {"test_profesorado", "test_dsdo_f2"})   # DSDO-7: el mapa curricular de DSDO usa profesorado.js
     def test_catalogo_de_inclusion_en_a24(self):
         """M6-C2: src/f2/inclusion.json alimenta la hoja Inclusión del libro: lo cubren las pruebas del motor F2 (A24), no solo profesorado."""
         rule, tests, unknown = match_rule("src/f2/inclusion.json", DATA)

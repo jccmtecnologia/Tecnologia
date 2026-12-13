@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-d83-2022.dsdo",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "fuentes": [
     {
       "id": "d83-2022",
@@ -1446,6 +1446,6 @@
   "pendientes": [],
   "pendientesFuentes": [],
   "pendientesDocentes": [
-    "Conformidad docente final del catálogo."
+    "Cotejo docente detallado del texto literal de las 6 competencias, 15 criterios y 25 saberes: el profesor dio su conformidad general el 12-12-2026 y decidió publicar el catálogo sin revisión elemento a elemento; la transcripción procede de un cotejo documental asistido, que no sustituye al cotejo humano."
   ]
 }

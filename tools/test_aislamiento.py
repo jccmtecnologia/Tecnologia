@@ -8,8 +8,9 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      cambian solo los artefactos compartidos que se enumeran. Las claves de almacenamiento no se cruzan (comprobado en el
      navegador con PLAT.store y la copia del progreso). Una asignatura mal configurada se diagnostica antes de escribir nada.
      Un build selectivo o tolerante es de validación: no puede escribir en dist/ ni out/ y queda marcado como no publicable.
-  C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado. Desarrollo Digital tampoco consume su
-     catálogo (dsdo.json) ni genera página de profesorado, y solo existe cuando se pide.
+  C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado. Los laboratorios de Desarrollo Digital
+     no consumen su catálogo (dsdo.json): solo lo usan sus páginas F2 (profesorado, calculadora, Mis evaluaciones y plantilla, DSDO-7),
+     que no tienen vista PAU; la asignatura solo existe cuando se pide.
   D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
   E. Navegador: un error que solo aparece al ejecutar el laboratorio no lo detecta el build; lo detecta la carga en el navegador.
 Requiere node, Playwright y Google Chrome (como el resto de pruebas de navegador)."""
@@ -78,7 +79,7 @@ try:
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
@@ -124,12 +125,19 @@ try:
     catd = os.path.join(R, 'src/curriculo/clm-d83-2022/dsdo.json')
     if ok(os.path.exists(catd), 'existe el catálogo curricular de Desarrollo Digital (F2) para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catd, encoding='utf-8'))
-        for el in c['elementos']: el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
+        for el in c['elementos']:   # competencias y criterios: el catálogo sigue siendo válido (los títulos de bloque deben coincidir con su resumen)
+            if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(catd, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rcd = build(R, '--subjects', 'dsdo', *salida('catalogo_dsdo_alterado')); hcd = huellas(os.path.join(T, 'catalogo_dsdo_alterado'))
-        ok(rcd.returncode == 0 and de(hcd, 'dsdo') == de(hf, 'dsdo'), 'Desarrollo Digital no consume su catálogo curricular de F2: alterar dsdo.json no cambia ningún artefacto de la asignatura')
+        f2d = lambda h: {k: v for k, v in de(h, 'dsdo').items() if k.startswith('dist/dsdo/profesorado/') or k == 'dist/descargas/DSDO_plantilla_evaluacion_criterios.xlsx'}
+        labd = lambda h: {k: v for k, v in de(h, 'dsdo').items() if k not in f2d(h)}
+        ok(rcd.returncode == 0 and labd(hcd) == labd(hf) and len(labd(hf)) >= 6 * 4 + 1,   # el catálogo alterado sigue siendo válido: el build termina
+           f'los laboratorios de Desarrollo Digital no consumen su catálogo curricular de F2: alterar dsdo.json no cambia ninguno de sus {len(labd(hf))} artefactos')
+        cambian = {k for k in f2d(hf) if f2d(hcd).get(k) != f2d(hf)[k]}
+        ok(len(f2d(hf)) == 4 and cambian == set(f2d(hf)), f'solo cambian las 4 páginas y descargas F2 de Desarrollo Digital, que sí leen el catálogo ({sorted(cambian)})')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/dsdo.json'), catd)
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado')), 'Desarrollo Digital no genera página de profesorado (F2) ni depende de ella')
+    ok(os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/index.html')) and not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/pau')),
+       'Desarrollo Digital genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     # marca de validación
     bv = lambda n: os.path.join(T, n, 'dist', 'BUILD_VALIDACION.json')
     ok(not os.path.exists(bv('completo')), 'el build completo no lleva marca de validación')

@@ -280,8 +280,10 @@ try:
             # Las páginas estáticas de F2 (profesorado, calculadora y Mis evaluaciones) llevan el selector de apariencia con data-keys vacío: no copian ni restauran
             # datos («Tu progreso» no tiene nada que copiar; los datos de Mis evaluaciones tendrán su propia copia en PR-M4b), así que el arreglo de la copia no se les aplica. Se exige que sean exactamente esas tres.
             sin_copia = sorted(os.path.relpath(h, D).replace(os.sep, '/') for h in con_panel if 'data-keys=""' in open(h, encoding='utf-8').read())
-            ok(sin_copia == ['dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/tei2/profesorado/index.html'],
-               f'E solo las tres páginas F2 llevan el selector sin claves que copiar (data-keys vacío) {sin_copia}')
+            # DSDO-7: tres páginas por cada asignatura con src/<asignatura>/f2/correspondencias.json (TI II y Desarrollo Digital)
+            con_f2 = [sid for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects'] if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json'))]
+            ok(sin_copia == sorted(f'dist/{sid}/profesorado/{p}index.html' for sid in con_f2 for p in ('calculadora/', 'evaluaciones/', '')) and 'tei2' in con_f2,
+               f'E solo las tres páginas F2 de cada asignatura con F2 ({", ".join(con_f2)}) llevan el selector sin claves que copiar (data-keys vacío) {sin_copia}')
             con = [h for h in con_panel if 'data-keys=""' not in open(h, encoding='utf-8').read()]
             mal = [os.path.relpath(h, D) for h in con if LISTA not in open(h, encoding='utf-8').read() or '/\\.cur$/.test(k)' in open(h, encoding='utf-8').read()]
             ok(len(con) >= 20 and not mal, f'E el arreglo está en las {len(con)} páginas generadas con el panel ⚙ (dist/ y out/) {mal}')
