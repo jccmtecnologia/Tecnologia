@@ -60,12 +60,12 @@ def run():
            all(item.get("tipo") != "bloque" for item in loaded["DASP"]["elementos"]),
            "DASP: seis RA y sus criterios, sin inventar bloques de saberes")
 
-    # TI I (TIN1): publicado (v0.2.0, decisión del profesor del 8-12-2026), independiente del catálogo de TI II
+    # TI I (TIN1): publicado (v0.2.1, corrección literal CE4 autorizada el 13-12-2026), independiente del catálogo de TI II
     tin1 = loaded["TIN1"]
     tin2 = read("src/curriculo/clm-d83-2022/ti.json")
     expect(tin1["id"] == "clm-d83-2022.ti1" and tin2["id"] == "clm-d83-2022.ti",
            "TIN1: catálogo propio, distinto del de TI II")
-    expect(tin1["version"] == "0.2.0" and not tin1["pendientes"],
+    expect(tin1["version"] == "0.2.1" and not tin1["pendientes"],
            "TIN1: versión 0.2.0 sin pendientes de elementos")
     expect(not any("Conformidad docente final" in t for t in tin1["pendientesDocentes"]),
            "TIN1: la conformidad docente final ya no figura como pendiente")
@@ -92,18 +92,15 @@ def run():
            and [i["codigo"] for i in dsdo["elementos"] if i["tipo"] == "bloque"] == list("ABCDEF"),
            "DSDO: criterios 1.1-6.3 y bloques A-F")
 
-    # ARQ-01 (vigilancia): las competencias de TI I y TI II están duplicadas a propósito (decisión del 8-12-2026: «duplicar y vigilar»).
-    # Cinco son idénticas; la 4 difiere solo por el artículo «la» (TI I conserva el literal oficial «de la ingeniería»).
-    # Si divergen, la prueba falla: hay que decidir (ver docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md) y no resolverlo en silencio.
+    # ARQ-01 (vigilancia): las competencias de TI I y TI II se mantienen duplicadas en catálogos independientes
+    # (decisión del 8-12-2026: «duplicar y vigilar»). Tras la corrección autorizada de CE4 (13-12-2026),
+    # las seis competencias deben coincidir literalmente. Una divergencia requiere revisión explícita.
     comp1 = {i["codigo"]: i["texto"] for i in tin1["elementos"] if i["tipo"] == "competencia"}
     comp2 = {i["codigo"]: i["texto"] for i in tin2["elementos"] if i["tipo"] == "competencia"}
     expect(sorted(comp1) == sorted(comp2) == [str(n) for n in range(1, 7)],
            f"ARQ-01: TI I y TI II deben tener las competencias 1-6 ({sorted(comp1)} / {sorted(comp2)})")
     distintas = sorted(c for c in comp1 if comp1[c] != comp2[c])
-    expect(distintas == ["4"], f"ARQ-01: solo la competencia 4 puede diferir entre TI I y TI II; difieren {distintas} (si ya no difiere ninguna, actualiza esta vigilancia y su documento)")
-    t1, t2 = comp1["4"].split(), comp2["4"].split()
-    expect("la" in t1 and t1[:t1.index("la")] + t1[t1.index("la") + 1:] == t2,
-           "ARQ-01: la competencia 4 de TI I y TI II debe diferir solo por el artículo «la»")
+    expect(not distintas, f"ARQ-01: las seis competencias deben ser idénticas; difieren {distintas}")
 
     base = loaded["DESD"]
     broken = copy.deepcopy(base)
