@@ -43,6 +43,7 @@
     "test_tei1_prog",
     "test_tei1_mat",
     "test_tei1_auto",
+    "test_tei1_sos",
     "test_dsdo_redes",
     "test_dsdo_dispositivos",
     "test_dsdo_programacion",
@@ -331,6 +332,13 @@
       "id": "test_tei1_auto",
       "path": "tools/test_tei1_auto.py",
       "scope": "Tecnología e Ingeniería I · laboratorio de sistemas automáticos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_sos",
+      "path": "tools/test_tei1_sos.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de tecnología sostenible",
       "required": true,
       "dependencies": []
     },
@@ -839,6 +847,18 @@
       ]
     },
     {
+      "id": "A39",
+      "description": "Laboratorio de tecnología sostenible de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/sostenible/"
+      ],
+      "tests": [
+        "test_tei1_sos",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A28",
       "description": "Configuración compartida de Desarrollo Digital (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
       "exact": [
@@ -1010,6 +1030,7 @@
     "TI1B": [
       "test_tei1_mat",
       "test_tei1_auto",
+      "test_tei1_sos",
       "test_build_seguro"
     ],
     "DSDO": [

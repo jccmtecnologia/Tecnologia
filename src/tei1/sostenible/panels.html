@@ -1,0 +1,181 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La energía eléctrica que llega a una vivienda se genera en centrales muy distintas, se compra y se vende en un <b>mercado</b> cada hora y se paga en una <b>factura</b>. Dentro de casa, las <b>instalaciones</b> (electricidad, agua, calefacción, comunicaciones y domótica) deciden cuánta energía se gasta y cuánta se desperdicia. Aquí vas a calcular, comparar y valorar todo ese recorrido con criterios de <b>eficiencia</b> y <b>sostenibilidad</b>.</p>
+<div class="grid">
+<div class="card"><h3>⚡ Generación</h3><p>Centrales hidráulicas, eólicas, fotovoltaicas y térmicas: potencia, energía anual, factor de capacidad, rendimiento y emisiones.</p><div class="formula">P = ρ·g·Q·H·η</div></div>
+<div class="card"><h3>📊 Mercado y factura</h3><p>Cómo se fija el precio de la electricidad en cada hora y cómo se calcula la factura de una vivienda con tarifa por periodos.</p><div class="formula">precio = oferta marginal</div></div>
+<div class="card"><h3>💡 Consumo y ahorro</h3><p>Cambio de lámparas, consumo en espera y periodo de retorno de una mejora de eficiencia.</p><div class="formula">retorno = inversión/ahorro anual</div></div>
+<div class="card"><h3>🏠 Instalaciones y autoconsumo</h3><p>Circuitos de la vivienda y caída de tensión, calefacción y agua caliente con distintos sistemas, y una instalación fotovoltaica de autoconsumo.</p><div class="formula">Q = U·A·GD·24</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La <b>potencia</b> (W, kW, MW) dice lo rápido que se transforma la energía; la <b>energía</b> (kWh, MWh, GWh) es potencia por tiempo. Se paga energía y, en la vivienda, también la potencia contratada.</li>
+<li>Ninguna transformación es perfecta: el <b>rendimiento</b> η = energía útil/energía consumida mide qué parte se aprovecha. El resto son pérdidas, casi siempre en forma de calor.</li>
+<li>Una decisión es <b>sostenible</b> cuando reduce el consumo de recursos y las emisiones a lo largo de toda la vida útil, no solo el precio de compra.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría G</b>: recorrido teórico del bloque de tecnología sostenible, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="generacion">
+<h2>Simulación 1 · Centrales de generación eléctrica</h2>
+<p>Elige una tecnología y ajusta sus datos. Calcula la <b>potencia</b> eléctrica, la <b>energía</b> que produce en un año, su <b>factor de capacidad</b>, la energía primaria que necesita, su <b>rendimiento</b> y sus <b>emisiones</b> directas de CO₂.</p>
+<div class="lab">
+<div class="card">
+<label for="geT">Tecnología</label><select id="geT"><option value="hidraulica" selected>Central hidráulica</option><option value="eolica">Parque eólico</option><option value="fotovoltaica">Planta solar fotovoltaica</option><option value="termica">Central térmica</option></select>
+<div class="vrow geHi"><div><label for="geQ">Caudal Q: <b id="geQV">40</b> m³/s</label><input id="geQ" type="range" min="1" max="200" step="1" value="40"></div>
+<div><label for="geH">Salto neto H: <b id="geHV">80</b> m</label><input id="geH" type="range" min="10" max="300" step="5" value="80"></div>
+<div><label for="geEta">Rendimiento global η: <b id="geEtaV">88</b> %</label><input id="geEta" type="range" min="70" max="95" step="1" value="88"></div></div>
+<div class="vrow geEo" hidden><div><label for="geN">Aerogeneradores: <b id="geNV">20</b></label><input id="geN" type="range" min="1" max="50" step="1" value="20"></div>
+<div><label for="geD">Diámetro del rotor D: <b id="geDV">100</b> m</label><input id="geD" type="range" min="40" max="150" step="5" value="100"></div>
+<div><label for="geV">Velocidad del viento v: <b id="geVV">9</b> m/s</label><input id="geV" type="range" min="0" max="30" step="0.5" value="9"></div>
+<div><label for="geCp">Coeficiente de potencia C<sub>p</sub>: <b id="geCpV">40</b> %</label><input id="geCp" type="range" min="20" max="50" step="1" value="40"></div>
+<div><label for="gePn">Potencia nominal: <b id="gePnV">3</b> MW</label><input id="gePn" type="range" min="1" max="6" step="0.5" value="3"></div></div>
+<div class="vrow geFv" hidden><div><label for="gePp">Potencia pico: <b id="gePpV">50</b> MWp</label><input id="gePp" type="range" min="1" max="200" step="1" value="50"></div>
+<div><label for="geIr">Irradiación anual: <b id="geIrV">1800</b> kWh/m²</label><input id="geIr" type="range" min="1200" max="2200" step="50" value="1800"></div>
+<div><label for="gePR">Rendimiento de la instalación PR: <b id="gePRV">80</b> %</label><input id="gePR" type="range" min="60" max="90" step="1" value="80"></div>
+<div><label for="geEm">Eficiencia del módulo: <b id="geEmV">21</b> %</label><input id="geEm" type="range" min="15" max="24" step="0.5" value="21"></div></div>
+<div class="vrow geTe" hidden><div><label for="geC">Combustible</label><select id="geC"><option value="gas" selected>Gas natural (ciclo combinado)</option><option value="carbon">Carbón</option></select></div>
+<div><label for="geP">Potencia eléctrica: <b id="gePV">400</b> MW</label><input id="geP" type="range" min="50" max="1000" step="10" value="400"></div>
+<div><label for="geEt">Rendimiento η: <b id="geEtV">55</b> %</label><input id="geEt" type="range" min="30" max="62" step="1" value="55"></div></div>
+<div class="geHo"><label for="geHo">Horas equivalentes al año: <b id="geHoV">3000</b> h</label><input id="geHo" type="range" min="500" max="8000" step="100" value="3000"></div>
+<div class="playbar"><button class="btn" type="button" id="geRes">↺ Valores del ejemplo</button></div>
+<p id="geTxt"></p>
+</div>
+<div class="card"><h3>Del recurso a la electricidad</h3><div class="svgstage" id="geFig"></div></div>
+</div>
+<div class="kgrid" id="geKp"></div>
+</section>
+
+<section class="panel" id="mercado">
+<h2>Simulación 2 · Mercado eléctrico y factura</h2>
+<h3>A · Casación del mercado en una hora</h3>
+<p>Cada central ofrece una cantidad de energía a un precio. Las ofertas se ordenan de la más barata a la más cara y se aceptan hasta cubrir la <b>demanda</b>: la última oferta necesaria, la <b>marginal</b>, fija el precio que cobran todas. Cambia el viento, el sol, el precio del gas y el de los derechos de CO₂.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="mkD">Demanda de la hora: <b id="mkDV">44 000</b> MW</label><input id="mkD" type="range" min="20000" max="45000" step="500" value="44000"></div>
+<div><label for="mkW">Viento disponible: <b id="mkWV">35</b> %</label><input id="mkW" type="range" min="0" max="80" step="1" value="35"></div>
+<div><label for="mkS">Sol disponible: <b id="mkSV">40</b> %</label><input id="mkS" type="range" min="0" max="80" step="1" value="40"></div></div>
+<div class="vrow"><div><label for="mkG">Precio del gas: <b id="mkGV">35</b> €/MWh</label><input id="mkG" type="range" min="10" max="120" step="1" value="35"></div>
+<div><label for="mkC">Precio del CO₂: <b id="mkCV">70</b> €/t</label><input id="mkC" type="range" min="0" max="150" step="1" value="70"></div></div>
+<div class="playbar"><button class="btn" type="button" id="mkRes">↺ Valores del ejemplo</button></div>
+<p id="mkTxt"></p>
+</div>
+<div class="card"><h3>Curva de oferta y demanda</h3><div class="svgstage" id="mkFig"></div><div class="tblwrap" id="mkTab"></div></div>
+</div>
+<div class="kgrid" id="mkKp"></div>
+<h3>B · Factura de la luz de una vivienda</h3>
+<p>Una factura mensual (30 días) con discriminación horaria: <b>punta</b>, <b>llano</b> y <b>valle</b>. Se paga la potencia contratada, la energía consumida, el impuesto eléctrico, el alquiler del contador y el IVA. Prueba a <b>desplazar</b> consumo de la punta al valle (poner la lavadora por la noche).</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="faPc">Potencia contratada: <b id="faPcV">4,6</b> kW</label><input id="faPc" type="range" min="2.3" max="9.2" step="0.1" value="4.6"></div>
+<div><label for="faE">Consumo del mes: <b id="faEV">270</b> kWh</label><input id="faE" type="range" min="50" max="800" step="10" value="270"></div></div>
+<div class="vrow"><div><label for="faPu">Consumo en punta: <b id="faPuV">30</b> %</label><input id="faPu" type="range" min="0" max="100" step="1" value="30"></div>
+<div><label for="faVa">Consumo en valle: <b id="faVaV">40</b> %</label><input id="faVa" type="range" min="0" max="100" step="1" value="40"></div>
+<div><label for="faD">Punta desplazada al valle: <b id="faDV">0</b> %</label><input id="faD" type="range" min="0" max="100" step="5" value="0"></div></div>
+<div class="playbar"><button class="btn" type="button" id="faRes">↺ Valores del ejemplo</button></div>
+<p id="faTxt"></p>
+</div>
+<div class="card"><h3>¿Qué se paga?</h3><div class="svgstage" id="faFig"></div></div>
+</div>
+<div class="kgrid" id="faKp"></div>
+</section>
+
+<section class="panel" id="consumo">
+<h2>Simulación 3 · Consumo sostenible y ahorro</h2>
+<h3>A · Cambio de iluminación</h3>
+<p>Compara dos tipos de lámpara para la misma luz: consumo, coste de la energía, lámparas que hay que comprar en <b>10 años</b>, inversión y <b>periodo de retorno</b>. El precio de la electricidad y el factor de emisión del sistema eléctrico se usan también en la parte B.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="lpA">Lámpara actual</label><select id="lpA"><option value="incandescente">Incandescente (60 W)</option><option value="halogena" selected>Halógena (42 W)</option><option value="compacta">Fluorescente compacta (14 W)</option><option value="led">LED (8,5 W)</option></select></div>
+<div><label for="lpB">Lámpara nueva</label><select id="lpB"><option value="incandescente">Incandescente (60 W)</option><option value="halogena">Halógena (42 W)</option><option value="compacta">Fluorescente compacta (14 W)</option><option value="led" selected>LED (8,5 W)</option></select></div></div>
+<div class="vrow"><div><label for="lpN">Número de lámparas: <b id="lpNV">12</b></label><input id="lpN" type="range" min="1" max="40" step="1" value="12"></div>
+<div><label for="lpH">Horas de uso al día: <b id="lpHV">4</b> h</label><input id="lpH" type="range" min="0.5" max="12" step="0.5" value="4"></div></div>
+<div class="vrow"><div><label for="lpPr">Precio de la electricidad: <b id="lpPrV">0,15</b> €/kWh</label><input id="lpPr" type="range" min="0.05" max="0.4" step="0.01" value="0.15"></div>
+<div><label for="lpF">Factor de emisión: <b id="lpFV">0,15</b> kg CO₂/kWh</label><input id="lpF" type="range" min="0.05" max="0.5" step="0.01" value="0.15"></div></div>
+<div class="playbar"><button class="btn" type="button" id="lpRes">↺ Valores del ejemplo</button></div>
+<p id="lpTxt"></p>
+</div>
+<div class="card"><h3>Coste acumulado en 10 años</h3><div class="svgstage" id="lpFig"></div></div>
+</div>
+<div class="kgrid" id="lpKp"></div>
+<h3>B · Consumo en espera (stand-by)</h3>
+<p>Televisores, cargadores, descodificadores o el microondas consumen aunque no se usen. Calcula lo que cuesta al año ese consumo «fantasma» y cuánto se ahorra con una regleta con interruptor.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="eeN">Aparatos en espera: <b id="eeNV">8</b></label><input id="eeN" type="range" min="1" max="20" step="1" value="8"></div>
+<div><label for="eeW">Potencia en espera media: <b id="eeWV">3</b> W</label><input id="eeW" type="range" min="0.5" max="10" step="0.5" value="3"></div>
+<div><label for="eeH">Horas en espera al día: <b id="eeHV">20</b> h</label><input id="eeH" type="range" min="1" max="24" step="1" value="20"></div></div>
+</div>
+<div class="card"><div class="kgrid" id="eeKp"></div><p id="eeTxt"></p></div>
+</div>
+</section>
+
+<section class="panel" id="instalaciones">
+<h2>Simulación 4 · Instalaciones de la vivienda</h2>
+<h3>A · Circuitos de la instalación eléctrica</h3>
+<p>Cada circuito interior de una vivienda tiene un <b>interruptor automático (PIA)</b> y una <b>sección mínima</b> de cable. Comprueba si un receptor cabe en el circuito, qué <b>caída de tensión</b> produce el cable (máximo orientativo del 3 %) y cuánta energía se pierde en él.</p>
+<div class="lab">
+<div class="card">
+<label for="ieC">Circuito</label><select id="ieC"><option value="C1">C1 · Iluminación (PIA 10 A, 1,5 mm²)</option><option value="C2" selected>C2 · Tomas de uso general (PIA 16 A, 2,5 mm²)</option><option value="C3">C3 · Cocina y horno (PIA 25 A, 6 mm²)</option><option value="C4">C4 · Lavadora, lavavajillas y termo (PIA 20 A, 4 mm²)</option><option value="C5">C5 · Tomas de baño y cocina (PIA 16 A, 2,5 mm²)</option></select>
+<div class="vrow"><div><label for="ieP">Potencia conectada P: <b id="iePV">2300</b> W</label><input id="ieP" type="range" min="100" max="7000" step="50" value="2300"></div>
+<div><label for="ieL">Longitud del circuito L: <b id="ieLV">15</b> m</label><input id="ieL" type="range" min="2" max="40" step="1" value="15"></div></div>
+<div class="vrow"><div><label for="ieS">Sección del cable S</label><select id="ieS"><option value="1.5">1,5 mm²</option><option value="2.5" selected>2,5 mm²</option><option value="4">4 mm²</option><option value="6">6 mm²</option><option value="10">10 mm²</option></select></div>
+<div><label for="ieFp">Factor de potencia cos φ: <b id="ieFpV">1</b></label><input id="ieFp" type="range" min="0.8" max="1" step="0.01" value="1"></div></div>
+<div class="playbar"><button class="btn" type="button" id="ieRes">↺ Valores del ejemplo</button></div>
+<p id="ieTxt"></p>
+</div>
+<div class="card"><h3>Comprobaciones del circuito</h3><div class="svgstage" id="ieFig"></div></div>
+</div>
+<div class="kgrid" id="ieKp"></div>
+<h3>B · Calefacción y agua caliente sanitaria</h3>
+<p>La vivienda pierde calor por su envolvente (muros, cubierta y ventanas) según su <b>transmitancia</b> U y el clima del lugar (<b>grados-día</b>). Añade el agua caliente, un posible aporte <b>solar térmico</b> y elige el sistema: compara energía, coste y emisiones.</p>
+<div class="lab">
+<div class="card">
+<label for="clSis">Sistema de calefacción y ACS</label><select id="clSis"><option value="gas" selected>Caldera de gas natural (η = 92 %)</option><option value="gasoleo">Caldera de gasóleo (η = 88 %)</option><option value="electrico">Radiadores y termo eléctricos (η = 100 %)</option><option value="bomba">Bomba de calor · aerotermia (COP = 3,5)</option><option value="biomasa">Caldera de biomasa · pellets (η = 85 %)</option></select>
+<div class="vrow"><div><label for="clU">Transmitancia media U: <b id="clUV">1,2</b> W/m²·K</label><input id="clU" type="range" min="0.3" max="2.5" step="0.1" value="1.2"></div>
+<div><label for="clA">Superficie de la envolvente A: <b id="clAV">250</b> m²</label><input id="clA" type="range" min="100" max="400" step="10" value="250"></div>
+<div><label for="clGD">Grados-día del lugar: <b id="clGDV">2000</b> °C·día</label><input id="clGD" type="range" min="800" max="3000" step="50" value="2000"></div></div>
+<div class="vrow"><div><label for="clL">Agua caliente: <b id="clLV">140</b> L/día</label><input id="clL" type="range" min="50" max="300" step="10" value="140"></div>
+<div><label for="clFs">Fracción solar del ACS: <b id="clFsV">0</b> %</label><input id="clFs" type="range" min="0" max="80" step="5" value="0"></div></div>
+<div class="playbar"><button class="btn" type="button" id="clRes">↺ Valores del ejemplo</button></div>
+<p id="clTxt"></p>
+</div>
+<div class="card"><h3>Comparación de sistemas para esta vivienda</h3><div class="svgstage" id="clFig"></div></div>
+</div>
+<div class="kgrid" id="clKp"></div>
+</section>
+
+<section class="panel" id="autoconsumo">
+<h2>Simulación 5 · Energías renovables: autoconsumo fotovoltaico</h2>
+<p>Una vivienda instala paneles fotovoltaicos en su tejado. La energía que se produce mientras se consume es <b>autoconsumida</b> y no se compra; la que sobra se vierte a la red como <b>excedente</b> y se compensa en la factura (como mucho, hasta el coste de la energía comprada). Calcula la cobertura, el ahorro y el periodo de retorno.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="auKw">Potencia instalada: <b id="auKwV">3</b> kWp</label><input id="auKw" type="range" min="1" max="10" step="0.5" value="3"></div>
+<div><label for="auHe">Producción específica: <b id="auHeV">1500</b> kWh/kWp</label><input id="auHe" type="range" min="1000" max="1900" step="50" value="1500"></div>
+<div><label for="auC">Consumo anual: <b id="auCV">3500</b> kWh</label><input id="auC" type="range" min="1500" max="8000" step="100" value="3500"></div></div>
+<div class="vrow"><div><label for="auS">Producción autoconsumida: <b id="auSV">45</b> %</label><input id="auS" type="range" min="20" max="90" step="1" value="45"></div>
+<div><label for="auPc">Precio de compra: <b id="auPcV">0,15</b> €/kWh</label><input id="auPc" type="range" min="0.08" max="0.35" step="0.01" value="0.15"></div>
+<div><label for="auPe">Compensación de excedentes: <b id="auPeV">0,05</b> €/kWh</label><input id="auPe" type="range" min="0" max="0.1" step="0.005" value="0.05"></div>
+<div><label for="auCi">Coste de la instalación: <b id="auCiV">1200</b> €/kWp</label><input id="auCi" type="range" min="800" max="2000" step="50" value="1200"></div></div>
+<div class="playbar"><button class="btn" type="button" id="auRes">↺ Valores del ejemplo</button></div>
+<p id="auTxt"></p>
+</div>
+<div class="card"><h3>Producción y consumo mes a mes (reparto orientativo)</h3><div class="svgstage" id="auFig"></div></div>
+</div>
+<div class="kgrid" id="auKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: central hidráulica, aerogenerador, factura simplificada, mejora de eficiencia, caída de tensión de un circuito y pérdidas por transmisión de una vivienda. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>💧 Central hidráulica</h3><div class="vrow"><div><label for="c1q">Q (m³/s)</label><input id="c1q" type="text" value="40" inputmode="decimal"></div><div><label for="c1h">H (m)</label><input id="c1h" type="text" value="80" inputmode="decimal"></div><div><label for="c1e">η (%)</label><input id="c1e" type="text" value="88" inputmode="decimal"></div><div><label for="c1t">Horas al año</label><input id="c1t" type="text" value="3000" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🌬️ Aerogenerador</h3><div class="vrow"><div><label for="c2d">D (m)</label><input id="c2d" type="text" value="100" inputmode="decimal"></div><div><label for="c2v">v (m/s)</label><input id="c2v" type="text" value="9" inputmode="decimal"></div><div><label for="c2c">C<sub>p</sub> (%)</label><input id="c2c" type="text" value="40" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🧾 Factura simplificada</h3><div class="vrow"><div><label for="c3p">Potencia (kW)</label><input id="c3p" type="text" value="4,6" inputmode="decimal"></div><div><label for="c3e">Energía (kWh)</label><input id="c3e" type="text" value="270" inputmode="decimal"></div><div><label for="c3m">Precio energía (€/kWh)</label><input id="c3m" type="text" value="0,14" inputmode="decimal"></div><div><label for="c3k">Precio potencia (€/kW·día)</label><input id="c3k" type="text" value="0,08" inputmode="decimal"></div><div><label for="c3d">Días</label><input id="c3d" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>💡 Mejora de eficiencia</h3><div class="vrow"><div><label for="c4a">P antes (W)</label><input id="c4a" type="text" value="2000" inputmode="decimal"></div><div><label for="c4b">P después (W)</label><input id="c4b" type="text" value="600" inputmode="decimal"></div><div><label for="c4h">Horas al año</label><input id="c4h" type="text" value="800" inputmode="decimal"></div><div><label for="c4p">Precio (€/kWh)</label><input id="c4p" type="text" value="0,15" inputmode="decimal"></div><div><label for="c4i">Inversión (€)</label><input id="c4i" type="text" value="900" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🔌 Caída de tensión</h3><div class="vrow"><div><label for="c5p">P (W)</label><input id="c5p" type="text" value="3450" inputmode="decimal"></div><div><label for="c5l">L (m)</label><input id="c5l" type="text" value="20" inputmode="decimal"></div><div><label for="c5s">S (mm²)</label><input id="c5s" type="text" value="2,5" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🧱 Pérdidas por transmisión</h3><div class="vrow"><div><label for="c6u">U (W/m²·K)</label><input id="c6u" type="text" value="0,8" inputmode="decimal"></div><div><label for="c6a">A (m²)</label><input id="c6a" type="text" value="300" inputmode="decimal"></div><div><label for="c6g">Grados-día</label><input id="c6g" type="text" value="1800" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
