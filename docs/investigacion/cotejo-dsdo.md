@@ -11,11 +11,11 @@
 
 | Norma | Boletín | Fecha | Páginas | URL oficial | Consulta |
 |---|---|---:|---:|---|---:|
-| Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Desarrollo Digital: pp. 24810–24815; artículo 15: pp. 24738–24739; horario: anexo IV, p. 25072 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
+| Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Desarrollo Digital: pp. 24810–24815; artículo 15: pp. 24738–24739; horario original: anexo IV, p. 25072 (posteriormente modificado por D19/2024, pp. 11834–11848; fila actual de DSDO no extraída) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | p. 5141 | https://educacion.castillalamancha.es/biblioteca-normativa/bachillerato/bachillerato/curriculo/correccion-de-errores-del-decreto-832022-de-12-de-julio | 13-12-2026 |
 | Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | pp. 11834–11848; el campo `paginas` del catálogo está vacío | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm | 13-12-2026 |
 
-La ficha oficial del currículo sitúa Desarrollo Digital entre las optativas propias de la comunidad de 1.º de Bachillerato. El anexo IV asigna 4 horas semanales en 1.º. El Decreto 19/2024 modifica el marco de materias optativas de Bachillerato; no se ha identificado una modificación de los textos de competencias, criterios o saberes de Desarrollo Digital.
+El Decreto 83/2022 sitúa Desarrollo Digital entre las optativas propias de la comunidad de 1.º de Bachillerato. El anexo IV original (p. 25072) queda afectado por la actualización de horarios del Decreto 19/2024 (pp. 11834–11848). No se ha extraído la fila actual de DSDO en esta sesión; por tanto, no se declara vigente la carga horaria original. No se ha identificado una modificación del texto de competencias, criterios o saberes.
 
 ## Resultado
 
