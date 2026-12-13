@@ -749,6 +749,7 @@
       "exact": [
         "README.md",
         "PROTOCOLO_TRABAJO_EDUCAPP.md",
+        "CLAUDE.md",
         "LICENSE"
       ],
       "no_tests": true

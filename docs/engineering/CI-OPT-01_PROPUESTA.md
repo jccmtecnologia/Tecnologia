@@ -111,6 +111,7 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
 5. Valorar en un scope independiente las correcciones R1–R3, R6 y R7; no forman parte de esta fase.
 6. Propuesta de activación parcial (fase 2 en ramas, puerta antes de fusionar) y prioridad de la fase 3: [`CI-OPT-01_ACTIVACION_PARCIAL.md`](CI-OPT-01_ACTIVACION_PARCIAL.md) (11-12-2026, sin implementar).
 7. Diseño detallado de la fase 3 (paralelización por grupos, puerta, equivalencia con `test_all.sh` y plan en tres pasos): [`CI-OPT-01_FASE3_PARALELIZACION.md`](CI-OPT-01_FASE3_PARALELIZACION.md) (11-12-2026, sin implementar).
+8. **Criterio de salida del modo sombra cumplido (13-12-2026):** [`CI-OPT-01_REVISION_SOMBRA.md`](CI-OPT-01_REVISION_SOMBRA.md). Se revisaron 159 runs comparables (112 de ramas): las 27 pruebas `FAIL` estaban todas dentro de la selección propuesta y no hubo ninguna excepción. La activación de las fases 2 y 3 sigue pendiente de la decisión del usuario.
 9. **Decisiones del 13-12-2026:**
    - Fase 3 activada (paso 2: matriz de grupos, `puerta` y `equivalencia`; ver [`CI-OPT-01_FASE3_PARALELIZACION.md`](CI-OPT-01_FASE3_PARALELIZACION.md) §6).
    - Fase 2 aplazada.

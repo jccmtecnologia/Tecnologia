@@ -7,6 +7,7 @@
 Documentos relacionados:
 
 - [`PROTOCOLO_TRABAJO_EDUCAPP.md`](../../PROTOCOLO_TRABAJO_EDUCAPP.md): roles, autoridad de las decisiones, autorizaciones y flujo de trabajo. Esta política **no lo sustituye**: lo complementa en lo técnico (cómo se valida y cómo se usa la CI).
+- [`CLAUDE.md`](../../CLAUDE.md): resumen operativo de estas reglas para las sesiones de Claude (rama, guarda F1/F2, pruebas nuevas, fusión, paradas y delegación entre modelos).
 - [`INVENTARIO_PRUEBAS.md`](INVENTARIO_PRUEBAS.md): inventario de pruebas, clasificación y matriz de activación por archivos modificados.
 - [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md): riesgos de paralelización y estado de la fase 1 en modo sombra; las fases de ejecución selectiva y paralelización siguen pendientes.
 - [`../DIAGRAMA_DEPENDENCIAS.md`](../DIAGRAMA_DEPENDENCIAS.md): ramas, PR, módulos y dependencias.
@@ -133,7 +134,7 @@ La suite global (N4) es obligatoria solo en estos casos:
 
 ### 7.4 Cambios solo documentales
 
-Un cambio limitado a `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md` o `LICENSE` no altera la salida del build (por inspección de `build.py`: no lee esos archivos). Su validación es: diff limitado a esas rutas, enlaces relativos existentes y revisión del contenido. Con la fase 1 de CI-OPT-01 en modo sombra, la CI sigue ejecutando la suite global completa también en estas ramas. El selector puede informar `NO APLICA` para pruebas funcionales, pero ese estado solo describe la propuesta y no convierte la suite real ni las pruebas no ejecutadas en PASS.
+Un cambio limitado a `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `CLAUDE.md` o `LICENSE` no altera la salida del build (por inspección de `build.py`: no lee esos archivos). Su validación es: diff limitado a esas rutas, enlaces relativos existentes y revisión del contenido. Con la fase 1 de CI-OPT-01 en modo sombra, la CI sigue ejecutando la suite global completa también en estas ramas. El selector puede informar `NO APLICA` para pruebas funcionales, pero ese estado solo describe la propuesta y no convierte la suite real ni las pruebas no ejecutadas en PASS.
 
 ### 7.5 Pruebas nuevas
 

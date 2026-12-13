@@ -125,7 +125,7 @@ Las tres pruebas se ejecutan incondicionalmente al final de `tools/test_all.sh`;
    | `informaticos/kit.js`, `pauq.js`, `lab.css` | `proyectos`, `sostenible` |
 
 4. **F2 lee F1, F1 no lee F2.** `validar_correspondencias.py` y la página del profesorado leen `asignatura.json` y los `lab.json` (nombres y bloques); F1 no lee nada de F2. La guarda F2/F1 depende de la historia git (`fetch-depth: 0` en `pages.yml` desde la integración de PR #15 (`aae5b6a`)).
-5. **Archivos que no entran en el build:** `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` (por inspección de `build.py` y de las herramientas que llama).
+5. **Archivos que no entran en el build:** `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `CLAUDE.md`, `LICENSE` (por inspección de `build.py` y de las herramientas que llama).
 
 ## 4. Matriz de activación por archivos modificados [Propuesta]
 
@@ -153,7 +153,7 @@ Regla general: se ejecuta la **unión** de los conjuntos de todos los archivos m
 | A16 | `src/f2/**` | `test_profesorado` | N1 |
 | A17 | `tools/guarda_f2.py`, `tools/test_guarda_f2.py` | `test_guarda_f2`, `test_profesorado` | N1+N3 |
 | A18 | `tools/test_<x>.py` o `tools/test_<x>.mjs` (una prueba) | Esa prueba; comprobar también sus dependencias declaradas | N1 |
-| A19 | `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `LICENSE` | Ninguna prueba de ejecución: validación documental (CI_POLICY §7.4). Resultado: `NO APLICA`, no PASS. | — |
+| A19 | `docs/**`, `README.md`, `PROTOCOLO_TRABAJO_EDUCAPP.md`, `CLAUDE.md`, `LICENSE` | Ninguna prueba de ejecución: validación documental (CI_POLICY §7.4). Resultado: `NO APLICA`, no PASS. | — |
 | A20 | Cualquier otra ruta | **Global** (regla de seguridad) | N4 |
 | A21 | `src/<asignatura>/consulta.json`, `src/<asignatura>/<lab>/consulta.json`, `tools/fuentes_enlaces.py` | `test_fuentes_enlaces`, `test_nucleo` (accesibilidad de portales y laboratorios) | N1+N3 |
 
