@@ -22,7 +22,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | Orden 179/2025, de 9 de diciembre | DOCM n.º 240 | 12-12-2025 | 40964–40983 | https://educacion.castillalamancha.es/sites/default/files/2026-01/ORDEN%20179-2025%20dise%C3%B1o%2C%20solicitud%2C%20autorizaci%C3%B3n%20y%20oferta%20materias%20optativas%20Educaci%C3%B3n%20Secundaria_1.pdf |
 | Real Decreto 659/2023, de 18 de julio | BOE n.º 174 | 22-07-2023 | 106430–106431 (anexo VII) | https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf |
 | Real Decreto 658/2024, de 9 de julio | BOE n.º 166 | 10-07-2024 | 86592 (art. 2.28) | https://www.boe.es/eli/es/rd/2024/07/09/658 |
-| Decreto 80/2024, de 5 de noviembre | DOCM n.º 218 | 11-11-2024 | 38074 (Anexo IA-3.18) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf#page=57 |
+| Decreto 80/2024, de 5 de noviembre | DOCM n.º 218 | 11-11-2024 | 38074 (Anexo IA-3.18) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf |
 | Corrección de errores del Decreto 80/2024 | DOCM n.º 31 | 14-02-2025 | 6099 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf |
 | Real Decreto 243/2022, de 5 de abril | BOE n.º 82 | 06-04-2022 | Páginas no consignadas en el alias TI2 | https://www.boe.es/eli/es/rd/2022/04/05/243/con |
 | Orden 187/2022, de 27 de septiembre | DOCM | Año 2022; número y fecha exacta de publicación no confirmados en la vista oficial consultada | Páginas no confirmadas | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 |
