@@ -132,6 +132,7 @@ En el run 5, la `puerta` y la `equivalencia` esperaron un runner libre porque la
 - La `puerta` publica una tabla de pruebas y segundos por grupo y el artefacto `ci-opt-01-puerta-<run_id>` (`ejecutar_grupo.py --puerta … --output`).
 - `ejecutar_grupo.py --equivalencia` se conserva para repetir la comparación si alguna vez hace falta.
 - `tools/test_all.sh` no cambia: sigue siendo la entrada de la suite global en local, y la cobertura de `grupos_plan` exige que la unión de `grupos_ci` sea exactamente su lista.
+- `test_aislamiento` (sección del contrato de publicación): antes comprobaba que `pages.yml` ejecutaba `tools/test_all.sh`. Ahora comprueba el mismo riesgo con el workflow nuevo: el único `python3 build.py` del workflow va sin opciones, se publica `dist/` y `deploy` depende de la `puerta`. Se detectó en el primer run de esta PR (49120876498, grupo TI1 en FAIL).
 - Se actualizan `CI_POLICY.md` (§3 y §7.3), `INVENTARIO_PRUEBAS.md` (§1), `README.md` y `CLAUDE.md` (§4 y el §7 nuevo, sobre el trabajo preparado por otros asistentes).
 
 ### 7.3 Pendiente

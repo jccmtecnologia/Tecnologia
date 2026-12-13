@@ -307,8 +307,14 @@ try:
     ok(huellas(R4) == pub, 'ningún intento rechazado modifica la distribución publicable')
     wf, ta = leer(os.path.join(D, '.github/workflows/pages.yml')), leer(os.path.join(D, 'tools/test_all.sh'))
     builds = re.findall(r'^\s*python3 build\.py[^\n]*', ta, re.M)
-    ok(builds == ['python3 build.py || exit 1'] and re.search(r'sh (-x )?tools/test_all\.sh', wf) and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf),
-       'el CI publica dist/ tras tools/test_all.sh, cuyo único build es el completo sin opciones')
+    # CI-OPT-01 fase 3 (13-12-2026): la suite la ejecutan los grupos paralelos (ejecutar_grupo.py, mismo build completo) y el
+    # trabajo build genera dist/ para Pages. El contrato sigue siendo el mismo: lo publicado sale del build completo sin opciones
+    # y solo se publica si la suite global (la puerta de todos los grupos) ha pasado.
+    wf_builds = re.findall(r'python3 build\.py[^\n]*', wf)
+    ok(builds == ['python3 build.py || exit 1'] and wf_builds == ['python3 build.py']
+       and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf)
+       and re.search(r'^  deploy:[\s\S]*?needs: \[[^\]]*\bpuerta\b[^\]]*\]', wf, re.M),
+       'el CI publica dist/ del build completo sin opciones y solo tras la puerta de la suite global; test_all.sh solo usa ese build')
 
     # ---------------------------------------------------------------- E. errores que solo aparecen en el navegador
     print('— E. Errores de ejecución en el navegador')
