@@ -19,14 +19,14 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | Decreto 83/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DSDO 24810–24815; TI1 25060–25065; TI2 25060–25067 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | 5141 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf |
 | Decreto 19/2024, de 9 de abril | DOCM n.º 74 | 16-04-2024 | Decreto 11834–11848; horario de TI1, 11844 | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm |
-| Orden 179/2025, de 9 de diciembre | DOCM n.º 240 | 12-12-2025 | 40964–40983 | https://educacion.castillalamancha.es/sites/default/files/2026-01/ORDEN%20179-2025%20dise%C3%B1o%2C%20solicitud%2C%20autorizaci%C3%B3n%20y%20oferta%20materias%20optativas%20Educaci%C3%B3n%20Secundaria_1.pdf |
+| Orden 179/2025, de 9 de diciembre | DOCM n.º 240 | 12-12-2025 | 40964–40983 | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2025%2F12%2F12%2Fhtml%2F2025_9522.html&tipo=rutaDocm |
 | Real Decreto 659/2023, de 18 de julio | BOE n.º 174 | 22-07-2023 | 106430–106431 (anexo VII) | https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf |
 | Real Decreto 658/2024, de 9 de julio | BOE n.º 166 | 10-07-2024 | 86592 (art. 2.28) | https://www.boe.es/eli/es/rd/2024/07/09/658 |
 | Decreto 80/2024, de 5 de noviembre | DOCM n.º 218 | 11-11-2024 | 38074 (Anexo IA-3.18) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf |
 | Corrección de errores del Decreto 80/2024 | DOCM n.º 31 | 14-02-2025 | 6099 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf |
 | Real Decreto 243/2022, de 5 de abril | BOE n.º 82 | 06-04-2022 | Páginas no consignadas en el alias TI2 | https://www.boe.es/eli/es/rd/2022/04/05/243/con |
-| Orden 187/2022, de 27 de septiembre | DOCM | Fecha de la disposición confirmada por el ELI oficial: 27-09-2022; número y fecha de publicación en DOCM pendientes de confirmar | Páginas no confirmadas | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 |
-| Decreto 61/2013, de 3 de septiembre | DOCM n.º 173 | 06-09-2013 | Inicio del decreto: 24233; final pendiente de confirmar | https://docm.jccm.es/docm/eli/es-cm/d/2013/09/03/61 |
+| Orden 187/2022, de 27 de septiembre | DOCM n.º 189 | 30-09-2022 | 33900–33916 | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 (ELI); PDF oficial: https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20187-2022%20evaluaci%C3%B3n%20Bachillerato.pdf |
+| Decreto 61/2013, de 3 de septiembre | DOCM n.º 173 | 06-09-2013 | Inicio: p. 24233; extensión final pendiente de cotejo en el PDF oficial | https://docm.jccm.es/docm/eli/es-cm/d/2013/09/03/61 |
 | Documento curricular JCCM «Módulo GS — Digitalización aplicada a los sectores productivos» | Educación JCCM (documento oficial no normativo) | Ruta del archivo: 2025-02; fecha exacta de publicación no indicada | Paginación no necesaria para la ficha web; PDF descargable | https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf |
 
 ## Resultado
@@ -40,7 +40,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | `d82-2022` | `clm-d82-2022.tecd` | Número, fecha, páginas 24700–24707 y URL coinciden. |
 | `corr-d82-2024` | DESD, PROR, TECD | DOCM n.º 31, 13-02-2024, pp. 5381–5382 y URL oficial coinciden. |
 | `d31-2024` | DESD, PROR, TECD | DOCM n.º 126, 02-07-2024, pp. 20763–20769 y URL oficial coinciden. |
-| `o179-2025` | No aparece en los catálogos ni en el registro común | **Falta en `fuentes.json`**, pese a figurar en `docs/JCCM-CURRICULUM-SOURCES.md`. El DOCM oficial confirma DOCM n.º 240, 12-12-2025, pp. 40964–40983. Regula la oferta de optativas y enumera Desarrollo Digital en 2.º ESO y Proyectos de Robótica en 4.º ESO; no sustituye el texto curricular de los anexos del Decreto 82/2022. |
+| `o179-2025` | No aparece en los catálogos ni en el registro común | El DOCM oficial confirma DOCM n.º 240, 12-12-2025, pp. 40964–40983. Regula el diseño, solicitud, autorización y oferta de materias optativas definidas por los centros en ESO; es relevante para la oferta de Desarrollo Digital y Proyectos de Robótica, pero no sustituye el texto curricular de los anexos del Decreto 82/2022. Se recomienda mantenerla como referencia contextual de oferta, no como fuente de competencias, criterios o saberes. |
 
 ### Normas Bachillerato
 
@@ -52,7 +52,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | `d19-2024-dsdo` | TI1 | URL, número y fecha coinciden, pero las páginas siguen nulas. La publicación oficial confirma que Tecnología e Ingeniería I aparece en el horario de 1.º Bachillerato en la p. 11844; se propone completar el localizador, pero no se aplica porque TI1 está publicado. |
 | `d19-2024-dsdo` | TI2 | La URL local heredada usa el dominio `castillalamancha.es`, y las páginas están sin consignar. El registro común sí tiene el enlace DOCM oficial. TI2 está publicado: no se modifica. |
 | `rd243-2022` | TI2 | El registro común tiene enlace BOE al texto consolidado y metadatos de publicación (BOE n.º 82, 06-04-2022). El alias local de TI2 mantiene URL y páginas nulas. No se modifica el catálogo publicado. |
-| `o187-2022` | TI2 | El registro común tiene enlace ELI oficial, pero fecha limitada al año, sin número de boletín ni páginas confirmados. El alias local de TI2 conserva fecha parcial, número, páginas y URL nulos. No se inventan los datos ni se modifica el catálogo publicado. |
+| `o187-2022` | TI2 | El registro común conserva el enlace ELI oficial. La ficha oficial de Educación JCCM confirma DOCM n.º 189, 30-09-2022, y el PDF oficial permite localizar la Orden en pp. 33900–33916. Se puede completar `publicacion` del registro común; el alias local de TI2 conserva fecha parcial, número, páginas y URL nulos por tratarse de un catálogo publicado. |
 
 ### Formación Profesional — DASP
 
@@ -63,14 +63,14 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | `d80-2024` | DOCM n.º 218, 11-11-2024, p. 38074 (Anexo IA-3.18). URL y localizador coinciden. |
 | `corr-d80-2025` | DOCM n.º 31, 14-02-2025, p. 6099. URL y localizador coinciden. |
 | `jccm-mecatronica` | Ficha oficial JCCM con URL válida; es una referencia administrativa de horario, no fuente de contenidos curriculares. Sin boletín ni paginación, correctamente no aplicables. |
-| Decreto 61/2013 | Se cita en `docs/JCCM-CURRICULUM-SOURCES.md` como fuente de origen del ciclo, pero no aparece en `dasp.json` ni en `fuentes.json`. Pendiente de incorporar. |
-| Documento curricular JCCM del módulo 1665 (GS) | La documentación del proyecto lo identifica como fuente de transcripción de los resultados de aprendizaje y criterios del módulo; no aparece en `dasp.json` ni en `fuentes.json`. Pendiente de incorporar. |
+| Decreto 61/2013 | DOCM n.º 173, 06-09-2013. Es la norma autonómica de origen del currículo del CFGS Mecatrónica Industrial, posteriormente modificada, entre otras normas, por el Decreto 80/2024. Se cita en `docs/JCCM-CURRICULUM-SOURCES.md`, pero no aparece en `dasp.json` ni en `fuentes.json`. Su papel en DASP es de contexto del ciclo; los RA y criterios del módulo 1665 proceden del Anexo VII del RD 659/2023. |
+| Documento curricular JCCM del módulo 1665 (GS) | El portal oficial de FP de JCCM ofrece el PDF «Módulo GS - Digitalización aplicada a los sectores productivos». Es documentación oficial no normativa y de apoyo; el catálogo DASP referencia los RA y criterios al Anexo VII del RD 659/2023. No aparece en `dasp.json` ni en `fuentes.json`; su incorporación como fuente oficial auxiliar requiere ampliar el contrato de recuentos. |
 
 ### Registro común
 
 - El registro contiene 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Los 13 grupos iniciales y las 8 fuentes añadidas están reflejados en las pruebas actuales.
 - Las fuentes iniciales conservan alias y proyección legacy; no se ha detectado una discrepancia de ID en la corrección del Decreto 83/2022: el alias `errata-d83-2024` de TI2 se mantiene deliberadamente.
-- El registro común contiene las URL oficiales vigentes de D82/2022, su corrección, D31/2024, D83/2022, su corrección, RD659/2023, RD658/2024, D80/2024, su corrección, RD243/2022 y Orden 187/2022. No existe una entrada común para D19/2024: los catálogos DSDO/TI1/TI2 mantienen enlaces locales, pero la norma debe registrarse de forma común.
+- El registro común contiene las URL oficiales de D82/2022, su corrección, D31/2024, D83/2022, su corrección, RD659/2023, RD658/2024, D80/2024, su corrección, RD243/2022 y Orden 187/2022. No existe una entrada común para D19/2024: los catálogos DSDO/TI1/TI2 mantienen enlaces locales; la incorporación común queda propuesta. La Orden 187/2022 ya tiene enlace ELI; ahora también están confirmados sus metadatos de publicación.
 - Las dos entradas contextuales del TI2 (RD243/2022 y Orden 187/2022) tienen un enlace oficial en el registro común, pero sus objetos legacy locales siguen con URL nula. No se alteran porque TI2 es un catálogo publicado.
 - La Orden 187/2022 aparece en el registro como fuente de evaluación, no como fuente de competencias ni saberes. Su número de boletín y páginas quedan pendientes de verificación oficial directa.
 
@@ -82,13 +82,13 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 
 ## Cambios propuestos sin aplicar
 
-1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
-2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
+1. Mantener Orden 179/2025 como referencia contextual de oferta en `docs/JCCM-CURRICULUM-SOURCES.md`; no incorporarla como fuente de contenido curricular. Si se desea que aparezca en el listado global de fuentes oficiales de EducApp, requerirá decisión expresa y ampliación del contrato de recuentos.
+2. Valorar si se incorporan Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665 al registro común. El primero es norma de origen del ciclo, pero no fuente directa de los RA/criterios del módulo 1665; el segundo es documento auxiliar no normativo. No añadirlos al catálogo DASP como fuentes curriculares primarias sin justificar su función.
 3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.
 4. Los localizadores D82 de DESD y PROR se han acotado en las propuestas PR #96 y PR #107; queda pendiente la integración de esas PR y la sincronización de `main`.
 5. Registrar D19/2024 en `fuentes.json` con su URL oficial y páginas DOCM verificadas; completar los aliases locales sin modificar los catálogos publicados.
 6. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
-7. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
+7. Orden 187/2022: publicación confirmada por el portal oficial de Educación JCCM: DOCM n.º 189, 30-09-2022, pp. 33900–33916. Se propone completar solo los metadatos de `publicacion` del registro común. No se modifica el alias heredado de TI2 por estar publicado.
 8. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
 
 ## Dudas para el profesor
@@ -113,6 +113,7 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 
 - No se modifican archivos JSON en esta PR; no se atribuye PASS a validaciones de datos no ejecutadas.
 - Diff de alcance: PASS — únicamente se incorpora el informe documental.
-- Validación CI: PASS — run [#49137148191](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49137148191), SHA `15d4854eee8b1b52c1b6ee6543830a300c740473`, `completed/success`; 10 jobs `success` y `deploy` `skipped` por ejecutarse fuera de `main`. Duración comunicada: 13 min (16:55–17:08 UTC).
+- Validación CI del commit de sincronización `15d4854`: PASS — run [#49137148191](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49137148191), 10 jobs `success` y `deploy` `skipped` fuera de `main`; duración comunicada 13 min.
+- Validación CI del commit `e95629d`: FAIL — run [#49139062338](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49139062338). Fallo en grupo PAU, prueba `test_pau_multiconv`, comprobación U de los desplegables de unidades 2026-27; la puerta falla como consecuencia. Los demás grupos ejecutados (build, L1, L2, L3, DSDO, TI1 y F2) terminan en `success`; deploy `skipped`. El diff de esta PR es documental y no modifica PAU; incidencia independiente, no corregida en este scope.
 - Duración local de pruebas: 0 s de ejecución (no ejecutadas).
 - Regresiones funcionales: no evaluadas localmente; el cambio se limita a metadatos de fuentes y documentación.

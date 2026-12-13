@@ -610,15 +610,16 @@
     {
       "id": "o187-2022",
       "tipo": "norma",
-      "titulo": "Orden 187/2022",
+      "titulo": "Orden 187/2022, de 27 de septiembre, por la que se regula la evaluación en Bachillerato en Castilla-La Mancha",
       "jurisdiccion": "autonomica-clm",
       "publicacion": {
         "boletin": "DOCM",
-        "fecha": "2022"
+        "numero": 189,
+        "fecha": "2022-09-30"
       },
       "situacionNormativa": "desconocida",
       "aplicabilidad": "pendiente-determinar",
-      "estadoCotejo": "no-consultada",
+      "estadoCotejo": "identificada",
       "aliases": [
         {
           "catalogo": "clm-d83-2022.ti",
@@ -636,7 +637,10 @@
         }
       ],
       "urlOficial": "https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187",
-      "notaEstadoFuente": "El portal oficial de Educación de Castilla-La Mancha incluye la Orden 187/2022 en el apartado de evaluación de Bachillerato. Se incorpora el enlace ELI oficial; el texto y sus modificaciones siguen pendientes de cotejo."
+      "notaEstadoFuente": "El portal oficial de Educación JCCM confirma su publicación en DOCM n.º 189, de 30-09-2022, y ofrece el PDF oficial (pp. 33900-33916). Se ha completado la ficha de publicación; el cotejo íntegro del articulado y de sus modificaciones sigue pendiente. No es fuente de competencias ni saberes curriculares.",
+      "urlOficialAlternativas": [
+        "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20187-2022%20evaluaci%C3%B3n%20Bachillerato.pdf"
+      ]
     },
     {
       "id": "uclm-pau-tin2-2026-27",
