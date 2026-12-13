@@ -13,7 +13,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 | Norma o documento | Boletín | Fecha | Páginas relevantes | URL oficial |
 |---|---|---:|---:|---|
-| Decreto 82/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DESD 24521–24525; PROR 24670–24674; TECD 24700–24707 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf |
+| Decreto 82/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DESD 24521–24525; PROR 24670–24673; TECD 24700–24707 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf |
 | Corrección de errores del Decreto 82/2022 | DOCM n.º 31 | 13-02-2024 | 5381–5382 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf |
 | Decreto 31/2024, de 25 de junio | DOCM n.º 126 | 02-07-2024 | 20763–20769 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf |
 | Decreto 83/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DSDO 24810–24815; TI1 25059–25065; TI2 25059–25067 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf |
@@ -35,8 +35,8 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 | Identificador de fuente | Catálogo / alias | Resultado |
 |---|---|---|
-| `d82-2022` | `clm-d82-2022.desd` | Número, fecha y URL correctos. Las páginas figuran como 24462–24700, rango que no localiza el currículo DESD. Se propone 24521–24525, pero no se aplica en esta PR porque PR #96 está modificando el mismo catálogo; se evita mantener dos PR concurrentes sobre el archivo. |
-| `d82-2022` | `clm-d82-2022.pror` | Número, fecha, páginas 24670–24674 y URL coinciden. |
+| `d82-2022` | `clm-d82-2022.desd` | Número, fecha y URL correctos. El localizador anterior 24462–24700 era impreciso; el catálogo y su alias se acotan a 24521–24525 en PR #96. |
+| `d82-2022` | `clm-d82-2022.pror` | Número, fecha y URL correctos. El tramo curricular oficial es 24670–24673; el campo local y su alias se acotan a ese rango en PR #107. |
 | `d82-2022` | `clm-d82-2022.tecd` | Número, fecha, páginas 24700–24707 y URL coinciden. |
 | `corr-d82-2024` | DESD, PROR, TECD | DOCM n.º 31, 13-02-2024, pp. 5381–5382 y URL oficial coinciden. |
 | `d31-2024` | DESD, PROR, TECD | DOCM n.º 126, 02-07-2024, pp. 20763–20769 y URL oficial coinciden. |
