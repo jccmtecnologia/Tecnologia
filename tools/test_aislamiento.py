@@ -79,7 +79,7 @@ try:
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
@@ -257,7 +257,7 @@ try:
        f'romper cc-copia no cambia ninguno de los {len(cc(h_ok))} artefactos de corriente-continua de la misma asignatura y no publica cc-copia')
     si = subprocess.run(['node', os.path.join(R2, 'tools/search_index.js'), os.path.join(R2, 'src/tei1')], capture_output=True, text=True)
     docs = {d['l'] for d in json.loads(si.stdout or '{}').get('docs', [])} if si.returncode == 0 else set()
-    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {'corriente-continua', 'mecanismos', 'programacion'},
+    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {l for l in os.listdir(os.path.join(R2, 'src/tei1')) if l != 'cc-copia' and os.path.exists(os.path.join(R2, 'src/tei1', l, 'lab.json'))},
        'el buscador indexa los laboratorios sanos y declara el roto (SEARCH_INDEX_ERROR) en vez de omitirlo en silencio')
 
     # recursos declarados = recursos existentes = recursos incrustados

@@ -41,6 +41,7 @@
     "test_tei1_cc",
     "test_tei1_mec",
     "test_tei1_prog",
+    "test_tei1_mat",
     "test_dsdo_redes",
     "test_dsdo_dispositivos",
     "test_dsdo_programacion",
@@ -315,6 +316,13 @@
       "id": "test_tei1_prog",
       "path": "tools/test_tei1_prog.py",
       "scope": "TI I · laboratorio de programación",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_mat",
+      "path": "tools/test_tei1_mat.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de materiales y fabricación",
       "required": true,
       "dependencies": []
     },
@@ -799,6 +807,18 @@
       ]
     },
     {
+      "id": "A37",
+      "description": "Laboratorio de materiales y fabricación de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/materiales/"
+      ],
+      "tests": [
+        "test_tei1_mat",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A28",
       "description": "Configuración compartida de Desarrollo Digital (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
       "exact": [
@@ -965,6 +985,7 @@
       "test_tei1_cc",
       "test_tei1_mec",
       "test_tei1_prog",
+      "test_tei1_mat",
       "test_aislamiento",
       "test_build_seguro"
     ],
