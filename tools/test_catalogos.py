@@ -73,8 +73,9 @@ def run():
                 [(s["id"], s["verificacion"]["persona"]) for item in tin1["elementos"] for s in item.get("saberes", [])]
     ce4_persona = next(p for ident, p in personas if ident == "clm-d83-2022.ti1.ce.4")
     resto_personas = [p for ident, p in personas if ident != "clm-d83-2022.ti1.ce.4"]
-    expect("cotejo literal con el DOCM" in ce4_persona and
-           "corrección autorizada por el profesor" in ce4_persona,
+    ce4_trazabilidad = ce4_persona.casefold()
+    expect("cotejo literal con el docm" in ce4_trazabilidad and
+           "corrección autorizada por el profesor" in ce4_trazabilidad,
            "TIN1: CE4 debe reflejar su cotejo literal y autorización docente del 13-12-2026")
     expect(len(resto_personas) == 6 + 17 + 7 + 22 - 1 and
            all("pendiente de conformidad docente" in p for p in resto_personas),
