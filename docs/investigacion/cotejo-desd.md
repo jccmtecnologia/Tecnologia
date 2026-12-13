@@ -96,7 +96,7 @@ Los dieciséis saberes siguientes se cotejan literalmente con el anexo II, p. DO
   - Corrección de las referencias de página de los cuatro bloques y los dieciséis saberes: 24525.
   - Sin cambios en los identificadores, códigos curriculares, textos de competencias o criterios, estructura, `estado` ni `version`.
   - Se actualiza la fecha de verificación documental a 2026-12-13 en los 22 elementos afectados.
-- `docs/investigacion/cotejo-desd.md`: este informe.
+- `src/curriculo/clm-d82-2022/desd.json`: rango de la fuente D82 acotado a pp. 24521–24525.\n- `src/curriculo/fuentes.json`: alias `clm-d82-2022.desd` sincronizado con pp. 24521–24525.\n- `docs/investigacion/cotejo-desd.md`: este informe.
 
 ## Cambios propuestos sin aplicar
 
