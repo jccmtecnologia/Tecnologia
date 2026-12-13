@@ -1,7 +1,10 @@
 name: Pruebas y publicación en GitHub Pages
-# En cada push se genera la plataforma con build.py y se pasan todas las pruebas (tools/test_all.sh).
-# El selector CI-OPT-01 solo informa; nunca decide qué ejecuta esta suite.
-# Solo en main, y solo si las pruebas pasan, se publica dist/ en GitHub Pages.
+# En cada push se genera la plataforma con build.py y se pasan todas las pruebas, de dos formas a la vez (CI-OPT-01, fase 3, paso 2):
+#  - build: la suite secuencial de siempre (tools/test_all.sh);
+#  - grupo (matriz de grupos_ci en runners aislados) + puerta: la misma suite repartida en paralelo.
+# Durante el periodo de equivalencia (5 ejecuciones con el mismo PASS/FAIL prueba a prueba) se exigen las dos y el trabajo
+# equivalencia las compara. El selector CI-OPT-01 solo informa; nunca decide qué se ejecuta.
+# Solo en main, y solo si todo pasa, se publica dist/ en GitHub Pages.
 on:
   push:
   workflow_dispatch:
@@ -11,7 +14,8 @@ permissions:
   id-token: write
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # R12: un push nuevo cancela el run anterior solo en ramas de trabajo; en main los runs se encolan y todos dejan evidencia.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,15 +24,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7
-        with: { python-version: '3.12' }
-      - uses: actions/setup-node@v7
-        with: { node-version: '24' }
-      - name: Dependencias de las pruebas (Playwright usa el Chrome del runner; pdfinfo cuenta las páginas de los PDF; LibreOffice Calc recalcula la plantilla .xlsx)
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils libreoffice-calc
-          pip install playwright sympy numpy
-          npm install --no-save axe-core@4
+      - uses: ./.github/actions/preparar-pruebas
       - name: Pruebas específicas del selector CI-OPT-01
         id: selector_tests
         continue-on-error: true
@@ -124,9 +120,113 @@ jobs:
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with: { path: dist }
+  grupos_plan:
+    # Lista de grupos leída de tools/ci/mapa_pruebas.json (grupos_ci): un grupo nuevo entra en la matriz sin tocar este archivo.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      grupos: ${{ steps.lista.outputs.grupos }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - name: Comprobar la cobertura y listar los grupos
+        id: lista
+        run: |
+          python3 tools/ci/ejecutar_grupo.py --cobertura
+          echo "grupos=$(python3 tools/ci/ejecutar_grupo.py --grupos-json)" >> "$GITHUB_OUTPUT"
+  grupo:
+    # Cada grupo en su propio runner: su checkout, su dist/, su shots/ y sus puertos (R1–R5 y R7 evitados sin tocar las pruebas).
+    needs: grupos_plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: ${{ fromJSON(needs.grupos_plan.outputs.grupos) }}
+    name: grupo ${{ matrix.grupo }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/preparar-pruebas
+        with:
+          libreoffice: ${{ matrix.grupo == 'F2' }}
+      - name: Generar y probar el grupo ${{ matrix.grupo }}
+        env:
+          F2_GUARDA_ESTRICTA: "1"
+          GRUPO: ${{ matrix.grupo }}
+        run: python3 -u tools/ci/ejecutar_grupo.py --ejecutar "$GRUPO" --resultado "$RUNNER_TEMP/resultado-$GRUPO.json"
+      - name: Guardar el resultado del grupo
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-opt-01-grupo-${{ matrix.grupo }}
+          path: ${{ runner.temp }}/resultado-${{ matrix.grupo }}.json
+          if-no-files-found: warn
+      - name: Capturas del grupo (solo si falla)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: 'capturas-${{ matrix.grupo }}', path: shots/, if-no-files-found: ignore }
+  puerta:
+    # Falla si algún grupo falla, se cancela, se omite o no deja resultado: la suite repartida tiene que pasar entera.
+    needs: [grupos_plan, grupo]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v7
+        continue-on-error: true   # si no hay ningún resultado, la comprobación siguiente lo trata como FALLO
+        with:
+          pattern: ci-opt-01-grupo-*
+          path: ${{ runner.temp }}/grupos
+      - name: Puerta de los grupos paralelos
+        env:
+          RESULTADO_GRUPOS: ${{ needs.grupo.result }}
+        run: |
+          python3 tools/ci/ejecutar_grupo.py --puerta "$RUNNER_TEMP/grupos" --summary "$GITHUB_STEP_SUMMARY"
+          if [ "$RESULTADO_GRUPOS" != "success" ]; then
+            echo "ERROR: la matriz de grupos terminó con «$RESULTADO_GRUPOS»." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+  equivalencia:
+    # Periodo de equivalencia (decisión del 13-12-2026): mismo PASS/FAIL prueba a prueba que la suite secuencial en 5 ejecuciones.
+    needs: [build, puerta]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v7
+        continue-on-error: true   # si no hay ningún resultado, la comprobación siguiente lo trata como FALLO
+        with:
+          pattern: ci-opt-01-grupo-*
+          path: ${{ runner.temp }}/grupos
+      - uses: actions/download-artifact@v7
+        continue-on-error: true   # sin informe secuencial no hay equivalencia: la comparación da SIN_DATO y falla
+        with:
+          name: ci-opt-01-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/secuencial
+      - name: Comparar grupos paralelos con la suite secuencial
+        run: |
+          python3 tools/ci/ejecutar_grupo.py --equivalencia "$RUNNER_TEMP/grupos" \
+            --secuencial "$RUNNER_TEMP/secuencial/ci-opt-01-shadow.json" \
+            --summary "$GITHUB_STEP_SUMMARY" --output "$RUNNER_TEMP/ci-opt-01-equivalencia.json"
+      - name: Guardar la comparación
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-opt-01-equivalencia-${{ github.run_id }}
+          path: ${{ runner.temp }}/ci-opt-01-equivalencia.json
+          if-no-files-found: warn
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, puerta, equivalencia]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

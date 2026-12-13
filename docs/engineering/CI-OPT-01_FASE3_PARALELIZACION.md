@@ -1,6 +1,6 @@
 # CI-OPT-01 · Fase 3 — paralelización por trabajos aislados (diseño)
 
-**Estado:** diseño, sin implementar. No modifica `.github/workflows/pages.yml`, `tools/test_all.sh` ni ninguna prueba. Su implementación requiere autorización expresa.
+**Estado:** pasos 1 y 2 implementados (paso 2: 13-12-2026, §6); el paso 3 (retirar la suite secuencial) está pendiente del periodo de equivalencia. `tools/test_all.sh` y las pruebas no cambian.
 **Fecha:** 11-12-2026 · **Base:** [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md) §3 (fase 3) y [`CI-OPT-01_ACTIVACION_PARCIAL.md`](CI-OPT-01_ACTIVACION_PARCIAL.md) §2.
 
 ## 1. Motivo y urgencia [Observado]
@@ -70,3 +70,39 @@ El grupo más largo (L1, unos 10 min históricos) más la preparación de cada r
 - Autorizar el paso 1 (solo medición, sin cambio de comportamiento de la CI).
 - ~~Subida temporal de `timeout-minutes`~~ **Decidido (11-12-2026):** 90 min como medida temporal hasta la fase 3 (PR «CI: timeout temporal de 90 min»).
 - **Paso 1 autorizado (11-12-2026) e implementado** en la PR «CI-OPT-01 fase 3, paso 1»: `grupos_ci` en `tools/ci/mapa_pruebas.json`; `tools/ci/ejecutar_grupo.py` (`--cobertura`, `--listar`, `--ejecutar` con `--dry-run`, `--duraciones`); registro con marca de tiempo de la misma ejecución de `test_all.sh`; paso informativo de duraciones (no hace fallar la CI); paso de cobertura (sí falla si una prueba queda sin grupo) y 5 pruebas unitarias nuevas en `test_seleccionar_pruebas.py`. La CI sigue ejecutando `test_all.sh` completo y con el mismo resultado.
+
+## 6. Paso 2 · matriz, puerta y equivalencia [Implementado, 13-12-2026]
+
+**Decisiones del usuario (13-12-2026), tomadas tras la revisión del modo sombra ([`CI-OPT-01_REVISION_SOMBRA.md`](CI-OPT-01_REVISION_SOMBRA.md)):**
+
+- Se activa la fase 3 y la fase 2 queda aplazada.
+- Periodo de equivalencia de **5 ejecuciones**.
+- La suite secuencial se retira después en una PR propia, que se fusiona con CI verde.
+- `cancel-in-progress` deja de aplicarse en `main` (R12).
+
+Cambios en `.github/workflows/pages.yml`:
+
+| Trabajo | Qué hace |
+|---|---|
+| `build` | Suite secuencial de siempre (`tools/test_all.sh`), selector en modo sombra, duraciones y artefacto `dist/` para Pages. Solo cambia la instalación: ahora usa la acción compuesta `.github/actions/preparar-pruebas`. |
+| `grupos_plan` | Comprueba la cobertura de `grupos_ci` y publica la lista de grupos para la matriz. Un grupo nuevo en el mapa entra solo. |
+| `grupo` (matriz, `fail-fast: false`) | Un runner por grupo con su checkout (`fetch-depth: 0`), las mismas dependencias (LibreOffice solo en F2), `F2_GUARDA_ESTRICTA=1` y `ejecutar_grupo.py --ejecutar G --resultado …`. Artefacto `ci-opt-01-grupo-G`. |
+| `puerta` | `ejecutar_grupo.py --puerta`: exige que cada grupo de `grupos_ci` tenga resultado y todas sus pruebas en `PASS`, y que la matriz haya terminado en `success`. Si un grupo falla, se cancela o se omite, la puerta falla. |
+| `equivalencia` | `ejecutar_grupo.py --equivalencia`: compara prueba a prueba el resultado de los grupos con el de la suite secuencial (`actual_execution` del informe sombra). Si alguna difiere o falta un dato, falla. Artefacto `ci-opt-01-equivalencia-<run_id>`. |
+| `deploy` | Solo en `main`. Depende de `build`, `puerta` y `equivalencia`. |
+
+Mientras dure el periodo, el tiempo de espera lo sigue marcando la suite secuencial (unos 50 min): los grupos corren a la vez y no añaden espera.
+
+### 6.1 Cómo se cuenta la equivalencia
+
+- Cuenta un run cuyo trabajo `equivalencia` termina en **EQUIVALENTE**, es decir, con las 47 pruebas y el mismo `PASS`/`FAIL` en las dos ejecuciones.
+- Hacen falta **5 runs seguidos**, al menos uno en `main`. Un run cancelado no cuenta. Uno **NO EQUIVALENTE** reinicia la cuenta y obliga a investigar la diferencia antes de seguir: dependencia de orden entre pruebas, entorno o duración.
+- Cumplido el periodo, una PR propia retira la ejecución secuencial de `build`. `build` queda con el selector, la cobertura y el artefacto de Pages, y `deploy` pasa a depender de `puerta`. La misma PR actualiza `CI_POLICY.md` §7.3 e `INVENTARIO_PRUEBAS.md`. `tools/test_all.sh` sigue siendo la entrada única de la suite global en local.
+
+### 6.2 Validación del paso 2
+
+- Local:
+  - `tools/ci/test_seleccionar_pruebas.py` (70 pruebas, 6 nuevas: resultado por prueba, prerrequisito fallido, puerta, lectura de artefactos, equivalencia y lista de grupos);
+  - `actionlint` sobre `pages.yml`;
+  - grupo PAU ejecutado de verdad con `--resultado`: 10/10 PASS.
+- CI: los runs de la propia PR son los primeros de la cuenta.

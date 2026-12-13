@@ -582,5 +582,86 @@ class GruposFase3Tests(unittest.TestCase):
         self.assertEqual(r["por_grupo"]["H"], {"segundos": 1.0, "sin_medir": ["test_sin"]})
         self.assertEqual(self.E.duraciones("", d)["total_medido"], 0)
 
+    def test_executor_writes_per_test_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "tools").mkdir()
+            (t / "build.py").write_text("", encoding="utf-8")
+            (t / "tools" / "gen_claves_pau.py").write_text("", encoding="utf-8")
+            (t / "tools" / "test_a.py").write_text("", encoding="utf-8")
+            (t / "tools" / "test_b.py").write_text("raise SystemExit(1)", encoding="utf-8")
+            d = {"grupos_ci": {"G": ["test_a", "test_b", "test_falta"]}}
+            out = t / "r.json"
+            self.assertEqual(self.E.ejecutar("G", root=tmp, d=d, resultado=out), 1)
+            r = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(r["grupo"], "G")
+            self.assertEqual(r["prerrequisitos"], "PASS")
+            self.assertEqual(r["pruebas"], {"test_a": "PASS", "test_b": "FAIL", "test_falta": "FAIL"})
+            self.assertEqual(set(r["segundos"]), {"test_a", "test_b"})
+
+    def test_executor_prerequisite_failure_runs_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "tools").mkdir()
+            (t / "build.py").write_text("raise SystemExit(1)", encoding="utf-8")
+            (t / "tools" / "test_a.py").write_text("", encoding="utf-8")
+            d = {"grupos_ci": {"G": ["test_a"]}}
+            out = t / "r.json"
+            self.assertEqual(self.E.ejecutar("G", root=tmp, d=d, resultado=out), 1)
+            r = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual((r["prerrequisitos"], r["pruebas"]), ("FAIL", {"test_a": "NO_EJECUTADA"}))
+
+    def test_gate_requires_every_group_and_every_test_pass(self):
+        d = {"grupos_ci": {"G1": ["test_a", "test_b"], "G2": ["test_c"]}}
+        ok_g1 = {"grupo": "G1", "prerrequisitos": "PASS", "pruebas": {"test_a": "PASS", "test_b": "PASS"}}
+        ok_g2 = {"grupo": "G2", "prerrequisitos": "PASS", "pruebas": {"test_c": "PASS"}}
+        self.assertEqual(self.E.puerta({"G1": ok_g1, "G2": ok_g2}, d), (True, []))
+        ok, problemas = self.E.puerta({"G1": ok_g1}, d)
+        self.assertFalse(ok); self.assertIn("G2", problemas[0])
+        mal = {"grupo": "G1", "prerrequisitos": "PASS", "pruebas": {"test_a": "PASS"}}
+        ok, problemas = self.E.puerta({"G1": mal, "G2": ok_g2}, d)
+        self.assertFalse(ok); self.assertEqual(problemas, ["G1: test_b = AUSENTE"])
+        nada = {"grupo": "G2", "prerrequisitos": "FAIL", "pruebas": {"test_c": "NO_EJECUTADA"}}
+        ok, problemas = self.E.puerta({"G1": ok_g1, "G2": nada}, d)
+        self.assertFalse(ok); self.assertEqual(len(problemas), 2)
+        extra = {"grupo": "GX", "prerrequisitos": "PASS", "pruebas": {}}
+        self.assertFalse(self.E.puerta({"G1": ok_g1, "G2": ok_g2, "GX": extra}, d)[0])
+
+    def test_gate_reads_results_from_nested_artifact_folders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for g in ("G1", "G2"):
+                (Path(tmp) / f"ci-opt-01-grupo-{g}").mkdir()
+                (Path(tmp) / f"ci-opt-01-grupo-{g}" / "resultado.json").write_text(
+                    json.dumps({"grupo": g, "prerrequisitos": "PASS", "pruebas": {}}), encoding="utf-8")
+            (Path(tmp) / "otro.json").write_text("[1, 2]", encoding="utf-8")
+            self.assertEqual(sorted(self.E.leer_resultados(tmp)), ["G1", "G2"])
+            self.assertEqual(self.E.leer_resultados(Path(tmp) / "no-existe"), {})
+
+    def test_equivalence_same_pass_fail_per_test(self):
+        d = {"grupos_ci": {"G1": ["test_a", "test_b"], "G2": ["test_c"]}}
+        res = {"G1": {"grupo": "G1", "pruebas": {"test_a": "PASS", "test_b": "FAIL"}},
+               "G2": {"grupo": "G2", "pruebas": {"test_c": "PASS"}}}
+        plan = {"actual_execution": {"suite_status": "FAIL",
+                                     "test_results": {"test_a": "PASS", "test_b": "FAIL", "test_c": "PASS"}}}
+        ok, filas = self.E.equivalencia(res, plan, d)
+        self.assertTrue(ok); self.assertEqual(len(filas), 3)
+        plan["actual_execution"]["test_results"]["test_c"] = "FAIL"
+        ok, filas = self.E.equivalencia(res, plan, d)
+        self.assertFalse(ok); self.assertEqual([f["prueba"] for f in filas if not f["igual"]], ["test_c"])
+        ok, filas = self.E.equivalencia(res, {}, d)
+        self.assertFalse(ok); self.assertTrue(all(f["secuencial"] == "SIN_DATO" for f in filas))
+        indet = {"actual_execution": {"test_results": {"test_a": "INDETERMINADO", "test_b": "FAIL", "test_c": "PASS"}}}
+        res["G1"]["pruebas"]["test_a"] = "INDETERMINADO"
+        self.assertFalse(self.E.equivalencia(res, indet, d)[0])
+        md = self.E.resumen_equivalencia_md(False, filas, "SIN_INFORME")
+        self.assertIn("NO EQUIVALENTE", md)
+
+    def test_groups_json_matches_map(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(self.E.main(["--grupos-json"]), 0)
+        self.assertEqual(json.loads(buf.getvalue()), list(DATA["grupos_ci"]))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
