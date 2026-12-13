@@ -49,7 +49,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | `d83-2022` | DSDO, TI1, TI2 | Número, fecha, URL y páginas por materia coinciden con el DOCM. |
 | `corr-d83-2024` | DSDO, TI1, TI2 | DOCM n.º 30, 12-02-2024, p. 5141 y URL oficial coinciden. El alias local `errata-d83-2024` de TI2 es una equivalencia heredada intencional; no se renombra. |
 | `d19-2024-dsdo` | DSDO | URL, número y fecha coinciden; páginas locales sin consignar. Catálogo publicado: no se modifica. |
-| `d19-2024-dsdo` | TI1 | URL, número y fecha coinciden. Se añade la página 11844, donde el anexo IV recoge Tecnología e Ingeniería I en el horario de 1.º Bachillerato. Se sincroniza el alias del registro. |
+| `d19-2024-dsdo` | TI1 | URL, número y fecha coinciden, pero las páginas siguen nulas. La publicación oficial confirma que Tecnología e Ingeniería I aparece en el horario de 1.º Bachillerato en la p. 11844; se propone completar el localizador, pero no se aplica porque TI1 está publicado. |
 | `d19-2024-dsdo` | TI2 | La URL local heredada usa el dominio `castillalamancha.es`, y las páginas están sin consignar. El registro común sí tiene el enlace DOCM oficial. TI2 está publicado: no se modifica. |
 | `rd243-2022` | TI2 | El registro común tiene enlace BOE al texto consolidado y metadatos de publicación (BOE n.º 82, 06-04-2022). El alias local de TI2 mantiene URL y páginas nulas. No se modifica el catálogo publicado. |
 | `o187-2022` | TI2 | El registro común tiene enlace ELI oficial, pero fecha limitada al año, sin número de boletín ni páginas confirmados. El alias local de TI2 conserva fecha parcial, número, páginas y URL nulos. No se inventan los datos ni se modifica el catálogo publicado. |
@@ -85,7 +85,8 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
 2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
 3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.
-4. Corregir el localizador del Decreto 82/2022 para DESD de 24462–24700 a 24521–24525, una vez que PR #96 haya terminado y se pueda actualizar el catálogo desde `main` sin conflictos.\n4. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
+4. Corregir el localizador del Decreto 82/2022 para DESD de 24462–24700 a 24521–24525, una vez que PR #96 haya terminado y se pueda actualizar el catálogo desde `main` sin conflictos.
+5. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
 6. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
 7. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
 8. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
@@ -110,9 +111,8 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 | `python3 tools/test_catalogos.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
 | `python3 tools/test_fuentes.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
 
-- Análisis sintáctico JSON de los dos archivos de datos actualizados: PASS mediante análisis JSON durante la actualización; no sustituye a los validadores del repositorio.
-- Equivalencia de aliases modificados: PASS por comprobación de igualdad entre los dos campos editados en cada alias.
-- Diff de alcance: pendiente de revisión final de la comparación GitHub.
+- No se modifican archivos JSON en esta PR; no se atribuye PASS a validaciones de datos no ejecutadas.
+- Diff de alcance: PASS — únicamente se incorpora el informe documental.
 - Validación CI: pendiente de la PR.
 - Duración local de pruebas: 0 s de ejecución (no ejecutadas).
 - Regresiones funcionales: no evaluadas localmente; el cambio se limita a metadatos de fuentes y documentación.
