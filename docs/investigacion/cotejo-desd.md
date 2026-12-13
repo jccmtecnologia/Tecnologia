@@ -11,7 +11,7 @@
 
 | Norma | Boletín | Fecha de publicación | Páginas | URL oficial | Fecha de consulta |
 |---|---|---:|---:|---|---:|
-| Decreto 82/2022, de 12 de julio, anexo II y anexo IV | DOCM n.º 134 | 14-07-2022 | 24462–24700; DESD, 24521–24525; horario, 24710 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf | 13-12-2026 |
+| Decreto 82/2022, de 12 de julio, anexo II y anexo IV | DOCM n.º 134 | 14-07-2022 | DESD, 24521–24525; horario, 24710–24712 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf | 13-12-2026 |
 | Corrección de errores del Decreto 82/2022 | DOCM n.º 31 | 13-02-2024 | 5381–5382 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf | 13-12-2026 |
 | Decreto 31/2024, de 25 de junio, modificación del Decreto 82/2022 | DOCM n.º 126 | 02-07-2024 | 20763–20769; modificaciones DESD, 20768–20769 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf | 13-12-2026 |
 
