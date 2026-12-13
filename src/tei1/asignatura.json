@@ -17,16 +17,29 @@
  },
  "labs": [
   {
-   "id": "corriente-continua",
-   "block": "D"
+   "id": "proyectos",
+   "block": "A",
+   "icon": "🗂️",
+   "short": "Proyectos de investigación y desarrollo",
+   "card": "Gestión de proyectos (Gantt, Agile, Design Thinking), ciclo de vida y calidad del producto, expresión gráfica y CAD, documentación y presentación con herramientas digitales."
+  },
+  {"id": "materiales", "block": "B"},
+  {"id": "mecanismos", "block": "C"},
+  {"id": "corriente-continua", "block": "D"},
+  {"id": "programacion", "block": "E"},
+  {
+   "id": "automaticos",
+   "block": "F",
+   "icon": "🤖",
+   "short": "Sistemas automáticos",
+   "card": "Sistemas de control y su modelización, automatización programada, supervisión SCADA y telemetría, tecnologías emergentes en el control y movimientos de robots."
   },
   {
-   "id": "mecanismos",
-   "block": "C"
-  },
-  {
-   "id": "programacion",
-   "block": "E"
+   "id": "sostenible",
+   "block": "G",
+   "icon": "🌱",
+   "short": "Tecnología sostenible",
+   "card": "Sistemas y mercados energéticos, consumo sostenible y ahorro, suministros e instalaciones de la vivienda, energías renovables y eficiencia energética."
   }
  ]
 }

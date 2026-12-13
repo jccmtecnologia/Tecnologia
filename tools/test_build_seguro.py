@@ -242,7 +242,7 @@ try:
     ok(os.path.exists(SD + '/tei1/index.html') and os.path.exists(SO + '/Plataforma_Laboratorios_PWA.zip') and not os.path.exists(SD + '/SENTINELA')
        and not os.path.exists(SO + '/SENTINELA') and not hermanas(os.path.dirname(SD)), 'el mismo build sin fallo sustituye las dos carpetas y no deja restos')
     marca = json.loads(leer(SD + '/BUILD_VALIDACION.json') or '{}')
-    ok(marca.get('publicable') is False and sorted(marca.get('laboratoriosGenerados')) == ['tei1/corriente-continua', 'tei1/mecanismos', 'tei1/programacion'] and marca.get('laboratoriosConError') == [],
+    ok(marca.get('publicable') is False and sorted(marca.get('laboratoriosGenerados')) == sorted('tei1/' + l for l in os.listdir(os.path.join(D, 'src/tei1')) if os.path.exists(os.path.join(D, 'src/tei1', l, 'lab.json'))) and marca.get('laboratoriosConError') == [],
        'BUILD_VALIDACION.json: no publicable, con los laboratorios generados y sin errores')
 
     # ================================================================= I. indexación
@@ -272,8 +272,9 @@ try:
        and [e['laboratorio'] for e in marca.get('laboratoriosConError', [])] == [f'tei1/{LAB}']
        and 'buscador' in (marca.get('laboratoriosConError') or [{}])[0].get('motivo', ''), 'BUILD_VALIDACION.json: no publicable, laboratorio fuera de los generados y listado con error de buscador')
     portal = leer(td + '/tei1/index.html')
-    tarjeta = re.search(r'<article class="pt-card off"[^>]*>.*?</article>', portal, re.S)
-    ok(bool(tarjeta) and 'No disponible' in tarjeta.group(0) and f'href="{LAB}/"' not in portal and '<span class="pt-chip ok">Disponible</span>' not in tarjeta.group(0) and portal.count('<span class="pt-chip ok">Disponible</span>') == 2,
+    tarjeta = next((t for t in re.finditer(r'<article class="pt-card off"[^>]*>.*?</article>', portal, re.S) if 'No disponible' in t.group(0)), None)
+    n_sanos = sum(os.path.exists(os.path.join(Q, 'src/tei1', l, 'lab.json')) for l in os.listdir(os.path.join(Q, 'src/tei1'))) - 1
+    ok(bool(tarjeta) and f'href="{LAB}/"' not in portal and '<span class="pt-chip ok">Disponible</span>' not in tarjeta.group(0) and portal.count('<span class="pt-chip ok">Disponible</span>') == n_sanos,
        'la tarjeta del laboratorio dice «No disponible» y no enlaza a él')
     desc = os.path.join(td, 'descargas')
     ok(not os.path.exists(f'{td}/tei1/{LAB}') and not (os.path.isdir(desc) and [f for f in os.listdir(desc) if LAB in f]), 'no hay página ni descargas del laboratorio no disponible')
@@ -284,7 +285,7 @@ try:
     mani = json.loads(leer(td + '/manifest.webmanifest') or '{}')
     ok(not any(LAB in s.get('url', '') for s in mani.get('shortcuts', [])), 'el manifiesto de la PWA no enlaza al laboratorio no disponible')
     ok(f'./tei1/{LAB}/' not in leer(td + '/sw.js'), 'el service worker no precarga el laboratorio no disponible')
-    ok('3 laboratorios disponibles' not in portal and '2 laboratorios disponibles' in portal, 'el portal cuenta solo el laboratorio sano como disponible')
+    ok(f'{n_sanos + 1} laboratorios disponibles' not in portal and f'{n_sanos} laboratorios disponibles' in portal, f'el portal cuenta solo los {n_sanos} laboratorios sanos como disponibles')
 
     # I2: un laboratorio que falla a mitad de indexarse no deja entradas parciales (node directamente, con una asignatura de prueba)
     S2 = os.path.join(T, 'idx-parcial', 'src', 'sub'); os.makedirs(S2)
