@@ -46,7 +46,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 | Identificador de fuente | Catálogo / alias | Resultado |
 |---|---|---|
-| `d83-2022` | DSDO, TI1, TI2 | Número, fecha, URL y páginas por materia coinciden con el DOCM. |
+| `d83-2022` | DSDO, TI1, TI2 | DSDO: pp. 24810–24815 correctas. TI1: el campo local incluye p. 25059; tramo de la materia pp. 25060–25065. TI2: el campo local incluye p. 25059; tramo de la materia pp. 25060–25067. Catálogos publicados: solo se informa. |
 | `corr-d83-2024` | DSDO, TI1, TI2 | DOCM n.º 30, 12-02-2024, p. 5141 y URL oficial coinciden. El alias local `errata-d83-2024` de TI2 es una equivalencia heredada intencional; no se renombra. |
 | `d19-2024-dsdo` | DSDO | URL, número y fecha coinciden; páginas locales sin consignar. Catálogo publicado: no se modifica. |
 | `d19-2024-dsdo` | TI1 | URL, número y fecha coinciden, pero las páginas siguen nulas. La publicación oficial confirma que Tecnología e Ingeniería I aparece en el horario de 1.º Bachillerato en la p. 11844; se propone completar el localizador, pero no se aplica porque TI1 está publicado. |
@@ -58,7 +58,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 | Identificador de fuente | Resultado |
 |---|---|
-| `rd659-2023` | BOE n.º 174, 22-07-2023, pp. 106430–106431 (anexo VII). URL y localizador coinciden. |
+| `rd659-2023` | BOE n.º 174, 22-07-2023, pp. 106430–106431 (anexo VII). La ficha local DASP y su alias aún reflejan 106430–106432; la corrección a 106430–106431 se propone en PR #108. URL correcta. |
 | `rd658-2024` | BOE n.º 166, 10-07-2024, p. 86592 (art. 2.28). URL y localizador coinciden. |
 | `d80-2024` | DOCM n.º 218, 11-11-2024, p. 38074 (Anexo IA-3.18). URL y localizador coinciden. |
 | `corr-d80-2025` | DOCM n.º 31, 14-02-2025, p. 6099. URL y localizador coinciden. |
