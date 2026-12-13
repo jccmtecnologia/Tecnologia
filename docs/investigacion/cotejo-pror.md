@@ -79,7 +79,7 @@
 - El criterio 2.3 contiene en el DOCM la construcción «además de respetando las normas de seguridad y salud en su construcción». Aunque resulte gramaticalmente extraña, el catálogo la conserva literalmente; no se corrige el texto oficial.
 - El saber C.02 termina en «Simbología» sin punto final en el DOCM; el catálogo conserva esa literalidad.
 - Los bloques A–F y sus 22 saberes se encuentran en p. 24673. La p. 24674 ya corresponde al comienzo de otra materia, por lo que no se incluye en los localizadores de elementos.
-- El objeto de fuente general `d82-2022` del campo `fuentes` conserva actualmente el rango 24670–24674. Ese localizador general es más amplio que el tramo de PROR (24670–24673) y deberá revisarse en la tarea de fuentes junto con su alias de `fuentes.json`; no se modifica en esta PR para mantener separado el alcance del cotejo de elementos.
+- El objeto de fuente general `d82-2022` del campo `fuentes` se acota en esta PR a pp. 24670–24673, y su alias de `fuentes.json` queda sincronizado. La p. 24674 corresponde al comienzo de otra materia.
 
 ## Cambios aplicados en la PR
 
@@ -89,12 +89,14 @@
   - Se mantienen los localizadores ya correctos de las 5 competencias.
   - Se actualiza la fecha de cotejo a 13-12-2026 en los 45 elementos.
   - No se modifica ningún texto, identificador, curso, estado ni versión.
+- `src/curriculo/clm-d82-2022/pror.json`: rango de la fuente D82 acotado a pp. 24670–24673.
+- `src/curriculo/fuentes.json`: alias `clm-d82-2022.pror` sincronizado con pp. 24670–24673.
 - `docs/investigacion/cotejo-pror.md`: este informe.
 
 ## Cambios propuestos sin aplicar
 
 - Ninguno en los textos curriculares. No se detectan bloques ni saberes ausentes.
-- Revisar el rango del objeto de fuente general `d82-2022` de PROR (actualmente 24670–24674) en la tarea de registro de fuentes, coordinándolo con el alias correspondiente en `src/curriculo/fuentes.json`.
+
 
 ## Dudas para el profesor
 
