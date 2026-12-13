@@ -402,10 +402,7 @@
             "boletin": "DOCM",
             "numero": 74,
             "fecha": "2024-04-16",
-            "paginas": [
-              11844,
-              11844
-            ],
+            "paginas": null,
             "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm",
             "estado": "revisada",
             "notaRevisionImpacto": "Revisión asistida (7-12-2026): modifica la ordenación de materias y sustituye el anexo IV (horario), donde figura TI I; no se ha detectado cambio en el texto curricular de TI I del anexo II. Pendiente de conformidad docente."
