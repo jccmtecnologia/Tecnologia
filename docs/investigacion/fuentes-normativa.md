@@ -92,10 +92,10 @@ No se han modificado los catálogos publicados `dsdo.json` ni `ti.json`, ni `too
 
 1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
 2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
-3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.
-4. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
-5. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
-6. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
+3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.\n4. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
+5. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
+6. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
+7. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
 
 ## Dudas para el profesor
 
@@ -117,7 +117,7 @@ No se han modificado los catálogos publicados `dsdo.json` ni `ti.json`, ni `too
 | `python3 tools/test_catalogos.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
 | `python3 tools/test_fuentes.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
 
-- Análisis sintáctico JSON de los tres archivos actualizados: PASS mediante análisis JSON durante la actualización; no sustituye a los validadores del repositorio.
+- Análisis sintáctico JSON de los dos archivos de datos actualizados: PASS mediante análisis JSON durante la actualización; no sustituye a los validadores del repositorio.
 - Equivalencia de aliases modificados: PASS por comprobación de igualdad entre los dos campos editados en cada alias.
 - Diff de alcance: pendiente de revisión final de la comparación GitHub.
 - Validación CI: pendiente de la PR.
