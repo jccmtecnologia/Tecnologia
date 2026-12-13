@@ -13,7 +13,7 @@
 |---|---|---:|---:|---|---:|
 | Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Desarrollo Digital: pp. 24810–24815; artículo 15: pp. 24738–24739; horario: anexo IV, p. 25072 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | p. 5141 | https://educacion.castillalamancha.es/biblioteca-normativa/bachillerato/bachillerato/curriculo/correccion-de-errores-del-decreto-832022-de-12-de-julio | 13-12-2026 |
-| Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | Páginas exactas no localizadas en esta revisión; el campo `paginas` del catálogo está vacío | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm | 13-12-2026 |
+| Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | pp. 11834–11848; el campo `paginas` del catálogo está vacío | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm | 13-12-2026 |
 
 La ficha oficial del currículo sitúa Desarrollo Digital entre las optativas propias de la comunidad de 1.º de Bachillerato. El anexo IV asigna 4 horas semanales en 1.º. El Decreto 19/2024 modifica el marco de materias optativas de Bachillerato; no se ha identificado una modificación de los textos de competencias, criterios o saberes de Desarrollo Digital.
 
@@ -92,7 +92,7 @@ La ficha oficial del currículo sitúa Desarrollo Digital entre las optativas pr
 3. Los bloques A–E y sus saberes están en p. 24814; el bloque F y sus saberes están en p. 24815. El catálogo referencia todos como pp. 24814–24815.
 4. El rango general de fuente del Decreto 83/2022, pp. 24810–24815, sí es correcto.
 5. La corrección de errores del Decreto 83/2022 está registrada en el catálogo en p. 5141. El propio registro del catálogo indica que no altera competencias, criterios ni saberes. No obstante, el PDF enlazado no pudo extraerse directamente en esta sesión; ese impacto se conserva como nota documental previa, no como una nueva comprobación independiente.
-6. El Decreto 19/2024 modifica el marco de materias optativas de Bachillerato. Su referencia está en el catálogo, pero no tiene páginas registradas y no aparece aún como entrada independiente en el registro común `fuentes.json`. La paginación exacta queda pendiente; no se inventa.
+6. El Decreto 19/2024 modifica el marco de materias optativas de Bachillerato. Su referencia está en el catálogo, pero no tiene páginas registradas y no aparece aún como entrada independiente en el registro común `fuentes.json`. La paginación oficial es pp. 11834–11848; debe incorporarse al registro común y al campo local cuando se autorice.
 7. No se modifica la situación publicada del catálogo ni se infiere que la presencia de una materia en la oferta optativa garantice su oferta efectiva en todos los centros.
 
 ## Cambios aplicados en la PR
@@ -103,7 +103,7 @@ La ficha oficial del currículo sitúa Desarrollo Digital entre las optativas pr
 ## Cambios propuestos sin aplicar
 
 - Afinar en una futura revisión autorizada los localizadores de los criterios (p. 24813 o 24814) y de los bloques/saberes (p. 24814 o 24815).
-- Completar la página exacta del Decreto 19/2024 y su registro común en `fuentes.json`.
+- Registrar el Decreto 19/2024 en `fuentes.json` con pp. 11834–11848; el catálogo local publicado conserva `paginas=null`.
 - Verificar visualmente el PDF de la corrección de errores para confirmar su alcance exacto sobre las páginas 24810–24815.
 
 ## Dudas para el profesor
