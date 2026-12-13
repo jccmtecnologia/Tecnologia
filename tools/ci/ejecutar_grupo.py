@@ -147,6 +147,18 @@ def equivalencia(resultados, plan, d=None):
     return ok, filas
 
 
+def resumen_grupos_md(resultados):
+    """Tabla informativa: pruebas PASS/total y segundos de pruebas de cada grupo (sin la preparación del runner)."""
+    q = chr(96)
+    lineas = ['| Grupo | PASS / pruebas | s de pruebas | Prueba más lenta |', '|---|---|---|---|']
+    for k, j in sorted(resultados.items(), key=lambda kv: -sum(kv[1].get('segundos', {}).values())):
+        pr, sg = j.get('pruebas', {}), j.get('segundos', {})
+        lenta = max(sg.items(), key=lambda kv: kv[1]) if sg else None
+        lineas.append(f'| {k} | {sum(1 for e in pr.values() if e == "PASS")} / {len(pr)} | {round(sum(sg.values()), 1)} | '
+                      + (f'{q}{lenta[0]}{q} ({lenta[1]} s)' if lenta else '—') + ' |')
+    return '\n'.join(lineas) + '\n'
+
+
 def resumen_equivalencia_md(ok, filas, seq_estado):
     q = chr(96)
     dif = [f for f in filas if not f['igual']]
@@ -220,10 +232,14 @@ def main(argv=None):
     if a.ejecutar:
         return ejecutar(a.ejecutar, dry_run=a.dry_run, resultado=a.resultado)
     if a.puerta:
-        ok, problemas = puerta(leer_resultados(a.puerta))
+        res = leer_resultados(a.puerta)
+        ok, problemas = puerta(res)
         al_resumen('## CI-OPT-01 · fase 3: puerta de los grupos paralelos\n' +
                    ('- **PASS:** todos los grupos de `grupos_ci` han terminado y todas sus pruebas han pasado.\n' if ok else
-                    '- **FAIL:**\n' + ''.join(f'  - {p}\n' for p in problemas)))
+                    '- **FAIL:**\n' + ''.join(f'  - {p}\n' for p in problemas)) + '\n' + resumen_grupos_md(res))
+        if a.output:
+            Path(a.output).write_text(json.dumps({'puerta': 'PASS' if ok else 'FAIL', 'problemas': problemas,
+                                                  'grupos': res}, ensure_ascii=False, indent=2), encoding='utf-8')
         return 0 if ok else 1
     if a.equivalencia:
         if not a.secuencial: ap.error('--equivalencia requiere --secuencial')
