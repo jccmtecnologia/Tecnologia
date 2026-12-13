@@ -16,7 +16,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | Decreto 82/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DESD 24521–24525; PROR 24670–24673; TECD 24700–24707 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf |
 | Corrección de errores del Decreto 82/2022 | DOCM n.º 31 | 13-02-2024 | 5381–5382 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf |
 | Decreto 31/2024, de 25 de junio | DOCM n.º 126 | 02-07-2024 | 20763–20769 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf |
-| Decreto 83/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DSDO 24810–24815; TI1 25059–25065; TI2 25059–25067 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf |
+| Decreto 83/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DSDO 24810–24815; TI1 25060–25065; TI2 25060–25067 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | 5141 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf |
 | Decreto 19/2024, de 9 de abril | DOCM n.º 74 | 16-04-2024 | Decreto 11834–11848; horario de TI1, 11844 | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm |
 | Orden 179/2025, de 9 de diciembre | DOCM n.º 240 | 12-12-2025 | 40964–40983 | https://educacion.castillalamancha.es/sites/default/files/2026-01/ORDEN%20179-2025%20dise%C3%B1o%2C%20solicitud%2C%20autorizaci%C3%B3n%20y%20oferta%20materias%20optativas%20Educaci%C3%B3n%20Secundaria_1.pdf |
@@ -70,7 +70,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 - El registro contiene 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Los 13 grupos iniciales y las 8 fuentes añadidas están reflejados en las pruebas actuales.
 - Las fuentes iniciales conservan alias y proyección legacy; no se ha detectado una discrepancia de ID en la corrección del Decreto 83/2022: el alias `errata-d83-2024` de TI2 se mantiene deliberadamente.
-- El registro común contiene las URL oficiales vigentes de D82/2022, su corrección, D31/2024, D83/2022, su corrección, D19/2024, RD659/2023, RD658/2024, D80/2024, su corrección, RD243/2022 y Orden 187/2022.
+- El registro común contiene las URL oficiales vigentes de D82/2022, su corrección, D31/2024, D83/2022, su corrección, RD659/2023, RD658/2024, D80/2024, su corrección, RD243/2022 y Orden 187/2022. No existe una entrada común para D19/2024: los catálogos DSDO/TI1/TI2 mantienen enlaces locales, pero la norma debe registrarse de forma común.
 - Las dos entradas contextuales del TI2 (RD243/2022 y Orden 187/2022) tienen un enlace oficial en el registro común, pero sus objetos legacy locales siguen con URL nula. No se alteran porque TI2 es un catálogo publicado.
 - La Orden 187/2022 aparece en el registro como fuente de evaluación, no como fuente de competencias ni saberes. Su número de boletín y páginas quedan pendientes de verificación oficial directa.
 
@@ -85,8 +85,8 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
 2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
 3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.
-4. Corregir el localizador del Decreto 82/2022 para DESD de 24462–24700 a 24521–24525, una vez que PR #96 haya terminado y se pueda actualizar el catálogo desde `main` sin conflictos.
-5. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
+4. Los localizadores D82 de DESD y PROR se han acotado en las propuestas PR #96 y PR #107; queda pendiente la integración de esas PR y la sincronización de `main`.
+5. Registrar D19/2024 en `fuentes.json` con su URL oficial y páginas DOCM verificadas; completar los aliases locales sin modificar los catálogos publicados.
 6. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
 7. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
 8. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
