@@ -3,7 +3,7 @@
 **Estado:** listo para revisión, con incorporaciones pendientes de autorización técnica.  
 **Repositorio:** `jccmtecnologia/Tecnologia`  
 **Rama:** `chatgpt/fuentes-normativa`  
-**Base:** `main` en `5290b1c95c102ab9ba58d22298d30f121888d5fa` (13-12-2026).  
+**Base:** `main` en `99e3b789d029e793cbb2ea19fbeba193b6548df7` (13-12-2026; rama sincronizada, 0 commits por detrás).  
 **Alcance:** `src/curriculo/fuentes.json` y los campos `fuentes` de DESD, DSDO, TECD, PROR, DASP, TIN1 y TI2.  
 **Límite:** no se modifican catálogos publicados ni herramientas de validación. Los datos no confirmados en fuente oficial quedan expresamente pendientes.
 
@@ -25,7 +25,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 | Decreto 80/2024, de 5 de noviembre | DOCM n.º 218 | 11-11-2024 | 38074 (Anexo IA-3.18) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf |
 | Corrección de errores del Decreto 80/2024 | DOCM n.º 31 | 14-02-2025 | 6099 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf |
 | Real Decreto 243/2022, de 5 de abril | BOE n.º 82 | 06-04-2022 | Páginas no consignadas en el alias TI2 | https://www.boe.es/eli/es/rd/2022/04/05/243/con |
-| Orden 187/2022, de 27 de septiembre | DOCM | Año 2022; número y fecha exacta de publicación no confirmados en la vista oficial consultada | Páginas no confirmadas | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 |
+| Orden 187/2022, de 27 de septiembre | DOCM | Fecha de la disposición confirmada por el ELI oficial: 27-09-2022; número y fecha de publicación en DOCM pendientes de confirmar | Páginas no confirmadas | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 |
 | Decreto 61/2013, de 3 de septiembre | DOCM n.º 173 | 06-09-2013 | Inicio del decreto: 24233; final pendiente de confirmar | https://docm.jccm.es/docm/eli/es-cm/d/2013/09/03/61 |
 | Documento curricular JCCM «Módulo GS — Digitalización aplicada a los sectores productivos» | Educación JCCM (documento oficial no normativo) | Ruta del archivo: 2025-02; fecha exacta de publicación no indicada | Paginación no necesaria para la ficha web; PDF descargable | https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf |
 
@@ -113,6 +113,6 @@ No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la p
 
 - No se modifican archivos JSON en esta PR; no se atribuye PASS a validaciones de datos no ejecutadas.
 - Diff de alcance: PASS — únicamente se incorpora el informe documental.
-- Validación CI: pendiente de la PR.
+- Validación CI: PASS — run [#49137148191](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49137148191), SHA `15d4854eee8b1b52c1b6ee6543830a300c740473`, `completed/success`; 10 jobs `success` y `deploy` `skipped` por ejecutarse fuera de `main`. Duración comunicada: 13 min (16:55–17:08 UTC).
 - Duración local de pruebas: 0 s de ejecución (no ejecutadas).
 - Regresiones funcionales: no evaluadas localmente; el cambio se limita a metadatos de fuentes y documentación.
