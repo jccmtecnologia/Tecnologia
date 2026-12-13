@@ -1,0 +1,39 @@
+{
+ "subject": "tei1",
+ "id": "sostenible",
+ "icon": "🌱",
+ "title": "Laboratorio de Tecnología Sostenible",
+ "short": "Tecnología sostenible",
+ "block": "G",
+ "card": "Centrales de generación eléctrica (hidráulica, eólica, fotovoltaica y térmica), casación del mercado eléctrico y factura con tres periodos, ahorro en iluminación y consumo en espera, circuitos de la vivienda, calefacción y agua caliente con distintos sistemas, y autoconsumo fotovoltaico.",
+ "saberes": "G · Tecnología sostenible (G.01–G.02): sistemas y mercados energéticos, consumo energético sostenible, técnicas y criterios de ahorro y suministros domésticos; instalaciones en viviendas (eléctricas, de agua y climatización, de comunicación y domóticas), energías renovables, eficiencia energética y sostenibilidad.",
+ "criterio": "6.1 y 6.2",
+ "docTitle": "Laboratorio de Tecnología Sostenible · Tecnología e Ingeniería I",
+ "description": "Laboratorio interactivo de tecnología sostenible para Tecnología e Ingeniería I: potencia, energía, factor de capacidad, rendimiento y emisiones de centrales hidráulicas, eólicas, fotovoltaicas y térmicas, casación marginalista del mercado eléctrico, factura de la luz con discriminación horaria, cambio de iluminación y consumo en espera, circuitos interiores y caída de tensión, calefacción y agua caliente, y autoconsumo fotovoltaico, con teoría, test y retos.",
+ "h1": "🌱 Laboratorio de Tecnología Sostenible",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Evalúa cómo se genera la electricidad y cómo se fija su precio, calcula la factura de una vivienda, valora medidas de ahorro y analiza las instalaciones de la casa y el autoconsumo con criterios de eficiencia y sostenibilidad.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Tecnología sostenible<br>Uso educativo. Los modelos son simplificados y los precios, los impuestos, las ofertas del mercado, los rendimientos y los factores de emisión son valores orientativos que cambian con el tiempo y la normativa.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría G"},
+  {"id": "generacion", "label": "Generación"},
+  {"id": "mercado", "label": "Mercado y factura"},
+  {"id": "consumo", "label": "Consumo y ahorro"},
+  {"id": "instalaciones", "label": "Instalaciones"},
+  {"id": "autoconsumo", "label": "Autoconsumo"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Tecnología sostenible",
+  "p": "Energía y sistemas energéticos, centrales convencionales y renovables, sistema y mercado eléctrico, consumo sostenible y suministros domésticos, instalaciones eléctricas, de agua, climatización, comunicación y domótica, y eficiencia energética y autoconsumo, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["sos.js"],
+ "scripts": ["util.js", "sos.js", "figs.js", "sims_gen.js", "sims_mercado.js", "sims_consumo.js", "sims_inst.js", "sims_autoconsumo.js", "sims_calculos.js"]
+}

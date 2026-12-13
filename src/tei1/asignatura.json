@@ -28,12 +28,6 @@
   {"id": "corriente-continua", "block": "D"},
   {"id": "programacion", "block": "E"},
   {"id": "automaticos", "block": "F"},
-  {
-   "id": "sostenible",
-   "block": "G",
-   "icon": "🌱",
-   "short": "Tecnología sostenible",
-   "card": "Sistemas y mercados energéticos, consumo sostenible y ahorro, suministros e instalaciones de la vivienda, energías renovables y eficiencia energética."
-  }
+  {"id": "sostenible", "block": "G"}
  ]
 }
