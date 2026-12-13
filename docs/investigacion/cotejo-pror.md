@@ -88,8 +88,8 @@
   - Se precisan los localizadores DOCM de los 6 bloques y 22 saberes (p. 24673).
   - Se mantienen los localizadores ya correctos de las 5 competencias.
   - Se actualiza la fecha de cotejo a 13-12-2026 en los 45 elementos.
+  - Rango de la fuente D82 acotado a pp. 24670–24673.
   - No se modifica ningún texto, identificador, curso, estado ni versión.
-- `src/curriculo/clm-d82-2022/pror.json`: rango de la fuente D82 acotado a pp. 24670–24673.
 - `src/curriculo/fuentes.json`: alias `clm-d82-2022.pror` sincronizado con pp. 24670–24673.
 - `docs/investigacion/cotejo-pror.md`: este informe.
 
