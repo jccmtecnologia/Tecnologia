@@ -1,0 +1,125 @@
+# Registro y auditoría de fuentes normativas — EducApp
+
+**Estado:** listo para revisión, con incorporaciones pendientes de autorización técnica.  
+**Repositorio:** `jccmtecnologia/Tecnologia`  
+**Rama:** `chatgpt/fuentes-normativa`  
+**Base:** `main` en `5290b1c95c102ab9ba58d22298d30f121888d5fa` (13-12-2026).  
+**Alcance:** `src/curriculo/fuentes.json` y los campos `fuentes` de DESD, DSDO, TECD, PROR, DASP, TIN1 y TI2.  
+**Límite:** no se modifican catálogos publicados ni herramientas de validación. Los datos no confirmados en fuente oficial quedan expresamente pendientes.
+
+## Fuentes consultadas
+
+Fecha de consulta de todas las fuentes: **13-12-2026**.
+
+| Norma o documento | Boletín | Fecha | Páginas relevantes | URL oficial |
+|---|---|---:|---:|---|
+| Decreto 82/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DESD 24521–24525; PROR 24670–24674; TECD 24700–24707 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf |
+| Corrección de errores del Decreto 82/2022 | DOCM n.º 31 | 13-02-2024 | 5381–5382 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf |
+| Decreto 31/2024, de 25 de junio | DOCM n.º 126 | 02-07-2024 | 20763–20769 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf |
+| Decreto 83/2022, de 12 de julio | DOCM n.º 134 | 14-07-2022 | DSDO 24810–24815; TI1 25059–25065; TI2 25059–25067 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf |
+| Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | 5141 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decret%2083-2022.pdf |
+| Decreto 19/2024, de 9 de abril | DOCM n.º 74 | 16-04-2024 | Decreto 11834–11848; horario de TI1, 11844 | https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2024%2F04%2F16%2Fhtml%2F2024_2817.html&tipo=rutaDocm |
+| Orden 179/2025, de 9 de diciembre | DOCM n.º 240 | 12-12-2025 | 40964–40983 | https://educacion.castillalamancha.es/sites/default/files/2026-01/ORDEN%20179-2025%20dise%C3%B1o%2C%20solicitud%2C%20autorizaci%C3%B3n%20y%20oferta%20materias%20optativas%20Educaci%C3%B3n%20Secundaria_1.pdf |
+| Real Decreto 659/2023, de 18 de julio | BOE n.º 174 | 22-07-2023 | 106430–106432 (anexo VII) | https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf |
+| Real Decreto 658/2024, de 9 de julio | BOE n.º 166 | 10-07-2024 | 86592 (art. 2.28) | https://www.boe.es/eli/es/rd/2024/07/09/658 |
+| Decreto 80/2024, de 5 de noviembre | DOCM n.º 218 | 11-11-2024 | 38074 (Anexo IA-3.18) | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf#page=57 |
+| Corrección de errores del Decreto 80/2024 | DOCM n.º 31 | 14-02-2025 | 6099 | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correccion%20de%20errores%20DECRETO%2080-2024.pdf |
+| Real Decreto 243/2022, de 5 de abril | BOE n.º 82 | 06-04-2022 | Páginas no consignadas en el alias TI2 | https://www.boe.es/eli/es/rd/2022/04/05/243/con |
+| Orden 187/2022, de 27 de septiembre | DOCM | Año 2022; número y fecha exacta de publicación no confirmados en la vista oficial consultada | Páginas no confirmadas | https://docm.jccm.es/docm/eli/es-cm/o/2022/09/27/187 |
+| Decreto 61/2013, de 3 de septiembre | DOCM n.º 173 | 06-09-2013 | Inicio del decreto: 24233; final pendiente de confirmar | https://docm.jccm.es/docm/eli/es-cm/d/2013/09/03/61 |
+| Documento curricular JCCM «Módulo GS — Digitalización aplicada a los sectores productivos» | Educación JCCM (documento oficial no normativo) | Ruta del archivo: 2025-02; fecha exacta de publicación no indicada | Paginación no necesaria para la ficha web; PDF descargable | https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf |
+
+## Resultado
+
+### Normas ESO
+
+| Identificador de fuente | Catálogo / alias | Resultado |
+|---|---|---|
+| `d82-2022` | `clm-d82-2022.desd` | Número, fecha y URL correctos. Las páginas estaban como 24462–24700, un rango que no localizaba el currículo DESD. Se corrige a 24521–24525 en catálogo y alias. |
+| `d82-2022` | `clm-d82-2022.pror` | Número, fecha, páginas 24670–24674 y URL coinciden. |
+| `d82-2022` | `clm-d82-2022.tecd` | Número, fecha, páginas 24700–24707 y URL coinciden. |
+| `corr-d82-2024` | DESD, PROR, TECD | DOCM n.º 31, 13-02-2024, pp. 5381–5382 y URL oficial coinciden. |
+| `d31-2024` | DESD, PROR, TECD | DOCM n.º 126, 02-07-2024, pp. 20763–20769 y URL oficial coinciden. |
+| `o179-2025` | No aparece en los catálogos ni en el registro común | **Falta en `fuentes.json`**, pese a figurar en `docs/JCCM-CURRICULUM-SOURCES.md`. El DOCM oficial confirma DOCM n.º 240, 12-12-2025, pp. 40964–40983. Regula la oferta de optativas y enumera Desarrollo Digital en 2.º ESO y Proyectos de Robótica en 4.º ESO; no sustituye el texto curricular de los anexos del Decreto 82/2022. |
+
+### Normas Bachillerato
+
+| Identificador de fuente | Catálogo / alias | Resultado |
+|---|---|---|
+| `d83-2022` | DSDO, TI1, TI2 | Número, fecha, URL y páginas por materia coinciden con el DOCM. |
+| `corr-d83-2024` | DSDO, TI1, TI2 | DOCM n.º 30, 12-02-2024, p. 5141 y URL oficial coinciden. El alias local `errata-d83-2024` de TI2 es una equivalencia heredada intencional; no se renombra. |
+| `d19-2024-dsdo` | DSDO | URL, número y fecha coinciden; páginas locales sin consignar. Catálogo publicado: no se modifica. |
+| `d19-2024-dsdo` | TI1 | URL, número y fecha coinciden. Se añade la página 11844, donde el anexo IV recoge Tecnología e Ingeniería I en el horario de 1.º Bachillerato. Se sincroniza el alias del registro. |
+| `d19-2024-dsdo` | TI2 | La URL local heredada usa el dominio `castillalamancha.es`, y las páginas están sin consignar. El registro común sí tiene el enlace DOCM oficial. TI2 está publicado: no se modifica. |
+| `rd243-2022` | TI2 | El registro común tiene enlace BOE al texto consolidado y metadatos de publicación (BOE n.º 82, 06-04-2022). El alias local de TI2 mantiene URL y páginas nulas. No se modifica el catálogo publicado. |
+| `o187-2022` | TI2 | El registro común tiene enlace ELI oficial, pero fecha limitada al año, sin número de boletín ni páginas confirmados. El alias local de TI2 conserva fecha parcial, número, páginas y URL nulos. No se inventan los datos ni se modifica el catálogo publicado. |
+
+### Formación Profesional — DASP
+
+| Identificador de fuente | Resultado |
+|---|---|
+| `rd659-2023` | BOE n.º 174, 22-07-2023, pp. 106430–106432 (anexo VII). URL y localizador coinciden. |
+| `rd658-2024` | BOE n.º 166, 10-07-2024, p. 86592 (art. 2.28). URL y localizador coinciden. |
+| `d80-2024` | DOCM n.º 218, 11-11-2024, p. 38074 (Anexo IA-3.18). URL y localizador coinciden. |
+| `corr-d80-2025` | DOCM n.º 31, 14-02-2025, p. 6099. URL y localizador coinciden. |
+| `jccm-mecatronica` | Ficha oficial JCCM con URL válida; es una referencia administrativa de horario, no fuente de contenidos curriculares. Sin boletín ni paginación, correctamente no aplicables. |
+| Decreto 61/2013 | Se cita en `docs/JCCM-CURRICULUM-SOURCES.md` como fuente de origen del ciclo, pero no aparece en `dasp.json` ni en `fuentes.json`. Pendiente de incorporar. |
+| Documento curricular JCCM del módulo 1665 (GS) | La documentación del proyecto lo identifica como fuente de transcripción de los resultados de aprendizaje y criterios del módulo; no aparece en `dasp.json` ni en `fuentes.json`. Pendiente de incorporar. |
+
+### Registro común
+
+- El registro contiene 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Los 13 grupos iniciales y las 8 fuentes añadidas están reflejados en las pruebas actuales.
+- Las fuentes iniciales conservan alias y proyección legacy; no se ha detectado una discrepancia de ID en la corrección del Decreto 83/2022: el alias `errata-d83-2024` de TI2 se mantiene deliberadamente.
+- El registro común contiene las URL oficiales vigentes de D82/2022, su corrección, D31/2024, D83/2022, su corrección, D19/2024, RD659/2023, RD658/2024, D80/2024, su corrección, RD243/2022 y Orden 187/2022.
+- Las dos entradas contextuales del TI2 (RD243/2022 y Orden 187/2022) tienen un enlace oficial en el registro común, pero sus objetos legacy locales siguen con URL nula. No se alteran porque TI2 es un catálogo publicado.
+- La Orden 187/2022 aparece en el registro como fuente de evaluación, no como fuente de competencias ni saberes. Su número de boletín y páginas quedan pendientes de verificación oficial directa.
+
+## Cambios aplicados en la PR
+
+- `src/curriculo/clm-d82-2022/desd.json`:
+  - Fuente `d82-2022`: páginas 24521–24525, en lugar del rango impreciso 24462–24700.
+- `src/curriculo/clm-d83-2022/ti1.json`:
+  - Fuente `d19-2024`: página 11844 para el horario de Tecnología e Ingeniería I.
+- `src/curriculo/fuentes.json`:
+  - Alias DESD de `d82-2022` sincronizado con 24521–24525.
+  - Alias TI1 de `d19-2024` sincronizado con 11844.
+  - Se mantienen sin cambios los metadatos no confirmados de Orden 187/2022.
+- `docs/investigacion/fuentes-normativa.md`: este informe.
+
+No se han modificado los catálogos publicados `dsdo.json` ni `ti.json`, ni `tools/`, ni el resto de los laboratorios o código.
+
+## Cambios propuestos sin aplicar
+
+1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
+2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
+3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.
+4. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
+5. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
+6. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
+
+## Dudas para el profesor
+
+1. ¿Autoriza una tarea independiente para actualizar el contrato de recuentos de `tools/test_fuentes.py` (sin eliminar las comprobaciones de aliases ni de equivalencia) y, después, registrar Orden 179/2025, Decreto 61/2013 y el documento curricular JCCM del módulo 1665?
+   - A. Sí, preparar una PR técnica independiente para ampliar los recuentos y conservar las garantías.
+   - B. No, mantener estas fuentes como propuestas documentadas hasta otra decisión.
+
+2. Para Orden 187/2022, ¿se mantiene el registro con año y URL oficial, dejando número y páginas pendientes hasta localizar la publicación DOCM directa?
+   - A. Sí, mantener la duda explícita.
+   - B. Autorizar una investigación específica del ELI/DOCM antes de modificar el registro.
+
+## Validación
+
+| Comprobación | Estado | Motivo |
+|---|---|---|
+| `python3 build.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
+| `python3 tools/validar_catalogos.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
+| `python3 tools/validar_fuentes.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
+| `python3 tools/test_catalogos.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
+| `python3 tools/test_fuentes.py` | OMITIDA | Sin checkout local ni entorno de ejecución del proyecto. |
+
+- Análisis sintáctico JSON de los tres archivos actualizados: PASS mediante análisis JSON durante la actualización; no sustituye a los validadores del repositorio.
+- Equivalencia de aliases modificados: PASS por comprobación de igualdad entre los dos campos editados en cada alias.
+- Diff de alcance: pendiente de revisión final de la comparación GitHub.
+- Validación CI: pendiente de la PR.
+- Duración local de pruebas: 0 s de ejecución (no ejecutadas).
+- Regresiones funcionales: no evaluadas localmente; el cambio se limita a metadatos de fuentes y documentación.
