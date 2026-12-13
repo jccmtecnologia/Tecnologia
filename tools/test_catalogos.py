@@ -69,10 +69,16 @@ def run():
            "TIN1: versión 0.2.0 sin pendientes de elementos")
     expect(not any("Conformidad docente final" in t for t in tin1["pendientesDocentes"]),
            "TIN1: la conformidad docente final ya no figura como pendiente")
-    personas = [item["verificacion"]["persona"] for item in tin1["elementos"]] + \
-               [s["verificacion"]["persona"] for item in tin1["elementos"] for s in item.get("saberes", [])]
-    expect(len(personas) == 6 + 17 + 7 + 22 and all("pendiente de conformidad docente" in p for p in personas),
-           "TIN1: cada elemento declara que el cotejo está pendiente de conformidad docente")
+    personas = [(item["id"], item["verificacion"]["persona"]) for item in tin1["elementos"]] + \
+                [(s["id"], s["verificacion"]["persona"]) for item in tin1["elementos"] for s in item.get("saberes", [])]
+    ce4_persona = next(p for ident, p in personas if ident == "clm-d83-2022.ti1.ce.4")
+    resto_personas = [p for ident, p in personas if ident != "clm-d83-2022.ti1.ce.4"]
+    expect("cotejo literal con el DOCM" in ce4_persona and
+           "corrección autorizada por el profesor" in ce4_persona,
+           "TIN1: CE4 debe reflejar su cotejo literal y autorización docente del 13-12-2026")
+    expect(len(resto_personas) == 6 + 17 + 7 + 22 - 1 and
+           all("pendiente de conformidad docente" in p for p in resto_personas),
+           "TIN1: los demás elementos conservan la trazabilidad pendiente de conformidad docente")
     ids2 = {item["id"] for item in tin2["elementos"]}
     expect(not ids2 & {item["id"] for item in tin1["elementos"]}, "TIN1: sin identificadores compartidos con TI II")
     criterios = sorted(item["codigo"] for item in tin1["elementos"] if item["tipo"] == "criterio")

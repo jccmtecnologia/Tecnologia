@@ -108,7 +108,7 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería I en 1.º d
 
 - `src/curriculo/clm-d83-2022/ti1.json`: CE4 corregida; localizador exacto p. 25062; fuente general D83 acotada a pp. 25060–25065; versión incrementada a 0.2.1; observación docente resuelta.
 - `src/curriculo/fuentes.json`: alias legacy de D83 para TI1 actualizado a pp. 25060–25065, para que reproduzca exactamente la fuente local; versión del registro incrementada a 1.2.1.
-- `tools/test_catalogos.py`: ARQ-01 exige igualdad literal de las seis competencias, manteniendo catálogos independientes.
+- `tools/test_catalogos.py`: ARQ-01 exige igualdad literal de las seis competencias, manteniendo catálogos independientes; la prueba de trazabilidad reconoce la excepción autorizada de CE4 y mantiene la exigencia anterior para los demás elementos.
 - `docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md`: decisión y vigilancia actualizadas.
 - Este informe: resultado, incidencia CI y trazabilidad de la corrección.
 
@@ -126,12 +126,12 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería I en 1.º d
 | `python3 build.py` (CI inicial) | FAIL | El validador detectó que el alias legacy de D83 para TI1 conservaba pp. 25059–25065 mientras `ti1.json` declaraba pp. 25060–25065. Corregido en esta PR; pendiente nuevo CI. |
 | `python3 tools/validar_catalogos.py` | OMITIDA | Informe documental sobre catálogo publicado. |
 | `python3 tools/validar_fuentes.py` | PENDIENTE CI | Se corrige el alias legacy en `fuentes.json`; debe comprobarse la equivalencia exacta. |
-| `python3 tools/test_catalogos.py` | PENDIENTE CI | Se ha actualizado la expectativa ARQ-01; debe ejecutarse en la CI de esta PR. |
+| `python3 tools/test_catalogos.py` (Run 708) | FAIL | La expectativa de trazabilidad exigía que también CE4 declarase pendiente la conformidad docente, aunque su registro ya reflejaba el cotejo y autorización del 13-12-2026. Expectativa corregida de forma específica; nuevo CI pendiente. |
 | `python3 tools/test_fuentes.py` | PENDIENTE CI | Prueba existente que verifica equivalencia y orden de las proyecciones legacy. |
 
 - Revisión literal: cotejo manual con el anexo II del Decreto 83/2022.
 - Cambios JSON: `ti1.json` (CE4, localizadores y versión) y `fuentes.json` (alias legacy de D83 TI1 y versión del registro).
 - Diff de alcance: limitado a cinco archivos: los cuatro ya declarados en la PR y `src/curriculo/fuentes.json`.
-- CI inicial: FAIL en `build.py`; el selector CI-OPT-01 pasó sus 72 pruebas unitarias. Los grupos de pruebas quedaron bloqueados en su prerrequisito `build.py` (no se ejecutaron sus pruebas funcionales). La causa concreta fue el alias legacy no equivalente. Corrección incluida; CI de confirmación pendiente.
+- CI Run 708 (`49146024683`): build PASS; selector CI-OPT-01 PASS; TI1 5/5 PASS; PAU, L1, L2, L3 y DSDO PASS; F2 15/16 PASS con un único FAIL en `test_catalogos` por la expectativa de trazabilidad de CE4. Puerta de integración FAIL y deploy OMITIDO. La paginación legacy quedó corregida y el build ya la valida. Se actualiza ahora la expectativa de test; CI de confirmación pendiente.
 - Duración de pruebas locales: 0 s (no ejecutadas; se utilizará CI para la validación reproducible).
-- Regresiones funcionales: no evaluadas en el CI inicial porque los grupos no superaron el prerrequisito; pendientes de nueva ejecución.
+- Regresiones funcionales: en Run 708, TI1 5/5 y los demás grupos indicados pasaron; F2 ejecutó 16 pruebas, 15 PASS y 1 FAIL en `test_catalogos`. El resto de pruebas F2 no presenta fallos. Pendiente nueva ejecución tras la corrección.
