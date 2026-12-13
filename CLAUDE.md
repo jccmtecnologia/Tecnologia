@@ -33,7 +33,8 @@ Idioma de trabajo: español (commits, PR, documentación y respuestas).
 
 ## 4. CI, fusión y publicación
 
-- Cada push lanza la suite global (unos 50 min) y `cancel-in-progress` cancela el run anterior de la misma rama. Conviene agrupar los commits antes de subir.
+- Cada push lanza la suite global de dos formas: la secuencial (`build`, unos 50 min) y los grupos paralelos de `grupos_ci` con su `puerta` (unos 14 min). Mientras dure el periodo de equivalencia de CI-OPT-01, el trabajo `equivalencia` exige el mismo PASS/FAIL en ambas y `deploy` depende de las tres (ver `docs/engineering/CI-OPT-01_FASE3_PARALELIZACION.md` §6).
+- En una rama de trabajo, un push nuevo cancela el run anterior de esa rama; en `main` los runs se encolan. Conviene agrupar los commits antes de subir.
 - Fusionar solo con el CI del **último SHA** de la rama en verde, usando el SHA exacto de la cabeza. **No fusionar mientras corre el CI de `main`.** Después de fusionar, comprobar que el CI de `main` y el `deploy` terminan en verde.
 - No modificar `.github/workflows/pages.yml`, `tools/test_all.sh`, el núcleo, TI I, TI II, PAU ni F2 fuera del scope autorizado.
 - **Parar y preguntar** si hay que tocar algo de lo anterior sin autorización, si hay que cambiar una decisión ya aprobada o si el CI sigue en rojo tras dos intentos de corrección.
