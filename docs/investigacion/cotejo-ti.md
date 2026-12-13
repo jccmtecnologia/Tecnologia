@@ -11,13 +11,13 @@
 
 | Norma | Boletín | Fecha | Páginas / localizador | URL oficial | Consulta |
 |---|---|---:|---|---|---:|
-| Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Tecnología e Ingeniería: competencias compartidas, pp. 25060–25063; criterios TI II, pp. 25065–25066; saberes TI II, pp. 25066–25067. Art. 12, p. 24737; horario, anexo IV, p. 25073. | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
+| Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Tecnología e Ingeniería: competencias compartidas, pp. 25060–25063; criterios TI II, pp. 25065–25066; saberes TI II, pp. 25066–25067. Art. 12, p. 24737; horario original, anexo IV, p. 25073; actualización posterior por D19/2024, pp. 11834–11848 (fila TI II no extraída en esta sesión). | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | p. 5141; el rango de páginas corregidas registrado para esta corrección (24785–24920) queda fuera de la sección TI II (25060–25067). | https://educacion.castillalamancha.es/biblioteca-normativa/bachillerato/bachillerato/curriculo/correccion-de-errores-del-decreto-832022-de-12-de-julio | 13-12-2026 |
 | Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | pp. 11834–11848; el campo `paginas` del catálogo está vacío. | https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf | 13-12-2026 |
 | Real Decreto 243/2022, de 5 de abril, enseñanzas mínimas de Bachillerato | BOE n.º 82 | 06-04-2022 | El catálogo no registra páginas ni URL para esta entrada. | URL oficial no registrada en el catálogo; pendiente de completar en la auditoría de fuentes. | 13-12-2026 |
 | Orden 187/2022 | DOCM | Fecha completa, número de boletín, páginas y URL no registrados en el catálogo. | Pendiente de identificación bibliográfica completa. | URL oficial no registrada en el catálogo. | 13-12-2026 |
 
-El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería II en 2.º de Bachillerato, como materia específica de la modalidad de Ciencias y Tecnología. El anexo IV asigna 4 horas semanales. El Decreto 19/2024 modifica el marco de materias optativas/organización horaria; TI II es una materia específica de modalidad, no una optativa propia de centro.
+El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería II en 2.º de Bachillerato, como materia específica de la modalidad de Ciencias y Tecnología. El anexo IV original (p. 25073) muestra su horario inicial; el Decreto 19/2024 actualiza el horario en pp. 11834–11848, pero la fila vigente de TI II no pudo extraerse en esta sesión. Por tanto, no se declara vigente la cifra original de 4 horas. TI II no es una optativa propia de centro.
 
 ## Resultado
 
