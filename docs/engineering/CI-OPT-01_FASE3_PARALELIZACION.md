@@ -1,6 +1,6 @@
 # CI-OPT-01 · Fase 3 — paralelización por trabajos aislados (diseño)
 
-**Estado:** pasos 1 y 2 implementados (paso 2: 13-12-2026, §6); el paso 3 (retirar la suite secuencial) está pendiente del periodo de equivalencia. `tools/test_all.sh` y las pruebas no cambian.
+**Estado:** pasos 1, 2 y 3 implementados (13-12-2026, §6 y §7). La CI ejecuta la suite global solo en grupos paralelos. `tools/test_all.sh` y las pruebas no cambian.
 **Fecha:** 11-12-2026 · **Base:** [`CI-OPT-01_PROPUESTA.md`](CI-OPT-01_PROPUESTA.md) §3 (fase 3) y [`CI-OPT-01_ACTIVACION_PARCIAL.md`](CI-OPT-01_ACTIVACION_PARCIAL.md) §2.
 
 ## 1. Motivo y urgencia [Observado]
@@ -106,3 +106,35 @@ Mientras dure el periodo, el tiempo de espera lo sigue marcando la suite secuenc
   - `actionlint` sobre `pages.yml`;
   - grupo PAU ejecutado de verdad con `--resultado`: 10/10 PASS.
 - CI: los runs de la propia PR son los primeros de la cuenta.
+
+## 7. Paso 3 · retirada de la suite secuencial [Implementado, 13-12-2026]
+
+### 7.1 Periodo de equivalencia cumplido [Observado]
+
+Cinco runs seguidos con el trabajo `equivalencia` en **EQUIVALENTE**: las 47 pruebas tuvieron el mismo `PASS`/`FAIL` en la suite secuencial y en los grupos. Ninguna discrepancia y ningún run cancelado entre medias.
+
+| # | Run | Evento · rama | SHA | Secuencial (`build`) | Grupos: de `grupos_plan` al final de `puerta` | Grupo más lento | Equivalencia |
+|---|---|---|---|---|---|---|---|
+| 1 | [49095585542](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49095585542) | push · PR #95 | `3dac0b5` | 43,2 min | 14,0 min | L1 13,7 min | 47/47 |
+| 2 | [49099877338](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49099877338) | push · PR #95 | `3c076d0` | 54,2 min | 13,4 min | L1 13,1 min | 47/47 |
+| 3 | [49105045125](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49105045125) | push · `main` (fusión de #95) | `5290b1c` | 53,6 min | 14,5 min | L1 14,3 min | 47/47 |
+| 4 | [49105087281](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49105087281) | workflow_dispatch · `main` | `5290b1c` | 45,6 min | 12,4 min | L2 12,1 min | 47/47 |
+| 5 | [49110360136](https://github.com/jccmtecnologia/Tecnologia/actions/runs/49110360136) | workflow_dispatch · `main` | `5290b1c` | 44,2 min | 12,8 min hasta el último grupo (la `puerta` esperó 7 min a un runner libre) | DSDO 12,6 min | 47/47 |
+
+En el run 5, la `puerta` y la `equivalencia` esperaron un runner libre porque la cola estaba saturada por runs de otras ramas (16 PR abiertas a la vez). Se cancelaron esos runs, y con la suite secuencial retirada cada run ocupa muchos menos minutos de runner. Los tiempos de cada grupo incluyen la preparación del runner (checkout, dependencias, `build.py` y claves PAU): entre 1,5 y 2 min. Las cifras salen de los tiempos de los trabajos en la API de Actions.
+
+### 7.2 Cambios
+
+- `pages.yml`:
+  - `build` deja de ejecutar `tools/test_all.sh`. Conserva las pruebas del selector, el plan en modo sombra, `python3 build.py` (para `dist/`) y el artefacto de Pages. Su límite baja a 20 min.
+  - Se retiran el trabajo `equivalencia` y los pasos que dependían del registro secuencial: la comparación sombra con la ejecución real y las duraciones a partir de ese registro.
+  - `deploy` depende de `build` y `puerta`.
+- La `puerta` publica una tabla de pruebas y segundos por grupo y el artefacto `ci-opt-01-puerta-<run_id>` (`ejecutar_grupo.py --puerta … --output`).
+- `ejecutar_grupo.py --equivalencia` se conserva para repetir la comparación si alguna vez hace falta.
+- `tools/test_all.sh` no cambia: sigue siendo la entrada de la suite global en local, y la cobertura de `grupos_plan` exige que la unión de `grupos_ci` sea exactamente su lista.
+- Se actualizan `CI_POLICY.md` (§3 y §7.3), `INVENTARIO_PRUEBAS.md` (§1), `README.md` y `CLAUDE.md` (§4 y el §7 nuevo, sobre el trabajo preparado por otros asistentes).
+
+### 7.3 Pendiente
+
+- Repartir L1 (unos 12–14 min, el grupo más largo) si crece. Basta con mover una prueba de grupo en `grupos_ci`.
+- Fase 2 (selectiva en ramas): aplazada por decisión del 13-12-2026.

@@ -118,3 +118,4 @@ Principios: no tocar las pruebas existentes en la primera fase; mantener `tools/
    - Equivalencia en 5 ejecuciones seguidas, al menos una en `main`.
    - La suite secuencial se retira después en una PR propia.
    - `cancel-in-progress` solo fuera de `main` (R12, aplicado).
+10. **Paso 3 de la fase 3 (13-12-2026):** periodo de equivalencia cumplido (5/5 runs EQUIVALENTE, 47/47 pruebas cada uno; [`CI-OPT-01_FASE3_PARALELIZACION.md`](CI-OPT-01_FASE3_PARALELIZACION.md) §7). Se retira la suite secuencial de la CI. La suite global sigue completa y la ejecutan los grupos paralelos con su puerta.

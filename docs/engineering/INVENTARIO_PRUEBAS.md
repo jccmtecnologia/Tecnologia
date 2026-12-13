@@ -7,7 +7,7 @@ Política de referencia: [`CI_POLICY.md`](CI_POLICY.md). Diseño de CI selectiva
 
 ## 1. Cómo se ejecutan hoy las pruebas [Observado]
 
-- **Punto de entrada único:** `tools/test_all.sh`, llamado por `.github/workflows/pages.yml` en **cada push a cualquier rama** (y con `workflow_dispatch`), con `F2_GUARDA_ESTRICTA=1`, Python 3.12, Node 24, Playwright con el Chrome del runner (`/usr/bin/google-chrome`), `poppler-utils` (`pdfinfo`), `sympy`, `numpy` y `axe-core@4`.
+- **Punto de entrada único en local:** `tools/test_all.sh`. En CI (desde el 13-12-2026, CI-OPT-01 fase 3), `.github/workflows/pages.yml` ejecuta en **cada push a cualquier rama** (y con `workflow_dispatch`) la misma lista repartida en los grupos de `grupos_ci`. Cada grupo corre en su runner con `tools/ci/ejecutar_grupo.py`, que aplica las mismas reglas: `build.py` y `gen_claves_pau.py` antes, prueba ausente = FALLO. Un trabajo `puerta` exige todos los grupos. El entorno CI usa `F2_GUARDA_ESTRICTA=1`, Python 3.12, Node 24, Playwright con el Chrome del runner (`/usr/bin/google-chrome`), `poppler-utils` (`pdfinfo`), `sympy`, `numpy` y `axe-core@4`.
 - **Orden de `test_all.sh`:**
   1. `python3 build.py` → `dist/` y `out/`. El build ya valida y se detiene ante errores de `validar_pau.py` (configuración, convocatorias, congelación de 2025-26), `validar_curriculo.py` y `validar_correspondencias.py`.
   2. `python3 tools/gen_claves_pau.py` → comprueba las claves de 174 problemas con las soluciones publicadas y **reescribe `src/tei2/pau_claves.json`** (archivo versionado).

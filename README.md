@@ -21,7 +21,7 @@ python3 tools/test_ligeros.py      # bloques A, E y G: motores (SHA-256 con hash
 python3 tools/test_nucleo.py       # simulacro PAU, profesorado, copia del progreso, buscador, SCORM y accesibilidad (axe-core)
 ```
 
-Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos), `numpy` (estructuras) y, para la accesibilidad, `axe-core` (`npm install --no-save axe-core@4`). En cada push, el workflow de GitHub genera la plataforma y pasa `tools/test_all.sh`; **solo publica en GitHub Pages desde `main` y si todas las pruebas pasan**. Si algo falla, sube las capturas de `shots/` como artefacto.
+Las pruebas usan Playwright con el Chrome del sistema, `sympy` (automáticos), `numpy` (estructuras) y, para la accesibilidad, `axe-core` (`npm install --no-save axe-core@4`). En cada push, el workflow de GitHub pasa la misma suite que `tools/test_all.sh`, repartida en grupos paralelos (uno por runner; la lista está en `tools/ci/mapa_pruebas.json` → `grupos_ci`). **Solo publica en GitHub Pages desde `main` y si todos los grupos pasan.** Si un grupo falla, sube las capturas de su `shots/` como artefacto.
 
 ## Laboratorios publicados
 
