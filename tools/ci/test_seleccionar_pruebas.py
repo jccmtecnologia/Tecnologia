@@ -627,6 +627,23 @@ class GruposFase3Tests(unittest.TestCase):
         extra = {"grupo": "GX", "prerrequisitos": "PASS", "pruebas": {}}
         self.assertFalse(self.E.puerta({"G1": ok_g1, "G2": ok_g2, "GX": extra}, d)[0])
 
+    def test_gate_summary_and_output(self):
+        import io, contextlib
+        with tempfile.TemporaryDirectory() as tmp:
+            for g, tests in DATA["grupos_ci"].items():
+                (Path(tmp) / g).mkdir()
+                (Path(tmp) / g / "r.json").write_text(json.dumps({
+                    "grupo": g, "prerrequisitos": "PASS", "pruebas": {t: "PASS" for t in tests},
+                    "segundos": {t: 1.0 for t in tests}}), encoding="utf-8")
+            out = Path(tmp) / "puerta.json"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(self.E.main(["--puerta", tmp, "--output", str(out)]), 0)
+            j = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual((j["puerta"], j["problemas"]), ("PASS", []))
+            self.assertEqual(sorted(j["grupos"]), sorted(DATA["grupos_ci"]))
+            self.assertIn("| L1 | 4 / 4 | 4.0 |", buf.getvalue())
+
     def test_gate_reads_results_from_nested_artifact_folders(self):
         with tempfile.TemporaryDirectory() as tmp:
             for g in ("G1", "G2"):
