@@ -475,6 +475,7 @@
       "description": "Infraestructura global, workflow, build o selector CI",
       "patterns": [
         ".github/workflows/",
+        ".github/actions/",
         "tools/test_all.sh",
         "tools/ci/",
         "build.py",

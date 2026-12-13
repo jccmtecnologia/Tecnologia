@@ -656,6 +656,11 @@ class GruposFase3Tests(unittest.TestCase):
         md = self.E.resumen_equivalencia_md(False, filas, "SIN_INFORME")
         self.assertIn("NO EQUIVALENTE", md)
 
+    def test_composite_action_is_global_infrastructure(self):
+        p = build_plan([".github/actions/preparar-pruebas/action.yml"], {"status": "DETERMINADO", "reason": "fixture"}, DATA)
+        self.assertEqual(p["status"], "GLOBAL")
+        self.assertEqual(p["path_decisions"][0]["rule"], "A1")
+
     def test_groups_json_matches_map(self):
         import io, contextlib
         buf = io.StringIO()
