@@ -30,13 +30,13 @@ La materia aparece en el anexo IV, p. 24710, con 2 horas en 2.º ESO y 2 horas e
 
 | Identificador | Página DOCM | Resultado |
 |---|---:|---|
-| `clm-d82-2022.tecd.ce.1` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.2` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.3` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.4` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.5` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.6` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
-| `clm-d82-2022.tecd.ce.7` | null–null | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.1` | 24701–24701 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.2` | 24702–24702 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.3` | 24702–24702 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.4` | 24702–24702 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.5` | 24703–24703 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.6` | 24703–24704 | Coincide literalmente; sin omisiones ni cambio de numeración. |
+| `clm-d82-2022.tecd.ce.7` | 24704–24704 | Coincide literalmente; sin omisiones ni cambio de numeración. |
 | `clm-d82-2022.tecd.cr.1.1` | 24704–24704 | Coincide literalmente; sin omisiones ni cambio de numeración. |
 | `clm-d82-2022.tecd.cr.1.2` | 24704–24704 | Coincide literalmente; sin omisiones ni cambio de numeración. |
 | `clm-d82-2022.tecd.cr.1.3` | 24704–24704 | Coincide literalmente; sin omisiones ni cambio de numeración. |
