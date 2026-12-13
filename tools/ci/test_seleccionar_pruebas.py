@@ -88,7 +88,7 @@ class SelectorRulesTests(unittest.TestCase):
         self.assertEqual(p["selected_tests"], DATA["global_test_set"])
 
     def test_documentation_only_selects_no_executable_test(self):
-        p = self.plan(["docs/engineering/NOTA.md", "README.md"])
+        p = self.plan(["docs/engineering/NOTA.md", "README.md", "CLAUDE.md"])
         self.assertEqual(p["status"], "NO_APLICA")
         self.assertEqual(p["selected_tests"], [])
         self.assertEqual(set(p["no_aplica_tests"]), set(DATA["global_test_set"]))
