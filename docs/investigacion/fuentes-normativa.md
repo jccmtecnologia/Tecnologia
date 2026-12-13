@@ -35,7 +35,7 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 | Identificador de fuente | Catálogo / alias | Resultado |
 |---|---|---|
-| `d82-2022` | `clm-d82-2022.desd` | Número, fecha y URL correctos. Las páginas estaban como 24462–24700, un rango que no localizaba el currículo DESD. Se corrige a 24521–24525 en catálogo y alias. |
+| `d82-2022` | `clm-d82-2022.desd` | Número, fecha y URL correctos. Las páginas figuran como 24462–24700, rango que no localiza el currículo DESD. Se propone 24521–24525, pero no se aplica en esta PR porque PR #96 está modificando el mismo catálogo; se evita mantener dos PR concurrentes sobre el archivo. |
 | `d82-2022` | `clm-d82-2022.pror` | Número, fecha, páginas 24670–24674 y URL coinciden. |
 | `d82-2022` | `clm-d82-2022.tecd` | Número, fecha, páginas 24700–24707 y URL coinciden. |
 | `corr-d82-2024` | DESD, PROR, TECD | DOCM n.º 31, 13-02-2024, pp. 5381–5382 y URL oficial coinciden. |
@@ -76,23 +76,15 @@ Fecha de consulta de todas las fuentes: **13-12-2026**.
 
 ## Cambios aplicados en la PR
 
-- `src/curriculo/clm-d82-2022/desd.json`:
-  - Fuente `d82-2022`: páginas 24521–24525, en lugar del rango impreciso 24462–24700.
-- `src/curriculo/clm-d83-2022/ti1.json`:
-  - Fuente `d19-2024`: página 11844 para el horario de Tecnología e Ingeniería I.
-- `src/curriculo/fuentes.json`:
-  - Alias DESD de `d82-2022` sincronizado con 24521–24525.
-  - Alias TI1 de `d19-2024` sincronizado con 11844.
-  - Se mantienen sin cambios los metadatos no confirmados de Orden 187/2022.
-- `docs/investigacion/fuentes-normativa.md`: este informe.
+- `docs/investigacion/fuentes-normativa.md`: informe de auditoría y trazabilidad de las fuentes consultadas.
 
-No se han modificado los catálogos publicados `dsdo.json` ni `ti.json`, ni `tools/`, ni el resto de los laboratorios o código.
+No se modifican `src/curriculo/fuentes.json` ni los catálogos. Se mantiene la proyección legacy sin alteraciones mientras se resuelven los bloqueos descritos abajo. No se modifican catálogos publicados ni herramientas.
 
 ## Cambios propuestos sin aplicar
 
 1. Registrar Orden 179/2025 en `fuentes.json` con `origen: "registro"`, sin alias de catálogo hasta determinar el alcance de su vinculación.
 2. Registrar Decreto 61/2013 y el documento curricular oficial JCCM del módulo GS 1665. Si se incorporan a DASP, deberán añadirse también al campo local `fuentes` y a sus aliases.
-3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.\n4. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
+3. Completar en una tarea futura los metadatos legacy de RD243/2022 y Orden 187/2022 en TI2, sin modificar el catálogo publicado.\n4. Corregir el localizador del Decreto 82/2022 para DESD de 24462–24700 a 24521–24525, una vez que PR #96 haya terminado y se pueda actualizar el catálogo desde `main` sin conflictos.\n4. Completar el localizador de D19/2024 para TI1 con la página 11844, solo mediante una versión autorizada del catálogo publicado.
 5. Revisar el enlace legacy de D19/2024 en TI2 y sus páginas, solo si se autoriza una nueva versión del catálogo publicado.
 6. La Orden 187/2022 conserva número y páginas pendientes: no se toma el número/página de copias no oficiales.
 7. La incorporación de nuevas fuentes está bloqueada por el contrato de pruebas actual: `tools/test_fuentes.py` exige exactamente 21 fuentes, 8 entradas con `origen: "registro"` y 25 aliases. Añadir Orden 179/2025, Decreto 61/2013 o el documento curricular 1665 sin actualizar ese contrato produciría un FAIL explícito. `tools/` está fuera del alcance autorizado; por tanto, no se han añadido fuentes que hagan fallar las pruebas.
