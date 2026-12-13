@@ -13,7 +13,7 @@
 |---|---|---:|---|---|---:|
 | Decreto 83/2022, de 12 de julio, currículo de Bachillerato | DOCM n.º 134 | 14-07-2022 | Tecnología e Ingeniería: competencias compartidas, pp. 25060–25063; criterios TI II, pp. 25065–25066; saberes TI II, pp. 25066–25067. Art. 12, p. 24737; horario, anexo IV, p. 25073. | https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf | 13-12-2026 |
 | Corrección de errores del Decreto 83/2022 | DOCM n.º 30 | 12-02-2024 | p. 5141; el rango de páginas corregidas registrado para esta corrección (24785–24920) queda fuera de la sección TI II (25060–25067). | https://educacion.castillalamancha.es/biblioteca-normativa/bachillerato/bachillerato/curriculo/correccion-de-errores-del-decreto-832022-de-12-de-julio | 13-12-2026 |
-| Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | Páginas exactas no registradas en el catálogo (`paginas=null`). | https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf | 13-12-2026 |
+| Decreto 19/2024, de 9 de abril, modificación del Decreto 83/2022 | DOCM n.º 74 | 16-04-2024 | pp. 11834–11848; el campo `paginas` del catálogo está vacío. | https://castillalamancha.es/sites/default/files/documentos/pdf/20240416/2024_2817.pdf | 13-12-2026 |
 | Real Decreto 243/2022, de 5 de abril, enseñanzas mínimas de Bachillerato | BOE n.º 82 | 06-04-2022 | El catálogo no registra páginas ni URL para esta entrada. | URL oficial no registrada en el catálogo; pendiente de completar en la auditoría de fuentes. | 13-12-2026 |
 | Orden 187/2022 | DOCM | Fecha completa, número de boletín, páginas y URL no registrados en el catálogo. | Pendiente de identificación bibliográfica completa. | URL oficial no registrada en el catálogo. | 13-12-2026 |
 
@@ -85,7 +85,7 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería II en 2.º 
 3. Los bloques A–F y sus saberes están en p. 25066; el bloque G y su saber están en p. 25067. El catálogo mantiene actualmente referencias amplias pp. 25066–25067 para los bloques A–F y para los saberes E/F.
 4. El campo general de fuente D83 del catálogo utiliza pp. 25059–25067. El texto de Tecnología e Ingeniería comienza en p. 25060; p. 25059 corresponde al contenido anterior. El rango de fuente debería acotarse a pp. 25060–25067.
 5. La corrección de errores de D83 está en p. 5141. El rango de páginas corregidas registrado para ella (24785–24920) no alcanza la sección TI II (25060–25067); no se identifica impacto sobre esta materia.
-6. El Decreto 19/2024 figura en el catálogo, pero no tiene páginas registradas. El registro común `fuentes.json` requiere completar la entrada correspondiente.
+6. El Decreto 19/2024 figura en el catálogo, pero su campo local `paginas` está vacío. El DOCM abarca pp. 11834–11848 y el registro común `fuentes.json` carece de entrada D19/2024.
 7. La referencia al Real Decreto 243/2022 carece de URL y páginas en el catálogo. La Orden 187/2022 también carece de ficha bibliográfica completa. Ambas carencias se documentan para la auditoría de fuentes; no se completan aquí sin verificación documental.
 
 ## Cambios aplicados en la PR
@@ -97,7 +97,7 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería II en 2.º 
 
 - Acotar el rango general de fuente D83 de pp. 25059–25067 a pp. 25060–25067.
 - Precisar las páginas de los criterios de TI II (25065 o 25066) y de los bloques/saberes (25066 o 25067).
-- Completar la referencia bibliográfica del Decreto 19/2024.
+- Registrar D19/2024 en `fuentes.json` con pp. 11834–11848; el catálogo publicado no se modifica.
 - Completar la URL y páginas del Real Decreto 243/2022.
 - Identificar la publicación, número DOCM, fecha completa, páginas y URL oficial de la Orden 187/2022.
 
