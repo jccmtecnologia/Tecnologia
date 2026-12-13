@@ -27,13 +27,7 @@
   {"id": "mecanismos", "block": "C"},
   {"id": "corriente-continua", "block": "D"},
   {"id": "programacion", "block": "E"},
-  {
-   "id": "automaticos",
-   "block": "F",
-   "icon": "🤖",
-   "short": "Sistemas automáticos",
-   "card": "Sistemas de control y su modelización, automatización programada, supervisión SCADA y telemetría, tecnologías emergentes en el control y movimientos de robots."
-  },
+  {"id": "automaticos", "block": "F"},
   {
    "id": "sostenible",
    "block": "G",
