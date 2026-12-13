@@ -1,6 +1,6 @@
 {
   "schema": "educapp.f2.fuentes.v1",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "nota": "Registro común de fuentes oficiales y heredadas. La inclusión de una fuente identifica su procedencia y enlace; no certifica por sí sola vigencia jurídica, aplicabilidad a un contenido concreto ni cotejo íntegro.",
   "fuentes": [
     {
@@ -269,7 +269,7 @@
             "numero": 134,
             "fecha": "2022-07-14",
             "paginas": [
-              25059,
+              25060,
               25065
             ],
             "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2083-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Bachillerato.pdf",

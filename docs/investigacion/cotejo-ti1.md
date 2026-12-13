@@ -1,10 +1,10 @@
 # Cotejo del catálogo TI1 con el Decreto 83/2022
 
-**Estado:** corrección CE4 autorizada e incorporada en esta PR.  
+**Estado:** corrección CE4 autorizada; incidencia de coherencia del registro de fuentes identificada y corregida en esta PR.  
 **Asignatura:** Tecnología e Ingeniería I (1.º de Bachillerato, modalidad de Ciencias y Tecnología).  
 **SID:** `ti1`  
-**Catálogo:** publicado; esta PR es exclusivamente documental.  
-**Rama:** `chatgpt/cotejo-ti1`  
+**Catálogo:** publicado; esta PR corrige datos curriculares, su proyección legacy y la trazabilidad.  
+**Rama:** `chatgpt/correccion-ce4-ti1`  
 **Fecha de consulta:** 13-12-2026.
 
 ## Fuentes consultadas
@@ -26,7 +26,8 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería I en 1.º d
 - 7 bloques de saberes básicos: presentes.
 - 22 saberes básicos: presentes.
 - No se detectan elementos omitidos, duplicados ni cambios de estructura.
-- Se detecta una discrepancia literal en la competencia específica 4.
+- Se corrigió la discrepancia literal de la competencia específica 4.
+- Se detectó y corrigió una divergencia de paginación entre `ti1.json` y su alias heredado en `src/curriculo/fuentes.json`.
 
 ### Cotejo elemento a elemento
 
@@ -99,16 +100,17 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería I en 1.º d
 1. Las competencias específicas son comunes a Tecnología e Ingeniería I y II y se desarrollan en pp. 25061–25063. El catálogo las referencia conjuntamente como pp. 25061–25063; es correcto como rango general, pero no es la página exacta de cada competencia.
 2. Los criterios 1.1–3.1 están en p. 25063; los criterios 3.2 y 4.1–6.2, en p. 25064. Las referencias actuales de los criterios ya son precisas.
 3. Los bloques A–D y sus saberes están en p. 25064; los bloques E–G y sus saberes, en p. 25065. Las referencias actuales de estos elementos son precisas.
-4. El campo general de fuente D83 se acota en esta PR a pp. 25060–25065; p. 25059 corresponde al contenido anterior.
+4. El campo general de fuente D83 se acota a pp. 25060–25065; p. 25059 corresponde al contenido anterior. El alias legacy de TI1 en `fuentes.json` debe mantener exactamente el mismo rango.
 5. La corrección de errores de D83 está en p. 5141. El rango de páginas afectadas registrado para ella (24785–24920) no alcanza la sección TI I (25060–25065); no se identifica impacto sobre esta materia.
 6. El Decreto 19/2024 figura en el catálogo, pero su campo local `paginas` está vacío. El DOCM abarca pp. 11834–11848 y el horario de TI I está en p. 11844. El registro común `fuentes.json` carece de entrada D19/2024; se trata en la auditoría de fuentes.
 
 ## Cambios aplicados en la PR
 
 - `src/curriculo/clm-d83-2022/ti1.json`: CE4 corregida; localizador exacto p. 25062; fuente general D83 acotada a pp. 25060–25065; versión incrementada a 0.2.1; observación docente resuelta.
+- `src/curriculo/fuentes.json`: alias legacy de D83 para TI1 actualizado a pp. 25060–25065, para que reproduzca exactamente la fuente local; versión del registro incrementada a 1.2.1.
 - `tools/test_catalogos.py`: ARQ-01 exige igualdad literal de las seis competencias, manteniendo catálogos independientes.
 - `docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md`: decisión y vigilancia actualizadas.
-- Este informe: resultado y trazabilidad de la corrección.
+- Este informe: resultado, incidencia CI y trazabilidad de la corrección.
 
 ## Fuera de alcance
 
@@ -121,15 +123,15 @@ El artículo 12 del Decreto 83/2022 sitúa Tecnología e Ingeniería I en 1.º d
 
 | Comprobación | Estado | Motivo |
 |---|---|---|
-| `python3 build.py` | OMITIDA | No hay checkout local; no se modifica código ni JSON. |
+| `python3 build.py` (CI inicial) | FAIL | El validador detectó que el alias legacy de D83 para TI1 conservaba pp. 25059–25065 mientras `ti1.json` declaraba pp. 25060–25065. Corregido en esta PR; pendiente nuevo CI. |
 | `python3 tools/validar_catalogos.py` | OMITIDA | Informe documental sobre catálogo publicado. |
-| `python3 tools/validar_fuentes.py` | OMITIDA | No se modifica el registro de fuentes. |
+| `python3 tools/validar_fuentes.py` | PENDIENTE CI | Se corrige el alias legacy en `fuentes.json`; debe comprobarse la equivalencia exacta. |
 | `python3 tools/test_catalogos.py` | PENDIENTE CI | Se ha actualizado la expectativa ARQ-01; debe ejecutarse en la CI de esta PR. |
-| `python3 tools/test_fuentes.py` | OMITIDA | No hay checkout local. |
+| `python3 tools/test_fuentes.py` | PENDIENTE CI | Prueba existente que verifica equivalencia y orden de las proyecciones legacy. |
 
 - Revisión literal: cotejo manual con el anexo II del Decreto 83/2022.
-- Cambios JSON: únicamente `ti1.json` (CE4, localizadores y versión).
-- Diff de alcance: limitado a los cuatro archivos enumerados en «Cambios aplicados en la PR».
-- CI: pendiente; no se declara PASS hasta completar el run del commit de esta PR.
-- Duración de pruebas locales: 0 s (no ejecutadas).
-- Regresiones funcionales: pendientes de CI; se modifica un catálogo curricular y su prueba específica.
+- Cambios JSON: `ti1.json` (CE4, localizadores y versión) y `fuentes.json` (alias legacy de D83 TI1 y versión del registro).
+- Diff de alcance: limitado a cinco archivos: los cuatro ya declarados en la PR y `src/curriculo/fuentes.json`.
+- CI inicial: FAIL en `build.py`; el selector CI-OPT-01 pasó sus 72 pruebas unitarias. Los grupos de pruebas quedaron bloqueados en su prerrequisito `build.py` (no se ejecutaron sus pruebas funcionales). La causa concreta fue el alias legacy no equivalente. Corrección incluida; CI de confirmación pendiente.
+- Duración de pruebas locales: 0 s (no ejecutadas; se utilizará CI para la validación reproducible).
+- Regresiones funcionales: no evaluadas en el CI inicial porque los grupos no superaron el prerrequisito; pendientes de nueva ejecución.
