@@ -43,7 +43,7 @@ Matriz de trabajos aislados L1, L2, L3 y N (PROPUESTA §3, fase 3) con un trabaj
 
 ## 4. Prerrequisitos antes de implementar el paso 1
 
-1. **Criterio de salida del modo sombra** (PROPUESTA §6.2): revisar los artefactos `ci-opt-01-shadow-*` de 15–20 ejecuciones de ramas y comprobar que todo fallo de la suite global estaba dentro de la selección propuesta. Desde esta sesión no se pueden descargar artefactos de Actions; hay que hacerlo desde GitHub o con un acceso que lo permita.
+1. **Criterio de salida del modo sombra** (PROPUESTA §6.2): revisar los artefactos `ci-opt-01-shadow-*` de 15–20 ejecuciones de ramas y comprobar que todo fallo de la suite global estaba dentro de la selección propuesta. **Hecho el 13-12-2026** leyendo los registros de los runs en lugar de los artefactos: [`CI-OPT-01_REVISION_SOMBRA.md`](CI-OPT-01_REVISION_SOMBRA.md) (159 runs comparables y ninguna excepción).
 2. Que el mapa esté al día: la PR #65 corrigió la falta de `test_inventario_docencia`, detectada por `test_seleccionar_pruebas`. Toda prueba nueva debe mapearse en su misma PR (`CI_POLICY.md` §7.5).
 3. Autorización expresa para modificar `pages.yml`.
 
