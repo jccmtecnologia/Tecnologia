@@ -105,7 +105,7 @@ Estas operaciones son aritméticamente coherentes, pero su exactitud ambiental d
 
 - Revisión del código: localización de los valores en los archivos indicados; no se ejecutó el laboratorio.
 - Revisión de fuentes: comprobación documental de las páginas oficiales indicadas. El Excel MITECO no pudo abrirse, por lo que su cifra concreta queda sin verificar.
-- Diff de alcance: pendiente de comparación final; la PR debe contener únicamente este informe.
+- Diff de alcance: PASS — comparación GitHub: únicamente se incorpora este informe.
 - Validación CI: pendiente de la PR.
 - Duración de pruebas locales: 0 s (no ejecutadas).
 - Regresiones funcionales: no evaluadas; no se ha modificado código.
