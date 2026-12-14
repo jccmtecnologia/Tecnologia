@@ -65,8 +65,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A37": "src/tei1/materiales/theory.js",
             "A38": "src/tei1/automaticos/theory.js",
             "A39": "src/tei1/sostenible/theory.js",
+            "A40": "src/tei1/proyectos/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 40)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 41)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -293,6 +294,15 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(set(p["selected_tests"]), {"test_tei1_sos", "test_aislamiento", "test_build_seguro"})
                 self.assertNotIn("test_tei1_auto", p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A39")
+                self.assertFalse(p["global_required"])
+
+    def test_tei1_proyectos_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/proyectos/theory.js", "src/tei1/proyectos/pry.js", "src/tei1/proyectos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_proy", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_sos", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A40")
                 self.assertFalse(p["global_required"])
     def test_dsdo_redes_change_selects_its_own_test_only(self):
         for path in ("src/dsdo/redes/theory.js", "src/dsdo/redes/net.js", "src/dsdo/redes/lab.json"):
