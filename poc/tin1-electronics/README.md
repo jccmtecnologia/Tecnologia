@@ -16,5 +16,5 @@ Prototipo independiente. No forma parte de los laboratorios productivos ni modif
 ## Límites deliberados
 La simulación actual solo resuelve redes resistivas lineales conectadas a una fuente ideal fija de 6 V. Condensadores, bobinas, LED, interruptores, segunda fuente, instrumentos de medida insertados en ramas, transitorios y osciloscopio conectado a nodos quedan fuera del modelo en esta iteración. Se rechazan explícitamente en vez de presentar valores engañosos.
 
-## Siguiente iteración
+## Montajes precargados DC (en desarrollo)\n- Selector de creación libre, Ley de Ohm, serie, paralelo y dos asociaciones mixtas.\n- Los montajes generan componentes resistivos y conexiones reales del modelo nodal; tensión de fuente ajustable entre 1 y 24 V.\n- Las pruebas verifican la topología cargada y el resultado numérico de una red mixta.\n\n## Siguiente iteración
 Incorporar interruptor serie real y medidas entre dos terminales seleccionados; después, fuentes múltiples y RC transitorio. La colocación libre se evaluará en una fase posterior.

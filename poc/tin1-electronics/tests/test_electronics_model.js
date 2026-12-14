@@ -11,4 +11,7 @@ assert.ok(Math.abs(x.current-.09)<1e-10);assert.ok(Math.abs(x.branches[0].curren
 x=M.calculateCircuit([a],[],6);assert.equal(x.valid,false);assert.match(x.reason,/abierto/);
 x=M.calculateCircuit([a],[w("SRC:0","SRC:1"),w("R1:0","R1:1")],6);assert.equal(x.valid,false);assert.match(x.reason,/cortocircuitada/);
 x=M.calculateCircuit([M.makeComponent("capacitor","C1")],[],6);assert.equal(x.valid,false);
-assert.throws(()=>M.makeComponent("unknown","X"),RangeError);console.log("PASS: fuente, circuito abierto, resistencia, serie, paralelo y validaciones");
+assert.throws(()=>M.makeComponent("unknown","X"),RangeError);
+const preset=M.buildPreset("mixed_a");assert.equal(preset.components.length,3);assert.equal(preset.wires.length,5);
+x=M.calculateCircuit(preset.components,preset.wires,preset.sourceVoltage);assert.equal(x.valid,true);assert.ok(Math.abs(x.current-6/(100+1/(1/220+1/330)))<1e-10);
+assert.throws(()=>M.buildPreset("unknown"),RangeError);console.log("PASS: fuente, circuito abierto, resistencia, serie, paralelo y validaciones");

@@ -26,5 +26,16 @@ function calculateCircuit(components,wires,sourceVoltage=6){
  const power=branch.reduce((s,x)=>s+x.voltage*x.current,0);
  return{valid:true,current:totalCurrent,voltage:sourceVoltage,power,branches:branch,nodeVoltages:Object.fromEntries([...new Set(active.flatMap(e=>[e.a,e.b]))].map(n=>[n,V(n)])),reason:"Red resistiva DC resuelta por análisis nodal. Lecturas calculadas a partir de las conexiones."};
 }
-const api={TYPES,makeComponent,calculateCircuit};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
+const PRESETS={
+ ohm:{label:"Ley de Ohm · 100 Ω",parts:[["R1",100]],wires:[["SRC:0","R1:0"],["R1:1","SRC:1"]]},
+ series:{label:"Dos resistencias en serie",parts:[["R1",100],["R2",220]],wires:[["SRC:0","R1:0"],["R1:1","R2:0"],["R2:1","SRC:1"]]},
+ parallel:{label:"Dos resistencias en paralelo",parts:[["R1",100],["R2",220]],wires:[["SRC:0","R1:0"],["SRC:0","R2:0"],["R1:1","SRC:1"],["R2:1","SRC:1"]]},
+ mixed_a:{label:"Mixto · R1 + (R2 ∥ R3)",parts:[["R1",100],["R2",220],["R3",330]],wires:[["SRC:0","R1:0"],["R1:1","R2:0"],["R1:1","R3:0"],["R2:1","SRC:1"],["R3:1","SRC:1"]]},
+ mixed_b:{label:"Mixto · (R1 ∥ R2) + R3",parts:[["R1",100],["R2",220],["R3",330]],wires:[["SRC:0","R1:0"],["SRC:0","R2:0"],["R1:1","R3:0"],["R2:1","R3:0"],["R3:1","SRC:1"]]}
+};
+function buildPreset(key){
+ const preset=PRESETS[key];if(!preset)throw new RangeError("Montaje precargado no admitido");
+ return{components:preset.parts.map(([id,value])=>{const c=makeComponent("resistor",id);c.value=value;return c}),wires:preset.wires.map(([a,b],i)=>({a,b,color:["red","black","blue","green"][i%4]})),sourceVoltage:6,label:preset.label};
+}
+const api={TYPES,PRESETS,makeComponent,calculateCircuit,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
