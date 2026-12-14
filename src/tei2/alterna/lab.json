@@ -72,7 +72,6 @@
   "sims_onda.js",
   "sims_receptores.js",
   "sims_serie.js",
-  "sims_presets.js",
   "sims_paralelo.js",
   "sims_potencias.js",
   "sims_trifasica.js",
