@@ -1,0 +1,209 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Todo producto tecnológico empieza siendo un <b>proyecto</b>: alguien detecta una necesidad, investiga, imagina soluciones, elige una, la planifica, la dibuja, la fabrica, la prueba y la presenta. Aquí vas a recorrer ese camino con las herramientas de un equipo de ingeniería: <b>planificar</b> el trabajo, <b>decidir</b> con criterios, comprobar si el producto es <b>viable</b>, seguirlo en el <b>mercado</b>, especificar sus piezas con <b>normas</b> y comunicarlo con <b>herramientas digitales</b>.</p>
+<div class="grid">
+<div class="card"><h3>🗓️ Planificación</h3><p>Diagrama de Gantt con camino crítico y holguras de un proyecto de aula, y planificación ágil por velocidad del equipo.</p><div class="formula">holgura = LS − ES</div></div>
+<div class="card"><h3>💡 Ideación y viabilidad</h3><p>Design Thinking: elegir entre tres ideas con una matriz de decisión ponderada y calcular el punto muerto del producto.</p><div class="formula">Q* = CF/(p − cv)</div></div>
+<div class="card"><h3>📈 Producto y mercado</h3><p>Ciclo de vida comercial (introducción, crecimiento, madurez y declive) y lote económico de pedido para la logística.</p><div class="formula">Q* = √(2·D·S/H)</div></div>
+<div class="card"><h3>📐 Normalización y CAD</h3><p>Ajustes agujero-eje, formatos y escalas normalizados, coordenadas de un programa de CAD e imagen digital para documentar y presentar.</p><div class="formula">J<sub>máx</sub> = ES − ei</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un proyecto es un trabajo <b>temporal</b> (tiene principio y fin) que crea un resultado <b>único</b> con unos recursos limitados: tiempo, dinero y personas.</li>
+<li>Diseñar es <b>iterar</b>: se prueba un prototipo, se aprende de lo que falla y se mejora. Equivocarse pronto y barato es parte del método.</li>
+<li>Una pieza o un plano solo sirven si otros los entienden igual que tú: por eso existen las <b>normas</b> (UNE, EN, ISO) y los formatos digitales comunes.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido teórico del bloque de proyectos de investigación y desarrollo, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="planificacion">
+<h2>Simulación 1 · Planificación del proyecto</h2>
+<h3>A · Diagrama de Gantt y camino crítico</h3>
+<p>Un equipo construye un prototipo en el taller. Cada tarea tiene una duración (en días lectivos), unas tareas <b>precedentes</b> que deben terminar antes y unas personas asignadas. Cambia las duraciones y retrasa una tarea: mira qué tareas son <b>críticas</b> (sin holgura) y cuándo un retraso alarga todo el proyecto.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="gtA">A · Investigación: <b id="gtAV">3</b> d</label><input id="gtA" type="range" min="1" max="10" step="1" value="3"></div>
+<div><label for="gtB">B · Ideación: <b id="gtBV">2</b> d</label><input id="gtB" type="range" min="1" max="10" step="1" value="2"></div>
+<div><label for="gtC">C · Diseño CAD: <b id="gtCV">4</b> d</label><input id="gtC" type="range" min="1" max="10" step="1" value="4"></div>
+<div><label for="gtD">D · Compras: <b id="gtDV">5</b> d</label><input id="gtD" type="range" min="1" max="10" step="1" value="5"></div></div>
+<div class="vrow"><div><label for="gtE">E · Programación: <b id="gtEV">4</b> d</label><input id="gtE" type="range" min="1" max="10" step="1" value="4"></div>
+<div><label for="gtF">F · Construcción: <b id="gtFV">6</b> d</label><input id="gtF" type="range" min="1" max="10" step="1" value="6"></div>
+<div><label for="gtG">G · Pruebas: <b id="gtGV">3</b> d</label><input id="gtG" type="range" min="1" max="10" step="1" value="3"></div>
+<div><label for="gtH">H · Memoria: <b id="gtHV">2</b> d</label><input id="gtH" type="range" min="1" max="10" step="1" value="2"></div></div>
+<div class="vrow"><div><label for="gtTr">Tarea que se retrasa</label><select id="gtTr"><option value="A">A · Investigación</option><option value="B">B · Ideación</option><option value="C">C · Diseño CAD</option><option value="D">D · Compras</option><option value="E" selected>E · Programación</option><option value="F">F · Construcción</option><option value="G">G · Pruebas</option><option value="H">H · Memoria</option></select></div>
+<div><label for="gtRet">Retraso: <b id="gtRetV">0</b> d</label><input id="gtRet" type="range" min="0" max="6" step="1" value="0"></div></div>
+<div class="vrow"><div><label for="gtHd">Horas por persona y día: <b id="gtHdV">2</b> h</label><input id="gtHd" type="range" min="1" max="6" step="1" value="2"></div>
+<div><label for="gtEur">Coste de la hora de trabajo: <b id="gtEurV">15</b> €/h</label><input id="gtEur" type="range" min="5" max="40" step="1" value="15"></div></div>
+<div class="playbar"><button class="btn" type="button" id="gtRes">↺ Valores del ejemplo</button></div>
+<p id="gtTxt"></p>
+</div>
+<div class="card"><h3>Diagrama de Gantt (fechas más tempranas)</h3><div class="svgstage" id="gtFig"></div><div class="tblwrap" id="gtTab"></div></div>
+</div>
+<div class="kgrid" id="gtKp"></div>
+<h3>B · Planificación ágil por velocidad</h3>
+<p>En un proyecto ágil el trabajo se divide en historias que se estiman en <b>puntos</b> y se entregan en <b>sprints</b> cortos. La <b>velocidad</b> del equipo (puntos terminados por sprint en los últimos sprints) permite prever cuántos sprints faltan para vaciar la pila del producto.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="agP">Pila del producto: <b id="agPV">120</b> puntos</label><input id="agP" type="range" min="20" max="300" step="5" value="120"></div>
+<div><label for="agH">Puntos ya terminados: <b id="agHV">20</b></label><input id="agH" type="range" min="0" max="300" step="5" value="20"></div>
+<div><label for="agW">Duración del sprint: <b id="agWV">2</b> semanas</label><input id="agW" type="range" min="1" max="4" step="1" value="2"></div></div>
+<div class="vrow"><div><label for="agV1">Sprint anterior −3: <b id="agV1V">18</b> puntos</label><input id="agV1" type="range" min="0" max="40" step="1" value="18"></div>
+<div><label for="agV2">Sprint anterior −2: <b id="agV2V">22</b> puntos</label><input id="agV2" type="range" min="0" max="40" step="1" value="22"></div>
+<div><label for="agV3">Último sprint: <b id="agV3V">20</b> puntos</label><input id="agV3" type="range" min="0" max="40" step="1" value="20"></div></div>
+<p id="agTxt"></p>
+</div>
+<div class="card"><h3>Previsión de la pila pendiente</h3><div class="svgstage" id="agFig"></div></div>
+</div>
+<div class="kgrid" id="agKp"></div>
+</section>
+
+<section class="panel" id="ideacion">
+<h2>Simulación 2 · Ideación y viabilidad</h2>
+<h3>A · Design Thinking: matriz de decisión ponderada</h3>
+<p>Tras <b>empatizar</b> con los usuarios y <b>definir</b> el reto («cargar el móvil en una excursión sin enchufes»), el equipo ha <b>ideado</b> tres soluciones. Para elegir cuál <b>prototipar</b>, da un <b>peso</b> a cada criterio (de 0 a 10) y puntúa cada idea de 1 a 5. La nota de cada idea es la media ponderada.</p>
+<div class="lab">
+<div class="card">
+<h4>Pesos de los criterios</h4>
+<div class="vrow"><div><label for="dmW0">Cumple la necesidad: <b id="dmW0V">10</b></label><input id="dmW0" type="range" min="0" max="10" step="1" value="10"></div>
+<div><label for="dmW1">Coste: <b id="dmW1V">6</b></label><input id="dmW1" type="range" min="0" max="10" step="1" value="6"></div>
+<div><label for="dmW2">Facilidad de fabricación: <b id="dmW2V">5</b></label><input id="dmW2" type="range" min="0" max="10" step="1" value="5"></div>
+<div><label for="dmW3">Sostenibilidad: <b id="dmW3V">8</b></label><input id="dmW3" type="range" min="0" max="10" step="1" value="8"></div>
+<div><label for="dmW4">Innovación: <b id="dmW4V">4</b></label><input id="dmW4" type="range" min="0" max="10" step="1" value="4"></div></div>
+<h4>Puntuaciones (1 = muy mala · 5 = muy buena)</h4>
+<div class="tblwrap" id="dmGrid"></div>
+<div class="playbar"><button class="btn" type="button" id="dmRes">↺ Valores del ejemplo</button></div>
+<p id="dmTxt"></p>
+</div>
+<div class="card"><h3>Nota ponderada de cada idea</h3><div class="svgstage" id="dmFig"></div></div>
+</div>
+<div class="kgrid" id="dmKp"></div>
+<h3>B · ¿Es viable? Punto muerto del producto</h3>
+<p>Para fabricar la idea elegida hay <b>costes fijos</b> (moldes, licencias, alquiler) que no dependen de cuántas unidades se hagan y <b>costes variables</b> por unidad (materiales, embalaje). El <b>punto muerto</b> es el número de unidades a partir del cual las ventas cubren todos los costes.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="pmCF">Costes fijos CF: <b id="pmCFV">6000</b> €</label><input id="pmCF" type="range" min="500" max="20000" step="100" value="6000"></div>
+<div><label for="pmCv">Coste variable unitario cv: <b id="pmCvV">12</b> €</label><input id="pmCv" type="range" min="1" max="100" step="1" value="12"></div></div>
+<div class="vrow"><div><label for="pmP">Precio de venta p: <b id="pmPV">30</b> €</label><input id="pmP" type="range" min="1" max="150" step="1" value="30"></div>
+<div><label for="pmQ">Ventas previstas Q: <b id="pmQV">500</b> unidades</label><input id="pmQ" type="range" min="0" max="3000" step="10" value="500"></div></div>
+<div class="playbar"><button class="btn" type="button" id="pmRes">↺ Valores del ejemplo</button></div>
+<p id="pmTxt"></p>
+</div>
+<div class="card"><h3>Ingresos y costes frente a las unidades vendidas</h3><div class="svgstage" id="pmFig"></div></div>
+</div>
+<div class="kgrid" id="pmKp"></div>
+</section>
+
+<section class="panel" id="producto">
+<h2>Simulación 3 · Producto y mercado</h2>
+<h3>A · Ciclo de vida comercial del producto</h3>
+<p>Las ventas de un producto siguen una curva en «S»: pocas al principio (<b>introducción</b>), un aumento rápido (<b>crecimiento</b>), estancamiento (<b>madurez</b>) y caída cuando el mercado se satura o aparecen productos mejores (<b>declive</b>). Ajusta el tamaño del mercado, la rapidez de adopción y el año de máximas ventas.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="cvM">Mercado total M: <b id="cvMV">50 000</b> unidades</label><input id="cvM" type="range" min="10000" max="200000" step="1000" value="50000"></div>
+<div><label for="cvK">Rapidez de adopción k: <b id="cvKV">0,9</b> /año</label><input id="cvK" type="range" min="0.3" max="2" step="0.1" value="0.9"></div>
+<div><label for="cvT0">Año del punto de inflexión t₀: <b id="cvT0V">5</b></label><input id="cvT0" type="range" min="2" max="8" step="0.5" value="5"></div></div>
+<div class="vrow"><div><label for="cvN">Años analizados: <b id="cvNV">10</b></label><input id="cvN" type="range" min="6" max="15" step="1" value="10"></div>
+<div><label for="cvA">Año actual: <b id="cvAV">4</b></label><input id="cvA" type="range" min="1" max="15" step="1" value="4"></div></div>
+<div class="vrow"><div><label for="cvP">Precio de venta: <b id="cvPV">40</b> €</label><input id="cvP" type="range" min="5" max="100" step="1" value="40"></div>
+<div><label for="cvC">Coste unitario: <b id="cvCV">25</b> €</label><input id="cvC" type="range" min="2" max="90" step="1" value="25"></div></div>
+<div class="playbar"><button class="btn" type="button" id="cvRes">↺ Valores del ejemplo</button></div>
+<p id="cvTxt"></p>
+</div>
+<div class="card"><h3>Ventas anuales y fase del ciclo de vida</h3><div class="svgstage" id="cvFig"></div></div>
+</div>
+<div class="kgrid" id="cvKp"></div>
+<h3>B · Logística: lote económico de pedido</h3>
+<p>La empresa compra un componente que usa todo el año. Pedir mucho de una vez abarata los pedidos pero llena el <b>almacén</b>; pedir poco y a menudo hace lo contrario. El <b>lote económico</b> es la cantidad por pedido que hace mínimo el coste total. El <b>punto de pedido</b> indica con cuántas unidades en el almacén hay que volver a pedir.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="ltD">Demanda anual D: <b id="ltDV">12 000</b> unidades</label><input id="ltD" type="range" min="1000" max="50000" step="500" value="12000"></div>
+<div><label for="ltS">Coste de cada pedido S: <b id="ltSV">60</b> €</label><input id="ltS" type="range" min="10" max="300" step="5" value="60"></div>
+<div><label for="ltH">Coste de almacenar H: <b id="ltHV">2,4</b> €/unidad·año</label><input id="ltH" type="range" min="0.5" max="10" step="0.1" value="2.4"></div></div>
+<div class="vrow"><div><label for="ltQu">Lote que se pide ahora: <b id="ltQuV">500</b> unidades</label><input id="ltQu" type="range" min="100" max="5000" step="50" value="500"></div>
+<div><label for="ltL">Plazo de entrega: <b id="ltLV">7</b> días</label><input id="ltL" type="range" min="1" max="30" step="1" value="7"></div>
+<div><label for="ltSS">Stock de seguridad: <b id="ltSSV">100</b> unidades</label><input id="ltSS" type="range" min="0" max="1000" step="10" value="100"></div></div>
+<div class="playbar"><button class="btn" type="button" id="ltRes">↺ Valores del ejemplo</button></div>
+<p id="ltTxt"></p>
+</div>
+<div class="card"><h3>Coste anual frente al tamaño del lote</h3><div class="svgstage" id="ltFig"></div></div>
+</div>
+<div class="kgrid" id="ltKp"></div>
+</section>
+
+<section class="panel" id="normalizacion">
+<h2>Simulación 4 · Metrología y normalización</h2>
+<h3>A · Ajuste entre un agujero y un eje</h3>
+<p>Ninguna pieza sale con la medida exacta: el plano fija una medida <b>nominal</b> y unas <b>desviaciones</b> admisibles (en micrómetros, µm). Al montar un eje en un agujero, las desviaciones de ambos deciden si el eje <b>gira</b> con holgura (juego), queda <b>fijo</b> a presión (apriete) o depende de las piezas concretas (indeterminado).</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="ajPre">Ajuste normalizado (Ø 18–30 mm)</label><select id="ajPre"><option value="H7/g6">H7/g6 · deslizante</option><option value="H7/h6" selected>H7/h6 · deslizante justo</option><option value="H7/k6">H7/k6 · indeterminado</option><option value="H7/p6">H7/p6 · a presión</option><option value="G7/h6">G7/h6 · giratorio</option><option value="manual">Desviaciones propias</option></select></div>
+<div><label for="ajN">Medida nominal N: <b id="ajNV">25</b> mm</label><input id="ajN" type="range" min="1" max="200" step="1" value="25"></div></div>
+<div class="vrow"><div><label for="ajES">Agujero · desviación superior ES: <b id="ajESV">21</b> µm</label><input id="ajES" type="range" min="-50" max="60" step="1" value="21"></div>
+<div><label for="ajEI">Agujero · desviación inferior EI: <b id="ajEIV">0</b> µm</label><input id="ajEI" type="range" min="-50" max="60" step="1" value="0"></div></div>
+<div class="vrow"><div><label for="ajEs">Eje · desviación superior es: <b id="ajEsV">0</b> µm</label><input id="ajEs" type="range" min="-50" max="60" step="1" value="0"></div>
+<div><label for="ajEi">Eje · desviación inferior ei: <b id="ajEiV">−13</b> µm</label><input id="ajEi" type="range" min="-50" max="60" step="1" value="-13"></div></div>
+<p id="ajTxt"></p>
+</div>
+<div class="card"><h3>Zonas de tolerancia</h3><div class="svgstage" id="ajFig"></div></div>
+</div>
+<div class="kgrid" id="ajKp"></div>
+<h3>B · Formatos y escalas normalizados</h3>
+<p>Un plano se dibuja en un <b>formato</b> normalizado (A4, A3…) y a una <b>escala</b> normalizada: de reducción (1:2, 1:5…) para piezas grandes o de ampliación (2:1, 5:1…) para las pequeñas. Busca la mayor escala normalizada con la que la pieza cabe en el área útil del formato.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="esL">Largo real de la pieza: <b id="esLV">400</b> mm</label><input id="esL" type="range" min="5" max="3000" step="5" value="400"></div>
+<div><label for="esH">Alto real de la pieza: <b id="esHV">150</b> mm</label><input id="esH" type="range" min="5" max="3000" step="5" value="150"></div></div>
+<div class="vrow"><div><label for="esF">Formato (horizontal)</label><select id="esF"><option value="A4" selected>A4 · 297 × 210 mm</option><option value="A3">A3 · 420 × 297 mm</option><option value="A2">A2 · 594 × 420 mm</option><option value="A1">A1 · 841 × 594 mm</option></select></div>
+<div><label for="esM">Margen en cada lado: <b id="esMV">10</b> mm</label><input id="esM" type="range" min="5" max="30" step="1" value="10"></div></div>
+<div class="playbar"><button class="btn" type="button" id="esRes">↺ Valores del ejemplo</button></div>
+<p id="esTxt"></p>
+</div>
+<div class="card"><h3>La pieza en el formato</h3><div class="svgstage" id="esFig"></div></div>
+</div>
+<div class="kgrid" id="esKp"></div>
+</section>
+
+<section class="panel" id="digital">
+<h2>Simulación 5 · Expresión gráfica y herramientas digitales</h2>
+<h3>A · Dibujar con coordenadas en un programa de CAD</h3>
+<p>Los programas de CAD dibujan una línea quebrada (polilínea) a partir de puntos. Escribe una orden por línea: <b>x,y</b> (coordenadas absolutas), <b>@dx,dy</b> (relativas al punto anterior), <b>@r&lt;α</b> (polares relativas: longitud r y ángulo α en grados desde el eje X, en sentido antihorario) y <b>C</b> para cerrar la figura. El programa calcula el perímetro y, si está cerrada, el área.</p>
+<div class="lab">
+<div class="card">
+<label for="cdEj">Ejemplo</label><select id="cdEj"><option value="casa" selected>Perfil de una casa (relativas)</option><option value="hex">Hexágono regular (polares)</option><option value="esc">Escuadra (absolutas)</option><option value="abierta">Línea abierta</option></select>
+<label for="cdTxt">Órdenes (una por línea)</label><textarea id="cdTxt" rows="8" spellcheck="false"></textarea>
+<p id="cdTxtOut"></p>
+</div>
+<div class="card"><h3>Dibujo (unidades del dibujo, mm)</h3><div class="svgstage" id="cdFig"></div><div class="tblwrap" id="cdTab"></div></div>
+</div>
+<div class="kgrid" id="cdKp"></div>
+<h3>B · Imagen digital para documentar y presentar</h3>
+<p>Una foto o una captura para la memoria o la presentación del proyecto es una matriz de <b>píxeles</b>. Su resolución depende del tamaño y de los <b>puntos por pulgada</b> (ppp) a los que se va a imprimir o mostrar; su peso, de la <b>profundidad de color</b> y de la <b>compresión</b> del formato (JPEG, PNG…). Comprueba si se puede enviar o subir con facilidad.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="imW">Ancho de impresión: <b id="imWV">15</b> cm</label><input id="imW" type="range" min="1" max="100" step="1" value="15"></div>
+<div><label for="imH">Alto de impresión: <b id="imHV">10</b> cm</label><input id="imH" type="range" min="1" max="100" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="imPpp">Resolución</label><select id="imPpp"><option value="72">72 ppp · pantalla antigua</option><option value="96">96 ppp · pantalla</option><option value="150">150 ppp · impresión de borrador</option><option value="300" selected>300 ppp · impresión de calidad</option><option value="600">600 ppp · escáner de detalle</option></select></div>
+<div><label for="imB">Profundidad de color</label><select id="imB"><option value="1">1 bit · blanco y negro</option><option value="8">8 bits · 256 grises o colores</option><option value="24" selected>24 bits · color verdadero</option><option value="48">48 bits · color profesional</option></select></div></div>
+<div class="vrow"><div><label for="imRc">Relación de compresión: <b id="imRcV">10</b> : 1</label><input id="imRc" type="range" min="1" max="30" step="1" value="10"></div>
+<div><label for="imMb">Velocidad de subida: <b id="imMbV">20</b> Mbit/s</label><input id="imMb" type="range" min="1" max="100" step="1" value="20"></div></div>
+<p id="imTxt"></p>
+</div>
+<div class="card"><h3>Píxeles y peso del archivo</h3><div class="svgstage" id="imFig"></div></div>
+</div>
+<div class="kgrid" id="imKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: punto muerto, lote económico, ajuste agujero-eje, escala de un dibujo, tamaño de una imagen y coordenadas polares. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>⚖️ Punto muerto</h3><div class="vrow"><div><label for="c1f">CF (€)</label><input id="c1f" type="text" value="6000" inputmode="decimal"></div><div><label for="c1p">Precio (€)</label><input id="c1p" type="text" value="30" inputmode="decimal"></div><div><label for="c1v">cv (€)</label><input id="c1v" type="text" value="12" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📦 Lote económico</h3><div class="vrow"><div><label for="c2d">D (uds/año)</label><input id="c2d" type="text" value="12000" inputmode="decimal"></div><div><label for="c2s">S (€/pedido)</label><input id="c2s" type="text" value="60" inputmode="decimal"></div><div><label for="c2h">H (€/ud·año)</label><input id="c2h" type="text" value="2,4" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔩 Ajuste agujero-eje</h3><div class="vrow"><div><label for="c3a">ES (µm)</label><input id="c3a" type="text" value="21" inputmode="decimal"></div><div><label for="c3b">EI (µm)</label><input id="c3b" type="text" value="0" inputmode="decimal"></div><div><label for="c3c">es (µm)</label><input id="c3c" type="text" value="-7" inputmode="decimal"></div><div><label for="c3d">ei (µm)</label><input id="c3d" type="text" value="-20" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📏 Escala de un dibujo</h3><div class="vrow"><div><label for="c4r">Medida real (mm)</label><input id="c4r" type="text" value="250" inputmode="decimal"></div><div><label for="c4d">Medida en el dibujo (mm)</label><input id="c4d" type="text" value="50" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🖼️ Tamaño de una imagen</h3><div class="vrow"><div><label for="c5w">Ancho (cm)</label><input id="c5w" type="text" value="20" inputmode="decimal"></div><div><label for="c5h">Alto (cm)</label><input id="c5h" type="text" value="15" inputmode="decimal"></div><div><label for="c5p">Resolución (ppp)</label><input id="c5p" type="text" value="150" inputmode="decimal"></div><div><label for="c5b">Bits por píxel</label><input id="c5b" type="text" value="24" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🧭 Coordenadas polares</h3><div class="vrow"><div><label for="c6r">Longitud r</label><input id="c6r" type="text" value="50" inputmode="decimal"></div><div><label for="c6a">Ángulo α (°)</label><input id="c6a" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

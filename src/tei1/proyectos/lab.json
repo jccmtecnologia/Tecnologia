@@ -1,0 +1,39 @@
+{
+ "subject": "tei1",
+ "id": "proyectos",
+ "icon": "🗂️",
+ "title": "Laboratorio de Proyectos de Investigación y Desarrollo",
+ "short": "Proyectos de investigación y desarrollo",
+ "block": "A",
+ "card": "Gantt con camino crítico y planificación ágil, Design Thinking con matriz de decisión ponderada y punto muerto, ciclo de vida comercial y lote económico, ajustes agujero-eje, formatos y escalas normalizados, coordenadas CAD e imagen digital para documentar y presentar.",
+ "saberes": "A · Proyectos de investigación y desarrollo (A.01–A.04): gestión y desarrollo de proyectos (Gantt, Agile, Design Thinking y trabajo en equipo), productos (ciclo de vida, mejora continua, comercialización, logística, metrología y normalización), expresión gráfica y CAD, y emprendimiento. Con los criterios 3.1 y 3.2: herramientas digitales para resolver tareas y presentar proyectos.",
+ "criterio": "1.1 a 1.5, 3.1 y 3.2",
+ "docTitle": "Laboratorio de Proyectos de Investigación y Desarrollo · Tecnología e Ingeniería I",
+ "description": "Laboratorio interactivo de proyectos para Tecnología e Ingeniería I: diagrama de Gantt con camino crítico y holguras, planificación ágil por velocidad, Design Thinking con matriz de decisión ponderada, punto muerto de un producto, ciclo de vida comercial, lote económico de pedido, ajustes agujero-eje, formatos y escalas normalizados, coordenadas de un programa de CAD e imagen digital, con teoría, test y retos.",
+ "h1": "🗂️ Laboratorio de Proyectos de Investigación y Desarrollo",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Planifica un proyecto, elige la mejor idea con criterios, comprueba si es viable, síguelo en el mercado, especifica sus piezas con normas y documéntalo con herramientas digitales.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Proyectos de investigación y desarrollo<br>Uso educativo. Los modelos son simplificados y los costes, los precios, las demandas y las velocidades de los ejemplos son valores orientativos. Las desviaciones de los ajustes siguen la norma ISO 286 para diámetros de 18 a 30 mm.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A"},
+  {"id": "planificacion", "label": "Planificación"},
+  {"id": "ideacion", "label": "Ideación y viabilidad"},
+  {"id": "producto", "label": "Producto y mercado"},
+  {"id": "normalizacion", "label": "Normalización"},
+  {"id": "digital", "label": "CAD y digital"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Proyectos de investigación y desarrollo",
+  "p": "Gestión de proyectos y Gantt, metodologías ágiles y trabajo en equipo, investigación e ideación con Design Thinking, emprendimiento y viabilidad, ciclo de vida y mejora continua, comercialización y logística, metrología y normalización, expresión gráfica y CAD, y documentación y presentación con herramientas digitales, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["pry.js"],
+ "scripts": ["util.js", "pry.js", "figs.js", "sims_plan.js", "sims_idea.js", "sims_producto.js", "sims_norma.js", "sims_digital.js", "sims_calculos.js"]
+}

@@ -16,13 +16,7 @@
   "G": "Tecnología sostenible"
  },
  "labs": [
-  {
-   "id": "proyectos",
-   "block": "A",
-   "icon": "🗂️",
-   "short": "Proyectos de investigación y desarrollo",
-   "card": "Gestión de proyectos (Gantt, Agile, Design Thinking), ciclo de vida y calidad del producto, expresión gráfica y CAD, documentación y presentación con herramientas digitales."
-  },
+  {"id": "proyectos", "block": "A"},
   {"id": "materiales", "block": "B"},
   {"id": "mecanismos", "block": "C"},
   {"id": "corriente-continua", "block": "D"},
