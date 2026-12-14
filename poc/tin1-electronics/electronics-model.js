@@ -3,7 +3,7 @@ const TYPES={resistor:{label:"Resistencia",terminals:["A","B"],value:100,unit:"�
 function makeComponent(type,id){if(!TYPES[type])throw new RangeError("Componente no admitido");return{id,type,label:TYPES[type].label,terminals:TYPES[type].terminals.map((name,index)=>({id:id+":"+index,name})),value:TYPES[type].value,enabled:true};}
 function calculateCircuit(components,wires,sourceVoltage=6){
  const resistors=components.filter(c=>c.type==="resistor");
- if(components.some(c=>!["resistor","switch"].includes(c.type)))return{valid:false,current:0,voltage:0,reason:"Este modelo admite por ahora resistencias e interruptores. Condensadores, LED, bobinas y fuentes adicionales requieren modelos específicos."};
+ if(components.some(c=>c.type!=="resistor"))return{valid:false,current:0,voltage:0,reason:"Este modelo admite por ahora resistencias e interruptores. Condensadores, LED, bobinas y fuentes adicionales requieren modelos específicos."};
  const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p},union=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)};
  wires.forEach(w=>union(w.a,w.b));
  const node=x=>find(x);
@@ -22,8 +22,7 @@ function calculateCircuit(components,wires,sourceVoltage=6){
  for(let col=0;col<N;col++){let pivot=col;for(let row=col+1;row<N;row++)if(Math.abs(A[row][col])>Math.abs(A[pivot][col]))pivot=row;if(Math.abs(A[pivot][col])<1e-12)return{valid:false,current:0,voltage:0,reason:"La red contiene nodos flotantes o una conexión no resoluble."};[A[col],A[pivot]]=[A[pivot],A[col]];const d=A[col][col];for(let j=col;j<=N;j++)A[col][j]/=d;for(let row=0;row<N;row++){if(row===col)continue;const f=A[row][col];for(let j=col;j<=N;j++)A[row][j]-=f*A[col][j];}}
  const V=n=>n===sourceP?sourceVoltage:n===sourceN?0:A[index.get(n)]?.[N]??0;
  const branch=active.map(e=>({id:e.id,current:(V(e.a)-V(e.b))/e.r,voltage:V(e.a)-V(e.b)}));
- const total=branch.filter(x=>x.current>0).reduce((s,x)=>s+x.current,0);
- const totalCurrent=branch.reduce((s,x)=>s+Math.abs(x.current),0)/2;
+ const totalCurrent=active.reduce((sum,e)=>sum+(e.a===sourceP?(V(e.a)-V(e.b))/e.r:e.b===sourceP?(V(e.b)-V(e.a))/e.r:0),0);
  const power=branch.reduce((s,x)=>s+x.voltage*x.current,0);
  return{valid:true,current:totalCurrent,voltage:sourceVoltage,power,branches:branch,nodeVoltages:Object.fromEntries([...new Set(active.flatMap(e=>[e.a,e.b]))].map(n=>[n,V(n)])),reason:"Red resistiva DC resuelta por análisis nodal. Lecturas calculadas a partir de las conexiones."};
 }
