@@ -2,18 +2,19 @@
 
 Prototipo independiente. No forma parte de los laboratorios productivos ni modifica el build o los workflows de EducApp.
 
-## Primera iteración
+## Iteración: red resistiva DC
 - Puesto de trabajo 2D fijo con breadboard, fuente DC, multímetro y osciloscopio ilustrados.
-- Alta de componentes desde una bandeja: resistencias, condensador, segunda fuente, LED, interruptor y bobina.
-- Conexión seleccionando dos terminales; cables SVG entre terminales.
-- Edición de valores y estado de interruptor.
-- Modelo cuantitativo limitado a resistencias en serie con la fuente ideal principal. Cuando hay elementos sin modelo dinámico, las medidas se muestran como no disponibles en vez de inventar resultados.
+- Componentes añadibles y conexiones por selección de terminales.
+- Terminales positivo y negativo seleccionables de la fuente principal de 6 V.
+- Motor de análisis nodal para redes resistivas DC, con resolución de resistencias en serie y paralelo.
+- Lecturas del amperímetro y voltímetro disponibles solo cuando existe un camino resistivo cerrado entre bornes de la fuente.
+- Pruebas numéricas para resistencia individual, serie, paralelo, circuito abierto y cortocircuito.
 
-## Validación local
+## Validación
 `node poc/tin1-electronics/tests/test_electronics_model.js`
 
 ## Límites deliberados
-No existe aún simulación de topología eléctrica arbitraria, continuidad de nodos de breadboard, transitorios RC/RL, fuentes múltiples, polarización LED ni formas de onda medidas. Los instrumentos fijos son visuales y solo mostrarán lecturas cuando el modelo correspondiente esté implementado.
+La simulación actual solo resuelve redes resistivas lineales conectadas a una fuente ideal fija de 6 V. Condensadores, bobinas, LED, interruptores funcionales, segunda fuente, instrumentos de medida insertados en ramas, transitorios y osciloscopio conectado a nodos quedan fuera del modelo en esta iteración. Se rechazan explícitamente en vez de presentar valores engañosos.
 
 ## Siguiente iteración
-Modelo de nodos y ramas, validación de conexiones, medida de tensión entre terminales, corriente de rama, luego condensador RC y segunda fuente. La colocación libre se evaluará en una fase posterior.
+Incorporar interruptor serie real y medidas entre dos terminales seleccionados; después, fuentes múltiples y RC transitorio. La colocación libre se evaluará en una fase posterior.
