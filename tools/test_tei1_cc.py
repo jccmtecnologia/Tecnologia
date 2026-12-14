@@ -51,7 +51,7 @@ with sync_playwright() as p:
     ok(pg.locator('#ohFig svg').count() == 1 and pg.locator('#ohRec svg').count() == 1, 'simulación 1: esquema y recta V-I dibujados')
     # ---- simulación 2
     tab(pg, 'asoc'); bad = []
-    pg.select_option('#asPreset', 'as-mixta1'); ok(pg.locator('#asTopo').input_value() == 'mixta1' and pg.locator('#asR1').input_value() == '120' and pg.locator('#asR2').input_value() == '240' and pg.locator('#asR3').input_value() == '80' and close(kv(pg, 'asKp')[0], 200), 'montaje precargado mixto: topología, tres resistencias y resultados')
+    pg.select_option('#asPreset', 'as-mixta1'); ok(pg.locator('#asTopo').input_value() == 'mixta1' and pg.locator('#asR1').input_value() == '120' and pg.locator('#asR2').input_value() == '240' and pg.locator('#asR3').input_value() == '80' and close(kv(pg, 'asKp')[0], 180), 'montaje precargado mixto: topología, tres resistencias y resultados')
     pg.select_option('#asPreset', 'libre')
 
     for t in ['serie', 'paralelo', 'mixta1', 'mixta2']:
