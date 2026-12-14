@@ -68,6 +68,7 @@
 <p>Una sola malla con un generador: la misma <b>corriente</b> recorre la resistencia, la bobina y el condensador. Las tensiones de cada elemento están desfasadas, así que se suman como <b>fasores</b>. Quita la bobina o el condensador para tener un circuito RC o RL.</p>
 <div class="lab">
 <div class="card">
+<label for="sePreset">Montaje precargado</label><select id="sePreset"><option value="libre">Creación libre</option><option value="r">Solo resistencia (R)</option><option value="rl">R y L</option><option value="rc">R y C</option><option value="rlc-ind">RLC serie inductivo</option><option value="rlc-cap">RLC serie capacitivo</option><option value="rlc-res">RLC serie en resonancia</option></select>
 <label for="seV">Tensión del generador V: <b id="seVV">230</b> V</label><input id="seV" type="range" min="10" max="400" step="1" value="230">
 <label for="seF">Frecuencia f: <b id="seFV">50</b> Hz</label><input id="seF" type="range" min="10" max="200" step="any" value="50">
 <label for="seR">Resistencia R: <b id="seRV">30</b> Ω</label><input id="seR" type="range" min="1" max="200" step="1" value="30">
@@ -92,6 +93,7 @@
 <div class="seg" id="paN" role="group" aria-label="Número de ramas" style="margin-left:8px"><button type="button" data-v="2" class="active">2 ramas</button><button type="button" data-v="3">3 ramas</button></div>
 <div class="lab" style="margin-top:10px">
 <div class="card">
+<label for="paPreset">Montaje precargado</label><select id="paPreset"><option value="libre">Creación libre</option><option value="par-rlc">Paralelo R, RL y RC</option><option value="par-rlc2">Paralelo RL y C</option><option value="mix-rlc">Mixto: R serie + RL y C</option><option value="mix-rc">Mixto: RC serie + R y RL</option><option value="mix-3">Mixto: L serie + tres ramas</option></select>
 <label for="paV">Tensión del generador V: <b id="paVV">230</b> V</label><input id="paV" type="range" min="10" max="400" step="1" value="230">
 <label for="paF">Frecuencia f: <b id="paFV">50</b> Hz</label><input id="paF" type="range" min="10" max="200" step="1" value="50">
 <div id="paSer" class="pabr" hidden><h4>Tramo en serie</h4>

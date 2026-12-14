@@ -39,6 +39,9 @@ with sync_playwright() as p:
     ok(not errs, f'carga sin errores de consola {errs[:2]}')
     # ---- simulación 1
     tab(pg, 'ohm'); bad = []
+    pg.select_option('#ohPreset', 'ohm-9-220'); ok(pg.locator('#ohV').input_value() == '9' and pg.locator('#ohR').input_value() == '220' and close(kv(pg, 'ohKp')[0], 9/220), 'montaje precargado de Ohm: carga tensión, resistencia y actualiza resultados')
+    pg.select_option('#ohPreset', 'libre')
+
     for _ in range(25):
         V = random.choice([0, 1.5, 3, 4.5, 9, 12, 24]); R = random.choice([1, 10, 47, 100, 220, 470, 999])
         setv(pg, 'ohV', V); setv(pg, 'ohR', R); k = kv(pg, 'ohKp'); I = V / R
@@ -48,6 +51,9 @@ with sync_playwright() as p:
     ok(pg.locator('#ohFig svg').count() == 1 and pg.locator('#ohRec svg').count() == 1, 'simulación 1: esquema y recta V-I dibujados')
     # ---- simulación 2
     tab(pg, 'asoc'); bad = []
+    pg.select_option('#asPreset', 'as-mixta1'); ok(pg.locator('#asTopo').input_value() == 'mixta1' and pg.locator('#asR1').input_value() == '120' and pg.locator('#asR2').input_value() == '240' and pg.locator('#asR3').input_value() == '80' and close(kv(pg, 'asKp')[0], 180), 'montaje precargado mixto: topología, tres resistencias y resultados')
+    pg.select_option('#asPreset', 'libre')
+
     for t in ['serie', 'paralelo', 'mixta1', 'mixta2']:
         for _ in range(8):
             V = random.choice([1, 5, 9, 12, 24]); a, b, c = (random.choice(range(10, 1001, 10)) for _ in range(3))

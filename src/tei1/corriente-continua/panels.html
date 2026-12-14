@@ -22,6 +22,7 @@
 <p>Una pila de tensión <b>V</b> alimenta una resistencia <b>R</b>. La intensidad que circula es <b>I = V / R</b> y la potencia que se disipa en forma de calor es <b>P = V · I</b>. Mueve los controles y mira cómo cambian la intensidad, la potencia y el punto de funcionamiento sobre la recta V-I.</p>
 <div class="lab">
 <div class="card">
+<label for="ohPreset">Montaje precargado</label><select id="ohPreset"><option value="libre">Creación libre</option><option value="ohm-12-100">Fuente 12 V · 100 Ω</option><option value="ohm-9-220">Pila 9 V · 220 Ω</option><option value="ohm-5-470">Electrónica 5 V · 470 Ω</option><option value="ohm-24-120">Actuador 24 V · 120 Ω</option></select>
 <label for="ohV">Tensión: <b id="ohVV">12</b> V</label><input id="ohV" type="range" min="0" max="24" step="0.5" value="12">
 <label for="ohR">Resistencia: <b id="ohRV">100</b> Ω</label><input id="ohR" type="range" min="1" max="1000" step="1" value="100">
 <div class="playbar"><button class="btn" type="button" id="ohRes">↺ Valores del ejemplo</button></div>
@@ -37,6 +38,7 @@
 <p>Elige cómo se conectan tres resistencias y cambia sus valores. Se calcula la <b>resistencia equivalente</b>, la intensidad total y, en cada resistencia, su tensión, su intensidad y su potencia. Comprueba que la potencia de la fuente es la suma de las potencias de las resistencias.</p>
 <div class="lab">
 <div class="card">
+<label for="asPreset">Montaje precargado</label><select id="asPreset"><option value="libre">Creación libre</option><option value="as-serie">Tres resistencias en serie</option><option value="as-paralelo">Tres ramas en paralelo</option><option value="as-mixta1">R₁ en serie con (R₂ ∥ R₃)</option><option value="as-mixta2">(R₁ ∥ R₂) en serie con R₃</option></select>
 <label for="asTopo">Conexión</label><select id="asTopo"></select>
 <label for="asV">Tensión de la fuente: <b id="asVV">12</b> V</label><input id="asV" type="range" min="1" max="24" step="0.5" value="12">
 <div class="vrow"><div><label for="asR1">R₁: <b id="asR1V">100</b> Ω</label><input id="asR1" type="range" min="10" max="1000" step="10" value="100"></div>
