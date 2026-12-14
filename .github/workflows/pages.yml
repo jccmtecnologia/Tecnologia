@@ -46,6 +46,8 @@ jobs:
           else
             python3 tools/ci/seleccionar_pruebas.py --base-ref origin/main --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Pruebas específicas de la PoC del banco electrónico
+        run: node poc/tin1-electronics/tests/test_electronics_model.js
       - name: Generar la plataforma (dist/ para Pages)
         run: python3 build.py
       - name: Guardar informe del modo sombra

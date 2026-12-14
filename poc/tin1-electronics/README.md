@@ -1,20 +1,25 @@
 # PoC TIN1 — Banco electrónico virtual
 
-Prototipo independiente. No forma parte de los laboratorios productivos ni modifica el build o los workflows de EducApp.
+Prototipo independiente ubicado en `poc/tin1-electronics/`. No forma parte de los laboratorios productivos y no modifica TIN1/TIN2 ni su comportamiento.
 
-## Iteración: red resistiva DC
-- Puesto de trabajo 2D fijo con breadboard, fuente DC, multímetro y osciloscopio ilustrados.
-- Componentes añadibles y conexiones por selección de terminales.
-- Terminales positivo y negativo seleccionables de la fuente principal de 6 V.
-- Motor de análisis nodal para redes resistivas DC, con resolución de resistencias en serie y paralelo.
-- Lecturas del amperímetro y voltímetro disponibles solo cuando existe un camino resistivo cerrado entre bornes de la fuente.
-- Pruebas numéricas para resistencia individual, serie, paralelo, circuito abierto y cortocircuito.
+## Alcance de esta iteración
+- Banco 2D con fuente, breadboard e instrumentación visual.
+- Creación libre y selector de cinco montajes resistivos DC: Ley de Ohm, serie, paralelo y dos asociaciones mixtas.
+- Conexiones reales en el modelo eléctrico y análisis nodal de redes resistivas.
+- Tensión de fuente ajustable entre 1 y 24 V; los indicadores de tensión muestran el valor seleccionado.
+- Pruebas numéricas para los cinco presets con 6 V y 12 V, además de casos de circuito abierto y cortocircuito.
 
-## Validación
-`node poc/tin1-electronics/tests/test_electronics_model.js`
+## Límites actuales
+El motor solo calcula redes resistivas lineales DC conectadas a la fuente principal ideal. Condensadores, bobinas, LED, interruptores y fuentes adicionales aparecen como componentes de interfaz, pero todavía no tienen un modelo eléctrico compatible: al incluirlos, el cálculo se marca como no válido y explica el motivo. El multímetro y el osciloscopio son ilustraciones, no instrumentos conectados eléctricamente al circuito.
 
-## Límites deliberados
-La simulación actual solo resuelve redes resistivas lineales conectadas a una fuente ideal fija de 6 V. Condensadores, bobinas, LED, interruptores, segunda fuente, instrumentos de medida insertados en ramas, transitorios y osciloscopio conectado a nodos quedan fuera del modelo en esta iteración. Se rechazan explícitamente en vez de presentar valores engañosos.
+No se simulan todavía CA, RLC, transitorios, semiconductores ni fuentes múltiples.
 
-## Montajes precargados DC (en desarrollo)\n- Selector de creación libre, Ley de Ohm, serie, paralelo y dos asociaciones mixtas.\n- Los montajes generan componentes resistivos y conexiones reales del modelo nodal; tensión de fuente ajustable entre 1 y 24 V.\n- Las pruebas verifican la topología cargada y el resultado numérico de una red mixta.\n\n## Siguiente iteración
-Incorporar interruptor serie real y medidas entre dos terminales seleccionados; después, fuentes múltiples y RC transitorio. La colocación libre se evaluará en una fase posterior.
+## Prueba específica
+```bash
+node poc/tin1-electronics/tests/test_electronics_model.js
+```
+
+La misma prueba se ejecuta en GitHub Actions en el job de build. Su resultado queda separado de la suite global de grupos.
+
+## Siguiente etapa
+Una vez validada esta base, diseñar el modelo de impedancias complejas para CA y RLC, sin reutilizar como si fuese válido el solucionador resistivo DC.
