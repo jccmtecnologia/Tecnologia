@@ -305,7 +305,7 @@ try:
     print('— O. tools/test_all.sh')
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
     lista = re.search(r'for t in ([^\n]*?); do', ta).group(1).split()
-    ok(all(t in lista for t in ('test_catalogos', 'test_fuentes', 'test_fuentes_enlaces', 'test_tei1_cc', 'test_aislamiento', 'test_build_seguro')),
+    ok(all(t in lista for t in ('test_catalogos', 'test_fuentes', 'test_fuentes_enlaces', 'test_tei1_cc', 'test_aislamiento', 'test_build_seguro', 'test_electronics_model')),
        'las pruebas de TI I y del build seguro están en el bucle obligatorio')
     ok('|| continue' not in ta and '|| exit 1' in ta.split('python3 tools/gen_claves_pau.py')[0] and len(re.findall(r'^python3 build\.py', ta, re.M)) == 1,
        'ya no hay «|| continue» que salte pruebas ausentes; el único build es el completo sin opciones')

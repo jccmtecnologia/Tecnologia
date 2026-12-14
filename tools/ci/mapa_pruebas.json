@@ -1075,7 +1075,8 @@
       "test_tei1_auto",
       "test_tei1_sos",
       "test_tei1_proy",
-      "test_build_seguro"
+      "test_build_seguro",
+      "test_electronics_model"
     ],
     "DSDO": [
       "test_dsdo_redes",
