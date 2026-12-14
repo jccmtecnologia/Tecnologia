@@ -68,7 +68,9 @@ try:
         pg.evaluate("window.__rec.set('L')"); i1 = pg.evaluate('window.__rec.st().I'); setv('reF', 100); i2 = pg.evaluate('window.__rec.st().I')
         ok(near(i1 / i2, 2), 'receptores: al duplicar f, la corriente de la bobina se reduce a la mitad')
         # --- serie
-        tab('serie'); pg.evaluate("window.__serie.set({seV:230,seF:50,seR:40,seL:250,seC:60,seHasL:1,seHasC:1,seCplx:0})"); s_ = pg.evaluate('window.__serie.st()')
+        tab('serie'); pg.select_option('#sePreset', 'rlc-ind'); s_pre = pg.evaluate('window.__serie.st()'); ok(s_pre['hasL'] and s_pre['hasC'] and s_pre['X'] > 0, 'montaje precargado RLC serie inductivo: elementos conectados y cálculo coherente')
+        pg.select_option('#sePreset', 'rlc-cap'); s_pre = pg.evaluate('window.__serie.st()'); ok(s_pre['hasL'] and s_pre['hasC'] and s_pre['X'] < 0, 'montaje precargado RLC serie capacitivo: desfase capacitivo')
+        pg.select_option('#sePreset', 'libre'); pg.evaluate("window.__serie.set({seV:230,seF:50,seR:40,seL:250,seC:60,seHasL:1,seHasC:1,seCplx:0})"); s_ = pg.evaluate('window.__serie.st()')
         ok(near(s_['Zm'], abs(Z)) and near(s_['I'], I) and 'inductivo' in pg.locator('#seSteps').inner_text() and 'mayor que la tensión del generador' in pg.locator('#seMsg').inner_text(), f"serie: Z = {s_['Zm']:.2f} Ω, I = {s_['I']:.3f} A y aviso de V_L > V")
         pg.click('#seF0'); s_ = pg.evaluate('window.__serie.st()')
         ok(abs(s_['X']) < .02 * s_['R'] and 'Resonancia' in pg.locator('#seMsg').inner_text(), 'serie: «Llevar a la resonancia» deja X ≈ 0 y Z = R')
@@ -78,6 +80,10 @@ try:
         ok(not BAD.search(pg.locator('#serie').inner_text()), 'serie: sin NaN ni undefined')
         # --- paralelo y mixtos
         tab('paralelo'); bad = []
+        pg.select_option('#paPreset', 'mix-3'); s_pre = pg.evaluate('window.__par.st()'); ok(len(s_pre['ramas']) == 3 and s_pre['ser'] is not None and s_pre['tipos'] == ['R','RL','RC'], 'montaje precargado mixto: tramo serie y tres ramas R, RL y RC')
+        pg.select_option('#paPreset', 'par-rlc'); s_pre = pg.evaluate('window.__par.st()'); ok(s_pre['ser'] is None and len(s_pre['ramas']) == 3 and s_pre['tipos'] == ['R','RL','RC'], 'montaje precargado paralelo: tres ramas conectadas')
+        pg.select_option('#paPreset', 'libre')
+
         for o in [{'mode': 'par', 'n': 2}, {'mode': 'par', 'n': 3}, {'mode': 'mix', 'n': 2}, {'mode': 'mix', 'n': 3}]:
             for met in ['cx', 'pot']:
                 for t1_ in ['R', 'L', 'C', 'RL', 'RC', 'RLC']:
