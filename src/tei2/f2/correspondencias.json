@@ -1,0 +1,544 @@
+{
+  "esquema": "f2.correspondencias.v1",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "correspondencias": [
+    {
+      "id": "corr-0001",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti.2.cr.1.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Planificar y gestionar con Kanban, Scrum y Gantt simulados"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Desarrollar un proyecto propio de investigación e innovación",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Trabajo cooperativo real",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La plataforma permite practicar herramientas de planificación y gestión, pero no desarrolla un proyecto propio ni reproduce la cooperación real del equipo.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0002",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti.2.cr.1.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Documentación técnica y citas"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Elaborar la documentación de un proyecto propio",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Comunicar y difundir ante otros",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "Se practican componentes de documentación y citación, pero no se completa la documentación de un proyecto propio ni su difusión ante una audiencia.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0003",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti.2.cr.1.3",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Conocer estrategias ante el error y la incertidumbre"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Perseverar y gestionar emociones en una situación real",
+          "motivo": "fuera-de-plataforma"
+        },
+        {
+          "componente": "Aplicar estrategias ante el error y la incertidumbre",
+          "motivo": "solo-conocimiento"
+        }
+      ],
+      "justificacion": "La actividad permite reconocer estrategias, pero no acredita su aplicación ni la perseverancia y gestión emocional en una situación real.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0004",
+      "actividad": "lab:materiales",
+      "elemento": "clm-d83-2022.ti.2.cr.2.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Estructura interna de los materiales",
+        "Propiedades de los materiales",
+        "Ensayos con cálculo"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Tratamientos de mejora de los materiales",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "Se trabajan estructura, propiedades y ensayos; la cobertura de los tratamientos de mejora queda pendiente de comprobación del contenido del laboratorio.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "B.1",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0005",
+      "actividad": "lab:sostenible",
+      "elemento": "clm-d83-2022.ti.2.cr.2.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Informe de impacto guiado"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Elaborar un informe propio y estructurado de un caso real",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La actividad guía la lectura de impactos, pero no produce un informe propio y estructurado sobre un caso real.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "G",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0006",
+      "actividad": "lab:sostenible",
+      "elemento": "clm-d83-2022.ti.2.cr.6.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Huella de carbono",
+        "Matriz de impactos"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Analizar un sistema de ingeniería real",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "Se practican herramientas de análisis ambiental con casos guiados, sin realizar el análisis completo de un sistema de ingeniería real.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "G",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0007",
+      "actividad": "lab:estructuras",
+      "elemento": "clm-d83-2022.ti.2.cr.4.1",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Calcular estructuras sencillas",
+        "Simular estructuras",
+        "Estudiar los tipos de cargas"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Montar estructuras físicamente",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La actividad trabaja mediante cálculo, simulación y problemas todos los componentes realizables en la plataforma; el montaje físico queda fuera.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "C.1",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0008",
+      "actividad": "lab:maquinas-termicas",
+      "elemento": "clm-d83-2022.ti.2.cr.4.2",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Analizar máquinas frigoríficas",
+        "Analizar bombas de calor",
+        "Analizar motores térmicos mediante cálculo"
+      ],
+      "noTrabaja": [],
+      "justificacion": "La actividad ofrece práctica de aplicación con problemas y cálculo para los componentes del criterio que se pueden trabajar en la plataforma.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "C.2",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0009",
+      "actividad": "lab:neumatica",
+      "elemento": "clm-d83-2022.ti.2.cr.4.3",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Interpretar circuitos neumáticos e hidráulicos",
+        "Resolver circuitos mediante cálculo y simulación"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Montaje físico de circuitos",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La actividad trabaja mediante interpretación, resolución y simulación los componentes realizables digitalmente; el montaje físico queda fuera.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "C.3",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0010",
+      "actividad": "lab:alterna",
+      "elemento": "clm-d83-2022.ti.2.cr.4.4",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Interpretar circuitos de corriente alterna",
+        "Resolver circuitos mediante simulación y cálculo"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Montajes físicos de circuitos",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La actividad ofrece práctica de aplicación y problemas de circuitos mediante simulación; el montaje físico queda fuera.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "D.1",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0011",
+      "actividad": "lab:digital-combinacional",
+      "elemento": "clm-d83-2022.ti.2.cr.4.5",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Diseñar circuitos combinacionales mediante simulación"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Diseñar circuitos secuenciales",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Montar circuitos físicos",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "Este laboratorio practica el diseño combinacional, pero no aborda el diseño secuencial ni el montaje físico.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "D.2",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0012",
+      "actividad": "lab:digital-secuencial",
+      "elemento": "clm-d83-2022.ti.2.cr.4.5",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Diseñar circuitos secuenciales mediante simulación"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Diseñar circuitos combinacionales",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Montar circuitos físicos",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "Este laboratorio practica el diseño secuencial, pero no aborda el diseño combinacional ni el montaje físico.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "D.3",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0013",
+      "actividad": "lab:automaticos",
+      "elemento": "clm-d83-2022.ti.2.cr.5.1",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Comprender y simular sistemas de lazo abierto y cerrado",
+        "Simplificar diagramas de bloques",
+        "Analizar estabilidad"
+      ],
+      "noTrabaja": [],
+      "justificacion": "La actividad ofrece práctica de aplicación mediante simulación y problemas para los componentes del criterio que se trabajan en la plataforma.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada",
+        "objetiva-controlada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "F.1",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0014",
+      "actividad": "lab:informaticos",
+      "elemento": "clm-d83-2022.ti.2.cr.5.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Conocer sistemas informáticos emergentes mediante simulaciones guiadas"
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Realizar una evaluación crítica abierta de un sistema real",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La actividad presenta sistemas emergentes con simulaciones guiadas, pero no incluye una evaluación crítica abierta de un sistema real.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "E",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    }
+  ],
+  "scorm": [
+    {
+      "actividad": "scorm:maquinas-termicas",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:neumatica",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.3"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:automaticos",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.5.1"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:materiales",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.2.1"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:alterna",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.4"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:digital-combinacional",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.5"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:digital-secuencial",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.5"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:estructuras",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.4.1"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:informaticos",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.5.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:sostenible",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.2.2",
+        "clm-d83-2022.ti.2.cr.6.1"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:proyectos",
+      "recomendada": [
+        "clm-d83-2022.ti.2.cr.1.1",
+        "clm-d83-2022.ti.2.cr.1.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    }
+  ]
+}

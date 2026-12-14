@@ -1,0 +1,174 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un móvil, una alarma o el control de un ascensor toman decisiones con <b>señales digitales</b>: solo dos valores, 0 y 1. Con unas pocas <b>puertas lógicas</b> y el <b>álgebra de Boole</b> se diseña cualquier circuito que decida a partir de sus entradas. Aquí aprenderás a pasar de un enunciado a una tabla de verdad, a simplificarla con <b>mapas de Karnaugh</b> y a montar el circuito con puertas.</p>
+<div class="grid">
+<div class="card"><h3>🔢 Numeración</h3><p>Binario, octal, hexadecimal y BCD, con las conversiones paso a paso y la suma binaria con sus acarreos.</p><div class="formula">181 = 1011 0101₂ = B5₁₆ = 265₈</div></div>
+<div class="card"><h3>🔌 Puertas y Boole</h3><p>Las siete puertas en simbología ASA y DIN, sus tablas de verdad y un comprobador de leyes del álgebra de Boole.</p><div class="formula">(A·B)' = A' + B' · (A + B)' = A'·B'</div></div>
+<div class="card"><h3>📋 Del enunciado a la tabla</h3><p>Alarmas, riegos, votaciones o depósitos: rellena la tabla de verdad y obtén la primera y la segunda forma canónica.</p><div class="formula">F = Σm(…) = ΠM(…)</div></div>
+<div class="card"><h3>🗺️ Karnaugh</h3><p>Mapas de 2, 3 y 4 variables con indiferencias. Agrupa tú los unos y la app comprueba si tu simplificación es la mínima.</p><div class="formula">grupos de 1, 2, 4, 8… unos adyacentes</div></div>
+<div class="card"><h3>🧩 Diseño con puertas</h3><p>Del resultado al circuito: AND-OR, solo NAND, solo NOR o puertas de dos entradas, y pruébalo con las entradas.</p><div class="formula">F = ((A·B)'·C')' con NAND</div></div>
+<div class="card"><h3>🛠️ Editor y bloques</h3><p>Monta tus propios circuitos y supera los retos. Decodificadores, multiplexores, sumadores y display de 7 segmentos.</p><div class="formula">S = A ⊕ B · C = A·B</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>En digital, una variable solo vale <b>0 o 1</b> (falso o verdadero, apagado o encendido). La <b>tabla de verdad</b> recoge la salida para cada combinación de entradas: con n entradas hay 2ⁿ filas.</li>
+<li>La barra encima (A̅) o el apóstrofo (A') indican negación. El punto (·) es la función Y (AND) y el signo + es la O (OR), no una suma aritmética: 1 + 1 = 1.</li>
+<li>En la PAU de Castilla-La Mancha los circuitos se dibujan con simbología <b>DIN o ASA</b>: en este laboratorio puedes cambiar de una a otra.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con problemas resueltos, banco de problemas y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de electrónica digital y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="numeracion">
+<h2>Simulación 1 · Sistemas de numeración</h2>
+<p>Los circuitos digitales trabajan en <b>binario</b> (base 2). Para escribir números binarios largos se usan el <b>hexadecimal</b> (base 16, 4 bits por cifra) y el <b>octal</b> (base 8, 3 bits por cifra). Escribe un número en cualquier base o pulsa los bits.</p>
+<div class="lab">
+<div class="card">
+<label for="nuVal">Número</label><input type="text" id="nuVal" value="181" autocomplete="off">
+<label for="nuBase">Está escrito en</label><select id="nuBase"><option value="10" selected>decimal (base 10)</option><option value="2">binario (base 2)</option><option value="8">octal (base 8)</option><option value="16">hexadecimal (base 16)</option></select>
+<p id="nuMsg" class="muted"></p>
+<label>Bits (pulsa para cambiar)</label><div class="bitrow" id="nuBits" role="group" aria-label="Bits del número"></div>
+</div>
+<div class="card"><div class="kgrid" id="nuK" style="margin:0"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="nuSteps"></div></div>
+<h3 style="margin-top:22px">Suma binaria</h3>
+<div class="lab">
+<div class="card">
+<label for="nuA">Primer sumando (binario)</label><input type="text" id="nuA" value="1011 0110" autocomplete="off">
+<label for="nuB">Segundo sumando (binario)</label><input type="text" id="nuB" value="0110 1011" autocomplete="off">
+<p class="muted">Reglas: 0 + 0 = 0 · 0 + 1 = 1 · 1 + 1 = 0 y me llevo 1 · 1 + 1 + 1 = 1 y me llevo 1.</p>
+<p id="nuSumMsg"></p>
+</div>
+<div><div class="svgstage" id="nuSum"></div></div>
+</div>
+</section>
+
+<section class="panel" id="puertas">
+<h2>Simulación 2 · Puertas lógicas y álgebra de Boole</h2>
+<p>Cada <b>puerta lógica</b> realiza una operación del álgebra de Boole. Elige una, cambia sus entradas y mira su símbolo en las dos normas (ASA y DIN) y su tabla de verdad.</p>
+<div class="seg" id="puG" role="group" aria-label="Puerta"><button type="button" data-v="NOT">NOT</button><button type="button" data-v="AND" class="active">AND</button><button type="button" data-v="OR">OR</button><button type="button" data-v="NAND">NAND</button><button type="button" data-v="NOR">NOR</button><button type="button" data-v="XOR">XOR</button><button type="button" data-v="XNOR">XNOR</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label>Número de entradas</label><div class="seg" id="puN" role="group" aria-label="Número de entradas"><button type="button" data-v="2" class="active">2</button><button type="button" data-v="3">3</button></div>
+<label>Entradas (pulsa para cambiar)</label><div class="bitrow" id="puIn" role="group" aria-label="Entradas"></div>
+<div class="formula" id="puExpr"></div>
+<p id="puTxt"></p>
+</div>
+<div><div class="svgstage" id="puSym"></div></div>
+</div>
+<div class="grid" style="margin-top:12px"><div class="card"><h3>Tabla de verdad</h3><div id="puTT" class="tblwrap"></div></div><div class="card"><h3>Analogía eléctrica</h3><div class="svgstage" id="puSw"></div></div></div>
+<h3 style="margin-top:22px">Comprueba una ley del álgebra de Boole</h3>
+<p>Escribe las dos expresiones (con A', ¬A o /A para la negación; AB o A·B para el producto; + para la suma). Si sus tablas de verdad coinciden, son equivalentes.</p>
+<div class="card">
+<label for="boLaw">Leyes y teoremas</label><select id="boLaw"></select>
+<div class="edrow" style="margin-top:10px"><input type="text" id="boL" value="(A+B)'" aria-label="Expresión de la izquierda" autocomplete="off"><span style="align-self:center">=</span><input type="text" id="boR" value="A'B'" aria-label="Expresión de la derecha" autocomplete="off"></div>
+<div id="boOut"></div>
+</div>
+</section>
+
+<section class="panel" id="tabla">
+<h2>Simulación 3 · Del enunciado a la tabla de verdad</h2>
+<p>El primer paso para diseñar un circuito es traducir el enunciado a una <b>tabla de verdad</b>: una fila por cada combinación de entradas. Si una combinación es imposible, su salida es <b>indiferente (X)</b> y se podrá tomar como 0 o como 1 al simplificar.</p>
+<div class="lab">
+<div class="card">
+<label for="taP">Problema</label><select id="taP"></select>
+<div id="taTxt"></div>
+<div class="playbar"><button class="btn primary" type="button" id="taChk">Comprobar</button><button class="btn" type="button" id="taSol">Ver solución</button><button class="btn" type="button" id="taKar">🗺️ Llevar a Karnaugh</button></div>
+<p id="taMsg"></p>
+</div>
+<div class="card"><h3>Tabla de verdad <span class="muted" style="font-weight:400;font-size:13px">(pulsa la columna F: 0 → 1 → X)</span></h3><div id="taTT" class="tblwrap"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Formas canónicas</h3><div id="taCan"><p class="muted">Rellena la tabla y compruébala para ver la primera y la segunda forma canónica.</p></div></div>
+</section>
+
+<section class="panel" id="karnaugh">
+<h2>Simulación 4 · Mapas de Karnaugh</h2>
+<p>En un mapa de Karnaugh las casillas vecinas solo se diferencian en una variable (código Gray), también entre los bordes. Agrupa los <b>unos</b> en bloques de 1, 2, 4, 8… casillas, lo más grandes posible y con los menos grupos posibles: cada grupo es un término de la función simplificada. Las <b>X</b> pueden entrar en un grupo si ayudan.</p>
+<div class="lab">
+<div class="card">
+<label>Variables</label><div class="seg" id="kaN" role="group" aria-label="Número de variables"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4" class="active">4</button></div>
+<label for="kaSrc" style="margin-top:10px">Función</label><select id="kaSrc"><option value="rnd">Aleatoria</option><option value="rndx" selected>Aleatoria con indiferencias</option><option value="sum">La escribo yo (Σm y d)</option></select>
+<div id="kaSumBox" hidden><label for="kaM">Mintérminos (Σm)</label><input type="text" id="kaM" value="0, 2, 5, 7, 8, 10, 13, 15" autocomplete="off"><label for="kaD">Indiferencias (d)</label><input type="text" id="kaD" value="" autocomplete="off"></div>
+<div class="playbar"><button class="btn" type="button" id="kaNew">🎲 Nueva función</button></div>
+<label>Al pulsar una casilla</label><div class="seg" id="kaMode" role="group" aria-label="Modo"><button type="button" data-v="grp" class="active">Seleccionar para agrupar</button><button type="button" data-v="val">Cambiar su valor</button></div>
+<div class="playbar"><button class="btn primary" type="button" id="kaAdd">➕ Añadir grupo</button><button class="btn" type="button" id="kaUndo">↩ Quitar el último</button><button class="btn" type="button" id="kaChk">Comprobar</button><button class="btn" type="button" id="kaSol">Ver solución</button></div>
+<p id="kaMsg"></p>
+</div>
+<div><div class="svgstage kmapst" id="kaMap"></div></div>
+</div>
+<div class="grid" style="margin-top:12px"><div class="card"><h3>Tus grupos</h3><div id="kaGroups"></div></div>
+<div class="card"><h3>O escribe tu expresión simplificada</h3><div class="edrow"><input type="text" id="kaUser" placeholder="por ejemplo B'D' + BD" aria-label="Tu expresión simplificada" autocomplete="off"><button class="btn" type="button" id="kaUserChk">Comprobar</button></div><p id="kaUserMsg"></p><div id="kaInfo" class="muted"></div></div></div>
+</section>
+
+<section class="panel" id="diseno">
+<h2>Simulación 5 · Diseño con puertas lógicas</h2>
+<p>Con la función simplificada se dibuja el circuito: una puerta AND por cada término y una OR que los suma. Con el teorema de De Morgan, el mismo circuito se monta <b>solo con NAND</b> o <b>solo con NOR</b>, las puertas universales, o con puertas de <b>dos entradas</b>.</p>
+<div class="lab">
+<div class="card">
+<label for="diExpr">Función (expresión o Σm con las variables)</label><input type="text" id="diExpr" value="A'B'C + AB'C + ABC" autocomplete="off">
+<p id="diMsg" class="muted"></p>
+<label for="diImp">Implementación</label><select id="diImp"><option value="canon">AND-OR sin simplificar (forma canónica)</option><option value="andor" selected>AND-OR simplificada</option><option value="nand">Solo puertas NAND</option><option value="nor">Solo puertas NOR</option><option value="2in">Puertas de dos entradas</option></select>
+<label>Simbología</label><div class="seg symseg" role="group" aria-label="Simbología"><button type="button" data-v="asa" class="active">ASA (ANSI)</button><button type="button" data-v="din">DIN (IEC)</button></div>
+<label>Entradas (pulsa para cambiar)</label><div class="bitrow" id="diIn" role="group" aria-label="Entradas"></div>
+</div>
+<div><div class="svgstage" id="diCirc"></div></div>
+</div>
+<div class="kgrid" id="diK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="diSteps"></div></div>
+</section>
+
+<section class="panel" id="editor">
+<h2>Editor de circuitos lógicos</h2>
+<p>Añade puertas, une una <b>salida</b> (punto a la derecha) con una <b>entrada</b> (punto a la izquierda) pulsando primero una y luego la otra, y cambia los interruptores para probarlo. Arrastra las puertas para ordenarlas. Elige un reto y comprueba tu montaje con su tabla de verdad.</p>
+<div class="edtool">
+<label for="edReto" class="sr">Reto</label><select id="edReto" aria-label="Reto"></select>
+<button class="btn primary" type="button" id="edChk">✔ Comprobar el reto</button>
+<div class="seg symseg" role="group" aria-label="Simbología"><button type="button" data-v="asa" class="active">ASA</button><button type="button" data-v="din">DIN</button></div>
+</div>
+<p id="edRetoTxt"></p>
+<div class="edwrap">
+<div class="card edpal" id="edPal"><h4>Puertas</h4></div>
+<div><div class="svgstage edstage" id="edStage" tabindex="0" aria-label="Zona de montaje del circuito"></div><p class="edmsg" id="edMsg">Pulsa una puerta de la paleta para añadirla.</p></div>
+<div class="card edprop"><h3>Tabla de verdad del montaje</h3><div id="edTT" class="tblwrap"></div>
+<div class="playbar"><button class="btn" type="button" id="edDel">🗑 Borrar lo seleccionado</button><button class="btn" type="button" id="edClr">Vaciar</button></div></div>
+</div>
+</section>
+
+<section class="panel" id="bloques">
+<h2>Simulación 6 · Bloques combinacionales <span class="badge ext">Ampliación</span></h2>
+<p>Algunos circuitos combinacionales se usan tanto que se fabrican como <b>bloques</b> integrados: decodificadores, codificadores, multiplexores y sumadores. Elige uno y cambia sus entradas.</p>
+<div class="seg" id="blT" role="group" aria-label="Bloque"><button type="button" data-v="dec" class="active">Decodificador 2 a 4</button><button type="button" data-v="cod">Codificador 4 a 2</button><button type="button" data-v="mux">Multiplexor 4 a 1</button><button type="button" data-v="semi">Semisumador</button><button type="button" data-v="sum">Sumador completo</button><button type="button" data-v="7seg">BCD a 7 segmentos</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card"><label>Entradas (pulsa para cambiar)</label><div class="bitrow" id="blIn" role="group" aria-label="Entradas"></div><div id="blTxt"></div></div>
+<div><div class="svgstage" id="blSvg"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Tabla de verdad</h3><div id="blTT" class="tblwrap"></div></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Escribe los datos y obtén el resultado con su desarrollo. Las expresiones admiten A' (o ¬A, /A) para la negación, AB o A·B para el producto y + para la suma.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>1 · Cambio de base</h3>
+<label for="c1v">Número</label><input type="text" id="c1v" value="2024">
+<label for="c1b">Base</label><select id="c1b"><option value="10" selected>decimal</option><option value="2">binario</option><option value="8">octal</option><option value="16">hexadecimal</option></select>
+<div class="calcout" id="c1Out"></div></div>
+<div class="card"><h3>2 · Expresión → tabla y formas canónicas</h3>
+<label for="c2e">Expresión</label><input type="text" id="c2e" value="A'B + AB'C + BC">
+<div class="calcout" id="c2Out"></div></div>
+<div class="card"><h3>3 · Simplificación (Σm y d)</h3>
+<label for="c3n">Variables</label><select id="c3n"><option value="2">2 (A, B)</option><option value="3">3 (A, B, C)</option><option value="4" selected>4 (A, B, C, D)</option></select>
+<label for="c3m">Mintérminos</label><input type="text" id="c3m" value="1, 3, 5, 7, 9">
+<label for="c3d">Indiferencias</label><input type="text" id="c3d" value="11, 15">
+<div class="calcout" id="c3Out"></div></div>
+<div class="card"><h3>4 · Suma binaria</h3>
+<label for="c4a">Primer sumando</label><input type="text" id="c4a" value="10111">
+<label for="c4b">Segundo sumando</label><input type="text" id="c4b" value="1101">
+<div class="calcout" id="c4Out"></div></div>
+<div class="card"><h3>5 · Paso a NAND y a NOR</h3>
+<label for="c5e">Función (se simplifica antes)</label><input type="text" id="c5e" value="AB + C'">
+<div class="calcout" id="c5Out"></div></div>
+</div>
+</section>

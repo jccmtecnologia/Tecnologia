@@ -1,0 +1,73 @@
+{
+ "subject": "tei2",
+ "id": "informaticos",
+ "icon": "🤖",
+ "title": "Laboratorio de Sistemas Informáticos Emergentes",
+ "short": "Sistemas informáticos emergentes",
+ "block": "E",
+ "card": "Aprendizaje automático supervisado y no supervisado, chatbot con procesamiento del lenguaje natural, contraseñas, cifrado y huellas digitales, amenazas y cortafuegos, big data con contadores inteligentes y bases de datos distribuidas.",
+ "saberes": "E · Sistemas informáticos emergentes: inteligencia artificial, big data, bases de datos distribuidas y ciberseguridad.",
+ "criterio": "5.2",
+ "docTitle": "Laboratorio de Sistemas Informáticos Emergentes · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de sistemas informáticos emergentes: aprendizaje automático (k vecinos, perceptrón y k-medias), tipos de aprendizaje, chatbot con bolsa de palabras, contraseñas y entropía, cifrado César y RSA, SHA-256, amenazas y herramientas de protección, cortafuegos y denegación de servicio, big data e Internet de las cosas, bases de datos centralizadas y distribuidas, réplicas con quórum y cadena de bloques. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🤖 Laboratorio de Sistemas Informáticos Emergentes",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Entrena una inteligencia artificial, pon a prueba tus contraseñas, cifra mensajes, defiende un servidor con un cortafuegos, explora un big data de contadores inteligentes y reparte una base de datos entre las cinco provincias, con la teoría que pide la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Sistemas informáticos emergentes<br>Uso educativo. Los datos son ficticios y los cifrados de ejemplo (César y RSA con números pequeños) no protegen nada: sirven para entender las ideas.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría E"
+  },
+  {
+   "id": "ia",
+   "label": "Inteligencia artificial"
+  },
+  {
+   "id": "ciber",
+   "label": "Ciberseguridad"
+  },
+  {
+   "id": "bigdata",
+   "label": "Big data e IoT"
+  },
+  {
+   "id": "bdd",
+   "label": "Bases de datos"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Sistemas informáticos emergentes",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saber básico del bloque E, criterio 5.2, lo que pide la PAU de la UCLM, cuestiones resueltas y resumen final."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> con cuestiones de inteligencia artificial, ciberseguridad, big data y bases de datos, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "kit.js",
+  "emer.js",
+  "figs.js",
+  "sims_ia.js",
+  "sims_ciber.js",
+  "sims_bigdata.js",
+  "sims_bdd.js",
+  "sims_calculos.js",
+  "pauq.js",
+  "evau.js"
+ ]
+}

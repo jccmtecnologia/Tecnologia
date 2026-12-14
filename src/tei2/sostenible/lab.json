@@ -1,0 +1,68 @@
+{
+ "subject": "tei2",
+ "id": "sostenible",
+ "icon": "🌱",
+ "title": "Laboratorio de Tecnología Sostenible",
+ "short": "Tecnología sostenible",
+ "block": "G",
+ "card": "Huella de carbono por fases del ciclo de vida, informe ecosocial con evaluación ambiental y ODS, matriz de impactos y valoración de un impacto.",
+ "saberes": "G · Tecnología sostenible: impacto social y ambiental, informes de evaluación y valoración crítica de la contribución a los Objetivos de Desarrollo Sostenible.",
+ "criterio": "2.2 y 6.1",
+ "docTitle": "Laboratorio de Tecnología Sostenible · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de tecnología sostenible: huella de carbono por fases del ciclo de vida con unidad funcional y amortización de los productos reutilizables, evaluación de impacto ambiental y evaluación ambiental estratégica, informe ecosocial guiado con los Objetivos de Desarrollo Sostenible, matriz de impactos y valoración de la importancia de un impacto. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🌱 Laboratorio de Tecnología Sostenible",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Calcula la huella de carbono de un producto a lo largo de su vida, prepara el informe ecosocial de un proyecto con sus impactos y los Objetivos de Desarrollo Sostenible, y valora sus efectos con una matriz de impactos, con la teoría que pide la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Tecnología sostenible<br>Uso educativo. Los factores de emisión son valores orientativos para aprender a calcular; un estudio real usa datos verificados y actualizados.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría G"
+  },
+  {
+   "id": "huella",
+   "label": "Huella de carbono"
+  },
+  {
+   "id": "informe",
+   "label": "Informe ecosocial"
+  },
+  {
+   "id": "matriz",
+   "label": "Matriz de impactos"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Tecnología sostenible",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos del bloque G, criterios 2.2 y 6.1, lo que pide la PAU de la UCLM, cuestiones resueltas y resumen final."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> con cuestiones de impacto social y ambiental, evaluación ambiental, huella de carbono y ODS, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "kit.js",
+  "sost.js",
+  "figs.js",
+  "sims_huella.js",
+  "sims_informe.js",
+  "sims_matriz.js",
+  "sims_calculos.js",
+  "pauq.js",
+  "evau.js"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "subject": "tei2",
+ "id": "proyectos",
+ "icon": "📋",
+ "title": "Laboratorio de Proyectos de Investigación y Desarrollo",
+ "short": "Proyectos de investigación y desarrollo",
+ "block": "A",
+ "card": "Técnicas de trabajo en equipo (Ishikawa, OKR, mapa de empatía, retrospectiva), tablero Kanban con límite WIP, Scrum con su gráfico de quemado, Gantt con camino crítico y PERT, documentos del proyecto, presupuesto y referencias.",
+ "saberes": "A · Proyectos de investigación y desarrollo: gestión y desarrollo de proyectos, técnicas y estrategias de trabajo en equipo, metodologías Agile, difusión y comunicación de documentación técnica.",
+ "criterio": "1.1, 1.2 y 1.3",
+ "docTitle": "Laboratorio de Proyectos de Investigación y Desarrollo · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de gestión de proyectos: estrategias y técnicas de trabajo en equipo (diagrama de Ishikawa, OKR, mapa de empatía, retrospectiva), principios ágiles, tablero Kanban con límite de trabajo en curso y ley de Little, Scrum con historias de usuario, velocidad y gráfico de quemado, diagrama de Gantt con camino crítico y holguras, PERT, documentos de un proyecto técnico, presupuesto y referencias bibliográficas. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "📋 Laboratorio de Proyectos de Investigación y Desarrollo",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Busca las causas de un problema con tu equipo, organiza el trabajo en un tablero Kanban o en sprints de Scrum, planifica con un diagrama de Gantt y su camino crítico y prepara la documentación técnica del proyecto, con la teoría que pide la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Proyectos de investigación y desarrollo<br>Uso educativo. Los proyectos, las personas y los importes son ficticios; los porcentajes del presupuesto son los habituales en obra pública y se pueden cambiar.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría A"
+  },
+  {
+   "id": "equipo",
+   "label": "Trabajo en equipo"
+  },
+  {
+   "id": "kanban",
+   "label": "Kanban y Scrum"
+  },
+  {
+   "id": "gantt",
+   "label": "Gantt y camino crítico"
+  },
+  {
+   "id": "docu",
+   "label": "Documentación técnica"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Proyectos de investigación y desarrollo",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos del bloque A, criterios 1.1, 1.2 y 1.3, lo que pide la PAU de la UCLM, cuestiones resueltas y resumen final."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> con cuestiones de trabajo en equipo, metodologías ágiles, planificación y documentación, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "kit.js",
+  "proy.js",
+  "figs.js",
+  "sims_equipo.js",
+  "sims_kanban.js",
+  "sims_gantt.js",
+  "sims_docu.js",
+  "sims_calculos.js",
+  "pauq.js",
+  "evau.js"
+ ]
+}

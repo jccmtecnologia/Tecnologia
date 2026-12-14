@@ -1,0 +1,181 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un robot para una competición, el stand de la feria de la ciencia o la web del viaje de estudios: cualquier proyecto técnico se hace en equipo, con un plan, un reparto del trabajo y unos documentos que lo explican. Aquí vas a practicar las técnicas que usan los equipos de ingeniería para pensar juntos, organizarse con métodos ágiles, planificar el tiempo y documentar lo que hacen.</p>
+<div class="grid">
+<div class="card"><h3>🤝 Trabajo en equipo</h3><p>Diagrama de causa-efecto (Ishikawa), objetivos y resultados clave (OKR), mapa de empatía, retrospectiva y principios ágiles.</p><div class="formula">progreso KR = (actual − inicio)/(meta − inicio)</div></div>
+<div class="card"><h3>🗂️ Kanban y Scrum</h3><p>Un tablero Kanban con límite de trabajo en curso y un proyecto Scrum con historias de usuario, sprints y gráfico de quemado.</p><div class="formula">plazo medio = WIP / rendimiento</div></div>
+<div class="card"><h3>📅 Gantt y camino crítico</h3><p>Actividades con su duración y sus predecesoras, diagrama de Gantt, red de actividades, holguras, camino crítico y PERT.</p><div class="formula">holgura = LS − ES · t<sub>e</sub> = (o + 4m + p)/6</div></div>
+<div class="card"><h3>📑 Documentación técnica</h3><p>Los documentos de un proyecto (memoria, planos, pliego de condiciones y presupuesto), el presupuesto con sus porcentajes y las referencias bibliográficas.</p><div class="formula">PEC = PEM·(1 + GG + BI)</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un buen equipo tiene <b>metas claras y roles definidos</b>, se comunica abiertamente, resuelve los conflictos hablando y reconoce lo que hace cada uno.</li>
+<li>Los <b>métodos ágiles</b> trabajan en ciclos cortos: entregan algo que funciona, piden opinión, aprenden y mejoran. El error forma parte del proceso.</li>
+<li>Un proyecto no está terminado hasta que está <b>documentado</b> y se puede presentar a otras personas.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido teórico con lo que pide la PAU de Castilla-La Mancha, cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de cuestiones y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="equipo">
+<h2>Simulación 1 · Trabajo en equipo</h2>
+<p>Las técnicas de trabajo en equipo ayudan a pensar juntos de forma ordenada: buscar las causas de un problema, ponerse metas medibles, entender a quien usará el producto y aprender de lo que ha pasado.</p>
+<div class="seg wrapseg" id="eqView" role="group" aria-label="Técnica"><button type="button" data-v="ish" class="active">Causa-efecto (Ishikawa)</button><button type="button" data-v="okr">OKR</button><button type="button" data-v="emp">Mapa de empatía</button><button type="button" data-v="retro">Retrospectiva</button><button type="button" data-v="agil">Principios ágiles</button></div>
+<div id="eqIsh">
+<div class="card" style="margin-top:10px">
+<label for="ishPre">Problema</label><select id="ishPre"></select>
+<p>Tras una <b>tormenta de ideas</b>, el equipo tiene una lista de posibles causas. Colócalas en la espina que les corresponde (las 6 M): el diagrama se dibuja con tus respuestas.</p>
+<div class="svgstage" id="ishFig"></div>
+<div id="ishSort"></div>
+</div>
+</div>
+<div id="eqOkr" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="okPre">Objetivo del equipo</label><select id="okPre"></select>
+<p id="okObj"></p>
+<div id="okKrs"></div>
+</div>
+<div class="card"><h3>Grado de cumplimiento</h3><div id="okOut"></div></div>
+</div>
+</div>
+<div id="eqEmp" hidden>
+<div class="card" style="margin-top:10px">
+<p id="empPersona"></p>
+<p>Coloca cada nota en su zona del mapa de empatía.</p>
+<div id="empSort"></div>
+</div>
+</div>
+<div id="eqRetro" hidden>
+<div class="card" style="margin-top:10px">
+<p>Al acabar un sprint de dos semanas, el equipo del robot se reúne en una <b>retrospectiva</b>. Clasifica lo que dicen.</p>
+<div id="retroSort"></div>
+</div>
+</div>
+<div id="eqAgil" hidden>
+<div class="card" style="margin-top:10px">
+<p>¿Qué principio ágil aplica cada equipo?</p>
+<div id="agSort"></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="kanban">
+<h2>Simulación 2 · Kanban y Scrum</h2>
+<p>Dos métodos ágiles para organizar el trabajo. <b>Kanban</b> hace visible el flujo de tareas en un tablero y limita las que están en curso. <b>Scrum</b> divide el proyecto en <b>sprints</b> cortos con un objetivo y una entrega cada uno.</p>
+<div class="seg" id="kbView" role="group" aria-label="Método"><button type="button" data-v="kb" class="active">Kanban</button><button type="button" data-v="sc">Scrum</button></div>
+<div id="kbBox">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="kbPre">Proyecto</label><select id="kbPre"></select>
+<label for="kbWip">Límite de trabajo en curso (WIP): <b id="kbWipV">2</b> tareas</label><input id="kbWip" type="range" min="1" max="10" step="1" value="2">
+<label for="kbPeople">Personas en el equipo: <b id="kbPeopleV">2</b></label><input id="kbPeople" type="range" min="1" max="4" step="1" value="2">
+<div class="playbar"><button class="btn primary" type="button" id="kbDay">▶ Un día</button><button class="btn" type="button" id="kbRun">⏩ Hasta el final</button><button class="btn" type="button" id="kbReset">↺</button></div>
+<p id="kbTxt"></p>
+</div>
+<div class="card"><h3>Flujo acumulado</h3><div class="svgstage" id="kbCfd"></div></div>
+</div>
+<div class="board" id="kbBoard"></div>
+<div class="kgrid" id="kbKp"></div>
+</div>
+<div id="scBox" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>App del instituto. El <b>propietario del producto</b> ha ordenado la pila del producto (<i>product backlog</i>) por prioridad; cada historia de usuario lleva su estimación en puntos.</p>
+<label for="scVel">Velocidad del equipo: <b id="scVelV">20</b> puntos por sprint</label><input id="scVel" type="range" min="10" max="40" step="1" value="20">
+<label for="scDays">Duración del sprint</label><select id="scDays"><option value="5">1 semana (5 días)</option><option value="10" selected>2 semanas (10 días)</option></select>
+<label for="scEff">Rendimiento real del equipo: <b id="scEffV">100</b> %</label><input id="scEff" type="range" min="60" max="130" step="5" value="100">
+<label for="scSp">Sprint que se muestra: <b id="scSpV">1</b></label><input id="scSp" type="range" min="1" max="4" step="1" value="1">
+<p id="scTxt"></p>
+</div>
+<div class="card"><h3>Gráfico de quemado del sprint</h3><div class="svgstage" id="scFig"></div></div>
+</div>
+<div class="kgrid" id="scKp"></div>
+<div class="card"><h3>Pila del producto y plan de sprints</h3><div id="scBack"></div></div>
+</div>
+</section>
+
+<section class="panel" id="gantt">
+<h2>Simulación 3 · Gantt y camino crítico</h2>
+<p>Para planificar un proyecto se divide en <b>actividades</b>, se estima su duración y se indica cuáles tienen que terminar antes de empezar otra (sus <b>predecesoras</b>). Con eso se calcula cuánto dura el proyecto y qué actividades no pueden retrasarse: el <b>camino crítico</b>.</p>
+<div class="seg" id="gtView" role="group" aria-label="Método"><button type="button" data-v="cpm" class="active">Camino crítico</button><button type="button" data-v="pert">PERT (tres estimaciones)</button></div>
+<div id="gtCpm">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="gtPre">Proyecto</label><select id="gtPre"></select>
+<label for="gtTxt">Actividades (letra; nombre; duración en días; predecesoras)</label><textarea id="gtTxt" rows="9" spellcheck="false"></textarea>
+<p id="gtMsg"></p>
+<div class="vrow"><div><label for="gtDel">Actividad que se retrasa</label><select id="gtDel"></select></div><div><label for="gtDd">Retraso: <b id="gtDdV">0</b> días</label><input id="gtDd" type="range" min="0" max="6" step="1" value="0"></div></div>
+<p id="gtDelTxt"></p>
+</div>
+<div><div class="svgstage" id="gtFig"></div></div>
+</div>
+<div class="kgrid" id="gtKp"></div>
+<div class="card"><h3>Red de actividades</h3><div class="svgstage" id="gtNet"></div></div>
+<div class="card" style="margin-top:12px"><h3>Tiempos de cada actividad</h3><div id="gtTab"></div></div>
+</div>
+<div id="gtPert" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Cuando la duración es incierta, se estima con tres valores: <b>optimista</b> (o), <b>más probable</b> (m) y <b>pesimista</b> (p). Proyecto: robot seguidor de línea.</p>
+<div id="gpTab"></div>
+<label for="gpT">Plazo de entrega: <b id="gpTV">15</b> días</label><input id="gpT" type="range" min="8" max="24" step="1" value="15">
+<p id="gpTxt"></p>
+</div>
+<div><div class="svgstage" id="gpFig"></div></div>
+</div>
+<div class="kgrid" id="gpKp"></div>
+</div>
+</section>
+
+<section class="panel" id="docu">
+<h2>Simulación 4 · Documentación técnica</h2>
+<p>Un proyecto técnico se recoge en unos <b>documentos</b> que permiten entenderlo, fabricarlo, contratarlo y presupuestarlo. Además, toda la información que se usa de otras personas se <b>referencia</b>.</p>
+<div class="seg wrapseg" id="dcView" role="group" aria-label="Documento"><button type="button" data-v="docs" class="active">Documentos del proyecto</button><button type="button" data-v="presu">Presupuesto</button><button type="button" data-v="refs">Referencias</button></div>
+<div id="dcDocs">
+<div class="card" style="margin-top:10px">
+<p>Proyecto: una estación meteorológica con Arduino para el patio del instituto. ¿En qué documento va cada contenido?</p>
+<div id="dcSort"></div>
+</div>
+</div>
+<div id="dcPresu" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<p>Presupuesto de la estación meteorológica. Cambia unidades y precios o añade partidas.</p>
+<div id="prLines"></div>
+<div class="playbar"><button class="btn" type="button" id="prAdd">＋ Añadir partida</button></div>
+<div class="vrow"><div><label for="prGG">Gastos generales: <b id="prGGV">13</b> %</label><input id="prGG" type="range" min="0" max="20" step="1" value="13"></div><div><label for="prBI">Beneficio industrial: <b id="prBIV">6</b> %</label><input id="prBI" type="range" min="0" max="15" step="1" value="6"></div><div><label for="prIVA">IVA: <b id="prIVAV">21</b> %</label><input id="prIVA" type="range" min="0" max="21" step="1" value="21"></div></div>
+</div>
+<div class="card"><h3>Resumen del presupuesto</h3><div id="prOut"></div></div>
+</div>
+</div>
+<div id="dcRefs" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<div class="vrow"><div><label for="rfTipo">Tipo de fuente</label><select id="rfTipo"><option value="libro">Libro</option><option value="web">Página web</option><option value="art">Artículo de revista</option></select></div><div><label for="rfStyle">Norma</label><select id="rfStyle"><option value="iso">UNE-ISO 690</option><option value="apa">APA (7.ª edición)</option></select></div></div>
+<div class="vrow"><div><label for="rfAp">Apellidos</label><input id="rfAp" type="text" value="García López" autocomplete="off"></div><div><label for="rfNom">Nombre</label><input id="rfNom" type="text" value="Ana María" autocomplete="off"></div></div>
+<label for="rfOrg">o entidad autora</label><input id="rfOrg" type="text" value="" placeholder="Por ejemplo, Agencia Estatal de Meteorología" autocomplete="off">
+<label for="rfTit">Título</label><input id="rfTit" type="text" value="Proyectos de electrónica con Arduino" autocomplete="off">
+<div class="vrow"><div><label for="rfAnio">Año</label><input id="rfAnio" type="text" value="2023" inputmode="numeric"></div><div id="rfEdnBox"><label for="rfEdn">Edición</label><input id="rfEdn" type="text" value="2" inputmode="numeric"></div></div>
+<div id="rfLibro"><div class="vrow"><div><label for="rfEdit">Editorial</label><input id="rfEdit" type="text" value="Marcombo" autocomplete="off"></div><div><label for="rfLugar">Lugar</label><input id="rfLugar" type="text" value="Barcelona" autocomplete="off"></div></div></div>
+<div id="rfWeb" hidden><label for="rfUrl">Dirección (URL)</label><input id="rfUrl" type="text" value="https://www.ejemplo.es/estaciones" autocomplete="off"><label for="rfFecha">Fecha de consulta</label><input id="rfFecha" type="text" value="12 de marzo de 2026" autocomplete="off"></div>
+<div id="rfArt" hidden><label for="rfRev">Revista</label><input id="rfRev" type="text" value="Revista de Tecnología Educativa" autocomplete="off"><div class="vrow"><div><label for="rfVol">Volumen</label><input id="rfVol" type="text" value="12" autocomplete="off"></div><div><label for="rfNum">Número</label><input id="rfNum" type="text" value="3" autocomplete="off"></div><div><label for="rfPp">Páginas</label><input id="rfPp" type="text" value="45-58" autocomplete="off"></div></div></div>
+</div>
+<div class="card"><h3>Referencia</h3><div id="rfOut"></div></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: camino crítico, PERT, ley de Little, sprints de Scrum, presupuesto y OKR.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📅 Camino crítico</h3><label for="c1t">Actividades: letra, duración y predecesoras, separadas por punto y coma</label><textarea id="c1t" rows="3" spellcheck="false">A 3; B 2 A; C 4 A; D 3 B; E 2 C,D</textarea><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🎲 PERT</h3><div class="vrow"><div><label for="c2o">Optimista o</label><input id="c2o" type="text" value="2" inputmode="decimal"></div><div><label for="c2m">Probable m</label><input id="c2m" type="text" value="4" inputmode="decimal"></div><div><label for="c2p">Pesimista p</label><input id="c2p" type="text" value="9" inputmode="decimal"></div></div><div class="calcout" id="c2out"></div></div>
+<div class="card"><h3>🔄 Ley de Little</h3><label for="c3w">Tareas en curso (WIP medio): <b id="c3wV">6</b></label><input id="c3w" type="range" min="1" max="30" step="1" value="6"><label for="c3t">Tareas terminadas por semana: <b id="c3tV">3</b></label><input id="c3t" type="range" min="0.5" max="20" step="0.5" value="3"><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🏃 Sprints de Scrum</h3><label for="c4p">Puntos de la pila del producto: <b id="c4pV">120</b></label><input id="c4p" type="range" min="10" max="400" step="5" value="120"><label for="c4v">Velocidad: <b id="c4vV">25</b> puntos por sprint</label><input id="c4v" type="range" min="5" max="60" step="1" value="25"><label for="c4s">Duración del sprint: <b id="c4sV">2</b> semanas</label><input id="c4s" type="range" min="1" max="4" step="1" value="2"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>💶 Presupuesto</h3><label for="c5pem">Presupuesto de ejecución material (€)</label><input id="c5pem" type="text" value="1250" inputmode="decimal"><div class="vrow"><div><label for="c5gg">GG (%)</label><input id="c5gg" type="text" value="13" inputmode="decimal"></div><div><label for="c5bi">BI (%)</label><input id="c5bi" type="text" value="6" inputmode="decimal"></div><div><label for="c5iva">IVA (%)</label><input id="c5iva" type="text" value="21" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🎯 Resultado clave (OKR)</h3><div class="vrow"><div><label for="c6s">Valor inicial</label><input id="c6s" type="text" value="40" inputmode="decimal"></div><div><label for="c6t">Meta</label><input id="c6t" type="text" value="100" inputmode="decimal"></div><div><label for="c6a">Valor actual</label><input id="c6a" type="text" value="82" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

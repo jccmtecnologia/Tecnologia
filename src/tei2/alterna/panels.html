@@ -1,0 +1,219 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Casi toda la energía eléctrica que usamos llega en <b>corriente alterna</b>: una tensión que cambia de sentido 50 veces por segundo. Con ella se generan, se transportan y se aprovechan la electricidad de casa, de los talleres y de las fábricas. Aquí aprenderás a describir la onda, a ver cómo se comportan las resistencias, las bobinas y los condensadores, a resolver circuitos y a calcular las potencias.</p>
+<div class="grid">
+<div class="card"><h3>〰️ Onda senoidal</h3><p>Osciloscopio, fasor giratorio y alternador: periodo, frecuencia, valores máximo, eficaz y medio.</p><div class="formula">V<sub>ef</sub> = V<sub>máx</sub>/√2 · ω = 2π·f</div></div>
+<div class="card"><h3>🔌 R, L y C</h3><p>Cada receptor por separado: desfase entre tensión y corriente y cómo cambian X<sub>L</sub> y X<sub>C</sub> con la frecuencia.</p><div class="formula">X<sub>L</sub> = ω·L · X<sub>C</sub> = 1/(ω·C)</div></div>
+<div class="card"><h3>➰ RLC en serie</h3><p>Impedancia, corriente, tensiones de cada elemento, diagrama de fasores y resonancia.</p><div class="formula">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) · I = V/Z</div></div>
+<div class="card"><h3>🔀 Paralelo y mixtos</h3><p>Corrientes de cada rama, corriente total e impedancia equivalente, con números complejos o con potencias.</p><div class="formula">Ī = Ī₁ + Ī₂ + … · 1/Z̄ = 1/Z̄₁ + 1/Z̄₂</div></div>
+<div class="card"><h3>📐 Potencias y cos φ</h3><p>Triángulo de potencias de una instalación y la batería de condensadores que mejora el factor de potencia.</p><div class="formula">P = V·I·cos φ · Q = V·I·sen φ · S = V·I</div></div>
+<div class="card"><h3>🔺 Trifásica <span class="badge ext">Ampliación</span></h3><p>Tres fases desfasadas 120°, conexión en estrella y en triángulo y potencia de una carga equilibrada.</p><div class="formula">P = √3·V<sub>L</sub>·I<sub>L</sub>·cos φ</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Los aparatos indican siempre <b>valores eficaces</b>: los 230 V de un enchufe son el valor eficaz; la tensión llega a un máximo de 325 V.</li>
+<li>En alterna, una bobina y un condensador no «gastan» energía, pero <b>desfasan</b> la corriente respecto a la tensión. Por eso la oposición total, la <b>impedancia Z</b>, no es una suma simple: se suma como los lados de un triángulo.</li>
+<li>En la PAU cada <b>unidad</b> cuenta: Ω para impedancias, W para la potencia activa, var para la reactiva y VA para la aparente.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con problemas resueltos, banco de problemas y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de alterna (con unidades) y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="onda">
+<h2>Simulación 1 · La onda senoidal</h2>
+<p>Un <b>alternador</b> hace girar una espira dentro de un campo magnético y genera una tensión que sube, baja y cambia de signo: una <b>senoide</b>. Mírala en el osciloscopio y en su <b>fasor</b>, un vector que gira a la velocidad angular ω.</p>
+<div class="lab">
+<div class="card">
+<label for="onPre">Fuente</label><select id="onPre"><option value="eu">Red europea: 230 V · 50 Hz</option><option value="us">Red de América: 120 V · 60 Hz</option><option value="lab">Generador de laboratorio: 12 V · 20 Hz</option><option value="libre">Valores libres</option></select>
+<label for="onV">Valor máximo V<sub>máx</sub>: <b id="onVV">325</b> V</label><input id="onV" type="range" min="5" max="400" step="any" value="325.27">
+<label for="onF">Frecuencia f: <b id="onFV">50</b> Hz</label><input id="onF" type="range" min="1" max="100" step="1" value="50">
+<label for="onP">Fase inicial φ₀: <b id="onPV">0</b>°</label><input id="onP" type="range" min="-180" max="180" step="5" value="0">
+<label for="onT">Instante t: <b id="onTV">0</b> ms</label><input id="onT" type="range" min="0" max="200" step="1" value="25">
+<div class="edrow"><label for="onVd" class="sr">Escala vertical</label><select id="onVd" aria-label="Escala vertical"><option value="5">5 V/div</option><option value="10">10 V/div</option><option value="20">20 V/div</option><option value="50">50 V/div</option><option value="100" selected>100 V/div</option><option value="200">200 V/div</option></select><label for="onTd" class="sr">Base de tiempos</label><select id="onTd" aria-label="Base de tiempos"><option value="auto" selected>ms/div automática</option><option value="0.001">1 ms/div</option><option value="0.002">2 ms/div</option><option value="0.0025">2,5 ms/div</option><option value="0.005">5 ms/div</option><option value="0.01">10 ms/div</option><option value="0.02">20 ms/div</option><option value="0.05">50 ms/div</option><option value="0.1">100 ms/div</option></select></div>
+<div class="playbar"><button class="btn primary" type="button" id="onPlay">▶ Girar</button><button class="btn" type="button" id="onQuiz">🎲 Reto: lee el osciloscopio</button></div>
+<div id="onQBox" hidden><p class="muted" id="onQTxt"></p>
+<div class="edrow"><input type="text" id="onAV" placeholder="V máx (V)" aria-label="Tu valor máximo en voltios"><input type="text" id="onAF" placeholder="f (Hz)" aria-label="Tu frecuencia en hercios"><button class="btn" type="button" id="onACheck">Comprobar</button></div><p id="onAMsg"></p></div>
+</div>
+<div><div class="svgstage" id="onScope"></div>
+<div class="seg" id="onView" role="group" aria-label="Vista" style="margin-top:10px"><button type="button" data-v="fas" class="active">Fasor giratorio</button><button type="button" data-v="alt">Alternador</button></div>
+<div class="svgstage" id="onFas" style="margin-top:8px"></div></div>
+</div>
+<div class="kgrid" id="onK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="onSteps"></div></div>
+</section>
+
+<section class="panel" id="receptores">
+<h2>Simulación 2 · Resistencia, bobina y condensador</h2>
+<p>Conecta cada receptor ideal, de uno en uno, a la tensión alterna. La <b>resistencia</b> deja la corriente en fase; la <b>bobina</b> la retrasa 90° y el <b>condensador</b> la adelanta 90°. Cambia la frecuencia y mira cómo cambia su <b>reactancia</b>.</p>
+<div class="seg" id="reEl" role="group" aria-label="Receptor"><button type="button" data-v="R" class="active">Resistencia R</button><button type="button" data-v="L">Bobina L</button><button type="button" data-v="C">Condensador C</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="reV">Tensión eficaz V: <b id="reVV">230</b> V</label><input id="reV" type="range" min="10" max="400" step="1" value="230">
+<label for="reF">Frecuencia f: <b id="reFV">50</b> Hz</label><input id="reF" type="range" min="10" max="500" step="1" value="50">
+<div id="reRBox"><label for="reR">Resistencia R: <b id="reRV">50</b> Ω</label><input id="reR" type="range" min="1" max="200" step="1" value="50"></div>
+<div id="reLBox" hidden><label for="reL">Inductancia L: <b id="reLV">100</b> mH</label><input id="reL" type="range" min="1" max="1000" step="1" value="100"></div>
+<div id="reCBox" hidden><label for="reC">Capacidad C: <b id="reCV">50</b> µF</label><input id="reC" type="range" min="1" max="500" step="1" value="50"></div>
+<label class="chk"><input type="checkbox" id="rePot"> Mostrar la potencia instantánea p = v·i</label>
+<p id="reMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="reScope"></div><div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="svgstage" id="reFas"></div><div class="svgstage" id="reXf"></div></div></div>
+</div>
+<div class="kgrid" id="reK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="reSteps"></div></div>
+</section>
+
+<section class="panel" id="serie">
+<h2>Simulación 3 · Circuito RLC en serie</h2>
+<p>Una sola malla con un generador: la misma <b>corriente</b> recorre la resistencia, la bobina y el condensador. Las tensiones de cada elemento están desfasadas, así que se suman como <b>fasores</b>. Quita la bobina o el condensador para tener un circuito RC o RL.</p>
+<div class="lab">
+<div class="card">
+<label for="seV">Tensión del generador V: <b id="seVV">230</b> V</label><input id="seV" type="range" min="10" max="400" step="1" value="230">
+<label for="seF">Frecuencia f: <b id="seFV">50</b> Hz</label><input id="seF" type="range" min="10" max="200" step="any" value="50">
+<label for="seR">Resistencia R: <b id="seRV">30</b> Ω</label><input id="seR" type="range" min="1" max="200" step="1" value="30">
+<label class="chk"><input type="checkbox" id="seHasL" checked> Hay bobina</label>
+<label for="seL">Inductancia L: <b id="seLV">150</b> mH</label><input id="seL" type="range" min="1" max="500" step="1" value="150">
+<label class="chk"><input type="checkbox" id="seHasC" checked> Hay condensador</label>
+<label for="seC">Capacidad C: <b id="seCV">150</b> µF</label><input id="seC" type="range" min="1" max="500" step="1" value="150">
+<div class="playbar"><button class="btn" type="button" id="seF0">🎯 Llevar a la resonancia</button></div>
+<label class="chk"><input type="checkbox" id="seCplx"> Desarrollo con números complejos</label>
+<p id="seMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="seCirc"></div><div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="svgstage" id="seFasD"></div><div class="svgstage" id="seTri"></div></div></div>
+</div>
+<div class="kgrid" id="seK"></div>
+<div class="grid" style="margin-top:12px"><div class="card"><h3>Desarrollo</h3><div id="seSteps"></div></div><div class="svgstage" id="seRes"></div></div>
+</section>
+
+<section class="panel" id="paralelo">
+<h2>Simulación 4 · Circuitos en paralelo y mixtos</h2>
+<p>En paralelo todas las ramas tienen la <b>misma tensión</b> y la corriente total es la <b>suma fasorial</b> de las corrientes de las ramas. En un circuito mixto, un tramo en serie va delante del grupo en paralelo.</p>
+<div class="seg" id="paMode" role="group" aria-label="Tipo de circuito"><button type="button" data-v="par" class="active">Paralelo</button><button type="button" data-v="mix">Mixto (serie + paralelo)</button></div>
+<div class="seg" id="paN" role="group" aria-label="Número de ramas" style="margin-left:8px"><button type="button" data-v="2" class="active">2 ramas</button><button type="button" data-v="3">3 ramas</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="paV">Tensión del generador V: <b id="paVV">230</b> V</label><input id="paV" type="range" min="10" max="400" step="1" value="230">
+<label for="paF">Frecuencia f: <b id="paFV">50</b> Hz</label><input id="paF" type="range" min="10" max="200" step="1" value="50">
+<div id="paSer" class="pabr" hidden><h4>Tramo en serie</h4>
+<label for="paST">Elementos</label><select id="paST"><option value="R" selected>R</option><option value="L">L</option><option value="C">C</option><option value="RL">R y L</option><option value="RC">R y C</option></select>
+<div id="paSRBox"><label for="paSR">R: <b id="paSRV">10</b> Ω</label><input id="paSR" type="range" min="1" max="200" step="1" value="10"></div>
+<div id="paSLBox"><label for="paSL">L: <b id="paSLV">50</b> mH</label><input id="paSL" type="range" min="1" max="500" step="1" value="50"></div>
+<div id="paSCBox"><label for="paSC">C: <b id="paSCV">200</b> µF</label><input id="paSC" type="range" min="1" max="500" step="1" value="200"></div></div>
+<div id="paB1" class="pabr"><h4>Rama 1</h4>
+<label for="paT1">Elementos</label><select id="paT1"><option value="R">R</option><option value="L">L</option><option value="C">C</option><option value="RL" selected>R y L</option><option value="RC">R y C</option><option value="RLC">R, L y C</option></select>
+<div id="paR1Box"><label for="paR1">R₁: <b id="paR1V">40</b> Ω</label><input id="paR1" type="range" min="1" max="200" step="1" value="40"></div>
+<div id="paL1Box"><label for="paL1">L₁: <b id="paL1V">100</b> mH</label><input id="paL1" type="range" min="1" max="500" step="1" value="100"></div>
+<div id="paC1Box"><label for="paC1">C₁: <b id="paC1V">100</b> µF</label><input id="paC1" type="range" min="1" max="500" step="1" value="100"></div></div>
+<div id="paB2" class="pabr"><h4>Rama 2</h4>
+<label for="paT2">Elementos</label><select id="paT2"><option value="R">R</option><option value="L">L</option><option value="C" selected>C</option><option value="RL">R y L</option><option value="RC">R y C</option><option value="RLC">R, L y C</option></select>
+<div id="paR2Box"><label for="paR2">R₂: <b id="paR2V">50</b> Ω</label><input id="paR2" type="range" min="1" max="200" step="1" value="50"></div>
+<div id="paL2Box"><label for="paL2">L₂: <b id="paL2V">100</b> mH</label><input id="paL2" type="range" min="1" max="500" step="1" value="100"></div>
+<div id="paC2Box"><label for="paC2">C₂: <b id="paC2V">60</b> µF</label><input id="paC2" type="range" min="1" max="500" step="1" value="60"></div></div>
+<div id="paB3" class="pabr" hidden><h4>Rama 3</h4>
+<label for="paT3">Elementos</label><select id="paT3"><option value="R" selected>R</option><option value="L">L</option><option value="C">C</option><option value="RL">R y L</option><option value="RC">R y C</option><option value="RLC">R, L y C</option></select>
+<div id="paR3Box"><label for="paR3">R₃: <b id="paR3V">80</b> Ω</label><input id="paR3" type="range" min="1" max="200" step="1" value="80"></div>
+<div id="paL3Box"><label for="paL3">L₃: <b id="paL3V">100</b> mH</label><input id="paL3" type="range" min="1" max="500" step="1" value="100"></div>
+<div id="paC3Box"><label for="paC3">C₃: <b id="paC3V">100</b> µF</label><input id="paC3" type="range" min="1" max="500" step="1" value="100"></div></div>
+</div>
+<div><div class="svgstage" id="paCirc"></div><div class="svgstage" id="paFasD" style="margin-top:10px"></div></div>
+</div>
+<div class="kgrid" id="paK"></div>
+<div class="card" style="margin-top:14px"><h3>Ramas</h3><div id="paTab" class="tblwrap"></div></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3>
+<div class="seg" id="paMet" role="group" aria-label="Método"><button type="button" data-v="cx" class="active">Con números complejos</button><button type="button" data-v="pot">Por potencias (Boucherot)</button></div>
+<div id="paSteps" style="margin-top:10px"></div></div>
+</section>
+
+<section class="panel" id="potencias">
+<h2>Simulación 5 · Potencias y mejora del factor de potencia</h2>
+<p>Un taller tiene varios receptores en paralelo. Cada uno consume <b>potencia activa</b> P, que se convierte en trabajo o calor, y los motores también piden <b>potencia reactiva</b> Q para crear su campo magnético. Una <b>batería de condensadores</b> aporta esa reactiva y reduce la corriente de la línea.</p>
+<div class="lab">
+<div class="card">
+<label for="poV">Tensión de la red V: <b id="poVV">230</b> V</label><input id="poV" type="range" min="100" max="400" step="1" value="230">
+<label for="poF">Frecuencia</label><select id="poF"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select>
+<div class="pabr"><h4><label class="chk" style="margin:0"><input type="checkbox" id="poOn1" checked> Motor de un compresor</label></h4>
+<label for="poP1">P₁: <b id="poP1V">5</b> kW</label><input id="poP1" type="range" min="0.5" max="20" step="0.5" value="5">
+<label for="poC1">cos φ₁: <b id="poC1V">0,8</b> (inductivo)</label><input id="poC1" type="range" min="0.5" max="1" step="0.01" value="0.8"></div>
+<div class="pabr"><h4><label class="chk" style="margin:0"><input type="checkbox" id="poOn2" checked> Alumbrado y estufas (resistivo)</label></h4>
+<label for="poP2">P₂: <b id="poP2V">2</b> kW</label><input id="poP2" type="range" min="0.5" max="20" step="0.5" value="2"></div>
+<div class="pabr"><h4><label class="chk" style="margin:0"><input type="checkbox" id="poOn3" checked> Motor de un taladro de columna</label></h4>
+<label for="poP3">P₃: <b id="poP3V">3</b> kW</label><input id="poP3" type="range" min="0.5" max="20" step="0.5" value="3">
+<label for="poC3">cos φ₃: <b id="poC3V">0,7</b> (inductivo)</label><input id="poC3" type="range" min="0.5" max="1" step="0.01" value="0.7"></div>
+<div class="pabr"><h4>Mejora del factor de potencia</h4>
+<label for="poCos2">cos φ deseado: <b id="poCos2V">0,95</b></label><input id="poCos2" type="range" min="0.8" max="1" step="0.01" value="0.95">
+<label class="chk"><input type="checkbox" id="poCon"> Conectar la batería de condensadores</label></div>
+<p id="poMsg"></p>
+</div>
+<div><div class="svgstage" id="poCirc"></div><div class="svgstage" id="poTri" style="margin-top:10px"></div></div>
+</div>
+<div class="kgrid" id="poK"></div>
+<div class="card" style="margin-top:14px"><h3>Receptores (teorema de Boucherot)</h3><div id="poTab" class="tblwrap"></div></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="poSteps"></div></div>
+</section>
+
+<section class="panel" id="trifasica">
+<h2>Simulación 6 · Sistemas trifásicos <span class="badge ext">Ampliación</span></h2>
+<p>La red que llega a las fábricas tiene <b>tres fases</b>: tres tensiones iguales desfasadas 120°. Los receptores se conectan en <b>estrella</b> (con neutro) o en <b>triángulo</b>. No entra en la PAU de Castilla-La Mancha, pero explica de dónde salen los 230 V y los 400 V.</p>
+<div class="lab">
+<div class="card">
+<label for="trVL">Tensión de línea V<sub>L</sub></label><select id="trVL"><option value="400" selected>400 V (red de baja tensión)</option><option value="230">230 V (red antigua)</option></select>
+<label>Conexión de la carga</label>
+<div class="seg" id="trCon" role="group" aria-label="Conexión"><button type="button" data-v="Y" class="active">Estrella (Y)</button><button type="button" data-v="D">Triángulo (Δ)</button></div>
+<label for="trR">Resistencia por fase R: <b id="trRV">16</b> Ω</label><input id="trR" type="range" min="1" max="100" step="1" value="16">
+<label for="trX">Reactancia inductiva por fase X: <b id="trXV">12</b> Ω</label><input id="trX" type="range" min="0" max="100" step="1" value="12">
+<label for="trT">Ángulo ω·t: <b id="trTV">30</b>°</label><input id="trT" type="range" min="0" max="360" step="1" value="30">
+<div class="playbar"><button class="btn primary" type="button" id="trPlay">▶ Girar</button></div>
+<p id="trMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="trWave"></div><div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="svgstage" id="trFas"></div><div class="svgstage" id="trCirc"></div></div></div>
+</div>
+<div class="kgrid" id="trK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="trSteps"></div></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Introduce los datos (admite coma decimal). Cada resultado trae su desarrollo y su <b>unidad</b>: en la PAU, una unidad mal puesta resta puntos.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>1 · Onda senoidal</h3>
+<label for="k1m">Dato conocido</label><select id="k1m"><option value="max">Valor máximo</option><option value="ef" selected>Valor eficaz</option><option value="pp">Valor pico a pico</option><option value="med">Valor medio (semiperiodo)</option></select>
+<label for="k1v">Valor (V)</label><input type="text" id="k1v" value="230">
+<label for="k1f">Frecuencia f (Hz)</label><input type="text" id="k1f" value="50">
+<label for="k1t">Instante t para el valor instantáneo (ms, opcional)</label><input type="text" id="k1t" value="2,5">
+<div class="calcout" id="k1Out"></div></div>
+<div class="card"><h3>2 · RLC en serie</h3>
+<label for="k2V">Tensión V (V)</label><input type="text" id="k2V" value="230">
+<label for="k2f">Frecuencia f (Hz)</label><input type="text" id="k2f" value="50">
+<label for="k2R">Resistencia R (Ω)</label><input type="text" id="k2R" value="30">
+<label for="k2L">Inductancia L (mH, vacío si no hay)</label><input type="text" id="k2L" value="200">
+<label for="k2C">Capacidad C (µF, vacío si no hay)</label><input type="text" id="k2C" value="100">
+<div class="calcout" id="k2Out"></div></div>
+<div class="card"><h3>3 · Paralelo y mixto (R y X de cada rama)</h3>
+<label for="k3V">Tensión V (V)</label><input type="text" id="k3V" value="100">
+<p class="muted" style="margin:6px 0">X positiva = inductiva; negativa = capacitiva. Deja vacía la rama 3 si solo hay dos.</p>
+<div class="k3row k3h"><span></span><span>R (Ω)</span><span>X (Ω)</span></div>
+<div class="k3row"><span>Rama 1</span><input type="text" id="k3R1" value="8" aria-label="R de la rama 1 (Ω)"><input type="text" id="k3X1" value="6" aria-label="X de la rama 1 (Ω)"></div>
+<div class="k3row"><span>Rama 2</span><input type="text" id="k3R2" value="0" aria-label="R de la rama 2 (Ω)"><input type="text" id="k3X2" value="-20" aria-label="X de la rama 2 (Ω)"></div>
+<div class="k3row"><span>Rama 3</span><input type="text" id="k3R3" value="" aria-label="R de la rama 3 (Ω)"><input type="text" id="k3X3" value="" aria-label="X de la rama 3 (Ω)"></div>
+<p class="muted" style="margin:6px 0">Tramo en serie delante del paralelo (opcional):</p>
+<div class="k3row"><span>Serie</span><input type="text" id="k3Rs" value="" aria-label="R del tramo serie (Ω)"><input type="text" id="k3Xs" value="" aria-label="X del tramo serie (Ω)"></div>
+<div class="calcout" id="k3Out"></div></div>
+<div class="card"><h3>4 · Potencias y corrección del cos φ</h3>
+<label for="k4P">Potencia activa P (W)</label><input type="text" id="k4P" value="10000">
+<label for="k4c">Factor de potencia cos φ (inductivo)</label><input type="text" id="k4c" value="0,7">
+<label for="k4V">Tensión V (V)</label><input type="text" id="k4V" value="230">
+<label for="k4f">Frecuencia f (Hz)</label><input type="text" id="k4f" value="50">
+<label for="k4c2">cos φ deseado (opcional)</label><input type="text" id="k4c2" value="0,95">
+<div class="calcout" id="k4Out"></div></div>
+<div class="card"><h3>5 · Números complejos</h3>
+<label for="k5a">Primer número (binómica 3+4j o polar 5∠53,13)</label><input type="text" id="k5a" value="8+6j">
+<label for="k5o">Operación</label><select id="k5o"><option value="+">Suma</option><option value="-">Resta</option><option value="*">Producto</option><option value="/" selected>Cociente</option><option value="par">Paralelo: a·b/(a + b)</option></select>
+<label for="k5b">Segundo número</label><input type="text" id="k5b" value="0-20j">
+<div class="calcout" id="k5Out"></div></div>
+<div class="card"><h3>6 · Reactancias</h3>
+<label for="k6f">Frecuencia f (Hz)</label><input type="text" id="k6f" value="50">
+<label for="k6L">Inductancia L (mH)</label><input type="text" id="k6L" value="100">
+<label for="k6C">Capacidad C (µF)</label><input type="text" id="k6C" value="100">
+<div class="calcout" id="k6Out"></div></div>
+</div>
+</section>

@@ -1,0 +1,39 @@
+/* ===== Estilo Rough (body.st-rough) =====
+   Los bordes y rellenos los dibuja sketchy.js con Rough.js (https://roughjs.com, MIT) como imagen de fondo SVG de cada elemento.
+   Aquí solo se apagan los bordes y sombras propios, se pone el papel y la letra Kalam (OFL). */
+.rough-only{display:none}
+body.st-rough .rough-only{display:block}
+body.st-rough{--paper:#fffef9;--card:#fff;--ink:#1e1e1e;--muted:#5c5c5c;
+ font-family:"Kalam","Comic Sans MS",cursive;font-size:17px;line-height:1.55;background:#fffef9;color:#1e1e1e}
+body.st-rough :is(h1,h2,h3){font-weight:700;letter-spacing:0}
+body.st-rough header h1{font-size:clamp(28px,4.2vw,44px)}
+body.st-rough :is(.formula,.eq,.kv,.readout b,.hudbox,.tr-body .eqb,.hbody .eqb,code){font-family:ui-monospace,Menlo,monospace}
+body.st-rough :is(.panel,.stage,.cw,.svgstage,.card,.pt-card,.kcard,.stbox,.chal,.quizq,.qfb,.vcard,.step,.readout>div,.pr-bar,.tr-idx,.pt-blocks>div,
+ .setpanel,.hbox,.pop,.formula,.bdfinal,.tr-body .eqb,.hbody .eqb,.tr-body .tip,.tr-body .warn,.tr-body .evaubox,.hbody .tip,.hbody .warn,.tr-body details,.rchart,
+ nav button,.btn,.qopt,.labsel button,.htabs button,.edpal button,.set-sty label,.quizq button,.pt-chip,.setbtn,.set-x,.hclose,
+ input[type=number],input[type=text],select,.seg,.pt-bar,.qbar,.tr-prog,header){
+ background-color:transparent!important;background-position:0 0!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+ border-color:transparent!important;border-radius:0;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.st-rough header{border-bottom:3px solid transparent}
+body.st-rough :is(nav button,.btn,.qopt,.labsel button,.htabs button,.edpal button,.quizq button,select,input[type=number],input[type=text]){
+ font-family:inherit;font-size:1em;font-weight:400;color:#1e1e1e;border-width:2px;transition:transform .12s}
+body.st-rough :is(nav button,.btn,.qopt,.labsel button,.htabs button,.edpal button):hover:not(:disabled){transform:rotate(-.6deg) translateY(-1px)}
+body.st-rough :is(nav button.active,.btn.primary,.btn[aria-pressed="true"],.labsel button.active,.tr-idx button.active,.htabs button[aria-selected=true],.seg button.active,.seg button.on){
+ color:#1e1e1e;font-weight:700;background-color:transparent}
+body.st-rough .seg button{background:transparent;font-family:inherit}
+body.st-rough .seg button.active,body.st-rough .seg button.on{text-decoration:underline wavy var(--lt-acc);text-underline-offset:4px}
+body.st-rough .tr-idx button{background-color:transparent;border-color:transparent;font-family:inherit}
+body.st-rough :is(.stage,.cw,.svgstage){background-color:transparent}
+body.st-rough .stage canvas,body.st-rough .cw canvas{border-radius:0}
+body.st-rough :is(.pt-bar,.qbar,.tr-prog){height:12px;padding:2px}
+body.st-rough :is(.pt-bar i,.qbar i,.tr-prog i){border-radius:0;background:repeating-linear-gradient(-41deg,var(--lt-acc) 0 2px,transparent 2px 5px)}
+body.st-rough .setbtn{width:48px;height:48px}
+body.st-rough .helpbtn{border:2px solid #1e1e1e;background:var(--lt-acc);border-radius:50% 46% 52% 48%/48% 53% 47% 52%}
+body.st-rough h2{text-decoration:underline var(--lt-acc);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+body.st-rough a{color:var(--lt-acc)}
+body.st-rough .rchart{padding:14px 18px;margin:12px 0 16px}
+body.st-rough .rchart h3{margin:0 0 2px;color:#1e1e1e;font-size:20px}
+body.st-rough .rchart p{margin:0 0 6px;font-size:14px}
+body.st-rough .rc-svg{width:100%}
+body.st-rough .rc-svg svg{display:block;max-width:100%;height:auto}
+#ptChart{margin-top:6px}

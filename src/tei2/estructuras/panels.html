@@ -1,0 +1,210 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un puente, la cubierta de un polideportivo, la grúa de una obra o la estantería de tu cuarto son <b>estructuras</b>: conjuntos de elementos que soportan cargas sin romperse ni deformarse demasiado y transmiten esas cargas a los apoyos. Aquí aprenderás a reconocer los esfuerzos, a calcular las reacciones de una viga, a dibujar sus diagramas de cortantes y flectores, a resolver una celosía nudo a nudo y a comprobar si una pieza resiste.</p>
+<div class="grid">
+<div class="card"><h3>🧱 Esfuerzos y estabilidad</h3><p>Tracción, compresión, flexión, torsión, cortadura y pandeo; por qué se triangula y cuándo vuelca un cuerpo.</p><div class="formula">M<sub>vuelco</sub> = F·h · M<sub>estab.</sub> = P·b/2</div></div>
+<div class="card"><h3>⚖️ Vigas: reacciones</h3><p>Vigas apoyadas y en voladizo con cargas puntuales, repartidas o momentos: diagrama de cuerpo libre y ecuaciones de equilibrio.</p><div class="formula">ΣF<sub>x</sub> = 0 · ΣF<sub>y</sub> = 0 · ΣM = 0</div></div>
+<div class="card"><h3>📉 Cortantes y flectores</h3><p>Diagramas de esfuerzos cortantes y de momentos flectores, tramo a tramo, y dónde está el flector máximo.</p><div class="formula">V(x) · M(x) · dM/dx = V</div></div>
+<div class="card"><h3>🔺 Celosías</h3><p>Cerchas y puentes resueltos por el método de los nudos: qué barras trabajan a tracción y cuáles a compresión.</p><div class="formula">m + r = 2·n ⇒ isostática</div></div>
+<div class="card"><h3>📏 Tensión y deformación</h3><p>Tensión, alargamiento y coeficiente de seguridad de una barra, y la sección mínima para que resista.</p><div class="formula">σ = F/A · ε = σ/E · ΔL = ε·L₀</div></div>
+<div class="card"><h3>🏛️ Flexión y pandeo <span class="badge ext">Ampliación</span></h3><p>Momento de inercia y módulo resistente de una sección, tensión de flexión y carga crítica de Euler.</p><div class="formula">σ = M/W · F<sub>cr</sub> = π²·E·I/(β·L)²</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Una estructura en reposo está en <b>equilibrio</b>: la suma de fuerzas y la de momentos valen cero. De ahí salen las reacciones de los apoyos.</li>
+<li>Por dentro, cada sección de una viga soporta un <b>esfuerzo cortante</b> V (tiende a cortarla) y un <b>momento flector</b> M (tiende a curvarla). Donde el flector es máximo, la viga está más cargada.</li>
+<li>En la PAU cada <b>unidad</b> cuenta: kN para las fuerzas, kN·m para los momentos, MPa para las tensiones y mm o m para las longitudes.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con problemas resueltos, banco de problemas y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por simulación, retos con datos aleatorios, un <b>Simulacro PAU</b> de estructuras (con unidades) y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="esfuerzos">
+<h2>Simulación 1 · Esfuerzos y estabilidad</h2>
+<p>Cada pieza de una estructura soporta un tipo de <b>esfuerzo</b> según cómo le llegan las cargas. Además, la estructura entera tiene que ser <b>rígida</b> (por eso se triangula) y <b>estable</b> (no debe volcar).</p>
+<div class="seg" id="esView" role="group" aria-label="Vista"><button type="button" data-v="esf" class="active">Esfuerzos simples</button><button type="button" data-v="tri">Triangulación</button><button type="button" data-v="vue">Vuelco</button></div>
+<div id="esEsf">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label>Esfuerzo</label><div class="seg" id="esTipo" role="group" aria-label="Esfuerzo" style="flex-wrap:wrap;height:auto"><button type="button" data-v="traccion" class="active">Tracción</button><button type="button" data-v="compresion">Compresión</button><button type="button" data-v="flexion">Flexión</button><button type="button" data-v="torsion">Torsión</button><button type="button" data-v="cortadura">Cortadura</button><button type="button" data-v="pandeo">Pandeo</button></div>
+<label for="esK">Intensidad de la carga: <b id="esKV">50</b> %</label><input id="esK" type="range" min="0" max="100" step="1" value="50">
+<div id="esTxt"></div>
+<div class="playbar"><button class="btn" type="button" id="esQ">🎲 Reto: ¿qué esfuerzo soporta?</button></div>
+<div id="esQBox" hidden><p id="esQTxt"></p><div class="playbar" id="esQOpts"></div><p id="esQMsg"></p></div>
+</div>
+<div><div class="svgstage" id="esFig"></div></div>
+</div></div>
+<div id="esTri" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="esTk">Fuerza lateral: <b id="esTkV">50</b> %</label><input id="esTk" type="range" min="0" max="100" step="1" value="50">
+<p>Un cuadrilátero con sus esquinas articuladas se deforma con cualquier empuje lateral: es un <b>mecanismo</b>. Si se añade una <b>diagonal</b>, queda dividido en dos triángulos y ya no puede cambiar de forma sin que alguna barra cambie de longitud.</p>
+<p class="muted">El triángulo es el único polígono indeformable. Por eso las grúas, las torres eléctricas, las cerchas de las naves y los puentes de celosía están hechos de triángulos.</p>
+</div>
+<div><div class="svgstage" id="esTriFig"></div></div>
+</div></div>
+<div id="esVue" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="esVPre">Ejemplo</label><select id="esVPre"><option value="cartel">Cartel publicitario con viento</option><option value="estanteria">Estantería empujada</option><option value="armario">Armario eléctrico en un camión</option><option value="libre">Valores libres</option></select>
+<label for="esVb">Anchura de la base b: <b id="esVbV">1,2</b> m</label><input id="esVb" type="range" min="0.2" max="3" step="0.1" value="1.2">
+<label for="esVh">Altura del cuerpo: <b id="esVhV">3</b> m</label><input id="esVh" type="range" min="0.5" max="6" step="0.1" value="3">
+<label for="esVhF">Altura de la fuerza h: <b id="esVhFV">2,5</b> m</label><input id="esVhF" type="range" min="0.1" max="6" step="0.1" value="2.5">
+<label for="esVP">Peso P: <b id="esVPV">4</b> kN</label><input id="esVP" type="range" min="0.2" max="30" step="0.1" value="4">
+<label for="esVF">Fuerza lateral F: <b id="esVFV">1,5</b> kN</label><input id="esVF" type="range" min="0" max="10" step="0.1" value="1.5">
+<p id="esVMsg"></p>
+</div>
+<div><div class="svgstage" id="esVFig"></div></div>
+</div>
+<div class="kgrid" id="esVK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="esVSteps"></div></div>
+</div>
+</section>
+
+<section class="panel" id="reacciones">
+<h2>Simulación 2 · Vigas: reacciones en los apoyos</h2>
+<p>Monta una viga: elige sus apoyos y añade cargas puntuales, repartidas o momentos. Las <b>reacciones</b> son las fuerzas (y el momento, en un empotramiento) que los apoyos hacen sobre la viga para que esté en equilibrio.</p>
+<div class="lab">
+<div class="card"><div id="reBuild"></div>
+<label for="reGrado">Número de apoyos</label><select id="reGrado"><option value="iso">Los de la viga (isostática)</option><option value="hiper">Añadir un apoyo móvil en el centro</option><option value="hipo">Quitar el apoyo fijo</option></select>
+<label class="chk"><input type="checkbox" id="reShow" checked> Mostrar las reacciones en el dibujo</label>
+<div class="playbar"><button class="btn" type="button" id="reQ">🎲 Reto: calcula las reacciones</button></div>
+<div id="reQBox" hidden><p class="muted" id="reQTxt"></p>
+<div class="edrow"><input type="text" id="reQA" placeholder="RA (kN)" aria-label="Tu reacción en A en kN"><input type="text" id="reQB" placeholder="RB (kN)" aria-label="Tu reacción en B en kN"><button class="btn" type="button" id="reQChk">Comprobar</button></div><p id="reQMsg"></p></div>
+</div>
+<div><div class="svgstage" id="reFig"></div><p id="reMsg"></p></div>
+</div>
+<div class="kgrid" id="reK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="reSteps"></div></div>
+</section>
+
+<section class="panel" id="diagramas">
+<h2>Simulación 3 · Diagramas de cortantes y flectores</h2>
+<p>Corta la viga por una sección imaginaria a una distancia x: la parte de la izquierda tiene que estar en equilibrio. El <b>cortante V</b> es la suma de las fuerzas verticales de la izquierda y el <b>flector M</b>, la suma de sus momentos respecto a la sección. Mueve la sección y mira cómo cambian.</p>
+<div class="lab">
+<div class="card"><div id="diBuild"></div>
+<label for="diX">Sección x: <b id="diXV">2</b> m</label><input id="diX" type="range" min="0" max="6" step="0.05" value="2">
+<div class="playbar"><button class="btn" type="button" id="diQ">🎲 Reto: V y M en una sección</button></div>
+<div id="diQBox" hidden><p class="muted" id="diQTxt"></p>
+<div class="edrow"><input type="text" id="diQV" placeholder="V (kN)" aria-label="Tu cortante en kN"><input type="text" id="diQM" placeholder="M (kN·m)" aria-label="Tu flector en kN·m"><button class="btn" type="button" id="diQChk">Comprobar</button></div><p id="diQMsg"></p></div>
+</div>
+<div><div class="svgstage" id="diFig"></div><div class="svgstage" id="diV" style="margin-top:8px"></div><div class="svgstage" id="diM" style="margin-top:8px"></div><div class="svgstage" id="diN" style="margin-top:8px" hidden></div></div>
+</div>
+<div class="kgrid" id="diK"></div>
+<div class="card" style="margin-top:14px"><h3>Ecuaciones por tramos</h3><div id="diSteps"></div></div>
+</section>
+
+<section class="panel" id="celosias">
+<h2>Simulación 4 · Celosías: método de los nudos</h2>
+<p>Una <b>celosía</b> (o cercha) es una estructura de barras unidas en sus extremos formando triángulos. Si las cargas actúan en los nudos, cada barra solo trabaja a <b>tracción</b> o a <b>compresión</b>. Se resuelve nudo a nudo: en cada nudo, ΣF<sub>x</sub> = 0 y ΣF<sub>y</sub> = 0.</p>
+<div class="lab">
+<div class="card">
+<label for="cePre">Celosía</label><select id="cePre"><option value="triangulo">Cercha triangular</option><option value="mensula">Ménsula de pared (tirante y puntal)</option><option value="cubierta">Cercha de cubierta con pendolón</option><option value="puente">Puente de celosía Pratt</option></select>
+<label for="ceL">Luz (distancia entre apoyos): <b id="ceLV">4</b> m</label><input id="ceL" type="range" min="2" max="16" step="0.5" value="4">
+<label for="ceH">Altura: <b id="ceHV">2</b> m</label><input id="ceH" type="range" min="0.5" max="6" step="0.25" value="2">
+<label for="ceP">Carga en cada nudo cargado: <b id="cePV">10</b> kN</label><input id="ceP" type="range" min="1" max="50" step="1" value="10">
+<div id="ceCargaBox"><label for="ceCarga">Nudos cargados</label><select id="ceCarga"><option value="centro">Solo el central</option><option value="todos">Todos los nudos del tablero</option></select></div>
+<label class="chk"><input type="checkbox" id="ceVals" checked> Mostrar los esfuerzos en las barras</label>
+<div class="playbar"><button class="btn" type="button" id="cePrev">◀ Paso anterior</button><button class="btn primary" type="button" id="ceNext">Paso siguiente ▶</button></div>
+<div class="playbar"><button class="btn" type="button" id="ceQ">🎲 Reto: ¿tracción o compresión?</button></div>
+<div id="ceQBox" hidden><p class="muted" id="ceQTxt"></p>
+<div class="edrow"><input type="text" id="ceQV" placeholder="Esfuerzo (kN)" aria-label="Tu esfuerzo en la barra en kN"><select id="ceQT" aria-label="Tracción o compresión"><option value="">— tipo —</option><option value="T">Tracción</option><option value="C">Compresión</option><option value="0">Barra nula</option></select><button class="btn" type="button" id="ceQChk">Comprobar</button></div><p id="ceQMsg"></p></div>
+</div>
+<div><div class="svgstage" id="ceFig"></div><div class="card" style="margin-top:10px"><h3 id="ceStepH">Paso a paso</h3><div id="ceStep"></div></div></div>
+</div>
+<div class="kgrid" id="ceK"></div>
+<div class="card" style="margin-top:14px"><h3>Esfuerzos en las barras</h3><div id="ceTab" class="tblwrap"></div></div>
+</section>
+
+<section class="panel" id="tension">
+<h2>Simulación 5 · Tensión y deformación</h2>
+<p>Una barra a tracción o a compresión soporta una <b>tensión</b> σ = F/A. Si no pasa del límite elástico, se alarga (o se acorta) de forma proporcional y recupera su longitud al descargarla. El <b>coeficiente de seguridad</b> dice cuántas veces más carga aguantaría antes de llegar al límite elástico.</p>
+<div class="lab">
+<div class="card">
+<label for="teMat">Material</label><select id="teMat"></select>
+<label for="teSec">Sección</label><select id="teSec"><option value="circ">Circular maciza</option><option value="rect">Rectangular</option><option value="tubo">Tubo circular</option><option value="ipe">Perfil IPE</option></select>
+<div id="teSecBox"></div>
+<label for="teTipo">Esfuerzo</label><select id="teTipo"><option value="t">Tracción</option><option value="c">Compresión</option></select>
+<label for="teF">Fuerza F: <b id="teFV">30</b> kN</label><input id="teF" type="range" min="0.5" max="400" step="0.5" value="30">
+<label for="teL">Longitud inicial L₀: <b id="teLV">2</b> m</label><input id="teL" type="range" min="0.1" max="10" step="0.1" value="2">
+<label for="teN">Coeficiente de seguridad exigido n: <b id="teNV">2</b></label><input id="teN" type="range" min="1" max="5" step="0.1" value="2">
+<p id="teMsg"></p>
+</div>
+<div><div class="svgstage" id="teFig"></div><div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="svgstage" id="teCurve"></div><div class="svgstage" id="teSecFig"></div></div></div>
+</div>
+<div class="kgrid" id="teK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="teSteps"></div></div>
+</section>
+
+<section class="panel" id="flexion">
+<h2>Simulación 6 · Flexión y pandeo <span class="badge ext">Ampliación</span></h2>
+<p>Una viga se dimensiona con su flector máximo: la tensión en las fibras más alejadas del eje neutro es σ = M/W, y W depende de la <b>forma</b> de la sección, no solo de su área. Una pieza esbelta comprimida puede fallar antes, por <b>pandeo</b>, con una carga mucho menor que la de rotura.</p>
+<div class="seg" id="flView" role="group" aria-label="Vista"><button type="button" data-v="flex" class="active">Flexión</button><button type="button" data-v="pandeo">Pandeo de Euler</button></div>
+<div id="flFlex">
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="flCaso">Viga</label><select id="flCaso"><option value="central">Biapoyada con una carga en el centro</option><option value="repartida">Biapoyada con carga repartida</option><option value="voladizo">Voladizo con una carga en el extremo</option></select>
+<label for="flL">Luz L: <b id="flLV">4</b> m</label><input id="flL" type="range" min="1" max="10" step="0.25" value="4">
+<label for="flP"><span id="flPLbl">Carga P</span>: <b id="flPV">10</b> <span id="flPU">kN</span></label><input id="flP" type="range" min="0.5" max="60" step="0.5" value="10">
+<label for="flMat">Material</label><select id="flMat"></select>
+<label for="flSec">Sección</label><select id="flSec"><option value="ipe">Perfil IPE</option><option value="rect">Rectangular de canto</option><option value="rectT">Rectangular tumbada</option><option value="circ">Circular maciza</option><option value="tubo">Tubo circular</option></select>
+<div id="flSecBox"></div>
+<p id="flMsg"></p>
+</div>
+<div><div class="svgstage" id="flFig"></div><div class="svgstage" id="flMFig" style="margin-top:8px"></div><div class="svgstage" id="flSecFig" style="margin:8px auto 0;max-width:320px"></div></div>
+</div></div>
+<div id="flPand" hidden>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="flPb">Apoyos de los extremos</label><select id="flPb"><option value="ab">Articulado - articulado (β = 1)</option><option value="ee">Empotrado - empotrado (β = 0,5)</option><option value="ea">Empotrado - articulado (β = 0,7)</option><option value="el">Empotrado - libre (β = 2)</option></select>
+<label for="flPL">Longitud L: <b id="flPLV">3</b> m</label><input id="flPL" type="range" min="0.5" max="8" step="0.1" value="3">
+<label for="flPF">Carga de compresión F: <b id="flPFV">100</b> kN</label><input id="flPF" type="range" min="1" max="800" step="1" value="100">
+<label for="flPMat">Material</label><select id="flPMat"></select>
+<label for="flPSec">Sección</label><select id="flPSec"><option value="ipe">Perfil IPE</option><option value="circ">Circular maciza</option><option value="tubo">Tubo circular</option><option value="rect">Rectangular</option></select>
+<div id="flPSecBox"></div>
+<p id="flPMsg"></p>
+</div>
+<div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="svgstage" id="flPFig"></div><div class="svgstage" id="flPSecFig"></div></div></div>
+</div></div>
+<div class="kgrid" id="flK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="flSteps"></div></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Introduce los datos (admite coma decimal). Cada resultado trae su desarrollo y su <b>unidad</b>: en la PAU, una unidad mal puesta resta puntos.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>1 · Viga: reacciones y flectores</h3>
+<label for="c1t">Tipo de viga</label><select id="c1t"><option value="apoyada">Biapoyada (apoyos en los extremos)</option><option value="izq">Voladizo empotrado a la izquierda</option><option value="der">Voladizo empotrado a la derecha</option></select>
+<label for="c1L">Longitud L (m)</label><input type="text" id="c1L" value="6">
+<label for="c1c">Cargas: «P F x» (puntual) o «q valor desde hasta» (repartida), separadas por punto y coma</label><input type="text" id="c1c" value="P 12 2; P 8 4,5">
+<div class="calcout" id="c1Out"></div></div>
+<div class="card"><h3>2 · Nudo con dos barras</h3>
+<p class="muted" style="margin:6px 0">Ángulos de las barras medidos desde la horizontal hacia la derecha, en sentido antihorario, saliendo del nudo.</p>
+<label for="c2F">Carga vertical en el nudo, hacia abajo (kN)</label><input type="text" id="c2F" value="10">
+<label for="c2a">Ángulo de la barra 1 (°)</label><input type="text" id="c2a" value="180">
+<label for="c2b">Ángulo de la barra 2 (°)</label><input type="text" id="c2b" value="225">
+<div class="calcout" id="c2Out"></div></div>
+<div class="card"><h3>3 · Tensión y alargamiento</h3>
+<label for="c3F">Fuerza F (kN)</label><input type="text" id="c3F" value="50">
+<label for="c3d">Diámetro d (mm) o área A (mm², empieza por A)</label><input type="text" id="c3d" value="20">
+<label for="c3E">Módulo de elasticidad E (GPa)</label><input type="text" id="c3E" value="210">
+<label for="c3L">Longitud inicial L₀ (m)</label><input type="text" id="c3L" value="2">
+<label for="c3s">Límite elástico σe (MPa, opcional)</label><input type="text" id="c3s" value="275">
+<div class="calcout" id="c3Out"></div></div>
+<div class="card"><h3>4 · Propiedades de una sección</h3>
+<label for="c4t">Sección</label><select id="c4t"><option value="rect">Rectangular b × h</option><option value="circ">Circular maciza d</option><option value="tubo">Tubo D × d</option></select>
+<label for="c4a">b, d o D (mm)</label><input type="text" id="c4a" value="100">
+<label for="c4b">h o d interior (mm)</label><input type="text" id="c4b" value="200">
+<label for="c4M">Flector M (kN·m, opcional)</label><input type="text" id="c4M" value="20">
+<div class="calcout" id="c4Out"></div></div>
+<div class="card"><h3>5 · Pandeo de Euler</h3>
+<label for="c5E">E (GPa)</label><input type="text" id="c5E" value="210">
+<label for="c5I">Momento de inercia mínimo I (cm⁴)</label><input type="text" id="c5I" value="142">
+<label for="c5L">Longitud L (m)</label><input type="text" id="c5L" value="3">
+<label for="c5b">Coeficiente β</label><select id="c5b"><option value="1">1 · articulado - articulado</option><option value="0.5">0,5 · empotrado - empotrado</option><option value="0.7">0,7 · empotrado - articulado</option><option value="2">2 · empotrado - libre</option></select>
+<label for="c5F">Carga F (kN, opcional)</label><input type="text" id="c5F" value="100">
+<div class="calcout" id="c5Out"></div></div>
+</div>
+</section>

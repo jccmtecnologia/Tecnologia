@@ -1,0 +1,163 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Elegir bien un material es la base de cualquier producto: un cable de un puente, una broca o una carcasa. Para elegir hay que conocer su <b>estructura interna</b> y sus <b>propiedades mecánicas</b>, que se miden con <b>ensayos</b> normalizados, y saber cómo mejorarlas con <b>tratamientos</b>.</p>
+<div class="grid">
+<div class="card"><h3>⚛️ Estructura y propiedades</h3><p>Celdas BCC y FCC en 3D, átomos por celda y empaquetamiento. Las ocho propiedades mecánicas, con ejemplos.</p><div class="formula">BCC: 2 átomos · FCC: 4 átomos</div></div>
+<div class="card"><h3>📈 Ensayo de tracción</h3><p>Estira probetas de acero, aluminio, cobre o fundición hasta romperlas y lee la curva tensión-deformación.</p><div class="formula">σ = F/S₀ · ε = ΔL/L₀ · σ = E·ε</div></div>
+<div class="card"><h3>💎 Dureza</h3><p>Brinell, Vickers y Rockwell: aplica la carga, mide la huella y calcula la dureza con su expresión normalizada.</p><div class="formula">HB = 2P/[πD(D − √(D² − d²))]</div></div>
+<div class="card"><h3>🔨 Péndulo de Charpy</h3><p>Suelta el péndulo y mide la energía que absorbe la probeta al romperse. Cambia la temperatura: el acero se vuelve frágil.</p><div class="formula">ρ = E/S · E = m·g·(h₀ − h₁)</div></div>
+<div class="card"><h3>🔥 Tratamientos</h3><p>Temple, recocido, normalizado y revenido; cementación, nitruración y carbonitruración; metalización y cromado.</p><div class="formula">temple ⇒ dureza ↑ · tenacidad ↓</div></div>
+<div class="card"><h3>🧮 Calculadora</h3><p>Tracción, Brinell, Vickers, Rockwell y Charpy con el desarrollo y las <b>unidades</b> de cada resultado.</p><div class="formula">1 kp = 9,81 N · 1 MPa = 1 N/mm²</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un material sometido a una fuerza se <b>deforma</b>. Si al quitar la fuerza recupera su forma, la deformación es <b>elástica</b>; si no, es <b>plástica</b> (permanente).</li>
+<li>La <b>tensión</b> σ es la fuerza por unidad de sección (N/mm² = MPa) y la <b>deformación unitaria</b> ε, el alargamiento por unidad de longitud. En la zona elástica son proporcionales: <b>ley de Hooke</b>, σ = E·ε.</li>
+<li>En la PAU, cada <b>unidad</b> mal puesta resta: escribe siempre la unidad de cada resultado.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido teórico adaptado a la PAU de Castilla-La Mancha, con la ficha del examen, problemas resueltos y formulario.</li>
+<li><b>Retos y test</b>: más de 10 preguntas por laboratorio, retos con datos aleatorios, un <b>Simulacro PAU</b> del ejercicio de materiales (con unidades) y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="estructura">
+<h2>Simulación 1 · Estructura cristalina y propiedades</h2>
+<p>Los metales son <b>cristalinos</b>: sus átomos se ordenan repitiendo una <b>celda unidad</b>. Las dos más comunes son la cúbica centrada en el cuerpo (<b>BCC</b>) y la cúbica centrada en las caras (<b>FCC</b>). Gira la celda y compara.</p>
+<div class="lab">
+<div class="card">
+<label for="ecMet">Metal</label><select id="ecMet"></select>
+<label style="margin-top:10px">Representación</label>
+<div class="seg" id="ecView" role="group" aria-label="Representación"><button type="button" data-v="red" class="active">Red (puntos)</button><button type="button" data-v="esf">Esferas en contacto</button><button type="button" data-v="cut">Átomos cortados</button></div>
+<label for="ecRot">Girar la celda: <b id="ecRotV">30</b>°</label><input id="ecRot" type="range" min="0" max="90" step="1" value="30">
+<div class="formula" id="ecForm"></div>
+</div>
+<div><div class="svgstage" id="ecCell"></div></div>
+</div>
+<div class="kgrid" id="ecK"></div>
+<div class="card" style="margin-top:14px"><h3>Desarrollo</h3><div id="ecSteps"></div></div>
+<h3 style="margin-top:22px">Propiedades mecánicas</h3>
+<p>Pulsa una propiedad: verás su definición, cómo se mide y qué materiales la tienen.</p>
+<div class="playbar" id="ppBtns"></div>
+<div class="lab" style="margin-top:6px">
+<div class="card" id="ppInfo"></div>
+<div><div class="svgstage" id="ppAnim"></div></div>
+</div>
+<div class="svgstage" id="ppChart" style="margin-top:12px"></div>
+</section>
+
+<section class="panel" id="traccion">
+<h2>Simulación 2 · Ensayo de tracción</h2>
+<p>Una máquina estira la <b>probeta</b> hasta romperla mientras registra la fuerza y el alargamiento. Con ellos se dibuja la curva <b>tensión-deformación</b>, de la que salen el módulo elástico, el límite elástico, la resistencia a la tracción, el alargamiento y la estricción.</p>
+<div class="lab">
+<div class="card">
+<label for="trMat">Material</label><select id="trMat"></select>
+<label for="trD0">Diámetro de la probeta d₀: <b id="trD0V">10</b> mm</label><input id="trD0" type="range" min="4" max="20" step="1" value="10">
+<label for="trL0">Longitud inicial L₀: <b id="trL0V">50</b> mm</label><input id="trL0" type="range" min="20" max="200" step="5" value="50">
+<label class="chk"><input type="checkbox" id="trProp" checked> Probeta proporcional (L₀ = 5,65·√S₀)</label>
+<label for="trE">Avance del ensayo: <b id="trEV">0</b> %</label><input id="trE" type="range" min="0" max="100" step="0.1" value="0">
+<div class="playbar"><button class="btn primary" type="button" id="trPlay">▶ Ensayar</button><button class="btn" type="button" id="trUnload">↩ Descargar aquí</button><button class="btn" type="button" id="trReset">↺ Nueva probeta</button></div>
+<label class="chk"><input type="checkbox" id="trZoom"> Ampliar la zona elástica</label>
+<p id="trMsg" class="muted"></p>
+</div>
+<div><div class="svgstage" id="trMachine"></div></div>
+</div>
+<div class="svgstage" id="trChart" style="margin-top:12px"></div>
+<div class="kgrid" id="trK"></div>
+<div class="card" style="margin-top:14px"><h3>Resultados del ensayo</h3><div id="trRes"></div></div>
+</section>
+
+<section class="panel" id="dureza">
+<h2>Simulación 3 · Ensayos de dureza</h2>
+<p>La <b>dureza</b> es la resistencia a ser rayado o penetrado. Se mide clavando un <b>penetrador</b> con una carga conocida y midiendo la <b>huella</b> (Brinell y Vickers) o su <b>profundidad</b> (Rockwell).</p>
+<div class="seg" id="duTest" role="group" aria-label="Ensayo"><button type="button" data-v="hb" class="active">Brinell</button><button type="button" data-v="hv">Vickers</button><button type="button" data-v="hr">Rockwell</button></div>
+<div class="lab" style="margin-top:10px">
+<div class="card">
+<label for="duMat">Material</label><select id="duMat"></select>
+<div id="duHB"><label for="duD">Diámetro de la bola D</label><select id="duD"><option value="10" selected>10 mm</option><option value="5">5 mm</option><option value="2.5">2,5 mm</option><option value="1">1 mm</option></select>
+<label for="duK">Constante de ensayo K = P/D²</label><select id="duK"><option value="30">30 (aceros, fundiciones)</option><option value="10">10 (cobre, latón, aluminio)</option><option value="5">5 (aleaciones blandas)</option><option value="2.5">2,5</option><option value="1">1 (plomo, estaño)</option></select></div>
+<div id="duHV" hidden><label for="duP">Carga P</label><select id="duP"><option value="10">10 kp</option><option value="30" selected>30 kp</option><option value="50">50 kp</option><option value="100">100 kp</option></select></div>
+<div id="duHR" hidden><label>Escala</label><div class="seg" id="duScale" role="group" aria-label="Escala"><button type="button" data-v="C" class="active">HRC · cono de diamante</button><button type="button" data-v="B">HRB · bola de 1/16"</button></div></div>
+<label for="duT">Tiempo de aplicación: <b id="duTV">15</b> s</label><input id="duT" type="range" min="10" max="30" step="5" value="15">
+<div class="playbar"><button class="btn primary" type="button" id="duGo">⬇ Aplicar la carga</button><button class="btn" type="button" id="duRe">↺ Otra huella</button></div>
+<label class="chk"><input type="checkbox" id="duShow" checked> Mostrar la medida de la huella</label>
+<p id="duMsg"></p>
+</div>
+<div><div class="svgstage" id="duSide"></div><div class="svgstage" id="duTop" style="margin-top:10px"></div></div>
+</div>
+<div class="kgrid" id="duK2"></div>
+<div class="card" style="margin-top:14px"><h3>Cálculo</h3><div id="duSteps"></div>
+<div class="edrow" style="margin-top:10px;align-items:center"><span>Mide tú la huella y calcula:</span><input type="text" id="duUser" placeholder="tu resultado" style="max-width:150px" aria-label="Tu resultado de dureza"><button class="btn" type="button" id="duChk">Comprobar</button></div><p id="duUserMsg"></p></div>
+</section>
+
+<section class="panel" id="charpy">
+<h2>Simulación 4 · Ensayo de resiliencia (péndulo de Charpy)</h2>
+<p>Un péndulo cae desde una altura, rompe de un golpe una probeta con entalla y sigue subiendo por el otro lado. La energía que ha perdido es la que ha absorbido la probeta: cuanto más, más <b>tenaz</b>. La <b>resiliencia</b> es esa energía por unidad de sección.</p>
+<div class="lab">
+<div class="card">
+<label for="chMat">Material</label><select id="chMat"></select>
+<label for="chT">Temperatura de la probeta: <b id="chTV">20</b> °C</label><input id="chT" type="range" min="-100" max="80" step="5" value="20">
+<label for="chM">Masa del péndulo m: <b id="chMV">20</b> kg</label><input id="chM" type="range" min="10" max="30" step="1" value="20">
+<label for="chL">Longitud del brazo L: <b id="chLV">0,8</b> m</label><input id="chL" type="range" min="0.5" max="1" step="0.05" value="0.8">
+<label for="chA">Ángulo inicial α: <b id="chAV">150</b>°</label><input id="chA" type="range" min="100" max="160" step="5" value="150">
+<label>Entalla de la probeta (10 × 10 mm)</label>
+<div class="seg" id="chN" role="group" aria-label="Entalla"><button type="button" data-v="V" class="active">En V, 2 mm (S = 80 mm²)</button><button type="button" data-v="U">En U, 5 mm (S = 50 mm²)</button></div>
+<div class="playbar"><button class="btn primary" type="button" id="chGo">▶ Soltar el péndulo</button><button class="btn" type="button" id="chRe">↺ Subir el péndulo</button></div>
+<p id="chMsg"></p>
+</div>
+<div><div class="svgstage" id="chScene"></div></div>
+</div>
+<div class="kgrid" id="chK"></div>
+<div class="grid" style="margin-top:12px"><div class="svgstage" id="chCurve"></div><div class="card"><h3>Cálculo</h3><div id="chSteps"></div></div></div>
+</section>
+
+<section class="panel" id="tratamientos">
+<h2>Simulación 5 · Tratamientos de modificación y mejora</h2>
+<p>Los tratamientos cambian la estructura interna de un metal para mejorar sus propiedades <b>sin cambiar su forma</b>. Elige uno, ponlo en marcha y mira el ciclo de temperatura, la pieza y cómo cambian sus propiedades.</p>
+<div class="seg" id="ttFam" role="group" aria-label="Familia"><button type="button" data-v="ter" class="active">Térmicos</button><button type="button" data-v="tq">Termoquímicos</button><button type="button" data-v="sup">Superficiales</button></div>
+<div class="playbar" id="ttTypes" style="margin-top:10px"></div>
+<div class="lab" style="margin-top:6px">
+<div class="card"><div id="ttInfo"></div>
+<div id="ttTimeBox" hidden><label for="ttTime">Tiempo de tratamiento: <b id="ttTimeV">8</b> h</label><input id="ttTime" type="range" min="1" max="48" step="1" value="8"></div>
+<div class="playbar"><button class="btn primary" type="button" id="ttPlay">▶ Aplicar el tratamiento</button></div></div>
+<div><div class="svgstage" id="ttCycle"></div><div class="svgstage" id="ttPiece" style="margin-top:10px"></div></div>
+</div>
+<div class="svgstage" id="ttProps" style="margin-top:12px"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora técnica</h2>
+<p>Introduce los datos con sus unidades. Cada resultado trae su desarrollo y su <b>unidad</b>: en la PAU, una unidad mal puesta resta puntos.</p>
+<div class="grid">
+<div class="card"><h3>1 · Ensayo de tracción</h3>
+<label for="k1F">Fuerza F (N)</label><input type="text" id="k1F" value="22000">
+<label for="k1d">Diámetro inicial d₀ (mm)</label><input type="text" id="k1d" value="12">
+<label for="k1L">Longitud inicial L₀ (mm)</label><input type="text" id="k1L" value="100">
+<label for="k1dL">Alargamiento ΔL (mm)</label><input type="text" id="k1dL" value="8.5">
+<label for="k1se">Límite elástico σₑ (MPa, opcional)</label><input type="text" id="k1se" value="250">
+<label for="k1du">Diámetro final en la rotura dᵤ (mm, opcional)</label><input type="text" id="k1du" value="">
+<div class="calcout" id="k1Out"></div></div>
+<div class="card"><h3>2 · Brinell</h3>
+<label for="k2P">Carga P (kp)</label><input type="text" id="k2P" value="3000">
+<label for="k2D">Diámetro de la bola D (mm)</label><input type="text" id="k2D" value="10">
+<label for="k2d">Diámetro de la huella d (mm)</label><input type="text" id="k2d" value="4.5">
+<label for="k2t">Tiempo (s)</label><input type="text" id="k2t" value="15">
+<div class="calcout" id="k2Out"></div></div>
+<div class="card"><h3>3 · Vickers</h3>
+<label for="k3P">Carga P (kp)</label><input type="text" id="k3P" value="30">
+<label for="k3a">Diagonal d₁ (mm)</label><input type="text" id="k3a" value="0.5">
+<label for="k3b">Diagonal d₂ (mm)</label><input type="text" id="k3b" value="0.52">
+<label for="k3t">Tiempo (s)</label><input type="text" id="k3t" value="15">
+<div class="calcout" id="k3Out"></div></div>
+<div class="card"><h3>4 · Rockwell</h3>
+<div class="seg" id="k4S" role="group" aria-label="Escala"><button type="button" data-v="C" class="active">HRC</button><button type="button" data-v="B">HRB</button></div>
+<label for="k4e">Penetración permanente e (mm)</label><input type="text" id="k4e" value="0.08">
+<div class="calcout" id="k4Out"></div></div>
+<div class="card"><h3>5 · Charpy</h3>
+<label for="k5m">Masa m (kg)</label><input type="text" id="k5m" value="20">
+<label for="k5L">Longitud del brazo L (m)</label><input type="text" id="k5L" value="0.8">
+<label for="k5a">Ángulo inicial α (°, desde la vertical de reposo)</label><input type="text" id="k5a" value="150">
+<label for="k5b">Ángulo final β (°)</label><input type="text" id="k5b" value="60">
+<label for="k5S">Sección en la entalla S (mm²)</label><input type="text" id="k5S" value="80">
+<div class="calcout" id="k5Out"></div></div>
+</div>
+</section>

@@ -1,0 +1,78 @@
+{
+ "subject": "tei1",
+ "id": "mecanismos",
+ "icon": "⚙️",
+ "title": "Laboratorio de Mecanismos de Transmisión y Transformación del Movimiento",
+ "short": "Mecanismos",
+ "block": "C",
+ "card": "Poleas y correas, engranajes y trenes, tornillo sin fin, piñón-cremallera, tornillo-tuerca y biela-manivela; soportes y uniones, selección de la transmisión, ensayo simulado y un proyecto de elevador.",
+ "saberes": "C · Sistemas mecánicos (C.01): mecanismos de transmisión y transformación del movimiento, soportes y unión de elementos mecánicos, diseño, cálculo, montaje y experimentación simulada, y aplicación a proyectos.",
+ "criterio": "4.1",
+ "docTitle": "Laboratorio de Mecanismos · Tecnología e Ingeniería I",
+ "description": "Laboratorio interactivo de mecanismos para Tecnología e Ingeniería I: poleas, engranajes y trenes, tornillo sin fin, piñón-cremallera, tornillo-tuerca y biela-manivela, soportes y uniones, selección de la transmisión, ensayo simulado y proyecto de elevador, con teoría, test y retos.",
+ "h1": "⚙️ Laboratorio de Mecanismos",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Calcula mecanismos de transmisión y transformación del movimiento, une y soporta sus elementos, elige y dimensiona la transmisión, ensáyala con datos simulados y aplícala a un proyecto.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Sistemas mecánicos<br>Uso educativo. Los rendimientos, las tensiones admisibles y la longitud de la correa son valores orientativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría C"
+  },
+  {
+   "id": "poleas",
+   "label": "Poleas"
+  },
+  {
+   "id": "engranajes",
+   "label": "Engranajes"
+  },
+  {
+   "id": "sinfin",
+   "label": "Sin fin"
+  },
+  {
+   "id": "movimiento",
+   "label": "Transformación"
+  },
+  {
+   "id": "diseno",
+   "label": "Diseño y proyecto"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Mecanismos",
+  "p": "Transmisión y transformación del movimiento, poleas, engranajes y trenes, tornillo sin fin, piñón-cremallera, tornillo-tuerca, biela-manivela, soportes y uniones, diseño, montaje y proyecto, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "mec.js"
+ ],
+ "scripts": [
+  "util.js",
+  "mec.js",
+  "figs.js",
+  "sims_poleas.js",
+  "sims_engranajes.js",
+  "sims_sinfin.js",
+  "sims_mov.js",
+  "sims_diseno.js",
+  "sims_calculos.js"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Labs de Tecnología CLM",
+ "short": "Labs Tecnología",
+ "description": "Laboratorios interactivos de Tecnología e Ingeniería para Bachillerato en Castilla-La Mancha: simulaciones, teoría adaptada a la PAU, tests, retos y apuntes imprimibles.",
+ "subjects": [
+  "tei2",
+  "tei1",
+  "dsdo"
+ ],
+ "hosting": "GitHub Pages · https://github.com/jccmtecnologia/Tecnologia",
+ "license": {
+  "name": "CC BY-NC-SA 4.0",
+  "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+  "holder": "Labs de Tecnología CLM (jccmtecnologia)"
+ },
+ "url": "https://jccmtecnologia.github.io/Tecnologia/"
+}

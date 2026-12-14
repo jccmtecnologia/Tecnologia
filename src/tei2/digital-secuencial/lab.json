@@ -1,0 +1,84 @@
+{
+ "subject": "tei2",
+ "id": "digital-secuencial",
+ "icon": "⏱️",
+ "title": "Laboratorio de Electrónica Digital Secuencial",
+ "short": "Electrónica digital secuencial",
+ "block": "D.3",
+ "card": "Biestables RS, D, JK y T por nivel y por flanco, cronogramas para completar, contadores asíncronos y síncronos, registros de desplazamiento, editor de circuitos con reloj y retos, y máquinas de estados.",
+ "saberes": "D · Sistemas eléctricos y electrónicos: circuitos secuenciales (biestables, contadores y registros), diferencia entre circuitos combinacionales y secuenciales, experimentación en simuladores.",
+ "criterio": "4.5",
+ "docTitle": "Laboratorio de Electrónica Digital Secuencial · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de electrónica digital secuencial: biestables RS, D, JK y T, disparo por nivel y por flanco, entradas asíncronas, cronogramas, contadores asíncronos y síncronos de módulo 2ⁿ y N, divisores de frecuencia, registros de desplazamiento, contadores en anillo y Johnson, editor de circuitos con reloj y máquinas de estados. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "⏱️ Laboratorio de Electrónica Digital Secuencial",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Biestables, cronogramas, contadores y registros: los circuitos con memoria que siguen al reloj, para entender la diferencia con los combinacionales que pide la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Electrónica digital secuencial<br>Uso educativo. Biestables ideales, sin retardos de propagación (salvo la cascada de los contadores asíncronos).",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría D"
+  },
+  {
+   "id": "biestables",
+   "label": "Biestables"
+  },
+  {
+   "id": "cronogramas",
+   "label": "Cronogramas"
+  },
+  {
+   "id": "contadores",
+   "label": "Contadores"
+  },
+  {
+   "id": "registros",
+   "label": "Registros"
+  },
+  {
+   "id": "editor",
+   "label": "🛠️ Editor"
+  },
+  {
+   "id": "maquinas",
+   "label": "Máquinas de estados"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Electrónica digital secuencial",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.5, lo que pide la PAU de la UCLM, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> de electrónica secuencial (con la teoría y los cronogramas) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "logic.js",
+  "gates.js",
+  "seq.js",
+  "figs.js",
+  "dl.js",
+  "sims_biestables.js",
+  "sims_cronogramas.js",
+  "sims_contadores.js",
+  "sims_registros.js",
+  "sims_editor.js",
+  "sims_maquinas.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}

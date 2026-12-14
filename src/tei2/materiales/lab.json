@@ -1,0 +1,75 @@
+{
+ "subject": "tei2",
+ "id": "materiales",
+ "icon": "🧪",
+ "title": "Laboratorio de Materiales y Ensayos",
+ "short": "Materiales y ensayos",
+ "block": "B.1",
+ "card": "Estructuras BCC y FCC, propiedades, ensayo de tracción con su curva, dureza Brinell, Vickers y Rockwell, péndulo de Charpy y tratamientos.",
+ "saberes": "B · Materiales y fabricación: estructura interna, propiedades mecánicas, ensayos de tracción, dureza y resiliencia, y tratamientos de modificación y mejora.",
+ "criterio": "2.1",
+ "docTitle": "Laboratorio de Materiales y Ensayos · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de materiales: estructuras cristalinas BCC y FCC, propiedades mecánicas, ensayo de tracción, dureza Brinell, Vickers y Rockwell, ensayo Charpy y tratamientos térmicos, termoquímicos y superficiales. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🧪 Laboratorio de Materiales y Ensayos",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Estira probetas hasta romperlas, mide huellas de dureza, suelta el péndulo de Charpy y aplica tratamientos, con el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Materiales y ensayos<br>Uso educativo. Las propiedades de los materiales son valores orientativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría B"
+  },
+  {
+   "id": "estructura",
+   "label": "Estructura y propiedades"
+  },
+  {
+   "id": "traccion",
+   "label": "Ensayo de tracción"
+  },
+  {
+   "id": "dureza",
+   "label": "Dureza"
+  },
+  {
+   "id": "charpy",
+   "label": "Charpy"
+  },
+  {
+   "id": "tratamientos",
+   "label": "Tratamientos"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Materiales y ensayos",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, el ejercicio de materiales de la PAU, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> del ejercicio de materiales (con sus unidades) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "materiales.js",
+  "sims_estructura.js",
+  "sims_traccion.js",
+  "sims_dureza.js",
+  "sims_charpy.js",
+  "sims_tratamientos.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}

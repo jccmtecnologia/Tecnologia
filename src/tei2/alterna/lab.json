@@ -1,0 +1,81 @@
+{
+ "subject": "tei2",
+ "id": "alterna",
+ "icon": "⚡",
+ "title": "Laboratorio de Corriente Alterna",
+ "short": "Corriente alterna",
+ "block": "D.1",
+ "card": "Onda senoidal y alternador, R, L y C, circuitos RLC en serie con fasores y resonancia, paralelo y mixtos con complejos, triángulo de potencias, corrección del factor de potencia y trifásica.",
+ "saberes": "D · Sistemas eléctricos y electrónicos: circuitos de corriente alterna, triángulo de potencias; cálculo, montaje o simulación.",
+ "criterio": "4.4",
+ "docTitle": "Laboratorio de Corriente Alterna · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de corriente alterna: onda senoidal, valores eficaz y medio, alternador, resistencia, bobina y condensador, circuitos RLC en serie, en paralelo y mixtos, fasores y números complejos, resonancia, triángulo de potencias, corrección del factor de potencia y sistemas trifásicos. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "⚡ Laboratorio de Corriente Alterna",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Lee la onda en un osciloscopio, desfasa la corriente con bobinas y condensadores, resuelve circuitos con fasores y corrige el factor de potencia de un taller, con el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Corriente alterna<br>Uso educativo. Receptores ideales y valores eficaces; los datos de las instalaciones son orientativos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría D"
+  },
+  {
+   "id": "onda",
+   "label": "Onda senoidal"
+  },
+  {
+   "id": "receptores",
+   "label": "R, L y C"
+  },
+  {
+   "id": "serie",
+   "label": "RLC en serie"
+  },
+  {
+   "id": "paralelo",
+   "label": "Paralelo y mixtos"
+  },
+  {
+   "id": "potencias",
+   "label": "Potencias y cos φ"
+  },
+  {
+   "id": "trifasica",
+   "label": "Trifásica"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Corriente alterna",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.4, lo que pide la PAU de la UCLM, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> de corriente alterna (con sus unidades) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "alterna.js",
+  "figs.js",
+  "sims_onda.js",
+  "sims_receptores.js",
+  "sims_serie.js",
+  "sims_paralelo.js",
+  "sims_potencias.js",
+  "sims_trifasica.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}

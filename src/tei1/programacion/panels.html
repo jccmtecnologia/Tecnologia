@@ -1,0 +1,110 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Programar es describir con un lenguaje escrito, paso a paso, cómo resolver un problema para que lo ejecute un ordenador o un dispositivo. Aquí vas a escribir y ejecutar programas sencillos, seguir su ejecución línea a línea desde un estado inicial, predecir el estado en el que acaban, depurarlos con pruebas y ver cómo se aplican a dispositivos conectados.</p>
+<div class="grid">
+<div class="card"><h3>🔤 Tipos y expresiones</h3><p>Variables, tipos de datos y operadores: qué resultado y de qué tipo da cada operación, y cómo se evalúa una expresión.</p><div class="formula">a // b · a % b · a / b</div></div>
+<div class="card"><h3>👣 Traza paso a paso</h3><p>Ejecuta un programa línea a línea, observa cómo cambian las variables y predice su estado final.</p><div class="formula">estado inicial → … → estado final</div></div>
+<div class="card"><h3>🐞 Pruebas y depuración</h3><p>Programas con errores de sintaxis, de ejecución y lógicos, casos de prueba y funciones que modularizan el código.</p><div class="formula">resultado obtenido = esperado ?</div></div>
+<div class="card"><h3>📡 IoT y protocolos</h3><p>Tiempo de una trama serie, volumen de datos de un sensor conectado, mensajes MQTT y resolución de un conversor.</p><div class="formula">t = bits / baudios</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un programa es una <b>secuencia de instrucciones</b>; el ordenador las ejecuta una a una, y cada una puede cambiar el <b>estado</b> (el valor de las variables).</li>
+<li>Los lenguajes textuales (Python, C, JavaScript…) se <b>interpretan</b> o se <b>compilan</b> a código máquina; este laboratorio usa un intérprete de un subconjunto de Python.</li>
+<li>Programar es <b>probar y depurar</b>: un programa no está terminado hasta que se ha comprobado con casos de prueba.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría E</b>: recorrido teórico del bloque de sistemas informáticos y programación, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="tipos">
+<h2>Simulación 1 · Variables, tipos y expresiones</h2>
+<p>Cada valor tiene un <b>tipo</b>: entero (<b>int</b>), decimal (<b>float</b>), texto (<b>str</b>) o lógico (<b>bool</b>). El tipo del resultado depende de los operandos y del operador. Prueba las operaciones con dos números y evalúa después tu propia expresión.</p>
+<div class="lab">
+<div class="card">
+<h3>A · Operaciones con dos números</h3>
+<div class="vrow"><div><label for="tpA">a: <b id="tpAV">17</b></label><input id="tpA" type="range" min="-30" max="30" step="1" value="17"></div>
+<div><label for="tpB">b: <b id="tpBV">5</b></label><input id="tpB" type="range" min="-6" max="6" step="1" value="5"></div></div>
+<label for="tpD">Tipo de los operandos</label><select id="tpD"><option value="int">Enteros (int)</option><option value="float">Decimales (float)</option></select>
+<div class="playbar"><button class="btn" type="button" id="tpRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Memoria: las dos variables</h3><div class="svgstage" id="tpFig"></div><p id="tpTxt"></p></div>
+</div>
+<div class="kgrid" id="tpKp"></div>
+<div class="card" style="margin-top:14px"><h3>B · Evalúa una expresión</h3>
+<p class="muted">Admite números, cadenas entre comillas, True y False, los operadores + - * / // % **, las comparaciones, and, or, not y las funciones abs, min, max, int, float, str y len.</p>
+<label for="tpE">Expresión</label><input id="tpE" type="text" value="7 // 2 + 3 * 2" autocomplete="off">
+<label for="tpEj">…o elige un ejemplo</label><select id="tpEj"></select>
+<div class="calcout" id="tpEo"></div></div>
+</section>
+
+<section class="panel" id="traza">
+<h2>Simulación 2 · Traza paso a paso</h2>
+<p>La <b>traza</b> de un programa es el registro de su ejecución: qué línea se ejecuta y cuál es el <b>estado</b> de las variables después de cada paso. Elige un programa, avanza paso a paso y <b>predice su estado final</b> antes de llegar al último paso.</p>
+<div class="lab">
+<div class="card">
+<label for="tzP">Programa</label><select id="tzP"></select>
+<label for="tzN">Dato de entrada N: <b id="tzNV">5</b></label><input id="tzN" type="range" min="1" max="9" step="1" value="5">
+<div class="playbar"><button class="btn" type="button" id="tzIni">⏮ Inicio</button><button class="btn" type="button" id="tzAtr">◀ Atrás</button><button class="btn" type="button" id="tzSig">Paso ▶</button><button class="btn" type="button" id="tzFin">Fin ⏭</button></div>
+<p id="tzPos" class="muted"></p>
+<pre id="tzCod" class="code" aria-label="Código del programa"></pre>
+</div>
+<div class="card"><h3>Estado tras el paso</h3><div id="tzEst" class="tblwrap"></div><p id="tzNota"></p><p><b>Salida:</b> <span id="tzOut">—</span></p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Predice el estado final</h3>
+<div class="vrow"><div><label for="tzV" id="tzVL">Variable</label><select id="tzV"></select></div><div><label for="tzPred">Tu predicción</label><input id="tzPred" type="text" autocomplete="off" inputmode="decimal"></div></div>
+<div class="playbar"><button class="btn" type="button" id="tzCom">Comprobar</button></div><div class="calcout" id="tzRes"></div></div>
+</section>
+
+<section class="panel" id="depura">
+<h2>Simulación 3 · Pruebas, depuración y funciones</h2>
+<p>Un programa se <b>prueba</b> con casos de los que se conoce el resultado esperado. Si alguno falla, se <b>depura</b>: se localiza la línea con el error y se corrige. Hay tres clases de error: de <b>sintaxis</b> (el programa no arranca), de <b>ejecución</b> (se interrumpe) y <b>lógicos</b> (acaba pero con un resultado erróneo). Las <b>funciones</b> dividen el programa en módulos que se prueban por separado.</p>
+<div class="lab">
+<div class="card">
+<label for="dpC">Caso</label><select id="dpC"></select>
+<label for="dpV">Versión del programa</label><select id="dpV"><option value="mal">Versión con error</option><option value="bien">Versión corregida</option></select>
+<pre id="dpCod" class="code" aria-label="Código de la función"></pre>
+</div>
+<div class="card"><h3>Casos de prueba</h3><div id="dpTab" class="tblwrap"></div><p id="dpTxt"></p></div>
+</div>
+</section>
+
+<section class="panel" id="iot">
+<h2>Simulación 4 · Internet de las cosas y protocolos</h2>
+<p>Un dispositivo conectado lee sensores, procesa los datos con un programa y los envía por una red usando un <b>protocolo de comunicación</b>. Calcula el tiempo de una trama serie, el volumen de datos que genera un sensor, el coste en paquetes de un mensaje MQTT y la resolución de un conversor analógico-digital.</p>
+<div class="lab">
+<div class="card"><h3>A · Trama serie (UART)</h3>
+<label for="ioBd">Velocidad: <b id="ioBdV">9600</b> baudios</label><select id="ioBd"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>57600</option><option>115200</option></select>
+<div class="vrow"><div><label for="ioDa">Bits de datos</label><select id="ioDa"><option>7</option><option selected>8</option></select></div>
+<div><label for="ioPa">Paridad</label><select id="ioPa"><option value="0" selected>Sin paridad</option><option value="1">Con paridad</option></select></div>
+<div><label for="ioPs">Bits de parada</label><select id="ioPs"><option selected>1</option><option>2</option></select></div></div>
+<label for="ioBy">Bytes a enviar: <b id="ioByV">100</b></label><input id="ioBy" type="range" min="1" max="1000" step="1" value="100"></div>
+<div class="card"><h3>Trama</h3><div class="svgstage" id="ioFig"></div><p id="ioTxt"></p></div>
+</div>
+<div class="kgrid" id="ioKp"></div>
+<div class="lab" style="margin-top:14px">
+<div class="card"><h3>B · Telemetría de un sensor</h3>
+<label for="ioPl">Carga útil: <b id="ioPlV">8</b> bytes</label><input id="ioPl" type="range" min="1" max="64" step="1" value="8">
+<label for="ioCa">Cabeceras y protocolo: <b id="ioCaV">60</b> bytes por mensaje</label><input id="ioCa" type="range" min="2" max="120" step="1" value="60">
+<label for="ioPe">Periodo de envío: <b id="ioPeV">60</b> s</label><input id="ioPe" type="range" min="1" max="3600" step="1" value="60">
+<label for="ioDi">Días: <b id="ioDiV">30</b></label><input id="ioDi" type="range" min="1" max="365" step="1" value="30">
+<label for="ioQ">Calidad de servicio MQTT</label><select id="ioQ"><option value="0">QoS 0 · como máximo una vez</option><option value="1">QoS 1 · al menos una vez</option><option value="2">QoS 2 · exactamente una vez</option></select></div>
+<div class="card"><h3>C · Conversor analógico-digital</h3>
+<label for="adB">Bits del conversor: <b id="adBV">10</b></label><input id="adB" type="range" min="4" max="16" step="1" value="10">
+<label for="adV">Tensión de referencia: <b id="adVV">5</b> V</label><input id="adV" type="range" min="1" max="12" step="0.5" value="5">
+<label for="adX">Tensión medida: <b id="adXV">3.3</b> V</label><input id="adX" type="range" min="0" max="5" step="0.1" value="3.3"></div>
+</div>
+<div class="kgrid" id="ioKq"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cuatro cálculos con su desarrollo: conversión entre bases, tiempo de una trama serie, volumen mensual de datos y resolución de un conversor. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔢 Cambio de base</h3><p class="muted">Un entero positivo en decimal.</p><div class="vrow"><div><label for="c1n">Número decimal</label><input id="c1n" type="text" value="181" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🔌 Trama serie</h3><div class="vrow"><div><label for="c2b">Baudios</label><input id="c2b" type="text" value="9600" inputmode="decimal"></div><div><label for="c2d">Bits de datos</label><input id="c2d" type="text" value="8" inputmode="decimal"></div><div><label for="c2p">Bits extra (paridad + parada)</label><input id="c2p" type="text" value="1" inputmode="decimal"></div><div><label for="c2y">Bytes</label><input id="c2y" type="text" value="100" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📦 Volumen de datos</h3><div class="vrow"><div><label for="c3p">Bytes por mensaje</label><input id="c3p" type="text" value="68" inputmode="decimal"></div><div><label for="c3t">Periodo (s)</label><input id="c3t" type="text" value="60" inputmode="decimal"></div><div><label for="c3d">Días</label><input id="c3d" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📐 Resolución del conversor</h3><div class="vrow"><div><label for="c4b">Bits</label><input id="c4b" type="text" value="10" inputmode="decimal"></div><div><label for="c4v">Referencia (V)</label><input id="c4v" type="text" value="5" inputmode="decimal"></div><div><label for="c4x">Tensión medida (V)</label><input id="c4x" type="text" value="3,3" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>

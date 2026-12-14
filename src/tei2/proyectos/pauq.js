@@ -1,0 +1,1 @@
+../informaticos/pauq.js

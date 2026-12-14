@@ -1,0 +1,56 @@
+/* F2.3 y calculadora (PR-M2) · Adaptador de sus componentes al sistema visual común.
+   Solo cambia presentación: no añade lógica, datos ni persistencia funcional. */
+body{--ok:var(--green);--warn:var(--orange);--warn-bg:color-mix(in srgb,var(--orange) 14%,var(--panel));--info-bg:var(--panel2);--focus:var(--blue)}
+body.glass :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:linear-gradient(145deg,rgba(var(--hi),.115),rgba(var(--hi),.04));
+ border-color:var(--line);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+ box-shadow:var(--gl-hi);color:var(--ink)}
+body.st-classic :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:var(--panel);border-color:var(--line);box-shadow:none;color:var(--ink)}
+body.lt :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
+body.st-paper :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:#fff;border:2px solid #41403e;border-radius:var(--wob2);box-shadow:var(--sh);color:#41403e}
+body.st-paper :is([role=tab],.btn){font-family:inherit;color:#41403e;background:#fff;border:2px solid #41403e;border-radius:var(--wob);box-shadow:var(--sh)}
+body.st-doodle :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:#fff;border:7px solid;border-image:var(--dd-box) 10 10 10 10 stretch stretch;color:#3c3c3c}
+body.st-doodle :is([role=tab],.btn){font-family:inherit;color:#3c3c3c;background:#fff;border:7px solid;border-image:var(--dd-btn) 10 10 10 10 stretch stretch}
+body.st-sketch :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){
+ background:#fff;border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl);color:var(--pen)}
+body.st-sketch :is([role=tab],.btn){font-family:inherit;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough);box-shadow:var(--dbl)}
+body.st-rough :is([role=tab],.btn){font-family:inherit;color:#1e1e1e;background:transparent;border:2px solid transparent}
+body.st-rough :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){background:transparent;color:#1e1e1e;border-color:transparent;box-shadow:none}
+body.lt .empty{color:var(--lt-acc)}
+@media print{body.st-rough :is(.tools,.card,[role=tabpanel],.stat,.corr,.note,.warn,.tag,.panel,.cifra){background:#fff}}
+
+/* F2.3 define sus reglas base después de las hojas comunes; se restablecen aquí los rasgos propios de cada tema. */
+body.glass{background:var(--g-base,#070d1c);color:var(--ink)}
+body.st-classic{background:var(--bg-grad);color:var(--ink)}
+body.lt{background:var(--paper);color:var(--ink)}
+body.st-paper{background:#fbf8f1;color:#28241f;font-family:"Neucha","Patrick Hand","Comic Sans MS",cursive;font-size:17px}
+body.st-doodle{background:#fff;color:#3c3c3c;font-family:"Short Stack","Comic Sans MS",cursive;font-size:16px}
+body.st-sketch{background:#fff;color:var(--pen);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:17px}
+body.st-rough{background:#fffef9;color:#1e1e1e;font-family:"Kalam","Comic Sans MS",cursive;font-size:17px;line-height:1.55}
+body.glass header{background:linear-gradient(120deg,rgba(var(--hi),.13),rgba(var(--hi),.04));-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-bottom:1px solid var(--line);box-shadow:var(--gl-hi),0 10px 40px -20px #000a}
+body.lt header{background:transparent;border-bottom:2px solid var(--ink)}
+body.st-paper header{background:transparent;border-bottom:3px solid #41403e}
+body.st-doodle header{background:transparent;border-bottom:7px solid;border-image:var(--dd-hr) 0 3 6 3 stretch stretch}
+body.st-sketch header{background:transparent;border-bottom:2px solid var(--pen);box-shadow:0 4px 0 -2px #fff,0 4px 0 -1px var(--pen)}
+body.st-rough header{background:transparent;border-bottom:3px solid transparent}
+body.glass :is(.btn,[role=tab]){background:linear-gradient(180deg,rgba(var(--hi),.16),rgba(var(--hi),.06));border:1px solid rgba(var(--hi),.2);color:var(--ink);box-shadow:var(--gl-hi)}
+body.st-classic :is(.btn,[role=tab]){background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+body.lt :is(.btn,[role=tab]){background:#fff;border:1px solid var(--line);color:var(--ink)}
+body.st-paper a,body.st-sketch a,body.st-rough a{color:var(--lt-acc)}
+body.st-doodle a{color:#1c1c1c}
+
+/* Controles propios de F2.3: conservan la forma de cada estilo, además de su paleta. */
+body.glass :is(select,input[type=search],input[type=number]){background:rgba(var(--sink),.42);color:var(--ink);border:1px solid rgba(var(--hi),.2);border-radius:11px}
+body.st-classic :is(select,input[type=search],input[type=number]){background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+body.lt :is(select,input[type=search],input[type=number]){background:#fff;color:var(--ink);border-color:var(--line)}
+body.st-paper :is(select,input[type=search],input[type=number]){font-family:inherit;color:#41403e;background:#fff;border:2px solid #41403e;border-radius:var(--wob2)}
+body.st-doodle :is(select,input[type=search],input[type=number]){font-family:inherit;color:#3c3c3c;background:#fff;border:8px solid;border-image:var(--dd-btn) 10 10 10 10 stretch stretch;border-radius:0}
+body.st-sketch :is(select,input[type=search],input[type=number]){font-family:inherit;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl)}
+body.st-rough :is(select,input[type=search],input[type=number]){font-family:inherit;color:#1e1e1e;background:transparent;border:2px solid transparent;border-radius:0}
+
+/* Pie: fondo opaco en el estilo vidrio (la base real es un degradado en capas que los verificadores de contraste no resuelven). */
+body.glass footer{background:var(--g-base,#070d1c)}

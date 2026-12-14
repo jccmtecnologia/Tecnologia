@@ -1,0 +1,27 @@
+{
+ "id": "tei1",
+ "name": "Tecnología e Ingeniería I",
+ "course": "1.º Bachillerato",
+ "region": "Castilla-La Mancha",
+ "icon": "🔧",
+ "accesosDirectos": false,
+ "intro": "Laboratorios interactivos de la materia, organizados por los saberes básicos del currículo de Castilla-La Mancha (Decreto 83/2022). Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "A": "Proyectos de investigación y desarrollo",
+  "B": "Materiales y fabricación",
+  "C": "Sistemas mecánicos",
+  "D": "Sistemas eléctricos y electrónicos",
+  "E": "Sistemas informáticos. Programación",
+  "F": "Sistemas automáticos",
+  "G": "Tecnología sostenible"
+ },
+ "labs": [
+  {"id": "proyectos", "block": "A"},
+  {"id": "materiales", "block": "B"},
+  {"id": "mecanismos", "block": "C"},
+  {"id": "corriente-continua", "block": "D"},
+  {"id": "programacion", "block": "E"},
+  {"id": "automaticos", "block": "F"},
+  {"id": "sostenible", "block": "G"}
+ ]
+}

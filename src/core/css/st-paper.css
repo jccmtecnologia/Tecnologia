@@ -1,0 +1,33 @@
+/* ===== Estilo Papel (body.st-paper) =====
+   Estética inspirada en PaperCSS (https://www.getpapercss.com, licencia ISC): papel, bordes irregulares hechos a mano,
+   sombra desplazada y letras Neucha / Patrick Hand SC. No se incluye el framework: solo su forma, para no chocar con la plataforma. */
+body.st-paper{--wob:255px 15px 225px 15px/15px 225px 15px 255px;--wob2:15px 255px 15px 225px/225px 15px 255px 15px;
+ --sh:15px 28px 25px -18px rgba(0,0,0,.2);--sh-h:2px 8px 8px -5px rgba(0,0,0,.3);
+ font-family:"Neucha","Patrick Hand","Comic Sans MS",cursive;font-size:17px;
+ background:#fbf8f1 radial-gradient(rgba(120,100,70,.06) 1px,transparent 1px) 0 0/4px 4px}
+body.st-paper :is(h1,h2,h3,.set-h b,legend,.tr-head h3){font-family:"Patrick Hand SC","Patrick Hand",cursive;font-weight:400;letter-spacing:.01em}
+body.st-paper header h1{font-size:clamp(30px,4.6vw,48px)}
+body.st-paper h2{font-size:28px}body.st-paper h3{font-size:22px}
+body.st-paper :is(.formula,.eq,.kv,.readout b,.hudbox,.tr-body .eqb,.hbody .eqb){font-family:ui-monospace,Menlo,monospace}
+body.st-paper header{border-bottom:3px solid #41403e;border-radius:0 0 50% 50%/0 0 8px 6px}
+body.st-paper .panel{background:#fff;border:2px solid #41403e;border-radius:var(--wob);box-shadow:var(--sh)}
+body.st-paper :is(.card,.pt-card,.kcard,.stbox,.chal,.quizq,.qfb,.vcard,.tr-idx,.pr-bar,.step,.readout div,.pt-blocks div){border:2px solid #41403e;border-radius:var(--wob2)}
+body.st-paper :is(.card,.pt-card){box-shadow:var(--sh)}
+body.st-paper :is(nav button,.btn,.qopt,.labsel button,.quizq button,.htabs button,.set-sty label,.edpal button){
+ font-family:inherit;font-size:1em;font-weight:400;color:#41403e;background:#fff;border:2px solid #41403e;border-radius:var(--wob);
+ box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+body.st-paper :is(nav button,.btn,.qopt,.labsel button,.quizq button,.htabs button,.edpal button):hover:not(:disabled){box-shadow:var(--sh-h);transform:translate3d(0,2px,0)}
+body.st-paper :is(nav button,.btn,.qopt,.labsel button,.quizq button,.htabs button):active{border-color:rgba(0,0,0,.2);transition:none}
+body.st-paper :is(input[type=number],input[type=text],select){font-family:inherit;font-size:16px;border:2px solid #41403e;border-radius:15px 255px 15px 225px/225px 15px 225px 15px}
+body.st-paper .seg{border:2px solid #41403e;border-radius:var(--wob)}
+body.st-paper .tr-idx button{font-family:inherit;font-size:15px}
+body.st-paper :is(.formula,.tr-body .eqb,.hbody .eqb){border:2px dashed #41403e;border-left:4px solid var(--orange);border-radius:var(--wob2)}
+body.st-paper :is(.stage,.cw,.svgstage){border-color:#41403e;border-radius:var(--wob2)}
+body.st-paper .tr-body :is(.tip,.warn,.evaubox),body.st-paper .hbody :is(.tip,.warn){border-width:2px;border-radius:var(--wob2)}
+body.st-paper .setbtn{border-radius:50% 45% 52% 48%/48% 52% 45% 50%}
+body.st-paper .setpanel,body.st-paper .hbox{border-radius:var(--wob2)}
+body.st-paper .pt-chip{border-radius:var(--wob);border:1.5px solid #41403e}
+body.st-paper a{color:var(--lt-acc)}
+body.st-paper .portal-link{color:var(--muted);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:4px}
+body.st-paper .tr-idx button{border-color:transparent;background:transparent;box-shadow:none}
+body.st-paper .tr-idx button.active{border-color:var(--lt-acc);background:var(--lt-soft)}

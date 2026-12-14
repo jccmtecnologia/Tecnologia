@@ -1,0 +1,107 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Ser ciudadano o ciudadana digital es usar la tecnología con <b>sentido crítico</b>, <b>respeto</b> y <b>responsabilidad</b>: distinguir una noticia de un bulo, respetar los derechos de quien crea, entender cómo decide una inteligencia artificial y con qué sesgos, hacer trámites y compras con seguridad y conocer el impacto ambiental de lo digital. Aquí vas a modelar cómo se propaga un bulo, mezclar obras con licencias Creative Commons, medir el sesgo de un clasificador automático, revisar una factura y calcular tu huella de carbono digital.</p>
+<div class="grid">
+<div class="card"><h3>📰 Noticias y bulos</h3><p>Clasifica titulares y mira cómo crece un bulo según cuánta gente lo comparte y cuánta lo verifica antes.</p><div class="formula">R = k · p</div></div>
+<div class="card"><h3>©️ Licencias y propiedad intelectual</h3><p>Elige una licencia Creative Commons y comprueba si puedes mezclar dos obras y con qué licencia.</p><div class="formula">BY · NC · ND · SA</div></div>
+<div class="card"><h3>🤖 Inteligencia artificial y sesgos</h3><p>Ajusta el umbral de un detector automático de bulos y mide sus aciertos y su sesgo entre dos grupos.</p><div class="formula">precisión = VP / (VP + FP)</div></div>
+<div class="card"><h3>🧾 Trámites, comercio y huella</h3><p>Revisa una factura con distintos tipos de IVA y calcula la huella de carbono de tus hábitos digitales.</p><div class="formula">total = base + IVA</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La <b>libertad de expresión</b> va unida a la responsabilidad: lo que difundes puede hacer daño aunque no lo hayas escrito tú.</li>
+<li>Que algo esté en internet no significa que puedas usarlo como quieras: mira siempre su <b>licencia</b>.</li>
+<li>Los algoritmos aprenden de datos hechos por personas: si los datos tienen <b>sesgos</b>, las decisiones también.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada control y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría F</b>: recorrido teórico del bloque de ciudadanía digital, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul>
+<p class="muted">Los titulares, mensajes, comercios y lugares de las simulaciones son inventados; los valores de consumo y emisiones son orientativos.</p></div>
+</section>
+
+<section class="panel" id="bulos">
+<h2>Simulación 1 · Noticias falsas y difusión</h2>
+<p>Un <b>bulo</b> es una información falsa que se difunde como si fuera cierta. Se propaga porque cada persona que lo comparte lo enseña a sus contactos y algunos de ellos vuelven a compartirlo. Si de media cada persona consigue que más de una lo reenvíe (<b>R &gt; 1</b>), el bulo crece sin parar; verificar antes de compartir lo frena.</p>
+<div class="lab">
+<div class="card"><h3>¿Qué tipo de texto es?</h3>
+<p id="tiTxt" class="mono" style="min-height:64px"></p>
+<div class="tr-actions" id="tiBt"></div>
+<p id="tiOut"></p>
+<div class="vrow"><div><button class="btn" type="button" id="tiSig">Siguiente →</button></div><div><p>Aciertos: <b id="tiPts">0 de 0</b></p></div></div>
+</div>
+<div class="card"><h3>Cómo se difunde un bulo</h3>
+<label for="dfK">Contactos que lo ven por cada persona que lo comparte: <b id="dfKV">5</b></label><input id="dfK" type="range" min="1" max="20" step="1" value="5">
+<label for="dfP">Probabilidad de que cada contacto lo comparta: <b id="dfPV">30</b> %</label><input id="dfP" type="range" min="0" max="100" step="1" value="30">
+<label for="dfV">Contactos que lo verifican antes y no lo comparten: <b id="dfVV">0</b> %</label><input id="dfV" type="range" min="0" max="100" step="5" value="0">
+<label for="dfN">Rondas de reenvío: <b id="dfNV">6</b></label><input id="dfN" type="range" min="1" max="12" step="1" value="6">
+<div class="svgstage" id="dfFig"></div>
+</div>
+</div>
+<div class="kgrid" id="dfKp"></div><p id="dfTxt"></p>
+</section>
+
+<section class="panel" id="licencias">
+<h2>Simulación 2 · Licencias y propiedad intelectual</h2>
+<p>Quien crea una obra tiene sus <b>derechos de autor</b> desde el momento en que la crea. Con una licencia <b>Creative Commons</b> decide qué permite hacer a los demás: siempre hay que citarle (<b>BY</b>), y puede prohibir el uso comercial (<b>NC</b>), las obras derivadas (<b>ND</b>) u obligar a compartir lo que hagas con la misma licencia (<b>SA</b>).</p>
+<div class="lab">
+<div class="card"><h3>Elige la licencia de tu obra</h3>
+<label for="lcCom">¿Permites el uso comercial?</label><select id="lcCom"><option value="1">Sí</option><option value="0">No (NC)</option></select>
+<label for="lcDer">¿Permites obras derivadas (adaptaciones, mezclas, traducciones)?</label><select id="lcDer"><option value="1">Sí</option><option value="sa">Sí, si se comparten igual (SA)</option><option value="0">No (ND)</option></select>
+<div class="kgrid" id="lcKp"></div>
+</div>
+<div class="card"><h3>¿Puedo mezclar estas dos obras?</h3>
+<div class="vrow"><div><label for="cbA">Licencia de la obra A</label><select id="cbA"></select></div><div><label for="cbB">Licencia de la obra B</label><select id="cbB"></select></div></div>
+<div class="kgrid" id="cbKp"></div><p id="cbTxt"></p>
+</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Tabla de combinaciones</h3><div id="cbTab" class="tblwrap"></div></div>
+</section>
+
+<section class="panel" id="ia">
+<h2>Simulación 3 · Inteligencia artificial y sesgos</h2>
+<p>Un detector automático de bulos da a cada mensaje una <b>puntuación</b> entre 0 y 1; si supera el <b>umbral</b>, lo marca como bulo. Se probó con 40 mensajes inventados: 20 en castellano (grupo A, muchos en los datos de entrenamiento) y 20 en otras lenguas (grupo B, escasos). Mira cuántos acierta y si se equivoca más con un grupo que con otro.</p>
+<div class="lab">
+<div class="card">
+<label for="iaU">Umbral: <b id="iaUV">0,50</b></label><input id="iaU" type="range" min="0.05" max="0.95" step="0.05" value="0.5">
+<label for="iaD">Datos de entrenamiento</label><select id="iaD"><option value="sesgado">Desequilibrados (pocos mensajes del grupo B)</option><option value="equilibrado">Equilibrados (se añadieron mensajes del grupo B)</option></select>
+<div id="iaMat" class="tblwrap"></div>
+<p id="iaTxt"></p>
+</div>
+<div class="card"><h3>Puntuaciones</h3><div class="svgstage" id="iaFig"></div></div>
+</div>
+<div class="kgrid" id="iaKp"></div>
+</section>
+
+<section class="panel" id="tramites">
+<h2>Simulación 4 · Trámites, comercio electrónico y huella de carbono</h2>
+<p>En una <b>compra en línea</b> la factura recoge la base imponible, el <b>IVA</b> de cada producto (21 % general, 10 % reducido, 4 % superreducido) y el total. Y todo lo digital consume energía: los centros de datos, las redes y la fabricación de los dispositivos tienen una <b>huella de carbono</b>.</p>
+<div class="lab">
+<div class="card"><h3>🧾 Factura de la tienda «Papelería Ejemplo»</h3>
+<div id="fcLin"></div>
+<label for="fcD">Descuento: <b id="fcDV">0</b> %</label><input id="fcD" type="range" min="0" max="50" step="5" value="0">
+<div id="fcTab" class="tblwrap"></div>
+</div>
+<div class="card"><h3>🌍 Huella de carbono digital (al año)</h3>
+<div class="vrow"><div><label for="hcH">Vídeo en streaming (h/día)</label><input id="hcH" type="text" value="2" inputmode="decimal"></div><div><label for="hcC">Correos al día</label><input id="hcC" type="text" value="20" inputmode="numeric"></div></div>
+<div class="vrow"><div><label for="hcK">Consumo del vídeo (kWh/h)</label><input id="hcK" type="text" value="0,08" inputmode="decimal"></div><div><label for="hcF">Factor de emisión (g CO₂/kWh)</label><input id="hcF" type="text" value="150" inputmode="decimal"></div></div>
+<div class="vrow"><div><label for="hcG">Por correo (g CO₂)</label><input id="hcG" type="text" value="4" inputmode="decimal"></div><div><label for="hcM">Fabricación del móvil (kg CO₂)</label><input id="hcM" type="text" value="60" inputmode="decimal"></div><div><label for="hcV">Vida útil (años)</label><input id="hcV" type="text" value="3" inputmode="decimal"></div></div>
+<div class="svgstage" id="hcFig"></div>
+<p class="muted">Valores por defecto orientativos: cambian según el dispositivo, la calidad del vídeo, la red y el año. Cámbialos si tienes datos mejores.</p>
+</div>
+</div>
+<div class="kgrid" id="fcKp"></div>
+<div class="kgrid" id="hcKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: difusión de un bulo, combinación de licencias, métricas de un clasificador, factura con IVA, huella del vídeo en streaming y coste anual de un dispositivo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📰 Difusión de un bulo</h3><div class="vrow"><div><label for="c1k">Contactos (k)</label><input id="c1k" type="text" value="5" inputmode="numeric"></div><div><label for="c1p">Probabilidad (%)</label><input id="c1p" type="text" value="30" inputmode="decimal"></div><div><label for="c1n">Rondas</label><input id="c1n" type="text" value="4" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>©️ Mezclar dos obras</h3><div class="vrow"><div><label for="c2a">Obra A</label><select id="c2a"></select></div><div><label for="c2b">Obra B</label><select id="c2b"></select></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🤖 Métricas de un clasificador</h3><div class="vrow"><div><label for="c3tp">VP</label><input id="c3tp" type="text" value="18" inputmode="numeric"></div><div><label for="c3fp">FP</label><input id="c3fp" type="text" value="6" inputmode="numeric"></div><div><label for="c3fn">FN</label><input id="c3fn" type="text" value="2" inputmode="numeric"></div><div><label for="c3tn">VN</label><input id="c3tn" type="text" value="14" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🧾 Factura</h3><div class="vrow"><div><label for="c4b">Base (€)</label><input id="c4b" type="text" value="100" inputmode="decimal"></div><div><label for="c4i">IVA (%)</label><input id="c4i" type="text" value="21" inputmode="decimal"></div><div><label for="c4d">Descuento (%)</label><input id="c4d" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🌍 Huella del streaming</h3><div class="vrow"><div><label for="c5h">Horas al día</label><input id="c5h" type="text" value="2" inputmode="decimal"></div><div><label for="c5k">kWh por hora</label><input id="c5k" type="text" value="0,08" inputmode="decimal"></div><div><label for="c5f">g CO₂/kWh</label><input id="c5f" type="text" value="150" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>📱 Coste anual de un dispositivo</h3><div class="vrow"><div><label for="c6p">Precio (€)</label><input id="c6p" type="text" value="300" inputmode="decimal"></div><div><label for="c6m">Fabricación (kg CO₂)</label><input id="c6m" type="text" value="60" inputmode="decimal"></div><div><label for="c6v">Años de uso</label><input id="c6v" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

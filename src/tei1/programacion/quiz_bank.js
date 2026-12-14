@@ -1,0 +1,87 @@
+/* ===== Banco de preguntas tipo test · programación ===== */
+LAB.quizBank={
+teoria:[
+{q:"¿Qué criterio de evaluación de TI I trabaja este laboratorio?",a:["5.3, programación textual", "4.1, sistemas mecánicos", "4.2, sistemas eléctricos"],c:0,e:"Conocer conceptos básicos de programación textual y mostrar la ejecución paso a paso."},
+{q:"Un programa es…",a:["Una secuencia de instrucciones escritas en un lenguaje de programación", "Un componente físico del ordenador", "Un conjunto de cables y sensores"],c:0,e:"El ordenador ejecuta las instrucciones una a una."},
+{q:"Un lenguaje interpretado…",a:["Se traduce y ejecuta línea a línea", "Se traduce entero a código máquina antes de ejecutarse", "No necesita traducción"],c:0,e:"Python y JavaScript son ejemplos; C se compila."},
+{q:"¿Qué hace un compilador?",a:["Traduce todo el programa a código máquina antes de ejecutarlo", "Ejecuta el programa línea a línea", "Corrige los errores lógicos"],c:0,e:"El resultado es un fichero ejecutable."},
+{q:"¿Qué es un algoritmo?",a:["Una secuencia finita de pasos que resuelve un problema", "Un tipo de variable", "Un error de sintaxis"],c:0,e:"Se diseña antes de codificarlo."},
+{q:"El orden correcto del proceso de desarrollo es…",a:["Analizar, diseñar, codificar, probar y depurar", "Depurar, codificar, analizar y probar", "Probar, analizar y diseñar"],c:0,e:"Cuando una prueba falla se vuelve a editar y depurar."},
+{q:"¿Cuáles son las tres estructuras básicas de control?",a:["Secuencia, selección y repetición", "Variable, tipo y operador", "Compilar, enlazar y ejecutar"],c:0,e:"if selecciona; while y for repiten."},
+{q:"En Python, ¿cómo se marca un bloque de instrucciones?",a:["Con la sangría", "Con llaves obligatorias", "Con punto y coma"],c:0,e:"La sangría indica qué líneas pertenecen al bloque."},
+{q:"¿Qué es la traza de un programa?",a:["El registro de la línea ejecutada y del estado de las variables en cada paso", "El tamaño del programa en bytes", "La lista de errores de sintaxis"],c:0,e:"Sirve para predecir el estado final."},
+{q:"El estado de un programa es…",a:["El valor de todas sus variables en un momento dado", "El nombre del fichero", "El lenguaje usado"],c:0,e:"Cada instrucción puede cambiarlo."},
+{q:"Un bucle que nunca termina se llama…",a:["Bucle infinito", "Bucle compilado", "Bucle local"],c:0,e:"Su condición nunca llega a ser falsa."},
+{q:"¿Para qué sirve una función?",a:["Para dividir el programa en módulos reutilizables y probables por separado", "Para hacer el programa más lento", "Para evitar usar variables"],c:0,e:"Es la base de la modularización."}
+],
+tipos:[
+{q:"¿Qué tipo tiene el resultado de 7 / 2?",a:["float", "int", "str"],c:0,e:"La división «/» siempre da un decimal: 3.5."},
+{q:"¿Cuánto vale 7 // 2?",a:["3", "3,5", "4"],c:0,e:"Es la división entera."},
+{q:"¿Cuánto vale 7 % 2?",a:["1", "3", "0"],c:0,e:"El resto de dividir 7 entre 2."},
+{q:"¿Cuánto vale 2 ** 3?",a:["8", "6", "9"],c:0,e:"Es 2 elevado a 3."},
+{q:"¿Qué operación se evalúa primero en 2 + 3 * 4?",a:["3 * 4", "2 + 3", "Ninguna: se hace de izquierda a derecha"],c:0,e:"El producto tiene precedencia sobre la suma: da 14."},
+{q:"¿Qué tipo tiene el valor True?",a:["bool", "int", "str"],c:0,e:"Los valores lógicos son True y False."},
+{q:"¿Qué ocurre al evaluar \"a\" + 1?",a:["Un TypeError", "Da \"a1\"", "Da 1"],c:0,e:"No se puede sumar un texto con un entero."},
+{q:"¿Cuántos valores distintos se pueden representar con 8 bits?",a:["256", "128", "8"],c:0,e:"2⁸ = 256, de 0 a 255."},
+{q:"¿Cómo se escribe 10 en binario?",a:["1010", "1001", "1100"],c:0,e:"8 + 2 = 10."},
+{q:"¿Qué resultado da 5 == 5.0?",a:["True", "False", "Un error"],c:0,e:"Comparan el valor numérico."},
+{q:"¿Qué devuelve not (3 > 2)?",a:["False", "True", "3"],c:0,e:"3 > 2 es True y not lo invierte."},
+{q:"Con a = 17 y b = 5, ¿qué relación cumplen a // b y a % b?",a:["a = (a // b)·b + a % b", "a = a // b + a % b", "a = (a // b)·(a % b)"],c:0,e:"17 = 3·5 + 2."}
+],
+traza:[
+{q:"Al ejecutar x = 3 y luego x = x + 2, ¿cuánto vale x?",a:["5", "3", "2"],c:0,e:"La segunda línea usa el valor anterior de x."},
+{q:"En un for i in range(4), ¿qué valores toma i?",a:["0, 1, 2 y 3", "1, 2, 3 y 4", "0, 1, 2, 3 y 4"],c:0,e:"range(4) no incluye el 4."},
+{q:"En range(1, 5), ¿qué valores toma i?",a:["1, 2, 3 y 4", "1, 2, 3, 4 y 5", "0, 1, 2, 3 y 4"],c:0,e:"El límite superior no se incluye."},
+{q:"Un while termina cuando…",a:["Su condición pasa a ser falsa", "Su condición pasa a ser verdadera", "Se ejecuta una vez"],c:0,e:"Si nunca es falsa, el bucle es infinito."},
+{q:"Con n = 3, s = 0 y for i in range(1, n + 1): s = s + i, ¿cuánto vale s al final?",a:["6", "3", "9"],c:0,e:"1 + 2 + 3 = 6."},
+{q:"¿Qué se necesita para predecir el estado final de un programa?",a:["El estado inicial y la traza de las instrucciones", "Solo el nombre del programa", "Solo el lenguaje"],c:0,e:"Se parte del estado inicial y se avanza paso a paso."},
+{q:"En if x > 3: … else: …, ¿cuántas ramas se ejecutan por cada paso?",a:["Una", "Las dos", "Ninguna"],c:0,e:"Solo la rama cuya condición se cumple."},
+{q:"¿Qué imprime print(2 + 3, \"a\")?",a:["5 a", "2 + 3 a", "5a"],c:0,e:"print separa los valores con un espacio."},
+{q:"Con a = 20: while a > 3: a = a // 2, ¿cuánto vale a al final?",a:["2", "5", "3"],c:0,e:"20 → 10 → 5 → 2."},
+{q:"¿Qué es una vuelta de un bucle?",a:["Una ejecución de su bloque", "Todo el programa", "Una variable"],c:0,e:"La condición se evalúa antes de cada vuelta."},
+{q:"Después de c = 0 y tres veces c += 1, ¿cuánto vale c?",a:["3", "1", "0"],c:0,e:"Cada ejecución suma 1."},
+{q:"Si el bucle contiene i % 2 == 0, ¿qué valores de i cumplen la condición?",a:["Los pares", "Los impares", "Los múltiplos de 3"],c:0,e:"Resto 0 al dividir entre 2."}
+],
+depura:[
+{q:"Un programa al que le falta «:» tras un if tiene un error…",a:["De sintaxis", "De ejecución", "Lógico"],c:0,e:"El programa ni siquiera arranca."},
+{q:"Dividir entre cero provoca un error…",a:["De ejecución", "De sintaxis", "Lógico"],c:0,e:"El programa se interrumpe al ejecutar esa línea."},
+{q:"Un programa que acaba pero da un resultado erróneo tiene un error…",a:["Lógico", "De sintaxis", "De compilación"],c:0,e:"Es el más difícil de detectar: hay que probar."},
+{q:"Una prueba consiste en…",a:["Comparar el resultado esperado con el obtenido", "Leer el código en silencio", "Borrar las variables"],c:0,e:"Si coinciden, la prueba se supera."},
+{q:"¿Qué son los casos límite?",a:["Los valores extremos o especiales, como cero o el máximo", "Los errores de sintaxis", "Las funciones sin parámetros"],c:0,e:"Suelen revelar errores que los casos normales no muestran."},
+{q:"Si una función supera 3 de 4 pruebas, ¿está bien?",a:["No: falla una prueba y hay que depurarla", "Sí, el 75 % es suficiente", "Sí, si no hay errores de sintaxis"],c:0,e:"Todas las pruebas deben superarse."},
+{q:"Para depurar un error lógico conviene…",a:["Hacer la traza y localizar la primera línea con un estado erróneo", "Reiniciar el ordenador", "Cambiar de lenguaje"],c:0,e:"Después se vuelven a pasar todas las pruebas."},
+{q:"¿Qué hace return en una función?",a:["Devuelve un valor a quien la llamó", "Imprime un valor por pantalla", "Define una variable global"],c:0,e:"La llamada se sustituye por ese valor."},
+{q:"Las variables definidas dentro de una función son…",a:["Locales: no existen fuera de ella", "Globales siempre", "Constantes"],c:0,e:"Cada llamada crea su propio entorno."},
+{q:"Para que range(1, n) llegue hasta n hay que escribir…",a:["range(1, n + 1)", "range(0, n)", "range(n)"],c:0,e:"El límite superior no se incluye."},
+{q:"¿Qué ventaja tiene modularizar?",a:["Se escriben y prueban partes pequeñas y se reutilizan", "El programa ocupa más", "No hace falta probar"],c:0,e:"También se reparte el trabajo en equipo."},
+{q:"f(f(2)) con f(x) = x + 1 vale…",a:["4", "3", "2"],c:0,e:"f(2) = 3 y f(3) = 4."}
+],
+iot:[
+{q:"En un sistema IoT, el sensor…",a:["Mide una magnitud del entorno", "Almacena los datos para siempre", "Sustituye a la red"],c:0,e:"Las otras partes son el dispositivo, la red y la plataforma."},
+{q:"¿Qué significa IoT?",a:["Internet de las cosas", "Interfaz de operación técnica", "Instrucción de orden temporal"],c:0,e:"Objetos cotidianos conectados a una red."},
+{q:"¿Cuántos bits tiene una trama serie 8N1?",a:["10", "8", "9"],c:0,e:"1 de inicio + 8 de datos + 1 de parada."},
+{q:"¿Qué fracción de una trama 8N1 son datos útiles?",a:["80 %", "100 %", "50 %"],c:0,e:"8 de 10 bits."},
+{q:"Si se duplican los baudios, el tiempo por byte…",a:["Se reduce a la mitad", "Se duplica", "No cambia"],c:0,e:"t = bits / baudios."},
+{q:"¿Qué protocolo usa publicación y suscripción a temas mediante un broker?",a:["MQTT", "UART", "SPI"],c:0,e:"El sensor publica y las aplicaciones se suscriben."},
+{q:"¿Cuántos hilos de datos tiene I2C?",a:["2 (SDA y SCL)", "4", "1"],c:0,e:"Los dispositivos se distinguen por su dirección."},
+{q:"¿Qué protocolo de bus usa una línea de selección por dispositivo?",a:["SPI", "I2C", "MQTT"],c:0,e:"Usa MOSI, MISO, SCK y CS."},
+{q:"Con QoS 0 en MQTT…",a:["El mensaje se envía como máximo una vez, sin confirmación", "Se garantiza la entrega única", "Se envía siempre dos veces"],c:0,e:"QoS 1 confirma con PUBACK; QoS 2 usa cuatro paquetes."},
+{q:"Un sensor que envía cada 60 s genera al día…",a:["1440 mensajes", "60 mensajes", "86 400 mensajes"],c:0,e:"86 400 / 60 = 1440."},
+{q:"Un conversor de 10 bits distingue…",a:["1024 niveles", "100 niveles", "10 niveles"],c:0,e:"2¹⁰ = 1024."},
+{q:"Para ahorrar datos y energía en un sensor conviene…",a:["Enviar menos a menudo o agrupar medidas", "Aumentar las cabeceras", "Enviar cada segundo"],c:0,e:"Se reduce el número de mensajes y de cabeceras."}
+],
+calculos:[
+{q:"¿Cómo se pasa un decimal a binario?",a:["Dividiendo entre 2 y leyendo los restos de abajo arriba", "Multiplicando por 10", "Sumando sus cifras"],c:0,e:"Es el método de las divisiones sucesivas."},
+{q:"¿Cuánto es 255 en hexadecimal?",a:["FF", "EE", "100"],c:0,e:"15·16 + 15 = 255."},
+{q:"¿Cuánto es 1010 de binario a decimal?",a:["10", "12", "5"],c:0,e:"8 + 2 = 10."},
+{q:"A 9600 baudios y 10 bits por trama, un byte tarda…",a:["1,04 ms", "10 ms", "0,1 ms"],c:0,e:"10 / 9600 = 0,00104 s."},
+{q:"Si el periodo de envío es de 30 s, los mensajes al día son…",a:["2880", "30", "8640"],c:0,e:"86 400 / 30 = 2880."},
+{q:"Con 64 B por mensaje y 2880 mensajes al día, los bytes al día son…",a:["184 320", "5760", "64 000"],c:0,e:"2880 · 64 = 184 320."},
+{q:"La resolución de un conversor de 10 bits con 5 V es…",a:["≈ 4,9 mV", "5 V", "≈ 0,5 mV"],c:0,e:"5 / 1024 = 4,88 mV."},
+{q:"El código de un conversor de 8 bits (5 V) para 2,5 V es…",a:["128", "255", "64"],c:0,e:"2,5 / (5/256) = 128."},
+{q:"¿Cuántos bits mínimos hacen falta para contar hasta 300?",a:["9", "8", "10"],c:0,e:"2⁸ = 256 < 301 ≤ 2⁹ = 512."},
+{q:"Si el número de bits del conversor sube en uno, la resolución…",a:["Se reduce a la mitad", "Se duplica", "No cambia"],c:0,e:"Hay el doble de niveles."},
+{q:"Enviar 1000 bytes a 115 200 baudios en 8N1 tarda…",a:["≈ 0,087 s", "≈ 1 s", "≈ 8,7 s"],c:0,e:"1000 · 10 / 115 200 = 0,0868 s."},
+{q:"Un mensaje de 100 B cada 10 s durante 1 día suma…",a:["864 000 B", "8640 B", "86 400 B"],c:0,e:"8640 mensajes · 100 B."}
+]
+};

@@ -1,0 +1,67 @@
+/* ===== Laboratorio de electrónica digital combinacional ===== */
+.svgstage{background:#0a1524;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px}
+.svgstage svg{display:block;width:100%;height:auto}
+body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgba(var(--sink),.30));border:1px solid rgba(var(--hi),.16)}
+.btn[aria-pressed="true"]{background:var(--act);border-color:var(--act-line)}
+.calcout{margin-top:10px;font-size:14px}.calcout p{margin:6px 0}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}
+.csteps li{margin:6px 0}
+.edtool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.edcat select{max-width:330px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.edwrap{display:grid;grid-template-columns:170px minmax(0,1fr) 250px;gap:12px;align-items:start}
+.edpal{padding:10px;display:flex;flex-direction:column;gap:6px}
+.edpal :is(h3,h4){margin:6px 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.edpal button{text-align:left;font-size:13.5px;padding:6px 8px}
+.edstage{touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.edstage:focus-visible{box-shadow:0 0 0 2px #6cc4ff}
+.edmsg{min-height:1.4em;margin:6px 2px;font-size:14px;color:var(--muted)}
+.edprop{padding:12px 14px;font-size:14px}.edprop h3{margin:0 0 8px}.edprop label{display:block;margin-top:8px}
+.edprop select,.edprop input[type=text]{width:100%}.edprop ul{padding-left:18px;margin:6px 0}.edprop li{margin:3px 0}
+.edrow{display:flex;gap:8px;margin:6px 0}.edrow input,.edrow select{flex:1;min-width:0}
+.edok{color:var(--green)}.edko{color:var(--red)}
+.ednarrow{display:none}
+@media (max-width:1240px){.edwrap{grid-template-columns:160px minmax(0,1fr)}.edprop{grid-column:2}}
+@media (max-width:980px){.edwrap{grid-template-columns:1fr}.edprop{grid-column:auto}.edpal{flex-direction:row;flex-wrap:wrap}.edpal :is(h3,h4){width:100%}}
+@media (max-width:700px){.ednarrow{display:block}}
+.panel input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
+body.glass .panel input[type=text]{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}
+.btn.ppbtn[aria-pressed="true"],.btn.ttbtn[aria-pressed="true"]{background:var(--act)!important;border-color:var(--act-line)!important;color:#fff!important;box-shadow:0 0 0 2px rgba(var(--acc),.25)}
+.pauitem{display:grid;grid-template-columns:minmax(0,1fr) 130px 170px;gap:8px;align-items:center;margin:8px 0}
+.pauitem select,.pauitem input{width:100%}
+@media (max-width:640px){.pauitem{grid-template-columns:1fr 1fr}.pauitem>span{grid-column:1/-1}}
+.calcgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pabr{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.pabr h4{margin:4px 0 2px;font-size:14px}
+.tblwrap{overflow-x:auto}.tblwrap table{width:100%;border-collapse:collapse;font-size:14px}
+.tblwrap th,.tblwrap td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tblwrap th:first-child,.tblwrap td:first-child{text-align:left}
+input[type=range]:disabled{opacity:.4}
+.panel h2 .badge,.card h3 .badge{font-size:11px;vertical-align:middle;margin-left:6px}
+.k3row{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}.k3row>span{font-size:13px;color:var(--muted)}.k3h>span{font-weight:700}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+.bitrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bitbtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0e1a2b;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px}
+.bitbtn b{font-size:17px;color:var(--ink)}
+.bitbtn.on{background:rgba(126,232,180,.18);border-color:#7ee8b4}.bitbtn.on b{color:#7ee8b4}
+.bitbtn small{font-size:10px;color:var(--muted)}
+.ttab{border-collapse:collapse;font-family:ui-monospace,monospace;font-size:14px;margin:4px 0}
+.ttab th,.ttab td{padding:3px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.ttab th.out,.ttab td.out{border-left:2px solid var(--line);font-weight:700}
+.ttab td.m,.ttab th.m{color:var(--muted);font-size:12px}
+.ttab td.one{color:#7ee8b4}
+.ttab tr.hl td{background:rgba(255,194,122,.16)}
+.ttab tr.bad td.out{background:rgba(255,138,138,.22)}
+.ttab td.ed{cursor:pointer;background:rgba(108,196,255,.08)}.ttab td.ed:hover{background:rgba(108,196,255,.2)}
+.kmapst svg{max-width:420px;margin:0 auto}
+.grpl{display:flex;flex-wrap:wrap;gap:8px}.grpl span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:2px solid;font-weight:700}
+.sumtab td{min-width:22px}
+
+/* dos figuras en paralelo en la teoría */
+.figrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:700px){.figrow{grid-template-columns:1fr}}
+/* los selectores con etiquetas largas pasan a otra línea en el móvil */
+#blT,#puG{flex-wrap:wrap;height:auto}
+/* los mapas de Karnaugh no se estiran a todo el ancho */
+.kfig{max-width:420px;margin:0 auto}
+.kfig figure{margin-left:0;margin-right:0}

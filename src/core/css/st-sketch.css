@@ -1,0 +1,38 @@
+/* ===== Estilo Boceto (body.st-sketch) =====
+   Inspirado en Wired Elements (https://wiredjs.com): aspecto de esquema a lápiz, trazo doble, rellenos rayados y papel cuadriculado.
+   Hecho solo con CSS: no usa sus componentes web, así que no cambia el HTML ni el comportamiento de los controles. */
+body.st-sketch{--pen:#2b2b2b;--paper:#fff;--card:#fff;--ink:#2b2b2b;--muted:#5f5f5f;
+ --rough:3px 9px 4px 8px/8px 4px 9px 3px;--rough2:9px 3px 8px 4px/4px 8px 3px 9px;
+ --dbl:3px 3px 0 -1px #fff,3px 3px 0 0 var(--pen);--dbl-lg:5px 5px 0 -1px #fff,5px 5px 0 0 var(--pen);
+ --hatch:repeating-linear-gradient(-55deg,rgba(var(--lt-acc-rgb),.42) 0 1.6px,transparent 1.6px 6px);
+ font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:17px;color:var(--pen);
+ background:#fff linear-gradient(rgba(var(--lt-acc-rgb),.07) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,rgba(var(--lt-acc-rgb),.07) 1px,transparent 1px) 0 0/22px 22px}
+body.st-sketch :is(.formula,.eq,.kv,.readout b,.hudbox,.tr-body .eqb,.hbody .eqb){font-family:ui-monospace,Menlo,monospace}
+body.st-sketch header{border-bottom:2px solid var(--pen);box-shadow:0 4px 0 -2px #fff,0 4px 0 -1px var(--pen)}
+body.st-sketch h2{text-decoration:underline wavy rgba(var(--lt-acc-rgb),.55);text-decoration-thickness:1.5px;text-underline-offset:6px}
+body.st-sketch .panel{background:#fff;border:2px solid var(--pen);border-radius:var(--rough);box-shadow:var(--dbl-lg)}
+body.st-sketch :is(.card,.pt-card,.kcard,.stbox,.chal,.quizq,.qfb,.vcard,.step,.readout div,.pr-bar,.tr-idx,.pt-blocks div,.setpanel,.hbox,.pop,
+ .tr-body :is(.tip,.warn,.evaubox,details),.hbody :is(.tip,.warn)){border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl)}
+body.st-sketch :is(.formula,.tr-body .eqb,.hbody .eqb){border:1.5px dashed var(--pen);border-left:4px solid var(--pen);border-radius:var(--rough2);background:#fff}
+body.st-sketch :is(nav button,.btn,.qopt,.labsel button,.quizq button,.htabs button,.edpal button,.set-sty label){
+ font-family:inherit;font-size:1em;font-weight:400;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough);
+ box-shadow:var(--dbl);transition:transform .12s,box-shadow .12s}
+body.st-sketch :is(nav button,.btn,.qopt,.labsel button,.quizq button,.htabs button,.edpal button):hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 -1px #fff,4px 4px 0 0 var(--pen)}
+body.st-sketch :is(nav button,.btn,.qopt,.labsel button):active{transform:translate(2px,2px);box-shadow:none}
+body.st-sketch :is(nav button.active,.btn.primary,.btn[aria-pressed="true"],.labsel button.active,.tr-idx button.active,.htabs button[aria-selected=true],.seg button.active,.seg button.on,.set-sty label:has(input:checked)){
+ background:#fff var(--hatch);color:var(--pen);border-color:var(--pen);font-weight:700}
+body.st-sketch .tr-idx button{border:1.5px solid transparent;background:transparent;font-family:inherit;box-shadow:none}
+body.st-sketch .tr-idx button.active{border-color:var(--pen)}
+body.st-sketch :is(input[type=number],input[type=text],select){font-family:inherit;font-size:16px;color:var(--pen);background:#fff;border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl)}
+body.st-sketch .seg{border:2px solid var(--pen);border-radius:var(--rough);background:#fff}
+body.st-sketch .seg button{font-family:inherit}
+body.st-sketch :is(.stage,.cw,.svgstage){border:2px solid var(--pen);border-radius:var(--rough2);box-shadow:var(--dbl-lg)}
+body.st-sketch .pt-chip{border:1.5px solid var(--pen);border-radius:var(--rough)}
+body.st-sketch :is(.pt-bar i,.qbar i,.tr-prog i){background:var(--hatch),rgba(var(--lt-acc-rgb),.25)}
+body.st-sketch .pt-bar,body.st-sketch .qbar,body.st-sketch .tr-prog{border:1.5px solid var(--pen);background:#fff}
+body.st-sketch .tr-body :is(th,td){border:1.5px solid var(--pen)}
+body.st-sketch .setbtn{border:2px solid var(--pen);border-radius:50% 46% 52% 48%/48% 53% 47% 52%;box-shadow:var(--dbl)}
+body.st-sketch .helpbtn{border:2px solid var(--pen);box-shadow:var(--dbl)}
+body.st-sketch a{color:var(--lt-acc)}
+body.st-sketch .portal-link{text-decoration:underline;text-underline-offset:4px}

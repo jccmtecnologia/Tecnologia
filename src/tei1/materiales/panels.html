@@ -1,0 +1,162 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Todo producto empieza por una decisión: <b>de qué material se hace y cómo se fabrica</b>. Aquí vas a comparar materiales técnicos y nuevos materiales, elegir el más adecuado para una pieza con criterios técnicos y de sostenibilidad, estimar la huella de su ciclo de vida, controlar la calidad de una serie y preparar su fabricación digital con seguridad.</p>
+<div class="grid">
+<div class="card"><h3>🧪 Propiedades</h3><p>Densidad, rigidez, resistencia, conductividad, precio y huella de carbono de catorce materiales de siete familias.</p><div class="formula">E/ρ · σ/ρ</div></div>
+<div class="card"><h3>⚖️ Selección</h3><p>La sección y la masa que necesita cada material para un tirante o una ménsula, y una clasificación por masa, coste y huella.</p><div class="formula">A = máx(n·F/σ, F·L/(E·δ))</div></div>
+<div class="card"><h3>♻️ Ciclo de vida</h3><p>Huella de carbono de un producto desde la materia prima hasta el fin de su vida, con contenido reciclado y reciclaje final.</p><div class="formula">CO₂ = Σ fases</div></div>
+<div class="card"><h3>📏 Calidad y fabricación</h3><p>Control estadístico de una serie, lectura del pie de rey, impresión 3D, elección de la técnica de fabricación y seguridad en el taller.</p><div class="formula">Cpk = mín(LSS−x̄, x̄−LSI)/3s</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un material se elige por sus <b>propiedades</b> (mecánicas, térmicas, eléctricas), por su <b>coste</b> y por su <b>impacto ambiental</b>, y además tiene que poder fabricarse con la técnica disponible.</li>
+<li>Lo que importa casi nunca es una propiedad aislada, sino una <b>propiedad por unidad de masa o de coste</b>: un material menos rígido puede dar una pieza más ligera si es mucho menos denso.</li>
+<li>La calidad se <b>mide</b>: cada cota tiene una tolerancia y un proceso es capaz cuando casi todas las piezas caen dentro de ella.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido teórico del bloque de materiales y fabricación, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="propiedades">
+<h2>Simulación 1 · Propiedades y clasificación de los materiales</h2>
+<p>Elige un material y observa sus propiedades y su familia. La gráfica compara la propiedad que elijas en los catorce materiales. Indica también el volumen de una pieza para ver su masa, el coste del material y su huella de carbono.</p>
+<div class="lab">
+<div class="card">
+<label for="mpM">Material</label><select id="mpM"></select>
+<label for="mpV">Volumen de la pieza V: <b id="mpVV">500</b> cm³</label><input id="mpV" type="range" min="10" max="5000" step="10" value="500">
+<label for="mpP">Propiedad de la gráfica</label><select id="mpP"><option value="rho">Densidad ρ</option><option value="E">Módulo de elasticidad E</option><option value="sy">Resistencia σ</option><option value="Esp">Rigidez específica E/ρ</option><option value="Ssp">Resistencia específica σ/ρ</option><option value="k">Conductividad térmica k</option><option value="precio">Precio por kilo</option><option value="co2">Huella de CO₂ por kilo</option></select>
+<div class="playbar"><button class="btn" type="button" id="mpRes">↺ Valores del ejemplo</button></div>
+<p id="mpTxt"></p>
+</div>
+<div class="card"><h3>Comparación de los materiales</h3><div class="svgstage" id="mpFig"></div></div>
+</div>
+<div class="kgrid" id="mpKp"></div>
+</section>
+
+<section class="panel" id="seleccion">
+<h2>Simulación 2 · Selección de materiales</h2>
+<p>Una pieza debe soportar una carga sin romperse (con un <b>coeficiente de seguridad n</b>) y sin deformarse más de lo permitido. Para cada material se calcula la sección mínima que cumple las dos condiciones, y con ella la masa, el coste y la huella. Da un peso a cada criterio y obtén la clasificación. El vidrio y la alúmina no entran: son <b>frágiles</b> y rompen sin aviso a tracción o flexión.</p>
+<div class="lab">
+<div class="card">
+<label for="slModo">Tipo de pieza</label><select id="slModo"><option value="tirante">Tirante a tracción (sección cualquiera)</option><option value="voladizo">Ménsula de sección cuadrada con carga en el extremo</option></select>
+<div class="vrow"><div><label for="slF">Carga F: <b id="slFV">10</b> <span id="slFU">kN</span></label><input id="slF" type="range" min="1" max="50" step="1" value="10"></div>
+<div><label for="slL">Longitud L: <b id="slLV">2</b> <span id="slLU">m</span></label><input id="slL" type="range" min="0.5" max="5" step="0.1" value="2"></div></div>
+<div class="vrow"><div><label for="slD">Deformación máxima δ: <b id="slDV">1</b> mm</label><input id="slD" type="range" min="0.2" max="10" step="0.1" value="1"></div>
+<div><label for="slN">Coeficiente de seguridad n: <b id="slNV">2</b></label><input id="slN" type="range" min="1" max="4" step="0.1" value="2"></div></div>
+<div class="vrow"><div><label for="slWm">Peso de la masa: <b id="slWmV">3</b></label><input id="slWm" type="range" min="0" max="5" step="1" value="3"></div>
+<div><label for="slWc">Peso del coste: <b id="slWcV">2</b></label><input id="slWc" type="range" min="0" max="5" step="1" value="2"></div>
+<div><label for="slWh">Peso de la huella: <b id="slWhV">2</b></label><input id="slWh" type="range" min="0" max="5" step="1" value="2"></div></div>
+<div class="playbar"><button class="btn" type="button" id="slRes">↺ Valores del ejemplo</button></div>
+<p id="slTxt"></p>
+</div>
+<div class="card"><h3>Puntuación de los seis mejores</h3><div class="svgstage" id="slFig"></div></div>
+</div>
+<div class="kgrid" id="slKp"></div>
+<div class="card" style="margin-top:14px"><h3>Clasificación completa</h3><div class="tblwrap" id="slTab"></div></div>
+</section>
+
+<section class="panel" id="ciclo">
+<h2>Simulación 3 · Ciclo de vida y huella de carbono</h2>
+<p>Estima la huella de carbono de un producto en cada fase de su <b>ciclo de vida</b>: obtención de la materia prima, fabricación, transporte, uso y fin de vida. El material reciclado de partida y el reciclaje final reducen la huella porque evitan producir material nuevo.</p>
+<div class="lab">
+<div class="card">
+<label for="cvM">Material principal</label><select id="cvM"></select>
+<div class="vrow"><div><label for="cvMa">Masa del producto m: <b id="cvMaV">2</b> kg</label><input id="cvMa" type="range" min="0.1" max="20" step="0.1" value="2"></div>
+<div><label for="cvR">Contenido reciclado r: <b id="cvRV">0</b> %</label><input id="cvR" type="range" min="0" max="100" step="5" value="0"></div></div>
+<label for="cvP">Proceso de fabricación</label><select id="cvP"></select>
+<label for="cvD">Distancia de transporte D: <b id="cvDV">1500</b> km</label><input id="cvD" type="range" min="0" max="20000" step="100" value="1500">
+<label for="cvT">Medio de transporte</label><select id="cvT"></select>
+<div class="vrow"><div><label for="cvPo">Potencia en uso P: <b id="cvPoV">20</b> W</label><input id="cvPo" type="range" min="0" max="500" step="5" value="20"></div>
+<div><label for="cvH">Horas de uso al año: <b id="cvHV">1000</b> h</label><input id="cvH" type="range" min="0" max="8760" step="20" value="1000"></div>
+<div><label for="cvA">Vida útil: <b id="cvAV">5</b> años</label><input id="cvA" type="range" min="1" max="20" step="1" value="5"></div></div>
+<div class="vrow"><div><label for="cvF">Factor de la red eléctrica f: <b id="cvFV">0,15</b> kg CO₂e/kWh</label><input id="cvF" type="range" min="0" max="0.8" step="0.01" value="0.15"></div>
+<div><label for="cvE">Reciclaje al final de la vida: <b id="cvEV">50</b> %</label><input id="cvE" type="range" min="0" max="100" step="5" value="50"></div></div>
+<div class="playbar"><button class="btn" type="button" id="cvRes">↺ Valores del ejemplo</button></div>
+</div>
+<div class="card"><h3>Huella por fases</h3><div class="svgstage" id="cvFig"></div><p id="cvTxt"></p></div>
+</div>
+<div class="kgrid" id="cvKp"></div>
+</section>
+
+<section class="panel" id="calidad">
+<h2>Simulación 4 · Control de calidad y metrología</h2>
+<h3>A · Control estadístico de una serie</h3>
+<p>Una máquina fabrica ejes con una cota nominal y una tolerancia. El proceso tiene una <b>dispersión</b> σ y puede estar <b>descentrado</b>. Toma una muestra, mide las piezas y decide si el proceso es <b>capaz</b> (Cpk ≥ 1,33).</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="qcNom">Cota nominal: <b id="qcNomV">20</b> mm</label><input id="qcNom" type="range" min="5" max="100" step="1" value="20"></div>
+<div><label for="qcTol">Tolerancia ±t: <b id="qcTolV">0,05</b> mm</label><input id="qcTol" type="range" min="0.01" max="0.5" step="0.01" value="0.05"></div></div>
+<div class="vrow"><div><label for="qcMu">Descentrado del proceso: <b id="qcMuV">0</b> mm</label><input id="qcMu" type="range" min="-0.2" max="0.2" step="0.005" value="0"></div>
+<div><label for="qcS">Dispersión del proceso σ: <b id="qcSV">0,01</b> mm</label><input id="qcS" type="range" min="0.002" max="0.1" step="0.001" value="0.01"></div></div>
+<label for="qcN">Tamaño de la muestra n: <b id="qcNV">30</b> piezas</label><input id="qcN" type="range" min="5" max="60" step="1" value="30">
+<div class="playbar"><button class="btn" type="button" id="qcNew">🎲 Nueva muestra</button><button class="btn" type="button" id="qcRes">↺ Valores del ejemplo</button></div>
+<p id="qcTxt"></p>
+</div>
+<div class="card"><h3>Histograma de las medidas</h3><div class="svgstage" id="qcFig"></div><details><summary>Medidas de la muestra (mm)</summary><p class="qclist" id="qcList"></p></details></div>
+</div>
+<div class="kgrid" id="qcKp"></div>
+<h3>B · Lectura del pie de rey</h3>
+<p>El <b>nonio</b> del pie de rey divide el milímetro en n partes. La lectura es la división de la regla principal que queda a la izquierda del cero del nonio más la división del nonio que coincide con una de la regla, multiplicada por la apreciación.</p>
+<div class="lab">
+<div class="card">
+<label for="pnN">Divisiones del nonio n</label><select id="pnN"><option value="10">10 (apreciación 0,1 mm)</option><option value="20" selected>20 (apreciación 0,05 mm)</option><option value="50">50 (apreciación 0,02 mm)</option></select>
+<label for="pnL">Regla principal L₀: <b id="pnLV">23</b> mm</label><input id="pnL" type="range" min="0" max="150" step="1" value="23">
+<label for="pnK">División del nonio que coincide k: <b id="pnKV">7</b></label><input id="pnK" type="range" min="0" max="19" step="1" value="7">
+</div>
+<div class="card"><h3>Escala y nonio</h3><div class="svgstage" id="pnFig"></div><p id="pnTxt"></p></div>
+</div>
+<div class="kgrid" id="pnKp"></div>
+</section>
+
+<section class="panel" id="fabricacion">
+<h2>Simulación 5 · Fabricación digital y seguridad</h2>
+<h3>A · Presupuesto de una impresión 3D</h3>
+<p>La impresora deposita un hilo de plástico capa a capa. Las <b>paredes</b> (perímetros) se imprimen macizas y el interior con un <b>relleno</b> parcial. Estima el filamento, el tiempo, la energía y el coste de una pieza.</p>
+<div class="lab">
+<div class="card">
+<label for="fdF">Forma</label><select id="fdF"><option value="prisma">Prisma a × b × c</option><option value="cilindro">Cilindro de diámetro a y altura c</option></select>
+<div class="vrow"><div><label for="fdA">a: <b id="fdAV">40</b> mm</label><input id="fdA" type="range" min="5" max="150" step="1" value="40"></div>
+<div class="fdB"><label for="fdB">b: <b id="fdBV">20</b> mm</label><input id="fdB" type="range" min="5" max="150" step="1" value="20"></div>
+<div><label for="fdC">c (altura): <b id="fdCV">10</b> mm</label><input id="fdC" type="range" min="1" max="150" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="fdR">Relleno: <b id="fdRV">20</b> %</label><input id="fdR" type="range" min="0" max="100" step="5" value="20"></div>
+<div><label for="fdH">Altura de capa: <b id="fdHV">0,2</b> mm</label><input id="fdH" type="range" min="0.08" max="0.4" step="0.02" value="0.2"></div>
+<div><label for="fdP">Perímetros: <b id="fdPV">2</b></label><input id="fdP" type="range" min="1" max="6" step="1" value="2"></div></div>
+<div class="vrow"><div><label for="fdQ">Caudal de la boquilla: <b id="fdQV">8</b> mm³/s</label><input id="fdQ" type="range" min="2" max="20" step="1" value="8"></div>
+<div><label for="fdPr">Precio del filamento: <b id="fdPrV">20</b> €/kg</label><input id="fdPr" type="range" min="10" max="60" step="1" value="20"></div></div>
+<p class="muted">PLA de 1,75 mm (1,24 g/cm³), ancho de extrusión 0,4 mm, impresora de 120 W y 1,5 €/h de uso de la máquina (orientativos).</p>
+</div>
+<div class="card"><h3>Pieza por capas</h3><div class="svgstage" id="fdFig"></div><p id="fdTxt"></p></div>
+</div>
+<div class="kgrid" id="fdKp"></div>
+<h3>B · ¿Qué técnica conviene para N piezas?</h3>
+<p>Cada técnica tiene un <b>coste fijo</b> (preparación, programación, molde) y un <b>coste por pieza</b>. Compara dos técnicas: a partir del <b>punto de equilibrio</b> N* compensa la de menor coste por pieza.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="tcA">Técnica 1</label><select id="tcA"></select></div><div><label for="tcB">Técnica 2</label><select id="tcB"></select></div></div>
+<label for="tcN">Número de piezas N: <b id="tcNV">500</b></label><input id="tcN" type="range" min="1" max="10000" step="1" value="500">
+<p id="tcTxt"></p>
+</div>
+<div class="card"><h3>Coste total frente al número de piezas</h3><div class="svgstage" id="tcFig"></div></div>
+</div>
+<div class="kgrid" id="tcKp"></div>
+<h3>C · Seguridad e higiene en el taller</h3>
+<p>Antes de usar una máquina o un producto hay que conocer sus <b>riesgos</b> y las <b>medidas de protección</b>. Elige un proceso.</p>
+<div class="lab">
+<div class="card"><label for="sgP">Proceso</label><select id="sgP"></select><p class="muted">Sigue siempre las normas del taller y las instrucciones del profesorado y del fabricante.</p></div>
+<div class="card"><div id="sgOut"></div></div>
+</div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: masa, coste y huella de una pieza, tensión y alargamiento, sección de un tirante, capacidad de un proceso, punto de equilibrio y contenido reciclado. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🧱 Masa, coste y huella</h3><label for="c1m">Material</label><select id="c1m"></select><label for="c1v">Volumen V (cm³)</label><input id="c1v" type="text" value="250" inputmode="decimal"><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📐 Tensión y alargamiento</h3><div class="vrow"><div><label for="c2f">F (N)</label><input id="c2f" type="text" value="5000" inputmode="decimal"></div><div><label for="c2a">A (mm²)</label><input id="c2a" type="text" value="50" inputmode="decimal"></div><div><label for="c2e">E (GPa)</label><input id="c2e" type="text" value="210" inputmode="decimal"></div><div><label for="c2l">L (mm)</label><input id="c2l" type="text" value="1000" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔩 Sección de un tirante</h3><label for="c3m">Material</label><select id="c3m"></select><div class="vrow"><div><label for="c3f">F (kN)</label><input id="c3f" type="text" value="20" inputmode="decimal"></div><div><label for="c3n">Coeficiente n</label><input id="c3n" type="text" value="2" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📏 Capacidad de un proceso</h3><label for="c4l">Medidas (mm) separadas por punto y coma</label><input id="c4l" type="text" value="20,01; 19,99; 20,02; 20,00; 19,98; 20,01" inputmode="text"><div class="vrow"><div><label for="c4n">Nominal (mm)</label><input id="c4n" type="text" value="20" inputmode="decimal"></div><div><label for="c4t">Tolerancia ±t (mm)</label><input id="c4t" type="text" value="0,05" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>⚖️ Punto de equilibrio</h3><div class="vrow"><div><label for="c5a">Coste fijo 1 (€)</label><input id="c5a" type="text" value="0" inputmode="decimal"></div><div><label for="c5b">Coste por pieza 1 (€)</label><input id="c5b" type="text" value="3" inputmode="decimal"></div><div><label for="c5c">Coste fijo 2 (€)</label><input id="c5c" type="text" value="4000" inputmode="decimal"></div><div><label for="c5d">Coste por pieza 2 (€)</label><input id="c5d" type="text" value="0,4" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>♻️ Contenido reciclado</h3><label for="c6m">Material</label><select id="c6m"></select><div class="vrow"><div><label for="c6k">Masa (kg)</label><input id="c6k" type="text" value="10" inputmode="decimal"></div><div><label for="c6r">Reciclado (%)</label><input id="c6r" type="text" value="60" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

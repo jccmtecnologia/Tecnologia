@@ -1,0 +1,19 @@
+/* Fuentes oficiales (pie de todas las páginas) y fuentes de consulta (asignatura y laboratorios): botón, ventana y tabla. */
+.fx-foot{background:none;border:0;padding:6px 4px;margin-top:4px;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fx-foot:hover{color:var(--ink)}
+.fx-ctx{margin:14px 0 0}
+.fx-dlg{width:min(860px,calc(100% - 24px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
+.fx-dlg::backdrop{background:rgba(0,0,0,.6)}
+.fx-in{padding:18px 20px}
+.fx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.fx-head h2{margin:0;font-size:22px;color:var(--ink)}
+.fx-tab{width:100%;border-collapse:collapse;font-size:15px}
+.fx-tab th,.fx-tab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--ink)}
+.fx-tab th{font-weight:700}
+.fx-tab td:first-child{width:38%;overflow-wrap:anywhere}
+.fx-tab a{color:var(--cyan);font-weight:700}
+.fx-pend,.fx-dlg p{color:var(--muted)}
+.fx-dlg p{margin:12px 0 0;font-size:14px}
+.fx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:600px){.fx-in{padding:14px}.fx-tab td:first-child{width:45%}}
+@media print{.fx-foot,.fx-ctx,.fx-dlg{display:none!important}}

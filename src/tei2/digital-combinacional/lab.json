@@ -1,0 +1,87 @@
+{
+ "subject": "tei2",
+ "id": "digital-combinacional",
+ "icon": "🔢",
+ "title": "Laboratorio de Electrónica Digital Combinacional",
+ "short": "Electrónica digital combinacional",
+ "block": "D.2",
+ "card": "Numeración y suma binaria, puertas en simbología ASA y DIN, álgebra de Boole, tablas de verdad desde un enunciado, Karnaugh con indiferencias, diseño con NAND y NOR, editor de circuitos con retos y bloques combinacionales.",
+ "saberes": "D · Sistemas eléctricos y electrónicos: electrónica digital combinacional, diseño y simplificación con mapas de Karnaugh, experimentación en simuladores.",
+ "criterio": "4.5",
+ "docTitle": "Laboratorio de Electrónica Digital Combinacional · Tecnología e Ingeniería II",
+ "description": "Laboratorio interactivo de electrónica digital combinacional: sistemas de numeración, puertas lógicas en simbología ASA y DIN, álgebra de Boole, tablas de verdad, formas canónicas, mapas de Karnaugh con indiferencias, diseño con puertas NAND y NOR, editor de circuitos con retos y bloques combinacionales. Tecnología e Ingeniería II, Castilla-La Mancha.",
+ "h1": "🔢 Laboratorio de Electrónica Digital Combinacional",
+ "lead": "Tecnología e Ingeniería II · 2.º Bachillerato. Pasa de un enunciado a la tabla de verdad, simplifica con Karnaugh agrupando tú los unos y monta el circuito con puertas NAND o NOR, con el estilo de los ejercicios de la PAU de Castilla-La Mancha.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería II · Electrónica digital combinacional<br>Uso educativo. Puertas ideales, sin retardos.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría D"
+  },
+  {
+   "id": "numeracion",
+   "label": "Numeración"
+  },
+  {
+   "id": "puertas",
+   "label": "Puertas y Boole"
+  },
+  {
+   "id": "tabla",
+   "label": "Del enunciado a la tabla"
+  },
+  {
+   "id": "karnaugh",
+   "label": "Karnaugh"
+  },
+  {
+   "id": "diseno",
+   "label": "Diseño con puertas"
+  },
+  {
+   "id": "editor",
+   "label": "🛠️ Editor"
+  },
+  {
+   "id": "bloques",
+   "label": "Bloques"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Electrónica digital combinacional",
+  "p": "Teoría adaptada a Tecnología e Ingeniería II en Castilla-La Mancha: saberes básicos, criterio 4.5, lo que pide la PAU de la UCLM, problemas resueltos y formulario."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un laboratorio: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios. Incluye un <b>Simulacro PAU</b> de electrónica digital (con la expresión escrita y comprobada) y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "scripts": [
+  "util.js",
+  "logic.js",
+  "figs.js",
+  "dl.js",
+  "sims_numeracion.js",
+  "sims_puertas.js",
+  "sims_tabla.js",
+  "sims_karnaugh.js",
+  "sims_diseno.js",
+  "sims_editor.js",
+  "sims_bloques.js",
+  "sims_calculos.js",
+  "evau.js"
+ ]
+}
