@@ -113,25 +113,15 @@ try:
     if habia_catalogo:
         # con el catálogo presente: cambiar su contenido curricular no cambia ningún artefacto de TI I ni de TI II
         c = json.load(open(cat, encoding='utf-8'))
-        for el in c['elementos']:
-            if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
+        for el in c['elementos']: el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(cat, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rc_ = build(R, *salida('catalogo_alterado')); hc = huellas(os.path.join(T, 'catalogo_alterado'))
-        f2ti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
-        labti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k not in f2ti1(h)}
-        ok(rc_.returncode == 0 and labti1(hc) == labti1(hf) and de(hc, 'tei2') == de(hf, 'tei2'),
-           f'los laboratorios de TI I no consumen el catálogo curricular F2: alterar ti1.json no cambia sus {len(labti1(hf))} artefactos ni los de TI II')
-        cambian_ti1 = {k for k in f2ti1(hf) if f2ti1(hc).get(k) != f2ti1(hf)[k]}
-        ok(len(f2ti1(hf)) == 4 and cambian_ti1 == set(f2ti1(hf)),
-           f'solo cambian las 4 páginas y descargas F2 de TI I, que sí leen el catálogo ({sorted(cambian_ti1)})')
+        ok(rc_.returncode == 0 and de(hc, 'tei1') == de(hf, 'tei1') and de(hc, 'tei2') == de(hf, 'tei2'),
+           'el laboratorio de TI I no consume el catálogo curricular de F2: alterar ti1.json no cambia ningún artefacto de TI I ni de TI II')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/ti1.json'), cat)
     else:
         ok(rf.returncode == 0 and set(de(hf, 'tei1')) == e1, 'TI I se compila completa sin el catálogo curricular de F2 (clm-d83-2022/ti1.json no está en esta rama)')
-    f2_ti1 = {k for k in de(hf, 'tei1') if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
-    ok(len(f2_ti1) == 4 and 'dist/tei1/profesorado/index.html' in f2_ti1
-       and 'dist/tei1/profesorado/calculadora/index.html' in f2_ti1
-       and 'dist/tei1/profesorado/evaluaciones/index.html' in f2_ti1,
-       f'TI I genera sus 3 páginas y plantilla F2, sin vistas adicionales {sorted(f2_ti1)}')
+    ok(not os.path.exists(os.path.join(T, 'completo/dist/tei1/profesorado')), 'TI I no genera página de profesorado (F2) ni depende de ella')
     catd = os.path.join(R, 'src/curriculo/clm-d83-2022/dsdo.json')
     if ok(os.path.exists(catd), 'existe el catálogo curricular de Desarrollo Digital (F2) para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catd, encoding='utf-8'))
@@ -259,18 +249,6 @@ try:
     json.dump(m, open(lj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     aj = os.path.join(R2, 'src/tei1/asignatura.json'); s = json.load(open(aj, encoding='utf-8')); s['labs'].insert(1, {'id': 'cc-copia', 'block': 'D'})
     json.dump(s, open(aj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    # F2 exige correspondencia y SCORM por cada laboratorio: duplicamos las entradas
-    # de corriente continua para que el laboratorio sintético mantenga un fixture válido.
-    cp = os.path.join(R2, 'src/tei1/f2/correspondencias.json')
-    if os.path.exists(cp):
-        data = json.load(open(cp, encoding='utf-8'))
-        original = next(x for x in data['correspondencias'] if x['actividad'] == 'lab:corriente-continua')
-        duplicate = dict(original); duplicate['id'] = 'corr-test-cc-copia'; duplicate['actividad'] = 'lab:cc-copia'
-        data['correspondencias'].append(duplicate)
-        scorm = next(x for x in data['scorm'] if x['actividad'] == 'scorm:corriente-continua')
-        duplicate_scorm = dict(scorm); duplicate_scorm['actividad'] = 'scorm:cc-copia'
-        data['scorm'].append(duplicate_scorm)
-        json.dump(data, open(cp, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     rl = build(R2, '--subjects', 'tei1', *salida('dos_ok')); romper(R2, 'src/tei1/cc-copia/theory.js')
     rb = build(R2, '--subjects', 'tei1', '--tolerante', *salida('dos_roto'))
     h_ok, h_ro = huellas(os.path.join(T, 'dos_ok')), huellas(os.path.join(T, 'dos_roto'))
