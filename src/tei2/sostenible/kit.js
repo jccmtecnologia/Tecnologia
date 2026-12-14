@@ -1,1 +1,0 @@
-../informaticos/kit.js

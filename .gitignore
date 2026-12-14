@@ -1,9 +1,0 @@
-dist/
-out/
-shots/
-__pycache__/
-*.pyc
-node_modules/
-*.construyendo/
-
-*.previa/
