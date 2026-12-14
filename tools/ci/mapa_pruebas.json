@@ -54,7 +54,8 @@
     "test_dsdo_ciudadania",
     "test_dsdo_f2",
     "test_aislamiento",
-    "test_build_seguro"
+    "test_build_seguro",
+    "test_electronics_model"
   ],
   "suite_tests": [
     {
@@ -418,6 +419,13 @@
       "id": "test_build_seguro",
       "path": "tools/test_build_seguro.py",
       "scope": "Build · rutas de salida, sustitución con rollback, indexación y ejecutor sin omisiones",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_electronics_model",
+      "path": "tools/test_electronics_model.py",
+      "scope": "PoC TIN1 · motor de banco electrónico",
       "required": true,
       "dependencies": []
     }
@@ -1075,7 +1083,8 @@
       "test_tei1_auto",
       "test_tei1_sos",
       "test_tei1_proy",
-      "test_build_seguro"
+      "test_build_seguro",
+      "test_electronics_model"
     ],
     "DSDO": [
       "test_dsdo_redes",
