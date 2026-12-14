@@ -66,8 +66,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A38": "src/tei1/automaticos/theory.js",
             "A39": "src/tei1/sostenible/theory.js",
             "A40": "src/tei1/proyectos/theory.js",
+            "A41": "src/tei1/f2/correspondencias.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 41)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 42)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -367,6 +368,14 @@ class SelectorRulesTests(unittest.TestCase):
         for path in ("src/curriculo/clm-d83-2022/ti.json", "src/curriculo/clm-d83-2022/ti1.json"):
             with self.subTest(path=path):
                 self.assertNotIn("test_dsdo_f2", self.plan([path])["selected_tests"])
+
+    def test_ti1_f2_change_selects_f2_and_portal_contracts(self):
+        p = self.plan(["src/tei1/f2/correspondencias.json"])
+        self.assertEqual(set(p["selected_tests"]), {"test_tei1_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+        self.assertEqual(p["path_decisions"][0]["rule"], "A41")
+        self.assertFalse(p["global_required"])
+        self.assertEqual(p["scopes"], ["F2"])
+        self.assertEqual(classify_scope("src/tei1/f2/correspondencias.json"), "F2")
 
     def test_dsdo_shared_config_and_unknown_paths_are_global(self):
         p = self.plan(["src/dsdo/asignatura.json"])

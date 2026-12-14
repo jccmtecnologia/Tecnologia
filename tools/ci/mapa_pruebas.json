@@ -25,6 +25,7 @@
     "test_fuentes_enlaces",
     "test_guarda_f2",
     "test_profesorado",
+    "test_tei1_f2",
     "test_portales_docencia",
     "test_contexto_navegacion",
     "test_motor_evaluacion",
@@ -207,6 +208,13 @@
       "id": "test_profesorado",
       "path": "tools/test_profesorado.py",
       "scope": "F2 · página del profesorado",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_f2",
+      "path": "tools/test_tei1_f2.py",
+      "scope": "F2 · correspondencias y herramientas docentes de TIN1",
       "required": true,
       "dependencies": []
     },
@@ -973,6 +981,20 @@
       ]
     },
     {
+      "id": "A41",
+      "description": "F2 de Tecnología e Ingeniería I: correspondencias de los siete laboratorios con el catálogo publicado y herramientas docentes",
+      "patterns": [
+        "src/tei1/f2/"
+      ],
+      "tests": [
+        "test_tei1_f2",
+        "test_profesorado",
+        "test_portales_docencia",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1031,6 +1053,7 @@
       "test_fuentes_enlaces",
       "test_guarda_f2",
       "test_profesorado",
+      "test_tei1_f2",
       "test_portales_docencia",
       "test_contexto_navegacion",
       "test_motor_evaluacion",

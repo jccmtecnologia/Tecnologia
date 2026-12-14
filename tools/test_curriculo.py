@@ -4,7 +4,7 @@ import copy,json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from validar_curriculo import validate as validate_catalog
-from validar_correspondencias import validate as validate_corr,load_labs
+from validar_correspondencias import validate as validate_corr,load_labs,parse_criterion_codes
 def read(path):
     with open(os.path.join(ROOT,path),encoding="utf-8") as f: return json.load(f)
 CAT=read("src/curriculo/clm-d83-2022/ti.json")
@@ -16,6 +16,12 @@ def re_(data,cat=None): return validate_corr(data,cat or CAT,ASSIGN,LABS)
 def expect(ok,msg):
     if not ok: raise AssertionError(msg)
 def run():
+    codes,issues=parse_criterion_codes("1.1 a 1.5, 3.1 y 3.2")
+    expect(not issues and codes=={"1.1","1.2","1.3","1.4","1.5","3.1","3.2"},"R-14: intervalos inclusivos y códigos enumerados")
+    _,issues=parse_criterion_codes("1.5 a 1.1")
+    expect(bool(issues),"R-15: se rechaza un intervalo descendente")
+    _,issues=parse_criterion_codes("1.1 a 2.3")
+    expect(bool(issues),"R-16: se rechaza un intervalo entre bloques distintos")
     errors,warnings=validate_catalog(CAT)
     expect(not errors,"C-01: "+str(errors)); expect(not warnings,"C-01: no debe haber pendientes")
     expect(sum(len(x.get("saberes",[])) for x in CAT["elementos"] if x["tipo"]=="bloque")==16,"C-02: se esperan 16 saberes")
