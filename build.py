@@ -908,6 +908,18 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
+    # La PoC electrónica se publica como demo estática independiente, fuera de la navegación y de los módulos productivos.
+    # Se copian únicamente los tres recursos ejecutables; README y pruebas permanecen en el repositorio.
+    demo_src = os.path.join(ROOT, 'poc', 'tin1-electronics')
+    demo_files = ('index.html', 'electronics-model.js', 'electronics-ui.js')
+    demo_missing = [name for name in demo_files if not os.path.isfile(os.path.join(demo_src, name))]
+    if demo_missing:
+        sys.exit('PoC electrónica incompleta; faltan archivos: ' + ', '.join(demo_missing))
+    demo_dst = os.path.join(DIST, 'poc', 'tin1-electronics')
+    os.makedirs(demo_dst, exist_ok=True)
+    for name in demo_files:
+        shutil.copy2(os.path.join(demo_src, name), os.path.join(demo_dst, name))
+    print('  PoC electrónica: demo independiente ·', ', '.join(demo_files))
     subjects, shortcuts, singles = [], [], []
     docencia_tools = []   # herramientas F2 realmente generadas; alimenta el índice docente sin rutas duplicadas
     for sid in sids:
