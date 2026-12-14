@@ -31,6 +31,7 @@ else
 fi
 if node tools/test_pau_store.mjs; then pasan=$((pasan+1)); else fallos="$fallos test_pau_store"; fi
 if node tools/test_pau_v2.mjs; then pasan=$((pasan+1)); else fallos="$fallos test_pau_v2"; fi
+if node poc/tin1-electronics/tests/test_electronics_model.js; then pasan=$((pasan+1)); else fallos="$fallos test_electronics_model"; fi
 if python3 tools/test_pau_v2_validator.py; then pasan=$((pasan+1)); else fallos="$fallos test_pau_v2_validator"; fi
 nfallan=0; for f in $fallos; do nfallan=$((nfallan+1)); done
 nomit=0; for f in $omitidas; do nomit=$((nomit+1)); done
