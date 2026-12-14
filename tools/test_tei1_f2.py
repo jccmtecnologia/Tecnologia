@@ -4,7 +4,7 @@ import json, os, re, sys, zipfile
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(D, 'tools'))
 from validar_catalogos import validate as validar_cat
-from validar_correspondencias import validate as validar_corr, load_labs
+from validar_correspondencias import validate as validar_corr, load_labs, parse_criterion_codes
 
 fails = []
 def ok(cond, msg):
@@ -29,6 +29,9 @@ CRIT = [e for e in CAT['elementos'] if e['tipo'] == 'criterio']
 COMP = [e for e in CAT['elementos'] if e['tipo'] == 'competencia']
 
 # A. Contrato curricular y correspondencias.
+codigos, errores_rango = parse_criterion_codes(next(x for x in LABS.values() if x["id"] == "proyectos")["criterio"])
+ok(not errores_rango and codigos == {"1.1", "1.2", "1.3", "1.4", "1.5", "3.1", "3.2"},
+   "proyectos: expansión exacta de 1.1 a 1.5 y 3.1–3.2")
 errs, _ = validar_cat(CAT)
 ok(not errs and CAT.get('estado') == 'publicado' and CAT.get('version') == '0.2.0',
    f'catálogo TIN1: válido y publicado v0.2.0 {errs[:2]}')
