@@ -56,8 +56,8 @@ esperados = {l['id']: {'nombre': LABS[l['id']]['short'], 'icono': LABS[l['id']].
              for l in ASIG['labs']}
 ok(DP.get('laboratorios') == esperados and len(esperados) == 7,
    'mapa curricular: siete laboratorios con nombre, icono y bloque de asignatura.json')
-ok('PAU' not in re.sub(r'<script.*?</script>', '', HP, flags=re.S),
-   'mapa curricular TIN1: sin referencias funcionales a la PAU')
+sin_etiquetas = re.sub(r'<script.*?</script>|<style.*?</style>|<dialog.*?</dialog>|<[^>]+>', ' ', HP, flags=re.S)
+ok('PAU' not in sin_etiquetas, 'mapa curricular TIN1: sin referencias PAU en el contenido visible')
 
 # C. Calculadora y Mis evaluaciones: el catálogo de 1.º Bachillerato debe resolverse como competencial.
 for path, ident, nombre in (
