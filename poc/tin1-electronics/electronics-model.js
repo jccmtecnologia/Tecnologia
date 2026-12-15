@@ -2,15 +2,18 @@
 const TYPES={resistor:{label:"Resistencia",terminals:["A","B"],value:100,unit:"Ω"},capacitor:{label:"Condensador",terminals:["+","−"],value:100,unit:"µF"},supply:{label:"Segunda fuente",terminals:["+","−"],value:3,unit:"V"},led:{label:"LED",terminals:["Ánodo","Cátodo"],value:2,unit:"V"},switch:{label:"Interruptor",terminals:["A","B"],value:1,unit:"estado"},inductor:{label:"Bobina",terminals:["A","B"],value:10,unit:"mH"}};
 function makeComponent(type,id){if(!TYPES[type])throw new RangeError("Componente no admitido");return{id,type,label:TYPES[type].label,terminals:TYPES[type].terminals.map((name,index)=>({id:id+":"+index,name})),value:TYPES[type].value,enabled:true};}
 function calculateCircuit(components,wires,sourceVoltage=6){
- const resistors=components.filter(c=>c.type==="resistor");
- if(components.some(c=>c.type!=="resistor"))return{valid:false,current:0,voltage:0,reason:"Este modelo admite por ahora resistencias e interruptores. Condensadores, LED, bobinas y fuentes adicionales requieren modelos específicos."};
+ if(!Array.isArray(components)||!Array.isArray(wires))return{valid:false,current:0,voltage:0,reason:"Componentes y conexiones deben ser listas."};
+ if(!Number.isFinite(sourceVoltage)||sourceVoltage<=0)return{valid:false,current:0,voltage:0,reason:"La tensión de la fuente debe ser positiva y finita."};
+ if(components.some(c=>!["resistor","switch"].includes(c.type)))return{valid:false,current:0,voltage:0,reason:"El análisis DC admite resistencias e interruptores ideales. Condensadores, LED, bobinas y fuentes adicionales requieren modelos específicos."};
  const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p},union=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)};
  wires.forEach(w=>union(w.a,w.b));
+ // Un interruptor cerrado equivale a un conductor ideal; uno abierto no une sus nodos.
+ components.filter(c=>c.type==="switch"&&c.enabled).forEach(c=>union(c.id+":0",c.id+":1"));
  const node=x=>find(x);
  const sourceP=node("SRC:0"),sourceN=node("SRC:1");
  if(sourceP===sourceN)return{valid:false,current:0,voltage:0,reason:"La fuente está cortocircuitada: revisa las conexiones."};
+ const resistors=components.filter(c=>c.type==="resistor");
  const edges=resistors.map(c=>({id:c.id,a:node(c.id+":0"),b:node(c.id+":1"),r:Number(c.value)}));
- if(components.some(c=>c.type==="switch"&&!c.enabled))return{valid:false,current:0,voltage:0,reason:"El interruptor abierto interrumpe el circuito. Las medidas son cero si está en serie; la topología se validará en la siguiente iteración."};
  if(edges.some(e=>!Number.isFinite(e.r)||e.r<=0))return{valid:false,current:0,voltage:0,reason:"Todas las resistencias deben tener un valor positivo."};
  const adjacency=new Map();for(const e of edges){if(!adjacency.has(e.a))adjacency.set(e.a,[]);if(!adjacency.has(e.b))adjacency.set(e.b,[]);adjacency.get(e.a).push(e.b);adjacency.get(e.b).push(e.a)}
  const seen=new Set([sourceP]),queue=[sourceP];while(queue.length){const n=queue.shift();for(const next of adjacency.get(n)||[])if(!seen.has(next)){seen.add(next);queue.push(next)}}
