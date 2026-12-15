@@ -50,7 +50,14 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 ## Estado actual de partida
 
 El motor existente resuelve redes resistivas lineales DC mediante análisis nodal. La instrumentación y el osciloscopio son actualmente visuales y no están conectados eléctricamente al circuito. CA, RLC, transitorios, medidas insertadas en ramas y Arduino todavía no están implementados. Estos límites se mantendrán explícitos hasta que cada capacidad disponga de modelo y pruebas.
-\n\n## Osciloscopio — incremento inicial\n\nEl osciloscopio de dos canales representa la tensión de la fuente y la corriente total calculada. En CA genera dos ciclos de régimen sinusoidal permanente usando magnitudes RMS convertidas a pico y el desfase de corriente devuelto por el modelo. En CC muestra niveles constantes. Las trazas se ocultan atenuadas cuando el circuito no es válido. Esta vista es una representación matemática del modelo, no una captura de señal física ni un osciloscopio transitorio.\n\nPruebas específicas: `node poc/tin1-electronics/tests/test_oscilloscope.js`.\n
+
+
+## Osciloscopio — incremento inicial
+
+El osciloscopio de dos canales representa la tensión de la fuente y la corriente total calculada. En CA genera dos ciclos de régimen sinusoidal permanente usando magnitudes RMS convertidas a pico y el desfase de corriente devuelto por el modelo. En CC muestra niveles constantes. Las trazas se ocultan atenuadas cuando el circuito no es válido. Esta vista es una representación matemática del modelo, no una captura de señal física ni un osciloscopio transitorio.
+
+Pruebas específicas: `node poc/tin1-electronics/tests/test_oscilloscope.js`.
+
 
 ## Esquema eléctrico sincronizado — incremento inicial
 
