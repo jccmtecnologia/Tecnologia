@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const O=require("../oscilloscope.js");
-const ac=O.samples({amplitudeRms:10,frequency:50,timeSeconds:1/25,count:5});
+const ac=O.samples({amplitudeRms:10,frequency:50,timeSeconds:1/50,count:5});
 assert.equal(ac.length,5);
 assert.ok(Math.abs(ac[1]-Math.SQRT2*10)<1e-10);
 assert.ok(Math.abs(ac[3]+Math.SQRT2*10)<1e-10);
