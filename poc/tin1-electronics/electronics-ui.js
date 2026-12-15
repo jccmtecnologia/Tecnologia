@@ -1,4 +1,4 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,lastResult=null,guidedSession=null,guidedBackup=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope;
+(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,lastResult=null,guidedSession=null,guidedBackup=null,arduino=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
 function position(index){const col=index%5,row=Math.floor(index/5);return{x:245+col*112,y:310+row*88}}
 function terminals(c){const p=position(components.indexOf(c));return[{x:p.x-30,y:p.y+23},{x:p.x+30,y:p.y+23}]}
@@ -79,5 +79,17 @@ components.forEach(c=>{const item=document.createElement("div");item.className="
 $("modeDC").addEventListener("click",()=>{mode="dc";$("modeDC").classList.add("primary");$("modeAC").classList.remove("primary");$("modeDC").setAttribute("aria-pressed","true");$("modeAC").setAttribute("aria-pressed","false");$("frequency").disabled=true;draw()});$("modeAC").addEventListener("click",()=>{mode="ac";$("modeAC").classList.add("primary");$("modeDC").classList.remove("primary");$("modeAC").setAttribute("aria-pressed","true");$("modeDC").setAttribute("aria-pressed","false");$("frequency").disabled=false;draw()});$("frequency").addEventListener("change",()=>{frequency=Number($("frequency").value);draw()});$("sourceVoltage").addEventListener("change",()=>{sourceVoltage=Number($("sourceVoltage").value);draw()});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;draw()}));
 $("wireMode").addEventListener("click",()=>{$("message").textContent="Pulsa un terminal de componente y después el terminal con el que quieres conectarlo.";pending=null});
-$("clearWires").addEventListener("click",()=>{wires=[];pending=null;draw()});$("reset").addEventListener("click",()=>{components=[];wires=[];selected=null;pending=null;next=1;draw()});draw();
+$("clearWires").addEventListener("click",()=>{wires=[];pending=null;draw()});$("reset").addEventListener("click",()=>{components=[];wires=[];selected=null;pending=null;next=1;draw()});
+function setArduinoStatus(text){const node=$("arduinoStatus");if(node)node.textContent=text}
+$("arduinoConnect").addEventListener("click",async()=>{
+ if(!window.EducAppArduinoSerial){setArduinoStatus("Adaptador serie no disponible.");return}
+ if(!arduino)arduino=new window.EducAppArduinoSerial.ArduinoSerial({
+  onStatus:status=>{setArduinoStatus(status==="connected"?"Placa conectada · 115200 baudios":"Placa desconectada");$("arduinoConnect").disabled=status==="connected";$("arduinoDisconnect").disabled=status!=="connected"},
+  onData:data=>{$("arduinoReading").textContent="A"+data.channel+" · "+data.raw+"/"+data.max+" · "+(data.value*100).toFixed(1)+" % · "+data.board},
+  onError:error=>setArduinoStatus("Trama/serie: "+error.message)
+ });
+ try{setArduinoStatus("Solicitando permiso de puerto…");await arduino.connect()}catch(error){setArduinoStatus(error.message);$("arduinoConnect").disabled=false;$("arduinoDisconnect").disabled=true}
+});
+$("arduinoDisconnect").addEventListener("click",async()=>{if(arduino)await arduino.disconnect()});
+draw();
 })();
