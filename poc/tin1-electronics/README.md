@@ -49,7 +49,7 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 
 ## Estado actual de partida
 
-El motor existente resuelve redes resistivas lineales DC mediante análisis nodal. La instrumentación y el osciloscopio son actualmente visuales y no están conectados eléctricamente al circuito. CA, RLC, transitorios, medidas insertadas en ramas y Arduino todavía no están implementados. Estos límites se mantendrán explícitos hasta que cada capacidad disponga de modelo y pruebas.
+El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA, aún sin integración en la interfaz. Arduino/serie sigue pendiente.
 
 
 ## Osciloscopio — incremento inicial
