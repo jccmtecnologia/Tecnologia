@@ -49,7 +49,7 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 
 ## Estado actual de partida
 
-El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA integrado en la interfaz: permite iniciar una práctica, cargar su circuito de referencia, avanzar por predicción, medida y reflexión, y salir recuperando el montaje libre que estaba activo. Las reflexiones quedan registradas sin calificación automática. Arduino/serie sigue pendiente.
+El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA integrado en la interfaz: permite iniciar una práctica, cargar su circuito de referencia, avanzar por predicción, medida y reflexión, y salir recuperando el montaje libre que estaba activo. Las reflexiones quedan registradas sin calificación automática. La lectura opcional de un potenciómetro Arduino ya dispone de adaptador Web Serial y firmware de ejemplo; la validación con placa física real sigue pendiente.
 
 
 ## Osciloscopio — incremento inicial
@@ -76,3 +76,19 @@ Este incremento entrega el motor y sus pruebas unitarias, pero todavía no incor
 El panel de prácticas permite seleccionar e iniciar las dos experiencias del catálogo. Al comenzar, conserva una copia del montaje libre y carga los componentes, conexiones, modo y parámetros de la práctica en el mismo modelo eléctrico que alimenta el banco y el esquema. La salida de la práctica restaura el montaje libre anterior. Las medidas se comprueban contra tolerancias del catálogo y las reflexiones se registran para revisión docente. La integración está embebida en `index.html` porque el empaquetado actual de la PoC solo copia los tres archivos estáticos previstos; no se modifica `build.py` ni ningún workflow.
 
 Validación ejecutada en Node 24: `test_guided_experiments.js`, `test_electronics_model.js` y `test_oscilloscope.js`; además, comprobación sintáctica de los módulos y ejecución de `python3 build.py`. La prueba automatizada de interacción real en navegador queda pendiente: el entorno de validación no dispone de Playwright, Puppeteer ni jsdom.
+
+
+## Integración Arduino — lectura analógica inicial
+
+El panel Arduino conecta, bajo acción explícita del usuario, con una placa compatible mediante Web Serial a 115200 baudios. La conexión requiere un navegador compatible (por ejemplo, Chrome o Edge) y un contexto seguro HTTPS o localhost. Si Web Serial no está disponible, el banco y las prácticas simuladas siguen funcionando sin cambios.
+
+El firmware de ejemplo está en `arduino/potentiometer_json_v1.ino`. Para Arduino UNO/Nano clásico de ADC de 10 bits, conecta los extremos del potenciómetro a 5V y GND y el cursor a A0; alimenta la placa por USB. El firmware transmite una línea JSON cada 100 ms. No conectes cargas ni actuadores a los pines de E/S.
+
+Contrato serie v1 (una trama por línea):
+```json
+{"version":1,"type":"analog","board":"uno","channel":0,"raw":512,"max":1023,"value":0.500489}
+```
+
+El adaptador valida versión, tipo, placa, canal, rango ADC, longitud y coherencia de la lectura normalizada. Las lecturas se muestran como valor bruto y porcentaje normalizado; no se consideran medidas calibradas y no modifican la fuente ni accionan el circuito simulado. La desconexión es explícita y los errores de trama se notifican sin detener el simulador.
+
+Prueba específica sin hardware: `node poc/tin1-electronics/tests/test_arduino_serial.js`. La conexión física, permisos reales y lectura de una placa no se declaran validados hasta probarlos con hardware real.
