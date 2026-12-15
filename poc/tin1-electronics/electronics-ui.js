@@ -17,15 +17,15 @@ function chooseTerminal(id){if(!pending){pending=id;$("message").textContent="Te
 
 function guidedButton(label,handler){const b=document.createElement("button");b.className="action";b.textContent=label;b.addEventListener("click",handler);return b}
 function renderGuided(){
- const host=$("guidedPanel");if(!host||!root.GuidedExperiments)return;host.replaceChildren();
+ const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();
  const heading=document.createElement("div");heading.className="guided-heading";heading.textContent="PRÁCTICAS GUIADAS";host.append(heading);
  if(!guidedSession){
   const select=document.createElement("select");select.id="guidedSelect";select.className="guided-select";
-  root.GuidedExperiments.list().forEach(e=>{const o=document.createElement("option");o.value=e.id;o.textContent=e.title+" · "+e.level;select.append(o)});
+  window.GuidedExperiments.list().forEach(e=>{const o=document.createElement("option");o.value=e.id;o.textContent=e.title+" · "+e.level;select.append(o)});
   const start=guidedButton("Iniciar práctica",()=>startGuided(select.value));host.append(select,start);
   const hint=document.createElement("p");hint.className="guided-hint";hint.textContent="El modo guiado carga un montaje de práctica y conserva temporalmente tu montaje libre para restaurarlo al salir.";host.append(hint);return;
  }
- const experiment=root.GuidedExperiments.get(guidedSession.experimentId);
+ const experiment=window.GuidedExperiments.get(guidedSession.experimentId);
  const title=document.createElement("strong");title.textContent=experiment.title;host.append(title);
  const progress=document.createElement("p");progress.className="guided-hint";progress.textContent="Paso "+Math.min(guidedSession.currentStep+1,experiment.steps.length)+" de "+experiment.steps.length;host.append(progress);
  if(guidedSession.status==="completed"){
@@ -41,7 +41,7 @@ function renderGuided(){
  const submit=guidedButton(step.kind==="measurement"?"Comprobar medida":"Enviar respuesta",()=>{
   try{
    const value=answer?answer.value:null;
-   const result=root.GuidedExperiments.submit(guidedSession,value,lastResult);
+   const result=window.GuidedExperiments.submit(guidedSession,value,lastResult);
    const feedback=document.createElement("p");feedback.className="guided-feedback";feedback.textContent=result.answer.feedback;
    const old=host.querySelector(".guided-feedback");if(old)old.remove();
    host.insertBefore(feedback,submit);
@@ -54,9 +54,9 @@ function renderGuided(){
  host.append(submit,guidedButton("Salir de la práctica",exitGuided));
 }
 function startGuided(id){
- const experiment=root.GuidedExperiments.get(id);
+ const experiment=window.GuidedExperiments.get(id);
  guidedBackup={components:JSON.parse(JSON.stringify(components)),wires:JSON.parse(JSON.stringify(wires)),next,selected,mode,frequency,sourceVoltage};
- guidedSession=root.GuidedExperiments.createSession(id);
+ guidedSession=window.GuidedExperiments.createSession(id);
  components=experiment.circuit.components.map(c=>{const item=model.makeComponent(c.type,c.id);item.value=c.value;return item});
  wires=experiment.circuit.wires.map((w,i)=>({a:w[0],b:w[1],color:["red","black","blue","green"][i%4]}));
  next=Math.max(1,...components.map(c=>Number(c.id.replace(/^\\D+/,""))+1||1));selected=null;pending=null;
