@@ -49,7 +49,7 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 
 ## Estado actual de partida
 
-El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA, aún sin integración en la interfaz. Arduino/serie sigue pendiente.
+El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA integrado en la interfaz: permite iniciar una práctica, cargar su circuito de referencia, avanzar por predicción, medida y reflexión, y salir recuperando el montaje libre que estaba activo. Las reflexiones quedan registradas sin calificación automática. Arduino/serie sigue pendiente.
 
 
 ## Osciloscopio — incremento inicial
@@ -69,3 +69,10 @@ Se añade una segunda representación esquemática alimentada por el mismo estad
 Se incorpora `guided-experiments.js` con un catálogo inicial de dos prácticas: Ley de Ohm en CC y resonancia de un RLC serie ideal en CA. El motor gestiona sesiones, pasos de predicción, comprobación de medidas numéricas con tolerancia y reflexiones abiertas. Las reflexiones quedan registradas para revisión docente; no reciben una calificación automática.
 
 Este incremento entrega el motor y sus pruebas unitarias, pero todavía no incorpora la selección ni la interfaz de ensayos en el banco visual. Los circuitos de catálogo son especificaciones de montaje; la conexión automática con el modelo y la interfaz se abordará en un incremento posterior. Prueba específica: `node poc/tin1-electronics/tests/test_guided_experiments.js`.
+
+
+## Integración inicial de ensayos guiados en la interfaz
+
+El panel de prácticas permite seleccionar e iniciar las dos experiencias del catálogo. Al comenzar, conserva una copia del montaje libre y carga los componentes, conexiones, modo y parámetros de la práctica en el mismo modelo eléctrico que alimenta el banco y el esquema. La salida de la práctica restaura el montaje libre anterior. Las medidas se comprueban contra tolerancias del catálogo y las reflexiones se registran para revisión docente. La integración está embebida en `index.html` porque el empaquetado actual de la PoC solo copia los tres archivos estáticos previstos; no se modifica `build.py` ni ningún workflow.
+
+Validación ejecutada en Node 24: `test_guided_experiments.js`, `test_electronics_model.js` y `test_oscilloscope.js`; además, comprobación sintáctica de los módulos y ejecución de `python3 build.py`. La prueba automatizada de interacción real en navegador queda pendiente: el entorno de validación no dispone de Playwright, Puppeteer ni jsdom.
