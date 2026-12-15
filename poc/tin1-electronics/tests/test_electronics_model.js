@@ -12,3 +12,22 @@ x=M.calculateCircuit([a],[],6);assert.equal(x.valid,false);assert.match(x.reason
 x=M.calculateCircuit([a],[w("SRC:0","SRC:1"),w("R1:0","R1:1")],6);assert.equal(x.valid,false);assert.match(x.reason,/cortocircuitada/);
 x=M.calculateCircuit([M.makeComponent("capacitor","C1")],[],6);assert.equal(x.valid,false);
 assert.throws(()=>M.makeComponent("unknown","X"),RangeError);console.log("PASS: fuente, circuito abierto, resistencia, serie, paralelo y validaciones");
+
+const ac=(type,id,value)=>{const c=M.makeComponent(type,id);c.value=value;return c};
+const freq=1/(2*Math.PI*Math.sqrt(.1*100e-6));
+const R=ac("resistor","R",100),L=ac("inductor","L",100),C=ac("capacitor","C",100);
+let acx=M.calculateACCircuit([R,L,C],[w("SRC:0","R:0"),w("R:1","L:0"),w("L:1","C:0"),w("C:1","SRC:1")],6,freq);
+assert.equal(acx.valid,true);
+assert.ok(Math.abs(acx.currentRms-.06)<1e-8);
+assert.ok(Math.abs(acx.impedance.magnitude-100)<1e-6);
+assert.ok(Math.abs(acx.impedance.phaseDeg)<1e-6);
+assert.ok(Math.abs(acx.power.active-.36)<1e-8);
+assert.ok(Math.abs(acx.power.reactive)<1e-7);
+acx=M.calculateACCircuit([R,C],[w("SRC:0","R:0"),w("R:1","SRC:1"),w("SRC:0","C:0"),w("C:1","SRC:1")],6,50);
+assert.equal(acx.valid,true);
+assert.ok(acx.current.imaginary>0);
+assert.ok(acx.power.reactive<0);
+assert.equal(M.calculateACCircuit([R],[],6,50).valid,false);
+assert.equal(M.calculateACCircuit([ac("led","D",2)],[w("SRC:0","D:0"),w("D:1","SRC:1")],6,50).valid,false);
+assert.equal(M.calculateACCircuit([R],[w("SRC:0","R:0"),w("R:1","SRC:1")],6,0).valid,false);
+console.log("PASS: análisis CA RLC serie resonante, paralelo RC, circuito abierto y validaciones");
