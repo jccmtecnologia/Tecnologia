@@ -38,4 +38,29 @@
 </section>
 <aside class="panel right"><h2>COMPONENTE SELECCIONADO</h2><div id="properties" class="empty">Ningún componente seleccionado.</div><h2 style="margin-top:18px">CIRCUITO</h2><div id="partsList" class="parts"><p class="empty">Aún no has añadido componentes.</p></div><div class="actions"><button id="reset" class="action">Reiniciar montaje</button></div></aside>
 </div><p class="foot">Prototipo educativo 2D. La instrumentación y el panel son elementos visuales; las mediciones solo se mostrarán como calculadas cuando exista un circuito compatible y cerrado. No representa todavía transitorios RC ni señales físicas completas.</p>
-</main><script src="electronics-model.js"></script><script src="oscilloscope.js"></script><script src="electronics-ui.js"></script></body></html>
+</main><script src="electronics-model.js"></script><script>
+"use strict";
+(function(root){
+  function samples({amplitudeRms,frequency,timeSeconds,phaseRad=0,count=96,dc=false}={}){
+    if(!Number.isFinite(amplitudeRms)||amplitudeRms<0)throw new RangeError("La amplitud RMS debe ser finita y no negativa.");
+    if(!Number.isFinite(frequency)||frequency<=0)throw new RangeError("La frecuencia debe ser positiva y finita.");
+    if(!Number.isFinite(timeSeconds)||timeSeconds<=0)throw new RangeError("La ventana temporal debe ser positiva y finita.");
+    if(!Number.isFinite(phaseRad)||!Number.isInteger(count)||count<2)throw new RangeError("Fase o número de muestras no válido.");
+    const peak=amplitudeRms*Math.SQRT2;
+    return Array.from({length:count},(_,i)=>{
+      const t=timeSeconds*i/(count-1);
+      return dc?amplitudeRms:peak*Math.sin(2*Math.PI*frequency*t+phaseRad);
+    });
+  }
+  function path(values,{x=650,y=87,width=196,height=22,scale}={}){
+    if(!Array.isArray(values)||values.length<2)throw new TypeError("Se necesitan al menos dos muestras.");
+    const max=Math.max(1e-12,...values.map(v=>Math.abs(v)));
+    const factor=Number.isFinite(scale)&&scale>0?scale:height/max;
+    return values.map((v,i)=>`${i?"L":"M"}${(x+width*i/(values.length-1)).toFixed(2)} ${(y-v*factor).toFixed(2)}`).join(" ");
+  }
+  const api={samples,path};
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  root.ElectronicsOscilloscope=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+</script><script src="electronics-ui.js"></script></body></html>
