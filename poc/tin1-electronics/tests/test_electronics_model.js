@@ -11,7 +11,23 @@ assert.ok(Math.abs(x.current-.09)<1e-10);assert.ok(Math.abs(x.branches[0].curren
 x=M.calculateCircuit([a],[],6);assert.equal(x.valid,false);assert.match(x.reason,/abierto/);
 x=M.calculateCircuit([a],[w("SRC:0","SRC:1"),w("R1:0","R1:1")],6);assert.equal(x.valid,false);assert.match(x.reason,/cortocircuitada/);
 x=M.calculateCircuit([M.makeComponent("capacitor","C1")],[],6);assert.equal(x.valid,false);
-assert.throws(()=>M.makeComponent("unknown","X"),RangeError);console.log("PASS: fuente, circuito abierto, resistencia, serie, paralelo y validaciones");
+assert.throws(()=>M.makeComponent("unknown","X"),RangeError);
+
+const sw=(id,closed)=>{const c=M.makeComponent("switch",id);c.enabled=closed;return c};
+const closedSwitch=sw("S1",true),switchLoad=r("RS",100);
+x=M.calculateCircuit([closedSwitch,switchLoad],[w("SRC:0","S1:0"),w("S1:1","RS:0"),w("RS:1","SRC:1")],6);
+assert.equal(x.valid,true,"interruptor cerrado debe conducir");
+assert.ok(Math.abs(x.current-.06)<1e-10,"interruptor cerrado en serie: 60 mA");
+const openSwitch=sw("S2",false),openLoad=r("RO",100);
+x=M.calculateCircuit([openSwitch,openLoad],[w("SRC:0","S2:0"),w("S2:1","RO:0"),w("RO:1","SRC:1")],6);
+assert.equal(x.valid,false,"interruptor abierto en serie debe dejar el circuito abierto");
+assert.match(x.reason,/abierto/);
+const branchSwitch=sw("S3",false),mainLoad=r("RM",100),branchLoad=r("RB",200);
+x=M.calculateCircuit([branchSwitch,mainLoad,branchLoad],[w("SRC:0","RM:0"),w("RM:1","SRC:1"),w("SRC:0","S3:0"),w("S3:1","RB:0"),w("RB:1","SRC:1")],6);
+assert.equal(x.valid,true,"una rama abierta no debe invalidar la rama paralela operativa");
+assert.ok(Math.abs(x.current-.06)<1e-10,"con la rama paralela abierta debe quedar 60 mA");
+assert.equal(x.branches.length,1,"no debe informar corriente de la rama aislada");
+console.log("PASS: fuente, circuito abierto, resistencia, serie, paralelo, interruptores y validaciones");
 
 const ac=(type,id,value)=>{const c=M.makeComponent(type,id);c.value=value;return c};
 const freq=1/(2*Math.PI*Math.sqrt(.1*100e-6));
