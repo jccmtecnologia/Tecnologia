@@ -62,3 +62,10 @@ Pruebas específicas: `node poc/tin1-electronics/tests/test_oscilloscope.js`.
 ## Esquema eléctrico sincronizado — incremento inicial
 
 Se añade una segunda representación esquemática alimentada por el mismo estado de componentes y conexiones que el banco 2D. Añadir, retirar o cablear componentes actualiza ambas vistas en la misma operación. La simbología es una representación inicial simplificada; no sustituye todavía a un editor de esquemas normalizado ni incorpora análisis de nodos visuales avanzados.
+
+
+## Motor inicial de ensayos guiados — incremento aislado
+
+Se incorpora `guided-experiments.js` con un catálogo inicial de dos prácticas: Ley de Ohm en CC y resonancia de un RLC serie ideal en CA. El motor gestiona sesiones, pasos de predicción, comprobación de medidas numéricas con tolerancia y reflexiones abiertas. Las reflexiones quedan registradas para revisión docente; no reciben una calificación automática.
+
+Este incremento entrega el motor y sus pruebas unitarias, pero todavía no incorpora la selección ni la interfaz de ensayos en el banco visual. Los circuitos de catálogo son especificaciones de montaje; la conexión automática con el modelo y la interfaz se abordará en un incremento posterior. Prueba específica: `node poc/tin1-electronics/tests/test_guided_experiments.js`.
