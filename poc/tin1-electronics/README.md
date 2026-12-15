@@ -12,7 +12,7 @@ Laboratorio electrónico reutilizable para TIN1 y como recurso de prácticas de 
 - Creación libre, conexiones por terminales y montajes precargados.
 - CC: redes resistivas y componentes con modelos físicos explícitos.
 - CA: impedancias complejas, fasores, RLC serie/paralelo/mixtos, resonancia, desfase y potencias.
-- Instrumentos conectados al modelo: amperímetro, voltímetro y osciloscopio de dos canales con escalas, frecuencia, amplitud y desfase coherentes.
+- Instrumentos conectados al modelo: amperímetro, voltímetro y osciloscopio de dos canales con representación sinusoidal de régimen permanente en CA y niveles constantes en CC; amplitud derivada de RMS y desfase de corriente derivado del análisis fasorial. No modela transitorios ni señales físicas.
 - Ensayos guiados con instrucciones, predicciones, medidas, resultados y retroalimentación; también modo libre.
 - Guardado/importación/exportación de montajes dentro del ámbito de la PoC.
 - Accesibilidad, adaptación móvil y funcionamiento sin hardware conectado.
@@ -50,3 +50,4 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 ## Estado actual de partida
 
 El motor existente resuelve redes resistivas lineales DC mediante análisis nodal. La instrumentación y el osciloscopio son actualmente visuales y no están conectados eléctricamente al circuito. CA, RLC, transitorios, medidas insertadas en ramas y Arduino todavía no están implementados. Estos límites se mantendrán explícitos hasta que cada capacidad disponga de modelo y pruebas.
+\n\n## Osciloscopio — incremento inicial\n\nEl osciloscopio de dos canales representa la tensión de la fuente y la corriente total calculada. En CA genera dos ciclos de régimen sinusoidal permanente usando magnitudes RMS convertidas a pico y el desfase de corriente devuelto por el modelo. En CC muestra niveles constantes. Las trazas se ocultan atenuadas cuando el circuito no es válido. Esta vista es una representación matemática del modelo, no una captura de señal física ni un osciloscopio transitorio.\n\nPruebas específicas: `node poc/tin1-electronics/tests/test_oscilloscope.js`.\n
