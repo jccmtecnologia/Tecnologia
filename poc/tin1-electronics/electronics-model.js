@@ -26,5 +26,67 @@ function calculateCircuit(components,wires,sourceVoltage=6){
  const power=branch.reduce((s,x)=>s+x.voltage*x.current,0);
  return{valid:true,current:totalCurrent,voltage:sourceVoltage,power,branches:branch,nodeVoltages:Object.fromEntries([...new Set(active.flatMap(e=>[e.a,e.b]))].map(n=>[n,V(n)])),reason:"Red resistiva DC resuelta por análisis nodal. Lecturas calculadas a partir de las conexiones."};
 }
-const api={TYPES,makeComponent,calculateCircuit};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
+
+function calculateACCircuit(components,wires,sourceVoltage=6,frequency=50){
+ const invalid=(reason)=>({valid:false,current:0,voltage:0,reason});
+ if(!Array.isArray(components)||!Array.isArray(wires))return invalid("Componentes y conexiones deben ser listas.");
+ if(!Number.isFinite(sourceVoltage)||sourceVoltage<=0)return invalid("La tensión RMS debe ser positiva y finita.");
+ if(!Number.isFinite(frequency)||frequency<=0)return invalid("La frecuencia debe ser positiva y finita.");
+ if(!components.length)return invalid("Añade componentes para cerrar el circuito.");
+ if(components.some(c=>!["resistor","capacitor","inductor"].includes(c.type)))return invalid("El análisis CA admite únicamente resistencias, condensadores y bobinas con modelo ideal.");
+ const parent=new Map();
+ const find=x=>{if(!parent.has(x))parent.set(x,x);const p=parent.get(x);if(p!==x){parent.set(x,find(p));}return parent.get(x);};
+ const union=(a,b)=>{const x=find(a),y=find(b);if(x!==y)parent.set(x,y);};
+ for(const w of wires){if(!w||typeof w.a!=="string"||typeof w.b!=="string")return invalid("Hay una conexión no válida.");union(w.a,w.b);}
+ const p=find("SRC:0"),n=find("SRC:1");
+ if(p===n)return invalid("La fuente está cortocircuitada.");
+ const omega=2*Math.PI*frequency;
+ const edges=[];
+ for(const c of components){
+  const value=Number(c.value);
+  if(!Number.isFinite(value)||value<=0)return invalid("Todos los valores R, C y L deben ser positivos y finitos.");
+  const a=find(c.id+":0"),b=find(c.id+":1");
+  if(a===b)return invalid("Un componente está puenteado por un cable; revisa la topología.");
+  let g;
+  if(c.type==="resistor")g={re:1/value,im:0};
+  else if(c.type==="inductor"){const x=omega*value/1000;g={re:0,im:-1/x};}
+  else {const x=omega*value/1000000;g={re:0,im:x};}
+  edges.push({id:c.id,type:c.type,a,b,value, y:g});
+ }
+ const adj=new Map();
+ for(const e of edges){if(!adj.has(e.a))adj.set(e.a,[]);if(!adj.has(e.b))adj.set(e.b,[]);adj.get(e.a).push(e.b);adj.get(e.b).push(e.a);}
+ const seen=new Set([p]),queue=[p];
+ while(queue.length){const q=queue.shift();for(const t of adj.get(q)||[])if(!seen.has(t)){seen.add(t);queue.push(t);}}
+ if(!seen.has(n))return invalid("Circuito abierto: no existe una ruta de componentes entre los bornes de la fuente.");
+ if(edges.some(e=>!seen.has(e.a)||!seen.has(e.b)))return invalid("Hay componentes desconectados de la red alimentada; no se muestran lecturas parciales.");
+ const nodes=[...new Set(edges.flatMap(e=>[e.a,e.b]))].filter(q=>q!==p&&q!==n);
+ const ix=new Map(nodes.map((q,i)=>[q,i])),N=nodes.length;
+ const zero=()=>({re:0,im:0}),add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im}),mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re}),div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
+ const A=Array.from({length:N},()=>Array.from({length:N+1},zero));
+ for(const e of edges){
+  const y=e.y;
+  for(const [q,other] of [[e.a,e.b],[e.b,e.a]]){
+   if(!ix.has(q))continue;
+   const i=ix.get(q);A[i][i]=add(A[i][i],y);
+   if(ix.has(other))A[i][ix.get(other)]=sub(A[i][ix.get(other)],y);
+   else if(other===p)A[i][N]=add(A[i][N],mul(y,{re:sourceVoltage,im:0}));
+  }
+ }
+ for(let col=0;col<N;col++){
+  let pivot=col,best=0;
+  for(let row=col;row<N;row++){const z=A[row][col],m=Math.hypot(z.re,z.im);if(m>best){best=m;pivot=row;}}
+  if(best<1e-14)return invalid("La red tiene nodos flotantes o una matriz singular.");
+  [A[col],A[pivot]]=[A[pivot],A[col]];
+  const d=A[col][col];for(let j=col;j<=N;j++)A[col][j]=div(A[col][j],d);
+  for(let row=0;row<N;row++){if(row===col)continue;const f=A[row][col];for(let j=col;j<=N;j++)A[row][j]=sub(A[row][j],mul(f,A[col][j]));}
+ }
+ const V=q=>q===p?{re:sourceVoltage,im:0}:q===n?zero():A[ix.get(q)][N];
+ const branches=edges.map(e=>{const voltage=sub(V(e.a),V(e.b)),current=mul(voltage,e.y);return{id:e.id,type:e.type,voltageRms:Math.hypot(voltage.re,voltage.im),voltagePhaseDeg:Math.atan2(voltage.im,voltage.re)*180/Math.PI,currentRms:Math.hypot(current.re,current.im),currentPhaseDeg:Math.atan2(current.im,current.re)*180/Math.PI,activePower:voltage.re*current.re+voltage.im*current.im,reactivePower:voltage.im*current.re-voltage.re*current.im};});
+ let total=zero();
+ for(const e of edges){if(e.a===p)total=add(total,mul(sub(V(e.a),V(e.b)),e.y));else if(e.b===p)total=add(total,mul(sub(V(e.b),V(e.a)),e.y));}
+ const z=div({re:sourceVoltage,im:0},total),currentRms=Math.hypot(total.re,total.im),phase=Math.atan2(total.im,total.re)*180/Math.PI;
+ const P=sourceVoltage*total.re,Q=-sourceVoltage*total.im,S=sourceVoltage*currentRms;
+ return{valid:true,voltageRms:sourceVoltage,frequency,omega,impedance:{real:z.re,imaginary:z.im,magnitude:Math.hypot(z.re,z.im),phaseDeg:Math.atan2(z.im,z.re)*180/Math.PI},current:{real:total.re,imaginary:total.im,rms:currentRms,phaseDeg:phase},currentRms,power:{active:P,reactive:Q,apparent:S,powerFactor:S?P/S:0},branches,reason:"Red RLC ideal en régimen sinusoidal permanente, resuelta por análisis nodal complejo. Valores de fuente y ramas en RMS."};
+}
+const api={TYPES,makeComponent,calculateCircuit,calculateACCircuit};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
