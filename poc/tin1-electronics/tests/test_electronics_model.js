@@ -3,6 +3,8 @@ const r=(id,value)=>{const c=M.makeComponent("resistor",id);c.value=value;return
 const w=(a,b)=>({a,b});
 let x=M.calculateCircuit([r("R1",100)],[w("SRC:0","R1:0"),w("R1:1","SRC:1")],6);
 assert.equal(x.valid,true);assert.ok(Math.abs(x.current-.06)<1e-10);assert.ok(Math.abs(x.power-.36)<1e-10);
+const scaled=M.calculateCircuit([r("R12",100)],[w("SRC:0","R12:0"),w("R12:1","SRC:1")],12);
+assert.equal(scaled.valid,true);assert.ok(Math.abs(scaled.current-.12)<1e-10,"12 V en 100 Ω debe producir 120 mA");assert.ok(Math.abs(scaled.power-1.44)<1e-10,"la potencia debe escalar con V²");
 const a=r("R1",100),b=r("R2",200);
 x=M.calculateCircuit([a,b],[w("SRC:0","R1:0"),w("R1:1","R2:0"),w("R2:1","SRC:1")],6);
 assert.ok(Math.abs(x.current-.02)<1e-10);assert.ok(Math.abs(x.branches[0].current-.02)<1e-10);
