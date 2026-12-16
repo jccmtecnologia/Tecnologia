@@ -49,3 +49,36 @@ assert.equal(M.calculateACCircuit([R],[],6,50).valid,false);
 assert.equal(M.calculateACCircuit([ac("led","D",2)],[w("SRC:0","D:0"),w("D:1","SRC:1")],6,50).valid,false);
 assert.equal(M.calculateACCircuit([R],[w("SRC:0","R:0"),w("R:1","SRC:1")],6,0).valid,false);
 console.log("PASS: análisis CA RLC serie resonante, paralelo RC, circuito abierto y validaciones");
+
+
+// Catálogo de montajes precargados TIN1/TIN2: topología, modo y cálculo.
+const presets=M.listPresets();
+assert.equal(presets.length,10,"el catálogo debe contener diez montajes");
+assert.equal(presets.filter(p=>p.subject==="TIN1").length,5);
+assert.equal(presets.filter(p=>p.subject==="TIN2").length,5);
+for(const descriptor of presets){
+  const preset=M.buildPreset(descriptor.id);
+  assert.equal(preset.mode,descriptor.mode);
+  assert.equal(preset.components.length>0,true,descriptor.id+" debe incluir componentes");
+  assert.equal(preset.wires.length>0,true,descriptor.id+" debe incluir conexiones");
+  const result=preset.mode==="dc"
+    ? M.calculateCircuit(preset.components,preset.wires,preset.sourceVoltage)
+    : M.calculateACCircuit(preset.components,preset.wires,preset.sourceVoltage,preset.frequency);
+  assert.equal(result.valid,true,descriptor.id+" debe producir una solución válida: "+result.reason);
+  assert.ok(preset.frequency>0,descriptor.id+" debe tener frecuencia documentada");
+}
+const presetResults=Object.fromEntries(presets.map(p=>{
+  const circuit=M.buildPreset(p.id);
+  const result=p.mode==="dc"
+    ? M.calculateCircuit(circuit.components,circuit.wires,circuit.sourceVoltage)
+    : M.calculateACCircuit(circuit.components,circuit.wires,circuit.sourceVoltage,circuit.frequency);
+  return[p.id,result];
+}));
+assert.ok(Math.abs(presetResults["tin1-ohm"].current-.06)<1e-10);
+assert.ok(Math.abs(presetResults["tin1-series"].current-6/320)<1e-10);
+assert.ok(Math.abs(presetResults["tin1-parallel"].current-(6/100+6/220))<1e-10);
+assert.ok(Math.abs(presetResults["tin2-rlc-resonance"].impedance.phaseDeg)<1e-6);
+assert.ok(presetResults["tin2-rlc-inductive"].impedance.imaginary>0);
+assert.ok(presetResults["tin2-rlc-capacitive"].impedance.imaginary<0);
+assert.throws(()=>M.buildPreset("not-a-preset"),RangeError);
+console.log("PASS: catálogo TIN1/TIN2, 10 montajes, topologías DC/AC y respuestas RLC.");
