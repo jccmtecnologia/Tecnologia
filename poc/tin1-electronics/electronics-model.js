@@ -91,5 +91,25 @@ function calculateACCircuit(components,wires,sourceVoltage=6,frequency=50){
  const P=sourceVoltage*total.re,Q=-sourceVoltage*total.im,S=sourceVoltage*currentRms;
  return{valid:true,voltageRms:sourceVoltage,frequency,omega,impedance:{real:z.re,imaginary:z.im,magnitude:Math.hypot(z.re,z.im),phaseDeg:Math.atan2(z.im,z.re)*180/Math.PI},current:{real:total.re,imaginary:total.im,rms:currentRms,phaseDeg:phase},currentRms,power:{active:P,reactive:Q,apparent:S,powerFactor:S?P/S:0},branches,reason:"Red RLC ideal en régimen sinusoidal permanente, resuelta por análisis nodal complejo. Valores de fuente y ramas en RMS."};
 }
-const api={TYPES,makeComponent,calculateCircuit,calculateACCircuit};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
+
+const PRESETS=[
+ {id:"tin1-ohm",subject:"TIN1",lab:"Corriente continua",label:"Ley de Ohm · 100 Ω",mode:"dc",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100]],wires:[["SRC:0","R1:0"],["R1:1","SRC:1"]]},
+ {id:"tin1-series",subject:"TIN1",lab:"Asociación de resistencias",label:"Resistencias en serie · 100 Ω + 220 Ω",mode:"dc",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100],["resistor","R2",220]],wires:[["SRC:0","R1:0"],["R1:1","R2:0"],["R2:1","SRC:1"]]},
+ {id:"tin1-parallel",subject:"TIN1",lab:"Asociación de resistencias",label:"Resistencias en paralelo · 100 Ω ∥ 220 Ω",mode:"dc",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100],["resistor","R2",220]],wires:[["SRC:0","R1:0"],["SRC:0","R2:0"],["R1:1","SRC:1"],["R2:1","SRC:1"]]},
+ {id:"tin1-mixed-a",subject:"TIN1",lab:"Asociación de resistencias",label:"Mixto · R1 + (R2 ∥ R3)",mode:"dc",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100],["resistor","R2",220],["resistor","R3",330]],wires:[["SRC:0","R1:0"],["R1:1","R2:0"],["R1:1","R3:0"],["R2:1","SRC:1"],["R3:1","SRC:1"]]},
+ {id:"tin1-mixed-b",subject:"TIN1",lab:"Asociación de resistencias",label:"Mixto · (R1 ∥ R2) + R3",mode:"dc",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100],["resistor","R2",220],["resistor","R3",330]],wires:[["SRC:0","R1:0"],["SRC:0","R2:0"],["R1:1","R3:0"],["R2:1","R3:0"],["R3:1","SRC:1"]]},
+ {id:"tin2-wave",subject:"TIN2",lab:"Señal alterna y osciloscopio",label:"Onda sinusoidal · carga resistiva",mode:"ac",frequency:50,sourceVoltage:6,parts:[["resistor","R1",100]],wires:[["SRC:0","R1:0"],["R1:1","SRC:1"]]},
+ {id:"tin2-rlc-resonance",subject:"TIN2",lab:"Circuito RLC serie",label:"RLC serie · resonancia",mode:"ac",frequency:50.32921210448704,sourceVoltage:6,parts:[["resistor","R1",100],["inductor","L1",100],["capacitor","C1",100]],wires:[["SRC:0","R1:0"],["R1:1","L1:0"],["L1:1","C1:0"],["C1:1","SRC:1"]]},
+ {id:"tin2-rlc-inductive",subject:"TIN2",lab:"Circuito RLC serie",label:"RLC serie · comportamiento inductivo",mode:"ac",frequency:100,sourceVoltage:6,parts:[["resistor","R1",100],["inductor","L1",100],["capacitor","C1",100]],wires:[["SRC:0","R1:0"],["R1:1","L1:0"],["L1:1","C1:0"],["C1:1","SRC:1"]]},
+ {id:"tin2-rlc-capacitive",subject:"TIN2",lab:"Circuito RLC serie",label:"RLC serie · comportamiento capacitivo",mode:"ac",frequency:25,sourceVoltage:6,parts:[["resistor","R1",100],["inductor","L1",100],["capacitor","C1",100]],wires:[["SRC:0","R1:0"],["R1:1","L1:0"],["L1:1","C1:0"],["C1:1","SRC:1"]]},
+ {id:"tin2-rlc-parallel",subject:"TIN2",lab:"Circuito RLC paralelo",label:"RLC paralelo · ramas R, L y C",mode:"ac",frequency:50.32921210448704,sourceVoltage:6,parts:[["resistor","R1",100],["inductor","L1",100],["capacitor","C1",100]],wires:[["SRC:0","R1:0"],["SRC:0","L1:0"],["SRC:0","C1:0"],["R1:1","SRC:1"],["L1:1","SRC:1"],["C1:1","SRC:1"]]}
+];
+function listPresets(){return PRESETS.map(({id,subject,lab,label,mode,frequency,sourceVoltage})=>({id,subject,lab,label,mode,frequency,sourceVoltage}));}
+function buildPreset(id){
+ const preset=PRESETS.find(item=>item.id===id);
+ if(!preset)throw new RangeError("Montaje precargado desconocido: "+id);
+ return{...listPresets().find(item=>item.id===id),components:preset.parts.map(([type,componentId,value])=>{const c=makeComponent(type,componentId);c.value=value;return c}),wires:preset.wires.map(([a,b],i)=>({a,b,color:["red","black","blue","green"][i%4]}))};
+}
+
+const api={TYPES,makeComponent,calculateCircuit,calculateACCircuit,PRESETS,listPresets,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
