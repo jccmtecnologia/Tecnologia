@@ -52,6 +52,25 @@ Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integr
 El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA integrado en la interfaz: permite iniciar una práctica, cargar su circuito de referencia, avanzar por predicción, medida y reflexión, y salir recuperando el montaje libre que estaba activo. Las reflexiones quedan registradas sin calificación automática. La lectura opcional de un potenciómetro Arduino ya dispone de adaptador Web Serial y firmware de ejemplo; la validación con placa física real sigue pendiente.
 
 
+## Catálogo de montajes precargados — TIN-ELECTRONICS-02
+
+El panel del banco incluye un selector de montajes organizado por asignatura. La selección carga componentes y conexiones reales en el mismo modelo editable que utiliza el simulador; no crea una representación gráfica aislada. Tras cargarlo, el usuario puede modificar valores, cableado, tensión y frecuencia, o volver al modo de creación libre.
+
+**TIN1 — corriente continua**
+- Ley de Ohm con una resistencia.
+- Asociaciones en serie y en paralelo.
+- Dos topologías mixtas: R1 + (R2 ∥ R3) y (R1 ∥ R2) + R3.
+
+**TIN2 — corriente alterna**
+- Onda sinusoidal con carga resistiva y visualización en el osciloscopio.
+- RLC serie en resonancia, por debajo y por encima de la frecuencia de resonancia.
+- RLC paralelo con ramas resistiva, inductiva y capacitiva.
+
+Los montajes RLC usan componentes ideales y valores de referencia R=100 Ω, L=100 mH y C=100 µF; las frecuencias se muestran como parámetros iniciales editables. La representación de onda corresponde a régimen sinusoidal permanente, no a transitorios ni a una señal física. El catálogo no altera las prácticas guiadas existentes ni el montaje libre que el usuario puede crear manualmente.
+
+Prueba específica ampliada: `node poc/tin1-electronics/tests/test_electronics_model.js`. Comprueba los diez montajes, topologías, validez de los cálculos DC/AC y el signo de la reactancia en los casos RLC inductivo y capacitivo. La CI general actual no ejecuta directamente esta prueba de la PoC; se debe informar de su ejecución local por separado y no inferirla del resultado global.
+
+
 ## Osciloscopio — incremento inicial
 
 El osciloscopio de dos canales representa la tensión de la fuente y la corriente total calculada. En CA genera dos ciclos de régimen sinusoidal permanente usando magnitudes RMS convertidas a pico y el desfase de corriente devuelto por el modelo. En CC muestra niveles constantes. Las trazas se ocultan atenuadas cuando el circuito no es válido. Esta vista es una representación matemática del modelo, no una captura de señal física ni un osciloscopio transitorio.
