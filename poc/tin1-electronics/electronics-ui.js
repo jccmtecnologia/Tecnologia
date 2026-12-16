@@ -86,14 +86,14 @@ function startGuided(id){
  $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
  $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
  $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;
- draw();
+ draw();renderGuided();
 }
 function exitGuided(){
  if(guidedBackup){components=guidedBackup.components;wires=guidedBackup.wires;next=guidedBackup.next;selected=guidedBackup.selected;mode=guidedBackup.mode;frequency=guidedBackup.frequency;sourceVoltage=guidedBackup.sourceVoltage;}
  guidedBackup=null;guidedSession=null;pending=null;
  $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
  $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
- $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;draw();
+ $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;draw();renderGuided();
 }
 
 function render(){const p=$("properties"),list=$("partsList");p.replaceChildren();list.replaceChildren();if(selected){const c=components.find(x=>x.id===selected);if(c){const title=document.createElement("b");title.textContent=c.label+" · "+c.id;p.append(title);const row=document.createElement("div");row.className="property";const label=document.createElement("label");label.textContent="Valor";const out=document.createElement("output");out.textContent=c.value+" "+model.TYPES[c.type].unit;label.append(out);row.append(label);if(c.type!=="switch"){const input=document.createElement("input");input.type="range";input.min=c.type==="resistor"?10:1;input.max=c.type==="resistor"?1000: c.type==="supply"?12:1000;input.step=c.type==="resistor"?10:1;input.value=c.value;input.addEventListener("input",()=>{c.value=Number(input.value);out.textContent=c.value+" "+model.TYPES[c.type].unit;draw()});row.append(input)}else{const b=document.createElement("button");b.className="action";b.textContent=c.enabled?"Abrir":"Cerrar";b.addEventListener("click",()=>{c.enabled=!c.enabled;render();draw()});row.append(b)}p.append(row);const del=document.createElement("button");del.className="action";del.textContent="Eliminar componente";del.addEventListener("click",()=>{components=components.filter(x=>x.id!==c.id);wires=wires.filter(w=>!w.a.startsWith(c.id+":")&&!w.b.startsWith(c.id+":"));selected=null;draw()});p.append(del)}}else p.textContent="Selecciona un componente de la placa para editar sus propiedades.";
