@@ -16,8 +16,30 @@ function fmt(n,d){return Number(n).toLocaleString("es-ES",{minimumFractionDigits
 function chooseTerminal(id){if(!pending){pending=id;$("message").textContent="Terminal inicial seleccionado. Ahora elige el terminal de destino.";draw();return}if(pending===id){pending=null;draw();return}if(wires.some(w=>(w.a===pending&&w.b===id)||(w.a===id&&w.b===pending))){pending=null;$("message").textContent="Esos terminales ya están conectados.";draw();return}wires.push({a:pending,b:id,color:["red","black","blue","green"][wires.length%4]});pending=null;$("message").textContent="Conexión añadida. Elige otros dos terminales para continuar.";draw();}
 
 function guidedButton(label,handler){const b=document.createElement("button");b.className="action";b.textContent=label;b.addEventListener("click",handler);return b}
+function loadMontage(id){
+ const preset=model.buildPreset(id);
+ components=preset.components;wires=preset.wires;selected=null;pending=null;next=components.length+1;
+ mode=preset.mode;frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;
+ $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
+ $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
+ $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;
+ draw();$("message").textContent="Montaje cargado: "+preset.subject+" · "+preset.label+". Puedes modificarlo libremente.";
+}
 function renderGuided(){
  const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();
+ if(!guidedSession){
+  const montageHeading=document.createElement("div");montageHeading.className="guided-heading";montageHeading.textContent="MONTAJES PRECARGADOS · TIN1 / TIN2";host.append(montageHeading);
+  const presetSelect=document.createElement("select");presetSelect.id="montageSelect";presetSelect.className="guided-select";
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Selecciona asignatura y montaje…";presetSelect.append(placeholder);
+  for(const subject of ["TIN1","TIN2"]){
+   const group=document.createElement("optgroup");group.label=subject;
+   model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.lab+" · "+p.label;group.append(option)});
+   presetSelect.append(group);
+  }
+  const load=guidedButton("Cargar montaje",()=>{if(presetSelect.value)loadMontage(presetSelect.value)});
+  host.append(presetSelect,load);
+  const montageHint=document.createElement("p");montageHint.className="guided-hint";montageHint.textContent="Los montajes se cargan en el banco editable. Puedes cambiar componentes, conexiones, tensión y frecuencia después de cargarlos.";host.append(montageHint);
+ }
  const heading=document.createElement("div");heading.className="guided-heading";heading.textContent="PRÁCTICAS GUIADAS";host.append(heading);
  if(!guidedSession){
   const select=document.createElement("select");select.id="guidedSelect";select.className="guided-select";
@@ -91,5 +113,5 @@ $("arduinoConnect").addEventListener("click",async()=>{
  try{setArduinoStatus("Solicitando permiso de puerto…");await arduino.connect()}catch(error){setArduinoStatus(error.message);$("arduinoConnect").disabled=false;$("arduinoDisconnect").disabled=true}
 });
 $("arduinoDisconnect").addEventListener("click",async()=>{if(arduino)await arduino.disconnect()});
-draw();
+draw();renderGuided();
 })();
