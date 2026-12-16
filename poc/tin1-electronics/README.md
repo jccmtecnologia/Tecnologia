@@ -115,7 +115,7 @@ Prueba específica sin hardware: `node poc/tin1-electronics/tests/test_arduino_s
 
 ## Auto-layout y esquemas topológicos — TIN-ELECTRONICS-03
 
-El incremento de auto-layout reorganiza los componentes del banco y el esquema sincronizado a partir de las conexiones reales del circuito. La distribución automática coloca recorridos en capas horizontales y separa ramas paralelas verticalmente; el usuario también puede elegir una disposición global horizontal o vertical. Los componentes sin conexión permanecen visibles al final de la distribución.
+El incremento de auto-layout reorganiza los componentes del banco y el esquema sincronizado a partir de las conexiones reales del circuito. La distribución automática conserva recorridos en horizontal cuando son lineales y cambia a disposición vertical cuando detecta ramas paralelas; el usuario también puede forzar una disposición global horizontal o vertical. Los componentes sin conexión permanecen visibles al final de la distribución.
 
 El motor gráfico trabaja sobre una proyección del grafo de conectividad y no modifica el modelo eléctrico, los terminales, los cables ni los parámetros. Los trazados se dibujan con segmentos ortogonales para facilitar la lectura. El esquema amplía su área vertical para admitir ramas separadas.
 
