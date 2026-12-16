@@ -14,8 +14,8 @@ function layoutComponents(components, wires, orientation = "auto") {
   for (const wire of wires) {
     const [a] = String(wire.a).split(":");
     const [b] = String(wire.b).split(":");
-    if (a === "SRC" && known.has(b)) roots.add(b);
-    if (b === "SRC" && known.has(a)) roots.add(a);
+    if (a === "SRC" && String(wire.a).endsWith(":0") && known.has(b)) roots.add(b);
+    if (b === "SRC" && String(wire.b).endsWith(":0") && known.has(a)) roots.add(a);
     if (known.has(a) && known.has(b) && a !== b) {
       adjacency.get(a).add(b);
       adjacency.get(b).add(a);
