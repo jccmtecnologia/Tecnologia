@@ -48,7 +48,7 @@ function layoutComponents(components, wires, orientation = "auto") {
 
   const maxLayer = Math.max(0, ...layers.keys());
   const maxBranch = Math.max(1, ...[...layers.values()].map(items => items.length));
-  const vertical = orientation === "vertical";
+  const vertical = orientation === "vertical" || (orientation === "auto" && maxBranch > 1);
   const positions = {};
   for (const [layer, items] of layers) {
     items.forEach((id, slot) => {
