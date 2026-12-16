@@ -48,16 +48,21 @@ function layoutComponents(components, wires, orientation = "auto") {
 
   const maxLayer = Math.max(0, ...layers.keys());
   const maxBranch = Math.max(1, ...[...layers.values()].map(items => items.length));
-  const vertical = orientation === "vertical" || (orientation === "auto" && maxBranch > 1);
+  const autoBranches = orientation === "auto" && maxBranch > 1;
+  const vertical = orientation === "vertical" || autoBranches;
   const positions = {};
   for (const [layer, items] of layers) {
     items.forEach((id, slot) => {
       const offset = slot - (items.length - 1) / 2;
       const along = 245 + layer * 132;
       const across = 360 + offset * 82;
-      positions[id] = vertical
-        ? { x: 470 + offset * 112, y: 245 + layer * 82, layer, slot }
-        : { x: along, y: across, layer, slot };
+      // En auto, las ramas se apilan en vertical y las etapas avanzan
+      // horizontalmente. La orientación vertical forzada rota el recorrido.
+      positions[id] = autoBranches
+        ? { x: 470 + layer * 112, y: 245 + offset * 112, layer, slot }
+        : vertical
+          ? { x: 470 + offset * 112, y: 245 + layer * 82, layer, slot }
+          : { x: along, y: across, layer, slot };
     });
   }
 
