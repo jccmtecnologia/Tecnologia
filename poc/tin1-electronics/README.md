@@ -111,3 +111,14 @@ Contrato serie v1 (una trama por línea):
 El adaptador valida versión, tipo, placa, canal, rango ADC, longitud y coherencia de la lectura normalizada. Las lecturas se muestran como valor bruto y porcentaje normalizado; no se consideran medidas calibradas y no modifican la fuente ni accionan el circuito simulado. La desconexión es explícita y los errores de trama se notifican sin detener el simulador.
 
 Prueba específica sin hardware: `node poc/tin1-electronics/tests/test_arduino_serial.js`. La conexión física, permisos reales y lectura de una placa no se declaran validados hasta probarlos con hardware real.
+
+
+## Auto-layout y esquemas topológicos — TIN-ELECTRONICS-03
+
+El incremento de auto-layout reorganiza los componentes del banco y el esquema sincronizado a partir de las conexiones reales del circuito. La distribución automática conserva recorridos en horizontal cuando son lineales y cambia a disposición vertical cuando detecta ramas paralelas; el usuario también puede forzar una disposición global horizontal o vertical. Los componentes sin conexión permanecen visibles al final de la distribución.
+
+El motor gráfico trabaja sobre una proyección del grafo de conectividad y no modifica el modelo eléctrico, los terminales, los cables ni los parámetros. Los trazados se dibujan con segmentos ortogonales para facilitar la lectura. El esquema amplía su área vertical para admitir ramas separadas.
+
+Prueba específica: `node poc/tin1-electronics/tests/test_electronics_layout.js`. Comprueba distribución en serie, paralelo y mixto, orientación vertical y visibilidad de componentes desconectados. Debe ejecutarse junto con las pruebas existentes de modelo, prácticas guiadas, osciloscopio y adaptador serie. La CI global no debe darse por equivalente a estas pruebas específicas si no las ejecuta explícitamente.
+
+Límites: la distribución automática es una heurística determinista basada en profundidad de conectividad; no es un optimizador geométrico completo. En redes con ciclos complejos o muchos nodos pueden persistir cruces de cables y será necesario evaluar casos adicionales sin alterar la topología eléctrica.
