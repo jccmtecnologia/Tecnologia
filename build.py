@@ -919,7 +919,7 @@ def construir(sids, opts):
         # Copiar también todos los scripts locales declarados por index.html. Así, un nuevo
         # motor o módulo añadido a la página no puede quedarse fuera del artefacto publicado.
         demo_html = rd(demo_src, 'index.html')
-        demo_scripts = re.findall(r'<script\\b[^>]*\\bsrc=[\"\\\']([^\"\\\']+)[\"\\\']', demo_html, re.I)
+        demo_scripts = re.findall(r"""<script\b[^>]*\bsrc=["']([^"']+)["']""", demo_html, re.I)
         demo_files = list(demo_required)
         for asset in demo_scripts:
             if re.match(r'^(?:[a-z]+:|//|/)', asset, re.I) or '..' in asset.split('/'):
