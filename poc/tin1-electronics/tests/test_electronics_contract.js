@@ -61,4 +61,16 @@ assert.ok(E.validateCircuit(cyclic).diagnostics.some(d=>d.code==="CYCLIC_VALUE")
 assert.equal(E.createCircuit({metadata:null}).ok,false);
 assert.equal(E.createCircuit(null).ok,false);
 assert.equal(E.addComponent(populated,{...component("R3"),properties:{bad:undefined}}).ok,false);
-console.log("PASS: E1.1 contrato, validación, operaciones inmutables, serialización, versión y revisión.");
+
+const unknownCircuit={...circuit,unexpected:true};
+assert.ok(E.validateCircuit(unknownCircuit).diagnostics.some(d=>d.code==="UNKNOWN_FIELD"));
+const unknownComponent={...component("R9"),unexpected:true};
+assert.ok(E.validateCircuit({...circuit,components:[unknownComponent]}).diagnostics.some(d=>d.code==="UNKNOWN_FIELD"));
+const unknownTerminal=component("R10");unknownTerminal.terminals[0].unexpected=true;
+assert.ok(E.validateCircuit({...circuit,components:[unknownTerminal]}).diagnostics.some(d=>d.code==="UNKNOWN_FIELD"));
+assert.ok(E.createCircuit({id:"c1",unexpected:true}).diagnostics.some(d=>d.code==="UNKNOWN_FIELD"));
+const sparseComponents=[];sparseComponents.length=1;
+assert.ok(E.validateCircuit({...circuit,components:sparseComponents}).diagnostics.some(d=>d.code==="SPARSE_ARRAY"));
+const extraArrayProperty=[];extraArrayProperty.extra="not-json";
+assert.ok(E.validateCircuit({...circuit,components:extraArrayProperty}).diagnostics.some(d=>d.code==="ARRAY_EXTRA_PROPERTY"));
+\nconsole.log("PASS: E1.1 contrato, validación, operaciones inmutables, serialización, versión y revisión.");
