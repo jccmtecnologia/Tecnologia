@@ -119,5 +119,3 @@ function layoutComponents(components, wires, orientation = "auto") {
 const api = { layoutComponents };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.ElectronicsLayout = api;
-
-[executed on device: vmi3738578 (89dbc021-a73e-472c-bdaf-0b113b03a0bd)]
