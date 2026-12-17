@@ -104,6 +104,7 @@
     - RA6 y sus criterios: p. 106431.
   - Se actualiza la fecha de cotejo a 13-12-2026 en los 51 elementos.
   - No se modifica ningún texto, identificador, curso, estado ni versión.
+  - Corrección posterior (Claude, 17-12-2026): las páginas precisas, que son del BOE, se habían guardado en un campo `paginasDOCM`; pasan a `verificacion.fuente.paginasBOE` en los 51 elementos y se elimina `paginasDOCM`.
 - `src/curriculo/fuentes.json`:
   - Se sincroniza el alias `clm-rd659-2023.dasp` con las páginas 106430–106431.
 - `docs/investigacion/cotejo-dasp.md`: este informe.
@@ -123,6 +124,11 @@
 2. ¿Autoriza que el documento curricular JCCM de 2025 se incorpore como fuente de consulta en una PR posterior, separado de las fuentes normativas?
    - A. Sí.
    - B. No, mantenerlo solo como referencia de investigación.
+
+## Respuesta del profesor (formulario del 17-12-2026)
+
+1. Sí: se indican las 50 h del ciclo en Castilla-La Mancha y se conservan las 30 h como referencia estatal.
+2. Sí: el documento curricular JCCM de 2025 se usa como fuente de consulta, separado de las fuentes normativas.
 
 ## Validación
 
