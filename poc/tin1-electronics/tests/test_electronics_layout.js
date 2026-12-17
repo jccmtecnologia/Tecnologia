@@ -85,8 +85,11 @@ assert.notEqual(mixedB.schematicPositions.R1.x, mixedB.schematicPositions.R2.x);
 assert.equal(mixedB.schematicPositions.R1.y, mixedB.schematicPositions.R2.y);
 assert.notDeepEqual(mixedB.positions.R1, mixedB.schematicPositions.R1);
 
-assert.notEqual(rlcParallel.schematicPositions.R1.x, rlcParallel.schematicPositions.R2.x);
-assert.notEqual(rlcParallel.schematicPositions.R2.x, rlcParallel.schematicPositions.R3.x);
-assert.equal(rlcParallel.schematicPositions.R1.y, rlcParallel.schematicPositions.R3.y);
+// El preset RLC paralelo contiene R1, L1 y C1 (no R1/R2/R3).
+assert.notEqual(rlcParallel.schematicPositions.R1.x, rlcParallel.schematicPositions.L1.x);
+assert.notEqual(rlcParallel.schematicPositions.L1.x, rlcParallel.schematicPositions.C1.x);
+assert.equal(rlcParallel.schematicPositions.R1.y, rlcParallel.schematicPositions.L1.y);
+assert.equal(rlcParallel.schematicPositions.L1.y, rlcParallel.schematicPositions.C1.y);
+assert.notDeepEqual(rlcParallel.positions.R1, rlcParallel.schematicPositions.R1);
 
 console.log("PASS: dos geometrías independientes y topología compartida en serie, paralelo, mixto A/B y RLC.");
