@@ -68,5 +68,3 @@ const rlcParallel = presetLayout("tin2-rlc-parallel");
 assert.ok(Object.values(rlcParallel.componentOrientations).every(axis => axis === "vertical"));
 
 console.log("PASS: layout geométrico y orientación individual en serie, paralelo, mixto A/B y RLC.");
-
-[executed on device: vmi3738578 (89dbc021-a73e-472c-bdaf-0b113b03a0bd)]
