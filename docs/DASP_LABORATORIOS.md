@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 · Digitalización y entornos IT/OT | `src/dasp/digitalizacion/` | disponible (PR DASP-1) |
 | 2 · Tecnologías habilitadoras digitales | `src/dasp/habilitadoras/` | disponible (PR DASP-2) |
-| 3 · Sistemas en la nube | `nube` | próximamente |
+| 3 · Sistemas en la nube | `src/dasp/nube/` | disponible (PR DASP-3) |
 | 5 · Datos y su protección | `datos` | próximamente |
 | 4 · Inteligencia artificial en el sector | `ia` | próximamente |
 | 6 · Proyecto de transformación digital | `proyecto` | próximamente |
@@ -82,6 +82,28 @@ Contenido: 15 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 - La compuerta se modela con P = Pn·(0,6 + 0,4·φ) y el variador, con un rendimiento del 96 %.
 - La distancia de separación es un modelo didáctico con frenado uniforme. **No sustituye a una evaluación de riesgos** ni a las normas de seguridad de robots.
 - En el pago por uso no hay intereses ni valor residual del equipo.
+
+## Laboratorio RA3 · Sistemas en la nube
+
+Motor puro `nub.js` (objeto global `NUB`). Prueba `tools/test_dasp_nub.py`, puerto 8884, regla A45, grupo `DASP`.
+
+| Criterio | Dónde se trabaja |
+|---|---|
+| 3.a Niveles de la nube | Teoría (concepto, servicio y despliegue), nueve servicios y reparto de capas (simulación 1) |
+| 3.b Funciones | Teoría, demanda y elasticidad (simulación 2) e intercambio de información (simulación 5A) |
+| 3.c Edge computing y su relación con la nube | Teoría, tiempo de respuesta (simulación 3) y filtrado en el borde (simulación 4) |
+| 3.d Fog y mist | Teoría y comparación de los cuatro niveles (simulación 3) |
+| 3.e Ventajas en los sistemas conectados | Teoría (ventajas e inconvenientes), conexiones y disponibilidad (simulación 5) |
+
+Contenido: 14 apartados de teoría, cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. El almacenamiento, las copias y la normativa de datos quedan para el RA5.
+
+### Límites conocidos
+
+- Precios, potencias, latencias y horas de administración son **orientativos** y no corresponden a ningún proveedor. El reparto en siete capas es una simplificación.
+- El coste de la nube no incluye la transferencia de datos ni la migración. Los meses son de 30 días.
+- El tiempo de respuesta suma latencia, envío y cálculo, sin colas ni tamaño de la respuesta.
+- Los nombres edge y fog no tienen una frontera única: el laboratorio fija una por la ubicación del equipo y lo advierte.
+- La disponibilidad supone fallos independientes.
 
 ## Piezas copiadas
 

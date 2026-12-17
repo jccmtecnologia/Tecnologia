@@ -55,6 +55,7 @@
     "test_dsdo_f2",
     "test_dasp_dig",
     "test_dasp_thd",
+    "test_dasp_nub",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -421,6 +422,13 @@
       "id": "test_dasp_thd",
       "path": "tools/test_dasp_thd.py",
       "scope": "DASP · laboratorio de tecnologías habilitadoras digitales (RA2)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_nub",
+      "path": "tools/test_dasp_nub.py",
+      "scope": "DASP · laboratorio de sistemas en la nube (RA3)",
       "required": true,
       "dependencies": []
     },
@@ -1051,6 +1059,18 @@
       ]
     },
     {
+      "id": "A45",
+      "description": "Laboratorio de sistemas en la nube de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/nube/"
+      ],
+      "tests": [
+        "test_dasp_nub",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1145,7 +1165,8 @@
     ],
     "DASP": [
       "test_dasp_dig",
-      "test_dasp_thd"
+      "test_dasp_thd",
+      "test_dasp_nub"
     ]
   }
 }
