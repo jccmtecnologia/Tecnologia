@@ -11,12 +11,18 @@ function validateJsonValue(value,path,errors,seen){
  if(typeof value!=="object"){errors.push(diagnostic("NON_JSON_VALUE","El valor no es representable en JSON.",path));return;}
  if(seen.has(value)){errors.push(diagnostic("CYCLIC_VALUE","No se permiten referencias circulares.",path));return;}
  seen.add(value);
- if(Array.isArray(value)){for(let i=0;i<value.length;i++)validateJsonValue(value[i],path+"["+i+"]",errors,seen);}
+ if(Array.isArray(value)){
+  for(let i=0;i<value.length;i++){
+   if(!own(value,i))errors.push(diagnostic("SPARSE_ARRAY","No se permiten posiciones vacías en listas JSON.",path+"["+i+"]"));
+   else validateJsonValue(value[i],path+"["+i+"]",errors,seen);
+  }
+  for(const key of Object.keys(value))if(!/^(0|[1-9]\\d*)$/.test(key)||Number(key)>=value.length)errors.push(diagnostic("ARRAY_EXTRA_PROPERTY","Las listas no admiten propiedades adicionales.",path+"."+key));
+ }
  else if(isPlainObject(value)){for(const key of Object.keys(value))validateJsonValue(value[key],path+"."+key,errors,seen);}
  else errors.push(diagnostic("NON_PLAIN_OBJECT","Solo se admiten objetos JSON simples.",path));
  seen.delete(value);
 }
-function canonical(value){
+function validateAllowedKeys(value,allowed,path,errors){for(const key of Object.keys(value))if(!allowed.includes(key))errors.push(diagnostic("UNKNOWN_FIELD","Campo no reconocido: "+key,path+"."+key));}\nfunction canonical(value){
  if(Array.isArray(value))return"["+value.map(canonical).join(",")+"]";
  if(value&&typeof value==="object")return"{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonical(value[k])).join(",")+"}";
  return JSON.stringify(value);
@@ -72,7 +78,7 @@ function validateCircuit(circuit){
  return{valid:errors.length===0,diagnostics:errors};
 }
 function resultFor(circuit,diagnostics=[]){return{ok:diagnostics.length===0,circuit:diagnostics.length===0?circuit:null,diagnostics};}
-function createCircuit(options={}){if(!isPlainObject(options))return resultFor(null,[diagnostic("INVALID_OPTIONS","Las opciones deben ser un objeto.","$")]);const optionErrors=[];validateJsonValue(options,"$",optionErrors,new Set());if(optionErrors.length)return resultFor(null,optionErrors);let c;try{c=emptyCircuit(options);}catch(e){return resultFor(null,[diagnostic("INVALID_OPTIONS",e.message,"$")]);}const v=validateCircuit(c);return resultFor(c,v.diagnostics);}
+function createCircuit(options={}){if(!isPlainObject(options))return resultFor(null,[diagnostic("INVALID_OPTIONS","Las opciones deben ser un objeto.","$")]);const optionErrors=[];validateAllowedKeys(options,["id","name","metadata"],"$",optionErrors);validateJsonValue(options,"$",optionErrors,new Set());if(optionErrors.length)return resultFor(null,optionErrors);let c;try{c=emptyCircuit(options);}catch(e){return resultFor(null,[diagnostic("INVALID_OPTIONS",e.message,"$")]);}const v=validateCircuit(c);return resultFor(c,v.diagnostics);}
 function addComponent(circuit,component){
  const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
  if(!isPlainObject(component))return resultFor(null,[diagnostic("INVALID_COMPONENT","El componente debe ser un objeto.","$.component")]);
