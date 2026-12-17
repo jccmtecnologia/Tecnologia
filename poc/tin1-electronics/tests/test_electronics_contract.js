@@ -73,4 +73,5 @@ const sparseComponents=[];sparseComponents.length=1;
 assert.ok(E.validateCircuit({...circuit,components:sparseComponents}).diagnostics.some(d=>d.code==="SPARSE_ARRAY"));
 const extraArrayProperty=[];extraArrayProperty.extra="not-json";
 assert.ok(E.validateCircuit({...circuit,components:extraArrayProperty}).diagnostics.some(d=>d.code==="ARRAY_EXTRA_PROPERTY"));
-\nconsole.log("PASS: E1.1 contrato, validación, operaciones inmutables, serialización, versión y revisión.");
+
+console.log("PASS: E1.1 contrato, validación, operaciones inmutables, serialización, versión y revisión.");
