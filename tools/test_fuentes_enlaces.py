@@ -97,8 +97,19 @@ F2 = {f'{s}/profesorado/{pag}index.html' for s in SUBJ if os.path.exists(os.path
 F2 |= {f'{s}/profesorado/pau/index.html' for s, sj in SUBJ.items()
        if sj.get('pau') and os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))}
 reales = {os.path.relpath(p, DIST).replace(os.sep, '/') for p in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True)}
-ok(len(esperadas) >= 13 and reales == set(esperadas) | F2,
-   f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas nuevas sin revisar) {sorted(reales ^ (set(esperadas) | F2))[:4]}')
+# La demo independiente no forma parte del inventario de páginas productivas de EducApp.
+reales_productivas = {p for p in reales if not p.startswith('poc/')}
+ok(len(esperadas) >= 13 and reales_productivas == set(esperadas) | F2,
+   f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas productivas nuevas sin revisar) {sorted(reales_productivas ^ (set(esperadas) | F2))[:4]}')
+# La publicación experimental se comprueba por separado y solo cuando su fuente está presente.
+demo_src = os.path.join(D, 'poc', 'tin1-electronics')
+demo_dst = os.path.join(DIST, 'poc', 'tin1-electronics')
+demo_files = ('index.html', 'electronics-model.js', 'electronics-ui.js')
+if os.path.isdir(demo_src):
+    ok(all(os.path.isfile(os.path.join(demo_dst, name)) for name in demo_files),
+       'PoC electrónica: los tres recursos de la demo independiente están publicados en dist/poc/tin1-electronics/')
+else:
+    ok(not os.path.exists(demo_dst), 'PoC electrónica: las compilaciones aisladas sin fuente no generan una demo incompleta')
 # páginas de un solo archivo (out/ y dist/descargas/) y el index.html de cada paquete SCORM
 singles = {}
 for p in sorted(glob.glob(os.path.join(OUT, '*_un_archivo.html')) + glob.glob(os.path.join(DIST, 'descargas', '*_un_archivo.html'))):

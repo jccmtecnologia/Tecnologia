@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict");
+const O=require("../oscilloscope.js");
+const ac=O.samples({amplitudeRms:10,frequency:50,timeSeconds:1/50,count:5});
+assert.equal(ac.length,5);
+assert.ok(Math.abs(ac[1]-Math.SQRT2*10)<1e-10);
+assert.ok(Math.abs(ac[3]+Math.SQRT2*10)<1e-10);
+const dc=O.samples({amplitudeRms:3,frequency:50,timeSeconds:.04,dc:true,count:8});
+assert.ok(dc.every(v=>v===3));
+const shifted=O.samples({amplitudeRms:2,frequency:50,timeSeconds:.04,phaseRad:Math.PI/2,count:2});
+assert.ok(Math.abs(shifted[0]-Math.SQRT2*2)<1e-10);
+assert.match(O.path([0,1,0,-1,0]),/^M/);
+assert.throws(()=>O.samples({amplitudeRms:-1,frequency:50,timeSeconds:.04}),RangeError);
+assert.throws(()=>O.samples({amplitudeRms:1,frequency:0,timeSeconds:.04}),RangeError);
+console.log("PASS: muestras RMS/pico, fase, señal DC, trazado y validaciones del osciloscopio");

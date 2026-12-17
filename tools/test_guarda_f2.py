@@ -40,6 +40,9 @@ caso(['src/curriculo/clm-d83-2022/dsdo.json', 'src/dsdo/f2/correspondencias.json
 caso(['src/f2/profesorado.js', 'src/dsdo/f2/correspondencias.json'], 'FAIL', 'DSDO-7: la página F2 y las correspondencias de Desarrollo Digital no cambian en la misma rama',
      contiene=['src/f2/profesorado.js', 'src/dsdo/f2/correspondencias.json'])
 caso(['src/dsdo/f2/correspondencias.json', 'src/dsdo/redes/lab.json'], 'FAIL', 'DSDO-7: datos F2 de Desarrollo Digital + un lab.json', contiene=['src/dsdo/redes/lab.json'])
+caso(['src/curriculo/clm-d83-2022/ti1.json', 'src/tei1/f2/correspondencias.json', 'tools/test_tei1_f2.py'], 'PASS', 'TIN1: catálogo y correspondencias F2 de la asignatura')
+caso(['src/tei1/f2/correspondencias.json', 'src/tei1/automaticos/lab.json'], 'FAIL', 'TIN1: datos F2 + laboratorio F1', contiene=['src/tei1/automaticos/lab.json'])
+caso(['src/f2/profesorado.js', 'src/tei1/f2/correspondencias.json'], 'FAIL', 'TIN1: página F2 y datos curriculares en la misma rama', contiene=['src/f2/profesorado.js', 'src/tei1/f2/correspondencias.json'])
 caso(None, 'OMITIDA', 'sin cambios conocidos: OMITIDA, no PASS')
 caso(None, 'FAIL', 'sin cambios conocidos en modo estricto (F2_GUARDA_ESTRICTA=1): FAIL', estricta=True)
 ok(not G.es_protegida('src/core2/x.js') and G.es_protegida('src/core/js/pau.js') and not G.es_f2('docs/F1.md') and G.es_f2('docs/F2/README.md'),
