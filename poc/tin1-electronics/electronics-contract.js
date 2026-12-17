@@ -42,6 +42,7 @@ function validateCircuit(circuit){
  if(!isPlainObject(circuit)){return{valid:false,diagnostics:[diagnostic("INVALID_CIRCUIT","El circuito debe ser un objeto JSON.", "$")]};}
  validateJsonValue(circuit,"$",errors,new Set());
  const required=["id","schemaVersion","name",...ARRAY_FIELDS,"metadata"];
+ validateAllowedKeys(circuit,required,"$",errors);
  for(const key of required)if(!own(circuit,key))errors.push(diagnostic("REQUIRED_FIELD","Falta el campo obligatorio '"+key+"'.","$."+key));
  if(typeof circuit.id!=="string"||!circuit.id.trim())errors.push(diagnostic("INVALID_ID","El id del circuito debe ser una cadena no vacía.","$.id"));
  if(circuit.schemaVersion!==SCHEMA_VERSION)errors.push(diagnostic("UNSUPPORTED_SCHEMA_VERSION","Versión de esquema no soportada: "+String(circuit.schemaVersion),"$.schemaVersion"));
@@ -53,6 +54,7 @@ function validateCircuit(circuit){
   circuit.components.forEach((c,i)=>{
    const p="$.components["+i+"]";
    if(!isPlainObject(c)){errors.push(diagnostic("INVALID_COMPONENT","El componente debe ser un objeto.",p));return;}
+   validateAllowedKeys(c,["id","type","reference","properties","terminals","modelId","metadata"],p,errors);
    for(const k of ["id","type","reference","properties","terminals","modelId","metadata"])if(!own(c,k))errors.push(diagnostic("REQUIRED_FIELD","Falta el campo obligatorio '"+k+"'.",p+"."+k));
    if(typeof c.id!=="string"||!c.id.trim())errors.push(diagnostic("INVALID_ID","El id del componente debe ser una cadena no vacía.",p+".id"));
    else if(ids.has(c.id))errors.push(diagnostic("DUPLICATE_COMPONENT_ID","Id de componente duplicado: "+c.id,p+".id"));else ids.add(c.id);
@@ -65,6 +67,7 @@ function validateCircuit(circuit){
    else c.terminals.forEach((t,j)=>{
     const tp=p+".terminals["+j+"]";
     if(!isPlainObject(t)){errors.push(diagnostic("INVALID_TERMINAL","El terminal debe ser un objeto.",tp));return;}
+    validateAllowedKeys(t,["id","componentId","name","role","constraints"],tp,errors);
     for(const k of ["id","componentId","name","role","constraints"])if(!own(t,k))errors.push(diagnostic("REQUIRED_FIELD","Falta el campo obligatorio '"+k+"'.",tp+"."+k));
     if(typeof t.id!=="string"||!t.id.trim())errors.push(diagnostic("INVALID_TERMINAL_ID","El id del terminal debe ser una cadena no vacía.",tp+".id"));
     else if(refs.has(t.id))errors.push(diagnostic("DUPLICATE_TERMINAL_ID","Id de terminal duplicado: "+t.id,tp+".id"));else refs.add(t.id);
