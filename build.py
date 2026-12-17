@@ -337,11 +337,14 @@ def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta=''
             '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + FX_PIE + '</footer>\n' + FX_OFICIALES + consulta
             + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + (rd(CORE, 'js', 'contexto_f1.js') if contexto_f1 else '') + '</script>\n' + extra + '</body></html>\n')
 
+UNIDAD = {'corta': 'Bloque', 'titulo': 'Bloques de saberes básicos'}   # asignatura.json puede cambiarla con «unidad» (FP: resultados de aprendizaje)
+
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
+    uni = esc({**UNIDAD, **subj.get('unidad', {})}['corta'])
     if m:  # disponible
         prog = {'subject': subj['id'], 'id': m['id'], 'sections': st.get('sections', 1), 'legacy': m.get('legacy', {})}
-        chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
+        chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">{uni} {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
                  f'<span class="pt-chip">Criterio {m.get("criterio", "")}</span>')
         facts = (f'{st.get("sections", 0)} apartados de teoría · {st.get("questions", 0)} preguntas · {st.get("challenges", 0)} retos · '
                  f'{st.get("problems", 0)} problemas ' + ('tipo PAU' if subj.get('pau') else 'resueltos'))
@@ -352,7 +355,7 @@ def lab_card(subj, item, m, st):
                 f'<a class="btn" href="{m["id"]}/#retos">📝 Retos y test</a></div></article>')
     st_ = item.get('status', 'próximamente')
     chips = (f'<span class="pt-chip {"prep" if st_ == "en preparación" else ""}">{esc(st_.capitalize())}</span>'
-             f'<span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
+             f'<span class="pt-chip">{uni} {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
     return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item.get("title") or item.get("short") or item["id"])}</h3>'
             f'<div class="pt-chips">{chips}</div><p>{esc(item.get("card", ""))}</p></article>')
 
@@ -1042,7 +1045,7 @@ def construir(sids, opts):
         body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>' + srch +
                 '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
-                f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
+                f'<div class="pt-sec"><h3>{esc({**UNIDAD, **subj.get("unidad", {})}["titulo"])}</h3><div class="pt-blocks">{blocks}</div>'
                 f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',

@@ -67,8 +67,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A39": "src/tei1/sostenible/theory.js",
             "A40": "src/tei1/proyectos/theory.js",
             "A41": "src/tei1/f2/correspondencias.json",
+            "A42": "src/dasp/digitalizacion/theory.js",
+            "A43": "src/dasp/asignatura.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 42)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 44)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -384,6 +386,27 @@ class SelectorRulesTests(unittest.TestCase):
         p = self.plan(["src/dsdo/lab-nuevo/theory.js"])
         self.assertEqual(p["path_decisions"][0]["rule"], "A20")
         self.assertTrue(p["global_required"])
+
+    def test_dasp_digitalizacion_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/digitalizacion/theory.js", "src/dasp/digitalizacion/dig.js", "src/dasp/digitalizacion/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_dig", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_dsdo_redes", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A42")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_shared_config_and_unknown_paths_are_global(self):
+        p = self.plan(["src/dasp/asignatura.json"])
+        self.assertTrue(p["global_required"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A43")
+        p = self.plan(["src/dasp/lab-nuevo/theory.js"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+        self.assertTrue(p["global_required"])
+        # su consulta.json la cubre la regla general de fuentes de consulta (A21), no la de reserva
+        p = self.plan(["src/dasp/consulta.json"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A21")
+        self.assertFalse(p["global_required"])
 
     def test_ti1_mecanismos_change_selects_its_own_test_not_the_cc_one(self):
         for path in ("src/tei1/mecanismos/theory.js", "src/tei1/mecanismos/mec.js", "src/tei1/mecanismos/lab.json"):
