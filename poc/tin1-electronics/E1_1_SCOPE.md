@@ -2,7 +2,7 @@
 
 - **Especificación de referencia:** `docs/engineering/E1_ELECTRONICS_ENGINE.md` v0.1.0.
 - **Incremento:** E1.1 — contrato y serialización.
-- **Estado:** alcance técnico preparado; implementación pendiente de validación.
+- **Estado:** alcance técnico preparado; implementación ampliada; ejecución de pruebas y CI pendiente.
 - **Rama:** `feat/e1-1-electronics-contract`.
 
 ## 1. Objetivo
@@ -87,6 +87,8 @@ Los campos reservados para fases posteriores existirán como colecciones vacías
 - Serialización determinista.
 - Deserialización y round-trip semántico.
 - Rechazo explícito de JSON inválido y versiones no soportadas.
+- Rechazo de campos desconocidos en Circuit, Component, Terminal y opciones de creación.
+- Rechazo de arrays dispersos y de propiedades adicionales en arrays.
 - Revisión/hash estable para el mismo circuito y distinto ante cambios semánticos.
 - Casos límite de objetos nulos, arrays inválidos y propiedades no serializables.
 
