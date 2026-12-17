@@ -117,5 +117,3 @@ $("arduinoConnect").addEventListener("click",async()=>{
 $("arduinoDisconnect").addEventListener("click",async()=>{if(arduino)await arduino.disconnect()});
 draw();renderGuided();
 })();
-
-[executed on device: vmi3738578 (89dbc021-a73e-472c-bdaf-0b113b03a0bd)]
