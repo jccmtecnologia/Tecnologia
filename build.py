@@ -908,6 +908,33 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
+    # La PoC es opcional en copias temporales/aisladas del repositorio, pero si está presente
+    # debe estar completa. Se publica fuera de la navegación y de los módulos productivos.
+    demo_src = os.path.join(ROOT, 'poc', 'tin1-electronics')
+    demo_required = ('index.html', 'electronics-model.js', 'electronics-ui.js')
+    if os.path.isdir(demo_src):
+        demo_missing = [name for name in demo_required if not os.path.isfile(os.path.join(demo_src, name))]
+        if demo_missing:
+            sys.exit('PoC electrónica incompleta; faltan archivos: ' + ', '.join(demo_missing))
+        # Copiar también todos los scripts locales declarados por index.html. Así, un nuevo
+        # motor o módulo añadido a la página no puede quedarse fuera del artefacto publicado.
+        demo_html = rd(demo_src, 'index.html')
+        demo_scripts = re.findall(r"""<script\b[^>]*\bsrc=["']([^"']+)["']""", demo_html, re.I)
+        demo_files = list(demo_required)
+        for asset in demo_scripts:
+            if re.match(r'^(?:[a-z]+:|//|/)', asset, re.I) or '..' in asset.split('/'):
+                sys.exit('Referencia de script no local o insegura en PoC electrónica: ' + asset)
+            if asset not in demo_files:
+                demo_files.append(asset)
+        demo_missing = [name for name in demo_files if not os.path.isfile(os.path.join(demo_src, name))]
+        if demo_missing:
+            sys.exit('PoC electrónica incompleta; faltan scripts referenciados: ' + ', '.join(demo_missing))
+        demo_dst = os.path.join(DIST, 'poc', 'tin1-electronics')
+        for name in demo_files:
+            target = os.path.join(demo_dst, name)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(os.path.join(demo_src, name), target)
+        print('  PoC electrónica: demo independiente ·', ', '.join(demo_files))
     subjects, shortcuts, singles = [], [], []
     docencia_tools = []   # herramientas F2 realmente generadas; alimenta el índice docente sin rutas duplicadas
     for sid in sids:

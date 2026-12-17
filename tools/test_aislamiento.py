@@ -79,7 +79,7 @@ try:
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_tei1_auto', 'test_tei1_sos', 'test_tei1_proy', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
@@ -113,15 +113,25 @@ try:
     if habia_catalogo:
         # con el catálogo presente: cambiar su contenido curricular no cambia ningún artefacto de TI I ni de TI II
         c = json.load(open(cat, encoding='utf-8'))
-        for el in c['elementos']: el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
+        for el in c['elementos']:
+            if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(cat, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rc_ = build(R, *salida('catalogo_alterado')); hc = huellas(os.path.join(T, 'catalogo_alterado'))
-        ok(rc_.returncode == 0 and de(hc, 'tei1') == de(hf, 'tei1') and de(hc, 'tei2') == de(hf, 'tei2'),
-           'el laboratorio de TI I no consume el catálogo curricular de F2: alterar ti1.json no cambia ningún artefacto de TI I ni de TI II')
+        f2ti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
+        labti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k not in f2ti1(h)}
+        ok(rc_.returncode == 0 and labti1(hc) == labti1(hf) and de(hc, 'tei2') == de(hf, 'tei2'),
+           f'los laboratorios de TI I no consumen el catálogo curricular F2: alterar ti1.json no cambia sus {len(labti1(hf))} artefactos ni los de TI II')
+        cambian_ti1 = {k for k in f2ti1(hf) if f2ti1(hc).get(k) != f2ti1(hf)[k]}
+        ok(len(f2ti1(hf)) == 4 and cambian_ti1 == set(f2ti1(hf)),
+           f'solo cambian las 4 páginas y descargas F2 de TI I, que sí leen el catálogo ({sorted(cambian_ti1)})')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/ti1.json'), cat)
     else:
         ok(rf.returncode == 0 and set(de(hf, 'tei1')) == e1, 'TI I se compila completa sin el catálogo curricular de F2 (clm-d83-2022/ti1.json no está en esta rama)')
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/tei1/profesorado')), 'TI I no genera página de profesorado (F2) ni depende de ella')
+    f2_ti1 = {k for k in de(hf, 'tei1') if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
+    ok(len(f2_ti1) == 4 and 'dist/tei1/profesorado/index.html' in f2_ti1
+       and 'dist/tei1/profesorado/calculadora/index.html' in f2_ti1
+       and 'dist/tei1/profesorado/evaluaciones/index.html' in f2_ti1,
+       f'TI I genera sus 3 páginas y plantilla F2, sin vistas adicionales {sorted(f2_ti1)}')
     catd = os.path.join(R, 'src/curriculo/clm-d83-2022/dsdo.json')
     if ok(os.path.exists(catd), 'existe el catálogo curricular de Desarrollo Digital (F2) para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catd, encoding='utf-8'))
@@ -249,6 +259,18 @@ try:
     json.dump(m, open(lj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     aj = os.path.join(R2, 'src/tei1/asignatura.json'); s = json.load(open(aj, encoding='utf-8')); s['labs'].insert(1, {'id': 'cc-copia', 'block': 'D'})
     json.dump(s, open(aj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # F2 exige correspondencia y SCORM por cada laboratorio: duplicamos las entradas
+    # de corriente continua para que el laboratorio sintético mantenga un fixture válido.
+    cp = os.path.join(R2, 'src/tei1/f2/correspondencias.json')
+    if os.path.exists(cp):
+        data = json.load(open(cp, encoding='utf-8'))
+        original = next(x for x in data['correspondencias'] if x['actividad'] == 'lab:corriente-continua')
+        duplicate = dict(original); duplicate['id'] = 'corr-test-cc-copia'; duplicate['actividad'] = 'lab:cc-copia'
+        data['correspondencias'].append(duplicate)
+        scorm = next(x for x in data['scorm'] if x['actividad'] == 'scorm:corriente-continua')
+        duplicate_scorm = dict(scorm); duplicate_scorm['actividad'] = 'scorm:cc-copia'
+        data['scorm'].append(duplicate_scorm)
+        json.dump(data, open(cp, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     rl = build(R2, '--subjects', 'tei1', *salida('dos_ok')); romper(R2, 'src/tei1/cc-copia/theory.js')
     rb = build(R2, '--subjects', 'tei1', '--tolerante', *salida('dos_roto'))
     h_ok, h_ro = huellas(os.path.join(T, 'dos_ok')), huellas(os.path.join(T, 'dos_roto'))
@@ -257,7 +279,7 @@ try:
        f'romper cc-copia no cambia ninguno de los {len(cc(h_ok))} artefactos de corriente-continua de la misma asignatura y no publica cc-copia')
     si = subprocess.run(['node', os.path.join(R2, 'tools/search_index.js'), os.path.join(R2, 'src/tei1')], capture_output=True, text=True)
     docs = {d['l'] for d in json.loads(si.stdout or '{}').get('docs', [])} if si.returncode == 0 else set()
-    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {'corriente-continua', 'mecanismos', 'programacion'},
+    ok(si.returncode == 0 and re.search(r'^SEARCH_INDEX_ERROR\tcc-copia\t', si.stderr, re.M) and docs == {l for l in os.listdir(os.path.join(R2, 'src/tei1')) if l != 'cc-copia' and os.path.exists(os.path.join(R2, 'src/tei1', l, 'lab.json'))},
        'el buscador indexa los laboratorios sanos y declara el roto (SEARCH_INDEX_ERROR) en vez de omitirlo en silencio')
 
     # recursos declarados = recursos existentes = recursos incrustados
@@ -307,8 +329,14 @@ try:
     ok(huellas(R4) == pub, 'ningún intento rechazado modifica la distribución publicable')
     wf, ta = leer(os.path.join(D, '.github/workflows/pages.yml')), leer(os.path.join(D, 'tools/test_all.sh'))
     builds = re.findall(r'^\s*python3 build\.py[^\n]*', ta, re.M)
-    ok(builds == ['python3 build.py || exit 1'] and re.search(r'sh (-x )?tools/test_all\.sh', wf) and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf),
-       'el CI publica dist/ tras tools/test_all.sh, cuyo único build es el completo sin opciones')
+    # CI-OPT-01 fase 3 (13-12-2026): la suite la ejecutan los grupos paralelos (ejecutar_grupo.py, mismo build completo) y el
+    # trabajo build genera dist/ para Pages. El contrato sigue siendo el mismo: lo publicado sale del build completo sin opciones
+    # y solo se publica si la suite global (la puerta de todos los grupos) ha pasado.
+    wf_builds = re.findall(r'python3 build\.py[^\n]*', wf)
+    ok(builds == ['python3 build.py || exit 1'] and wf_builds == ['python3 build.py']
+       and re.search(r'upload-pages-artifact@[^\n]*\n\s*with: \{ path: dist \}', wf)
+       and re.search(r'^  deploy:[\s\S]*?needs: \[[^\]]*\bpuerta\b[^\]]*\]', wf, re.M),
+       'el CI publica dist/ del build completo sin opciones y solo tras la puerta de la suite global; test_all.sh solo usa ese build')
 
     # ---------------------------------------------------------------- E. errores que solo aparecen en el navegador
     print('— E. Errores de ejecución en el navegador')
