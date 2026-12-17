@@ -69,8 +69,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A41": "src/tei1/f2/correspondencias.json",
             "A42": "src/dasp/digitalizacion/theory.js",
             "A43": "src/dasp/asignatura.json",
+            "A44": "src/dasp/habilitadoras/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 44)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 45)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -394,6 +395,17 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(set(p["selected_tests"]), {"test_dasp_dig", "test_aislamiento", "test_build_seguro"})
                 self.assertNotIn("test_dsdo_redes", p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A42")
+                self.assertFalse(p["global_required"])
+                self.assertNotIn("test_dasp_thd", p["selected_tests"])
+
+    def test_dasp_habilitadoras_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/habilitadoras/theory.js", "src/dasp/habilitadoras/thd.js", "src/dasp/habilitadoras/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_thd", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_dasp_dig", p["selected_tests"])
+                self.assertNotIn("test_dsdo_redes", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A44")
                 self.assertFalse(p["global_required"])
 
     def test_dasp_shared_config_and_unknown_paths_are_global(self):

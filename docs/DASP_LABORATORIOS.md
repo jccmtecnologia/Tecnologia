@@ -5,7 +5,7 @@
 | RA | Laboratorio | Estado |
 |---|---|---|
 | 1 · Digitalización y entornos IT/OT | `src/dasp/digitalizacion/` | disponible (PR DASP-1) |
-| 2 · Tecnologías habilitadoras digitales | `habilitadoras` | próximamente |
+| 2 · Tecnologías habilitadoras digitales | `src/dasp/habilitadoras/` | disponible (PR DASP-2) |
 | 3 · Sistemas en la nube | `nube` | próximamente |
 | 5 · Datos y su protección | `datos` | próximamente |
 | 4 · Inteligencia artificial en el sector | `ia` | próximamente |
@@ -58,6 +58,31 @@ Contenido: 13 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 - La digitalización de una etapa reduce su espera y sus errores, no su tiempo de trabajo.
 - El mapa de la teoría conserva la cabecera «Saber básico», que está en el núcleo común y no se ha tocado.
 
-### Piezas copiadas
+## Laboratorio RA2 · Tecnologías habilitadoras digitales
 
-`util.js`, `lab.css` y las primitivas de dibujo y la gráfica de `figs.js` son copias deliberadas e independientes de `src/tei1/automaticos/`. Un cambio en TI I no afecta a DASP, ni al revés.
+Motor puro `thd.js` (objeto global `THD`). Prueba `tools/test_dasp_thd.py`, puerto 8883, regla A44, grupo `DASP`.
+
+| Criterio | Dónde se trabaja |
+|---|---|
+| 2.a Principales THD | Teoría (concepto, mapa, conectar, analizar, asistir) y diez necesidades (simulación 1A) |
+| 2.b Desarrollo de productos y servicios | Teoría, fabricación aditiva y repuestos digitales (simulación 3) |
+| 2.c Economía sostenible y eficiente | Teoría y variador frente a compuerta (simulación 5A) |
+| 2.d Nuevos mercados | Teoría y pago por uso (simulación 5B) |
+| 2.e Implicación en negocio y en planta | Teoría (planta y negocio de cada tecnología) e informe |
+| 2.f Mejoras en los entornos IT y OT | Nodos IIoT (simulación 2), célula con cobot (simulación 4) e indicadores |
+| 2.g Informe | Teoría y generador de informe con lista de comprobación (simulación 1B) |
+
+Contenido: 15 apartados de teoría, cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. No repite lo tratado en el RA1 (IT/OT, disponibilidad, segmentación, SCADA, MES, ERP y cartera de software).
+
+### Límites conocidos
+
+- La lista de diez tecnologías es una selección didáctica: no hay una lista oficial cerrada.
+- Las tecnologías que «ayudan» a cada objetivo del informe son un criterio del laboratorio. La lista de comprobación mira la forma, no la calidad: la conclusión la valora el profesor. El informe no se guarda ni se envía.
+- Alcances, caudales y consumos de las comunicaciones, precios, tarifas y factor de emisión son **orientativos**. La autonomía no descuenta la autodescarga.
+- La compuerta se modela con P = Pn·(0,6 + 0,4·φ) y el variador, con un rendimiento del 96 %.
+- La distancia de separación es un modelo didáctico con frenado uniforme. **No sustituye a una evaluación de riesgos** ni a las normas de seguridad de robots.
+- En el pago por uso no hay intereses ni valor residual del equipo.
+
+## Piezas copiadas
+
+`util.js`, `lab.css` y las primitivas de dibujo y la gráfica de `figs.js` son copias deliberadas e independientes de `src/tei1/automaticos/`. Cada laboratorio de DASP lleva la suya. Un cambio en TI I no afecta a DASP, ni al revés.
