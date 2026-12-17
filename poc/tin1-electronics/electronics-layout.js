@@ -103,8 +103,8 @@ function layoutComponents(components, wires, orientation = "auto") {
       // ocupan columnas propias sobre un eje común, como en un esquema normalizado.
       const isBranch = componentOrientations[id] === "vertical";
       schematicPositions[id] = isBranch
-        ? { x: 270 + slot * 150, y: 250, layer, slot }
-        : { x: 250 + layer * 190, y: 250, layer, slot };
+        ? { x: 270 + layer * 220 + slot * 150, y: 250, layer, slot }
+        : { x: 230 + layer * (maxBranch > 1 ? 440 : 220), y: 250, layer, slot };
     });
   }
 
