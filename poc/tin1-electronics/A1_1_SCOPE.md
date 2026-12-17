@@ -53,7 +53,14 @@ El diff deberá limitarse a `poc/tin1-electronics/**`. E1.1 y A1.1 no se importa
 
 Los valores de tensión, corriente, ADC, PWM y asignaciones de pines deberán proceder de documentación oficial de cada placa o fabricante. No se copiarán tablas de terceros sin verificar su licencia y exactitud. Los datos no confirmados se representarán como desconocidos; no se rellenarán por analogía entre variantes.
 
-## 7. Fuentes primarias iniciales\n\n- Arduino, **UNO Rev3 — Tech Specs, Input and Output**: https://store.arduino.cc/products/arduino-uno-rev3. Fuente de las especificaciones del ATmega328P, reloj, memoria, tensión lógica, rangos de alimentación, cantidad de E/S, ADC, PWM, funciones UART/SPI/TWI y corriente recomendada por E/S.\n- Los perfiles posteriores solo se incorporarán cuando se identifique documentación oficial específica de la placa y variante.\n- El límite absoluto de 40 mA por E/S se documenta como límite que no debe excederse, nunca como corriente de diseño; el valor recomendado es 20 mA.\n- Los valores de alimentación de la placa no deben confundirse con límites de tensión de señal de cada pin.\n\n## 8. Validación y CI
+## 7. Fuentes primarias iniciales
+
+- Arduino, **UNO Rev3 — Tech Specs, Input and Output**: https://store.arduino.cc/products/arduino-uno-rev3. Fuente de las especificaciones del ATmega328P, reloj, memoria, tensión lógica, rangos de alimentación, cantidad de E/S, ADC, PWM, funciones UART/SPI/TWI y corriente recomendada por E/S.
+- Los perfiles posteriores solo se incorporarán cuando se identifique documentación oficial específica de la placa y variante.
+- El límite absoluto de 40 mA por E/S se documenta como límite que no debe excederse, nunca como corriente de diseño; el valor recomendado es 20 mA.
+- Los valores de alimentación de la placa no deben confundirse con límites de tensión de señal de cada pin.
+
+## 8. Validación y CI
 
 La prueba específica `test_microcontroller_catalog.js` deberá ejecutarse de forma directa y quedar identificada en el informe. La implementación inicial incorpora únicamente Arduino Uno Rev3; ESP32 y RP2040 quedan fuera hasta verificar perfiles específicos. La CI global no acreditará A1.1 salvo que se demuestre que ejecuta esta prueba. No se modificarán workflows globales para introducirla en esta fase; si no existe mecanismo automático, se informará de la limitación sin declarar un PASS ficticio.
 
