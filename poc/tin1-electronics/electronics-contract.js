@@ -82,6 +82,7 @@ function createCircuit(options={}){if(!isPlainObject(options))return resultFor(n
 function addComponent(circuit,component){
  const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
  if(!isPlainObject(component))return resultFor(null,[diagnostic("INVALID_COMPONENT","El componente debe ser un objeto.","$.component")]);
+ const componentErrors=[];validateJsonValue(component,"$.component",componentErrors,new Set());if(componentErrors.length)return resultFor(null,componentErrors);
  let next;try{next=cloneJson(circuit);next.components.push(cloneJson(component));}catch(e){return resultFor(null,[diagnostic("NON_JSON_VALUE",e.message,"$.component")]);}
  const checked=validateCircuit(next);return resultFor(next,checked.diagnostics);
 }
