@@ -46,4 +46,27 @@ const disconnected = layoutComponents(parts(["R1","R2"]), [wire("SRC:0","R1:0")]
 assert.ok(disconnected.positions.R2.x > disconnected.positions.R1.x);
 assert.equal(Object.keys(disconnected.positions).length, 2);
 
-console.log("PASS: layout serie, paralelo, mixto, orientación vertical y componentes desconectados.");
+// Orientación gráfica de cada elemento según los nodos eléctricos de bifurcación.
+const model = require("../electronics-model.js");
+const presetLayout = id => {
+  const preset = model.buildPreset(id);
+  return layoutComponents(preset.components, preset.wires, "auto");
+};
+const mixedA = presetLayout("tin1-mixed-a"); // R1 + (R2 || R3)
+assert.equal(mixedA.componentOrientations.R1, "horizontal");
+assert.equal(mixedA.componentOrientations.R2, "vertical");
+assert.equal(mixedA.componentOrientations.R3, "vertical");
+const mixedB = presetLayout("tin1-mixed-b"); // (R1 || R2) + R3
+assert.equal(mixedB.componentOrientations.R1, "vertical");
+assert.equal(mixedB.componentOrientations.R2, "vertical");
+assert.equal(mixedB.componentOrientations.R3, "horizontal");
+const parallelPreset = presetLayout("tin1-parallel");
+assert.ok(Object.values(parallelPreset.componentOrientations).every(axis => axis === "vertical"));
+const seriesPreset = presetLayout("tin1-series");
+assert.ok(Object.values(seriesPreset.componentOrientations).every(axis => axis === "horizontal"));
+const rlcParallel = presetLayout("tin2-rlc-parallel");
+assert.ok(Object.values(rlcParallel.componentOrientations).every(axis => axis === "vertical"));
+
+console.log("PASS: layout geométrico y orientación individual en serie, paralelo, mixto A/B y RLC.");
+
+[executed on device: vmi3738578 (89dbc021-a73e-472c-bdaf-0b113b03a0bd)]
