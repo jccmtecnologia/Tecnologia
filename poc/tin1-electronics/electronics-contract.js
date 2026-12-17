@@ -72,7 +72,7 @@ function validateCircuit(circuit){
  return{valid:errors.length===0,diagnostics:errors};
 }
 function resultFor(circuit,diagnostics=[]){return{ok:diagnostics.length===0,circuit:diagnostics.length===0?circuit:null,diagnostics};}
-function createCircuit(options={}){if(!isPlainObject(options))return resultFor(null,[diagnostic("INVALID_OPTIONS","Las opciones deben ser un objeto.","$")]);let c;try{c=emptyCircuit(options);}catch(e){return resultFor(null,[diagnostic("INVALID_OPTIONS",e.message,"$")]);}const v=validateCircuit(c);return resultFor(c,v.diagnostics);}
+function createCircuit(options={}){if(!isPlainObject(options))return resultFor(null,[diagnostic("INVALID_OPTIONS","Las opciones deben ser un objeto.","$")]);const optionErrors=[];validateJsonValue(options,"$",optionErrors,new Set());if(optionErrors.length)return resultFor(null,optionErrors);let c;try{c=emptyCircuit(options);}catch(e){return resultFor(null,[diagnostic("INVALID_OPTIONS",e.message,"$")]);}const v=validateCircuit(c);return resultFor(c,v.diagnostics);}
 function addComponent(circuit,component){
  const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
  if(!isPlainObject(component))return resultFor(null,[diagnostic("INVALID_COMPONENT","El componente debe ser un objeto.","$.component")]);
