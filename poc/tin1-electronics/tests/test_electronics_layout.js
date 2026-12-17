@@ -67,4 +67,26 @@ assert.ok(Object.values(seriesPreset.componentOrientations).every(axis => axis =
 const rlcParallel = presetLayout("tin2-rlc-parallel");
 assert.ok(Object.values(rlcParallel.componentOrientations).every(axis => axis === "vertical"));
 
-console.log("PASS: layout geométrico y orientación individual en serie, paralelo, mixto A/B y RLC.");
+
+// Las dos vistas comparten conectividad, no coordenadas:
+// protoboard por filas/columnas físicas y esquema con ramas en columnas propias.
+assert.notDeepEqual(parallel.positions.R1, parallel.schematicPositions.R1);
+assert.notEqual(parallel.schematicPositions.R1.x, parallel.schematicPositions.R2.x);
+assert.equal(parallel.schematicPositions.R1.y, parallel.schematicPositions.R2.y);
+assert.notEqual(parallel.schematicPositions.R2.x, parallel.schematicPositions.R3.x);
+assert.equal(parallel.schematicPositions.R2.y, parallel.schematicPositions.R3.y);
+
+assert.notEqual(mixedA.schematicPositions.R2.x, mixedA.schematicPositions.R3.x);
+assert.equal(mixedA.schematicPositions.R2.y, mixedA.schematicPositions.R3.y);
+assert.notEqual(mixedA.positions.R2.y, mixedA.positions.R3.y);
+assert.notDeepEqual(mixedA.positions.R2, mixedA.schematicPositions.R2);
+
+assert.notEqual(mixedB.schematicPositions.R1.x, mixedB.schematicPositions.R2.x);
+assert.equal(mixedB.schematicPositions.R1.y, mixedB.schematicPositions.R2.y);
+assert.notDeepEqual(mixedB.positions.R1, mixedB.schematicPositions.R1);
+
+assert.notEqual(rlcParallel.schematicPositions.R1.x, rlcParallel.schematicPositions.R2.x);
+assert.notEqual(rlcParallel.schematicPositions.R2.x, rlcParallel.schematicPositions.R3.x);
+assert.equal(rlcParallel.schematicPositions.R1.y, rlcParallel.schematicPositions.R3.y);
+
+console.log("PASS: dos geometrías independientes y topología compartida en serie, paralelo, mixto A/B y RLC.");
