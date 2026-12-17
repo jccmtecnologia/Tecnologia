@@ -1,14 +1,12 @@
 "use strict";
 
 /**
- * Distribución topológica de componentes para el banco y el esquema.
- * La conectividad se obtiene exclusivamente de los cables del modelo;
- * no modifica componentes, terminales ni conexiones eléctricas.
+ * Distribuye por separado el montaje físico en protoboard y el esquema.
+ * Ambos planos derivan de la misma conectividad; sus coordenadas no se comparten.
  */
 function layoutComponents(components, wires, orientation = "auto") {
   const ids = components.map(c => c.id);
   const known = new Set(ids);
-  // Agrupa terminales unidos por cables para reconocer nodos eléctricos reales.
   const parent = new Map();
   const find = value => {
     if (!parent.has(value)) parent.set(value, value);
@@ -35,16 +33,14 @@ function layoutComponents(components, wires, orientation = "auto") {
     nodeDegree.set(a, (nodeDegree.get(a) || 0) + 1);
     nodeDegree.set(b, (nodeDegree.get(b) || 0) + 1);
   }
-  // La fuente también cuenta como una conexión en cada nodo de alimentación.
   for (const terminal of ["SRC:0", "SRC:1"]) {
     const node = find(terminal);
     nodeDegree.set(node, (nodeDegree.get(node) || 0) + 1);
   }
+
   const componentOrientations = {};
   for (const component of components) {
     const [a, b] = componentNodes.get(component.id);
-    // Un elemento pertenece a una rama paralela cuando ambos extremos son
-    // nodos de bifurcación/unión. El resto conserva el eje del recorrido serie.
     componentOrientations[component.id] =
       (nodeDegree.get(a) || 0) >= 3 && (nodeDegree.get(b) || 0) >= 3
         ? "vertical" : "horizontal";
@@ -76,15 +72,14 @@ function layoutComponents(components, wires, orientation = "auto") {
     }
   }
 
-  // Los elementos desconectados permanecen visibles al final del plano.
   let orphanDepth = depth.size ? Math.max(...depth.values()) + 1 : 0;
   for (const id of ids) if (!depth.has(id)) depth.set(id, orphanDepth++);
 
   const layers = new Map();
   for (const id of ids) {
-    const d = depth.get(id);
-    if (!layers.has(d)) layers.set(d, []);
-    layers.get(d).push(id);
+    const layer = depth.get(id);
+    if (!layers.has(layer)) layers.set(layer, []);
+    layers.get(layer).push(id);
   }
 
   const maxLayer = Math.max(0, ...layers.keys());
@@ -92,23 +87,31 @@ function layoutComponents(components, wires, orientation = "auto") {
   const autoBranches = orientation === "auto" && maxBranch > 1;
   const vertical = orientation === "vertical" || autoBranches;
   const positions = {};
+  const schematicPositions = {};
+
   for (const [layer, items] of layers) {
     items.forEach((id, slot) => {
       const offset = slot - (items.length - 1) / 2;
-      const along = 245 + layer * 132;
-      const across = 360 + offset * 82;
-      // En auto, las ramas se apilan en vertical y las etapas avanzan
-      // horizontalmente. La orientación vertical forzada rota el recorrido.
-      positions[id] = autoBranches
-        ? { x: 470 + layer * 112, y: 245 + offset * 112, layer, slot }
-        : vertical
-          ? { x: 470 + offset * 112, y: 245 + layer * 82, layer, slot }
-          : { x: along, y: across, layer, slot };
+
+      // Protoboard: recorrido por columnas y ramas en filas independientes.
+      // Las coordenadas quedan dentro de la zona útil de la placa.
+      positions[id] = orientation === "vertical"
+        ? { x: 260 + offset * 104, y: 250 + layer * 82, layer, slot }
+        : { x: 260 + layer * 170, y: 330 + offset * 104, layer, slot };
+
+      // Esquema: recorrido horizontal. Los componentes de ramas paralelas
+      // ocupan columnas propias sobre un eje común, como en un esquema normalizado.
+      const isBranch = componentOrientations[id] === "vertical";
+      schematicPositions[id] = isBranch
+        ? { x: 270 + layer * 220 + slot * 150, y: 250, layer, slot }
+        : { x: 230 + layer * (maxBranch > 1 ? 440 : 220), y: 250, layer, slot };
     });
   }
 
   return {
     positions,
+    breadboardPositions: positions,
+    schematicPositions,
     componentOrientations,
     orientation: vertical ? "vertical" : "horizontal",
     layers: maxLayer + 1,
