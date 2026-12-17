@@ -54,6 +54,7 @@
     "test_dsdo_ciudadania",
     "test_dsdo_f2",
     "test_dasp_dig",
+    "test_dasp_thd",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -413,6 +414,13 @@
       "id": "test_dasp_dig",
       "path": "tools/test_dasp_dig.py",
       "scope": "DASP · laboratorio de digitalización y entornos IT/OT (RA1)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_thd",
+      "path": "tools/test_dasp_thd.py",
+      "scope": "DASP · laboratorio de tecnologías habilitadoras digitales (RA2)",
       "required": true,
       "dependencies": []
     },
@@ -1031,6 +1039,18 @@
       "global": true
     },
     {
+      "id": "A44",
+      "description": "Laboratorio de tecnologías habilitadoras digitales de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/habilitadoras/"
+      ],
+      "tests": [
+        "test_dasp_thd",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1124,7 +1144,8 @@
       "test_dsdo_f2"
     ],
     "DASP": [
-      "test_dasp_dig"
+      "test_dasp_dig",
+      "test_dasp_thd"
     ]
   }
 }
