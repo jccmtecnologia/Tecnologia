@@ -1,0 +1,26 @@
+{
+ "id": "dasp",
+ "name": "Digitalización aplicada a los sectores productivos",
+ "course": "1.º CFGS Mecatrónica Industrial",
+ "region": "Castilla-La Mancha",
+ "icon": "🏭",
+ "accesosDirectos": false,
+ "unidad": {"corta": "RA", "titulo": "Resultados de aprendizaje"},
+ "intro": "Laboratorios interactivos del módulo profesional 1665 (Formación Profesional de grado superior), uno por resultado de aprendizaje del Real Decreto 659/2023, con ejemplos de mecatrónica industrial. En Castilla-La Mancha el módulo tiene 50 horas en este ciclo (Decreto 80/2024); la referencia estatal del currículo básico es de 30 horas. Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "1": "Digitalización y entornos IT/OT",
+  "2": "Tecnologías habilitadoras digitales",
+  "3": "Sistemas en la nube",
+  "4": "Inteligencia artificial en el sector",
+  "5": "Datos y su protección",
+  "6": "Proyecto de transformación digital"
+ },
+ "labs": [
+  {"id": "digitalizacion", "block": "1"},
+  {"id": "habilitadoras", "block": "2", "icon": "📡", "title": "Tecnologías habilitadoras digitales", "card": "Características, aplicaciones y mejoras de las tecnologías habilitadoras en planta y en negocio."},
+  {"id": "nube", "block": "3", "icon": "☁️", "title": "Sistemas en la nube", "card": "Niveles y funciones de la nube, edge, fog y mist computing en sistemas conectados."},
+  {"id": "ia", "block": "4", "icon": "🧠", "title": "Inteligencia artificial en el sector", "card": "Aplicaciones de la inteligencia artificial en la automatización, la optimización y el mantenimiento."},
+  {"id": "datos", "block": "5", "icon": "🔐", "title": "Datos y su protección", "card": "Ciclo de vida del dato, ciencia de datos, almacenamiento, seguridad y regulación."},
+  {"id": "proyecto", "block": "6", "icon": "🗺️", "title": "Proyecto de transformación digital", "card": "Transformación digital de una empresa ficticia del sector, de los objetivos al plan."}
+ ]
+}

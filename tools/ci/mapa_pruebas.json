@@ -53,6 +53,7 @@
     "test_dsdo_contenidos",
     "test_dsdo_ciudadania",
     "test_dsdo_f2",
+    "test_dasp_dig",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -405,6 +406,13 @@
       "id": "test_dsdo_f2",
       "path": "tools/test_dsdo_f2.py",
       "scope": "Desarrollo Digital · catálogo publicado y F2 (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_dig",
+      "path": "tools/test_dasp_dig.py",
+      "scope": "DASP · laboratorio de digitalización y entornos IT/OT (RA1)",
       "required": true,
       "dependencies": []
     },
@@ -1003,6 +1011,26 @@
       ]
     },
     {
+      "id": "A42",
+      "description": "Laboratorio de digitalización de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/digitalizacion/"
+      ],
+      "tests": [
+        "test_dasp_dig",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A43",
+      "description": "Configuración compartida de DASP (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/dasp/asignatura.json"
+      ],
+      "global": true
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1094,6 +1122,9 @@
       "test_dsdo_contenidos",
       "test_dsdo_ciudadania",
       "test_dsdo_f2"
+    ],
+    "DASP": [
+      "test_dasp_dig"
     ]
   }
 }
