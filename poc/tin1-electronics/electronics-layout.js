@@ -95,12 +95,9 @@ function layoutComponents(components, wires, orientation = "auto") {
 
       // Protoboard: recorrido por columnas y ramas en filas independientes.
       // Las coordenadas quedan dentro de la zona útil de la placa.
-      positions[id] = {
-        x: 260 + layer * 170,
-        y: 330 + offset * 104,
-        layer,
-        slot
-      };
+      positions[id] = orientation === "vertical"
+        ? { x: 260 + offset * 104, y: 250 + layer * 82, layer, slot }
+        : { x: 260 + layer * 170, y: 330 + offset * 104, layer, slot };
 
       // Esquema: recorrido horizontal. Los componentes de ramas paralelas
       // ocupan columnas propias sobre un eje común, como en un esquema normalizado.
