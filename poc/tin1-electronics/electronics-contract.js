@@ -16,13 +16,14 @@ function validateJsonValue(value,path,errors,seen){
    if(!own(value,i))errors.push(diagnostic("SPARSE_ARRAY","No se permiten posiciones vacías en listas JSON.",path+"["+i+"]"));
    else validateJsonValue(value[i],path+"["+i+"]",errors,seen);
   }
-  for(const key of Object.keys(value))if(!/^(0|[1-9]\\d*)$/.test(key)||Number(key)>=value.length)errors.push(diagnostic("ARRAY_EXTRA_PROPERTY","Las listas no admiten propiedades adicionales.",path+"."+key));
+  for(const key of Object.keys(value))if(!/^(0|[1-9]\d*)$/.test(key)||Number(key)>=value.length)errors.push(diagnostic("ARRAY_EXTRA_PROPERTY","Las listas no admiten propiedades adicionales.",path+"."+key));
  }
  else if(isPlainObject(value)){for(const key of Object.keys(value))validateJsonValue(value[key],path+"."+key,errors,seen);}
  else errors.push(diagnostic("NON_PLAIN_OBJECT","Solo se admiten objetos JSON simples.",path));
  seen.delete(value);
 }
-function validateAllowedKeys(value,allowed,path,errors){for(const key of Object.keys(value))if(!allowed.includes(key))errors.push(diagnostic("UNKNOWN_FIELD","Campo no reconocido: "+key,path+"."+key));}\nfunction canonical(value){
+function validateAllowedKeys(value,allowed,path,errors){for(const key of Object.keys(value))if(!allowed.includes(key))errors.push(diagnostic("UNKNOWN_FIELD","Campo no reconocido: "+key,path+"."+key));}
+function canonical(value){
  if(Array.isArray(value))return"["+value.map(canonical).join(",")+"]";
  if(value&&typeof value==="object")return"{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonical(value[k])).join(",")+"}";
  return JSON.stringify(value);
