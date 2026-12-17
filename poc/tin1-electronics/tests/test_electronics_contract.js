@@ -38,7 +38,7 @@ assert.ok(E.validateCircuit({...circuit,nets:[{}]}).diagnostics.some(d=>d.code==
 assert.ok(E.validateCircuit({...circuit,metadata:[]}).diagnostics.some(d=>d.code==="INVALID_METADATA"));
 assert.ok(E.validateCircuit({...circuit,components:[{...component("R2"),properties:{value:NaN}}]}).diagnostics.some(d=>d.code==="NON_FINITE_NUMBER"));
 
-const populated=E.addComponent(circuit,component("R1")).circuit;
+const populated=circuit; // El circuito ya contiene R1 desde la prueba de addComponent.
 const serialized=E.serializeCircuit(populated);
 assert.equal(serialized.ok,true);
 const parsed=E.deserializeCircuit(serialized.json);
