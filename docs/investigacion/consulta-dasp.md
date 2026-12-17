@@ -49,6 +49,11 @@ Se incluyen 6 referencias. Son recursos de consulta, no fuentes normativas del c
    - A. Sí, después de revisar esta propuesta.
    - B. No, mantener únicamente los informes.
 
+## Respuesta del profesor (formulario del 17-12-2026)
+
+1. Las referencias técnicas avanzadas (NIST, OPC Foundation y CISA) se mantienen como consulta ampliada.
+2. Sí: las 6 referencias se incorporan a `src/dasp/consulta.json` en la PR que crea la asignatura.
+
 ## Validación
 
 | Comprobación | Estado | Motivo |
