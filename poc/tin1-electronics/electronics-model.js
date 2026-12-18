@@ -5,11 +5,13 @@
  *
  * Estado del banco: {components, wires, mode, frequency, sourceVoltage, name}.
  *   component: {id, type, label, terminals:[{id,name}], value, second?, enabled}    wire: {a, b}
+ *   Un pin de la placa se identifica por su nombre: id "PIN9" o "PINA0". Con algún pin, el circuito es de continua y la fuente
+ *   principal son los 5 V de la placa. Lo que hace cada pin en cada momento no se guarda: lo decide el programa.
  *   `second` es la segunda propiedad ajustable de algunas piezas (la corriente nominal de un motor, por ejemplo).
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./motor/e1/catalogo.js"):root.E1Catalog,contract=node?require("./motor/e1/circuito.js"):root.E1Circuit;
-const solver=node?require("./motor/e1/calculo.js"):root.E1Solver,montages=node?require("./montajes/montajes.js"):root.ElectronicsMontages;
+const solver=node?require("./motor/e1/calculo.js"):root.E1Solver,bridge=node?require("./motor/puente/puente.js"):root.BoardLink,montages=node?require("./montajes/montajes.js"):root.ElectronicsMontages;
 
 /** Valores comerciales de la serie E12, de 10 Ω a 1 MΩ. */
 const E12=[10,12,15,18,22,27,33,39,47,56,68,82],RESISTORS=[0,1,2,3,4].flatMap(k=>E12.map(v=>v*10**k)).concat(1e6);
@@ -31,6 +33,8 @@ const BENCH={
  inductor:{prefix:"L",property:"inductance",value:10,unit:"mH",divisor:1e3,scale:range(1,1000,1),max:1e6},
  voltmeter:{prefix:"V",property:null,value:0,unit:"",divisor:1},
  ammeter:{prefix:"A",property:null,value:0,unit:"",divisor:1},
+ pin:{prefix:"PIN",property:null,value:0,unit:"",divisor:1},
+ servo:{prefix:"SV",property:null,value:0,unit:"",divisor:1},
  supply:{prefix:"F",property:"voltage",value:3,unit:"V",divisor:1,scale:range(1,12,1),max:1000},
  potentiometer:{prefix:"POT",property:"position",name:"Posición del cursor",value:50,unit:"%",divisor:100,scale:range(0,100,1),max:100,
   second:{property:"resistance",name:"Resistencia total",value:10000,unit:"Ω",divisor:1,scale:[100,1000,4700,10000,47000,100000,1000000],max:1e7}},
@@ -46,17 +50,25 @@ function makeComponent(type,id){
  const t=TYPES[type];return{id,type,label:t.label,terminals:t.terminals.map((name,i)=>({id:id+":"+i,name})),value:t.value,enabled:type!=="button",...(BENCH[type].color?{color:BENCH[type].color}:{}),...(BENCH[type].second?{second:BENCH[type].second.value}:{})};
 }
 function setColor(c,color){c.color=color;c.value=LED_COLORS[color][0];return c;}
+/** Pines que se pueden llevar al banco. El 0 y el 1 son del puerto serie. */
+const PINS=["2","3","4","5","6","7","8","9","10","11","12","13","A0","A1","A2","A3","A4","A5"],BOARD_VOLTAGE=5;
+/** "PIN9" → "9". */
+const pinOf=id=>id.slice(3);
+/** Nombre del pin en el motor A1: "D9", "A0". */
+const boardPin=id=>/^\d/.test(pinOf(id))?"D"+pinOf(id):pinOf(id);
+const boardPins=components=>components.filter(c=>c.type==="pin").map(c=>boardPin(c.id));
 /** Referencia visible: los componentes añadidos a mano tienen identificador numérico (R1, C2, D3…). */
-function reference(c){return /^\d+$/.test(c.id)?BENCH[c.type].prefix+c.id:c.id;}
+function reference(c){return c.type==="pin"?"pin "+pinOf(c.id):/^\d+$/.test(c.id)?BENCH[c.type].prefix+c.id:c.id;}
 /** Tipos que el motor sabe calcular en cada modo. La interfaz lo avisa en la paleta. */
 function supportedModes(type){return TYPES[type]?[...catalog.typeOf(type).modes]:[];}
 
 /** Circuito del motor a partir del estado del banco. No valida: lo hace el contrato al calcular o guardar. */
 function toCircuit({components,wires,mode="dc",frequency=50,sourceVoltage=6,name="Montaje"}){
  if(mode==="dc"&&!(frequency>0))frequency=50; // en continua no interviene: un valor sin completar no bloquea el cálculo
+ if(components.some(c=>c.type==="pin")){mode="dc";sourceVoltage=BOARD_VOLTAGE;}
  const source=catalog.build("source","SRC","Fuente",{voltage:sourceVoltage,waveform:mode,frequency});
- const parts=components.map(c=>{const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
-  if(c.color)item.metadata={color:c.color};return item;});
+ const parts=components.map(c=>{const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(c.type==="pin"?{state:"input"}:{}),...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
+  if(c.color)item.metadata={color:c.color};if(c.type==="pin")item.metadata={pin:boardPin(c.id)};return item;});
  return{id:"banco",schemaVersion:contract.SCHEMA_VERSION,name,components:[source,...parts],nets:[],wires:wires.map((w,i)=>({id:"w"+(i+1),from:String(w?.a),to:String(w?.b)})),boards:[],views:[],metadata:{app:"educapp-banco-electronico"}};
 }
 const LIMITS={components:60,wires:200,bytes:200000,name:80};
@@ -68,6 +80,7 @@ function fromCircuit(circuit){
  if(sources.length!==1)return fail("El banco necesita un circuito con una sola fuente principal.");
  if(parts.length>LIMITS.components||circuit.wires.length>LIMITS.wires)return fail("El montaje es demasiado grande para el banco (máximo, "+LIMITS.components+" piezas y "+LIMITS.wires+" cables).");
  const odd=parts.find(c=>!/^[A-Za-z0-9_-]{1,20}$/.test(c.id)||c.id==="SRC");if(odd)return fail("El banco no admite el identificador de pieza «"+odd.id.slice(0,20)+"».");
+ if(parts.some(c=>c.type==="pin"&&!(c.id.startsWith("PIN")&&PINS.includes(pinOf(c.id)))))return fail("El montaje usa un pin que esta placa no tiene.");
  const terminal=new Map();sources[0].terminals.forEach((t,i)=>terminal.set(t.id,"SRC:"+i));parts.forEach(c=>c.terminals.forEach((t,i)=>terminal.set(t.id,c.id+":"+i)));
  const p=sources[0].properties;
  return{ok:true,message:null,state:{
@@ -94,6 +107,8 @@ function open(text){
 }
 
 const solve=state=>solver.solve(toCircuit(state));
+/** Unión del circuito con la placa virtual. Hay que crear otra si cambia el circuito. */
+function link(state,board){return bridge.create({circuit:toCircuit(state),board});}
 /** Problema de un valor escrito en el banco, o null. `key` es "value" o "second". */
 function valueError(c,value,key="value"){
  const b=key==="second"?BENCH[c.type].second:BENCH[c.type],top="El valor máximo es "+b.max.toLocaleString("es-ES")+" "+b.unit+".";
@@ -124,7 +139,7 @@ function motorState(result,c){
 function componentReading(result,component,wires){
  const r=result&&result.ok?result.components[component.id]:null;
  if(!r||!wires.some(w=>component.terminals.some(t=>t.id===w.a||t.id===w.b)))return null;
- const signed=component.type==="voltmeter"||component.type==="ammeter",size=q=>q===null?null:signed?q.value:Math.abs(q.value);
+ const signed=component.type==="pin"||component.type==="voltmeter"||component.type==="ammeter",size=q=>q===null?null:signed?q.value:Math.abs(q.value);
  return{voltage:size(r.voltage),current:size(r.current),power:component.type==="supply"?Math.abs(r.power.active):r.power.active,
   ...(component.type==="supply"?{delivers:r.power.active<=0}:{}),...(r.control?{control:{voltage:size(r.control.voltage),current:size(r.control.current)}}:{}),...(r.region?{region:r.region}:{})};
 }
@@ -134,7 +149,7 @@ function buildPreset(id){
  return{...listPresets().find(x=>x.id===id),components:p.parts.map(([type,cid,value])=>{ // LED: color; contacto: cerrado o no; dos ajustes: [valor, segundo]; lo demás: valor
   const c=makeComponent(type,cid);if(type==="led")setColor(c,value);else if(Array.isArray(value))[c.value,c.second]=value;else if(typeof value==="boolean")c.enabled=value;else if(value!==undefined)c.value=value;return c;}),wires:p.wires.map(([a,b])=>({a,b}))};
 }
-const api={TYPES,BENCH,LED_COLORS,LIMITS,makeComponent,setColor,valueError,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
+const api={TYPES,BENCH,PINS,BOARD_VOLTAGE,pinOf,boardPin,boardPins,link,LED_COLORS,LIMITS,makeComponent,setColor,valueError,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
 if(node)module.exports=api;
 root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

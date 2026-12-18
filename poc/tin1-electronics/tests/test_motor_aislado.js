@@ -24,6 +24,6 @@ assert.ok(Math.abs(value-.02)<1e-12);
 const led=vm.runInContext(`(()=>{const {program}=A1Program.check("void setup(){pinMode(13,OUTPUT);digitalWrite(13,HIGH);} void loop(){}");
  const r=A1Runtime.create({program,board:A1Boards.listBoardProfiles()[0]});r.advance({micros:1000});return r.snapshot().pins.find(p=>p.name==="D13").level})()`,alone);
 assert.equal(led,1);
-// E1 y A1 no se conocen entre sí: los unirá un contrato aparte
-for(const f of files){const code=fs.readFileSync(f,"utf8");assert.ok(!(f.includes(path.sep+"e1"+path.sep)?/\bA1[A-Z]/:/\bE1[A-Z]/).test(code),f+" usa el otro motor");}
+// E1 y A1 no se conocen entre sí: solo el puente conoce a los dos
+for(const f of files){if(f.includes(path.sep+"puente"+path.sep))continue;const code=fs.readFileSync(f,"utf8");assert.ok(!(f.includes(path.sep+"e1"+path.sep)?/\bA1[A-Z]/:/\bE1[A-Z]/).test(code),f+" usa el otro motor");}
 console.log("PASS: motor aislado ("+files.length+" archivos) y utilizable sin la página.");

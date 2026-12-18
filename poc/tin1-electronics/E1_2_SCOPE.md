@@ -40,7 +40,10 @@
 | `transistor` (NPN) | `gain` | CC |
 | `motor` | `ratedVoltage` (V), `ratedCurrent` (A) | CC |
 
-`potentiometer` y `transistor` tienen un tercer terminal, de control (`role: "control"`): A, B y cursor; colector, emisor y base.
+| `servo` | ninguna | CC |
+| `pin` (de una placa) | `state`: `input`, `pullup`, `high` o `low` | CC |
+
+`potentiometer`, `transistor` y `servo` tienen un tercer terminal, de control (`role: "control"`): A, B y cursor; colector, emisor y base; +, − y señal. `pin` tiene uno solo.
 
 **Añadir tipos no cambia `schemaVersion`.** Un tipo desconocido se rechaza al leer.
 
@@ -50,6 +53,8 @@ Modelos (MOT-4):
 - **LDR:** R = 10 kΩ · (E / 10 lx)^−0,7. **NTC:** R = 10 kΩ · e^(3950 · (1/T − 1/298,15)), con T en kelvin. `E1Solver.resistanceOf(componente)` da el valor.
 - **Transistor:** cortado si V_BE < 0,7 V; si conduce, I_C = ganancia · I_B mientras V_CE > 0,2 V (a medias), y V_CE = 0,2 V en saturación. Con corriente de base, 1 mΩ en cada unión.
 - **Motor:** R = tensión nominal / corriente nominal.
+- **Servo:** 500 Ω entre + y − y 100 kΩ en la señal. El ángulo no es eléctrico: lo da quien genera la señal.
+- **Pin:** `source` es la salida de 5 V de la placa. En `high`, unido a su positivo; en `low`, a su negativo; en `pullup`, 35 kΩ al positivo; en `input`, sin conexión. Su tensión se mide respecto al negativo, y su corriente es la que entrega al circuito.
 - **`supply`:** pila ideal, sin resistencia interna. Puede haber varias; `source` sigue siendo una sola. Las pilas que no comparten ningún punto con `source` se calculan aparte.
 - **Voltímetro:** no deja pasar corriente. **Amperímetro:** no tiene resistencia.
 
@@ -83,7 +88,7 @@ Mismo formato en continua y en alterna:
 | `open` | `OPEN_CIRCUIT`. `ok` es `true`: hay tensiones, pero no corriente por `source`. Puede haberla en el circuito de otra pila |
 | `invalid` | Los del contrato |
 | `no-source` | `NO_SOURCE`, `MULTIPLE_SOURCES` |
-| `empty`, `short` | `NOT_CONNECTED`; `SOURCE_SHORTED`, `SOURCES_CONFLICT` (dos fuentes que cierran un anillo sin resistencia) o `NO_CURRENT_LIMIT` (un LED sin resistencia) |
+| `empty`, `short` | `NOT_CONNECTED`; `SOURCE_SHORTED`, `PIN_SHORTED` (una salida sin resistencia a GND, a 5 V o a otra salida), `SOURCES_CONFLICT` (dos fuentes que cierran un anillo sin resistencia) o `NO_CURRENT_LIMIT` (un LED sin resistencia) |
 | `unsupported` | `NO_MODEL`, con la pieza en `componentIds`, o `NOT_CONVERGED` |
 | `resonance` | `UNDAMPED_RESONANCE` |
 

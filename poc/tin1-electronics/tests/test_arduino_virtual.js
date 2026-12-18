@@ -42,6 +42,19 @@ assert.ok(avr.length>=10&&lines>400);
  r=load(wrap("pinMode(40,OUTPUT);"));r.advance({micros:1000});assert.equal(r.diagnostics[0].code,"NO_PIN");
 }
 
+// 3 bis. Servo: los mismos pulsos que la biblioteca, de 544 a 2400 µs
+{
+ const S="#include <Servo.h>\nServo s,t;\n";
+ const r=load(S+"int a,b;void setup(){s.attach(9);}\nvoid loop(){for(int i=0;i<=180;i+=45){s.write(i);a=s.read();b=s.readMicroseconds();delay(10);}}");
+ const seen=[];r.advance({micros:200});for(let i=0;i<5;i++){const q=pin(r,"D9"),v=Object.fromEntries(r.snapshot().globals.map(g=>[g.name,g.value]));seen.push([v.a,v.b,q.pulse,q.mode]);near(q.duty,q.pulse/20000,1e-12,"pulso cada 20 ms");r.advance({micros:10050});}
+ assert.deepEqual(seen,[[0,544,544,"OUTPUT"],[45,1008,1008,"OUTPUT"],[90,1472,1472,"OUTPUT"],[135,1936,1936,"OUTPUT"],[180,2400,2400,"OUTPUT"]]);assert.deepEqual(r.diagnostics,[]);
+ assert.equal(r.snapshot().globals.some(g=>g.type==="Servo"),false);
+ const end=(body)=>{const r=load(S+wrap(body));r.advance({micros:3000});return[r.diagnostics.map(d=>d.code),pin(r,"D9").pulse,pin(r,"D9").duty];};
+ assert.deepEqual(end("s.attach(9);s.write(300);"),[["SERVO_RANGE"],2400,.12]);assert.deepEqual(end("s.attach(9);s.write(1000);"),[[],1000,.05]);assert.deepEqual(end("s.attach(9);"),[[],1500,.075]);
+ assert.deepEqual(end("s.write(90);"),[["SERVO_DETACHED"],null,null]);assert.deepEqual(end("s.attach(9);s.detach();"),[[],null,null]);assert.deepEqual(end("s.write(0);s.attach(9);"),[["SERVO_DETACHED"],544,.0272]);
+ assert.deepEqual(end("s.attach(5);t.attach(6);analogWrite(9,100);"),[["SERVO_PWM"],null,null]);
+}
+
 // 4. Tiempo y puerto serie
 {
  near(Number(serial("delay(250);Serial.println(millis());")[0]),250,1,"delay y millis");near(Number(serial("unsigned long t=micros();delayMicroseconds(700);Serial.println(micros()-t);")[0]),700,12,"delayMicroseconds");
@@ -71,7 +84,8 @@ const L="void loop(){}\n";
 for(const [src,want] of [
  ["void setup(){\npinMode(13,OUTPUT)\ndigitalWrite(13,HIGH);\n}\n"+L,["MISSING_SEMICOLON:2"]],["void setup(){\ndigitalwrite(13,HIGH);\nx=1;\n}\n"+L,["UNKNOWN_NAME:2","UNKNOWN_NAME:3"]],
  ["void setup(){}\nvoid Loop(){}",["MISSING_ENTRY:2"]],["void setup(){\nif(true){\n}\nvoid loop(){\n}",["UNCLOSED_BRACE:1"]],["void setup(){\ndigitalWrite(13,HIGH));\n}\n"+L,["UNBALANCED:2"]],["void setup(){}\n}\n"+L,["UNBALANCED:2"]],
- ["#include <Servo.h>\nvoid setup(){}\n"+L,["NO_LIBRARY:1"]],["void setup(){\nattachInterrupt(0,0,1);\n}\n"+L,["UNSUPPORTED:2"]],["int *p;\nvoid setup(){}\n"+L,["UNSUPPORTED:1"]],["int m[2][2];\nvoid setup(){}\n"+L,["UNSUPPORTED:1"]],["struct a{};\n",["UNSUPPORTED:1"]],
+ ["#include <Wire.h>\nvoid setup(){}\n"+L,["NO_LIBRARY:1"]],["Servo s;\nvoid setup(){}\n"+L,["UNKNOWN_TYPE:1"]],["#include <Servo.h>\nServo v[2];\nvoid setup(){\nServo s;\nint Servo;\n}\n"+L,["BAD_NAME:5"]],
+ ["#include <Servo.h>\nServo v[2];\nServo a=3;\nServo s;\nvoid setup(){\nServo t;\ns.girar(3);\ns.write();\nint x=s;\nSerial.print(s);\n}\n"+L,["UNSUPPORTED:2","TYPE:3","UNSUPPORTED:6","UNKNOWN_NAME:7","ARGUMENTS:8","TYPE:9","TYPE:10"]],["void setup(){\nattachInterrupt(0,0,1);\n}\n"+L,["UNSUPPORTED:2"]],["int *p;\nvoid setup(){}\n"+L,["UNSUPPORTED:1"]],["int m[2][2];\nvoid setup(){}\n"+L,["UNSUPPORTED:1"]],["struct a{};\n",["UNSUPPORTED:1"]],
  ["digitalWrite(13,HIGH);\nvoid setup(){}\n"+L,["OUTSIDE:1"]],["const int A=1;\nvoid setup(){\nA=2;\n}\n"+L,["CONSTANT:3"]],["int f(){\nreturn;\n}\nvoid setup(){\nreturn 1;\n}\n"+L,["RETURN:2","RETURN:5"]],["void setup(){\nint x=1;\nint x=2;\n}\n"+L,["DUPLICATE:3"]],
  ["void setup(){\nint v[2]={1,2,3};\nint w[2];\nw[2]=0;\n}\n"+L,["ARRAY_SIZE:2","OUT_OF_RANGE:4"]],["void setup(){\nString s=5;\nint n=\"3\";\ns=\"a\"+1;\n}\n"+L,["TYPE:2","TYPE:3","TYPE:4"]],["void setup(){\ndelay();\nmap(1,2,3);\n}\n"+L,["ARGUMENTS:2","ARGUMENTS:3"]],
  ["void setup(){\nint x=3,5;\n}\n"+L,["DECIMAL_COMMA:2"]],["void setup(){\nSerial.print(\"hola);\n}\n"+L,["UNCLOSED_TEXT:2"]],["void setup(){\n/* sin cerrar\n}\n"+L,["UNCLOSED_COMMENT:2"]],["void setup(){\nint año=1;\n}\n"+L,["BAD_CHARACTER:2"]],["void setup(){\nSerial.print(“a”);\n}\n"+L,["SMART_QUOTES:2"]],
@@ -89,7 +103,7 @@ assert.equal(P.check(null).ok,false);assert.equal(codes("("+"(".repeat(30000))[0
 }
 
 // 7. Programas de ejemplo
-assert.deepEqual(Programs.list().map(p=>p.id),["arduino-parpadeo","arduino-semaforo","arduino-pulsador","arduino-potenciometro","arduino-millis","arduino-ordenes"],"nombres públicos: no se cambian");
+assert.deepEqual(Programs.list().map(p=>p.id),["arduino-parpadeo","arduino-semaforo","arduino-pulsador","arduino-potenciometro","arduino-millis","arduino-ordenes","arduino-luz-nocturna","arduino-servo"],"nombres públicos: no se cambian");
 for(const {id} of Programs.list())assert.deepEqual(P.check(Programs.get(id).source).diagnostics,[],id);
 {
  const get=id=>load(Programs.get(id).source);let r=get("arduino-semaforo");const lit=()=>["D8","D9","D10"].map(n=>pin(r,n).level).join("");r.advance({micros:2e6});assert.equal(lit(),"100");r.advance({micros:2.5e6});assert.equal(lit(),"010");r.advance({micros:2e6});assert.equal(lit(),"001");

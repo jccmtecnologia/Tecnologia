@@ -1,5 +1,6 @@
 (function(root){"use strict";
-/** Programas de ejemplo para la placa virtual. Son datos: el motor no los conoce. Los nombres son públicos (?programa=<nombre>). */
+/** Programas de ejemplo para la placa virtual. Son datos: el motor no los conoce. Los nombres son públicos (?programa=<nombre>).
+ * Cada uno tiene un montaje del banco con el mismo nombre (montajes/montajes.js): ?montaje=<nombre> abre los dos. */
 const PROGRAMS=[
 {id:"arduino-parpadeo",label:"Parpadeo: el LED de la placa",hint:"Cambia los tiempos de delay() y observa el LED L, que está en el pin 13.",source:`// El LED de la placa se enciende y se apaga
 const int LED = 13;
@@ -136,6 +137,46 @@ void loop() {
     Serial.print(": ");
     Serial.println(velocidad);
   }
+}
+`},
+{id:"arduino-luz-nocturna",label:"Luz nocturna con LDR",hint:"Baja la luz de la LDR en el banco. Hay dos umbrales distintos para que el LED no parpadee en el límite.",source:`// El LED se enciende al oscurecer
+const int LDR = A0;
+const int LED = 9;
+const int NOCHE = 400;   // por debajo, se enciende
+const int DIA = 500;     // por encima, se apaga
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int luz = analogRead(LDR);
+  if (luz < NOCHE) {
+    digitalWrite(LED, HIGH);
+  } else if (luz > DIA) {
+    digitalWrite(LED, LOW);
+  }
+  Serial.println(luz);
+  delay(200);
+}
+`},
+{id:"arduino-servo",label:"Servo con un potenciómetro",hint:"map() convierte la lectura, de 0 a 1023, en un ángulo de 0 a 180 grados.",source:`// El servo del pin 9 sigue al potenciómetro de A0
+#include <Servo.h>
+
+Servo brazo;
+
+void setup() {
+  brazo.attach(9);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lectura = analogRead(A0);
+  int angulo = map(lectura, 0, 1023, 0, 180);
+  brazo.write(angulo);
+  Serial.println(angulo);
+  delay(50);
 }
 `},
 ];

@@ -7,6 +7,7 @@
  *   r.step()                                          // hasta la línea siguiente
  *   r.setInput(pin, voltios | null)                   // tensión aplicada a un pin; null, al aire
  *   r.send(texto)                                     // lo que se escribe en el monitor serie hacia la placa
+ *   r.pinStates()                                     // solo los pines
  *   r.snapshot()                                      // estado: pines, variables, línea, avisos
  *   r.takeOutput()                                    // texto enviado por el puerto serie desde la última vez
  *
@@ -14,7 +15,8 @@
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
 const {OP,WRAP,Fault}=programs;
-const VERSION="0.1.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const VERSION="0.2.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 
 /** Número entero en una base; los negativos, en 32 bits si la base no es 10. */
@@ -58,6 +60,7 @@ Object.assign(N,{
   const pin=r.pin(S[p]),v=S[p+1];if(!pin)return 0;
   if(v<0||v>255)r.warn("PWM_RANGE","analogWrite admite valores de 0 a 255 y ha recibido "+v+".",pin.name);
   if(v<=0||v===255){r.change(pin,{mode:"OUTPUT",level:v===255?1:0,duty:null});return 0;}
+  if(r.servos.size&&(pin.number===9||pin.number===10)){r.warn("SERVO_PWM","Con la biblioteca Servo, los pines 9 y 10 pierden el PWM. Para analogWrite, usa el 3, el 5, el 6 o el 11.",pin.name);r.change(pin,{mode:"OUTPUT",level:v<128?0:1,duty:null});return 0;}
   if(!pin.pwm){r.warn("NOT_PWM","El pin "+pin.name+" no tiene PWM: solo se enciende o se apaga. Usa uno de estos: "+r.pwm+".",pin.name);r.change(pin,{mode:"OUTPUT",level:v<128?0:1,duty:null});return 0;}
   r.change(pin,{mode:"OUTPUT",level:1,duty:v&255});return 0;},
  tone(r,S,p){const pin=r.pin(S[p]);if(!pin)return 0;if(S[p+1]<31)r.warn("TONE_RANGE","tone admite frecuencias desde 31 Hz.",pin.name);
@@ -99,6 +102,13 @@ Object.assign(N,{
   }
   if(r.cycles-w.last>=r.timeout){r.blocked=null;return atol(w.text);}
   return r.waitInput(w.last+r.timeout);},
+ servo_attach(r,S,p){const pin=r.pin(S[p+1]);if(!pin)return 0;const s=r.servo(S[p]);if(s.pin)r.change(s.pin,{pulse:null});s.pin=pin;r.servos.add(s);r.change(pin,{mode:"OUTPUT",level:0,duty:null,pulse:s.us});return 0;},
+ servo_detach(r,S,p){const s=r.servo(S[p]);if(s.pin)r.change(s.pin,{pulse:null});s.pin=null;r.servos.delete(s);return 0;},
+ servo_write(r,S,p){const v=S[p+1];if(v>=SERVO_MIN)return N.servo_writeMicroseconds(r,S,p);
+  if(v<0||v>180)r.warn("SERVO_RANGE","Un servo admite ángulos de 0 a 180 y ha recibido "+v+".");
+  return r.moveServo(S[p],SERVO_MIN+Math.trunc(Math.max(0,Math.min(180,v))*(SERVO_MAX-SERVO_MIN)/180));},
+ servo_writeMicroseconds(r,S,p){const v=S[p+1];if(v<SERVO_MIN||v>SERVO_MAX)r.warn("SERVO_RANGE","Un servo admite pulsos de "+SERVO_MIN+" a "+SERVO_MAX+" microsegundos y ha recibido "+v+".");return r.moveServo(S[p],Math.max(SERVO_MIN,Math.min(SERVO_MAX,v)));},
+ servo_read:(r,S,p)=>Math.trunc((r.servo(S[p]).us+1-SERVO_MIN)*180/(SERVO_MAX-SERVO_MIN)),servo_readMicroseconds:(r,S,p)=>r.servo(S[p]).us,servo_attached:(r,S,p)=>r.servo(S[p]).pin?1:0,
  string_length:(r,S,p)=>S[p].length,string_charAt:(r,S,p)=>S[p+1]<S[p].length?WRAP.char(S[p].charCodeAt(S[p+1])):0,
  string_toInt:(r,S,p)=>atol(S[p]),string_toFloat:(r,S,p)=>Math.fround(parseFloat(S[p])||0),
  string_indexOf:(r,S,p)=>S[p].indexOf(S[p+1],S[p+2]||0),
@@ -114,9 +124,9 @@ class Runtime{
  /** Como el botón de la placa: borra las variables y vuelve a setup(). Lo conectado a los pines sigue conectado. */
  reset(){
   this.cycles=0;this.wake=0;this.status="ready";this.fault=null;this.line=0;this.steps=0;this.halted=false;this.seed=1;this.blocked=null;this.diagnostics=[];this.said=new Set();
-  this.baud=0;this.tx="";this.txEnd=0;this.rx=[];this.arriving=[];this.timeout=16e6;
+  this.baud=0;this.servos=new Set();this.servoList=new Map();this.tx="";this.txEnd=0;this.rx=[];this.arriving=[];this.timeout=16e6;
   this.G=new Array(this.program.globals.length).fill(undefined);this.S=[];this.sp=0;this.base=0;this.pc=0;this.frames=[];this.ram=this.program.memory;this.changed=false;
-  this.pins=this.board.pins.map(p=>({name:p.name,number:p.number,pwm:p.capabilities.includes("pwm-output"),adc:p.adc||null,led:Boolean(p.builtInLed),mode:"INPUT",set:false,level:0,duty:null,tone:null,toneEnd:NEVER,read:false,analog:false,last:0}));
+  this.pins=this.board.pins.map(p=>({name:p.name,number:p.number,pwm:p.capabilities.includes("pwm-output"),adc:p.adc||null,led:Boolean(p.builtInLed),mode:"INPUT",set:false,level:0,duty:null,tone:null,pulse:null,toneEnd:NEVER,read:false,analog:false,last:0}));
   this.byNumber=new Map(this.pins.map(p=>[p.number,p]));this.analog=this.pins.filter(p=>p.adc);this.pwm=this.pins.filter(p=>p.pwm).map(p=>p.name.replace(/^D/,"")).join(", ");
   return this;
  }
@@ -143,6 +153,8 @@ class Runtime{
   const p=this.pins.find(x=>x.name===pin||x.number===pin);if(!p)throw new RangeError("No existe el pin "+pin+".");
   if(volts===null)this.inputs.delete(p.number);else if(Number.isFinite(volts))this.inputs.set(p.number,volts);else throw new TypeError("La tensión debe ser un número o null.");
  }
+ servo(id){if(!this.servoList.has(id))this.servoList.set(id,{pin:null,us:1500});return this.servoList.get(id);}
+ moveServo(id,us){const s=this.servo(id);s.us=us;if(s.pin)this.change(s.pin,{pulse:us});else this.warn("SERVO_DETACHED","El servo no está conectado a ningún pin: falta .attach(pin); en setup().",id);return 0;}
  // --- Tiempo y puerto serie
  sleep(cycles){this.wake=this.cycles+cycles;}
  byteTime(){return Math.round(16e6*10/this.baud);}
@@ -181,11 +193,12 @@ class Runtime{
  // --- Máquina
  /** Avanza hasta `limit` ciclos, `steps` instrucciones o, con `byLine`, la línea siguiente. */
  run(limit,steps,byLine,onChange){
-  const code=this.program.code,S=this.S,G=this.G;let {sp,base,pc}=this,left=steps,started=!this.halted;
+  const code=this.program.code,S=this.S,G=this.G;let {sp,base,pc}=this,left=steps,halt=false,started=!this.halted;
   if(this.status==="error")return;this.halted=false;
   this.status="running";this.changed=false;
   try{
-   while(left-->0){
+   while(left>0&&!halt){
+    left--;
     if(this.wake>this.cycles){if(this.wake>limit){this.cycles=Math.max(this.cycles,limit);break;}this.cycles=this.wake;}
     if(this.cycles>=limit)break;
     const i=code[pc++];this.cycles+=2;
@@ -216,35 +229,38 @@ class Runtime{
       const p=sp-i[2],v=N[i[1]](this,S,p);
       if(v===WAIT){pc--;this.cycles-=2;break;}
       sp=p;S[sp++]=v;this.cycles+=CYCLES[i[1]]||20;
-      if(onChange&&this.changed){left=0;}
+      if(onChange&&this.changed)halt=true;
       break;}
      case 16:sp--;break;
      case 17:S[sp]=S[sp-1];sp++;break;
-     case 18:this.cycles-=2;if(byLine&&started){pc--;left=0;this.line=i[1];this.halted=true;break;}started=true;this.line=i[1];break;
+     case 18:this.cycles-=2;if(byLine&&started){pc--;halt=true;this.line=i[1];this.halted=true;break;}started=true;this.line=i[1];break;
      case 19:{const h=i[1],data=new Array(h.size).fill(h.empty);for(let k=0;k<i[2];k++)data[k]=S[sp-i[2]+k];sp-=i[2];S[sp++]={type:h.ty,data};break;}
      case 20:for(let k=i[1];k<i[2];k++)S[base+k]=undefined;this.cycles-=2;break;
      case 21:S[sp]=S[sp-2];S[sp+1]=S[sp-1];sp+=2;break;
     }
    }
-   this.steps+=steps-Math.max(0,left);
   }catch(e){if(!(e instanceof Fault))throw e;this.stop(e.code,e.message);}
-  this.sp=sp;this.base=base;this.pc=pc;
+  this.steps+=steps-left;this.sp=sp;this.base=base;this.pc=pc;
   for(const p of this.pins)if(p.tone!==null&&p.toneEnd<=this.cycles)p.tone=null;
  }
  /** Avanza `micros` de tiempo virtual. `behind` es true si se agotaron las instrucciones antes de llegar. */
  advance({micros,maxSteps=2e6,stopOnPinChange=false}={}){
   if(!(micros>=0))throw new TypeError("Indica cuántos microsegundos avanzar.");
   const target=this.cycles+micros*16;this.run(target,maxSteps,false,stopOnPinChange);
-  return{status:this.status,micros:this.cycles/16,pinChange:this.changed,behind:this.status!=="error"&&this.cycles<target};
+  return{status:this.status,micros:this.cycles/16,steps:this.steps,pinChange:this.changed,behind:this.status!=="error"&&this.cycles<target};
  }
  /** Ejecuta hasta la línea siguiente. Las esperas (delay) se saltan: el reloj virtual avanza de golpe. */
  step(){this.run(Infinity,1e6,true,false);return{status:this.status,micros:this.cycles/16,line:this.line};}
+ /** Estado de los pines, sin el resto de `snapshot`. `duty` es la parte del tiempo en HIGH (PWM o pulsos de un servo); `pulse`, en µs. */
+ pinStates(){
+  return this.pins.map(p=>({name:p.name,number:p.number,mode:p.mode,used:p.set||p.read,analog:p.analog,pwm:p.pwm,level:p.mode==="OUTPUT"?p.level:p.mode==="INPUT_PULLUP"?1:0,duty:p.pulse!==null?p.pulse/SERVO_PERIOD:p.duty===null?null:p.duty/255,tone:p.tone,pulse:p.pulse,volts:this.volts(p)}));
+ }
  snapshot(){
   const show=(v,g)=>({name:g.name,type:g.type||g.ty,value:v&&v.data?v.data.slice():v}),f=this.frames[this.frames.length-1];
   const locals=f?f[2].names.map((g,k)=>g&&this.S[this.base+k]!==undefined?show(this.S[this.base+k],g):null).filter(Boolean):[];
   return{status:this.status,micros:this.cycles/16,line:this.line,function:f?f[2].name:null,waiting:this.wake>this.cycles,reading:Boolean(this.blocked),baud:this.baud,
-   pins:this.pins.map(p=>({name:p.name,number:p.number,mode:p.mode,used:p.set||p.read,analog:p.analog,pwm:p.pwm,level:p.mode==="OUTPUT"?p.level:p.mode==="INPUT_PULLUP"?1:0,duty:p.duty===null?null:p.duty/255,tone:p.tone,volts:this.volts(p)})),
-   globals:this.program.globals.map((g,k)=>g.name&&!g.constant&&this.G[k]!==undefined?show(this.G[k],g):null).filter(Boolean),locals,diagnostics:this.diagnostics.slice()};
+   pins:this.pinStates(),
+   globals:this.program.globals.map((g,k)=>g.name&&!g.constant&&g.type!=="Servo"&&this.G[k]!==undefined?show(this.G[k],g):null).filter(Boolean),locals,diagnostics:this.diagnostics.slice()};
  }
 }
 const outside=(a,k)=>new Fault("OUT_OF_RANGE","Posición "+k+" fuera de la tabla, que va de la 0 a la "+(a.data.length-1)+". En una placa real se estropearían otras variables.");

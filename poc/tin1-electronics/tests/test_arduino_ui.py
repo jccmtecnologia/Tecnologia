@@ -37,7 +37,7 @@ try:
             if pg.input_value('#vProgram') != i or 'correcto' not in st() or pg.locator('.problem').count() or not pg.locator('#vPins li').count(): malos.append((i, st()))
             pg.click('#vRun'); pg.wait_for_timeout(250)
             if st() != 'En marcha.' or txt('#vRun') != 'Pausar' or txt('#vTime') == '—': malos.append((i, st()))
-        ok(len(ids) == 6 and not malos, f'seis programas de ejemplo: se abren por enlace y arrancan {malos}')
+        ok(len(ids) == 8 and not malos, f'ocho programas de ejemplo: se abren por enlace y arrancan {malos}')
         pg.goto(URL + '?programa=noexiste'); pg.wait_for_timeout(150); ok('No existe' in st(), 'enlace a un programa que no existe: se explica')
 
         # 2. Parpadeo: el LED se enciende y se apaga; pausa, seguir y reiniciar
@@ -79,6 +79,37 @@ try:
         pg.set_input_files('#vFile', os.path.join(POC, 'arduino', 'potentiometer_json_v1.ino')); pg.wait_for_timeout(250); pg.click('#vRun'); espera("document.getElementById('vSerial').textContent.includes('\"raw\":512')"); ok('correcto' in st() or st() == 'En marcha.', 'abrir .ino: el programa de la placa real funciona aquí')
         pg.click('[data-add=resistor]'); ok(pg.locator('#partsList .part, #partsList button').count() >= 1 and st() == 'En marcha.', 'el banco sigue funcionando con la placa en marcha')
 
+        # Placa y circuito juntos. Se espera a que ocurra cada cosa, sin depender de la velocidad del equipo
+        lee = lambda i: pg.inner_text(f'[data-reading="{i}"]')
+        luce = lambda n: f"document.querySelectorAll('#parts [data-led]')[{n}].dataset.led"
+        abre = lambda i: (pg.goto(URL + '?montaje=' + i), pg.wait_for_timeout(150))
+        abre('arduino-semaforo'); ok(pg.input_value('#vProgram') == 'arduino-semaforo' and pg.is_visible('#boardBar') and 'Montaje cargado' in txt('#message') and 'Inicia el programa' in txt('#message') and pg.is_disabled('#sourceVoltage') and pg.is_disabled('#modeAC'), 'montaje con placa: abre también su programa y fija los 5 V')
+        pg.select_option('#vSpeed', '5'); pg.click('#bRun')
+        for n, i in enumerate(('D1', 'D2', 'D3')): espera(luce(n) + "==='on'&&" + "&&".join(luce(k) + "==='off'" for k in range(3) if k != n), 8000)
+        ok(True, 'semáforo: verde, ámbar y rojo, uno cada vez'); pg.click('#bRun'); ok(txt('#vRun') == 'Seguir' and txt('#bRun') == 'Seguir', 'los dos mandos de la placa van a la par')
+        if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', 'motor_arduino_semaforo.png'), full_page=True)
+        abre('arduino-pulsador'); pg.click('#bRun'); espera("document.querySelector('[data-reading=PIN2]').textContent.includes('5 V')")
+        for _ in range(2): pg.click('#parts [data-focus="c:P1"]')
+        espera(luce(0) + "==='on'"); ok('0 V' in lee('PIN2') and 'del circuito' in txt('[data-input=D2]') and 'LOW' in txt('[data-input=D2]'), 'pulsador del banco: el programa lo lee y enciende el LED')
+        pg.click('#parts [data-focus="c:P1"]'); espera(luce(0) + "==='off'")
+        abre('arduino-potenciometro'); pg.click('#bRun'); pg.click('[data-focus="v:POT1"]'); pg.evaluate("()=>{window.__r=document.querySelector('#properties input[type=range]');window.__r.focus()}")
+        pg.keyboard.press('End'); espera("document.querySelector('[data-reading=PIN9]').textContent.startsWith('HIGH')"); a = lee('D1'); pg.keyboard.press('Home'); espera("document.querySelector('[data-reading=PIN9]').textContent.startsWith('LOW')")
+        ok('9,09 mA' in a and pg.evaluate('document.activeElement===window.__r'), f'potenciómetro del banco: regula el brillo sin soltar el deslizador · {a}')
+        abre('arduino-luz-nocturna'); pg.click('#bRun'); pg.click('[data-focus="v:LDR1"]'); pg.fill('#valueNumber', '2'); pg.press('#valueNumber', 'Enter'); espera(luce(0) + "!=='off'"); pg.fill('#valueNumber', '500'); pg.press('#valueNumber', 'Enter'); espera(luce(0) + "==='off'"); ok(True, 'luz nocturna: se enciende al oscurecer y se apaga con luz')
+        abre('arduino-servo'); pg.click('#bRun'); pg.click('[data-focus="v:POT1"]'); pg.fill('#valueNumber', '100'); pg.press('#valueNumber', 'Enter'); espera("document.querySelector('[data-servo]').dataset.servo==='180'"); ok('180°' in lee('SV1') and 'servo a 180°' in txt('[data-state=D9]'), 'servo: gira hasta 180°'); foto('servo')
+        abre('arduino-ordenes'); pg.click('#bRun'); pg.wait_for_timeout(150); pg.fill('#vSend', 'A255;'); pg.press('#vSend', 'Enter'); espera("document.querySelector('[data-motor]').dataset.motor==='on'"); ok('290 mA' in lee('M1'), 'motor con transistor: gira con la orden A255;')
+        # Construirlo a mano: la pieza propone el pin que usa el programa, se cambia de pin y se avisa de un montaje peligroso
+        pg.goto(URL + '?programa=arduino-parpadeo'); pg.wait_for_timeout(150); pg.click('[data-add=pin]'); a = pg.input_value('#pinSelect'); pg.click('[data-add=led]')
+        une = lambda x, y: [pg.evaluate('t=>document.querySelector(`[data-terminal="${t}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}))', t) for t in (x, y)]
+        une('PIN13:0', '1:0'); une('1:1', 'SRC:1'); pg.click('#bRun'); espera("document.getElementById('message').textContent.includes('Nada limita la corriente')")
+        ok(a == 'PIN13', 'a mano: propone el pin del programa, y un LED sin resistencia se explica')
+        pg.click('[data-focus="v:PIN13"]'); pg.select_option('#pinSelect', 'PIN7'); pg.wait_for_timeout(120); ok('D13' in txt('#vPins') and 'no está en el banco' in txt('[data-state=D13]') and pg.locator('#wires .wire').count() == 2, 'cambiar de pin: los cables lo siguen y se avisa de que el 13 ya no está')
+        pg.click('#undo'); ok(pg.locator('[data-reading=PIN13]').count() == 1, 'deshacer el cambio de pin'); pg.click('#reset'); ok(pg.is_hidden('#boardBar') and pg.is_enabled('#sourceVoltage'), 'sin pines, el banco vuelve a su fuente')
+        pg.goto(URL + '?programa=arduino-servo'); pg.wait_for_timeout(150); pg.click('#vMount'); ok(pg.locator('#partsList .part').count() == 4 and pg.evaluate("document.activeElement.id==='bRun'"), 'desde el programa: Montar su circuito')
+        # Una pulsación larga sobre el banco no se pierde aunque el programa cambie los pines mientras tanto
+        abre('arduino-semaforo'); pg.select_option('#vSpeed', '5'); pg.click('#bRun'); q = pg.evaluate("()=>{document.getElementById('lab').scrollIntoView();const r=document.querySelector('#parts [data-focus=\"c:R2\"]').getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}"); pg.mouse.move(*q); pg.mouse.down(); pg.wait_for_timeout(1300); pg.mouse.up(); pg.wait_for_timeout(60)
+        ok('R2' in txt('#properties'), 'pulsar una pieza con el programa en marcha: no se pierde la pulsación')
+
         # El navegador puede dar al primer fotograma una hora anterior a la del clic: no debe parar el programa
         q = br.new_page(); malos = []; q.on('pageerror', lambda e: malos.append(str(e)))
         q.add_init_script("const r=window.requestAnimationFrame.bind(window);let n=0;window.requestAnimationFrame=f=>r(t=>f(n++?t:t-500))")
@@ -91,6 +122,7 @@ try:
         m = br.new_page(viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e))); m.goto(URL + '?programa=arduino-potenciometro'); m.wait_for_timeout(250); m.tap('#vRun'); m.wait_for_timeout(300)
         ancho = m.evaluate('document.documentElement.scrollWidth'); bajos = m.eval_on_selector_all('#virtualPanel button, #virtualPanel select, #virtualPanel input', 'n=>n.filter(x=>x.offsetParent&&x.type!=="range"&&x.getBoundingClientRect().height<24).length')
         ok(ancho <= 360 and not bajos and 'Lectura: 512' in m.inner_text('#vSerial'), f'móvil de 360 px: cabe y funciona · {ancho} px'); foto('movil', m)
+        m.goto(URL + '?montaje=arduino-servo'); m.wait_for_timeout(250); m.tap('#bRun'); m.wait_for_timeout(200); ok(m.evaluate('document.documentElement.scrollWidth') <= 360 and 'marcha' in m.inner_text('#bStatus'), 'móvil: el montaje con placa cabe y arranca')
         ok(not re.search(r'NaN|undefined|\[object', pg.inner_text('#virtualPanel') + m.inner_text('#virtualPanel')), 'sin textos rotos')
         ok(not errs, f'sin errores de JavaScript {errs[:2]}')
         br.close()
