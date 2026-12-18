@@ -104,6 +104,12 @@
    - A. Sí, documentarlo.
    - B. No, mantenerlo únicamente en la identificación curricular.
 
+## Respuesta del profesor (formulario del 18-12-2026)
+
+1. Sí: se indica expresamente que es una materia optativa de 4.º ESO. Ya consta en `src/curriculo/LEEME.md` y en `docs/JCCM-TECHNOLOGY-CATALOG.md`; se indicará también en la presentación de la asignatura (`src/pror/asignatura.json`).
+
+Comprobación posterior (Claude, 18-12-2026) en el texto del PDF oficial: los criterios terminan en la p. 24672 y los bloques A–F, en la p. 24673; «Proyectos de Artes Plásticas y Visuales» empieza en la p. 24674. Coincide con este cotejo.
+
 ## Validación
 
 | Comprobación | Estado | Motivo |
