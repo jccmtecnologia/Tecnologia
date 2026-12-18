@@ -64,9 +64,20 @@ function check(components,wires,label){
     const b=layoutBench(components,wires,orientation),bs=segments(b.routes.filter(Boolean)),tag=label+" (banco "+orientation+")";
     const seenBy=drawnNets(bs,[],b.points);
     assert.equal(key(terminals,seenBy),expected,tag+": el banco dibuja otro circuito");
-    noBodyCrossed(bs,components.map(c=>{const p=b.points[c.id+":0"],q=b.centres[c.id];return box(c.id,b.points[c.id+":1"]||{x:2*q.x-p.x,y:2*q.y-p.y},p,15);}),tag);
-    for(const c of components){const p=b.centres[c.id],q=b.board;
-      assert.ok(p.x>q.x&&p.x<q.x+q.width&&p.y>q.y&&p.y<q.y+q.height,tag+": "+c.id+" queda fuera de la placa");}
+    const isPin=c=>c.id.startsWith("PIN"),pieces=components.filter(c=>!isPin(c));
+    noBodyCrossed(bs,pieces.map(c=>box(c.id,b.points[c.id+":0"],b.points[c.id+":1"],15)),tag);
+    for(const c of pieces){const p=b.centres[c.id],q=b.board;
+      assert.ok(p.x>q.x&&p.x<q.x+q.width&&p.y>q.y&&p.y<q.y+q.height,tag+": "+c.id+" queda fuera de la protoboard");}
+    // Placa Arduino: solo si hay pines; a la izquierda de la protoboard, con cada pin en su zócalo y ningún cable por encima
+    assert.equal(Boolean(b.uno),components.some(isPin),tag+": placa Arduino");
+    if(b.uno){const u=b.uno;
+      assert.ok(u.x+u.width<b.board.x&&u.y+u.height<b.height&&u.y>136,tag+": la placa Arduino pisa otra cosa");
+      noBodyCrossed(bs,[{id:"la placa Arduino",x1:u.x,x2:u.x+u.width,y1:u.y+u.edge+1,y2:u.y+u.height-u.edge-1}],tag);
+      const named=t=>u.sockets.find(q=>near(q.x,b.points[t].x)&&near(q.y,b.points[t].y))?.name;
+      assert.deepEqual([named("SRC:0"),named("SRC:1")],["5V","GND"],tag);for(const c of components.filter(isPin))assert.equal("PIN"+named(c.id+":0"),c.id,tag);
+      for(const q of u.sockets)for(const g of bs)if(g.x1<q.x+9&&g.x2>q.x-9&&g.y1<q.y+9&&g.y2>q.y-9)assert.ok(terminals.some(t=>b.points[t].x===q.x&&b.points[t].y===q.y&&find(t)===g.net),tag+": un cable toca el zócalo "+q.name);
+    }
+    for(const g of bs)assert.ok(g.x1>0&&g.x2<b.width&&g.y1>0&&g.y2<b.height,tag+": cable fuera del dibujo");
     const keys=Object.values(b.centres).map(p=>p.x+","+p.y);
     assert.equal(new Set(keys).size,keys.length,tag+": componentes superpuestos");
   }
@@ -128,21 +139,24 @@ for(let k=0;k<N;k++){
   for(let i=rnd(2*ps.length+4);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
   check(ps,ws,"azar con control "+k+" "+JSON.stringify(ps.map(p=>p.terminals?3:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
 }
-// 7. Pines de la placa: un solo terminal
+// 7. Pines de la placa: un solo terminal, en el zócalo de la placa Arduino
 const port=id=>({id,terminals:[{id:id+":0"}]});
-check([port("P1")],[],"pin suelto");
-check([port("P1")],[w("P1:0","SRC:0")],"pin en el positivo");
-check([port("P1"),port("P2")],[w("P1:0","P2:0")],"dos pines unidos");
-check([port("P1"),{id:"X0"}],[w("P1:0","X0:0")],"pin con una pieza al aire");
-check([port("P1"),{id:"X0"}],[w("P1:0","X0:0"),w("X0:1","SRC:0")],"pin y pieza al positivo");
-check([port("P1"),{id:"X0"},{id:"X1"}],[w("P1:0","X0:0"),w("X0:1","X1:0"),w("X1:1","SRC:1")],"pin con resistencia y LED");
-check([port("P1"),port("P2"),{id:"X0"}],[w("P1:0","X0:0"),w("X0:1","P2:0")],"una pieza entre dos pines");
-check([port("P1"),{id:"X0"}],[w("P1:0","X0:0"),w("P1:0","X0:1")],"pieza puenteada en un pin");
-check([port("P1"),{id:"X0"},three("Q1")],[w("P1:0","X0:0"),w("X0:1","Q1:2"),w("Q1:1","SRC:1"),w("Q1:0","SRC:0")],"pin a la base por una resistencia");
-check([port("P1"),three("Q1")],[w("P1:0","Q1:2"),w("Q1:0","SRC:0"),w("Q1:1","SRC:1")],"pin a un terminal de control");
+check([port("PIN9")],[],"pin suelto");
+check([port("PIN9")],[w("PIN9:0","SRC:0")],"pin en el positivo");
+check([port("PIN9"),port("PINA0")],[w("PIN9:0","PINA0:0")],"dos pines unidos");
+check([port("PIN9"),{id:"X0"}],[w("PIN9:0","X0:0")],"pin con una pieza al aire");
+check([port("PIN9"),{id:"X0"}],[w("PIN9:0","X0:0"),w("X0:1","SRC:0")],"pin y pieza al positivo");
+check([port("PIN9"),{id:"X0"},{id:"X1"}],[w("PIN9:0","X0:0"),w("X0:1","X1:0"),w("X1:1","SRC:1")],"pin con resistencia y LED");
+check([port("PIN9"),port("PINA0"),{id:"X0"}],[w("PIN9:0","X0:0"),w("X0:1","PINA0:0")],"una pieza entre dos pines");
+check([port("PIN9"),{id:"X0"}],[w("PIN9:0","X0:0"),w("PIN9:0","X0:1")],"pieza puenteada en un pin");
+check([port("PIN9"),{id:"X0"},three("Q1")],[w("PIN9:0","X0:0"),w("X0:1","Q1:2"),w("Q1:1","SRC:1"),w("Q1:0","SRC:0")],"pin a la base por una resistencia");
+check([port("PIN9"),three("Q1")],[w("PIN9:0","Q1:2"),w("Q1:0","SRC:0"),w("Q1:1","SRC:1")],"pin a un terminal de control");
 for(let k=0;k<N;k++){
-  const ps=Array.from({length:2+rnd(8)},(_,i)=>{const r=rnd(6);return r<2?port("X"+i):r<3?three("X"+i):{id:"X"+i};}),ts=["SRC:0","SRC:1",...ps.flatMap(p=>p.terminals?p.terminals.map(t=>t.id):[p.id+":0",p.id+":1"])],ws=[];
+  const free=[...M.PINS],ps=Array.from({length:2+rnd(8)},(_,i)=>{const r=rnd(6);return r<2?port("PIN"+free.splice(rnd(free.length),1)[0]):r<3?three("X"+i):{id:"X"+i};}),ts=["SRC:0","SRC:1",...ps.flatMap(p=>p.terminals?p.terminals.map(t=>t.id):[p.id+":0",p.id+":1"])],ws=[];
   for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
   check(ps,ws,"azar con pines "+k+" "+JSON.stringify(ps.map(p=>p.terminals?p.terminals.length:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
 }
+// Los zócalos, en el orden de una placa Uno real
+const row=top=>layoutBench([port("PIN9")],[]).uno.sockets.filter(q=>q.top===top&&q.name).sort((a,b)=>a.x-b.x).map(q=>q.name).join(" ");
+assert.equal(row(true),"13 12 11 10 9 8 7 6 5 4 3 2 1 0");assert.equal(row(false),"3V3 5V GND VIN A0 A1 A2 A3 A4 A5");
 console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 25 casos límite y "+3*N+" circuitos al azar.");

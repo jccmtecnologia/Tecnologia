@@ -3,7 +3,8 @@
  * Geometría del banco y del esquema. Las dos vistas salen de la misma conectividad y no comparten coordenadas.
  * Regla común: un trazo solo toca los terminales de su propio nodo eléctrico. Dos trazos de nodos distintos
  * pueden cruzarse en perpendicular, pero nunca se superponen ni pasan por encima de un componente.
- * El pin de una placa tiene un solo terminal (:0): en el banco sale por la derecha; en el esquema es una etiqueta en el extremo del hilo.
+ * El pin de una placa tiene un solo terminal (:0) y su id es "PIN9" o "PINA0". En el banco es un zócalo de la placa Arduino, que se
+ * dibuja junto a la protoboard en cuanto hay un pin; los bornes de la fuente pasan a ser sus 5 V y GND. En el esquema, una etiqueta.
  * Una pieza puede tener un tercer terminal, de control (:2): el cursor de un potenciómetro o la base de un transistor.
  */
 const SRC=["SRC:0","SRC:1"];
@@ -28,36 +29,42 @@ const otherEnd=t=>idOf(t)+(t.endsWith(":0")?":1":":0");
 
 /* ---------------------------------------------------------------- banco */
 const BENCH={pitchU:160,pitchV:104,half:30,control:39,srcX:[55,91],srcY:119};
+/** Arduino Uno visto desde arriba, con sus dos filas de zócalos en el orden real: la digital, arriba; alimentación y analógica, abajo. */
+const UNO={x:18,width:462,height:196,pitch:27,edge:17};
+const DIGITAL=["13","12","11","10","9","8","7","6","5","4","3","2","1","0"],POWER=["","","3V3","5V","GND","","VIN"],ANALOG=["A0","A1","A2","A3","A4","A5"];
+/** Zócalos de la placa: {name, x, y, top}. Sin nombre, solo son dibujo. */
+function unoSockets(y){
+  const right=UNO.x+UNO.width-22,p=UNO.pitch,bottom=y+UNO.height-UNO.edge;
+  return[...DIGITAL.map((name,i)=>({name,x:right-(13-i)*p-(i<6?12:0),y:y+UNO.edge,top:true})),
+    ...POWER.map((name,i)=>({name,x:right-5*p-20-(7-i)*p,y:bottom,top:false})),...ANALOG.map((name,i)=>({name,x:right-(5-i)*p,y:bottom,top:false}))];
+}
 
 function layoutBench(components,wires,orientation="auto"){
   const vertical=orientation==="vertical";
   const {find,members}=connectivity(components,wires);
   const plus=find("SRC:0"),minus=find("SRC:1");
-  const wired=new Set(),ports=new Set(components.filter(isPort).map(c=>c.id)),terminalsById=new Map(components.map(c=>[c.id,terminalsOf(c)]));
+  const wired=new Set(),ports=new Set(components.filter(isPort).map(c=>c.id)),pieces=components.filter(c=>!ports.has(c.id)),terminalsById=new Map(components.map(c=>[c.id,terminalsOf(c)]));
   for(const w of wires){wired.add(idOf(String(w.a)));wired.add(idOf(String(w.b)));}
 
-  const toRight=t=>t.endsWith(":1")||ports.has(idOf(t)),rightOf=id=>id+(ports.has(id)?":0":":1");
+  const onBoard=t=>SRC.includes(t)||ports.has(idOf(t)); // terminal de la fuente o de la placa, no de una pieza de la protoboard
+  const toRight=t=>t.endsWith(":1");
 
-  // Columnas: distancia al positivo de la fuente, o a un pin de la placa, a través de los nodos intermedios.
-  const depth=new Map();let front=[];
-  for(const id of ports)if(wired.has(id)){depth.set(id,0);front.push(id);}
-  for(const t of members.get(plus)){const id=idOf(t);if(id!=="SRC"&&!depth.has(id)){depth.set(id,0);front.push(id);}}
-  while(front.length){
-    const next=[];
-    for(const id of front)for(const t of terminalsById.get(id)){
-      const n=find(t);if(n===plus||n===minus)continue;
-      for(const m of members.get(n)){const other=idOf(m);if(other!=="SRC"&&!depth.has(other)){depth.set(other,depth.get(id)+1);next.push(other);}}
-    }
-    front=next;
+  // Columnas: distancia al positivo de la fuente a través de los nodos intermedios; lo que no llega a él, distancia a un pin de la placa.
+  const depth=new Map();
+  for(const start of [[plus],[...ports].map(id=>find(id+":0")).filter(n=>n!==minus)]){
+    let front=[];
+    const reach=(n,k)=>{for(const m of members.get(n)){const id=idOf(m);if(!onBoard(m)&&!depth.has(id)){depth.set(id,k);front.push(id);}}};
+    for(const n of start)reach(n,0);
+    while(front.length){const now=front;front=[];for(const id of now)for(const t of terminalsById.get(id)){const n=find(t);if(n!==plus&&n!==minus)reach(n,depth.get(id)+1);}}
   }
   let extra=depth.size?Math.max(...depth.values())+1:0,count=0;
-  for(const c of components)if(!depth.has(c.id)){
+  for(const c of pieces)if(!depth.has(c.id)){
     if(wired.has(c.id)&&count){extra++;count=0;}
     depth.set(c.id,extra);count++;
     if(wired.has(c.id)||count===4){extra++;count=0;}
   }
   const layers=[];
-  for(const c of components)(layers[depth.get(c.id)]??=[]).push(c.id);
+  for(const c of pieces)(layers[depth.get(c.id)]??=[]).push(c.id);
   for(let i=0;i<layers.length;i++)layers[i]??=[];
   const maxBranches=Math.max(1,...layers.map(l=>l.length));
 
@@ -65,28 +72,39 @@ function layoutBench(components,wires,orientation="auto"){
   const nets=[minus,...(plus!==minus?[plus]:[])];
   for(const w of wires)for(const t of [String(w.a),String(w.b)]){const n=find(t);if(!nets.includes(n))nets.push(n);}
   const lane=new Map(nets.map((n,i)=>[n,i]));
-  const top0=vertical?118:152,topStep=9,step=Math.min(9,(BENCH.pitchU-2*BENCH.half-24)/nets.length);
-  const boardY=Math.max(180,top0+nets.length*topStep+6);
+  // Con placa Arduino, la protoboard se desplaza a su derecha. Los cables de la fila de abajo la rodean: un nivel y un canal por nodo.
+  const topStep=9,level=n=>152+lane.get(n)*topStep,levels=152+nets.length*topStep;
+  const uno=ports.size?{...UNO,y:levels+14,sockets:unoSockets(levels+14)}:null,socket=name=>uno.sockets.find(q=>q.name===name);
+  const socketOf=t=>t==="SRC:0"?socket("5V"):t==="SRC:1"?socket("GND"):socket(idOf(t).slice(3));
+  const below=[];if(uno)for(const t of [...SRC,...components.filter(c=>ports.has(c.id)).map(c=>c.id+":0")].map(t=>({n:find(t),q:socketOf(t)})).filter(t=>!t.q.top).sort((a,b)=>b.q.x-a.q.x))if(nets.includes(t.n)&&!below.includes(t.n))below.push(t.n);
+  const left=uno?uno.x+uno.width+22+below.length*topStep:105,channel=n=>uno.x+uno.width+12+below.indexOf(n)*topStep,under=n=>uno.y+uno.height+12+below.indexOf(n)*topStep;
+  const top0=vertical?left+13:152,step=Math.min(9,(BENCH.pitchU-2*BENCH.half-24)/nets.length);
+  const boardY=Math.max(180,(vertical&&!uno?0:levels)+6);
   const row0=vertical?top0+nets.length*topStep+62:boardY+92;
-  const u0=vertical?300:250;
+  const u0=vertical?boardY+120:left+145;
   const uOf=k=>u0+k*BENCH.pitchU;
 
   const centres={},place={};let shifted=false;
   layers.forEach((ids,k)=>{
     const v=slot=>row0+(slot+(maxBranches-ids.length)/2)*BENCH.pitchV;
     // Si un terminal queda a la misma altura que otro de distinto nodo en la columna anterior, se desplaza la columna.
-    const clash=k>0&&!shifted&&ids.some((id,s)=>layers[k-1].some(p=>Math.abs(place[p].v-v(s))<1&&(ports.has(id)||find(rightOf(p))!==find(id+":0"))));
+    const clash=k>0&&!shifted&&ids.some((id,s)=>layers[k-1].some(p=>Math.abs(place[p].v-v(s))<1&&find(p+":1")!==find(id+":0")));
     shifted=clash;
     ids.forEach((id,s)=>{place[id]={u:uOf(k),v:v(s)+(clash?BENCH.pitchV/4:0),k};});
   });
   const xy=(u,v)=>vertical?{x:v,y:u}:{x:u,y:v};
   const points={"SRC:0":{x:BENCH.srcX[0],y:BENCH.srcY},"SRC:1":{x:BENCH.srcX[1],y:BENCH.srcY}};
-  for(const c of components){const p=place[c.id];centres[c.id]=xy(p.u,p.v);if(ports.has(c.id)){points[c.id+":0"]=xy(p.u+BENCH.half,p.v);continue;}points[c.id+":0"]=xy(p.u-BENCH.half,p.v);points[c.id+":1"]=xy(p.u+BENCH.half,p.v);if(terminalsOf(c).length>2)points[c.id+":2"]=xy(p.u,p.v-BENCH.control);}
+  if(uno)for(const t of [...SRC,...[...ports].map(id=>id+":0")]){const q=socketOf(t);points[t]={x:q.x,y:q.y};if(!SRC.includes(t))centres[idOf(t)]={x:q.x,y:q.y};}
+  for(const c of pieces){const p=place[c.id];centres[c.id]=xy(p.u,p.v);points[c.id+":0"]=xy(p.u-BENCH.half,p.v);points[c.id+":1"]=xy(p.u+BENCH.half,p.v);if(terminalsOf(c).length>2)points[c.id+":2"]=xy(p.u,p.v-BENCH.control);}
   const vAt=t=>place[idOf(t)].v-(isControl(t)?BENCH.control:0); // el de control sale por encima de la pieza, a una altura propia
 
   const laneU=(corridor,n)=>uOf(corridor)-BENCH.half-12-lane.get(n)*step;
   const laneV=n=>top0+lane.get(n)*topStep;
   const toTop=(t,n)=>{ // del terminal al carril general del nodo
+    if(uno&&onBoard(t)){ // de la fila de arriba sale hacia arriba; de la de abajo, rodeando la placa. Nunca pasa por encima de ella
+      const s=points[t],out=socketOf(t).top?[s,{x:s.x,y:level(n)}]:[s,{x:s.x,y:under(n)},{x:channel(n),y:under(n)},{x:channel(n),y:level(n)}];
+      return vertical?[...out,{x:laneV(n),y:level(n)}]:out;
+    }
     if(SRC.includes(t)){const s=points[t];if(!vertical)return[s,{x:s.x,y:laneV(n)}];const y=n===minus?146:155;return[s,{x:s.x,y},{x:laneV(n),y}];}
     const p=place[idOf(t)],k=p.k+(toRight(t)?1:0),u=laneU(k,n);
     return[points[t],xy(u,vAt(t)),xy(u,laneV(n))];
@@ -94,7 +112,7 @@ function layoutBench(components,wires,orientation="auto"){
   const routes=wires.map(w=>{
     const a=String(w.a),b=String(w.b);if(!points[a]||!points[b])return null;
     const n=find(a);
-    if(!SRC.includes(a)&&!SRC.includes(b)){
+    if(!onBoard(a)&&!onBoard(b)){
       const pa=place[idOf(a)],pb=place[idOf(b)],ka=pa.k+(toRight(a)?1:0),kb=pb.k+(toRight(b)?1:0);
       if(ka===kb){const u=laneU(ka,n);return{net:n,points:[points[a],xy(u,vAt(a)),xy(u,vAt(b)),points[b]]};}
     }
@@ -103,13 +121,12 @@ function layoutBench(components,wires,orientation="auto"){
   const role=n=>n===plus?"plus":n===minus?"minus":"mid"+((lane.get(n)-2)%3);
   routes.forEach(r=>{if(r)r.role=role(r.net);});
 
-  const uEnd=uOf(Math.max(1,layers.length))-10,vEnd=row0+(maxBranches-1)*BENCH.pitchV+(shifted?26:0)+78;
-  const board=vertical?{x:105,y:180,width:Math.max(690,vEnd-105),height:Math.max(370,uEnd+30-180)}
-    :{x:105,y:boardY,width:Math.max(690,uEnd+20-105),height:0};
-  if(!vertical)board.height=Math.max(330,vEnd-board.y);
-  return{centres,points,routes,axis:vertical?"vertical":"horizontal",board,
+  const uEnd=uOf(Math.max(1,layers.length))-10,vEnd=row0+(maxBranches-1)*BENCH.pitchV+(shifted?26:0)+78,least=uno?400:690;
+  const board=vertical?{x:left,y:boardY,width:Math.max(least,vEnd-left),height:Math.max(370,uEnd+30-boardY)}
+    :{x:left,y:boardY,width:Math.max(least,uEnd+20-left),height:Math.max(330,vEnd-boardY)};
+  return{centres,points,routes,axis:vertical?"vertical":"horizontal",board,uno,
     layers:layers.length,maxBranches,layerOf:Object.fromEntries(depth),
-    width:Math.max(900,board.x+board.width+105),height:board.y+board.height+30};
+    width:Math.max(900,board.x+board.width+(uno?20:105)),height:Math.max(board.y+board.height,uno?under(below[below.length-1])||uno.y+uno.height:0)+30};
 }
 
 /* ---------------------------------------------------------------- esquema */
