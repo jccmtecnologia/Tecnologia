@@ -2,7 +2,7 @@
 
 - **Identificador:** A1
 - **Versión:** 0.1.0
-- **Estado:** propuesta técnica documentada; pendiente de revisión y aprobación.
+- **Estado:** especificación arquitectónica v0.1.0 aprobada como base de desarrollo; A1.1 implementada y fusionada; fases posteriores pendientes.
 - **Ámbito:** motor general de microcontroladores, independiente de F1 y F2.
 - **Primera aplicación prevista:** laboratorio electrónico TIN1/TIN2 mediante un adaptador de aplicación.
 
