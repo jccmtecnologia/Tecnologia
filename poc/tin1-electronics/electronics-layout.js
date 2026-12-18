@@ -3,11 +3,13 @@
  * Geometría del banco y del esquema. Las dos vistas salen de la misma conectividad y no comparten coordenadas.
  * Regla común: un trazo solo toca los terminales de su propio nodo eléctrico. Dos trazos de nodos distintos
  * pueden cruzarse en perpendicular, pero nunca se superponen ni pasan por encima de un componente.
+ * El pin de una placa tiene un solo terminal (:0): en el banco sale por la derecha; en el esquema es una etiqueta en el extremo del hilo.
  * Una pieza puede tener un tercer terminal, de control (:2): el cursor de un potenciómetro o la base de un transistor.
  */
 const SRC=["SRC:0","SRC:1"];
 
-const terminalsOf=c=>[c.id+":0",c.id+":1",...(c.terminals&&c.terminals.length>2?[c.id+":2"]:[])];
+const isPort=c=>Boolean(c.terminals)&&c.terminals.length===1;
+const terminalsOf=c=>isPort(c)?[c.id+":0"]:[c.id+":0",c.id+":1",...(c.terminals&&c.terminals.length>2?[c.id+":2"]:[])];
 const isControl=t=>t.endsWith(":2");
 /** Nodos eléctricos (cables unidos). Un interruptor es siempre un componente, esté abierto o cerrado. */
 function connectivity(components,wires){
@@ -31,11 +33,14 @@ function layoutBench(components,wires,orientation="auto"){
   const vertical=orientation==="vertical";
   const {find,members}=connectivity(components,wires);
   const plus=find("SRC:0"),minus=find("SRC:1");
-  const wired=new Set(),terminalsById=new Map(components.map(c=>[c.id,terminalsOf(c)]));
+  const wired=new Set(),ports=new Set(components.filter(isPort).map(c=>c.id)),terminalsById=new Map(components.map(c=>[c.id,terminalsOf(c)]));
   for(const w of wires){wired.add(idOf(String(w.a)));wired.add(idOf(String(w.b)));}
 
-  // Columnas: distancia al positivo de la fuente a través de los nodos intermedios.
+  const toRight=t=>t.endsWith(":1")||ports.has(idOf(t)),rightOf=id=>id+(ports.has(id)?":0":":1");
+
+  // Columnas: distancia al positivo de la fuente, o a un pin de la placa, a través de los nodos intermedios.
   const depth=new Map();let front=[];
+  for(const id of ports)if(wired.has(id)){depth.set(id,0);front.push(id);}
   for(const t of members.get(plus)){const id=idOf(t);if(id!=="SRC"&&!depth.has(id)){depth.set(id,0);front.push(id);}}
   while(front.length){
     const next=[];
@@ -70,27 +75,27 @@ function layoutBench(components,wires,orientation="auto"){
   layers.forEach((ids,k)=>{
     const v=slot=>row0+(slot+(maxBranches-ids.length)/2)*BENCH.pitchV;
     // Si un terminal queda a la misma altura que otro de distinto nodo en la columna anterior, se desplaza la columna.
-    const clash=k>0&&!shifted&&ids.some((id,s)=>layers[k-1].some(p=>Math.abs(place[p].v-v(s))<1&&find(p+":1")!==find(id+":0")));
+    const clash=k>0&&!shifted&&ids.some((id,s)=>layers[k-1].some(p=>Math.abs(place[p].v-v(s))<1&&(ports.has(id)||find(rightOf(p))!==find(id+":0"))));
     shifted=clash;
     ids.forEach((id,s)=>{place[id]={u:uOf(k),v:v(s)+(clash?BENCH.pitchV/4:0),k};});
   });
   const xy=(u,v)=>vertical?{x:v,y:u}:{x:u,y:v};
   const points={"SRC:0":{x:BENCH.srcX[0],y:BENCH.srcY},"SRC:1":{x:BENCH.srcX[1],y:BENCH.srcY}};
-  for(const c of components){const p=place[c.id];centres[c.id]=xy(p.u,p.v);points[c.id+":0"]=xy(p.u-BENCH.half,p.v);points[c.id+":1"]=xy(p.u+BENCH.half,p.v);if(terminalsOf(c).length>2)points[c.id+":2"]=xy(p.u,p.v-BENCH.control);}
+  for(const c of components){const p=place[c.id];centres[c.id]=xy(p.u,p.v);if(ports.has(c.id)){points[c.id+":0"]=xy(p.u+BENCH.half,p.v);continue;}points[c.id+":0"]=xy(p.u-BENCH.half,p.v);points[c.id+":1"]=xy(p.u+BENCH.half,p.v);if(terminalsOf(c).length>2)points[c.id+":2"]=xy(p.u,p.v-BENCH.control);}
   const vAt=t=>place[idOf(t)].v-(isControl(t)?BENCH.control:0); // el de control sale por encima de la pieza, a una altura propia
 
   const laneU=(corridor,n)=>uOf(corridor)-BENCH.half-12-lane.get(n)*step;
   const laneV=n=>top0+lane.get(n)*topStep;
   const toTop=(t,n)=>{ // del terminal al carril general del nodo
     if(SRC.includes(t)){const s=points[t];if(!vertical)return[s,{x:s.x,y:laneV(n)}];const y=n===minus?146:155;return[s,{x:s.x,y},{x:laneV(n),y}];}
-    const p=place[idOf(t)],k=p.k+(t.endsWith(":1")?1:0),u=laneU(k,n);
+    const p=place[idOf(t)],k=p.k+(toRight(t)?1:0),u=laneU(k,n);
     return[points[t],xy(u,vAt(t)),xy(u,laneV(n))];
   };
   const routes=wires.map(w=>{
     const a=String(w.a),b=String(w.b);if(!points[a]||!points[b])return null;
     const n=find(a);
     if(!SRC.includes(a)&&!SRC.includes(b)){
-      const pa=place[idOf(a)],pb=place[idOf(b)],ka=pa.k+(a.endsWith(":1")?1:0),kb=pb.k+(b.endsWith(":1")?1:0);
+      const pa=place[idOf(a)],pb=place[idOf(b)],ka=pa.k+(toRight(a)?1:0),kb=pb.k+(toRight(b)?1:0);
       if(ka===kb){const u=laneU(ka,n);return{net:n,points:[points[a],xy(u,vAt(a)),xy(u,vAt(b)),points[b]]};}
     }
     return{net:n,points:[...toTop(a,n),...toTop(b,n).reverse()]};
@@ -113,15 +118,17 @@ const SCH={x0:70,top:60,half:34,pitchX:120,column:130,pitchY:98,body:190};
 /**
  * Esquema de mallas: la fuente a la izquierda; lo que está en serie con ella, en horizontal;
  * cada rama entre dos nodos, en su propia columna vertical. Los puntos marcan las uniones.
+ * Un pin de la placa es una etiqueta: encima de su rama o, si su nodo tiene más uniones, colgada de la fila.
  * Una pieza con terminal de control va siempre en vertical, con el control a la izquierda.
  */
 function layoutSchematic(components,wires){
   const {find,members}=connectivity(components,wires);
   const deg=n=>members.get(n).length;
   const symbols={},lines=[],dots=[],opens=[],seen=new Set();
+  const ports=new Set(components.filter(isPort).map(c=>c.id)),isPortT=t=>ports.has(idOf(t));
   const controlled=new Set(components.filter(c=>terminalsOf(c).length>2).map(c=>c.id)),forced=new Set();
   /** Nodo que se dibuja como una fila: tres o más terminales, uno de control, o el final de lo que va en serie con la fuente. */
-  const isJoint=n=>deg(n)>=3||(deg(n)===2&&(forced.has(n)||members.get(n).some(isControl)));
+  const isJoint=n=>deg(n)>=3||(deg(n)===2&&(forced.has(n)||members.get(n).some(m=>isControl(m)||isPortT(m))));
   const line=(net,...points)=>{if(points.length>1)lines.push({net,points});};
   const put=(id,x,y,axis,firstTerminal)=>{
     const d=SCH.half,ends=axis==="vertical"?[{x,y:y-d},{x,y:y+d}]:[{x:x-d,y},{x:x+d,y}];
@@ -141,9 +148,17 @@ function layoutSchematic(components,wires){
     }
   };
 
+  /** Etiqueta de un pin. `up`: queda por encima de su terminal. */
+  const label=(id,x,y,up)=>{symbols[id]={x,y:up?y-14:y+14,axis:"port",flip:!up,terminals:[{x,y}]};seen.add(id);};
+  const VIRTUAL={}; // fila sin dibujo: deja sitio encima del negativo cuando el positivo de la fuente no reparte
+
   let right=SCH.x0,bottom=SCH.top;
   /** Dibuja uniones (filas) y ramas (columnas) a partir de x. `fixed` trae las filas que ya toca la fuente. */
-  function drawBranches(chains,xStart,start,last,yStart,reach){
+  function drawBranches(chains,xStart,start,last,yStart,reach,portIds=[]){
+    const portNet=id=>find(id+":0");
+    // Un pin con una sola rama se pone en el extremo de ella
+    const capped=new Map();
+    for(const id of portIds){const n=portNet(id);if(deg(n)!==2)continue;const ch=chains.find(c=>(c.a===n)!==(c.b===n)&&!capped.has(c));if(ch)capped.set(ch,{id,net:n});}
     const controlNet=it=>controlled.has(it.id)?find(it.id+":2"):null;
     // Control unido a una sola rama: se lleva directamente hasta la pieza, sin fila propia, si la rama baja desde la misma altura o más arriba
     const direct=new Map(),rowed=new Set();
@@ -155,12 +170,13 @@ function layoutSchematic(components,wires){
     let joints,order,level;
     for(;;){
     joints=new Set();order=[];
-    const plain=n=>[...direct.values()].some(d=>d.net===n);
+    const plain=n=>[...direct.values(),...capped.values()].some(d=>d.net===n);
     for(const ch of chains){
       for(const n of [ch.a,ch.b])if((isJoint(n)||ch.ring)&&!plain(n))joints.add(n);
       for(const it of ch.items){const n=controlNet(it);if(n!==null&&deg(n)>=2&&!plain(n))joints.add(n);}
     }
-    for(const n of [start,last])if(n!==null&&isJoint(n))joints.add(n);
+    for(const n of [start,last])if(n===VIRTUAL||(n!==null&&isJoint(n)))joints.add(n);
+    for(const id of portIds){const n=portNet(id);if(deg(n)>=2&&!plain(n))joints.add(n);}
     const visit=n=>{if(n===null||!joints.has(n)||order.includes(n))return;order.push(n);};
     visit(start);
     for(let i=0;i<=order.length;i++){
@@ -176,6 +192,13 @@ function layoutSchematic(components,wires){
       if(lb<la){[ch.a,ch.b]=[ch.b,ch.a];ch.items=ch.items.map(it=>({id:it.id,first:otherEnd(it.first)})).reverse();}
       ch.upper=Math.min(la,lb);
     }
+    const turn=ch=>{[ch.a,ch.b]=[ch.b,ch.a];ch.items=ch.items.map(it=>({id:it.id,first:otherEnd(it.first)})).reverse();};
+    for(const [ch,cap] of capped){ // el pin, arriba si hay una fila por encima; si no, abajo
+      cap.top=false;if(ch.upper!==Infinity&&ch.upper>0){if(ch.a!==cap.net)turn(ch);ch.upper--;cap.top=true;}
+    }
+    for(const [q,d] of direct)if(capped.has(d.rama)&&q.upper!==Infinity){const ch=d.rama;if(ch.a!==capped.get(ch).net)turn(ch);ch.upper=q.upper;capped.get(ch).top=true;}
+    const loose=[...capped].find(([ch])=>ch.upper===Infinity&&![...direct.values()].some(d=>d.rama===ch));
+    if(loose){capped.delete(loose[0]);continue;}
     const wrong=[...direct].find(([q,d])=>q.upper===Infinity||d.rama.upper>q.upper);
     if(!wrong)break;
     direct.delete(wrong[0]);
@@ -189,7 +212,7 @@ function layoutSchematic(components,wires){
       for(const c of near){chains.splice(chains.indexOf(c),1);chains.splice(chains.indexOf(q),0,c);}
     }
     const tail=new Map(); // extremo inferior de las ramas que van directas a un control
-    const need=ch=>ch.items.length*SCH.pitchY+34;
+    const lift=ch=>capped.has(ch)&&capped.get(ch).top?32:0,need=ch=>ch.items.length*SCH.pitchY+34+(capped.has(ch)?32:0);
     const y=[yStart];
     order.forEach((n,i)=>{
       let gap=Math.max(70,...chains.filter(c=>c.upper===i||(i===0&&c.upper===Infinity)).map(need));
@@ -203,10 +226,11 @@ function layoutSchematic(components,wires){
       const hanging=ch.upper===Infinity,y0=hanging?yStart:y[ch.upper],gapTop=order.length?14:6,extra=ch.items.filter(it=>controlled.has(it.id)).length;
       if(extra)x+=30+10*extra;
       let net=ch.a,prev=hanging?null:{x,y:y0},yc=y0;
-      if(hanging){opens.push({x,y:y0+gapTop});prev={x,y:y0+gapTop};}
+      if(lift(ch)){prev={x,y:y0+36};label(capped.get(ch).id,x,y0+36,true);}
+      else if(hanging){opens.push({x,y:y0+gapTop});prev={x,y:y0+gapTop};}
       else touch.get(ch.a).push(x);
       ch.items.forEach((it,i)=>{
-        yc=y0+20+SCH.half+i*SCH.pitchY;
+        yc=y0+20+lift(ch)+SCH.half+i*SCH.pitchY;
         const ends=put(it.id,x,yc,"vertical",it.first);
         line(net,prev,ends[0]);prev=ends[1];net=find(otherEnd(it.first));
         const cn=controlNet(it);if(cn===null)return;
@@ -216,13 +240,19 @@ function layoutSchematic(components,wires){
         else{line(cn,from,{x:lane,y:yc},{x:lane,y:yOf(cn)});touch.get(cn).push(lane);}
       });
       const end=yc+SCH.half+14;
-      if(ch.a===ch.b&&level.has(ch.a)){ // los dos extremos en la misma unión
+      if(capped.has(ch)&&!capped.get(ch).top){line(net,prev,{x,y:end});label(capped.get(ch).id,x,end,false);bottom=Math.max(bottom,end+28);}
+      else if(ch.a===ch.b&&level.has(ch.a)){ // los dos extremos en la misma unión
         line(net,prev,{x,y:end},{x:x+90,y:end},{x:x+90,y:y0});touch.get(ch.a).push(x+90);x+=SCH.column;
       }else if(level.has(ch.b)){line(net,prev,{x,y:yOf(ch.b)});touch.get(ch.b).push(x);}
       else if([...direct.values()].some(d=>d.rama===ch))tail.set(ch,{x,prev,end});
       else{line(net,prev,{x,y:end});opens.push({x,y:end});}
       bottom=Math.max(bottom,end,level.has(ch.b)?yOf(ch.b):0);right=Math.max(right,x);
       x+=SCH.column;
+    }
+    const caps=new Set([...capped.values()].map(c=>c.id));
+    for(const id of portIds){
+      const n=portNet(id);if(caps.has(id)||!level.has(n))continue;
+      line(n,{x,y:yOf(n)},{x,y:yOf(n)+22});label(id,x,yOf(n)+22,false);touch.get(n).push(x);bottom=Math.max(bottom,yOf(n)+50);right=Math.max(right,x);x+=80;
     }
     for(const n of order){
       const xs=[...new Set(touch.get(n))].sort((p,q)=>p-q);
@@ -246,7 +276,7 @@ function layoutSchematic(components,wires){
   const islandOf=startTerms=>{
     const ids=new Set(),q=[...startTerms],done=new Set();
     while(q.length){const n=find(q.pop());if(done.has(n))continue;done.add(n);
-      for(const t of members.get(n)){const id=idOf(t);if(id==="SRC"){q.push(...SRC);continue;}if(!ids.has(id)){ids.add(id);q.push(id+":0",id+":1",...(controlled.has(id)?[id+":2"]:[]));}}}
+      for(const t of members.get(n)){const id=idOf(t);if(id==="SRC"){q.push(...SRC);continue;}if(!ids.has(id)){ids.add(id);q.push(id+":0",...(ports.has(id)?[]:[id+":1"]),...(controlled.has(id)?[id+":2"]:[]));}}}
     return ids;
   };
 
@@ -264,14 +294,15 @@ function layoutSchematic(components,wires){
     line(r.net,r.prev,{x:xe,y:top},{x:xe,y:low},{x:x0,y:low});right=xe;
   }else{
     const down=walk("SRC:1",true),T=up.net,B=down.net;
-    const chains=chainsOf([...components.map(c=>c.id)].filter(id=>main.has(id)));
+    const chains=chainsOf([...components.map(c=>c.id)].filter(id=>main.has(id)&&!ports.has(id))),mainPorts=[...ports].filter(id=>main.has(id));
     const xj=x0+70+Math.max(up.items.length,down.items.length)*SCH.pitchX+20;
     const upper=isJoint(T)&&T!==B,reach=new Map();
     const xEnd=n=>n?x0+70+2*half+(n-1)*SCH.pitchX:x0;
     if(upper)reach.set(T,[xEnd(up.items.length)]);
     if(isJoint(B))reach.set(B,[xEnd(down.items.length),...(T===B?[xj]:[])]);
-    const start=upper?T:(isJoint(B)?B:null),last=upper&&isJoint(B)?B:null;
-    const drawn=drawBranches(chains,T===B?xj+SCH.column:xj,start,last,upper?top:low,reach);
+    const spare=!upper&&T!==B&&isJoint(B)&&mainPorts.length>0;
+    const start=upper?T:spare?VIRTUAL:(isJoint(B)?B:null),last=(upper||spare)&&isJoint(B)?B:null;
+    const drawn=drawBranches(chains,T===B?xj+SCH.column:xj,start,last,upper||spare?top:low,reach,mainPorts);
     if(isJoint(B))low=drawn.yOf(B);
     const r=row(up.items,top,find("SRC:0")),s=row(down.items,low,find("SRC:1"));
     if(T===B)line(r.net,r.prev,{x:xj,y:top},{x:xj,y:low});
@@ -288,8 +319,9 @@ function layoutSchematic(components,wires){
   // --- componentes que todavía no llegan a la fuente
   for(const c of components){
     if(seen.has(c.id))continue;
-    const ids=islandOf([c.id+":0"]),chains=chainsOf([...ids]);
-    drawBranches(chains,right+SCH.column,null,null,top,new Map());
+    const ids=[...islandOf([c.id+":0"])],own=ids.filter(id=>ports.has(id)),alone=own.length===1&&ids.length===1;
+    if(alone){const x=right+SCH.column,e={x,y:top+62};label(c.id,x,top+36,true);line(find(c.id+":0"),{x,y:top+36},e);opens.push(e);right=x;bottom=Math.max(bottom,e.y);continue;}
+    drawBranches(chainsOf(ids.filter(id=>!ports.has(id))),right+SCH.column,null,null,top,new Map(),own);
   }
   return{symbols,lines,dots,opens,source,width:right+110,height:bottom+60};
 }

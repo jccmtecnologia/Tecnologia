@@ -52,7 +52,7 @@ function check(components,wires,label){
   for(const c of components)s.symbols[c.id].terminals.forEach((p,i)=>{sp[c.id+":"+i]=p;});
   const ss=segments(s.lines);
   assert.equal(key(terminals,drawnNets(ss,s.dots,sp)),expected,label+": el esquema dibuja otro circuito");
-  noBodyCrossed(ss,[...components.map(c=>box(c.id,sp[c.id+":0"],sp[c.id+":1"],12)),box("la fuente",sp["SRC:0"],sp["SRC:1"],12)],label+" (esquema)");
+  noBodyCrossed(ss,[...components.map(c=>{const q=s.symbols[c.id];return q.axis==="port"?{id:c.id,x1:q.x-22,x2:q.x+22,y1:q.y-11,y2:q.y+11}:box(c.id,sp[c.id+":0"],sp[c.id+":1"],12);}),box("la fuente",sp["SRC:0"],sp["SRC:1"],12)],label+" (esquema)");
   for(const p of Object.values(sp))assert.ok(p.x>0&&p.x<s.width&&p.y>0&&p.y<s.height,label+": fuera del esquema");
   // Cruces sin punto: solo en perpendicular y por el interior de los dos trazos
   for(const d of s.dots)assert.ok(ss.filter(q=>on(q,d)).every(q=>q.net===d.net),label+": un punto une nodos distintos");
@@ -64,7 +64,7 @@ function check(components,wires,label){
     const b=layoutBench(components,wires,orientation),bs=segments(b.routes.filter(Boolean)),tag=label+" (banco "+orientation+")";
     const seenBy=drawnNets(bs,[],b.points);
     assert.equal(key(terminals,seenBy),expected,tag+": el banco dibuja otro circuito");
-    noBodyCrossed(bs,components.map(c=>box(c.id,b.points[c.id+":0"],b.points[c.id+":1"],15)),tag);
+    noBodyCrossed(bs,components.map(c=>{const p=b.points[c.id+":0"],q=b.centres[c.id];return box(c.id,b.points[c.id+":1"]||{x:2*q.x-p.x,y:2*q.y-p.y},p,15);}),tag);
     for(const c of components){const p=b.centres[c.id],q=b.board;
       assert.ok(p.x>q.x&&p.x<q.x+q.width&&p.y>q.y&&p.y<q.y+q.height,tag+": "+c.id+" queda fuera de la placa");}
     const keys=Object.values(b.centres).map(p=>p.x+","+p.y);
@@ -128,4 +128,21 @@ for(let k=0;k<N;k++){
   for(let i=rnd(2*ps.length+4);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
   check(ps,ws,"azar con control "+k+" "+JSON.stringify(ps.map(p=>p.terminals?3:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
 }
-console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 15 casos límite y "+2*N+" circuitos al azar.");
+// 7. Pines de la placa: un solo terminal
+const port=id=>({id,terminals:[{id:id+":0"}]});
+check([port("P1")],[],"pin suelto");
+check([port("P1")],[w("P1:0","SRC:0")],"pin en el positivo");
+check([port("P1"),port("P2")],[w("P1:0","P2:0")],"dos pines unidos");
+check([port("P1"),{id:"X0"}],[w("P1:0","X0:0")],"pin con una pieza al aire");
+check([port("P1"),{id:"X0"}],[w("P1:0","X0:0"),w("X0:1","SRC:0")],"pin y pieza al positivo");
+check([port("P1"),{id:"X0"},{id:"X1"}],[w("P1:0","X0:0"),w("X0:1","X1:0"),w("X1:1","SRC:1")],"pin con resistencia y LED");
+check([port("P1"),port("P2"),{id:"X0"}],[w("P1:0","X0:0"),w("X0:1","P2:0")],"una pieza entre dos pines");
+check([port("P1"),{id:"X0"}],[w("P1:0","X0:0"),w("P1:0","X0:1")],"pieza puenteada en un pin");
+check([port("P1"),{id:"X0"},three("Q1")],[w("P1:0","X0:0"),w("X0:1","Q1:2"),w("Q1:1","SRC:1"),w("Q1:0","SRC:0")],"pin a la base por una resistencia");
+check([port("P1"),three("Q1")],[w("P1:0","Q1:2"),w("Q1:0","SRC:0"),w("Q1:1","SRC:1")],"pin a un terminal de control");
+for(let k=0;k<N;k++){
+  const ps=Array.from({length:2+rnd(8)},(_,i)=>{const r=rnd(6);return r<2?port("X"+i):r<3?three("X"+i):{id:"X"+i};}),ts=["SRC:0","SRC:1",...ps.flatMap(p=>p.terminals?p.terminals.map(t=>t.id):[p.id+":0",p.id+":1"])],ws=[];
+  for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
+  check(ps,ws,"azar con pines "+k+" "+JSON.stringify(ps.map(p=>p.terminals?p.terminals.length:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
+}
+console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 25 casos límite y "+3*N+" circuitos al azar.");

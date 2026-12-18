@@ -84,7 +84,7 @@ assert.deepEqual(codes(withPart({...component("R2"),properties:{resistance:1,col
 assert.deepEqual(codes(withPart({...component("R2"),terminals:[]})),["TERMINAL_COUNT"]);
 assert.deepEqual(codes(withPart({...component("R2"),modelId:null})),["MODEL_MISMATCH"]);
 assert.deepEqual(codes({...circuit,components:[component("R1"),component("R2","R1")]}),["DUPLICATE_REFERENCE"]);
-const sample={source:{voltage:6,waveform:"ac",frequency:50},resistor:{resistance:1},capacitor:{capacitance:1e-6},inductor:{inductance:.1},switch:{closed:false},led:{forwardVoltage:2},supply:{voltage:3},button:{closed:true},diode:{forwardVoltage:.7},ldr:{illuminance:500},ntc:{temperature:-5},voltmeter:{},ammeter:{},potentiometer:{resistance:1e4,position:0},transistor:{gain:100},motor:{ratedVoltage:6,ratedCurrent:.3}};
+const sample={source:{voltage:6,waveform:"ac",frequency:50},resistor:{resistance:1},capacitor:{capacitance:1e-6},inductor:{inductance:.1},switch:{closed:false},led:{forwardVoltage:2},supply:{voltage:3},button:{closed:true},diode:{forwardVoltage:.7},ldr:{illuminance:500},ntc:{temperature:-5},voltmeter:{},ammeter:{},potentiometer:{resistance:1e4,position:0},transistor:{gain:100},motor:{ratedVoltage:6,ratedCurrent:.3},pin:{state:"high"},servo:{}};
 assert.deepEqual(Object.keys(sample).sort(),Object.keys(K.CATALOG).sort());
 for(const [type,p] of Object.entries(sample)){
  assert.equal(E.addComponent(circuit,K.build(type,"X1","X1",p)).ok,true,type);

@@ -3,14 +3,14 @@
  * Panel de la placa virtual: editor, placa, entradas, monitor serie y variables. Interpreta y ejecuta con el motor A1; aquí no
  * se calcula nada. En cada fotograma se pide al motor que avance un poco, así que un programa sin fin no bloquea la página.
  */
-const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",{A1Program,A1Runtime,A1Boards,ArduinoPrograms}=window;
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",{A1Program,A1Runtime,A1Boards,ArduinoPrograms,ElectronicsBench:bench}=window;
 const board=A1Boards.listBoardProfiles()[0],editor=$("vCode"),ROW=20,MAX_TEXT=20000;
 let program=null,runtime=null,running=false,last=null,frame=0,timer=0,current=null,kept=null,changed=true,monitor="",decoder=null,drawn=0;
 const inputs=new Map(); // tensión elegida para cada pin de entrada; null, al aire
 const num=(v,d=2)=>Number(v.toFixed(d)).toLocaleString("es-ES",{maximumFractionDigits:d});
 const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;};
 const svg=(tag,at,text)=>{const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);if(text!==undefined)n.textContent=text;return n;};
-const say=t=>{$("vStatus").textContent=t;};
+const say=t=>{$("vStatus").textContent=t;$("bStatus").textContent=t;};
 
 // ---------- Editor ----------
 function gutter(){
@@ -40,7 +40,7 @@ function check(){
  clearTimeout(timer);timer=0;
  const r=A1Program.check(editor.value);program=r.program;found=r.diagnostics;showDiagnostics(found);
  const errors=found.filter(d=>d.severity==="error").length;
- for(const id of ["vRun","vStep"])$(id).disabled=!r.ok;
+ for(const id of ["vRun","vStep","bRun"])$(id).disabled=!r.ok;
  if(!r.ok)say(errors===1?"Hay un error en el programa. Corrígelo para poder iniciarlo.":"Hay "+errors+" errores en el programa. Corrígelos para poder iniciarlo.");
  else say("Programa correcto. Pulsa Iniciar.");
  if(r.ok)preview();else{runtime=null;draw();}
@@ -56,13 +56,29 @@ function preview(){
  for(let i=0;i<4;i++){trial.advance({micros:15000,maxSteps:20000});feed(trial);}
  runtime=A1Runtime.create({program,board});runtime.hintPins=trial.snapshot().pins.filter(p=>p.used);changed=false;draw();
 }
-/** Aplica las entradas elegidas. Un pin de entrada nuevo empieza a 0 V; uno analógico, a media escala. */
+/**
+ * Pone la tensión de cada entrada. Si el pin está en el banco, la da el circuito; si no, los mandos del panel: un pin de entrada
+ * nuevo empieza a 0 V, y uno analógico, a media escala.
+ */
 function feed(r){
- for(const p of r.snapshot().pins){
-  if(p.mode==="OUTPUT"||!p.used)continue;
-  if(!inputs.has(p.name)&&p.mode==="INPUT")inputs.set(p.name,p.analog?2.5:0);
+ const wired=bench.pins(),states=r.pinStates();
+ for(const p of states){
+  if(wired.includes(p.name))continue;
+  if(p.mode==="INPUT"&&p.used&&!inputs.has(p.name))inputs.set(p.name,p.analog?2.5:0);
+  r.setInput(p.name,inputs.has(p.name)?inputs.get(p.name):null);
  }
- for(const [name,v] of inputs)r.setInput(name,v);
+ if(wired.length)join(r,states);
+}
+function join(r,states=r.pinStates()){const {volts}=bench.solve(states);for(const name in volts)r.setInput(name,volts[name]);}
+/** Avanza el programa. Con pines en el banco, se para en cada cambio de una salida para volver a calcular el circuito. */
+function advance(micros){
+ feed(runtime);const joined=bench.pins().length>0,end=runtime.cycles+micros*16;let steps=1.2e6,r;
+ for(let k=0;k<3000;k++){
+  const before=runtime.steps;r=runtime.advance({micros:Math.max(0,end-runtime.cycles)/16,maxSteps:steps,stopOnPinChange:joined});steps-=runtime.steps-before;
+  if(!r.pinChange||r.status==="error"||runtime.cycles>=end||steps<=0)break;
+  if(joined)join(runtime);
+ }
+ return{status:r.status,behind:r.status!=="error"&&runtime.cycles<end};
 }
 
 // ---------- Ejecución ----------
@@ -79,7 +95,7 @@ function restart(){
 function tick(now){
  if(!running)return;
  const speed=Number($("vSpeed").value),micros=last===null?0:Math.max(0,Math.min(100,now-last))*1000*speed;last=now; // el primer fotograma solo pone el reloj en hora
- feed(runtime);const r=runtime.advance({micros,maxSteps:1.2e6});receive();
+ const r=advance(micros);receive();
  if(r.status==="error"){failed();return;}
  $("vSlow").hidden=!r.behind;
  if(now-drawn>40){drawn=now;draw();}
@@ -89,12 +105,13 @@ function failed(){const f=runtime.fault;pause();draw();reveal(f.line);say("El pr
 function step(){
  if(timer&&!check())return;if(!program)return;
  if(changed||!runtime||runtime.status==="error")restart();
- pause();feed(runtime);const r=runtime.step();receive();
+ pause();feed(runtime);const r=runtime.step();receive();feed(runtime);
  if(r.status==="error"){failed();return;}
  draw();reveal(r.line);say("Parado antes de la línea "+r.line+".");
 }
 function buttons(){
  $("vRun").textContent=running?"Pausar":runtime&&runtime.status==="running"&&!changed?"Seguir":"Iniciar";$("vRun").setAttribute("aria-pressed",String(running));
+ $("bRun").textContent=$("vRun").textContent;$("bRun").setAttribute("aria-pressed",String(running));$("bReset").disabled=!runtime;
 }
 
 // ---------- Monitor serie ----------
@@ -128,18 +145,19 @@ const pinNodes=new Map();
  g.append(svg("circle",{id:"vLed",cx:104,cy:86,r:8,class:"v-led"}),svg("text",{x:118,y:91,class:"v-small"},"L"),svg("circle",{id:"vTx",cx:150,cy:86,r:5,class:"v-tx"}),svg("text",{x:160,y:91,class:"v-small"},"TX"));
 })();
 const pinText=p=>{
- if(p.mode==="OUTPUT")return p.tone!==null?"salida, tono de "+p.tone+" Hz":p.duty!==null?"salida, PWM al "+num(p.duty*100,0)+" %":"salida, "+(p.level?"HIGH, 5 V":"LOW, 0 V");
+ if(p.mode==="OUTPUT")return p.pulse!==null?"salida, servo a "+num((p.pulse-544)*180/1856,0)+"°":p.tone!==null?"salida, tono de "+p.tone+" Hz":p.duty!==null?"salida, PWM al "+num(p.duty*100,0)+" %":"salida, "+(p.level?"HIGH, 5 V":"LOW, 0 V");
  return(p.mode==="INPUT_PULLUP"?"entrada con INPUT_PULLUP":p.analog?"entrada analógica":"entrada")+", "+(p.volts===null?"al aire":num(p.volts)+" V");
 };
 function shownPins(s){const by=new Map((runtime.hintPins||[]).map(p=>[p.name,p]));for(const p of s.pins)if(p.used)by.set(p.name,p);return s.pins.filter(p=>by.has(p.name)).map(p=>by.get(p.name));}
 let layoutKey="";
 function drawInputs(pins){
- const list=pins.filter(p=>p.mode!=="OUTPUT"),key=list.map(p=>p.name+p.mode+p.analog).join();
+ const wired=bench.pins(),list=pins.filter(p=>p.mode!=="OUTPUT"),key=list.map(p=>p.name+p.mode+p.analog+wired.includes(p.name)).join();
  const value=p=>inputs.has(p.name)?inputs.get(p.name):null;
  if(key!==layoutKey){ // solo se rehace si cambian los pines: un deslizador en uso no se suelta
   layoutKey=key;
   $("vInputs").replaceChildren(...list.map(p=>{
    const row=make("div","v-input");row.dataset.input=p.name;
+   if(wired.includes(p.name)){row.append(make("span","","Entrada "+p.name+", del circuito"),make("output"));return row;}
    if(p.analog){
     const l=make("label","","Tensión en "+p.name),r=make("input"),o=make("output");r.type="range";r.min=0;r.max=5;r.step=.01;r.value=value(p)??2.5;r.id="vIn"+p.name;l.htmlFor=r.id;o.htmlFor=r.id;
     r.addEventListener("input",()=>{inputs.set(p.name,Number(r.value));refresh();});row.append(l,r,o);
@@ -155,13 +173,14 @@ function drawInputs(pins){
  }
  for(const p of list){
   const row=$("vInputs").querySelector("[data-input="+p.name+"]"),v=value(p);if(!row)continue;
+  if(wired.includes(p.name)){const now=runtime.pinStates().find(x=>x.name===p.name).volts;row.querySelector("output").textContent=now===null?"al aire":num(now)+" V"+(p.analog?" · analogRead: "+Math.max(0,Math.min(1023,Math.floor(now*1024/5+1e-9))):now>=3?" · HIGH":now<=1.5?" · LOW":"");continue;}
   const b=row.querySelector("button"),o=row.querySelector("output"),s=row.querySelector("select");
   if(b){b.textContent=v===0?"Pulsado: soltar":"Suelto: pulsar";b.setAttribute("aria-pressed",String(v===0));}
   if(o)o.textContent=num(v??2.5)+" V · analogRead: "+Math.min(1023,Math.floor((v??2.5)*1024/5+1e-9));
   if(s)s.value=v===null?"":String(v);
  }
 }
-function refresh(){if(runtime){for(const [name,v] of inputs)runtime.setInput(name,v);if(!running)draw();}}
+function refresh(){if(runtime){feed(runtime);if(!running)draw();}}
 const showValue=(t,v)=>t==="bool"?(v?"true":"false"):t==="char"?v+(v>31&&v<127?" '"+String.fromCharCode(v)+"'":""):t==="float"?num(v,4):typeof v==="string"?"\""+new TextDecoder().decode(Uint8Array.from(v,c=>c.charCodeAt(0)))+"\"":String(v);
 function drawVariables(s){
  const rows=[...s.globals.map(v=>["",v]),...s.locals.map(v=>[s.function+"()",v])];
@@ -171,7 +190,7 @@ function drawVariables(s){
 let shown="";
 function draw(){
  buttons();$("vReset").disabled=!runtime;
- if(!runtime){for(const {n,fill,tip} of pinNodes.values()){n.setAttribute("class","");fill.setAttribute("opacity",0);tip.textContent="";}$("vLed").setAttribute("opacity",.15);$("vTime").textContent="—";$("vPins").replaceChildren();$("vInputs").replaceChildren();layoutKey="";marks(found);return;}
+ if(!runtime){bench.show(null,false);for(const {n,fill,tip} of pinNodes.values()){n.setAttribute("class","");fill.setAttribute("opacity",0);tip.textContent="";}$("vLed").setAttribute("opacity",.15);$("vTime").textContent="—";$("vPins").replaceChildren();$("vInputs").replaceChildren();layoutKey="";marks(found);return;}
  const s=runtime.snapshot(),used=shownPins(s);
  for(const p of s.pins){
   const {n,fill,tip}=pinNodes.get(p.name),out=p.mode==="OUTPUT",on=out?(p.duty??p.level):(p.volts||0)/5;
@@ -180,16 +199,16 @@ function draw(){
  const led=s.pins[13],light=led.mode==="OUTPUT"?(led.duty??led.level):0;$("vLed").setAttribute("opacity",light?.3+.7*light:.15);$("vLed").dataset.on=light?"true":"false";
  $("vTx").setAttribute("opacity",runtime.txEnd>runtime.cycles?1:.2);
  $("vTime").textContent=num(s.micros/1e6,s.micros<1e7?3:1)+" s"+(s.reading?" · esperando datos del puerto serie":s.waiting?" · en un delay":"");
- const pinsHtml=used.map(p=>p.name+" · "+pinText(p));
+ const wired=bench.pins(),pinsHtml=used.map(p=>p.name+" · "+pinText(p)+(wired.length&&!wired.includes(p.name)?" · no está en el banco":""));
  if(shown!==pinsHtml.join()){shown=pinsHtml.join();$("vPins").replaceChildren(...used.map((p,i)=>{const li=make("li","",pinsHtml[i]);li.dataset.state=p.name;return li;}));}
- drawInputs(used);drawVariables(s);showMonitor();
+ drawInputs(used);drawVariables(s);showMonitor();bench.show(s.pins,running);
  const all=[...found,...s.diagnostics];if($("vProblems").childElementCount!==all.length)showDiagnostics(all);else marks(all);
 }
 
 // ---------- Programas, archivos y enlaces ----------
 const picker=$("vProgram");
 for(const p of ArduinoPrograms.list()){const o=make("option","",p.label);o.value=p.id;picker.append(o);}
-function link(){$("vLink").disabled=!current;$("vHint").textContent=current?current.hint:"";picker.value=current?current.id:"";}
+function link(){$("vLink").disabled=!current;$("vHint").textContent=current?current.hint:"";picker.value=current?current.id:"";$("vMount").hidden=!(current&&bench.has(current.id));$("bProgram").textContent=current?"«"+current.label+"»":"tu programa";}
 function open(text,from,keep=true){
  pause();const mine=!current&&editor.value.trim()&&keep?editor.value:null;
  editor.value=text;editor.scrollTop=0;current=from;inputs.clear();monitor="";showMonitor();link();gutter();layoutKey="";check();
@@ -216,11 +235,20 @@ editor.addEventListener("keydown",e=>{ // Intro conserva la sangría. El tabulad
  const at=editor.selectionStart,line=editor.value.slice(editor.value.lastIndexOf("\n",at-1)+1,at),pad=/^\s*/.exec(line)[0]+(/\{\s*$/.test(line)?"  ":"");if(!pad)return;
  e.preventDefault();editor.setRangeText("\n"+pad,at,editor.selectionEnd,"end");editor.dispatchEvent(new Event("input"));
 });
-$("vRun").addEventListener("click",()=>running?pause("En pausa."):start());
+for(const id of ["vRun","bRun"])$(id).addEventListener("click",()=>running?pause("En pausa."):start());
 $("vStep").addEventListener("click",step);
-$("vReset").addEventListener("click",()=>{pause();if(timer&&!check())return;if(program){restart();draw();say("Placa reiniciada. Pulsa Iniciar.");}});
+for(const id of ["vReset","bReset"])$(id).addEventListener("click",()=>{pause();if(timer&&!check())return;if(program){restart();draw();say("Placa reiniciada. Pulsa Iniciar.");}});
 
-const asked=new URLSearchParams(location.search).get("programa"),first=ArduinoPrograms.get(asked)||ArduinoPrograms.get("arduino-parpadeo");
+$("bCode").addEventListener("click",()=>{$("virtualPanel").scrollIntoView();editor.focus({preventScroll:true});});
+$("vMount").addEventListener("click",()=>{bench.load(current.id);$("benchPanel").scrollIntoView();$("bRun").focus({preventScroll:true});});
+window.ArduinoVirtual={
+ /** Abre el programa de ejemplo de un montaje, si lo tiene. El que hubiera escrito se puede recuperar. */
+ openProgram(id){const p=ArduinoPrograms.get(id);if(p)open(p.source,p);},
+ usedPins:()=>runtime?shownPins(runtime.snapshot()).map(p=>p.name):[]
+};
+bench.onChange=refresh; // al cambiar el circuito cambian las entradas
+
+const params=new URLSearchParams(location.search),asked=params.get("programa"),first=ArduinoPrograms.get(params.get("montaje"))||ArduinoPrograms.get(asked)||ArduinoPrograms.get("arduino-parpadeo");
 open(first.source,first);
-if(asked){$("virtualPanel").scrollIntoView();if(first.id!==asked)say("No existe el programa «"+asked+"». Se ha abierto uno de ejemplo.");}
+if(asked){$("virtualPanel").scrollIntoView();if(!ArduinoPrograms.get(asked))say("No existe el programa «"+asked+"». Se ha abierto uno de ejemplo.");}
 })();

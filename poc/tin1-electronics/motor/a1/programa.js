@@ -8,15 +8,15 @@
  * Los tipos tienen el tamaño real de la placa: int, 16 bits; long y float, 32. El programa resultante es una lista de
  * instrucciones sencillas para una pila, que ejecuta `ejecucion.js`.
  */
-const VERSION="0.1.0",MAX_SOURCE=40000,SRAM=2048;
+const VERSION="0.2.0",MAX_SOURCE=40000,SRAM=2048;
 
 // ---------- Tipos ----------
 const T={
  void:{size:0},bool:{size:1,int:true,max:1,min:0},char:{size:1,int:true,min:-128,max:127},i8:{size:1,int:true,min:-128,max:127},byte:{size:1,int:true,min:0,max:255},
  int:{size:2,int:true,min:-32768,max:32767},uint:{size:2,int:true,min:0,max:65535},long:{size:4,int:true,min:-2147483648,max:2147483647},ulong:{size:4,int:true,min:0,max:4294967295},
- float:{size:4},text:{size:2},String:{size:6},
+ float:{size:4},text:{size:2},String:{size:6},Servo:{size:3},
 };
-const NAMES={void:"void",bool:"bool",char:"char",i8:"int8_t",byte:"byte",int:"int",uint:"unsigned int",long:"long",ulong:"unsigned long",float:"float",text:"texto",String:"String"};
+const NAMES={void:"void",bool:"bool",char:"char",i8:"int8_t",byte:"byte",int:"int",uint:"unsigned int",long:"long",ulong:"unsigned long",float:"float",text:"texto",String:"String",Servo:"Servo"};
 const typeName=t=>t.array?NAMES[t.array]+"[]":NAMES[t];
 const isInt=t=>Boolean(T[t]&&T[t].int),isNumber=t=>isInt(t)||t==="float",isText=t=>t==="text"||t==="String"||(t&&t.array==="char");
 const TYPE_WORDS={void:"void",bool:"bool",boolean:"bool",byte:"byte",word:"uint",float:"float",double:"float",String:"String",
@@ -146,7 +146,7 @@ function tokenize(source,warn){
    const at=here(),text=source.slice(i,source.indexOf("\n",i)<0?source.length:source.indexOf("\n",i)),d=/^#\s*(\w*)/.exec(text)[1];
    if(d==="include"){
     const lib=(/[<"]([^>"]+)/.exec(text)||[])[1]||"";
-    if(lib!=="Arduino.h")fail("NO_LIBRARY","El simulador no incluye la biblioteca "+quote(lib.replace(/\.h$/,""))+".",at);
+    if(lib==="Servo.h")out.servo=true;else if(lib!=="Arduino.h")fail("NO_LIBRARY","El simulador no incluye la biblioteca "+quote(lib.replace(/\.h$/,""))+". Solo admite Servo.",at);
     i+=text.length;continue;
    }
    if(d!=="define")fail("UNSUPPORTED","No se admite #"+d+". De las órdenes con #, solo se admite #define con una constante.",at);
@@ -171,7 +171,7 @@ const LEVELS=[["||"],["&&"],["|"],["^"],["&"],["==","!="],["<",">","<=",">="],["
 const STATEMENTS=new Set(["if","else","for","while","do","switch","case","default","break","continue","return"]);
 const UNSUPPORTED_WORDS={goto:"goto",struct:"struct",class:"class",enum:"enum",typedef:"typedef",union:"union",template:"template",new:"new",delete:"delete",try:"try",namespace:"namespace",using:"using",auto:"auto"};
 function parse(tokens){
- let p=0;const braces=[];
+ let p=0;const braces=[],words=tokens.servo?{...TYPE_WORDS,Servo:"Servo"}:TYPE_WORDS;
  const peek=(n=0)=>tokens[Math.min(p+n,tokens.length-1)],is=v=>peek().t==="op"&&peek().v===v,isWord=v=>peek().t==="id"&&peek().v===v;
  const take=()=>tokens[p<tokens.length-1?p++:p],accept=v=>is(v)?take():null;
  const fail=(code,message,at=peek())=>{throw new Problem(code,message,at);};
@@ -190,17 +190,17 @@ function parse(tokens){
  function name(what){
   const t=peek();if(t.t==="num"&&tokens[p-1].v===","&&tokens[p-2]&&tokens[p-2].t==="num")fail("DECIMAL_COMMA","Los decimales llevan punto: "+tokens[p-2].raw+"."+t.raw+".",tokens[p-2]);
   if(t.t!=="id")fail("BAD_NAME","Falta el nombre de "+what+". En su lugar aparece "+shown(t)+".");
-  if(TYPE_WORDS[t.v]||TYPE_PARTS.has(t.v)||STATEMENTS.has(t.v))fail("BAD_NAME",quote(t.v)+" es una palabra reservada: no puede ser el nombre de "+what+".");
+  if(Object.hasOwn(words,t.v)||TYPE_PARTS.has(t.v)||STATEMENTS.has(t.v))fail("BAD_NAME",quote(t.v)+" es una palabra reservada: no puede ser el nombre de "+what+".");
   return take();
  }
- const startsType=()=>peek().t==="id"&&(TYPE_PARTS.has(peek().v)||QUALIFIERS.has(peek().v)||(Object.hasOwn(TYPE_WORDS,peek().v)&&!(peek(1).t==="op"&&peek(1).v==="(")));
+ const startsType=()=>peek().t==="id"&&(TYPE_PARTS.has(peek().v)||QUALIFIERS.has(peek().v)||(Object.hasOwn(words,peek().v)&&!(peek(1).t==="op"&&peek(1).v==="(")));
  function type(){
   const at=peek(),q={const:false,static:false},parts=[];let base=null;
   for(;peek().t==="id";){
    const w=peek().v;
    if(QUALIFIERS.has(w)){take();if(w==="const"||w==="constexpr")q.const=true;if(w==="static")q.static=true;}
    else if(!base&&TYPE_PARTS.has(w))parts.push(take().v);
-   else if(!base&&!parts.length&&Object.hasOwn(TYPE_WORDS,w)){take();base=TYPE_WORDS[w];}
+   else if(!base&&!parts.length&&Object.hasOwn(words,w)){take();base=words[w];}
    else break;
   }
   if(!base){
@@ -325,6 +325,7 @@ function parse(tokens){
   const e=expression();expect(";");return node("expr",t,{e});
  }
  function unknownType(t){
+  if(t.v==="Servo")fail("UNKNOWN_TYPE","Para usar un Servo falta #include <Servo.h> en la primera línea.",t);
   const near=similar(t.v,[...Object.keys(TYPE_WORDS),"int","char","long","unsigned","const"]);
   fail("UNKNOWN_TYPE",quote(t.v)+" no es un tipo conocido."+(near?" ¿Querías decir "+quote(near)+"?":" El simulador no incluye bibliotecas."));
  }
@@ -378,6 +379,7 @@ const FUNCTIONS={
 const SPECIAL=["min","max","abs","constrain","round","sq","bit","bitRead","bitSet","bitClear","bitWrite","F"];
 const SERIAL={begin:["void",["ulong"]],end:["void",[]],available:["int",[]],read:["int",[]],peek:["int",[]],flush:["void",[]],parseInt:["long",[]],readString:["String",[]],readStringUntil:["String",["char"]],setTimeout:["void",["ulong"]]};
 const STRING={length:["uint",[]],charAt:["char",["uint"]],toInt:["long",[]],toFloat:["float",[]],indexOf:["int",["String","uint"],1],substring:["String",["uint","uint"],1],startsWith:["bool",["String"]],endsWith:["bool",["String"]],equals:["bool",["String"]]};
+const SERVO={attach:["void",["byte"]],write:["void",["int"]],writeMicroseconds:["void",["int"]],read:["int",[]],readMicroseconds:["int",[]],attached:["bool",[]],detach:["void",[]]};
 const MUTATE=["trim","toUpperCase","toLowerCase"];
 const NOT_YET={attachInterrupt:"las interrupciones",detachInterrupt:"las interrupciones",interrupts:"las interrupciones",noInterrupts:"las interrupciones",pulseIn:"la medida de pulsos (pulseIn)",shiftOut:"shiftOut",shiftIn:"shiftIn",analogReference:"analogReference",
  Wire:"la comunicación I²C (Wire)",SPI:"la comunicación SPI",EEPROM:"la memoria EEPROM",Serial1:"un segundo puerto serie",printf:"printf",sprintf:"sprintf",strcmp:"strcmp",strlen:"strlen",malloc:"malloc"};
@@ -493,7 +495,7 @@ function translate(tree,warn,problems){
   const line=e.name==="println";
   if(e.args.length>2||(!line&&!e.args.length))fail("ARGUMENTS","Serial."+e.name+"() lleva un valor y, si hace falta, su formato. Para escribir varias cosas, usa varias líneas.",e);
   if(!e.args.length)return{c:[[OP.CONST,""],[OP.CONST,"text"],[OP.CONST,10],[OP.CONST,1],[OP.NATIVE,"print",4]],ty:"uint"};
-  let r=expr(e.args[0]);if(r.ty==="void")convert(r,"int",e.args[0]);
+  let r=expr(e.args[0]);if(r.ty==="void"||r.ty==="Servo")convert(r,"int",e.args[0]);
   if(r.ty.array&&r.ty.array!=="char")fail("TYPE","No se puede escribir la tabla entera. Recórrela con un for.",e.args[0]);
   if(r.ty.array)r=convert(r,"text",e.args[0]);
   let kind=KIND(r.ty),format=[[OP.CONST,kind==="float"?2:10]];
@@ -512,6 +514,10 @@ function translate(tree,warn,problems){
    unknown(e.object.name,e.object);
   }
   const o=expr(e.object);
+  if(o.ty==="Servo"){
+   if(!Object.hasOwn(SERVO,e.name)){const near=similar(e.name,Object.keys(SERVO));fail("UNKNOWN_NAME","Un Servo no tiene la función ."+e.name+"()."+(near?" ¿Querías decir ."+near+"()?":""),e);}
+   const r=call(SERVO[e.name],"servo_"+e.name,e.args,e,"."+e.name+"()");r.c[r.c.length-1]=[OP.NATIVE,"servo_"+e.name,SERVO[e.name][1].length+1];return{c:[...o.c,...r.c],ty:r.ty};
+  }
   if(o.ty!=="String")fail("TYPE",o.ty==="text"||isText(o.ty)?"Para usar ."+e.name+"(), guarda el texto en una variable String.":"Un valor de tipo "+typeName(o.ty)+" no tiene funciones con punto.",e);
   if(MUTATE.includes(e.name)){
    const p=place(e.object,true);if(!p.v)fail("UNSUPPORTED","Guarda antes el texto en una variable.",e);
@@ -635,7 +641,12 @@ function translate(tree,warn,problems){
   if(d.ty==="void")fail("BAD_TYPE","Una variable no puede ser de tipo void.",d);
   if(d.name==="setup"||d.name==="loop"||Object.hasOwn(CONSTANTS,d.name))fail("BAD_NAME",quote(d.name)+" ya tiene un significado propio: elige otro nombre.",d);
   let ty=d.ty,init=null;const v={name:d.name,const:d.const,global,line:d.line};
-  if(d.size!==null){
+  if(d.ty==="Servo"){
+   if(current)fail("UNSUPPORTED","Declara el Servo fuera de las funciones, al principio del programa.",d);
+   if(d.size!==null)fail("UNSUPPORTED","No se admiten tablas de Servo. Declara uno por cada servo.",d);
+   if(d.init)fail("TYPE","Un Servo no lleva valor inicial. Se conecta con "+d.name+".attach(pin); en setup().",d.init);
+   init=K("int",globals.length);
+  }else if(d.size!==null){
    let n=null,values=[];
    if(d.size!=="auto"){const s=expr(d.size);if(s.k===undefined||!isInt(s.ty))fail("ARRAY_SIZE","El tamaño de una tabla es un número entero fijo, escrito o guardado en una constante (const int).",d.size.line?d.size:d);n=s.k;if(n<1)fail("ARRAY_SIZE","Una tabla necesita al menos una posición.",d);}
    if(d.init){

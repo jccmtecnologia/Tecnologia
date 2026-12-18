@@ -23,7 +23,7 @@ def ok(c, m):
 # 1. Lo publicado: todos los scripts de la página, iguales a la fuente y sin copias dentro del HTML
 html = open(os.path.join(POC, 'index.html'), encoding='utf-8').read()
 scripts = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)
-ok(len(scripts) == 16 and not re.search(r'<script>', html), f'página: dieciséis scripts con archivo propio y ninguno incrustado {scripts}')
+ok(len(scripts) == 17 and not re.search(r'<script>', html), f'página: diecisiete scripts con archivo propio y ninguno incrustado {scripts}')
 iguales = [f for f in ['index.html', *scripts] if os.path.isfile(os.path.join(DIST, f)) and filecmp.cmp(os.path.join(POC, f), os.path.join(DIST, f), False)]
 ok(len(iguales) == 1 + len(scripts), 'publicación: dist/ contiene la página y sus scripts, idénticos a poc/')
 if fails:
@@ -60,7 +60,7 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 19 and not malos, f'diecinueve montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 27 and not malos, f'veintisiete montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
@@ -180,7 +180,7 @@ try:
         for i in ids:
             pg.goto(URL + '?montaje=' + i)
             if txt('#amps') == '—' or pg.input_value('#montageSelect') != i or 'Montaje cargado' not in txt('#message'): malos.append(i)
-        ok(not malos, f'?montaje=: los diecinueve montajes se abren por su dirección {malos}')
+        ok(not malos, f'?montaje=: los veintisiete montajes se abren por su dirección {malos}')
         pg.click('#montageShare'); ok(URL + '?montaje=' + ids[-1] in txt('#montageLink'), 'copiar enlace: da la dirección del montaje elegido')
         pg.goto(URL + '?montaje=<b>no-existe</b>')
         ok('no existe' in txt('#message') and '<b>' in txt('#message') and pg.locator('#partsList .part').count() == 0, 'enlace a un montaje inexistente: se avisa')
@@ -219,7 +219,7 @@ try:
         # 9. Móvil de 360 px: sin desbordar, terminales pulsables y ley de Ohm montada con el dedo
         m = br.new_page(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
         m.goto(URL); m.wait_for_timeout(200)
-        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 15, 'móvil: la página mide 360 px de ancho')
+        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 17, 'móvil: la página mide 360 px de ancho')
         m.tap('[data-add=resistor]')
         for t in ('SRC:0', '1:0', '1:1', 'SRC:1'):
             h = m.locator(f'[data-terminal="{t}"] .hit'); h.scroll_into_view_if_needed(); b = h.bounding_box()

@@ -19,11 +19,12 @@
  * Diodo, LED y transistor (solo en continua): tramos rectos. Se busca en qué tramo está cada uno cambiando el primero que
  * incumple su condición (regla de Murty), que siempre termina con resistencias y diodos. Con transistores podría no terminar:
  * entonces se prueban todas las combinaciones.
+ * Pin de una placa: en HIGH queda unido al positivo de la fuente principal y en LOW a su negativo; como entrada no conduce.
  * Una pila independiente que no comparte ningún punto con la fuente forma su propia isla, con sus propias tensiones.
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./catalogo.js"):root.E1Catalog,contract=node?require("./circuito.js"):root.E1Circuit;
-const VERSION="0.5.0";
+const VERSION="0.6.0";
 const add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
 const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
 const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
@@ -33,10 +34,12 @@ const ZERO={re:0,im:0};
 /** Curvas típicas, no de un modelo concreto: LDR de 10 kΩ a 10 lx con pendiente 0,7; NTC de 10 kΩ a 25 °C con B = 3950 K. */
 const ldrResistance=lux=>10000*Math.pow(lux/10,-.7);
 const ntcResistance=celsius=>10000*Math.exp(3950*(1/(celsius+273.15)-1/298.15));
+const PULLUP=35000; // resistencia interna de INPUT_PULLUP: el fabricante da entre 20 y 50 kΩ
+const SERVO_SUPPLY=500,SERVO_SIGNAL=1e5; // servo en reposo, orientativo: 10 mA a 5 V y una entrada que casi no consume
 /** Resistencia de los componentes resistivos, o null. */
 function resistanceOf(c){
  const p=c.properties;
- return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:null;
+ return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?PULLUP:null;
 }
 function admittance(c,omega){
  const r=resistanceOf(c),p=c.properties;
@@ -44,10 +47,10 @@ function admittance(c,omega){
  if(c.type==="capacitor")return{re:0,im:omega*p.capacitance};
  return{re:0,im:-1/(omega*p.inductance)};
 }
-const isDiode=c=>c.type==="diode"||c.type==="led",isSwitch=c=>c.type==="switch"||c.type==="button",isMeter=c=>c.type==="voltmeter";
+const isDiode=c=>c.type==="diode"||c.type==="led",isSwitch=c=>c.type==="switch"||c.type==="button",isMeter=c=>c.type==="voltmeter",isPin=c=>c.type==="pin";
 /** Conductor ideal en este momento. */
-const isConductor=c=>(isSwitch(c)&&c.properties.closed)||c.type==="ammeter";
-const isOpen=c=>(isSwitch(c)&&!c.properties.closed)||isMeter(c);
+const isConductor=c=>(isSwitch(c)&&c.properties.closed)||c.type==="ammeter"||(isPin(c)&&(c.properties.state==="high"||c.properties.state==="low"));
+const isOpen=c=>(isSwitch(c)&&!c.properties.closed)||isMeter(c)||(isPin(c)&&c.properties.state==="input");
 const V_BE=.7,V_CE_SAT=.2; // transistor como interruptor
 const G_ON=1e3,G_OFF=1e-12; // diodo: 1 mΩ al conducir; la fuga solo se usa para decidir qué diodos conducen
 const UNSUPPORTED={dc:"solo se calcula en corriente alterna",ac:"solo se calcula en corriente continua"};
@@ -86,8 +89,9 @@ function solve(circuit){
  base.mode=mode;base.frequency=ac?src.properties.frequency:null;
  if(!circuit.wires.length)return stop("empty","NOT_CONNECTED","Añade componentes y conéctalos para cerrar el circuito.");
 
- const netOf=contract.buildNetlist(circuit).netOf,ends=c=>c.terminals.map(t=>netOf[t.id]);
- const passive=circuit.components.filter(c=>c!==src),[srcP,srcN]=ends(src),supplies=passive.filter(c=>c.type==="supply");
+ const netOf=contract.buildNetlist(circuit).netOf,[srcP,srcN]=src.terminals.map(t=>netOf[t.id]);
+ const ends=c=>isPin(c)?[netOf[c.terminals[0].id],c.properties.state==="high"||c.properties.state==="pullup"?srcP:srcN]:c.terminals.map(t=>netOf[t.id]);
+ const passive=circuit.components.filter(c=>c!==src),supplies=passive.filter(c=>c.type==="supply");
  const supported=c=>catalog.typeOf(c.type).modes.includes(mode);
  const pairs=c=>{const e=ends(c);return e.slice(1).map(n=>[e[0],n]);};
 
@@ -110,11 +114,18 @@ function solve(circuit){
   else if(c.type==="supply")gates.push({c,a,b,drop:p.voltage,on:true,fixed:true});
   else if(c.type==="transistor")npn.push({c,a,b,k,gain:p.gain,region:"off"});
   else if(c.type==="potentiometer")for(const [x,y,part] of [[a,k,p.position],[k,b,1-p.position]]){if(part<1e-9)ideals.push({c,a:x,b:y});else edges.push({c,a:x,b:y,y:{re:1/(p.resistance*part),im:0}});}
+  else if(c.type==="servo")edges.push({c,a,b,y:{re:1/SERVO_SUPPLY,im:0}},{c,a:k,b,y:{re:1/SERVO_SIGNAL,im:0}});
   else edges.push({c,a,b,y:admittance(c,omega)});
  }
  const ideal=groups();ideals.forEach(e=>ideal.join(e.a,e.b));
  const at=ideal.find,P=at(srcP),N=at(srcN);
  if(P===N){
+  // ¿Desaparece el cortocircuito sin los pines? Entonces son ellos los que lo cierran
+  const rest=groups();ideals.forEach(e=>{if(!isPin(e.c))rest.join(e.a,e.b);});
+  if(rest.find(srcP)!==rest.find(srcN)){
+   const hot=ideals.filter(e=>isPin(e.c)&&circuit.wires.some(w=>w.from===e.c.terminals[0].id||w.to===e.c.terminals[0].id)&&[srcP,srcN,...ideals.filter(x=>x!==e&&isPin(x.c)).map(x=>x.a)].some(n=>rest.find(n)===rest.find(e.a))).map(e=>e.c);
+   return stop("short","PIN_SHORTED","Cortocircuito en la placa: "+hot.map(c=>c.reference+" está en "+(c.properties.state==="high"?"HIGH":"LOW")).join(" y ")+", sin ninguna resistencia que lo proteja. En una placa real se estropearía.",hot.map(c=>c.id));
+  }
   const culprit=srcP!==srcN?ideals.filter(e=>e.c.type==="ammeter").map(e=>e.c):[];
   return stop("short","SOURCE_SHORTED","La fuente está en cortocircuito: hay un camino sin ninguna resistencia entre sus dos bornes."+(culprit.length?" Un amperímetro se conecta en serie, nunca entre los dos polos.":" Revisa las conexiones."),culprit.map(c=>c.id));
  }
@@ -248,7 +259,7 @@ function solve(circuit){
  for(const e of bridges){ // lo que entra por `a` es todo lo que sale del lado de `b`
   const side=reach([knot.find(e.b)],bridges.filter(x=>x!==e).map(x=>[knot.find(x.a),knot.find(x.b)]));
   let i=ZERO;for(const [n,x] of out)if(side.has(knot.find(n)))i=add(i,x);
-  through.set(e,abs(i)<=1e-11*largest?ZERO:i);
+  through.set(e,abs(i)<=Math.max(1e-11*largest,gates.length||npn.length?DUST:0)?ZERO:i);
  }
  // --- Lectura de cada componente
  for(const c of passive){
@@ -263,6 +274,12 @@ function solve(circuit){
    const q=npn.find(x=>x.c===c),ce=between(a,b),be=between(k,b);
    set(c,ce,real(q.ic),{region:{active:"active",sat:"saturated",off:"off",starved:"off"}[q.region],control:{voltage:quantity(be),current:quantity(real(q.ib))}});
    const w=(ce?ce.re:0)*q.ic+(be?be.re:0)*q.ib;components[c.id].power={active:w,reactive:0,apparent:Math.abs(w),factor:null};
+  }else if(isPin(c)){ // tensión respecto a GND y corriente que sale del pin hacia el circuito
+   const e=own[0],i=e?(through.has(e)?through.get(e):null):ZERO,v=between(a,srcN);
+   set(c,v,i===null?null:sub(ZERO,i));components[c.id].power=powerOf(between(a,b),i);
+  }else if(c.type==="servo"){
+   const [main,signal]=own.map(e=>through.get(e)),v=between(a,b),s=between(k,b),p1=powerOf(v,main),p2=powerOf(s,signal);
+   set(c,v,main,{control:{voltage:quantity(s),current:quantity(signal)}});components[c.id].power={active:p1.active+p2.active,reactive:0,apparent:p1.apparent+p2.apparent,factor:null};
   }else if(isOpen(c))set(c,between(a,b),ZERO);
   else{const e=own[0],v=between(a,b);set(c,isConductor(c)?ZERO:v||ZERO,through.has(e)?through.get(e):null,isDiode(c)?{conducting:e.on}:undefined);}
  }
@@ -291,7 +308,7 @@ function solve(circuit){
   note("MOTOR_OVERVOLTAGE",c.reference+" recibe "+es(Math.abs(components[c.id].voltage.value))+" V y es de "+es(c.properties.ratedVoltage)+" V: se calentaría demasiado.","warning",[c.id]);
  for(const e of looped)if(e.c.type==="ammeter")note("AMMETER_BYPASSED",e.c.reference+" no puede medir: hay un cable o un contacto cerrado en paralelo con él. Conéctalo en serie.","warning",[e.c.id]);
  for(const c of passive)if(isMeter(c)&&wired(c)&&components[c.id].voltage===null)note("VOLTMETER_FLOATING",c.reference+" no puede medir: sus puntas no están en el mismo circuito.","info",[c.id]);
- const adrift=passive.filter(c=>!isMeter(c)&&!reached.includes(c)&&wired(c));
+ const adrift=passive.filter(c=>!isMeter(c)&&!isPin(c)&&!reached.includes(c)&&wired(c));
  if(adrift.length)note("ISOLATED_COMPONENTS","Hay piezas con cables que no llegan a la fuente: "+adrift.map(c=>c.reference).join(", ")+". Por ellas no pasa corriente.","warning",adrift.map(c=>c.id));
  const solid=now.solid||now.island,apart=supplies.filter(c=>wired(c)&&solid.get(at(ends(c)[1]))!==solid.get(P));
  if(apart.length&&reached.some(c=>!supplies.includes(c)&&ends(c).some(n=>solid.get(at(n))===solid.get(P))&&wired(c)))

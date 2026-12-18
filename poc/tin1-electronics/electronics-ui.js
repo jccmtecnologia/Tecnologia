@@ -1,12 +1,14 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
+(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null,boardStates=null,boardRunning=false,boardLink=null,boardResult=null,boardShown="",boardNote,pressing=false;const servoAngles=new Map();const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
-const ref=model.reference,title=c=>ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
+const ref=model.reference,hasBoard=()=>components.some(c=>c.type==="pin"),title=c=>c.type==="pin"?"Pin "+model.pinOf(c.id):ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
 const isMeter=c=>c.type==="voltmeter"||c.type==="ammeter";
 /** Lo que se lee junto a cada pieza: su valor o, en un instrumento, su medida. `short` es para el esquema. */
 function valueText(c,short=false){
  const b=model.BENCH[c.type];
  if(b.contact)return b.contact[c.enabled?0:1];
  if(isMeter(c))return meterText(c);
+ if(c.type==="pin")return pinText(c);
+ if(c.type==="servo")return servoAngles.has(c.id)?fmtPlain(Math.round(servoAngles.get(c.id)))+"°":"sin señal";
  if(c.type==="led")return c.color||fmtPlain(c.value)+" V";
  if(b.unit==="Ω")return eng(c.value,"Ω");
  if(c.type==="transistor")return short?"NPN":"ganancia "+fmtPlain(c.value);
@@ -14,6 +16,13 @@ function valueText(c,short=false){
  if(c.type==="motor")return fmtPlain(c.value)+" V"+(short?"":" · "+eng(c.second/1000,"A"));
  const own=fmtPlain(c.value)+" "+b.unit,r=short?null:model.sensorResistance(c);
  return r===null?own:own+" · "+eng(r,"Ω");
+}
+/** Lo que hace un pin ahora mismo, según el programa. */
+function pinState(c){return boardStates?.find(p=>p.name===model.boardPin(c.id))||null}
+function pinText(c){
+ const p=pinState(c);if(!p||!p.used)return"sin usar";
+ if(p.mode!=="OUTPUT")return p.mode==="INPUT_PULLUP"?"pull-up":"entrada";
+ return p.pulse!==null?"servo":p.tone!==null?p.tone+" Hz":p.duty!==null?"PWM "+fmtPlain(Math.round(p.duty*100))+" %":p.level?"HIGH":"LOW";
 }
 function meterText(c){
  const r=model.componentReading(lastResult,c,wires),q=r&&(c.type==="voltmeter"?r.voltage:r.current);
@@ -32,10 +41,20 @@ function benchSymbol(c,x,y){
  else if(c.type==="capacitor")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-18}v36`,stroke:"#3c6d9a","stroke-width":6}));
  else if(c.type==="supply")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-9}v18`,stroke:"#b5852a","stroke-width":6}));
  else if(c.type==="led"){
-  const state=model.ledState(lastResult,c),light=c.color?model.LED_COLORS[c.color][1]:"#d8dee3",glow={off:0,weak:.35,on:.75,risk:.95,burnt:0}[state];
+  const state=model.ledState(lastResult,c),light=c.color?model.LED_COLORS[c.color][1]:"#d8dee3",current=model.componentReading(lastResult,c,wires)?.current||0,glow=state==="off"||state==="burnt"?0:Math.min(1,.2+.8*Math.sqrt(current/.015));
   if(glow)g.push(el("circle",{cx:x,cy:y,r:state==="weak"?20:27,fill:light,opacity:glow*.5,class:"led-glow"}));
   g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:14,fill:state==="burnt"?"#3a3330":light,"fill-opacity":state==="off"?.35:1,stroke:"#4a5963","stroke-width":3,"data-led":state}),
    state==="burnt"?el("path",{d:`M${x-7} ${y-7}l14 14m0 -14l-14 14`,stroke:"#ff7a5c","stroke-width":3}):el("path",{d:`M${x-6} ${y-7}v14l11 -7z M${x+6} ${y-7}v14`,fill:"#33424d",stroke:"#33424d","stroke-width":2}));
+ }
+ else if(c.type==="pin"){
+  const p=pinState(c),out=p&&p.used&&p.mode==="OUTPUT",level=out?(p.duty??p.level):0;
+  g.push(el("path",{d:`M${x+10} ${y}h20`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-30,y:y-16,width:42,height:32,rx:5,fill:"#1f5f6b",stroke:"#123e47","stroke-width":3}),
+   el("circle",{cx:x+10,cy:y,r:5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.5,"data-pin-state":pinText(c)}));
+ }
+ else if(c.type==="servo"){
+  const a=servoAngles.has(c.id)?servoAngles.get(c.id):90;
+  g.push(el("path",{d:`M${x-30} ${y}h60 M${x} ${y-39}v24`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-21,y:y-14,width:42,height:28,rx:4,fill:"#2f6fb3",stroke:"#1c4470","stroke-width":3}));
+  const arm=el("g",{transform:`rotate(${(a-90).toFixed(1)} ${x} ${y})`,"data-servo":Math.round(a)});arm.append(el("rect",{x:x-3.5,y:y-24,width:7,height:28,rx:3.5,fill:"#f4f7f9",stroke:"#44525c","stroke-width":1.5}));g.push(arm,el("circle",{cx:x,cy:y,r:4,fill:"#44525c"}));
  }
  else if(c.type==="diode")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-17,y:y-9,width:34,height:18,rx:3,fill:"#2b2f33"}),el("path",{d:`M${x+9} ${y-9}v18`,stroke:"#d9dee2","stroke-width":5}));
  else if(c.type==="ldr")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:16,fill:"#e8c9a0",stroke:"#8a5a2b","stroke-width":3}),el("path",{d:`M${x-9} ${y-7}h18v5h-18v5h18v5h-18`,stroke:"#b0503a","stroke-width":2.5,fill:"none"}));
@@ -79,10 +98,15 @@ function terminalNode(id,point,label,centre){
 }
 function benchState(){return{components,wires,mode,frequency,sourceVoltage,name:montageName}}
 /** Redibuja banco, esquema y lecturas. `note` es un aviso; si el circuito no tiene lecturas normales, se añade el motivo salvo que
- *  el aviso sea una indicación en curso (`prompt`). `keepPanel` no reconstruye el panel de la pieza. */
-function draw({note,prompt=false,keepPanel=false}={}){
+ *  el aviso sea una indicación en curso (`prompt`). `keepPanel` no reconstruye el panel de la pieza. `live`: no cambia el circuito,
+ *  solo el estado de los pines de la placa. */
+function draw({note,prompt=false,keepPanel=false,live=false}={}){
+ const board=hasBoard();
+ if(!live){boardLink=null;if(board&&(mode!=="dc"||sourceVoltage!==model.BOARD_VOLTAGE)){sourceVoltage=model.BOARD_VOLTAGE;setMode("dc")}}
+ boardResult=board?linked().solve(boardStates):null;boardShown=boardKey(boardStates);
+ for(const c of components)if(c.type==="servo"){const s=boardResult?.servos[c.id];if(s&&s.powered&&s.angle!==null)servoAngles.set(c.id,s.angle);else if(!boardStates||!s)servoAngles.delete(c.id)}
  const focused=document.activeElement?.closest?.("[data-focus]")?.dataset.focus;
- const result=model.solve(benchState());lastResult=result; // primero el cálculo: los LED y los instrumentos se dibujan con él
+ const result=board?boardResult.result:model.solve(benchState());lastResult=result; // primero el cálculo: los LED y los instrumentos se dibujan con él
  bench=layoutEngine.layoutBench(components,wires,orientation);
  const wg=$("wires"),pg=$("parts"),tg=$("terminals");wg.replaceChildren();pg.replaceChildren();tg.replaceChildren();
  svg.setAttribute("viewBox",`0 0 ${bench.width} ${bench.height}`);drawBoard(bench.board);
@@ -92,38 +116,59 @@ function draw({note,prompt=false,keepPanel=false}={}){
   wg.append(g);
  });
  const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
- tg.append(terminalNode("SRC:0",bench.points["SRC:0"],"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],"Fuente principal, negativo"));
+ tg.append(terminalNode("SRC:0",bench.points["SRC:0"],board?"5 V de la placa":"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],board?"GND de la placa":"Fuente principal, negativo"));
  components.forEach(c=>{
   const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
   g.append(el("rect",{x:x-34,y:y-34,width:68,height:84,class:"hit"}));
   const symbol=el("g",bench.axis==="vertical"?{transform:turned(x,y,90,c)}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
   const side=bench.axis==="vertical";
   g.append(el("text",{x:side?x+26:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c,true))));
+  const marks=el("g",{"aria-hidden":"true","pointer-events":"none"}); // letras y número de pin: solo dibujo, fuera del nombre del botón
   if(c.terminals.length>2)c.terminals.forEach((t,i)=>{ // letra de cada terminal, para no confundirlos al cablear
    const p=bench.points[t.id],[dx,dy]=side?[[14,-2],[14,14],[0,22]][i]:[[0,-14],[0,-14],[15,2]][i];
-   g.append(el("text",{x:p.x+dx,y:p.y+dy,"text-anchor":"middle",fill:"#273b4d","font-size":12,"font-weight":700,class:"pin"},t.name[0]));
+   marks.append(el("text",{x:p.x+dx,y:p.y+dy,"text-anchor":"middle",fill:"#273b4d","font-size":12,"font-weight":700,class:"pin"},t.name[0]));
   });
-  activable(g,()=>{if(selected===c.id&&model.BENCH[c.type].contact){toggle(c);return}selected=c.id;selectedWire=null;draw()});pg.append(g);
+  if(c.type==="pin"){const p=bench.axis==="vertical"?{x,y:y-4}:{x:x-11,y:y+6};marks.append(el("text",{...p,"text-anchor":"middle",fill:"#fff","font-size":16,"font-weight":700},model.pinOf(c.id)))}
+   activable(g,()=>{if(selected===c.id&&model.BENCH[c.type].contact){toggle(c);return}selected=c.id;selectedWire=null;draw()});pg.append(g,marks);
   c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],title(c)+", terminal "+t.name,{x,y})));
  });
  const ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
  renderScope(result);renderSchematic();
- $("sourceLabel").textContent=ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
+ $("modeAC").disabled=$("sourceVoltage").disabled=board;$("boardBar").hidden=!board;
+ $("sourceLabel").textContent=board?"PLACA · 5 V y GND":ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
  $("sourceDisplay").textContent=Number.isFinite(sourceVoltage)?volts:"—";
  $("volts").textContent=result.ok?volts:"—";
  $("amps").textContent=result.ok?eng(result.source.current.value,"A")+(ac?" RMS":""):"—";
  $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia total";
  $("thirdValue").textContent=!result.ok?"—":ac?(result.source.power.factor===null?"—":fmt(result.source.power.factor,3)):eng(result.source.power.active,"W");
  const s=result.source,z=s?.impedance,extra=result.diagnostics.map(d=>d.message).join(" ");
- const solved=!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente "+(s.current.value<0?"recibe ":"entrega ")+eng(Math.abs(s.current.value),"A")+(s.current.value<=0||components.some(c=>["led","diode","transistor","supply"].includes(c.type))?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
+ const solved=board?(!result.ok||extra?"":boardRunning?"El programa de Arduino está en marcha.":"Inicia el programa de Arduino para dar señal a los pines."):!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente "+(s.current.value<0?"recibe ":"entrega ")+eng(Math.abs(s.current.value),"A")+(s.current.value<=0||components.some(c=>["led","diode","transistor","supply"].includes(c.type))?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
   :z.phaseDeg===null?"":"Circuito resuelto, en valores eficaces: Z = "+fmt(z.magnitude,2)+" Ω, φ = "+fmt(z.phaseDeg,1)+"°, P = "+fmt(s.power.active,3)+" W, Q = "+fmt(s.power.reactive,3)+" var.";
  const summary=[solved,extra].filter(Boolean).join(" ");
  const explain=!prompt&&wires.length>0&&extra!=="";
- $("message").textContent=note===undefined?summary:note+(explain?" "+summary:"");
+ if(!live)boardNote=prompt?undefined:note;else{if(boardRunning)boardNote=undefined;note=boardNote} // el último aviso sigue a la vista hasta que el programa arranca
+ const said=note===undefined?summary:note+(explain||(board&&!prompt&&!boardRunning)?" "+summary:"");if($("message").textContent!==said)$("message").textContent=said;
  renderPalette();if(!keepPanel)renderPanel();renderReadings();
  $("undo").disabled=!history.past.length;$("redo").disabled=!history.future.length;
  if(focused)document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
+ if(!live)window.ElectronicsBench?.onChange?.();
 }
+
+/* ---------- Unión con la placa virtual (arduino-virtual.js) */
+const virtualBoard=A1Boards.listBoardProfiles()[0];
+function linked(){return boardLink||(boardLink=model.link(benchState(),virtualBoard))}
+const boardKey=states=>states?components.filter(c=>c.type==="pin").map(c=>{const p=states.find(x=>x.name===model.boardPin(c.id));return p.mode+p.used+p.level+p.duty+p.tone+p.pulse}).join()+boardRunning:"";
+let released=0; // se suelta tras el clic, que llega después de pointerup; otra pulsación anula la espera de la anterior
+svg.addEventListener("pointerdown",()=>{clearTimeout(released);pressing=true});for(const n of ["pointerup","pointercancel"])document.addEventListener(n,()=>{clearTimeout(released);released=setTimeout(()=>{pressing=false})});
+window.ElectronicsBench={
+ /** Pines que hay en el banco: "D9", "A0"… */
+ pins:()=>model.boardPins(components),
+ /** Tensiones que el circuito pone en cada pin, según lo que hace el programa. */
+ solve:states=>linked().solve(states),
+ /** Enseña en el banco el estado de los pines. Mientras se pulsa una pieza no se redibuja, para no perder la pulsación. */
+ show(states,running){boardStates=states;boardRunning=running;if(hasBoard()&&!pressing&&boardKey(states)!==boardShown)draw({live:true,keepPanel:true})},
+ has:id=>model.listPresets().some(p=>p.id===id),load:id=>loadMontage(id),onChange:null
+};
 /** La paleta avisa de qué sabe calcular el banco con cada pieza. */
 function renderPalette(){document.querySelectorAll("[data-modes]").forEach(n=>{const m=model.supportedModes(n.dataset.modes);n.textContent=m.length===2?"":m.length?"solo en "+(m[0]==="dc"?"continua":"alterna"):"aún sin cálculo"})}
 function renderScope(result){
@@ -147,9 +192,14 @@ function renderSchematic(){
  const {x:sx,y:sy}=s.source,source=el("g");
  if(mode==="ac")source.append(el("circle",{cx:sx,cy:sy,r:20,class:"sch-part"}),el("path",{d:`M${sx} ${sy-34}v14 M${sx} ${sy+20}v14 M${sx-11} ${sy}q5.5 -12 11 0t11 0`,class:"sch-part"}));
  else source.append(el("path",{d:`M${sx} ${sy-34}v28 M${sx-18} ${sy-6}h36 M${sx-9} ${sy+6}h18 M${sx} ${sy+6}v28`,class:"sch-part"}),el("text",{x:sx-22,y:sy-14,"text-anchor":"middle",class:"sch-label"},"+"));
+ if(hasBoard())source.append(el("text",{x:sx-26,y:sy+22,"text-anchor":"end",class:"sch-value"},"placa"));
  source.append(el("text",{x:sx-26,y:sy+5,"text-anchor":"end",class:"sch-value"},Number(sourceVoltage).toLocaleString("es-ES")+" V"));pg.append(source);
  components.forEach(c=>{
-  const {x,y,axis,flip}=s.symbols[c.id],vertical=axis==="vertical",angle=(vertical?90:0)+(flip?180:0),g=el("g"),symbol=el("g",angle?{transform:turned(x,y,angle,c)}:{});
+  const {x,y,axis,flip}=s.symbols[c.id];
+  if(axis==="port"){ // pin de la placa: etiqueta con su número
+   const g=el("g");g.append(el("rect",{x:x-22,y:y-11,width:44,height:22,rx:6,class:"sch-port"}),el("path",{d:`M${x} ${y+(flip?-14:14)}v${flip?3:-3}`,class:"sch-wire"}),el("text",{x,y:y+5,"text-anchor":"middle",class:"sch-label"},model.pinOf(c.id)),el("text",{x:x+27,y:y+5,class:"sch-value"},pinText(c)));pg.append(g);return;
+  }
+  const vertical=axis==="vertical",angle=(vertical?90:0)+(flip?180:0),g=el("g"),symbol=el("g",angle?{transform:turned(x,y,angle,c)}:{});
   const path=(d,extra={})=>symbol.append(el("path",{d,class:"sch-part",...extra}));
   const box=()=>path(`M${x-34} ${y}h10 M${x+24} ${y}h10 M${x-24} ${y-9}h48v18h-48z`),upright=(text,size=15)=>g.append(el("text",{x,y:y+5,"text-anchor":"middle",class:"sch-label","font-size":size},text));
   if(c.type==="resistor")box();
@@ -159,6 +209,7 @@ function renderSchematic(){
   else if(c.type==="diode")path(`M${x-34} ${y}h24v-12l20 12l-20 12v-12 M${x+10} ${y-12}v24 M${x+10} ${y}h24`);
   else if(c.type==="potentiometer"){box();path(`M${x} ${y-34}v22 M${x-5} ${y-18}l5 8l5 -8`);}
   else if(c.type==="transistor")path(`M${x} ${y-34}v22 M${x-15} ${y-12}h30 M${x-9} ${y-12}L${x-20} ${y}H${x-34} M${x+9} ${y-12}L${x+20} ${y}H${x+34} M${x+10.5} ${y-3}l7.5 1l0 -7.5`);
+  else if(c.type==="servo"){path(`M${x-34} ${y}h12 M${x+22} ${y}h12 M${x} ${y-34}v18 M${x-22} ${y-16}h44v32h-44z`);upright("SV",13);}
   else if(c.type==="motor"){path(`M${x-34} ${y}h17 M${x+17} ${y}h17`);symbol.append(el("circle",{cx:x,cy:y,r:17,class:"sch-part"}));upright("M",16);}
   else if(c.type==="button")path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y-(c.enabled?0:9)}h36 M${x} ${y-(c.enabled?0:9)}v-13 M${x-7} ${y-(c.enabled?13:22)}h14`);
   else if(c.type==="capacitor")path(`M${x-34} ${y}h28 M${x-6} ${y-16}v32 M${x+6} ${y-16}v32 M${x+6} ${y}h28`);
@@ -193,7 +244,7 @@ function travel(from,to,note){
 const undo=()=>travel(history.past,history.future,"Cambio deshecho."),redo=()=>travel(history.future,history.past,"Cambio rehecho.");
 
 /** Primer número libre para una pieza nueva. */
-function freeNumber(){return Math.max(0,...components.map(c=>Number(c.id.replace(/^\D+/,""))||0))+1}
+function freeNumber(){return Math.max(0,...components.filter(c=>c.type!=="pin").map(c=>Number(c.id.replace(/^\D+/,""))||0))+1}
 function setMode(value){
  mode=value;const dc=mode==="dc";
  $("modeDC").classList.toggle("primary",dc);$("modeAC").classList.toggle("primary",!dc);
@@ -203,8 +254,8 @@ function setMode(value){
 
 /* ---------- Cables */
 function terminalName(id){
- if(id==="SRC:0")return"fuente +";if(id==="SRC:1")return"fuente −";
- const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
+ if(id==="SRC:0")return hasBoard()?"5 V":"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
+ const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?c.type==="pin"?ref(c):ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
 }
 function wireName(w){return terminalName(w.a)+" — "+terminalName(w.b)}
 function selectWire(w){selectedWire=w;selected=null;draw({note:"Cable seleccionado: "+wireName(w)+".",prompt:true})}
@@ -222,7 +273,7 @@ function montageUrl(id){const u=new URL(location.href);u.search="";u.hash="";u.s
 function loadMontage(id){
  const preset=model.buildPreset(id);remember();
  components=preset.components;wires=preset.wires;selected=null;selectedWire=null;pending=null;next=freeNumber();
- frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);
+ frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);servoAngles.clear();window.ArduinoVirtual?.openProgram(id);
  draw({note:"Montaje cargado: "+preset.label+(/[?.!]$/.test(preset.label)?"":".")+" Puedes modificarlo libremente."});
 }
 /* ---------- Guardar y abrir: un archivo en el equipo de quien lo usa; la página no guarda nada */
@@ -334,6 +385,17 @@ function colorEditor(c){
  select.value=c.color||"";select.addEventListener("change",()=>{if(!select.value)return;remember();model.setColor(c,select.value);draw()});
  row.append(label,select);return row;
 }
+/** Cambia el pin de la placa al que corresponde la pieza. Sus cables la siguen. */
+function pinEditor(c){
+ const row=node("div","property"),label=node("label",null,"Pin de la placa"),select=node("select","guided-select");select.id="pinSelect";label.htmlFor=select.id;
+ for(const n of model.PINS){const id="PIN"+n;if(id!==c.id&&components.some(x=>x.id===id))continue;const o=node("option",null,n);o.value=id;select.append(o)}
+ select.value=c.id;select.addEventListener("change",()=>{
+  remember();const old=c.id+":0",id=select.value;c.id=id;c.terminals[0].id=id+":0";wires.forEach(w=>{if(w.a===old)w.a=id+":0";if(w.b===old)w.b=id+":0"});selected=id;draw({note:"Ahora es el "+ref(c)+"."});
+ });
+ row.append(label,select);return row;
+}
+/** Pin para una pieza nueva: antes, los que usa el programa. */
+function freePin(){const used=(window.ArduinoVirtual?.usedPins()||[]).map(n=>n.replace(/^D/,""));return[...used,"13","12","11","10","9","8","7","6","5","4","3","2",...model.PINS].find(n=>model.PINS.includes(n)&&!components.some(c=>c.id==="PIN"+n))}
 /** Valor de una pieza: número libre y deslizador por los valores habituales (en resistencias, la serie comercial E12). */
 function valueEditor(c,key="value"){
  const b=key==="second"?model.BENCH[c.type].second:model.BENCH[c.type],unit=b.unit,name=b.name||"Valor",row=node("div","property"),label=node("label",null,name+(unit?" ("+unit+")":"")),number=node("input"),range=node("input");
@@ -358,6 +420,7 @@ function renderPanel(){
   const b=model.BENCH[c.type];
   if(b.contact){const t=button(b.actions[c.enabled?0:1],()=>toggle(c));t.dataset.focus="k:"+c.id;p.append(t)}
   else if(b.color)p.append(colorEditor(c));
+  else if(c.type==="pin")p.append(pinEditor(c));
   else if(b.property){p.append(valueEditor(c));if(b.second)p.append(valueEditor(c,"second"))}
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
   const own=wires.filter(w=>w.a.startsWith(c.id+":")||w.b.startsWith(c.id+":"));
@@ -378,7 +441,7 @@ function renderReadings(){
  const ac=mode==="ac",tail=ac?" RMS":"";
  const q=(v,unit)=>v===null?"—":eng(v,unit)+(unit==="W"?"":tail);
  const text=c=>{const r=model.componentReading(lastResult,c,wires);if(!r)return null;
-  return c.type==="voltmeter"?q(r.voltage,"V"):c.type==="ammeter"?q(r.current,"A"):c.type==="supply"?(r.current===0?"no entrega corriente":(r.delivers?"entrega ":"recibe ")+q(r.current,"A")+" · "+q(r.power,"W")):q(r.voltage,"V")+" · "+q(r.current,"A")+" · "+q(r.power,"W")};
+  return c.type==="voltmeter"?q(r.voltage,"V"):c.type==="ammeter"?q(r.current,"A"):c.type==="pin"?pinText(c)+" · "+q(r.voltage,"V")+(r.current?(r.current>0?" · entrega ":" · recibe ")+q(Math.abs(r.current),"A"):""):c.type==="servo"?valueText(c)+" · "+q(r.voltage,"V")+" · "+q(r.current,"A"):c.type==="supply"?(r.current===0?"no entrega corriente":(r.delivers?"entrega ":"recibe ")+q(r.current,"A")+" · "+q(r.power,"W")):q(r.voltage,"V")+" · "+q(r.current,"A")+" · "+q(r.power,"W")};
  const extra=c=>{const o=model.sensorResistance(c),r=model.componentReading(lastResult,c,wires);
   if(r&&c.type==="transistor")return{off:"Cortado: no conduce, como un interruptor abierto.",active:"Conduce a medias.",saturated:"Saturado: conduce como un interruptor cerrado."}[r.region]+" Corriente de base: "+q(r.control.current,"A")+". Colector-emisor: ";
   if(r&&c.type==="potentiometer")return"Entre el cursor y B: "+q(r.control.voltage,"V")+". Entre A y B: ";
@@ -388,7 +451,7 @@ function renderReadings(){
  const c=components.find(x=>x.id===selected),r=c&&model.componentReading(lastResult,c,wires),box=$("selectedReading");
  if(box)box.textContent=extra(c)+(text(c)??"Sin lectura.");
  $("meterDisplay").textContent=r?(r.voltage===null?"—":fmt(r.voltage,2)+" V"+tail):lastResult.ok&&!c?fmt(sourceVoltage,2)+" V"+tail:"—";
- $("meterLabel").textContent=c?"En "+ref(c):"En bornes de la fuente";
+ $("meterLabel").textContent=c?"En "+ref(c):hasBoard()?"Entre 5 V y GND":"En bornes de la fuente";
 }
 
 /* ---------- Controles */
@@ -396,7 +459,8 @@ $("layoutOrientation").addEventListener("change",()=>{orientation=$("layoutOrien
 for(const [id,value] of [["modeDC","dc"],["modeAC","ac"]])$(id).addEventListener("click",()=>{if(mode===value)return;remember();setMode(value);draw()});
 $("frequency").addEventListener("change",()=>{remember();frequency=Number($("frequency").value);draw()});
 $("sourceVoltage").addEventListener("change",()=>{remember();sourceVoltage=Number($("sourceVoltage").value);draw()});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{remember();const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const pin=b.dataset.add==="pin"?freePin():null;if(pin===undefined){draw({note:"Ya están todos los pines en el banco.",prompt:true});return}
+ remember();const c=model.makeComponent(b.dataset.add,pin?"PIN"+pin:String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
 $("montageSave").addEventListener("click",saveMontage);$("montageOpen").addEventListener("click",()=>$("montageFile").click());
 $("montageFile").addEventListener("change",async()=>{const f=$("montageFile").files[0];$("montageFile").value="";if(f)await openMontage(f)});
 $("montageName").addEventListener("change",()=>setName($("montageName").value));

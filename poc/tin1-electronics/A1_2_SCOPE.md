@@ -1,7 +1,7 @@
 # A1.2 — Arduino virtual
 
 - **Especificación de referencia:** `docs/engineering/A1_MICROCONTROLLER_ENGINE.md` v0.1.0, §6 y §12.
-- **Incremento:** MOT-5.
+- **Incremento:** MOT-5. Servo, en MOT-6.
 - **Código:** `motor/a1/`. Sin página, red, almacenamiento ni reloj real (`tests/test_motor_aislado.js`). No conoce el motor E1.
 
 ## 1. Uso desde otro laboratorio
@@ -33,9 +33,10 @@ Devuelve `{ok, diagnostics, program}`. Cada diagnóstico es `{code, message, sev
 | Tiempo | `delay`, `delayMicroseconds`, `millis`, `micros` |
 | Cálculo | `map`, `constrain`, `min`, `max`, `abs`, `sq`, `round`, `random`, `randomSeed`, `sqrt`, `pow`, trigonometría, operaciones con bits |
 | `Serial` | `begin`, `end`, `print`, `println`, `write`, `available`, `read`, `peek`, `flush`, `parseInt`, `readString`, `readStringUntil`, `setTimeout` |
+| `Servo` | Con `#include <Servo.h>` y declarado fuera de las funciones: `attach(pin)`, `write`, `writeMicroseconds`, `read`, `readMicroseconds`, `attached`, `detach` |
 | `String` | `length`, `charAt`, `toInt`, `toFloat`, `indexOf`, `substring`, `startsWith`, `endsWith`, `equals`, `trim`, `toUpperCase`, `toLowerCase`, `+`, `+=` y comparaciones |
 
-**No se admite**, y se rechaza con su línea: bibliotecas, interrupciones, `pulseIn`, punteros, referencias, `struct`, `class`, `enum`, plantillas, tablas de dos dimensiones, parámetros por defecto y otras órdenes con `#`.
+**No se admite**, y se rechaza con su línea: bibliotecas distintas de Servo, interrupciones, `pulseIn`, punteros, referencias, `struct`, `class`, `enum`, plantillas, tablas de dos dimensiones, parámetros por defecto y otras órdenes con `#`.
 
 ## 3. Ejecución
 
@@ -45,6 +46,7 @@ Devuelve `{ok, diagnostics, program}`. Cada diagnóstico es `{code, message, sev
 | `step()` | Hasta la línea siguiente. Las esperas se saltan |
 | `reset()` | Como el botón de la placa. Las entradas se conservan |
 | `setInput(pin, voltios)`, `send(texto)`, `takeOutput()` | Entradas y puerto serie. El texto enviado va en bytes UTF-8 |
+| `pinStates()` | Solo los pines, más rápido. `duty` es la parte del tiempo en HIGH; `pulse`, la duración del pulso de un servo en µs |
 | `snapshot()` | `status` (`ready`, `running`, `error`), reloj, línea, pines, variables y avisos |
 
 Fieles a la placa: tamaño y desbordamiento de los números, redondeo de los decimales, serie de `random`, niveles de entrada (LOW por debajo de 1,5 V, HIGH por encima de 3 V), ADC de 10 bits, pines con PWM, espera cuando se llenan los 64 caracteres del puerto serie y pérdida de los que no caben.

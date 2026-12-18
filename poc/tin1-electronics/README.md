@@ -5,7 +5,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
-- **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos, y [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual. Cada uno incluye un ejemplo de uso desde otro laboratorio.
+- **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos; [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual, y [PUENTE_SCOPE.md](PUENTE_SCOPE.md), la unión de los dos. Cada uno incluye un ejemplo de uso desde otro laboratorio.
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
 
@@ -15,13 +15,14 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 |---|---|---|
 | **Motor** · catálogo | `motor/e1/catalogo.js` | Tipos de componente, terminales, propiedades en unidades del SI y qué se sabe calcular con cada uno |
 | **Motor** · contrato | `motor/e1/circuito.js` | Circuito versionado (1.1.0): componentes, cables, nodos, validación, lectura y escritura |
-| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, potenciómetros, transistores NPN, motores, varias pilas, voltímetros y amperímetros; en CA, también condensadores y bobinas |
+| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, potenciómetros, transistores NPN, motores, servos, pines de una placa, varias pilas, voltímetros y amperímetros; en CA, también condensadores y bobinas |
 | **Motor** · placas | `motor/a1/placas.js` | Arduino Uno Rev3: pines, funciones y límites |
 | **Motor** · programas | `motor/a1/programa.js` | Lee y comprueba un programa de Arduino. Errores y avisos en español, con su línea |
 | **Motor** · ejecución | `motor/a1/ejecucion.js` | Lo ejecuta con reloj virtual: pines, PWM, `delay`, `millis`, puerto serie y paso a paso |
-| Programas | `programas/programas.js` | Seis programas de ejemplo. Son datos; el motor no los conoce |
+| **Motor** · puente | `motor/puente/puente.js` | Une los pines de la placa con el circuito. Es lo único que conoce los dos motores |
+| Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: editor, placa, entradas, monitor serie y variables |
-| Montajes | `montajes/montajes.js` | Los diecinueve montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
+| Montajes | `montajes/montajes.js` | Los veintisiete montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
@@ -68,6 +69,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `pror-potenciometro` | Potenciómetro de 10 kΩ como divisor, con voltímetro |
 | `pror-transistor` | Motor de 6 V y 300 mA con transistor, diodo de protección y su propia pila; la orden, de 5 V |
 | `pror-sin-masa` | El mismo circuito sin unir los negativos: el motor no gira |
+| `arduino-…` | Ocho circuitos con placa, cada uno con el programa del mismo nombre (tabla siguiente) |
 
 ### Programas enlazables
 
@@ -78,7 +80,11 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `arduino-pulsador` | Pulsador con `INPUT_PULLUP` |
 | `arduino-potenciometro` | `analogRead`, `map` y PWM, con monitor serie |
 | `arduino-millis` | Parpadear y contar pulsaciones a la vez, sin `delay` |
-| `arduino-ordenes` | Órdenes como `A120;` por el puerto serie |
+| `arduino-ordenes` | Órdenes como `A120;` por el puerto serie. En su montaje, mueven un motor con transistor |
+| `arduino-luz-nocturna` | Un LED que se enciende al oscurecer, con LDR y dos umbrales |
+| `arduino-servo` | Servo movido por un potenciómetro, con `Servo.h` |
+
+`?montaje=<nombre>` abre el circuito y su programa, listos para iniciar; `?programa=<nombre>`, solo el programa.
 
 ## Arduino virtual
 
@@ -87,8 +93,11 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 - **Iniciar, pausar, reiniciar y paso a paso.** El paso a paso señala la línea siguiente y salta las esperas.
 - **Errores:** se comprueban al escribir. Con un error, el programa no se inicia. Los avisos no lo impiden: `=` por `==`, `60*1000` que no cabe en un `int`, un pin sin `pinMode`…
 - **Entradas:** pulsadores, niveles y tensiones de los pines que lee el programa.
-- **No se admite:** bibliotecas (Servo, Wire…), interrupciones, punteros, `struct`, `class` y tablas de dos dimensiones. Se rechaza con su línea.
-- **Todavía no está unido al circuito del banco** (MOT-6).
+- **No se admite:** bibliotecas distintas de Servo (Wire, SPI…), interrupciones, punteros, `struct`, `class` y tablas de dos dimensiones. Se rechaza con su línea.
+- **Unido al circuito:** añade al banco un «Pin de la placa» por cada pin que uses y cabléalo. Con algún pin en el banco, la fuente principal son los 5 V de la placa. Los pines que no estén en el banco se manejan desde el panel.
+- **Avisos eléctricos:** más de 20 mA por un pin, un LED sin resistencia, dos salidas enfrentadas, un motor conectado a un pin, un servo sin alimentar…
+- **PWM:** las lecturas del banco son la media del ciclo. No se simulan el filtrado ni la inercia.
+- **Servo:** gira al momento. Su consumo (10 mA a 5 V) es orientativo, en reposo; uno real pide mucho más al moverse.
 - Los tiempos de cada instrucción son aproximados. Los de `delay`, `millis`, `analogRead` y el puerto serie siguen a la placa.
 - El programa se conserva guardándolo en un archivo `.ino`; la página no guarda nada al cerrarla.
 
