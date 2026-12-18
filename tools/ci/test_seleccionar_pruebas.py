@@ -74,8 +74,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A46": "src/dasp/datos/theory.js",
             "A47": "src/dasp/ia/theory.js",
             "A48": "src/dasp/proyecto/theory.js",
+            "A49": "src/pror/electronica/theory.js",
+            "A50": "src/pror/asignatura.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 49)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 51)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -472,6 +474,28 @@ class SelectorRulesTests(unittest.TestCase):
         self.assertTrue(p["global_required"])
         # su consulta.json la cubre la regla general de fuentes de consulta (A21), no la de reserva
         p = self.plan(["src/dasp/consulta.json"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A21")
+        self.assertFalse(p["global_required"])
+
+    def test_pror_electronica_change_selects_its_own_test_only(self):
+        for path in ("src/pror/electronica/theory.js", "src/pror/electronica/elr.js", "src/pror/electronica/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_pror_ele", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dsdo_redes", "test_tei1_cc"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A49")
+                self.assertFalse(p["global_required"])
+
+    def test_pror_shared_config_and_unknown_paths_are_global(self):
+        p = self.plan(["src/pror/asignatura.json"])
+        self.assertTrue(p["global_required"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A50")
+        p = self.plan(["src/pror/lab-nuevo/theory.js"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+        self.assertTrue(p["global_required"])
+        # su consulta.json la cubre la regla general de fuentes de consulta (A21), no la de reserva
+        p = self.plan(["src/pror/consulta.json"])
         self.assertEqual(p["path_decisions"][0]["rule"], "A21")
         self.assertFalse(p["global_required"])
 

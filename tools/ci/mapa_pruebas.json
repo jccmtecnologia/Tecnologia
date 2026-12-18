@@ -59,6 +59,7 @@
     "test_dasp_dat",
     "test_dasp_ial",
     "test_dasp_ptd",
+    "test_pror_ele",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -453,6 +454,13 @@
       "id": "test_dasp_ptd",
       "path": "tools/test_dasp_ptd.py",
       "scope": "DASP · laboratorio del proyecto de transformación digital (RA6)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pror_ele",
+      "path": "tools/test_pror_ele.py",
+      "scope": "PROR · laboratorio de electrónica para robots (bloque C)",
       "required": true,
       "dependencies": []
     },
@@ -1131,6 +1139,26 @@
       ]
     },
     {
+      "id": "A49",
+      "description": "Laboratorio de electrónica para robots de PROR (rutas desconocidas bajo src/pror/ caen en A20)",
+      "patterns": [
+        "src/pror/electronica/"
+      ],
+      "tests": [
+        "test_pror_ele",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A50",
+      "description": "Configuración compartida de PROR (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/pror/asignatura.json"
+      ],
+      "global": true
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1232,6 +1260,9 @@
       "test_dasp_dat",
       "test_dasp_ial",
       "test_dasp_ptd"
+    ],
+    "PROR": [
+      "test_pror_ele"
     ]
   }
 }

@@ -1,12 +1,13 @@
 {
  "name": "Labs de Tecnología CLM",
  "short": "Labs Tecnología",
- "description": "Laboratorios interactivos de tecnología para Bachillerato y Formación Profesional en Castilla-La Mancha: simulaciones, teoría, tests, retos y apuntes imprimibles, con preparación de la PAU en Tecnología e Ingeniería II.",
+ "description": "Laboratorios interactivos de tecnología para ESO, Bachillerato y Formación Profesional en Castilla-La Mancha: simulaciones, teoría, tests, retos y apuntes imprimibles, con preparación de la PAU en Tecnología e Ingeniería II.",
  "subjects": [
   "tei2",
   "tei1",
   "dsdo",
-  "dasp"
+  "dasp",
+  "pror"
  ],
  "hosting": "GitHub Pages · https://github.com/jccmtecnologia/Tecnologia",
  "license": {
