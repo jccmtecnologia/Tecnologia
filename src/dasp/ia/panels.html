@@ -1,0 +1,141 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La inteligencia artificial no es magia ni piensa como una persona: <b>aprende patrones de muchos ejemplos</b> y los usa para reconocer, predecir, elegir o escribir. En un taller puede ver una grieta, avisar de una avería o encontrar la velocidad de corte más barata. También se equivoca, y alguien tiene que saber <b>cuándo</b>, <b>cuánto cuesta</b> y <b>quién decide</b>.</p>
+<div class="grid">
+<div class="card"><h3>🧠 Aprender</h3><p>Entrena una neurona con piezas buenas y defectuosas, y ponla a prueba con otras nuevas.</p><div class="formula">suma = Σ peso · medida</div></div>
+<div class="card"><h3>📷 Inspección</h3><p>Una cámara puntúa cada pieza. ¿Dónde ponemos el límite?</p><div class="formula">coste = FP · c₁ + FN · c₂</div></div>
+<div class="card"><h3>🎯 Optimizar</h3><p>Compite con un buscador automático para hallar la velocidad de corte más barata.</p><div class="formula">v · Tⁿ = C</div></div>
+<div class="card"><h3>💬 Datos y lenguajes</h3><p>Cuántos datos compensan, con qué se programa y por qué un modelo de lenguaje inventa.</p><div class="formula">neto = mejora − datos − proyecto</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La IA acierta con lo que <b>se parece</b> a sus ejemplos. Lo demás puede fallarlo con total seguridad en sí misma.</li>
+<li>No hay un porcentaje de acierto «bueno»: depende de lo que cuesta <b>cada tipo de error</b>.</li>
+<li>La seguridad de las personas <b>no</b> se confía a un modelo que acierta «casi siempre».</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría RA4</b>: recorrido por los seis criterios de evaluación.</li>
+<li>El big data, la ciencia de datos y la protección de datos se trabajan en el RA5.</li></ul></div>
+</section>
+
+<section class="panel" id="aprender">
+<h2>Simulación 1 · Aprender de ejemplos</h2>
+<h3>A · ¿Qué hace la IA en cada sector?</h3>
+<p>Casi todos los usos actuales se reducen a unas pocas tareas. Indica cuál es la principal en cada caso.</p>
+<div class="card"><h3>Ocho usos en distintos sectores</h3><div id="usBox"></div><div class="playbar"><button class="btn primary" type="button" id="usChk">✔ Comprobar</button><button class="btn" type="button" id="usRes">↺ Empezar de nuevo</button></div><p id="usOut" role="status"></p></div>
+<h3>B · Entrena una neurona</h3>
+<p><b>Rodamientos La Sagra</b> mide el brillo y la rugosidad de cada pieza, de 0 a 1. Nadie le dice a la neurona la regla: solo ve ejemplos ya clasificados y <b>corrige sus pesos cada vez que falla</b>.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="apN">Piezas de ejemplo: <b id="apNV">30</b></label><input id="apN" type="range" min="10" max="60" step="2" value="30"></div>
+<div><label for="apM">Mezcla entre buenas y malas: <b id="apMV">0,14</b></label><input id="apM" type="range" min="0.04" max="0.3" step="0.02" value="0.14"></div>
+<div><label for="apK">Pasadas de entrenamiento: <b id="apKV">0</b></label><input id="apK" type="range" min="0" max="30" step="1" value="0"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="apUna">➕ Una pasada más</button><button class="btn" type="button" id="apNew">🎲 Otras piezas</button><button class="btn" type="button" id="apRes">↺ Valores del ejemplo</button></div>
+<div class="chkrow"><label for="apT"><input type="checkbox" id="apT"> <span>Dibujar también las 40 piezas nuevas</span></label></div>
+<p id="apTxt" role="status"></p>
+</div>
+<div class="card"><h3>Lo que ha aprendido</h3><div class="svgstage" id="apFig"></div><details><summary>Ver las piezas (brillo; rugosidad), B buena y D defectuosa</summary><p><b>De entrenar</b></p><p class="qclist" id="apLis"></p><p><b>Nuevas</b></p><p class="qclist" id="apLis2"></p></details></div>
+</div>
+<div class="kgrid" id="apKp"></div>
+</section>
+
+<section class="panel" id="inspeccion">
+<h2>Simulación 2 · Inspección por cámara</h2>
+<p><b>Mecanizados Cabañeros</b> quiere que una cámara con IA revise sus piezas. El modelo no dice «sí» o «no»: da una <b>puntuación</b> de 0 a 100. Por encima del umbral, la pieza se aparta. ¿Dónde lo pondrías?</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="inU">Umbral de rechazo: <b id="inUV">50</b></label><input id="inU" type="range" min="0" max="100" step="1" value="50"></div>
+<div><label for="inS">Calidad de la imagen (separación): <b id="inSV">40</b> puntos</label><input id="inS" type="range" min="10" max="70" step="1" value="40"></div></div>
+<div class="vrow"><div><label for="inP">Piezas al día: <b id="inPV">2000</b></label><input id="inP" type="range" min="100" max="10000" step="100" value="2000"></div>
+<div><label for="inT">Piezas defectuosas: <b id="inTV">2</b> %</label><input id="inT" type="range" min="0.5" max="20" step="0.5" value="2"></div></div>
+<div class="vrow"><div><label for="inF">Coste de rechazar una buena: <b id="inFV">2</b> €</label><input id="inF" type="range" min="0.5" max="20" step="0.5" value="2"></div>
+<div><label for="inN">Coste de un defecto que se escapa: <b id="inNV">20</b> €</label><input id="inN" type="range" min="1" max="200" step="1" value="20"></div></div>
+<div class="vrow"><div><label for="inH">Ahora se detectan: <b id="inHV">80</b> %</label><input id="inH" type="range" min="40" max="100" step="1" value="80"></div>
+<div><label for="inC">Coste de la inspección actual: <b id="inCV">120</b> €/día</label><input id="inC" type="range" min="0" max="400" step="10" value="120"></div>
+<div><label for="inI">Inversión: <b id="inIV">24000</b> €</label><input id="inI" type="range" min="2000" max="80000" step="1000" value="24000"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="inBest">🎯 Mejor umbral</button><button class="btn" type="button" id="inRes">↺ Valores del ejemplo</button></div>
+<p id="inTxt" role="status"></p>
+</div>
+<div class="card"><h3>Puntuaciones</h3><div class="svgstage" id="inFig"></div><h3>Coste según el umbral</h3><div class="svgstage" id="inFig2"></div></div>
+</div>
+<div class="kgrid" id="inKp"></div>
+<p class="muted">Modelo simplificado: puntuaciones con forma de campana y desviación de 12 puntos. La inspección actual rechaza por error el 1 % de las buenas. Uso de la cámara: 20 €/día; 220 días al año.</p>
+</section>
+
+<section class="panel" id="optimizar">
+<h2>Simulación 3 · Optimizar un mecanizado</h2>
+<p>Si cortas despacio, pagas tiempo de máquina. Si cortas deprisa, gastas herramientas. Elige una velocidad y compárala con la de un <b>buscador automático</b> que no sabe nada de mecanizado: solo prueba, mide el coste y descarta la zona peor.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="opV">Tu velocidad de corte: <b id="opVV">80</b> m/min</label><input id="opV" type="range" min="40" max="400" step="1" value="80"></div>
+<div><label for="opN">Ensayos del buscador: <b id="opNV">8</b></label><input id="opN" type="range" min="2" max="20" step="1" value="8"></div></div>
+<div class="vrow"><div><label for="opC">Constante de Taylor C: <b id="opCV">250</b> m/min</label><input id="opC" type="range" min="120" max="400" step="10" value="250"></div>
+<div><label for="opE">Exponente de Taylor n: <b id="opEV">0,25</b></label><input id="opE" type="range" min="0.15" max="0.5" step="0.01" value="0.25"></div></div>
+<div class="vrow"><div><label for="opM">Coste de máquina: <b id="opMV">0,8</b> €/min</label><input id="opM" type="range" min="0.3" max="3" step="0.1" value="0.8"></div>
+<div><label for="opT">Cambio de filo: <b id="opTV">3</b> min</label><input id="opT" type="range" min="0.5" max="10" step="0.5" value="3"></div>
+<div><label for="opH">Precio del filo: <b id="opHV">4</b> €</label><input id="opH" type="range" min="0.5" max="20" step="0.5" value="4"></div></div>
+<div><label for="opQ">Piezas al año: <b id="opQV">60000</b></label><input id="opQ" type="range" min="1000" max="200000" step="1000" value="60000"></div>
+<div class="playbar"><button class="btn" type="button" id="opRes">↺ Valores del ejemplo</button></div>
+<p id="opTxt" role="status"></p>
+</div>
+<div class="card"><h3>Coste por pieza</h3><div class="svgstage" id="opFig"></div><details><summary>Ver los ensayos</summary><ol class="segl" id="opLis"></ol></details></div>
+</div>
+<div class="kgrid" id="opKp"></div>
+<p class="muted">Cilindrado de una pieza de Ø50 × 100 mm con avance de 0,2 mm/vuelta y 0,5 min de carga. En un taller real, los límites de la máquina, la rugosidad y la seguridad acotan la búsqueda: un buscador nunca debe probar fuera de los márgenes autorizados.</p>
+</section>
+
+<section class="panel" id="rentable">
+<h2>Simulación 4 · Datos y rentabilidad</h2>
+<p>Más datos suelen dar más acierto, pero cada ejemplo hay que reunirlo y <b>etiquetarlo</b>, y cada vez aporta menos. ¿Cuántos compensan? ¿Y si parte de las etiquetas están mal?</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="reN">Ejemplos: <b id="reNV">2000</b></label><input id="reN" type="range" min="100" max="20000" step="100" value="2000"></div>
+<div><label for="reQ">Etiquetas mal puestas: <b id="reQV">5</b> %</label><input id="reQ" type="range" min="0" max="30" step="1" value="5"></div>
+<div><label for="reC">Coste por ejemplo: <b id="reCV">0,3</b> €</label><input id="reC" type="range" min="0.05" max="2" step="0.05" value="0.3"></div></div>
+<div class="vrow"><div><label for="reA">Acierto máximo posible: <b id="reAV">98</b> %</label><input id="reA" type="range" min="80" max="99.5" step="0.5" value="98"></div>
+<div><label for="reB">Rapidez de aprendizaje: <b id="reBV">0,5</b></label><input id="reB" type="range" min="0.2" max="1" step="0.05" value="0.5"></div>
+<div><label for="reH">Acierto del método actual: <b id="reHV">80</b> %</label><input id="reH" type="range" min="50" max="95" step="1" value="80"></div></div>
+<div class="vrow"><div><label for="reV">Valor de cada punto de mejora: <b id="reVV">900</b> €/año</label><input id="reV" type="range" min="100" max="3000" step="100" value="900"></div>
+<div><label for="reF">Coste del proyecto: <b id="reFV">12000</b> €</label><input id="reF" type="range" min="0" max="50000" step="1000" value="12000"></div>
+<div><label for="reY">Años de uso: <b id="reYV">3</b></label><input id="reY" type="range" min="1" max="8" step="1" value="3"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="reBest">🎯 Mejor cantidad</button><button class="btn" type="button" id="reRes">↺ Valores del ejemplo</button></div>
+<p id="reTxt" role="status"></p>
+</div>
+<div class="card"><h3>Curva de aprendizaje</h3><div class="svgstage" id="reFig"></div><h3>Las cuentas</h3><div class="svgstage" id="reFig2"></div></div>
+</div>
+<div class="kgrid" id="reKp"></div>
+</section>
+
+<section class="panel" id="lenguaje">
+<h2>Simulación 5 · Lenguajes</h2>
+<h3>A · ¿Con qué lenguaje de programación?</h3>
+<p>Un proyecto de IA mezcla varios lenguajes. Elige el más habitual para cada tarea, sin repetir ninguno.</p>
+<div class="card"><h3>Seis tareas de un proyecto</h3><div id="lgBox"></div><div class="playbar"><button class="btn primary" type="button" id="lgChk">✔ Comprobar</button><button class="btn" type="button" id="lgRes">↺ Empezar de nuevo</button></div><p id="lgOut" role="status"></p></div>
+<h3>B · Un modelo de lenguaje diminuto</h3>
+<p>Los asistentes de texto escriben eligiendo, una y otra vez, una <b>palabra siguiente probable</b>. Este hace lo mismo con una sola palabra de contexto y unos pocos partes de mantenimiento inventados.</p>
+<div class="card"><h3>Partes con los que ha aprendido</h3><p class="qclist" id="moTxtC"></p></div>
+<div class="lab">
+<div class="card">
+<label for="moW">Palabra anterior</label><select id="moW"></select>
+<div><label for="moT">Temperatura (creatividad): <b id="moTV">1</b></label><input id="moT" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<div class="playbar"><button class="btn primary" type="button" id="moGen">✍️ Escribir una frase</button><button class="btn" type="button" id="moRes">↺ Valores del ejemplo</button></div>
+<p id="moTxt" role="status"></p>
+</div>
+<div class="card"><h3>¿Qué palabra viene después?</h3><div class="svgstage" id="moFig"></div></div>
+</div>
+<div class="kgrid" id="moKp"></div>
+<p class="muted">Los modelos reales tienen en cuenta miles de palabras anteriores y se entrenan con cantidades enormes de texto, pero comparten esta idea y este límite.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🧠 Neurona</h3><div class="vrow"><div><label for="c1a">Entrada 1</label><input id="c1a" type="text" value="0,8" inputmode="decimal"></div><div><label for="c1b">Entrada 2</label><input id="c1b" type="text" value="0,7" inputmode="decimal"></div><div><label for="c1p">Peso 1</label><input id="c1p" type="text" value="4" inputmode="text"></div><div><label for="c1q">Peso 2</label><input id="c1q" type="text" value="3" inputmode="text"></div><div><label for="c1u">Umbral (tercer peso)</label><input id="c1u" type="text" value="-3,5" inputmode="text"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🎯 Matriz de confusión</h3><div class="vrow"><div><label for="c2a">Defectos detectados (VP)</label><input id="c2a" type="text" value="38" inputmode="decimal"></div><div><label for="c2b">Falsas alarmas (FP)</label><input id="c2b" type="text" value="12" inputmode="decimal"></div><div><label for="c2c">Defectos que se escapan (FN)</label><input id="c2c" type="text" value="2" inputmode="decimal"></div><div><label for="c2d">Buenas aceptadas (VN)</label><input id="c2d" type="text" value="948" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📷 Coste de los errores</h3><div class="vrow"><div><label for="c3p">Piezas al día</label><input id="c3p" type="text" value="2000" inputmode="decimal"></div><div><label for="c3t">Defectuosas (%)</label><input id="c3t" type="text" value="2" inputmode="decimal"></div><div><label for="c3s">Sensibilidad (%)</label><input id="c3s" type="text" value="95" inputmode="decimal"></div><div><label for="c3f">Falsas alarmas (%)</label><input id="c3f" type="text" value="4" inputmode="decimal"></div><div><label for="c3x">Coste de una falsa alarma (€)</label><input id="c3x" type="text" value="2" inputmode="decimal"></div><div><label for="c3y">Coste de un defecto (€)</label><input id="c3y" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🛠️ Vida de la herramienta</h3><div class="vrow"><div><label for="c4c">Constante C (m/min)</label><input id="c4c" type="text" value="240" inputmode="decimal"></div><div><label for="c4n">Exponente n</label><input id="c4n" type="text" value="0,25" inputmode="decimal"></div><div><label for="c4v">Velocidad (m/min)</label><input id="c4v" type="text" value="120" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>💶 Retorno</h3><div class="vrow"><div><label for="c5i">Inversión (€)</label><input id="c5i" type="text" value="24000" inputmode="decimal"></div><div><label for="c5a">Ahorro bruto (€/año)</label><input id="c5a" type="text" value="25000" inputmode="decimal"></div><div><label for="c5m">Mantenimiento (€/año)</label><input id="c5m" type="text" value="3000" inputmode="decimal"></div><div><label for="c5y">Años</label><input id="c5y" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>💬 Palabra siguiente</h3><label for="c6l">Veces que aparece cada palabra, separadas por punto y coma</label><input id="c6l" type="text" value="4; 4; 3" inputmode="text"><label for="c6t">Temperatura</label><input id="c6t" type="text" value="0,5" inputmode="decimal"><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
