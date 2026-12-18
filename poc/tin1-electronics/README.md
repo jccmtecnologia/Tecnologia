@@ -4,6 +4,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
+- **Contrato del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), con un ejemplo de uso desde otro laboratorio.
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
 
@@ -11,24 +12,27 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 | Pieza | Archivo | Alcance |
 |---|---|---|
-| Cálculo | `electronics-model.js` | CC: resistencias e interruptores ideales, por análisis nodal. CA: redes RLC ideales en régimen permanente, por análisis nodal complejo. También contiene los diez montajes de TIN1 y TIN2 (saldrán del motor en MOT-3) |
+| **Motor** · catálogo | `motor/e1/catalogo.js` | Tipos de componente, terminales, propiedades en unidades del SI y qué se sabe calcular con cada uno |
+| **Motor** · contrato | `motor/e1/circuito.js` | Circuito versionado (1.1.0): componentes, cables, nodos, validación, lectura y escritura |
+| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, interruptores y, en CA, condensadores y bobinas, todos ideales |
+| Montajes | `montajes/montajes.js` | Los diez montajes de TIN1 y TIN2. Son datos; el motor no los conoce |
+| Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
 | Prácticas guiadas | `guided-experiments.js` | Ley de Ohm y resonancia RLC: predicción, medida y reflexión |
 | Arduino físico | `arduino-serial.js`, `arduino/potentiometer_json_v1.ino`, `arduino-sketch.js` | Lectura opcional de un potenciómetro por Web Serial. La página ofrece el programa: `arduino-sketch.js` es una copia del `.ino` y una prueba comprueba que son iguales |
-| Contrato E1.1 | `electronics-contract.js` | Circuito versionado y serializable. **La página aún no lo usa** (MOT-3) |
 | Catálogo A1.1 | `microcontroller-catalog.js` | Arduino Uno Rev3. **La página aún no lo usa** (MOT-5) |
 | Página | `index.html`, `electronics-ui.js` | Interfaz del banco |
 
 ### Límites que hay que conocer
 
-- El LED y la segunda fuente se pueden colocar, pero no se calculan. El condensador y la bobina solo se calculan en CA, y el interruptor, solo en CC. La paleta lo avisa.
-- Una pieza sin cables no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
+- El LED y la segunda fuente se pueden colocar, pero no se calculan. El condensador y la bobina solo se calculan en CA, y el resto, en los dos modos. La paleta lo avisa.
+- Una pieza sin cables, o que no llega a la fuente, no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
 - Los componentes son ideales. Una resonancia sin resistencia se explica; no se da un número.
 - Cada pieza muestra su tensión, su corriente y su potencia. El voltímetro dibujado sigue a la pieza elegida; todavía no hay sondas entre dos puntos cualesquiera (MOT-4).
 - La placa es un fondo: sus contactos internos no forman parte del modelo.
 - **Las respuestas de las prácticas no se guardan ni se envían.** Al terminar se pueden copiar.
-- No se pueden guardar montajes todavía (MOT-3). Se puede deshacer y rehacer mientras la página está abierta.
+- La página no guarda nada al cerrarla. Un montaje se conserva guardándolo en un archivo.
 
 ### Montajes enlazables
 
@@ -50,6 +54,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
 - **Deshacer y rehacer:** botones, o Ctrl+Z y Ctrl+Y. Arrastrar un deslizador cuenta como un solo cambio.
+- **Guardar y abrir:** el montaje se guarda en un archivo `.json` del equipo, con el contrato del motor. Al abrir uno que no encaja, se explica el motivo y el montaje actual no cambia.
 - **Valores:** con el deslizador o escribiendo el número, también con coma decimal.
 - En un móvil, el banco se desplaza en horizontal y las zonas de pulsación miden 24 px o más.
 

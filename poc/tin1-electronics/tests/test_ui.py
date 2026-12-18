@@ -1,7 +1,7 @@
 """Prueba de navegador del banco electrónico: lo que ve y toca el alumnado en la demo publicada.
 Se ejecuta sobre dist/ (python3 build.py) y comprueba antes que lo publicado es lo mismo que hay en poc/.
 La lanza tools/test_electronics_model.py. Puerto 8950; capturas en shots/ con prefijo motor_ (SHOTS=1)."""
-import filecmp, os, re, subprocess, sys, time
+import filecmp, json, os, re, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 POC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,7 @@ def ok(c, m):
 # 1. Lo publicado: todos los scripts de la página, iguales a la fuente y sin copias dentro del HTML
 html = open(os.path.join(POC, 'index.html'), encoding='utf-8').read()
 scripts = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)
-ok(len(scripts) == 7 and not re.search(r'<script>', html), f'página: siete scripts con archivo propio y ninguno incrustado {scripts}')
+ok(len(scripts) == 11 and not re.search(r'<script>', html), f'página: once scripts con archivo propio y ninguno incrustado {scripts}')
 iguales = [f for f in ['index.html', *scripts] if os.path.isfile(os.path.join(DIST, f)) and filecmp.cmp(os.path.join(POC, f), os.path.join(DIST, f), False)]
 ok(len(iguales) == 1 + len(scripts), 'publicación: dist/ contiene la página y sus scripts, idénticos a poc/')
 if fails:
@@ -70,7 +70,7 @@ try:
 
         # 4. Piezas que el banco no calcula
         pal = {k: svg(f'[data-modes="{k}"]') for k in ('resistor', 'capacitor', 'inductor', 'switch', 'led', 'supply')}
-        ok(pal == {'resistor': '', 'capacitor': 'solo en corriente alterna', 'inductor': 'solo en corriente alterna', 'switch': 'solo en corriente continua', 'led': 'aún sin cálculo', 'supply': 'aún sin cálculo'}, 'paleta: avisa de qué se calcula con cada pieza')
+        ok(pal == {'resistor': '', 'capacitor': 'solo en corriente alterna', 'inductor': 'solo en corriente alterna', 'switch': '', 'led': 'aún sin cálculo', 'supply': 'aún sin cálculo'}, 'paleta: avisa de qué se calcula con cada pieza')
         load('tin1-ohm'); pg.click('[data-add=led]')
         ok(txt('#amps') == '0,060 A', 'un LED suelto no borra las lecturas')
         wire('SRC:0', '2:0'); wire('2:1', 'SRC:1')
@@ -108,6 +108,25 @@ try:
         pg.click('.wires-box summary'); pg.locator('#wiresList button').first.click(); ok(txt('#wiresCount') == '2', 'también se quita desde la lista')
         pg.click('#reset'); pg.click('#undo'); pg.click('#undo'); pg.click('#undo')
         ok(txt('#wiresCount') == '4', 'reiniciar el montaje se puede deshacer')
+
+        # Guardar en un archivo y abrirlo
+        load('tin1-mixed-b'); pg.fill('#montageName', 'Práctica 3: mixto ñ'); antes = pg.eval_on_selector_all('#partsList .part', 'n=>n.map(x=>x.textContent)')
+        with pg.expect_download() as d: pg.click('#montageSave')
+        archivo = d.value.path(); doc = json.load(open(archivo, encoding='utf-8'))
+        ok(d.value.suggested_filename == 'Practica_3_mixto_n.json' and doc['schemaVersion'] == '1.1.0' and len(doc['wires']) == 5, f'guardar: {d.value.suggested_filename}, contrato {doc["schemaVersion"]}')
+        pg.reload(); pg.wait_for_timeout(200); pg.set_input_files('#montageFile', archivo); pg.wait_for_timeout(150)
+        ok(pg.eval_on_selector_all('#partsList .part', 'n=>n.map(x=>x.textContent)') == antes and pg.input_value('#montageName') == 'Práctica 3: mixto ñ' and 'Montaje abierto' in txt('#message'), 'abrir: mismas piezas, lecturas y nombre')
+        pg.click('[data-add=resistor]'); ok('R4' in txt('#partsList'), 'abrir: una pieza nueva no repite referencia')
+        pg.click('#undo'); pg.click('#undo'); ok(pg.locator('#partsList .part').count() == 0, 'abrir un montaje se puede deshacer')
+        pg.click('#redo'); n = pg.locator('#partsList .part').count()
+        for nombre, datos, dice in (('foto.json', b'\x89PNG', 'no es un montaje'), ('otro.json', b'{"a":1}', 'no es un montaje'), ('malo.json', json.dumps({**doc, 'components': [doc['components'][0], {**doc['components'][1], 'properties': {'resistance': -1}}], 'wires': []}).encode(), 'debe ser mayor que 0')):
+            pg.set_input_files('#montageFile', {'name': nombre, 'mimeType': 'application/json', 'buffer': datos}); pg.wait_for_timeout(120)
+            if dice not in txt('#message') or 'sigue como estaba' not in txt('#message') or pg.locator('#partsList .part').count() != n: fails.append('archivo no válido ' + nombre + ': ' + txt('#message'))
+        ok(n == 3, f'archivos no válidos: se explican y no tocan el montaje · {txt("#message")}')
+
+        # Interruptor en alterna
+        load('tin2-wave'); pg.click('[data-add=switch]'); wire('R1:0', '2:0')
+        ok(txt('#amps') == '0,060 A RMS', 'alterna: un interruptor no bloquea las lecturas')
 
         # Enlace directo a un montaje
         for i in ids:
