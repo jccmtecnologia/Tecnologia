@@ -71,8 +71,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A43": "src/dasp/asignatura.json",
             "A44": "src/dasp/habilitadoras/theory.js",
             "A45": "src/dasp/nube/theory.js",
+            "A46": "src/dasp/datos/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 46)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 47)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -420,6 +421,24 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertNotIn("test_dasp_thd", p["selected_tests"])
                 self.assertNotIn("test_dsdo_redes", p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A45")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_datos_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/datos/theory.js", "src/dasp/datos/dat.js", "src/dasp/datos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_dat", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dasp_thd", "test_dasp_nub", "test_dsdo_redes"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A46")
+                self.assertFalse(p["global_required"])
+
+    def test_each_dasp_lab_selects_only_its_own_test(self):
+        propias = {"digitalizacion": "test_dasp_dig", "habilitadoras": "test_dasp_thd", "nube": "test_dasp_nub", "datos": "test_dasp_dat"}
+        for lab, prueba in propias.items():
+            with self.subTest(lab=lab):
+                p = self.plan([f"src/dasp/{lab}/lab.json"])
+                self.assertEqual({t for t in p["selected_tests"] if t.startswith("test_dasp_")}, {prueba})
                 self.assertFalse(p["global_required"])
 
     def test_dasp_shared_config_and_unknown_paths_are_global(self):
