@@ -84,12 +84,13 @@ assert.deepEqual(codes(withPart({...component("R2"),properties:{resistance:1,col
 assert.deepEqual(codes(withPart({...component("R2"),terminals:[]})),["TERMINAL_COUNT"]);
 assert.deepEqual(codes(withPart({...component("R2"),modelId:null})),["MODEL_MISMATCH"]);
 assert.deepEqual(codes({...circuit,components:[component("R1"),component("R2","R1")]}),["DUPLICATE_REFERENCE"]);
-const sample={source:{voltage:6,waveform:"ac",frequency:50},resistor:{resistance:1},capacitor:{capacitance:1e-6},inductor:{inductance:.1},switch:{closed:false},led:{forwardVoltage:2},supply:{voltage:3}};
+const sample={source:{voltage:6,waveform:"ac",frequency:50},resistor:{resistance:1},capacitor:{capacitance:1e-6},inductor:{inductance:.1},switch:{closed:false},led:{forwardVoltage:2},supply:{voltage:3},button:{closed:true},diode:{forwardVoltage:.7},ldr:{illuminance:500},ntc:{temperature:-5},voltmeter:{},ammeter:{}};
 assert.deepEqual(Object.keys(sample).sort(),Object.keys(K.CATALOG).sort());
 for(const [type,p] of Object.entries(sample)){
  assert.equal(E.addComponent(circuit,K.build(type,"X1","X1",p)).ok,true,type);
  const t=K.CATALOG[type];assert.equal(t.modelId===null,t.modes.length===0,type+": sin modelo no hay modos de cálculo");
 }
+for(const t of [-41,126])assert.equal(E.addComponent(circuit,K.build("ntc","X1","X1",{temperature:t})).diagnostics[0].code,"INVALID_PROPERTY_VALUE");
 assert.throws(()=>{"use strict";K.CATALOG.resistor.modes.push("x")},TypeError,"el catálogo no se puede modificar");
 
 // --- E1.2: cables y nodos

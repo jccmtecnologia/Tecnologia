@@ -25,7 +25,8 @@ x=run(["A","B","C","D","G"].map(id=>r(id,100)),bridge);close(x.components.G.curr
 // --- Estados sin lecturas: siempre con código y sin números
 const noReading=(y,status,c)=>{assert.equal(y.ok,false);assert.equal(y.status,status);assert.equal(code(y),c);assert.equal(y.source,null);assert.equal(y.components,null);assert.ok(y.diagnostics[0].message.length>10);};
 noReading(run([],[]),"empty","NOT_CONNECTED");
-noReading(run([r("R1",100)],[w("SRC:0","R1:0")]),"open","OPEN_CIRCUIT");
+// Abierto: hay tensiones, pero no corriente
+x=run([r("R1",100)],[w("SRC:0","R1:0")]);assert.equal(x.ok,true);assert.equal(x.status,"open");assert.equal(code(x),"OPEN_CIRCUIT");assert.equal(I(x),0);assert.equal(x.source.impedance.magnitude,Infinity);assert.equal(x.components.R1.voltage.value,0);
 noReading(run([r("R1",100)],[w("SRC:0","SRC:1")]),"short","SOURCE_SHORTED");
 noReading(run([part("switch","S1"),r("R1",100)],[...parallel("R1"),...parallel("S1")]),"short","SOURCE_SHORTED");
 noReading(run([r("R1",100)],series("R1"),{sourceVoltage:0}),"invalid","INVALID_PROPERTY_VALUE");
@@ -41,14 +42,14 @@ assert.equal(code(solver.solve(contract.createCircuit({}).circuit)),"NO_SOURCE")
 
 // --- Interruptor: igual en continua y en alterna
 for(const mode of ["dc","ac"]){
- x=run([part("switch","S1"),r("R1",100)],series("S1","R1"),{mode});assert.equal(x.ok,true,mode);close(I(x),.06);assert.equal(x.components.S1,undefined);
- noReading(run([part("switch","S1",1,false),r("R1",100)],series("S1","R1"),{mode}),"open","OPEN_CIRCUIT");
+ x=run([part("switch","S1"),r("R1",100)],series("S1","R1"),{mode});assert.equal(x.status,"solved",mode);close(I(x),.06);close(x.components.S1.current.value,.06);assert.equal(x.components.S1.voltage.value,0);
+ x=run([part("switch","S1",1,false),r("R1",100)],series("S1","R1"),{mode});assert.equal(x.status,"open");close(x.components.S1.voltage.value,6,1e-9,"toda la tensión queda en el contacto abierto");
  x=run([part("switch","S1",1,false),r("R1",100),r("R2",200)],[...parallel("R1"),w("SRC:0","S1:0"),w("S1:1","R2:0"),w("R2:1","SRC:1")],{mode});
  close(I(x),.06,1e-9,"rama abierta");assert.equal(x.components.R2.current.value,0);
 }
 
 // --- Piezas sin modelo, sueltas o aisladas: mismo criterio en los dos modos
-for(const [type,mode] of [["led","dc"],["supply","dc"],["capacitor","dc"],["inductor","dc"],["led","ac"],["supply","ac"]]){
+for(const [type,mode] of [["supply","dc"],["capacitor","dc"],["inductor","dc"],["led","ac"],["diode","ac"],["supply","ac"]]){
  const z=part(type,"Z1");
  close(I(run([r("R1",100),z],series("R1"),{mode})),.06,1e-9,type+" suelto no bloquea");
  const y=run([r("R1",100),z],series("R1","Z1"),{mode});noReading(y,"unsupported","NO_MODEL");assert.deepEqual(y.diagnostics[0].componentIds,["Z1"]);assert.match(y.diagnostics[0].message,/Z1/);
@@ -57,7 +58,7 @@ for(const mode of ["dc","ac"]){
  x=run([r("R1",100),r("R2",100),r("R3",100)],[...series("R1"),w("R2:0","R3:0")],{mode});
  assert.equal(x.ok,true,"una isla sin fuente no bloquea");close(I(x),.06);assert.equal(code(x),"ISOLATED_COMPONENTS");assert.deepEqual(x.diagnostics[0].componentIds,["R2","R3"]);assert.equal(x.components.R3.voltage.value,0);
 }
-assert.deepEqual(["resistor","capacitor","switch","led"].map(M.supportedModes),[["dc","ac"],["ac"],["dc","ac"],[]]);
+assert.deepEqual(["resistor","capacitor","switch","led","supply","voltmeter"].map(M.supportedModes),[["dc","ac"],["ac"],["dc","ac"],["dc"],[],["dc","ac"]]);
 
 // --- Alterna, a mano
 const R=r("R",100),L=part("inductor","L",100),C=part("capacitor","C",100),f0=1/(2*Math.PI*Math.sqrt(.1*100e-6)),acRun=(p,q,f)=>run(p,q,{mode:"ac",frequency:f});
@@ -102,9 +103,9 @@ console.log("PASS: cálculo E1 en continua y alterna, diagnósticos y "+2*N+" re
 
 // --- Montajes: valores de antes de separar el motor (MOT-2). Los nombres son públicos (?montaje=…)
 const expected={"tin1-ohm":0.06,"tin1-series":0.01875,"tin1-parallel":0.08727272727272727,"tin1-mixed-a":0.02586206896551724,"tin1-mixed-b":0.015047021943573664,"tin2-wave":0.06,"tin2-rlc-resonance":0.06,"tin2-rlc-inductive":0.05431889932850168,"tin2-rlc-capacitive":0.05410108536786789,"tin2-rlc-parallel":0.06};
-assert.deepEqual(M.listPresets().slice(0,10).map(p=>p.id),Object.keys(expected));
+assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,16),[...Object.keys(expected),"pror-led","pror-led-inverso","pror-led-paralelo","pror-pulsador","pror-ldr","pror-ntc"]);
 for(const p of M.listPresets()){
- const state=M.buildPreset(p.id),y=M.solve(state);assert.equal(y.ok,true,p.id);assert.equal(y.diagnostics.length,0,p.id);
+ const state=M.buildPreset(p.id),y=M.solve(state);assert.equal(y.ok,true,p.id);assert.deepEqual(y.diagnostics.map(d=>d.code),{"pror-led-inverso":["DIODE_REVERSED"],"pror-pulsador":["OPEN_CIRCUIT"]}[p.id]||[],p.id);
  if(expected[p.id])close(I(y),expected[p.id],1e-9,p.id);
  // Guardar y abrir: mismo montaje y mismos resultados
  const saved=M.save({...state,name:p.label});assert.equal(saved.ok,true);const back=M.open(saved.text);assert.equal(back.ok,true,back.message);
@@ -114,6 +115,14 @@ for(const p of M.listPresets()){
 }
 assert.throws(()=>M.buildPreset("not-a-preset"),RangeError);assert.throws(()=>M.makeComponent("constructor","X"),RangeError);
 for(let v=1;v<=1000;v++)for(const t of ["capacitor","inductor","resistor"]){const s=M.save({components:[part(t,"1",v)],wires:[],name:"v"});assert.equal(M.open(s.text).state.components[0].value,v);}
+
+// LED: el color se guarda; si el archivo trae otra tensión, queda «a medida»
+{
+ const led=M.setColor(M.makeComponent("led","1"),"verde"),text=M.save({components:[led],wires:[],name:"c"}).text;
+ assert.deepEqual([M.open(text).state.components[0].color,M.open(text).state.components[0].value],["verde",2.1]);
+ for(const f of [d=>{d.components[1].properties.forwardVoltage=2.5},d=>{d.components[1].metadata={}},d=>{d.components[1].metadata.color="constructor"}]){const d=JSON.parse(text);f(d);assert.equal(M.open(JSON.stringify(d)).state.components[0].color,null);}
+}
+for(const [t,ok,bad] of [["resistor",47.5,-1],["ntc",-10,200],["ldr",1,0],["diode",.7,9]]){const c=M.makeComponent(t,"1");assert.equal(M.valueError(c,ok),null);assert.ok(M.valueError(c,bad).length>10);assert.ok(M.valueError(c,NaN));}
 
 // --- Abrir archivos que no encajan: mensaje claro, nunca una excepción
 const good=JSON.parse(M.save(M.buildPreset("tin1-ohm")).text),tweak=f=>{const q=JSON.parse(JSON.stringify(good));f(q);return M.open(JSON.stringify(q));};

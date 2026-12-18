@@ -30,9 +30,20 @@
 | `resistor` | `resistance` (Ω) | CC y CA |
 | `capacitor` | `capacitance` (F) | CA |
 | `inductor` | `inductance` (H) | CA |
-| `switch` | `closed` | CC y CA |
-| `led` | `forwardVoltage` (V) | aún no |
+| `switch`, `button` | `closed` | CC y CA |
+| `led`, `diode` | `forwardVoltage` (V) | CC |
+| `ldr` | `illuminance` (lx) | CC y CA |
+| `ntc` | `temperature` (°C, de −40 a 125) | CC y CA |
+| `voltmeter`, `ammeter` | ninguna | CC y CA |
 | `supply` | `voltage` (V) | aún no |
+
+**Añadir tipos no cambia `schemaVersion`.** Un tipo desconocido se rechaza al leer.
+
+Modelos (MOT-4a):
+
+- **LED y diodo:** caída fija más 1 mΩ; cortados, no conducen nada.
+- **LDR:** R = 10 kΩ · (E / 10 lx)^−0,7. **NTC:** R = 10 kΩ · e^(3950 · (1/T − 1/298,15)), con T en kelvin. `E1Solver.resistanceOf(componente)` da el valor.
+- **Voltímetro:** no deja pasar corriente. **Amperímetro:** no tiene resistencia.
 
 ### Operaciones (`E1Circuit`)
 
@@ -52,15 +63,17 @@ Mismo formato en continua y en alterna:
 - `voltage` y `current` son `{value, phaseDeg}`. En CA, `value` es el valor eficaz. En CC lleva signo, del primer terminal al segundo.
 - `power` es `{active, reactive, apparent, factor}`. `impedance` es `{real, imaginary, magnitude, phaseDeg}`.
 - Si `ok` es `false`, no hay ningún número: `source` y `components` valen `null`, y el primer diagnóstico explica por qué.
-- Un interruptor no tiene lectura propia.
+- Una magnitud vale `null` si el modelo no la puede determinar: un voltímetro con una punta al aire, o un amperímetro puenteado.
+- Los diodos y los LED añaden `conducting`.
 
 | `status` | Códigos |
 |---|---|
-| `solved` | Puede llevar `PARALLEL_RESONANCE` (impedancia infinita) o `ISOLATED_COMPONENTS` |
+| `solved` | Puede llevar `PARALLEL_RESONANCE` (impedancia infinita), `ISOLATED_COMPONENTS`, `LED_OVERCURRENT`, `LED_BURNT`, `DIODE_REVERSED`, `DIODE_BELOW_DROP`, `VOLTMETER_FLOATING` o `AMMETER_BYPASSED` |
+| `open` | `OPEN_CIRCUIT`. `ok` es `true`: hay tensiones, aunque no corriente |
 | `invalid` | Los del contrato |
 | `no-source` | `NO_SOURCE`, `MULTIPLE_SOURCES` |
-| `empty`, `open`, `short` | `NOT_CONNECTED`, `OPEN_CIRCUIT`, `SOURCE_SHORTED` |
-| `unsupported` | `NO_MODEL`, con la pieza en `componentIds` |
+| `empty`, `short` | `NOT_CONNECTED`; `SOURCE_SHORTED` o `NO_CURRENT_LIMIT` (un LED sin resistencia) |
+| `unsupported` | `NO_MODEL`, con la pieza en `componentIds`, o `NOT_CONVERGED` |
 | `resonance` | `UNDAMPED_RESONANCE` |
 
 ## 3. Ejemplo desde otro laboratorio
@@ -81,5 +94,6 @@ El contrato no se considera estable hasta la v1.0 (MOT-7). Quien lo copie debe a
 ## 4. Validación
 
 - Cálculo: 5.000 redes al azar frente a otro método (análisis nodal modificado), balance de potencias, valores a mano y los de los diez montajes antes del cambio.
+- Componentes de robótica: 1.500 circuitos al azar frente a un modelo independiente en Python (`tests/test_componentes.py`), que prueba todas las combinaciones de diodos, y las curvas publicadas en PROR.
 - Contrato: validación, operaciones puras, ida y vuelta, lectura de la versión 1.0.0 y rechazo de versiones futuras.
 - Página: guardar, abrir y rechazar archivos que no encajan, en navegador.
