@@ -14,8 +14,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 |---|---|---|
 | **Motor** · catálogo | `motor/e1/catalogo.js` | Tipos de componente, terminales, propiedades en unidades del SI y qué se sabe calcular con cada uno |
 | **Motor** · contrato | `motor/e1/circuito.js` | Circuito versionado (1.1.0): componentes, cables, nodos, validación, lectura y escritura |
-| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, interruptores y, en CA, condensadores y bobinas, todos ideales |
-| Montajes | `montajes/montajes.js` | Los diez montajes de TIN1 y TIN2. Son datos; el motor no los conoce |
+| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, voltímetros y amperímetros; en CA, también condensadores y bobinas |
+| Montajes | `montajes/montajes.js` | Los dieciséis montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
@@ -26,10 +26,13 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 ### Límites que hay que conocer
 
-- El LED y la segunda fuente se pueden colocar, pero no se calculan. El condensador y la bobina solo se calculan en CA, y el resto, en los dos modos. La paleta lo avisa.
+- La segunda fuente se puede colocar, pero no se calcula. El condensador y la bobina solo se calculan en CA; el LED y el diodo, solo en CC; el resto, en los dos modos. La paleta lo avisa.
+- **LED y diodo:** caída de tensión fija, según el color. Los márgenes (20 mA recomendados, 30 mA como máximo) son orientativos. No se modela la ruptura en inversa: un LED real no debe soportar muchos voltios al revés.
+- **LDR y NTC:** curvas típicas, las mismas que el laboratorio de electrónica de PROR (10 kΩ a 10 lx y a 25 °C). No son las de un modelo concreto.
+- **Voltímetro y amperímetro:** ideales; no alteran el circuito.
 - Una pieza sin cables, o que no llega a la fuente, no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
 - Los componentes son ideales. Una resonancia sin resistencia se explica; no se da un número.
-- Cada pieza muestra su tensión, su corriente y su potencia. El voltímetro dibujado sigue a la pieza elegida; todavía no hay sondas entre dos puntos cualesquiera (MOT-4).
+- Cada pieza muestra su tensión, su corriente y su potencia. El indicador «Tensión» sigue a la pieza elegida. Para medir entre dos puntos cualesquiera, se añade un voltímetro en paralelo; para la corriente de una rama, un amperímetro en serie.
 - La placa es un fondo: sus contactos internos no forman parte del modelo.
 - **Las respuestas de las prácticas no se guardan ni se envían.** Al terminar se pueden copiar.
 - La página no guarda nada al cerrarla. Un montaje se conserva guardándolo en un archivo.
@@ -48,6 +51,12 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `tin2-rlc-inductive` | RLC serie inductivo |
 | `tin2-rlc-capacitive` | RLC serie capacitivo |
 | `tin2-rlc-parallel` | RLC paralelo |
+| `pror-led` | LED rojo con 220 Ω, a 5 V |
+| `pror-led-inverso` | El mismo LED, al revés |
+| `pror-led-paralelo` | LED rojo y LED azul, cada uno con su resistencia |
+| `pror-pulsador` | Pulsador con resistencia de 10 kΩ a masa y voltímetro |
+| `pror-ldr` | LDR en un divisor con 10 kΩ y voltímetro |
+| `pror-ntc` | NTC en un divisor con 10 kΩ y voltímetro |
 
 ## Manejo
 
@@ -55,7 +64,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
 - **Deshacer y rehacer:** botones, o Ctrl+Z y Ctrl+Y. Arrastrar un deslizador cuenta como un solo cambio.
 - **Guardar y abrir:** el montaje se guarda en un archivo `.json` del equipo, con el contrato del motor. Al abrir uno que no encaja, se explica el motivo y el montaje actual no cambia.
-- **Valores:** con el deslizador o escribiendo el número, también con coma decimal.
+- **Valores:** con el deslizador o escribiendo el número, también con coma decimal. En las resistencias, el deslizador recorre la serie comercial E12.
+- **Pulsador e interruptor:** elígelos y vuelve a pulsarlos, o usa el botón del panel.
 - En un móvil, el banco se desplaza en horizontal y las zonas de pulsación miden 24 px o más.
 
 ## Reglas de dibujo

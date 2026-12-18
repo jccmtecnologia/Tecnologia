@@ -2,7 +2,10 @@
 /**
  * Motor E1 · catálogo de componentes. Dice qué es válido (terminales y propiedades, siempre en unidades del SI)
  * y qué sabe calcular el motor con cada tipo (`modes`). Colocar un componente no implica que tenga cálculo.
+ * Añadir tipos no cambia la versión del contrato: un tipo desconocido se rechaza al leer.
  */
+/** Corriente del LED (A): hasta `recommended`, correcta; hasta `absolute`, arriesgada; por encima, se quema. Orientativo. */
+const LED_LIMITS={recommended:.02,absolute:.03};
 const positive=label=>({type:"number",min:0,exclusiveMin:true,label});
 const two=(a,b,roleA="passive",roleB="passive")=>[{name:a,role:roleA},{name:b,role:roleB}];
 const CATALOG={
@@ -13,7 +16,13 @@ const CATALOG={
  capacitor:{label:"Condensador",terminals:two("+","−"),modelId:"capacitor.ideal",modes:["ac"],properties:{capacitance:{...positive("la capacidad"),unit:"F"}}},
  inductor:{label:"Bobina",terminals:two("A","B"),modelId:"inductor.ideal",modes:["ac"],properties:{inductance:{...positive("la inductancia"),unit:"H"}}},
  switch:{label:"Interruptor",terminals:two("A","B"),modelId:"switch.ideal",modes:["dc","ac"],properties:{closed:{type:"boolean",label:"el estado del interruptor"}}},
- led:{label:"LED",terminals:two("Ánodo","Cátodo","positive","negative"),modelId:null,modes:[],properties:{forwardVoltage:{...positive("la tensión directa"),unit:"V"}}},
+ button:{label:"Pulsador",terminals:two("A","B"),modelId:"switch.ideal",modes:["dc","ac"],properties:{closed:{type:"boolean",label:"el estado del pulsador"}}},
+ diode:{label:"Diodo",terminals:two("Ánodo","Cátodo","positive","negative"),modelId:"diode.drop",modes:["dc"],properties:{forwardVoltage:{...positive("la tensión directa"),unit:"V"}}},
+ ldr:{label:"LDR",terminals:two("A","B"),modelId:"ldr.power",modes:["dc","ac"],properties:{illuminance:{...positive("la iluminación"),unit:"lx"}}},
+ ntc:{label:"NTC",terminals:two("A","B"),modelId:"ntc.beta",modes:["dc","ac"],properties:{temperature:{type:"number",min:-40,max:125,label:"la temperatura",unit:"°C"}}},
+ voltmeter:{label:"Voltímetro",terminals:two("+","−","positive","negative"),modelId:"voltmeter.ideal",modes:["dc","ac"],properties:{}},
+ ammeter:{label:"Amperímetro",terminals:two("+","−","positive","negative"),modelId:"ammeter.ideal",modes:["dc","ac"],properties:{}},
+ led:{label:"LED",terminals:two("Ánodo","Cátodo","positive","negative"),modelId:"led.drop",modes:["dc"],limits:LED_LIMITS,properties:{forwardVoltage:{...positive("la tensión directa"),unit:"V"}}},
  supply:{label:"Segunda fuente",terminals:two("+","−","positive","negative"),modelId:null,modes:[],properties:{voltage:{...positive("la tensión"),unit:"V"}}}
 };
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==="object")freeze(v)});return Object.freeze(o)};
@@ -24,7 +33,8 @@ function propertyError(value,spec){
  const name=spec.label;
  if(spec.type==="number"){
   if(typeof value!=="number"||!Number.isFinite(value))return name+" debe ser un número.";
-  if(spec.exclusiveMin?value<=spec.min:value<spec.min)return name+" debe ser mayor que "+spec.min+".";
+  if(spec.exclusiveMin?value<=spec.min:value<spec.min)return name+(spec.exclusiveMin?" debe ser mayor que "+spec.min+".":" no puede bajar de "+spec.min+" "+spec.unit+".");
+  if(spec.max!==undefined&&value>spec.max)return name+" no puede pasar de "+spec.max+" "+spec.unit+".";
  }else if(spec.type==="boolean"){if(typeof value!=="boolean")return name+" debe ser verdadero o falso.";}
  else if(!spec.values.includes(value))return name+" debe ser uno de estos valores: "+spec.values.join(", ")+".";
  return null;

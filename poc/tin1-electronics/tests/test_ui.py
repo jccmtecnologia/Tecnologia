@@ -11,6 +11,10 @@ PORT = 8950
 fails = []
 
 
+def amperios(t):
+    n, u = t.split(' '); return float(n.replace(',', '.')) * {'A': 1, 'mA': 1e-3, 'µA': 1e-6}[u]
+
+
 def ok(c, m):
     print(('✔ ' if c else '✘ ') + m)
     if not c: fails.append(m)
@@ -56,9 +60,9 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 10 and not malos, f'diez montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 16 and not malos, f'dieciséis montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
-        ok(txt('#amps') == '0,060 A' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
+        ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
 
         # 3. Osciloscopio: la escala o el dibujo cambian con la señal
@@ -70,11 +74,36 @@ try:
 
         # 4. Piezas que el banco no calcula
         pal = {k: svg(f'[data-modes="{k}"]') for k in ('resistor', 'capacitor', 'inductor', 'switch', 'led', 'supply')}
-        ok(pal == {'resistor': '', 'capacitor': 'solo en corriente alterna', 'inductor': 'solo en corriente alterna', 'switch': '', 'led': 'aún sin cálculo', 'supply': 'aún sin cálculo'}, 'paleta: avisa de qué se calcula con cada pieza')
-        load('tin1-ohm'); pg.click('[data-add=led]')
-        ok(txt('#amps') == '0,060 A', 'un LED suelto no borra las lecturas')
+        ok(pal == {'resistor': '', 'capacitor': 'solo en alterna', 'inductor': 'solo en alterna', 'switch': '', 'led': 'solo en continua', 'supply': 'aún sin cálculo'}, 'paleta: avisa de qué se calcula con cada pieza')
+        load('tin1-ohm'); pg.click('[data-add=supply]')
+        ok(txt('#amps') == '60 mA', 'una pieza suelta no borra las lecturas')
         wire('SRC:0', '2:0'); wire('2:1', 'SRC:1')
-        ok(txt('#amps') == '—' and 'LED' in txt('#message') and txt('#scopeInfo') == 'Osciloscopio: sin señal.', f'un LED conectado se avisa: {txt("#message")}')
+        ok(txt('#amps') == '—' and 'F2' in txt('#message') and txt('#scopeInfo') == 'Osciloscopio: sin señal.', f'una pieza sin cálculo se avisa: {txt("#message")}')
+
+        # LED: colores, brillo, al revés y sin resistencia
+        luz = lambda n=0: pg.evaluate('n=>document.querySelectorAll("[data-led]")[n].dataset.led', n)
+        elige = lambda t: pg.locator('#partsList .part', has_text=t).locator('button').click()
+        load('pror-led'); ok(luz() == 'on' and txt('#amps') == '14,5 mA' and pg.locator('.led-glow').count() == 1, 'LED rojo con 220 Ω: luce con 14,5 mA')
+        elige('D1'); pg.select_option('#ledColor', 'azul'); ok(txt('#amps') == '9,09 mA' and 'azul' in svg('#schematic'), 'LED: al cambiar a azul cambian la tensión y la corriente')
+        pg.click('#undo'); elige('R1'); pg.fill('#valueNumber', '130'); pg.press('#valueNumber', 'Enter'); r1 = (luz(), txt('#message'))
+        pg.fill('#valueNumber', '47'); pg.press('#valueNumber', 'Enter')
+        ok(r1[0] == 'risk' and '24,6 mA' in r1[1] and luz() == 'burnt' and 'se quemaría' in txt('#message'), f'LED: avisa al pasarse de corriente · {txt("#message")}')
+        load('pror-led-inverso'); ok(luz() == 'off' and 'al revés' in txt('#message') and txt('#amps') == '0 A', 'LED al revés: apagado y explicado')
+        pg.reload(); pg.wait_for_timeout(200); pg.click('[data-add=led]'); wire('SRC:0', '1:0'); wire('1:1', 'SRC:1')
+        ok(txt('#amps') == '—' and 'Nada limita la corriente de D1' in txt('#message'), 'LED sin resistencia: se avisa y no se dan números')
+
+        # Pulsador, sensores e instrumentos
+        load('pror-pulsador'); v = lambda: pg.locator('#partsList .part', has_text='V1').locator('small').inner_text(); a = v(); elige('P1'); pg.click('text=Pulsar'); b = v(); pg.focus('[data-focus="c:P1"]'); pg.keyboard.press('Enter')
+        ok((a, b, v()) == ('0 V', '5 V', '0 V'), 'pulsador con resistencia a masa: 0 V, 5 V al pulsar y 0 V al soltar con el teclado')
+        load('pror-ldr'); elige('LDR1'); a = v(); pg.fill('#valueNumber', '10'); pg.press('#valueNumber', 'Enter')
+        ok((a, v()) == ('4,7 V', '2,5 V') and 'Resistencia ahora: 10 kΩ' in txt('#selectedReading') and 'LDR LDR1' not in txt('body'), 'LDR: de 500 a 10 lx la salida baja de 4,7 V a 2,5 V')
+        load('pror-ntc'); elige('NTC1'); pg.fill('#valueNumber', '-10'); pg.press('#valueNumber', 'Enter'); a = v(); pg.fill('#valueNumber', '200'); pg.press('#valueNumber', 'Enter')
+        ok(a == '733 mV' and 'no puede pasar de 125' in txt('#message') and v() == a, f'NTC: admite temperaturas negativas y rechaza 200 °C · {a}')
+        pg.click('#valueNumber'); r = pg.locator('#properties input[type=range]'); r.focus(); pg.keyboard.press('End'); ok(pg.input_value('#valueNumber') == '100', 'NTC: el deslizador llega a 100 °C')
+        pg.reload(); pg.wait_for_timeout(200); pg.click('[data-add=ammeter]'); wire('SRC:0', '1:0'); wire('1:1', 'SRC:1')
+        ok('en serie' in txt('#message') and txt('#amps') == '—', 'amperímetro entre los dos polos: se explica')
+        load('tin2-rlc-resonance'); pg.click('[data-add=voltmeter]'); wire('L1:0', '2:0'); wire('C1:1', '2:1')
+        ok(re.fullmatch(r'\d[\d,]* [mµn]?V RMS|0 V RMS', pg.locator('#partsList .part', has_text='V2').locator('small').inner_text()) is not None and txt('#amps') == '60 mA RMS', 'voltímetro en alterna entre L y C')
 
         # Lecturas por pieza y voltímetro que sigue a la selección
         load('tin1-mixed-a')
@@ -85,25 +114,25 @@ try:
 
         # Deslizador: se arrastra de principio a fin y cuenta como un solo cambio
         load('tin1-ohm'); pg.click('#partsList button')
-        r = pg.locator('#properties input[type=range]'); r.scroll_into_view_if_needed(); b = r.bounding_box(); y = b['y'] + b['height'] / 2; x0 = b['x'] + 8 + (b['width'] - 16) * 90 / 990
+        r = pg.locator('#properties input[type=range]'); r.scroll_into_view_if_needed(); b = r.bounding_box(); y = b['y'] + b['height'] / 2; x0 = b['x'] + 8 + (b['width'] - 16) * 12 / 60
         pg.mouse.move(x0, y); pg.mouse.down(); vistos = []
         for k in range(1, 7): pg.mouse.move(x0 + 18 * k, y); pg.wait_for_timeout(20); vistos.append(pg.input_value('#valueNumber'))
         pg.mouse.up()
-        ok(len(set(vistos)) == 6 and txt('#amps') == f'{6 / float(vistos[-1]):.3f} A'.replace('.', ','), f'deslizador: sigue al ratón {vistos}')
-        pg.click('#undo'); ok(txt('#amps') == '0,060 A', 'deshacer: el arrastre entero es un solo cambio')
+        ok(len(set(vistos)) == 6 and abs(amperios(txt('#amps')) * float(vistos[-1]) / 6 - 1) < .01, f'deslizador: sigue al ratón {vistos}')
+        pg.click('#undo'); ok(txt('#amps') == '60 mA', 'deshacer: el arrastre entero es un solo cambio')
         r = pg.locator('#properties input[type=range]'); r.focus(); pg.keyboard.press('ArrowRight'); pg.keyboard.press('ArrowRight')
-        ok(pg.input_value('#valueNumber') == '120' and pg.evaluate('document.activeElement.type') == 'range', 'deslizador: con el teclado conserva el foco')
-        pg.fill('#valueNumber', '47,5'); pg.press('#valueNumber', 'Enter'); ok(txt('#amps') == '0,126 A', 'valor escrito con coma decimal')
+        ok(pg.input_value('#valueNumber') == '150' and pg.evaluate('document.activeElement.type') == 'range', 'deslizador: con el teclado conserva el foco')
+        pg.fill('#valueNumber', '47,5'); pg.press('#valueNumber', 'Enter'); ok(txt('#amps') == '126 mA', 'valor escrito con coma decimal')
         pg.fill('#valueNumber', '-5'); pg.press('#valueNumber', 'Enter')
-        ok('mayor que 0' in txt('#message') and txt('#amps') == '0,126 A', 'valor no válido: se avisa y no se aplica')
+        ok('mayor que 0' in txt('#message') and txt('#amps') == '126 mA', 'valor no válido: se avisa y no se aplica')
 
         # Quitar un cable: desde el dibujo, desde la lista, y deshacer y rehacer
         load('tin1-parallel')
         pg.evaluate('document.querySelectorAll("#wires .wire-hit")[3].dispatchEvent(new MouseEvent("click",{bubbles:true}))')
         ok('R2 B — fuente −' in txt('#properties') and pg.locator('.wire-group.selected').count() == 1, f'cable elegido en el dibujo: {txt("#message")}')
         pg.click('text=Quitar este cable')
-        ok(txt('#wiresCount') == '3' and txt('#amps') == '0,060 A', 'cable quitado: queda solo la rama de R1')
-        pg.keyboard.press('Control+z'); ok(txt('#wiresCount') == '4' and txt('#amps') == '0,087 A', 'Ctrl+Z lo recupera')
+        ok(txt('#wiresCount') == '3' and txt('#amps') == '60 mA', 'cable quitado: queda solo la rama de R1')
+        pg.keyboard.press('Control+z'); ok(txt('#wiresCount') == '4' and txt('#amps') == '87,3 mA', 'Ctrl+Z lo recupera')
         pg.keyboard.press('Control+y'); ok(txt('#wiresCount') == '3', 'Ctrl+Y lo rehace')
         pg.click('.wires-box summary'); pg.locator('#wiresList button').first.click(); ok(txt('#wiresCount') == '2', 'también se quita desde la lista')
         pg.click('#reset'); pg.click('#undo'); pg.click('#undo'); pg.click('#undo')
@@ -126,13 +155,13 @@ try:
 
         # Interruptor en alterna
         load('tin2-wave'); pg.click('[data-add=switch]'); wire('R1:0', '2:0')
-        ok(txt('#amps') == '0,060 A RMS', 'alterna: un interruptor no bloquea las lecturas')
+        ok(txt('#amps') == '60 mA RMS', 'alterna: un interruptor no bloquea las lecturas')
 
         # Enlace directo a un montaje
         for i in ids:
             pg.goto(URL + '?montaje=' + i)
             if txt('#amps') == '—' or pg.input_value('#montageSelect') != i or 'Montaje cargado' not in txt('#message'): malos.append(i)
-        ok(not malos, f'?montaje=: los diez montajes se abren por su dirección {malos}')
+        ok(not malos, f'?montaje=: los dieciséis montajes se abren por su dirección {malos}')
         pg.click('#montageShare'); ok(URL + '?montaje=' + ids[-1] in txt('#montageLink'), 'copiar enlace: da la dirección del montaje elegido')
         pg.goto(URL + '?montaje=<b>no-existe</b>')
         ok('no existe' in txt('#message') and '<b>' in txt('#message') and pg.locator('#partsList .part').count() == 0, 'enlace a un montaje inexistente: se avisa')
@@ -142,7 +171,7 @@ try:
         pg.focus('[data-add=resistor]'); pg.keyboard.press('Enter')
         for t, k in (('SRC:0', 'Enter'), ('1:0', ' '), ('1:1', 'Enter'), ('SRC:1', ' ')):
             pg.focus(f'[data-terminal="{t}"]'); pg.keyboard.press(k)
-        ok(txt('#amps') == '0,060 A', 'teclado: ley de Ohm montada con Intro y Espacio')
+        ok(txt('#amps') == '60 mA', 'teclado: ley de Ohm montada con Intro y Espacio')
 
         # 6. Muchas piezas sueltas caben en los dos dibujos
         pg.reload(); pg.wait_for_timeout(200)
@@ -171,13 +200,13 @@ try:
         # 9. Móvil de 360 px: sin desbordar, terminales pulsables y ley de Ohm montada con el dedo
         m = br.new_page(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
         m.goto(URL); m.wait_for_timeout(200)
-        ok(m.evaluate('document.documentElement.scrollWidth') == 360, 'móvil: la página mide 360 px de ancho')
+        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 12, 'móvil: la página mide 360 px de ancho')
         m.tap('[data-add=resistor]')
         for t in ('SRC:0', '1:0', '1:1', 'SRC:1'):
             h = m.locator(f'[data-terminal="{t}"] .hit'); h.scroll_into_view_if_needed(); b = h.bounding_box()
             if min(b['width'], b['height']) < 24: fails.append(f'terminal {t} de {b["width"]:.0f} px')
             m.touchscreen.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
-        ok(m.inner_text('#amps') == '0,060 A', 'móvil: ley de Ohm montada con el dedo; zonas de pulsación de 24 px o más')
+        ok(m.inner_text('#amps') == '60 mA', 'móvil: ley de Ohm montada con el dedo; zonas de pulsación de 24 px o más')
         if os.environ.get('SHOTS'): m.screenshot(path=os.path.join(ROOT, 'shots', 'motor_movil.png'), full_page=True)
 
         # 10. Placa simulada

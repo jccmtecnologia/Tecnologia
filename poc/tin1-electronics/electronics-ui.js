@@ -1,11 +1,26 @@
 (()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
-const ref=model.reference;
-function valueText(c){return c.type==="switch"?(c.enabled?"cerrado":"abierto"):Number(c.value).toLocaleString("es-ES")+" "+model.TYPES[c.type].unit}
+const ref=model.reference,title=c=>ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
+const isMeter=c=>c.type==="voltmeter"||c.type==="ammeter";
+/** Lo que se lee junto a cada pieza: su valor o, en un instrumento, su medida. `short` es para el esquema. */
+function valueText(c,short=false){
+ const b=model.BENCH[c.type];
+ if(b.contact)return b.contact[c.enabled?0:1];
+ if(isMeter(c))return meterText(c);
+ if(c.type==="led")return c.color||fmtPlain(c.value)+" V";
+ if(b.unit==="Ω")return eng(c.value,"Ω");
+ const own=fmtPlain(c.value)+" "+b.unit,r=short?null:model.sensorResistance(c);
+ return r===null?own:own+" · "+eng(r,"Ω");
+}
+function meterText(c){
+ const r=model.componentReading(lastResult,c,wires),q=r&&(c.type==="voltmeter"?r.voltage:r.current);
+ return r===null||q===null?"—":eng(q,c.type==="voltmeter"?"V":"A");
+}
+const fmtPlain=v=>Number(v).toLocaleString("es-ES",{maximumFractionDigits:4});
 /** Cantidad con prefijo: 0,05 A → 50 mA. */
 function eng(value,unit){
  if(value===0)return"0 "+unit;
- const p=[[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"]].find(q=>Math.abs(value)>=q[0]*(1-1e-9))||[1e-9,"n"];
+ const p=[[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"]].find(q=>Math.abs(value)>=q[0]*(1-1e-9))||[1e-9,"n"];
  return Number((value/p[0]).toPrecision(3)).toLocaleString("es-ES")+" "+p[1]+unit;
 }
 function benchSymbol(c,x,y){
@@ -13,7 +28,17 @@ function benchSymbol(c,x,y){
  if(c.type==="resistor"){g.push(el("rect",{x:x-23,y:y-13,width:46,height:26,rx:7,fill:"#d6a64a",stroke:"#805d2b","stroke-width":3}));[-13,-4,9,16].forEach((dx,i)=>g.push(el("path",{d:`M${x+dx} ${y-12}v24`,stroke:["#80502d","#b14d36","#80502d","#76502c"][i],"stroke-width":4})));}
  else if(c.type==="capacitor")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-18}v36`,stroke:"#3c6d9a","stroke-width":6}));
  else if(c.type==="supply")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-9}v18`,stroke:"#b5852a","stroke-width":6}));
- else if(c.type==="led")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:14,fill:"#b7e7ce",stroke:"#36875d","stroke-width":3}),el("path",{d:`M${x-6} ${y-7}v14l11 -7z M${x+6} ${y-7}v14`,fill:"#36875d",stroke:"#36875d","stroke-width":2}));
+ else if(c.type==="led"){
+  const state=model.ledState(lastResult,c),light=c.color?model.LED_COLORS[c.color][1]:"#d8dee3",glow={off:0,weak:.35,on:.75,risk:.95,burnt:0}[state];
+  if(glow)g.push(el("circle",{cx:x,cy:y,r:state==="weak"?20:27,fill:light,opacity:glow*.5,class:"led-glow"}));
+  g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:14,fill:state==="burnt"?"#3a3330":light,"fill-opacity":state==="off"?.35:1,stroke:"#4a5963","stroke-width":3,"data-led":state}),
+   state==="burnt"?el("path",{d:`M${x-7} ${y-7}l14 14m0 -14l-14 14`,stroke:"#ff7a5c","stroke-width":3}):el("path",{d:`M${x-6} ${y-7}v14l11 -7z M${x+6} ${y-7}v14`,fill:"#33424d",stroke:"#33424d","stroke-width":2}));
+ }
+ else if(c.type==="diode")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-17,y:y-9,width:34,height:18,rx:3,fill:"#2b2f33"}),el("path",{d:`M${x+9} ${y-9}v18`,stroke:"#d9dee2","stroke-width":5}));
+ else if(c.type==="ldr")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:16,fill:"#e8c9a0",stroke:"#8a5a2b","stroke-width":3}),el("path",{d:`M${x-9} ${y-7}h18v5h-18v5h18v5h-18`,stroke:"#b0503a","stroke-width":2.5,fill:"none"}));
+ else if(c.type==="ntc")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("ellipse",{cx:x,cy:y,rx:13,ry:16,fill:"#3f6f4a",stroke:"#24452d","stroke-width":3}),el("text",{x,y:y+5,"text-anchor":"middle",fill:"#fff","font-size":13,"font-weight":700},"t°"));
+ else if(isMeter(c))g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:17,fill:"#172a3d",stroke:c.type==="voltmeter"?"#63b9ff":"#73d69a","stroke-width":3}),el("text",{x,y:y+6,"text-anchor":"middle",fill:"#fff","font-size":17,"font-weight":700},c.type==="voltmeter"?"V":"A"));
+ else if(c.type==="button")g.push(el("path",{d:`M${x-30} ${y}h12 M${x+18} ${y}h12`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-18,y:y-16,width:36,height:32,rx:5,fill:"#3b4650",stroke:"#1f272e","stroke-width":2}),el("circle",{cx:x,cy:y,r:c.enabled?8:11,fill:c.enabled?"#a83a32":"#e05a4f",stroke:"#5e1f1a","stroke-width":2}));
  else if(c.type==="switch")g.push(el("path",{d:`M${x-30} ${y}h12 M${x+18} ${y}h12 M${x-18} ${y}l${c.enabled?36:32} ${c.enabled?0:-17}`,stroke:"#30485d","stroke-width":5,fill:"none"}));
  else g.push(el("path",{d:`M${x-30} ${y}h6 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 h6`,stroke:"#b27c3f","stroke-width":5,fill:"none"}));
  return g;
@@ -38,6 +63,7 @@ function benchState(){return{components,wires,mode,frequency,sourceVoltage,name:
  *  el aviso sea una indicación en curso (`prompt`). `keepPanel` no reconstruye el panel de la pieza. */
 function draw({note,prompt=false,keepPanel=false}={}){
  const focused=document.activeElement?.closest?.("[data-focus]")?.dataset.focus;
+ const result=model.solve(benchState());lastResult=result; // primero el cálculo: los LED y los instrumentos se dibujan con él
  bench=layoutEngine.layoutBench(components,wires,orientation);
  const wg=$("wires"),pg=$("parts"),tg=$("terminals");wg.replaceChildren();pg.replaceChildren();tg.replaceChildren();
  svg.setAttribute("viewBox",`0 0 ${bench.width} ${bench.height}`);drawBoard(bench.board);
@@ -49,34 +75,34 @@ function draw({note,prompt=false,keepPanel=false}={}){
  const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
  tg.append(terminalNode("SRC:0",bench.points["SRC:0"],"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],"Fuente principal, negativo"));
  components.forEach(c=>{
-  const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":c.label+" "+ref(c)+", "+valueText(c),"data-focus":"c:"+c.id});
+  const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
   g.append(el("rect",{x:x-34,y:y-34,width:68,height:84,class:"hit"}));
   const symbol=el("g",bench.axis==="vertical"?{transform:`rotate(90 ${x} ${y})`}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
   const side=bench.axis==="vertical";
-  g.append(el("text",{x:side?x+20:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c))));
-  activable(g,()=>{selected=c.id;selectedWire=null;draw()});pg.append(g);
-  c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],c.label+" "+ref(c)+", terminal "+t.name,{x,y})));
+  g.append(el("text",{x:side?x+20:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c,true))));
+  activable(g,()=>{if(selected===c.id&&model.BENCH[c.type].contact){toggle(c);return}selected=c.id;selectedWire=null;draw()});pg.append(g);
+  c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],title(c)+", terminal "+t.name,{x,y})));
  });
- const result=model.solve(benchState()),ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
- lastResult=result;renderScope(result);renderSchematic();
+ const ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
+ renderScope(result);renderSchematic();
  $("sourceLabel").textContent=ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
  $("sourceDisplay").textContent=Number.isFinite(sourceVoltage)?volts:"—";
  $("volts").textContent=result.ok?volts:"—";
- $("amps").textContent=result.ok?fmt(result.source.current.value,3)+" A"+(ac?" RMS":""):"—";
+ $("amps").textContent=result.ok?eng(result.source.current.value,"A")+(ac?" RMS":""):"—";
  $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia total";
- $("thirdValue").textContent=!result.ok?"—":ac?(result.source.power.factor===null?"—":fmt(result.source.power.factor,3)):fmt(result.source.power.active,3)+" W";
+ $("thirdValue").textContent=!result.ok?"—":ac?(result.source.power.factor===null?"—":fmt(result.source.power.factor,3)):eng(result.source.power.active,"W");
  const s=result.source,z=s?.impedance,extra=result.diagnostics.map(d=>d.message).join(" ");
- const solved=!result.ok?"":!ac?"Circuito resuelto: la fuente entrega "+eng(s.current.value,"A")+" y ve una resistencia de "+fmt(z.magnitude,2)+" Ω."
+ const solved=!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente entrega "+eng(s.current.value,"A")+(components.some(c=>c.type==="led"||c.type==="diode")?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
   :z.phaseDeg===null?"":"Circuito resuelto, en valores eficaces: Z = "+fmt(z.magnitude,2)+" Ω, φ = "+fmt(z.phaseDeg,1)+"°, P = "+fmt(s.power.active,3)+" W, Q = "+fmt(s.power.reactive,3)+" var.";
  const summary=[solved,extra].filter(Boolean).join(" ");
- const explain=!prompt&&wires.length>0&&(!result.ok||extra!=="");
+ const explain=!prompt&&wires.length>0&&extra!=="";
  $("message").textContent=note===undefined?summary:note+(explain?" "+summary:"");
  renderPalette();if(!keepPanel)renderPanel();renderReadings();
  $("undo").disabled=!history.past.length;$("redo").disabled=!history.future.length;
  if(focused)document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
 }
 /** La paleta avisa de qué sabe calcular el banco con cada pieza. */
-function renderPalette(){document.querySelectorAll("[data-modes]").forEach(n=>{const m=model.supportedModes(n.dataset.modes);n.textContent=m.length===2?"":m.length?"solo en corriente "+(m[0]==="dc"?"continua":"alterna"):"aún sin cálculo"})}
+function renderPalette(){document.querySelectorAll("[data-modes]").forEach(n=>{const m=model.supportedModes(n.dataset.modes);n.textContent=m.length===2?"":m.length?"solo en "+(m[0]==="dc"?"continua":"alterna"):"aún sin cálculo"})}
 function renderScope(result){
  const voltage=$("scopeVoltage"),current=$("scopeCurrent"),ac=mode==="ac",x=498,y=76,width=220,div=11;
  if(!result.ok){for(const n of [voltage,current])n.setAttribute("d","");for(const id of ["scopeV","scopeI","scopeT"])$(id).textContent="";$("scopeInfo").textContent="Osciloscopio: sin señal.";return}
@@ -102,15 +128,21 @@ function renderSchematic(){
  components.forEach(c=>{
   const {x,y,axis,flip}=s.symbols[c.id],vertical=axis==="vertical",angle=(vertical?90:0)+(flip?180:0),g=el("g"),symbol=el("g",angle?{transform:`rotate(${angle} ${x} ${y})`}:{});
   const path=(d,extra={})=>symbol.append(el("path",{d,class:"sch-part",...extra}));
-  if(c.type==="resistor")path(`M${x-34} ${y}h9l6 -10 12 20 12 -20 12 20 6 -10h11`);
+  const box=()=>path(`M${x-34} ${y}h10 M${x+24} ${y}h10 M${x-24} ${y-9}h48v18h-48z`),upright=(text,size=15)=>g.append(el("text",{x,y:y+5,"text-anchor":"middle",class:"sch-label","font-size":size},text));
+  if(c.type==="resistor")box();
+  else if(c.type==="ldr"){box();path(`M${x-16} ${y-30}l10 14 M${x-12.5} ${y-17.5}l6.5 1.5l1 -6.5 M${x} ${y-30}l10 14 M${x+3.5} ${y-17.5}l6.5 1.5l1 -6.5`);}
+  else if(c.type==="ntc"){box();path(`M${x-20} ${y+18}h8L${x+18} ${y-18}`);}
+  else if(isMeter(c)){path(`M${x-34} ${y}h19 M${x+15} ${y}h19`);symbol.append(el("circle",{cx:x,cy:y,r:15,class:"sch-part"}));upright(c.type==="voltmeter"?"V":"A");}
+  else if(c.type==="diode")path(`M${x-34} ${y}h24v-12l20 12l-20 12v-12 M${x+10} ${y-12}v24 M${x+10} ${y}h24`);
+  else if(c.type==="button")path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y-(c.enabled?0:9)}h36 M${x} ${y-(c.enabled?0:9)}v-13 M${x-7} ${y-(c.enabled?13:22)}h14`);
   else if(c.type==="capacitor")path(`M${x-34} ${y}h28 M${x-6} ${y-16}v32 M${x+6} ${y-16}v32 M${x+6} ${y}h28`);
   else if(c.type==="inductor")path(`M${x-34} ${y}h6 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 h6`);
   else if(c.type==="switch")path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y}l${c.enabled?36:32} ${c.enabled?0:-17}`);
   else if(c.type==="led")path(`M${x-34} ${y}h24v-12l20 12l-20 12v-12 M${x+10} ${y-12}v24 M${x+10} ${y}h24 M${x-2} ${y-15}l7 -9m-5 1l5 -1l0 5 M${x+8} ${y-15}l7 -9m-5 1l5 -1l0 5`);
   else path(`M${x-34} ${y}h28 M${x-6} ${y-16}v32 M${x+6} ${y-8}v16 M${x+6} ${y}h28`);
   g.append(symbol);
-  const at=vertical?[{x:x+22,y:y-3},{x:x+22,y:y+14}]:[{x,y:y+34},{x,y:y+50}],anchor=vertical?"start":"middle";
-  g.append(el("text",{...at[0],"text-anchor":anchor,class:"sch-label"},ref(c)),el("text",{...at[1],"text-anchor":anchor,class:"sch-value"},valueText(c)));pg.append(g);
+  const side=c.type==="led"?38:24,at=vertical?[{x:x+side,y:y-3},{x:x+side,y:y+14}]:[{x,y:y+34},{x,y:y+50}],anchor=vertical?"start":"middle";
+  g.append(el("text",{...at[0],"text-anchor":anchor,class:"sch-label"},ref(c)),el("text",{...at[1],"text-anchor":anchor,class:"sch-value"},valueText(c,true)));pg.append(g);
  });
 }
 function fmt(n,d){return Number(n).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d})}
@@ -165,7 +197,7 @@ function loadMontage(id){
  const preset=model.buildPreset(id);remember();
  components=preset.components;wires=preset.wires;selected=null;selectedWire=null;pending=null;next=freeNumber();
  frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);
- draw({note:"Montaje cargado: "+preset.subject+" · "+preset.label+". Puedes modificarlo libremente."});
+ draw({note:"Montaje cargado: "+preset.label+(/[?.!]$/.test(preset.label)?"":".")+" Puedes modificarlo libremente."});
 }
 /* ---------- Guardar y abrir: un archivo en el equipo de quien lo usa; la página no guarda nada */
 function setName(value){montageName=value.trim().slice(0,model.LIMITS.name)||"Mi montaje";$("montageName").value=montageName}
@@ -193,11 +225,11 @@ function updateMontageLink(){const share=$("montageShare");if(share){share.disab
 function renderGuided(){
  const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();
  if(!guidedSession){
-  const montageHeading=document.createElement("div");montageHeading.className="guided-heading";montageHeading.textContent="MONTAJES PRECARGADOS · TIN1 / TIN2";host.append(montageHeading);
+  const montageHeading=document.createElement("div");montageHeading.className="guided-heading";montageHeading.textContent="MONTAJES PRECARGADOS";host.append(montageHeading);
   const presetSelect=document.createElement("select");presetSelect.id="montageSelect";presetSelect.className="guided-select";
   const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Selecciona asignatura y montaje…";presetSelect.append(placeholder);
-  for(const subject of ["TIN1","TIN2"]){
-   const group=document.createElement("optgroup");group.label=subject;
+  for(const subject of new Set(model.listPresets().map(p=>p.subject))){
+   const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica"}[subject]||subject;
    model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.lab+" · "+p.label;group.append(option)});
    presetSelect.append(group);
   }
@@ -268,17 +300,26 @@ function exitGuided(){
 
 /* ---------- Panel de la pieza seleccionada y listas */
 function setValue(c,value){c.value=value;draw({keepPanel:true})}
+function toggle(c){remember();c.enabled=!c.enabled;draw({note:title(c)+": "+valueText(c)+"."})}
+function colorEditor(c){
+ const row=node("div","property"),label=node("label",null,"Color"),select=node("select","guided-select");select.id="ledColor";label.htmlFor=select.id;
+ for(const [k,[v]] of Object.entries(model.LED_COLORS)){const o=node("option",null,k+" ("+fmtPlain(v)+" V)");o.value=k;select.append(o)}
+ if(!c.color){const o=node("option",null,"a medida ("+fmtPlain(c.value)+" V)");o.value="";select.prepend(o)}
+ select.value=c.color||"";select.addEventListener("change",()=>{if(!select.value)return;remember();model.setColor(c,select.value);draw()});
+ row.append(label,select);return row;
+}
+/** Valor de una pieza: número libre y deslizador por los valores habituales (en resistencias, la serie comercial E12). */
 function valueEditor(c){
- const unit=model.TYPES[c.type].unit,row=node("div","property"),label=node("label",null,"Valor ("+unit+")"),number=node("input"),range=node("input");
- const min=c.type==="resistor"?10:1,max=c.type==="supply"?12:1000;
- number.type="text";number.inputMode="decimal";number.id="valueNumber";label.htmlFor=number.id;number.value=String(c.value).replace(".",",");
- range.type="range";range.min=min;range.max=max;range.step=min;range.value=c.value;range.setAttribute("aria-label","Valor de "+ref(c)+" en "+unit);
- range.addEventListener("input",()=>{remember("value:"+c.id);number.value=range.value;number.removeAttribute("aria-invalid");setValue(c,Number(range.value))});
+ const b=model.BENCH[c.type],unit=b.unit,row=node("div","property"),label=node("label",null,"Valor ("+unit+")"),number=node("input"),range=node("input");
+ const nearest=v=>b.scale.reduce((m,x,i)=>Math.abs(x-v)<Math.abs(b.scale[m]-v)?i:m,0),show=v=>String(v).replace(".",",");
+ number.type="text";number.inputMode="decimal";number.id="valueNumber";label.htmlFor=number.id;number.value=show(c.value);
+ range.type="range";range.min=0;range.max=b.scale.length-1;range.step=1;range.value=nearest(c.value);range.setAttribute("aria-label","Valor de "+ref(c)+" en "+unit);range.setAttribute("aria-valuetext",show(c.value)+" "+unit);
+ range.addEventListener("input",()=>{const v=b.scale[Number(range.value)];remember("value:"+c.id);number.value=show(v);range.setAttribute("aria-valuetext",show(v)+" "+unit);number.removeAttribute("aria-invalid");setValue(c,v)});
  range.addEventListener("change",()=>{history.tag=null});
  number.addEventListener("change",()=>{
-  const v=Number(number.value.trim().replace(",","."));
-  if(!number.value.trim()||!(v>0&&v<=1e6)){number.setAttribute("aria-invalid","true");draw({keepPanel:true,note:"Escribe un valor mayor que 0 y hasta 1 000 000 "+unit+".",prompt:true});return}
-  number.removeAttribute("aria-invalid");remember();range.value=v;setValue(c,v);
+  const v=number.value.trim()?Number(number.value.trim().replace(",",".")):NaN,wrong=model.valueError(c,v);
+  if(wrong){number.setAttribute("aria-invalid","true");draw({keepPanel:true,note:wrong,prompt:true});return}
+  number.removeAttribute("aria-invalid");remember();range.value=nearest(v);setValue(c,v);
  });
  row.append(label,number,range);return row;
 }
@@ -287,17 +328,19 @@ function renderPanel(){
  const p=$("properties"),list=$("partsList"),cables=$("wiresList");p.replaceChildren();list.replaceChildren();cables.replaceChildren();
  const c=components.find(x=>x.id===selected);
  if(c){
-  p.append(node("b",null,c.label+" · "+ref(c)));
-  if(c.type==="switch")p.append(button(c.enabled?"Abrir":"Cerrar",()=>{remember();c.enabled=!c.enabled;draw()}));
-  else p.append(valueEditor(c));
+  p.append(node("b",null,title(c)));
+  const b=model.BENCH[c.type];
+  if(b.contact){const t=button(b.actions[c.enabled?0:1],()=>toggle(c));t.dataset.focus="k:"+c.id;p.append(t)}
+  else if(b.color)p.append(colorEditor(c));
+  else if(b.property)p.append(valueEditor(c));
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
   const own=wires.filter(w=>w.a.startsWith(c.id+":")||w.b.startsWith(c.id+":"));
-  p.append(button("Eliminar componente",()=>{remember();components=components.filter(x=>x!==c);wires=wires.filter(w=>!own.includes(w));selected=null;draw({note:c.label+" "+ref(c)+": eliminado con sus cables."})}));
+  p.append(button("Eliminar componente",()=>{remember();components=components.filter(x=>x!==c);wires=wires.filter(w=>!own.includes(w));selected=null;draw({note:title(c)+": eliminado con sus cables."})}));
  }else if(selectedWire)p.append(node("b",null,"Cable"),node("p",null,wireName(selectedWire)),button("Quitar este cable",()=>removeWire(selectedWire)));
  else p.textContent="Pulsa una pieza o un cable del banco.";
  components.forEach(x=>{
-  const item=node("div","part"),text=node("span",null,x.label+" "+ref(x)),r=node("small");r.dataset.reading=x.id;text.append(r);
-  const see=button("Ver",()=>{selected=x.id;selectedWire=null;draw()},"");see.dataset.focus="v:"+x.id;see.setAttribute("aria-label","Ver "+x.label+" "+ref(x));
+  const item=node("div","part"),text=node("span",null,title(x)),r=node("small");r.dataset.reading=x.id;text.append(r);
+  const see=button("Ver",()=>{selected=x.id;selectedWire=null;draw()},"");see.dataset.focus="v:"+x.id;see.setAttribute("aria-label","Ver "+title(x));
   item.append(text,see);list.append(item);
  });
  if(!components.length)list.append(node("p","empty","Aún no has añadido componentes."));
@@ -307,11 +350,14 @@ function renderPanel(){
 /** Lecturas de cada pieza, sin reconstruir el panel: así no se corta el arrastre del deslizador. */
 function renderReadings(){
  const ac=mode==="ac",tail=ac?" RMS":"";
- const text=c=>{const r=model.componentReading(lastResult,c,wires);return r?eng(r.voltage,"V")+tail+" · "+eng(r.current,"A")+tail+" · "+eng(r.power,"W"):null};
+ const q=(v,unit)=>v===null?"—":eng(v,unit)+(unit==="W"?"":tail);
+ const text=c=>{const r=model.componentReading(lastResult,c,wires);if(!r)return null;
+  return c.type==="voltmeter"?q(r.voltage,"V"):c.type==="ammeter"?q(r.current,"A"):q(r.voltage,"V")+" · "+q(r.current,"A")+" · "+q(r.power,"W")};
+ const extra=c=>{const o=model.sensorResistance(c);return o===null?"":"Resistencia ahora: "+eng(o,"Ω")+". "};
  components.forEach(c=>{const n=document.querySelector(`[data-reading="${CSS.escape(c.id)}"]`);if(n)n.textContent=text(c)??""});
  const c=components.find(x=>x.id===selected),r=c&&model.componentReading(lastResult,c,wires),box=$("selectedReading");
- if(box)box.textContent=text(c)??(c.type==="switch"?"Está "+valueText(c)+".":"Sin lectura.");
- $("meterDisplay").textContent=r?fmt(r.voltage,2)+" V"+tail:lastResult.ok&&!c?fmt(sourceVoltage,2)+" V"+tail:"—";
+ if(box)box.textContent=extra(c)+(text(c)??"Sin lectura.");
+ $("meterDisplay").textContent=r?(r.voltage===null?"—":fmt(r.voltage,2)+" V"+tail):lastResult.ok&&!c?fmt(sourceVoltage,2)+" V"+tail:"—";
  $("meterLabel").textContent=c?"En "+ref(c):"En bornes de la fuente";
 }
 
@@ -320,7 +366,7 @@ $("layoutOrientation").addEventListener("change",()=>{orientation=$("layoutOrien
 for(const [id,value] of [["modeDC","dc"],["modeAC","ac"]])$(id).addEventListener("click",()=>{if(mode===value)return;remember();setMode(value);draw()});
 $("frequency").addEventListener("change",()=>{remember();frequency=Number($("frequency").value);draw()});
 $("sourceVoltage").addEventListener("change",()=>{remember();sourceVoltage=Number($("sourceVoltage").value);draw()});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{remember();const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:c.label+" "+ref(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{remember();const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
 $("montageSave").addEventListener("click",saveMontage);$("montageOpen").addEventListener("click",()=>$("montageFile").click());
 $("montageFile").addEventListener("change",async()=>{const f=$("montageFile").files[0];$("montageFile").value="";if(f)await openMontage(f)});
 $("montageName").addEventListener("change",()=>setName($("montageName").value));
