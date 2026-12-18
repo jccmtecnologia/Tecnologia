@@ -17,6 +17,17 @@ function unsupportedReason(components,mode){
 /** Referencia visible: los componentes añadidos a mano tienen identificador numérico (R1, C2, D3…). */
 const PREFIX={resistor:"R",capacitor:"C",inductor:"L",switch:"S",led:"D",supply:"V"};
 function reference(c){return /^\d+$/.test(c.id)?PREFIX[c.type]+c.id:c.id;}
+/**
+ * Tensión, corriente y potencia de un componente dentro de un resultado válido (valores absolutos; RMS en CA).
+ * Devuelve null si no hay lectura: circuito sin resolver, pieza sin cables o interruptor.
+ */
+function componentReading(result,component,wires){
+ if(!result||!result.valid||component.type==="switch"||!wiredOnly([component],wires).length)return null;
+ const b=(result.branches||[]).find(x=>x.id===component.id);
+ if(!b)return{voltage:0,current:0,power:0}; // conectada, pero por ella no pasa corriente
+ return b.currentRms===undefined?{voltage:Math.abs(b.voltage),current:Math.abs(b.current),power:Math.abs(b.voltage*b.current)}
+  :{voltage:b.voltageRms,current:b.currentRms,power:Math.abs(b.activePower)<1e-12?0:b.activePower};
+}
 /** Tipos que el banco sabe calcular en cada modo. La interfaz lo avisa en la paleta. */
 function supportedModes(type){return["dc","ac"].filter(m=>TYPES[type]&&!UNSUPPORTED[m][type]);}
 function calculateCircuit(components,wires,sourceVoltage=6){
@@ -137,5 +148,5 @@ function buildPreset(id){
  return{...listPresets().find(item=>item.id===id),components:preset.parts.map(([type,componentId,value])=>{const c=makeComponent(type,componentId);c.value=value;return c}),wires:preset.wires.map(([a,b])=>({a,b}))};
 }
 
-const api={TYPES,supportedModes,reference,makeComponent,calculateCircuit,calculateACCircuit,PRESETS,listPresets,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
+const api={TYPES,supportedModes,reference,componentReading,makeComponent,calculateCircuit,calculateACCircuit,PRESETS,listPresets,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

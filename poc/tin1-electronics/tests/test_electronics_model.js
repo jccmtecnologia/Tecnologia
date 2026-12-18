@@ -108,3 +108,23 @@ for(const f of [freq,freq*(1+1e-15),freq*(1-1e-15)]){
 }
 x=M.calculateACCircuit([L,C],[w("SRC:0","L:0"),w("L:1","C:0"),w("C:1","SRC:1")],6,50);assert.equal(x.valid,true,"fuera de resonancia sí hay solución");
 console.log("PASS: piezas sueltas, avisos de modelo y resonancias ideales sin NaN.");
+
+// Lectura por componente: en serie suman las tensiones y en paralelo las corrientes
+{
+  const read=(p,res,id)=>M.componentReading(res,p.components.find(q=>q.id===id),p.wires);
+  let p=M.buildPreset("tin1-mixed-a"),res=M.calculateCircuit(p.components,p.wires,6);
+  const [r1,r2,r3]=["R1","R2","R3"].map(id=>read(p,res,id));
+  assert.ok(Math.abs(r1.voltage+r2.voltage-6)<1e-9);assert.ok(Math.abs(r2.voltage-r3.voltage)<1e-12);
+  assert.ok(Math.abs(r2.current+r3.current-r1.current)<1e-12);assert.ok(Math.abs(r1.power+r2.power+r3.power-res.power)<1e-12);
+  p=M.buildPreset("tin2-rlc-inductive");res=M.calculateACCircuit(p.components,p.wires,6,100);
+  const [a,l,c]=["R1","L1","C1"].map(id=>read(p,res,id));
+  assert.ok(Math.abs(Math.hypot(a.voltage,l.voltage-c.voltage)-6)<1e-9,"V² = VR² + (VL − VC)²");
+  assert.equal(l.power,0);assert.equal(c.power,0);assert.ok(Math.abs(a.power-res.power.active)<1e-12);
+  const loose=M.makeComponent("resistor","Z");assert.equal(M.componentReading(res,loose,p.wires),null);
+  assert.equal(M.componentReading({valid:false},loose,[w("Z:0","SRC:0")]),null);
+  p=M.buildPreset("tin1-ohm");p.components.push(loose);p.wires.push(w("Z:0","SRC:0"));res=M.calculateCircuit(p.components,p.wires,6);
+  assert.deepEqual(read(p,res,"Z"),{voltage:0,current:0,power:0},"rama abierta: sin corriente");
+}
+// Los nombres de los montajes son públicos (?montaje=…): no se cambian ni se borran
+assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,10),["tin1-ohm","tin1-series","tin1-parallel","tin1-mixed-a","tin1-mixed-b","tin2-wave","tin2-rlc-resonance","tin2-rlc-inductive","tin2-rlc-capacitive","tin2-rlc-parallel"]);
+console.log("PASS: lecturas por componente y nombres estables de los montajes.");

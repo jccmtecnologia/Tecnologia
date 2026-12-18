@@ -19,7 +19,7 @@ def ok(c, m):
 # 1. Lo publicado: todos los scripts de la página, iguales a la fuente y sin copias dentro del HTML
 html = open(os.path.join(POC, 'index.html'), encoding='utf-8').read()
 scripts = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)
-ok(len(scripts) == 6 and not re.search(r'<script>', html), f'página: seis scripts con archivo propio y ninguno incrustado {scripts}')
+ok(len(scripts) == 7 and not re.search(r'<script>', html), f'página: siete scripts con archivo propio y ninguno incrustado {scripts}')
 iguales = [f for f in ['index.html', *scripts] if os.path.isfile(os.path.join(DIST, f)) and filecmp.cmp(os.path.join(POC, f), os.path.join(DIST, f), False)]
 ok(len(iguales) == 1 + len(scripts), 'publicación: dist/ contiene la página y sus scripts, idénticos a poc/')
 if fails:
@@ -59,7 +59,7 @@ try:
         ok(len(ids) == 10 and not malos, f'diez montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '0,060 A' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
-        ok(pg.eval_on_selector_all('#wires path', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
+        ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
 
         # 3. Osciloscopio: la escala o el dibujo cambian con la señal
         vis = lambda: (pg.get_attribute('#scopeVoltage', 'd'), txt('#scopeInfo'))
@@ -75,6 +75,48 @@ try:
         ok(txt('#amps') == '0,060 A', 'un LED suelto no borra las lecturas')
         wire('SRC:0', '2:0'); wire('2:1', 'SRC:1')
         ok(txt('#amps') == '—' and 'LED' in txt('#message') and txt('#scopeInfo') == 'Osciloscopio: sin señal.', f'un LED conectado se avisa: {txt("#message")}')
+
+        # Lecturas por pieza y voltímetro que sigue a la selección
+        load('tin1-mixed-a')
+        filas = pg.eval_on_selector_all('#partsList small', 'n=>n.map(x=>x.textContent)')
+        ok(len(filas) == 3 and filas[0].startswith('2,59 V · 25,9 mA') and filas[1].startswith('3,41 V · 15,5 mA'), f'lecturas por pieza en el mixto: {filas}')
+        pg.locator('#partsList .part', has_text='R2').locator('button').click()
+        ok(svg('#meterDisplay') == '3,41 V' and svg('#meterLabel') == 'En R2' and txt('#volts') == '6,00 V', 'voltímetro dibujado: marca la tensión de la pieza elegida')
+
+        # Deslizador: se arrastra de principio a fin y cuenta como un solo cambio
+        load('tin1-ohm'); pg.click('#partsList button')
+        r = pg.locator('#properties input[type=range]'); r.scroll_into_view_if_needed(); b = r.bounding_box(); y = b['y'] + b['height'] / 2; x0 = b['x'] + 8 + (b['width'] - 16) * 90 / 990
+        pg.mouse.move(x0, y); pg.mouse.down(); vistos = []
+        for k in range(1, 7): pg.mouse.move(x0 + 18 * k, y); pg.wait_for_timeout(20); vistos.append(pg.input_value('#valueNumber'))
+        pg.mouse.up()
+        ok(len(set(vistos)) == 6 and txt('#amps') == f'{6 / float(vistos[-1]):.3f} A'.replace('.', ','), f'deslizador: sigue al ratón {vistos}')
+        pg.click('#undo'); ok(txt('#amps') == '0,060 A', 'deshacer: el arrastre entero es un solo cambio')
+        r = pg.locator('#properties input[type=range]'); r.focus(); pg.keyboard.press('ArrowRight'); pg.keyboard.press('ArrowRight')
+        ok(pg.input_value('#valueNumber') == '120' and pg.evaluate('document.activeElement.type') == 'range', 'deslizador: con el teclado conserva el foco')
+        pg.fill('#valueNumber', '47,5'); pg.press('#valueNumber', 'Enter'); ok(txt('#amps') == '0,126 A', 'valor escrito con coma decimal')
+        pg.fill('#valueNumber', '-5'); pg.press('#valueNumber', 'Enter')
+        ok('mayor que 0' in txt('#message') and txt('#amps') == '0,126 A', 'valor no válido: se avisa y no se aplica')
+
+        # Quitar un cable: desde el dibujo, desde la lista, y deshacer y rehacer
+        load('tin1-parallel')
+        pg.evaluate('document.querySelectorAll("#wires .wire-hit")[3].dispatchEvent(new MouseEvent("click",{bubbles:true}))')
+        ok('R2 B — fuente −' in txt('#properties') and pg.locator('.wire-group.selected').count() == 1, f'cable elegido en el dibujo: {txt("#message")}')
+        pg.click('text=Quitar este cable')
+        ok(txt('#wiresCount') == '3' and txt('#amps') == '0,060 A', 'cable quitado: queda solo la rama de R1')
+        pg.keyboard.press('Control+z'); ok(txt('#wiresCount') == '4' and txt('#amps') == '0,087 A', 'Ctrl+Z lo recupera')
+        pg.keyboard.press('Control+y'); ok(txt('#wiresCount') == '3', 'Ctrl+Y lo rehace')
+        pg.click('.wires-box summary'); pg.locator('#wiresList button').first.click(); ok(txt('#wiresCount') == '2', 'también se quita desde la lista')
+        pg.click('#reset'); pg.click('#undo'); pg.click('#undo'); pg.click('#undo')
+        ok(txt('#wiresCount') == '4', 'reiniciar el montaje se puede deshacer')
+
+        # Enlace directo a un montaje
+        for i in ids:
+            pg.goto(URL + '?montaje=' + i)
+            if txt('#amps') == '—' or pg.input_value('#montageSelect') != i or 'Montaje cargado' not in txt('#message'): malos.append(i)
+        ok(not malos, f'?montaje=: los diez montajes se abren por su dirección {malos}')
+        pg.click('#montageShare'); ok(URL + '?montaje=' + ids[-1] in txt('#montageLink'), 'copiar enlace: da la dirección del montaje elegido')
+        pg.goto(URL + '?montaje=<b>no-existe</b>')
+        ok('no existe' in txt('#message') and '<b>' in txt('#message') and pg.locator('#partsList .part').count() == 0, 'enlace a un montaje inexistente: se avisa')
 
         # 5. Montar la ley de Ohm solo con el teclado
         pg.reload(); pg.wait_for_timeout(200)
@@ -106,6 +148,35 @@ try:
         ok('1 de 2 comprobaciones' in t and 'XL y XC se compensan' in t and 'no se guardan' in t and 'registrad' not in t, 'práctica: el final cuenta los aciertos, muestra las respuestas y avisa de que no se guardan')
         pg.click('text=Salir y recuperar mi montaje libre')
         ok(pg.locator('#partsList .part').count() == 0, 'práctica: al salir vuelve el montaje anterior')
+
+        # 9. Móvil de 360 px: sin desbordar, terminales pulsables y ley de Ohm montada con el dedo
+        m = br.new_page(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
+        m.goto(URL); m.wait_for_timeout(200)
+        ok(m.evaluate('document.documentElement.scrollWidth') == 360, 'móvil: la página mide 360 px de ancho')
+        m.tap('[data-add=resistor]')
+        for t in ('SRC:0', '1:0', '1:1', 'SRC:1'):
+            h = m.locator(f'[data-terminal="{t}"] .hit'); h.scroll_into_view_if_needed(); b = h.bounding_box()
+            if min(b['width'], b['height']) < 24: fails.append(f'terminal {t} de {b["width"]:.0f} px')
+            m.touchscreen.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+        ok(m.inner_text('#amps') == '0,060 A', 'móvil: ley de Ohm montada con el dedo; zonas de pulsación de 24 px o más')
+        if os.environ.get('SHOTS'): m.screenshot(path=os.path.join(ROOT, 'shots', 'motor_movil.png'), full_page=True)
+
+        # 10. Placa simulada
+        a = br.new_page(); a.on('pageerror', lambda e: errs.append(str(e)))
+        a.add_init_script("Object.defineProperty(navigator,'serial',{value:{requestPort:async()=>({open:async()=>{},close:async()=>{},readable:new ReadableStream({start(c){window.__c=c}})})}})")
+        a.goto(URL); a.wait_for_timeout(200); st = lambda: a.inner_text('#arduinoStatus')
+        send = lambda x: (a.evaluate('s=>window.__c.enqueue(new TextEncoder().encode(s))', x), a.wait_for_timeout(50))
+        trama = '{"version":1,"type":"analog","board":"uno","channel":0,"raw":512,"max":1023,"value":0.500489}\n'
+        a.click('#arduinoConnect'); a.wait_for_timeout(60); send(trama[30:]); s1 = st(); send(trama)
+        ok('descartada' not in s1 and 'recibiendo' in st() and '50,0 %' in a.inner_text('#arduinoReading'), f'placa: la primera línea cortada no deja un error · {st()}')
+        send('basura\n'); s2 = st(); send(trama); ok('descartada' in s2 and 'recibiendo' in st(), 'placa: un error posterior se avisa y se borra con la siguiente lectura')
+        a.wait_for_timeout(3200); ok('no llegan lecturas' in st(), 'placa: avisa si deja de enviar')
+        a.evaluate('window.__c.close()'); a.wait_for_timeout(80)
+        ok('perdido la conexión' in st() and a.is_enabled('#arduinoConnect') and a.is_disabled('#arduinoDisconnect'), 'placa: si se corta, se avisa y se puede reconectar')
+        a.click('#arduinoConnect'); a.wait_for_timeout(60); send(trama); ok('recibiendo' in st(), 'placa: reconectada')
+        a.click('text=Cómo preparar la placa')
+        with a.expect_download() as d: a.click('#sketchDownload')
+        ok(d.value.suggested_filename == 'potentiometer_json_v1.ino' and filecmp.cmp(d.value.path(), os.path.join(POC, 'arduino', 'potentiometer_json_v1.ino'), False), 'placa: el programa descargado es el del repositorio')
         ok(not errs, f'sin errores de JavaScript {errs[:2]}')
         br.close()
 finally:

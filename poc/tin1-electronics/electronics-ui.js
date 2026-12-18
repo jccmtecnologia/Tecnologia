@@ -1,4 +1,4 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
+(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null;const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
 const ref=model.reference;
 function valueText(c){return c.type==="switch"?(c.enabled?"cerrado":"abierto"):Number(c.value).toLocaleString("es-ES")+" "+model.TYPES[c.type].unit}
@@ -26,35 +26,51 @@ function drawBoard(b){
 }
 /** Intro o Espacio equivalen a pulsar con el ratón. */
 function activable(node,handler){node.addEventListener("click",handler);node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();handler(e)}});return node}
-function terminalNode(id,point,label){
- const circle=el("circle",{cx:point.x,cy:point.y,r:9,class:"terminal"+(pending===id?" pending":""),tabindex:"0",role:"button","aria-label":label,"data-terminal":id});
- return activable(circle,e=>{e.stopPropagation();chooseTerminal(id);document.querySelector(`[data-terminal="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
+/** Terminal: círculo visible y, encima, una zona de pulsación mayor, desplazada hacia fuera de la pieza. */
+function terminalNode(id,point,label,centre){
+ const g=el("g",{class:"terminal"+(pending===id?" pending":""),tabindex:"0",role:"button","aria-pressed":String(pending===id),"aria-label":label,"data-terminal":id,"data-focus":"t:"+id});
+ const dx=centre?Math.sign(point.x-centre.x)*6:0,dy=centre?Math.sign(point.y-centre.y)*6:0;
+ g.append(el("circle",{cx:point.x,cy:point.y,r:9,class:"terminal-dot"}),el("circle",{cx:point.x+dx,cy:point.y+dy,r:centre?20:18,class:"hit"}));
+ return activable(g,e=>{e.stopPropagation();chooseTerminal(id)});
 }
-function draw(){
+/** Redibuja banco, esquema y lecturas. `note` es un aviso; si el circuito no tiene lecturas normales, se añade el motivo salvo que
+ *  el aviso sea una indicación en curso (`prompt`). `keepPanel` no reconstruye el panel de la pieza. */
+function draw({note,prompt=false,keepPanel=false}={}){
+ const focused=document.activeElement?.closest?.("[data-focus]")?.dataset.focus;
  bench=layoutEngine.layoutBench(components,wires,orientation);
  const wg=$("wires"),pg=$("parts"),tg=$("terminals");wg.replaceChildren();pg.replaceChildren();tg.replaceChildren();
  svg.setAttribute("viewBox",`0 0 ${bench.width} ${bench.height}`);drawBoard(bench.board);
- bench.routes.forEach(r=>{if(r)wg.append(el("path",{d:"M"+r.points.map(p=>p.x+" "+p.y).join("L"),class:"wire "+r.role}))});
+ bench.routes.forEach((r,i)=>{if(!r)return;
+  const d="M"+r.points.map(p=>p.x+" "+p.y).join("L"),g=el("g",{class:"wire-group"+(selectedWire===wires[i]?" selected":"")});
+  g.append(el("path",{d,class:"wire "+r.role}),el("path",{d,class:"wire-hit"}));g.addEventListener("click",()=>{selectWire(wires[i])});
+  wg.append(g);
+ });
+ const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
  tg.append(terminalNode("SRC:0",bench.points["SRC:0"],"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],"Fuente principal, negativo"));
  components.forEach(c=>{
-  const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-label":c.label+" "+ref(c)+", "+valueText(c)});
+  const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":c.label+" "+ref(c)+", "+valueText(c),"data-focus":"c:"+c.id});
+  g.append(el("rect",{x:x-34,y:y-34,width:68,height:84,class:"hit"}));
   const symbol=el("g",bench.axis==="vertical"?{transform:`rotate(90 ${x} ${y})`}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
   const side=bench.axis==="vertical";
   g.append(el("text",{x:side?x+20:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c))));
-  activable(g,()=>{selected=c.id;draw()});pg.append(g);
-  c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],c.label+" "+ref(c)+", terminal "+t.name)));
+  activable(g,()=>{selected=c.id;selectedWire=null;draw()});pg.append(g);
+  c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],c.label+" "+ref(c)+", terminal "+t.name,{x,y})));
  });
  const result=mode==="dc"?model.calculateCircuit(components,wires,sourceVoltage):model.calculateACCircuit(components,wires,sourceVoltage,frequency),ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
  lastResult=result;renderScope(result);renderSchematic();
  $("sourceLabel").textContent=ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
  $("sourceDisplay").textContent=Number.isFinite(sourceVoltage)?volts:"—";
- $("meterDisplay").textContent=$("volts").textContent=result.valid?volts:"—";
+ $("volts").textContent=result.valid?volts:"—";
  $("amps").textContent=result.valid?fmt(ac?result.currentRms:result.current,3)+" A"+(ac?" RMS":""):"—";
- $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia";
+ $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia total";
  $("thirdValue").textContent=!result.valid?"—":ac?(result.power.powerFactor===null?"—":fmt(result.power.powerFactor,3)):fmt(result.power,3)+" W";
  const z=result.impedance;
- $("message").textContent=result.valid&&ac&&z.phaseDeg!==null?result.reason+" · Z="+fmt(z.magnitude,2)+" Ω · φ="+fmt(z.phaseDeg,1)+"° · P="+fmt(result.power.active,3)+" W · Q="+fmt(result.power.reactive,3)+" var":result.reason;
- renderPalette();render();
+ const summary=result.valid&&ac&&z.phaseDeg!==null?result.reason+" · Z="+fmt(z.magnitude,2)+" Ω · φ="+fmt(z.phaseDeg,1)+"° · P="+fmt(result.power.active,3)+" W · Q="+fmt(result.power.reactive,3)+" var":result.reason;
+ const explain=!prompt&&wires.length>0&&(!result.valid||(ac&&z.phaseDeg===null));
+ $("message").textContent=note===undefined?summary:note+(explain?" "+summary:"");
+ renderPalette();if(!keepPanel)renderPanel();renderReadings();
+ $("undo").disabled=!history.past.length;$("redo").disabled=!history.future.length;
+ if(focused)document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
 }
 /** La paleta avisa de qué sabe calcular el banco con cada pieza. */
 function renderPalette(){document.querySelectorAll("[data-modes]").forEach(n=>{const m=model.supportedModes(n.dataset.modes);n.textContent=m.length===2?"":m.length?"solo en corriente "+(m[0]==="dc"?"continua":"alterna"):"aún sin cálculo"})}
@@ -95,18 +111,63 @@ function renderSchematic(){
  });
 }
 function fmt(n,d){return Number(n).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d})}
-function chooseTerminal(id){if(!pending){pending=id;$("message").textContent="Terminal inicial seleccionado. Ahora elige el terminal de destino.";draw();return}if(pending===id){pending=null;draw();return}if(wires.some(w=>(w.a===pending&&w.b===id)||(w.a===id&&w.b===pending))){pending=null;$("message").textContent="Esos terminales ya están conectados.";draw();return}wires.push({a:pending,b:id});pending=null;draw();}
+function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function button(label,handler,className="action"){const b=node("button",className,label);b.type="button";b.addEventListener("click",handler);return b}
+const guidedButton=(label,handler)=>button(label,handler);
 
-function guidedButton(label,handler){const b=document.createElement("button");b.className="action";b.textContent=label;b.addEventListener("click",handler);return b}
-function loadMontage(id){
- const preset=model.buildPreset(id);
- components=preset.components;wires=preset.wires;selected=null;pending=null;next=components.length+1;
- mode=preset.mode;frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;
- $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
- $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
- $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;
- draw();$("message").textContent="Montaje cargado: "+preset.subject+" · "+preset.label+". Puedes modificarlo libremente.";
+/* ---------- Deshacer y rehacer: copias del montaje antes de cada cambio */
+const history={past:[],future:[],tag:null};
+function snapshot(){return JSON.stringify({components,wires,next,mode,frequency,sourceVoltage})}
+/** Guarda el estado anterior a un cambio. Los cambios seguidos con la misma etiqueta (arrastrar un deslizador) cuentan como uno. */
+function remember(tag=null){
+ if(tag&&tag===history.tag)return;
+ history.past.push(snapshot());if(history.past.length>100)history.past.shift();history.future=[];history.tag=tag;
 }
+function travel(from,to,note){
+ if(!from.length)return;
+ to.push(snapshot());const s=JSON.parse(from.pop());
+ components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;history.tag=null;
+ selected=components.some(c=>c.id===selected)?selected:null;selectedWire=null;pending=null;setMode(s.mode);draw({note});
+}
+const undo=()=>travel(history.past,history.future,"Cambio deshecho."),redo=()=>travel(history.future,history.past,"Cambio rehecho.");
+
+function setMode(value){
+ mode=value;const dc=mode==="dc";
+ $("modeDC").classList.toggle("primary",dc);$("modeAC").classList.toggle("primary",!dc);
+ $("modeDC").setAttribute("aria-pressed",String(dc));$("modeAC").setAttribute("aria-pressed",String(!dc));
+ $("frequency").disabled=dc;$("frequency").value=Number(frequency.toPrecision(6));$("sourceVoltage").value=sourceVoltage;
+}
+
+/* ---------- Cables */
+function terminalName(id){
+ if(id==="SRC:0")return"fuente +";if(id==="SRC:1")return"fuente −";
+ const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
+}
+function wireName(w){return terminalName(w.a)+" — "+terminalName(w.b)}
+function selectWire(w){selectedWire=w;selected=null;draw({note:"Cable seleccionado: "+wireName(w)+".",prompt:true})}
+function removeWire(w){remember();const name=wireName(w);wires=wires.filter(x=>x!==w);selectedWire=null;draw({note:"Cable quitado: "+name+"."})}
+function chooseTerminal(id){
+ if(!pending){pending=id;draw({note:"Has elegido "+terminalName(id)+". Elige ahora el otro terminal.",prompt:true});return}
+ if(pending===id){pending=null;draw({note:"Conexión cancelada.",prompt:true});return}
+ const from=pending;pending=null;
+ if(wires.some(w=>(w.a===from&&w.b===id)||(w.a===id&&w.b===from))){draw({note:"Esos terminales ya están unidos por un cable.",prompt:true});return}
+ remember();wires.push({a:from,b:id});draw();
+}
+
+/* ---------- Montajes */
+function montageUrl(id){const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("montaje",id);return u.href}
+function loadMontage(id){
+ const preset=model.buildPreset(id);remember();
+ components=preset.components;wires=preset.wires;selected=null;selectedWire=null;pending=null;next=components.length+1;
+ frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setMode(preset.mode);
+ draw({note:"Montaje cargado: "+preset.subject+" · "+preset.label+". Puedes modificarlo libremente."});
+}
+async function copyText(text,source,done,hint){
+ try{await navigator.clipboard.writeText(text);hint.textContent=done}
+ catch(_){const r=document.createRange();r.selectNodeContents(source);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);hint.textContent="Texto seleccionado: cópialo con el menú o con Ctrl+C."}
+}
+/** El enlace solo se ofrece con un montaje elegido. */
+function updateMontageLink(){const share=$("montageShare");if(share){share.disabled=!$("montageSelect").value;$("montageLink").hidden=true}}
 function renderGuided(){
  const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();
  if(!guidedSession){
@@ -118,13 +179,17 @@ function renderGuided(){
    model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.lab+" · "+p.label;group.append(option)});
    presetSelect.append(group);
   }
-  const load=guidedButton("Cargar montaje",()=>{if(presetSelect.value)loadMontage(presetSelect.value)});
-  host.append(presetSelect,load);
+  presetSelect.setAttribute("aria-label","Montaje precargado");presetSelect.addEventListener("change",updateMontageLink);
+  const actions=node("div","actions"),link=node("p","guided-hint");link.id="montageLink";link.hidden=true;
+  const share=button("Copiar enlace al montaje",()=>{const id=presetSelect.value;if(!id)return;const text=node("span",null,montageUrl(id)),done=node("span");link.replaceChildren(text,document.createTextNode(" "),done);link.hidden=false;copyText(montageUrl(id),text,"(enlace copiado)",done)});
+  share.id="montageShare";share.disabled=true;
+  actions.append(button("Cargar montaje",()=>{if(presetSelect.value)loadMontage(presetSelect.value)}),share);
+  host.append(presetSelect,actions,link);
   const montageHint=document.createElement("p");montageHint.className="guided-hint";montageHint.textContent="Los montajes se cargan en el banco editable. Puedes cambiar componentes, conexiones, tensión y frecuencia después de cargarlos.";host.append(montageHint);
  }
  const heading=document.createElement("div");heading.className="guided-heading";heading.textContent="PRÁCTICAS GUIADAS";host.append(heading);
  if(!guidedSession){
-  const select=document.createElement("select");select.id="guidedSelect";select.className="guided-select";
+  const select=document.createElement("select");select.id="guidedSelect";select.setAttribute("aria-label","Práctica guiada");select.className="guided-select";
   window.GuidedExperiments.list().forEach(e=>{const o=document.createElement("option");o.value=e.id;o.textContent=e.title+" · "+e.level;select.append(o)});
   const start=guidedButton("Iniciar práctica",()=>startGuided(select.value));host.append(select,start);
   const hint=document.createElement("p");hint.className="guided-hint";hint.textContent="El modo guiado carga un montaje de práctica y conserva temporalmente tu montaje libre para restaurarlo al salir.";host.append(hint);return;
@@ -137,10 +202,7 @@ function renderGuided(){
   done.className="guided-feedback";done.textContent="Has terminado la práctica: "+s.passed+" de "+s.total+" comprobaciones correctas."+(s.passed<s.total?" Revisa las que faltan.":"");
   answers.className="guided-answers";answers.textContent=s.text;
   note.className="guided-hint";note.textContent="Tus respuestas no se guardan al salir. Cópialas si tienes que entregarlas.";
-  host.append(done,answers,note,guidedButton("Copiar mis respuestas",async()=>{
-   try{await navigator.clipboard.writeText(s.text);note.textContent="Respuestas copiadas."}
-   catch(_){const r=document.createRange();r.selectNodeContents(answers);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);note.textContent="Texto seleccionado: cópialo con el menú o con Ctrl+C."}
-  }));
+  host.append(done,answers,note,guidedButton("Copiar mis respuestas",()=>copyText(s.text,answers,"Respuestas copiadas.",note)));
   host.append(guidedButton("Salir y recuperar mi montaje libre",exitGuided));return;
  }
  const step=experiment.steps[guidedSession.currentStep];
@@ -166,41 +228,118 @@ function renderGuided(){
 }
 function startGuided(id){
  const experiment=window.GuidedExperiments.get(id);
- guidedBackup={components:JSON.parse(JSON.stringify(components)),wires:JSON.parse(JSON.stringify(wires)),next,selected,mode,frequency,sourceVoltage};
+ guidedBackup={state:snapshot(),selected,past:history.past,future:history.future};history.past=[];history.future=[];history.tag=null;
  guidedSession=window.GuidedExperiments.createSession(id);
  components=experiment.circuit.components.map(c=>{const item=model.makeComponent(c.type,c.id);item.value=c.value;return item});
  wires=experiment.circuit.wires.map(w=>({a:w[0],b:w[1]}));
- next=Math.max(1,...components.map(c=>Number(c.id.replace(/^\D+/,""))+1||1));selected=null;pending=null;
- mode=experiment.mode;frequency=experiment.circuit.frequency||50;sourceVoltage=experiment.circuit.sourceVoltageRms||experiment.circuit.sourceVoltage||6;
- $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
- $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
- $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;
- draw();renderGuided();
+ next=Math.max(1,...components.map(c=>Number(c.id.replace(/^\D+/,""))+1||1));selected=null;selectedWire=null;pending=null;
+ frequency=experiment.circuit.frequency||50;sourceVoltage=experiment.circuit.sourceVoltageRms||experiment.circuit.sourceVoltage||6;
+ setMode(experiment.mode);draw();renderGuided();
 }
 function exitGuided(){
- if(guidedBackup){components=guidedBackup.components;wires=guidedBackup.wires;next=guidedBackup.next;selected=guidedBackup.selected;mode=guidedBackup.mode;frequency=guidedBackup.frequency;sourceVoltage=guidedBackup.sourceVoltage;}
- guidedBackup=null;guidedSession=null;pending=null;
- $("modeDC").classList.toggle("primary",mode==="dc");$("modeAC").classList.toggle("primary",mode==="ac");
- $("modeDC").setAttribute("aria-pressed",String(mode==="dc"));$("modeAC").setAttribute("aria-pressed",String(mode==="ac"));
- $("frequency").disabled=mode!=="ac";$("frequency").value=frequency;$("sourceVoltage").value=sourceVoltage;draw();renderGuided();
+ if(guidedBackup){
+  const s=JSON.parse(guidedBackup.state);components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;
+  selected=guidedBackup.selected;history.past=guidedBackup.past;history.future=guidedBackup.future;history.tag=null;setMode(s.mode);
+ }
+ guidedBackup=null;guidedSession=null;selectedWire=null;pending=null;draw();renderGuided();
 }
 
-function render(){const p=$("properties"),list=$("partsList");p.replaceChildren();list.replaceChildren();if(selected){const c=components.find(x=>x.id===selected);if(c){const title=document.createElement("b");title.textContent=c.label+" · "+ref(c);p.append(title);const row=document.createElement("div");row.className="property";const label=document.createElement("label");label.textContent="Valor";const out=document.createElement("output");out.textContent=c.value+" "+model.TYPES[c.type].unit;label.append(out);row.append(label);if(c.type!=="switch"){const input=document.createElement("input");input.type="range";input.min=c.type==="resistor"?10:1;input.max=c.type==="resistor"?1000: c.type==="supply"?12:1000;input.step=c.type==="resistor"?10:1;input.value=c.value;input.addEventListener("input",()=>{c.value=Number(input.value);out.textContent=c.value+" "+model.TYPES[c.type].unit;draw()});row.append(input)}else{const b=document.createElement("button");b.className="action";b.textContent=c.enabled?"Abrir":"Cerrar";b.addEventListener("click",()=>{c.enabled=!c.enabled;render();draw()});row.append(b)}p.append(row);const del=document.createElement("button");del.className="action";del.textContent="Eliminar componente";del.addEventListener("click",()=>{components=components.filter(x=>x.id!==c.id);wires=wires.filter(w=>!w.a.startsWith(c.id+":")&&!w.b.startsWith(c.id+":"));selected=null;draw()});p.append(del)}}else p.textContent="Selecciona un componente de la placa para editar sus propiedades.";
-components.forEach(c=>{const item=document.createElement("div");item.className="part";const name=document.createElement("span");name.textContent=c.label+" "+ref(c);const b=document.createElement("button");b.textContent="Ver";b.addEventListener("click",()=>{selected=c.id;render();draw()});item.append(name,b);list.append(item)});if(!components.length)list.textContent="Aún no has añadido componentes."}
-$("layoutOrientation").addEventListener("change",()=>{orientation=$("layoutOrientation").value;draw()});$("modeDC").addEventListener("click",()=>{mode="dc";$("modeDC").classList.add("primary");$("modeAC").classList.remove("primary");$("modeDC").setAttribute("aria-pressed","true");$("modeAC").setAttribute("aria-pressed","false");$("frequency").disabled=true;draw()});$("modeAC").addEventListener("click",()=>{mode="ac";$("modeAC").classList.add("primary");$("modeDC").classList.remove("primary");$("modeAC").setAttribute("aria-pressed","true");$("modeDC").setAttribute("aria-pressed","false");$("frequency").disabled=false;draw()});$("frequency").addEventListener("change",()=>{frequency=Number($("frequency").value);draw()});$("sourceVoltage").addEventListener("change",()=>{sourceVoltage=Number($("sourceVoltage").value);draw()});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;draw()}));
-$("wireMode").addEventListener("click",()=>{$("message").textContent="Pulsa un terminal de componente y después el terminal con el que quieres conectarlo.";pending=null});
-$("clearWires").addEventListener("click",()=>{wires=[];pending=null;draw()});$("reset").addEventListener("click",()=>{components=[];wires=[];selected=null;pending=null;next=1;draw()});
-function setArduinoStatus(text){const node=$("arduinoStatus");if(node)node.textContent=text}
-$("arduinoConnect").addEventListener("click",async()=>{
- if(!window.EducAppArduinoSerial){setArduinoStatus("Adaptador serie no disponible.");return}
- if(!arduino)arduino=new window.EducAppArduinoSerial.ArduinoSerial({
-  onStatus:status=>{setArduinoStatus(status==="connected"?"Placa conectada · 115200 baudios":"Placa desconectada");$("arduinoConnect").disabled=status==="connected";$("arduinoDisconnect").disabled=status!=="connected"},
-  onData:data=>{$("arduinoReading").textContent="A"+data.channel+" · "+data.raw+"/"+data.max+" · "+(data.value*100).toFixed(1)+" % · "+data.board},
-  onError:error=>setArduinoStatus("Trama/serie: "+error.message)
+/* ---------- Panel de la pieza seleccionada y listas */
+function setValue(c,value){c.value=value;draw({keepPanel:true})}
+function valueEditor(c){
+ const unit=model.TYPES[c.type].unit,row=node("div","property"),label=node("label",null,"Valor ("+unit+")"),number=node("input"),range=node("input");
+ const min=c.type==="resistor"?10:1,max=c.type==="supply"?12:1000;
+ number.type="text";number.inputMode="decimal";number.id="valueNumber";label.htmlFor=number.id;number.value=String(c.value).replace(".",",");
+ range.type="range";range.min=min;range.max=max;range.step=min;range.value=c.value;range.setAttribute("aria-label","Valor de "+ref(c)+" en "+unit);
+ range.addEventListener("input",()=>{remember("value:"+c.id);number.value=range.value;number.removeAttribute("aria-invalid");setValue(c,Number(range.value))});
+ range.addEventListener("change",()=>{history.tag=null});
+ number.addEventListener("change",()=>{
+  const v=Number(number.value.trim().replace(",","."));
+  if(!number.value.trim()||!(v>0&&v<=1e6)){number.setAttribute("aria-invalid","true");draw({keepPanel:true,note:"Escribe un valor mayor que 0 y hasta 1 000 000 "+unit+".",prompt:true});return}
+  number.removeAttribute("aria-invalid");remember();range.value=v;setValue(c,v);
  });
- try{setArduinoStatus("Solicitando permiso de puerto…");await arduino.connect()}catch(error){setArduinoStatus(error.message);$("arduinoConnect").disabled=false;$("arduinoDisconnect").disabled=true}
+ row.append(label,number,range);return row;
+}
+function wireRow(w){const item=node("div","part");item.append(node("span",null,wireName(w)),button("Quitar",()=>removeWire(w),""));item.lastChild.setAttribute("aria-label","Quitar el cable "+wireName(w));return item}
+function renderPanel(){
+ const p=$("properties"),list=$("partsList"),cables=$("wiresList");p.replaceChildren();list.replaceChildren();cables.replaceChildren();
+ const c=components.find(x=>x.id===selected);
+ if(c){
+  p.append(node("b",null,c.label+" · "+ref(c)));
+  if(c.type==="switch")p.append(button(c.enabled?"Abrir":"Cerrar",()=>{remember();c.enabled=!c.enabled;draw()}));
+  else p.append(valueEditor(c));
+  const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
+  const own=wires.filter(w=>w.a.startsWith(c.id+":")||w.b.startsWith(c.id+":"));
+  p.append(button("Eliminar componente",()=>{remember();components=components.filter(x=>x!==c);wires=wires.filter(w=>!own.includes(w));selected=null;draw({note:c.label+" "+ref(c)+": eliminado con sus cables."})}));
+ }else if(selectedWire)p.append(node("b",null,"Cable"),node("p",null,wireName(selectedWire)),button("Quitar este cable",()=>removeWire(selectedWire)));
+ else p.textContent="Pulsa una pieza o un cable del banco.";
+ components.forEach(x=>{
+  const item=node("div","part"),text=node("span",null,x.label+" "+ref(x)),r=node("small");r.dataset.reading=x.id;text.append(r);
+  const see=button("Ver",()=>{selected=x.id;selectedWire=null;draw()},"");see.dataset.focus="v:"+x.id;see.setAttribute("aria-label","Ver "+x.label+" "+ref(x));
+  item.append(text,see);list.append(item);
+ });
+ if(!components.length)list.append(node("p","empty","Aún no has añadido componentes."));
+ $("wiresCount").textContent=wires.length;wires.forEach(w=>cables.append(wireRow(w)));
+ if(!wires.length)cables.append(node("p","empty","Aún no hay cables."));
+}
+/** Lecturas de cada pieza, sin reconstruir el panel: así no se corta el arrastre del deslizador. */
+function renderReadings(){
+ const ac=mode==="ac",tail=ac?" RMS":"";
+ const text=c=>{const r=model.componentReading(lastResult,c,wires);return r?eng(r.voltage,"V")+tail+" · "+eng(r.current,"A")+tail+" · "+eng(r.power,"W"):null};
+ components.forEach(c=>{const n=document.querySelector(`[data-reading="${CSS.escape(c.id)}"]`);if(n)n.textContent=text(c)??""});
+ const c=components.find(x=>x.id===selected),r=c&&model.componentReading(lastResult,c,wires),box=$("selectedReading");
+ if(box)box.textContent=text(c)??(c.type==="switch"?"Está "+valueText(c)+".":"Sin lectura.");
+ $("meterDisplay").textContent=r?fmt(r.voltage,2)+" V"+tail:lastResult.valid&&!c?fmt(sourceVoltage,2)+" V"+tail:"—";
+ $("meterLabel").textContent=c?"En "+ref(c):"En bornes de la fuente";
+}
+
+/* ---------- Controles */
+$("layoutOrientation").addEventListener("change",()=>{orientation=$("layoutOrientation").value;draw()});
+for(const [id,value] of [["modeDC","dc"],["modeAC","ac"]])$(id).addEventListener("click",()=>{if(mode===value)return;remember();setMode(value);draw()});
+$("frequency").addEventListener("change",()=>{remember();frequency=Number($("frequency").value);draw()});
+$("sourceVoltage").addEventListener("change",()=>{remember();sourceVoltage=Number($("sourceVoltage").value);draw()});
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{remember();const c=model.makeComponent(b.dataset.add,String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:c.label+" "+ref(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
+$("undo").addEventListener("click",undo);$("redo").addEventListener("click",redo);
+$("clearWires").addEventListener("click",()=>{if(!wires.length)return;remember();wires=[];selectedWire=null;pending=null;draw({note:"Cables borrados. Puedes deshacerlo."})});
+$("reset").addEventListener("click",()=>{if(!components.length&&!wires.length)return;remember();components=[];wires=[];selected=null;selectedWire=null;pending=null;next=1;draw({note:"Banco vacío. Puedes deshacerlo."})});
+document.addEventListener("keydown",e=>{
+ const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="range";
+ if(e.key==="Escape"&&pending){pending=null;draw({note:"Conexión cancelada.",prompt:true});return}
+ if(typing||!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(k==="z"&&!e.shiftKey){e.preventDefault();undo()}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo()}
 });
-$("arduinoDisconnect").addEventListener("click",async()=>{if(arduino)await arduino.disconnect()});
+
+/* ---------- Placa Arduino */
+let quietTimer=null;
+function setArduinoStatus(text){$("arduinoStatus").textContent=text}
+function setArduinoConnected(on){$("arduinoConnect").disabled=on;$("arduinoDisconnect").disabled=!on}
+function expectReading(){clearTimeout(quietTimer);quietTimer=setTimeout(()=>setArduinoStatus("Placa conectada, pero no llegan lecturas. ¿Has cargado el programa en la placa?"),3000)}
+$("arduinoConnect").addEventListener("click",async()=>{
+ if(!arduino)arduino=new window.EducAppArduinoSerial.ArduinoSerial({
+  onStatus:status=>{
+   setArduinoConnected(status==="connected");clearTimeout(quietTimer);
+   if(status==="connected"){setArduinoStatus("Placa conectada. Esperando lecturas…");expectReading()}
+   else setArduinoStatus(status==="lost"?"Se ha perdido la conexión con la placa. Revisa el cable y vuelve a conectarla.":"Placa desconectada.");
+  },
+  onData:data=>{setArduinoStatus("Placa conectada: recibiendo lecturas.");expectReading();$("arduinoReading").textContent="A"+data.channel+" · "+data.raw+"/"+data.max+" · "+fmt(data.value*100,1)+" % · "+data.board},
+  onError:error=>setArduinoStatus("Lectura descartada: "+error.message)
+ });
+ try{setArduinoStatus("Elige el puerto de la placa…");await arduino.connect()}
+ catch(error){setArduinoConnected(false);setArduinoStatus(error.name==="NotFoundError"?"No has elegido ningún puerto.":error.message)}
+});
+$("arduinoDisconnect").addEventListener("click",()=>arduino?.disconnect());
+$("sketchSource").textContent=window.ArduinoSketch.source;
+$("sketchCopy").addEventListener("click",()=>copyText(window.ArduinoSketch.source,$("sketchSource"),"Programa copiado.",$("sketchHint")));
+$("sketchDownload").addEventListener("click",()=>{
+ const a=node("a");a.href=URL.createObjectURL(new Blob([window.ArduinoSketch.source],{type:"text/plain"}));a.download=window.ArduinoSketch.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+/* ---------- Arranque: ?montaje=<nombre> abre un montaje */
 draw();renderGuided();
+const asked=new URLSearchParams(location.search).get("montaje");
+if(asked!==null){
+ if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];draw({note:$("message").textContent});$("montageSelect").value=asked;updateMontageLink()}
+ else draw({note:"El enlace pide un montaje que no existe («"+asked.slice(0,40)+"»). Elige uno de la lista."});
+}
 })();
