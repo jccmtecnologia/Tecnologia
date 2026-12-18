@@ -23,7 +23,12 @@ const CATALOG={
  voltmeter:{label:"Voltímetro",terminals:two("+","−","positive","negative"),modelId:"voltmeter.ideal",modes:["dc","ac"],properties:{}},
  ammeter:{label:"Amperímetro",terminals:two("+","−","positive","negative"),modelId:"ammeter.ideal",modes:["dc","ac"],properties:{}},
  led:{label:"LED",terminals:two("Ánodo","Cátodo","positive","negative"),modelId:"led.drop",modes:["dc"],limits:LED_LIMITS,properties:{forwardVoltage:{...positive("la tensión directa"),unit:"V"}}},
- supply:{label:"Segunda fuente",terminals:two("+","−","positive","negative"),modelId:null,modes:[],properties:{voltage:{...positive("la tensión"),unit:"V"}}}
+ supply:{label:"Segunda fuente",terminals:two("+","−","positive","negative"),modelId:"source.ideal",modes:["dc"],properties:{voltage:{...positive("la tensión"),unit:"V"}}},
+ // De tres terminales: los dos primeros son el camino principal y el tercero, el de control
+ potentiometer:{label:"Potenciómetro",terminals:[...two("A","B"),{name:"Cursor",role:"control"}],modelId:"potentiometer.linear",modes:["dc","ac"],
+  properties:{resistance:{...positive("la resistencia"),unit:"Ω"},position:{type:"number",min:0,max:1,label:"la posición del cursor",unit:""}}},
+ transistor:{label:"Transistor NPN",terminals:[...two("Colector","Emisor"),{name:"Base",role:"control"}],modelId:"npn.switch",modes:["dc"],properties:{gain:{...positive("la ganancia"),unit:""}}},
+ motor:{label:"Motor",terminals:two("+","−"),modelId:"motor.resistive",modes:["dc"],properties:{ratedVoltage:{...positive("la tensión nominal"),unit:"V"},ratedCurrent:{...positive("la corriente nominal"),unit:"A"}}}
 };
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==="object")freeze(v)});return Object.freeze(o)};
 freeze(CATALOG);

@@ -51,7 +51,7 @@ try:
         def volts(v):
             pg.fill('#sourceVoltage', str(v)); pg.press('#sourceVoltage', 'Tab')
 
-        # 2. Los diez montajes: lecturas, símbolos y textos
+        # 2. Los montajes: lecturas, símbolos y textos
         ids = pg.eval_on_selector_all('#montageSelect option', 'o=>o.map(x=>x.value).filter(Boolean)')
         malos = []
         for i in ids:
@@ -60,7 +60,7 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 16 and not malos, f'dieciséis montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 19 and not malos, f'diecinueve montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
@@ -73,12 +73,12 @@ try:
         ok(d != e and 'ms/div' in txt('#scopeInfo'), 'osciloscopio: tensión y corriente en fase no se tapan')
 
         # 4. Piezas que el banco no calcula
-        pal = {k: svg(f'[data-modes="{k}"]') for k in ('resistor', 'capacitor', 'inductor', 'switch', 'led', 'supply')}
-        ok(pal == {'resistor': '', 'capacitor': 'solo en alterna', 'inductor': 'solo en alterna', 'switch': '', 'led': 'solo en continua', 'supply': 'aún sin cálculo'}, 'paleta: avisa de qué se calcula con cada pieza')
-        load('tin1-ohm'); pg.click('[data-add=supply]')
+        pal = {k: svg(f'[data-modes="{k}"]') for k in ('resistor', 'capacitor', 'inductor', 'switch', 'led', 'supply', 'motor', 'transistor', 'potentiometer')}
+        ok(pal == {'resistor': '', 'capacitor': 'solo en alterna', 'inductor': 'solo en alterna', 'switch': '', 'led': 'solo en continua', 'supply': 'solo en continua', 'motor': 'solo en continua', 'transistor': 'solo en continua', 'potentiometer': ''}, 'paleta: avisa de qué se calcula con cada pieza')
+        load('tin1-ohm'); pg.click('[data-add=capacitor]')
         ok(txt('#amps') == '60 mA', 'una pieza suelta no borra las lecturas')
         wire('SRC:0', '2:0'); wire('2:1', 'SRC:1')
-        ok(txt('#amps') == '—' and 'F2' in txt('#message') and txt('#scopeInfo') == 'Osciloscopio: sin señal.', f'una pieza sin cálculo se avisa: {txt("#message")}')
+        ok(txt('#amps') == '—' and 'C2' in txt('#message') and txt('#scopeInfo') == 'Osciloscopio: sin señal.', f'una pieza sin cálculo se avisa: {txt("#message")}')
 
         # LED: colores, brillo, al revés y sin resistencia
         luz = lambda n=0: pg.evaluate('n=>document.querySelectorAll("[data-led]")[n].dataset.led', n)
@@ -100,6 +100,25 @@ try:
         load('pror-ntc'); elige('NTC1'); pg.fill('#valueNumber', '-10'); pg.press('#valueNumber', 'Enter'); a = v(); pg.fill('#valueNumber', '200'); pg.press('#valueNumber', 'Enter')
         ok(a == '733 mV' and 'no puede pasar de 125' in txt('#message') and v() == a, f'NTC: admite temperaturas negativas y rechaza 200 °C · {a}')
         pg.click('#valueNumber'); r = pg.locator('#properties input[type=range]'); r.focus(); pg.keyboard.press('End'); ok(pg.input_value('#valueNumber') == '100', 'NTC: el deslizador llega a 100 °C')
+
+        # Potenciómetro, transistor, motor y otra fuente
+        load('pror-potenciometro'); elige('POT1'); a = v(); pg.fill('#valueNumber', '20'); pg.press('#valueNumber', 'Enter'); b = v(); pg.fill('#secondNumber', '1000'); pg.press('#secondNumber', 'Enter')
+        ok((a, b, v(), txt('#amps')) == ('2,5 V', '4 V', '4 V', '5 mA') and 'Entre el cursor y B: 4 V' in txt('#selectedReading'), 'potenciómetro: el cursor cambia la salida y la resistencia total, la corriente')
+        pg.fill('#valueNumber', '120'); pg.press('#valueNumber', 'Enter'); ok('El valor máximo es 100 %' in txt('#message') and v() == '4 V', 'potenciómetro: rechaza un 120 %')
+        gira = lambda: pg.get_attribute('[data-motor]', 'data-motor'); tr = lambda: pg.get_attribute('[data-transistor]', 'data-transistor')
+        load('pror-transistor'); elige('Q1'); a = (gira(), tr(), txt('#amps')); t = txt('#selectedReading')
+        ok(a == ('on', 'saturated', '9,15 mA') and 'Saturado' in t and 'base: 9,15 mA' in t and not [x for x in ('D1', 'inversa') if x in txt('#message')], f'transistor: saturado y motor en marcha · {t}')
+        elige('M1'); ok('Gira: recibe el 97 %' in txt('#selectedReading') and 'entrega 290 mA' in txt('#partsList'), 'motor: recibe el 97 % de su tensión, que entrega la otra fuente')
+        elige('R1'); pg.fill('#valueNumber', '4700'); pg.press('#valueNumber', 'Enter'); ok(tr() == 'active' and 'conduce a medias' in txt('#message'), f'transistor a medias: se avisa · {txt("#message")}')
+        pg.focus('[data-focus="c:S1"]'); pg.keyboard.press('Enter'); pg.focus('[data-focus="c:S1"]'); pg.keyboard.press('Enter'); ok((gira(), tr()) == ('off', 'off'), 'transistor: al abrir la orden se corta y el motor se para')
+        load('pror-sin-masa'); ok(gira() == 'off' and 'masa común' in txt('#message'), 'sin masa común: el motor no gira y se explica'); wire('SRC:1', 'F1:1'); ok(gira() == 'on' and 'masa común' not in txt('#message'), 'sin masa común: al unir los negativos, gira')
+        pg.reload(); pg.wait_for_timeout(200); pg.click('[data-add=motor]'); wire('SRC:1', '1:0'); wire('SRC:0', '1:1'); ok(gira() == 'reverse' and 'sentido contrario' in txt('#selectedReading'), 'motor con los cables cambiados: gira al revés')
+        load('pror-transistor'); n = pg.eval_on_selector_all('#partsList small', 'n=>n.map(x=>x.textContent)')
+        with pg.expect_download() as d: pg.click('#montageSave')
+        f = d.value.path(); pg.reload(); pg.wait_for_timeout(200); pg.set_input_files('#montageFile', f); pg.wait_for_timeout(150)
+        ok(pg.eval_on_selector_all('#partsList small', 'n=>n.map(x=>x.textContent)') == n and len(n) == 6, 'guardar y abrir el motor con transistor: mismas lecturas')
+        pg.select_option('#layoutOrientation', 'vertical'); ok(pg.locator('#terminals [data-terminal]').count() == 2 + 13 and gira() == 'on', 'banco en vertical: mismos terminales y mismo resultado')
+        if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', 'motor_vertical.png'), full_page=True)
         pg.reload(); pg.wait_for_timeout(200); pg.click('[data-add=ammeter]'); wire('SRC:0', '1:0'); wire('1:1', 'SRC:1')
         ok('en serie' in txt('#message') and txt('#amps') == '—', 'amperímetro entre los dos polos: se explica')
         load('tin2-rlc-resonance'); pg.click('[data-add=voltmeter]'); wire('L1:0', '2:0'); wire('C1:1', '2:1')
@@ -161,7 +180,7 @@ try:
         for i in ids:
             pg.goto(URL + '?montaje=' + i)
             if txt('#amps') == '—' or pg.input_value('#montageSelect') != i or 'Montaje cargado' not in txt('#message'): malos.append(i)
-        ok(not malos, f'?montaje=: los dieciséis montajes se abren por su dirección {malos}')
+        ok(not malos, f'?montaje=: los diecinueve montajes se abren por su dirección {malos}')
         pg.click('#montageShare'); ok(URL + '?montaje=' + ids[-1] in txt('#montageLink'), 'copiar enlace: da la dirección del montaje elegido')
         pg.goto(URL + '?montaje=<b>no-existe</b>')
         ok('no existe' in txt('#message') and '<b>' in txt('#message') and pg.locator('#partsList .part').count() == 0, 'enlace a un montaje inexistente: se avisa')
@@ -200,7 +219,7 @@ try:
         # 9. Móvil de 360 px: sin desbordar, terminales pulsables y ley de Ohm montada con el dedo
         m = br.new_page(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
         m.goto(URL); m.wait_for_timeout(200)
-        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 12, 'móvil: la página mide 360 px de ancho')
+        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 15, 'móvil: la página mide 360 px de ancho')
         m.tap('[data-add=resistor]')
         for t in ('SRC:0', '1:0', '1:1', 'SRC:1'):
             h = m.locator(f'[data-terminal="{t}"] .hit'); h.scroll_into_view_if_needed(); b = h.bounding_box()
