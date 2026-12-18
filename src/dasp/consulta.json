@@ -1,0 +1,11 @@
+{
+ "schema": "educapp.consulta.v1",
+ "referencias": [
+  {"nombre": "Currículo básico del módulo 1665 (GS) · Educación Castilla-La Mancha", "url": "https://educacion.castillalamancha.es/sites/default/files/2025-02/Modulo%20GS%20-%20Digitalizaci%C3%B3n%20aplicada%20a%20los%20sectores%20productivos.pdf", "descripcion": "Documento de apoyo con los resultados de aprendizaje y los criterios del módulo. No sustituye a la norma publicada en el BOE y en el DOCM."},
+  {"nombre": "Guide to Operational Technology (OT) Security, SP 800-82 Rev. 3 · NIST", "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final", "descripcion": "Consulta ampliada, en inglés: arquitecturas, amenazas y protección de sistemas OT, PLC y SCADA (RA1, RA2, RA5 y RA6)."},
+  {"nombre": "OPC UA, Part 1: Overview and Concepts · OPC Foundation", "url": "https://reference.opcfoundation.org/specs/OPC-10000-1/full", "descripcion": "Consulta ampliada, en inglés: estándar de comunicación entre dispositivos de planta y sistemas de empresa (RA1, RA2 y RA6)."},
+  {"nombre": "ICS Recommended Practices · CISA", "url": "https://www.cisa.gov/resources-tools/resources/ics-recommended-practices", "descripcion": "Consulta ampliada, en inglés: segmentación, accesos, copias y respuesta ante incidentes industriales (RA5 y RA6)."},
+  {"nombre": "The NIST Definition of Cloud Computing, SP 800-145 · NIST", "url": "https://csrc.nist.gov/pubs/sp/800/145/final", "descripcion": "Consulta ampliada, en inglés: definición de la nube, sus características y sus modelos de servicio (RA3 y RA2)."},
+  {"nombre": "AI Risk Management Framework · NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "descripcion": "Consulta ampliada, en inglés: gestión de riesgos de la inteligencia artificial. Comprueba la versión vigente (RA4, RA2 y RA6)."}
+ ]
+}

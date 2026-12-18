@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-rd659-2023.dasp",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "alcance": {
     "materia": "Digitalización aplicada a los sectores productivos (GS)",
     "modulo": "1665",
@@ -25,7 +25,7 @@
       "fecha": "2023-07-22",
       "paginas": [
         106430,
-        106432
+        106431
       ],
       "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
       "estado": "cotejada"
@@ -93,19 +93,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -121,19 +121,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -149,19 +149,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -177,19 +177,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -205,19 +205,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -233,19 +233,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -261,19 +261,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -289,19 +289,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -317,19 +317,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -345,19 +345,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -373,19 +373,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -401,19 +401,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -429,19 +429,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -457,19 +457,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -485,19 +485,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -513,19 +513,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -541,19 +541,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -569,19 +569,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -597,19 +597,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -625,19 +625,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -653,19 +653,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -681,19 +681,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -709,19 +709,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -737,19 +737,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -765,19 +765,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -793,19 +793,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -821,19 +821,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -849,19 +849,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -877,19 +877,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -905,19 +905,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106431
           ]
         }
       }
@@ -933,19 +933,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -961,19 +961,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -989,19 +989,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -1017,19 +1017,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -1045,19 +1045,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -1073,19 +1073,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -1101,19 +1101,19 @@
         "fuente": "rd659-2023",
         "paginas": [
           106430,
-          106432
+          106430
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
             106430,
-            106432
+            106430
           ]
         }
       }
@@ -1128,20 +1128,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1156,20 +1156,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1184,20 +1184,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1212,20 +1212,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1240,20 +1240,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1268,20 +1268,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1296,20 +1296,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1324,20 +1324,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1352,20 +1352,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1380,20 +1380,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1408,20 +1408,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1436,20 +1436,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1464,20 +1464,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1492,20 +1492,20 @@
       "ref": {
         "fuente": "rd659-2023",
         "paginas": [
-          106430,
-          106432
+          106431,
+          106431
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://www.boe.es/boe/dias/2023/07/22/pdfs/BOE-A-2023-16889.pdf",
           "documento": "BOE n.º 174, 22-07-2023, Anexo VII",
           "paginasBOE": [
-            106430,
-            106432
+            106431,
+            106431
           ]
         }
       }
@@ -1513,6 +1513,6 @@
   ],
   "pendientes": [],
   "pendientesDocentes": [
-    "Conformidad docente final del catálogo."
+    "Cotejo docente detallado del texto literal de los 6 resultados de aprendizaje y 45 criterios: el profesor decidió el 17-12-2026 publicar el catálogo con conformidad general al cerrar los laboratorios, sin revisión elemento a elemento; la transcripción procede de un cotejo documental asistido, que no sustituye al cotejo humano."
   ]
 }

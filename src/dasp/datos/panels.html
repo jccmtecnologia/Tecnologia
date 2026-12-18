@@ -1,0 +1,158 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Una fábrica produce millones de números al día y casi ninguno se mira. Un número suelto no vale nada; con su unidad, su lugar y su hora empieza a decir algo; comparado con lo normal, puede avisar de una avería. Pero ese mismo dato puede estar mal, perderse, ser robado o referirse a una <b>persona</b>. Aquí aprenderás a sacarle partido y a <b>protegerlo</b>.</p>
+<div class="grid">
+<div class="card"><h3>🔎 Dato e información</h3><p>El ciclo de vida del dato, y cómo tres lecturas falsas arruinan una media.</p><div class="formula">dato + contexto = información</div></div>
+<div class="card"><h3>🌊 Big data y ciencia de datos</h3><p>Volumen, velocidad y variedad, y un proyecto completo para cazar una fuga de aire.</p><div class="formula">exceso = real − esperado</div></div>
+<div class="card"><h3>☁️ Guardar en la nube</h3><p>Niveles de almacenamiento, crecimiento y copias que de verdad se pueden recuperar.</p><div class="formula">3 · 2 · 1 · 1 · 0</div></div>
+<div class="card"><h3>🛡️ Seguridad</h3><p>Medidas en el equipo, en el sistema y globales con un presupuesto limitado, y datos personales.</p><div class="formula">riesgo = pérdida · frecuencia</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un dato equivocado con dos decimales sigue siendo <b>equivocado</b>. La calidad va antes que el análisis.</li>
+<li>La mejor forma de proteger un dato que no necesitas es <b>no recogerlo</b>.</li>
+<li>La seguridad total no existe: se trata de <b>reducir</b> el riesgo y de saber recuperarse.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría RA5</b>: recorrido por los nueve criterios de evaluación.</li>
+<li>La segmentación de la red IT/OT está en el RA1; los modelos de nube, en el RA3, y la inteligencia artificial, en el RA4.</li></ul></div>
+</section>
+
+<section class="panel" id="informacion">
+<h2>Simulación 1 · Del dato a la información</h2>
+<h3>A · El ciclo de vida del dato</h3>
+<p>Un dato nace, se usa y, algún día, debe desaparecer. Indica en qué fase está cada situación.</p>
+<div class="card"><h3>Siete situaciones</h3><div id="ciBox"></div><div class="playbar"><button class="btn primary" type="button" id="ciChk">✔ Comprobar</button><button class="btn" type="button" id="ciRes">↺ Empezar de nuevo</button></div><p id="ciOut" role="status"></p></div>
+<h3>B · ¿A qué temperatura está el horno?</h3>
+<p>El horno de <b>Tratamientos Alarcos</b> trabaja a 180 °C y un sensor envía una lectura por minuto. Algunas llegan <b>vacías</b>, <b>repetidas</b> o con valores <b>imposibles</b> (0 o 999). Calcula la media tal cual y después limpia los datos.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="leN">Minutos registrados: <b id="leNV">60</b></label><input id="leN" type="range" min="20" max="120" step="1" value="60"></div>
+<div><label for="leF">Registros con fallo: <b id="leFV">15</b> %</label><input id="leF" type="range" min="0" max="40" step="1" value="15"></div></div>
+<div class="chkrow"><label for="leV"><input type="checkbox" id="leV"> <span>Quitar las lecturas vacías (si no, cuentan como 0)</span></label><label for="leR"><input type="checkbox" id="leR"> <span>Quitar las repetidas</span></label><label for="leI"><input type="checkbox" id="leI"> <span>Quitar las que están fuera del rango</span></label></div>
+<div class="vrow"><div><label for="leL">Rango: mínimo: <b id="leLV">150</b> °C</label><input id="leL" type="range" min="0" max="178" step="1" value="150"></div>
+<div><label for="leH">Rango: máximo: <b id="leHV">210</b> °C</label><input id="leH" type="range" min="182" max="1000" step="1" value="210"></div></div>
+<div class="playbar"><button class="btn" type="button" id="leNew">🎲 Otros datos</button><button class="btn" type="button" id="leRes">↺ Valores del ejemplo</button></div>
+<p id="leTxt" role="status"></p>
+</div>
+<div class="card"><h3>Lecturas</h3><div class="svgstage" id="leFig"></div><details><summary>Ver los registros (minuto: °C)</summary><p class="qclist" id="leLis"></p></details></div>
+</div>
+<div class="kgrid" id="leKp"></div>
+</section>
+
+<section class="panel" id="bigdata">
+<h2>Simulación 2 · Big data</h2>
+<p><b>Envasados Tajo</b> quiere guardar lecturas de sensores, fotos de control de calidad y documentos. ¿Es eso «big data»? Depende de <b>cuánto</b> hay, de <b>lo rápido</b> que llega y de <b>lo variado</b> que es.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="bdS">Sensores: <b id="bdSV">200</b></label><input id="bdS" type="range" min="10" max="20000" step="10" value="200"></div>
+<div><label for="bdF">Lecturas por segundo: <b id="bdFV">1</b></label><input id="bdF" type="range" min="0.1" max="100" step="0.1" value="1"></div></div>
+<div class="vrow"><div><label for="bdC">Cámaras: <b id="bdCV">12</b></label><input id="bdC" type="range" min="0" max="60" step="1" value="12"></div>
+<div><label for="bdI">Imágenes por minuto y cámara: <b id="bdIV">30</b></label><input id="bdI" type="range" min="1" max="120" step="1" value="30"></div>
+<div><label for="bdK">Tamaño de la imagen: <b id="bdKV">300</b> kB</label><input id="bdK" type="range" min="50" max="5000" step="50" value="300"></div></div>
+<div class="vrow"><div><label for="bdD">Documentos al día: <b id="bdDV">80</b></label><input id="bdD" type="range" min="0" max="5000" step="10" value="80"></div>
+<div><label for="bdM">Disco disponible: <b id="bdMV">10</b> TB</label><input id="bdM" type="range" min="1" max="200" step="1" value="10"></div>
+<div><label for="bdT">Tiempo para leer un día: <b id="bdTV">5</b> min</label><input id="bdT" type="range" min="1" max="60" step="1" value="5"></div></div>
+<div class="playbar"><button class="btn" type="button" id="bdRes">↺ Valores del ejemplo</button></div>
+<p id="bdTxt" role="status"></p>
+</div>
+<div class="card"><h3>Datos al día según su origen</h3><div class="svgstage" id="bdFig"></div><h3>¿Es big data?</h3><ul class="segl" id="bdLis"></ul></div>
+</div>
+<div class="kgrid" id="bdKp"></div>
+<p class="muted">Cada lectura ocupa 16 bytes (valor, hora e identificador) y cada documento, 0,5 MB. Los umbrales son una orientación de este laboratorio: no hay una cifra oficial a partir de la cual empiece el big data.</p>
+</section>
+
+<section class="panel" id="ciencia">
+<h2>Simulación 3 · Ciencia de datos</h2>
+<h3>A · Las etapas, en orden</h3>
+<p>Un proyecto de ciencia de datos no empieza por el programa. Ordena sus siete etapas.</p>
+<div class="card"><h3>Siete etapas</h3><div id="etBox"></div><div class="playbar"><button class="btn primary" type="button" id="etChk">✔ Comprobar</button><button class="btn" type="button" id="etRes">↺ Empezar de nuevo</button></div><p id="etOut" role="status"></p></div>
+<h3>B · La fuga que nadie oía</h3>
+<p>La factura de luz de una línea ha subido. <b>Pregunta:</b> ¿se gasta más porque se fabrica más o hay otra causa? El modelo aprende con los días 1 a 30 cuánta energía corresponde a cada producción y vigila los días 31 a 40.</p>
+<div class="lab">
+<div class="card">
+<div class="chkrow"><label for="dsS"><input type="checkbox" id="dsS"> <span>Limpiar: quitar los días con la línea parada</span></label></div>
+<div class="vrow"><div><label for="dsB">Consumo fijo real: <b id="dsBV">300</b> kWh</label><input id="dsB" type="range" min="100" max="600" step="10" value="300"></div>
+<div><label for="dsE">Consumo real por pieza: <b id="dsEV">0,5</b> kWh</label><input id="dsE" type="range" min="0.1" max="1" step="0.05" value="0.5"></div>
+<div><label for="dsR">Variación diaria: <b id="dsRV">15</b> kWh</label><input id="dsR" type="range" min="1" max="60" step="1" value="15"></div></div>
+<div class="vrow"><div><label for="dsF">Fuga desde el día 31: <b id="dsFV">90</b> kWh/día</label><input id="dsF" type="range" min="0" max="200" step="5" value="90"></div>
+<div><label for="dsK">Sensibilidad: límite en: <b id="dsKV">3</b> errores típicos</label><input id="dsK" type="range" min="1" max="5" step="0.5" value="3"></div>
+<div><label for="dsP">Precio de la energía: <b id="dsPV">0,15</b> €/kWh</label><input id="dsP" type="range" min="0.05" max="0.4" step="0.01" value="0.15"></div></div>
+<div class="playbar"><button class="btn" type="button" id="dsNew">🎲 Otros datos</button><button class="btn" type="button" id="dsRes">↺ Valores del ejemplo</button></div>
+<p id="dsTxt" role="status"></p>
+</div>
+<div class="card"><h3>Consumo frente a producción</h3><div class="svgstage" id="dsFig"></div><details><summary>Ver los 40 días</summary><p class="qclist" id="dsLis"></p></details></div>
+</div>
+<div class="kgrid" id="dsKp"></div>
+</section>
+
+<section class="panel" id="guardar">
+<h2>Simulación 4 · Guardar en la nube</h2>
+<h3>A · ¿Qué nivel de almacenamiento?</h3>
+<p>La nube cobra por guardar y, en los niveles baratos, también por <b>leer</b>. Lo que se consulta a diario y lo que se guarda «por si acaso» no deben ir al mismo sitio.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="alG">Datos guardados: <b id="alGV">2000</b> GB</label><input id="alG" type="range" min="100" max="20000" step="100" value="2000"></div>
+<div><label for="alL">Se lee cada mes: <b id="alLV">10</b> %</label><input id="alL" type="range" min="0" max="300" step="5" value="10"></div>
+<div><label for="alC">Copias que mantiene el servicio: <b id="alCV">2</b></label><input id="alC" type="range" min="1" max="3" step="1" value="2"></div></div>
+<div class="vrow"><div><label for="alA">Crecimiento anual: <b id="alAV">30</b> %</label><input id="alA" type="range" min="0" max="100" step="5" value="30"></div>
+<div><label for="alY">Años: <b id="alYV">3</b></label><input id="alY" type="range" min="1" max="10" step="1" value="3"></div></div>
+<div class="chkrow"><label for="alI"><input type="checkbox" id="alI" checked> <span>Hay que poder abrirlos al momento</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="alRes">↺ Valores del ejemplo</button></div>
+<p id="alTxt" role="status"></p>
+</div>
+<div class="card"><h3>Coste mensual</h3><div class="svgstage" id="alFig"></div></div>
+</div>
+<div class="kgrid" id="alKp"></div>
+<h3>B · Copias que se pueden recuperar</h3>
+<p>Cada semana se hace una copia <b>completa</b> y, entre medias, copias <b>incrementales</b> con los cambios. ¿Cuánto trabajo se perdería y cuánto se tardaría en volver?</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="coG">Datos de la empresa: <b id="coGV">500</b> GB</label><input id="coG" type="range" min="10" max="5000" step="10" value="500"></div>
+<div><label for="coC">Cambian cada día: <b id="coCV">2</b> %</label><input id="coC" type="range" min="0" max="20" step="0.5" value="2"></div></div>
+<div class="vrow"><div><label for="coH">Copia incremental cada: <b id="coHV">24</b> h</label><input id="coH" type="range" min="1" max="84" step="1" value="24"></div>
+<div><label for="coR">Semanas guardadas: <b id="coRV">4</b></label><input id="coR" type="range" min="1" max="12" step="1" value="4"></div>
+<div><label for="coV">Velocidad de descarga: <b id="coVV">200</b> Mbit/s</label><input id="coV" type="range" min="10" max="1000" step="10" value="200"></div></div>
+<div><label for="coN">Copias, contando la original: <b id="coNV">1</b></label><input id="coN" type="range" min="1" max="5" step="1" value="1"></div>
+<div class="chkrow"><label for="coS"><input type="checkbox" id="coS"> <span>En dos soportes distintos</span></label><label for="coF"><input type="checkbox" id="coF"> <span>Una, fuera de la empresa</span></label><label for="coD"><input type="checkbox" id="coD"> <span>Una, desconectada o no modificable</span></label><label for="coP"><input type="checkbox" id="coP"> <span>Se prueba a restaurar</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="coRes">↺ Valores del ejemplo</button></div>
+<p id="coTxt" role="status"></p>
+</div>
+<div class="card"><h3>Una semana de copias</h3><div class="svgstage" id="coFig"></div><h3>Regla 3-2-1, ampliada</h3><ul class="segl" id="coLis"></ul></div>
+</div>
+<div class="kgrid" id="coKp"></div>
+<p class="muted">Precios orientativos por GB y mes: frecuente 0,02 €; esporádico 0,01 € más 0,01 € por GB leído; archivo 0,002 € más 0,02 € por GB leído.</p>
+</section>
+
+<section class="panel" id="seguridad">
+<h2>Simulación 5 · Seguridad y regulación</h2>
+<h3>A · ¿Es un dato personal?</h3>
+<p>En una fábrica también hay datos de personas. La normativa los protege, y algunos, más que otros.</p>
+<div class="card"><h3>Ocho datos de una empresa</h3><div id="peBox"></div><div class="playbar"><button class="btn primary" type="button" id="peChk">✔ Comprobar</button><button class="btn" type="button" id="peRes">↺ Empezar de nuevo</button></div><p id="peOut" role="status"></p></div>
+<h3>B · Proteger con un presupuesto</h3>
+<p>El riesgo de cada amenaza se estima multiplicando lo que costaría un incidente por las veces que se espera al año. Reparte el presupuesto entre medidas de <b>equipo</b>, de <b>sistema</b> y <b>globales</b>.</p>
+<div class="lab">
+<div class="card">
+<div><label for="meP">Presupuesto anual: <b id="mePV">3000</b> €</label><input id="meP" type="range" min="0" max="10000" step="100" value="3000"></div>
+<div class="chkrow" id="meBox"></div>
+<div class="playbar"><button class="btn primary" type="button" id="meBest">🔎 Menor coste total</button><button class="btn" type="button" id="meRes">↺ Quitar las medidas</button></div>
+<p id="meTxt" role="status"></p>
+</div>
+<div class="card"><h3>Pérdida esperada por amenaza</h3><div class="svgstage" id="meFig"></div><p class="muted">En rojo, sin medidas; en verde, con las elegidas.</p></div>
+</div>
+<div class="kgrid" id="meKp"></div>
+<p class="muted">Pérdidas, frecuencias y efectos inventados para el ejercicio. Una empresa real debe hacer su propio análisis de riesgos. La ley obliga a algunas medidas aunque «no salgan rentables».</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📡 Volumen de datos</h3><div class="vrow"><div><label for="c1n">Sensores</label><input id="c1n" type="text" value="50" inputmode="decimal"></div><div><label for="c1b">Bytes por lectura</label><input id="c1b" type="text" value="16" inputmode="decimal"></div><div><label for="c1f">Lecturas por segundo</label><input id="c1f" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🖧 Lectura en paralelo</h3><div class="vrow"><div><label for="c2t">Datos (TB)</label><input id="c2t" type="text" value="6" inputmode="decimal"></div><div><label for="c2v">Velocidad (MB/s)</label><input id="c2v" type="text" value="200" inputmode="decimal"></div><div><label for="c2h">Tiempo disponible (h)</label><input id="c2h" type="text" value="1" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📈 Recta de ajuste</h3><label for="c3x">Valores de x, separados por punto y coma</label><input id="c3x" type="text" value="400; 600; 800" inputmode="text"><label for="c3y">Valores de y</label><input id="c3y" type="text" value="510; 590; 700" inputmode="text"><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📦 Crecimiento</h3><div class="vrow"><div><label for="c4g">Datos hoy (GB)</label><input id="c4g" type="text" value="3000" inputmode="decimal"></div><div><label for="c4r">Crecimiento anual (%)</label><input id="c4r" type="text" value="20" inputmode="decimal"></div><div><label for="c4y">Años</label><input id="c4y" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>💾 Recuperar una copia</h3><div class="vrow"><div><label for="c5g">Copia completa (GB)</label><input id="c5g" type="text" value="400" inputmode="decimal"></div><div><label for="c5c">Cambio por incremental (%)</label><input id="c5c" type="text" value="1,5" inputmode="decimal"></div><div><label for="c5n">Incrementales</label><input id="c5n" type="text" value="13" inputmode="decimal"></div><div><label for="c5v">Descarga (Mbit/s)</label><input id="c5v" type="text" value="100" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🛡️ Riesgo anual</h3><div class="vrow"><div><label for="c6p">Pérdida por incidente (€)</label><input id="c6p" type="text" value="60000" inputmode="decimal"></div><div><label for="c6f">Veces al año</label><input id="c6f" type="text" value="0,2" inputmode="decimal"></div><div><label for="c6r">La medida lo reduce (%)</label><input id="c6r" type="text" value="70" inputmode="decimal"></div><div><label for="c6c">Coste de la medida (€/año)</label><input id="c6c" type="text" value="1800" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

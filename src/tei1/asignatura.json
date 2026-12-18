@@ -16,17 +16,12 @@
   "G": "Tecnología sostenible"
  },
  "labs": [
-  {
-   "id": "corriente-continua",
-   "block": "D"
-  },
-  {
-   "id": "mecanismos",
-   "block": "C"
-  },
-  {
-   "id": "programacion",
-   "block": "E"
-  }
+  {"id": "proyectos", "block": "A"},
+  {"id": "materiales", "block": "B"},
+  {"id": "mecanismos", "block": "C"},
+  {"id": "corriente-continua", "block": "D"},
+  {"id": "programacion", "block": "E"},
+  {"id": "automaticos", "block": "F"},
+  {"id": "sostenible", "block": "G"}
  ]
 }

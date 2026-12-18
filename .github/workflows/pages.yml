@@ -1,10 +1,9 @@
 name: Pruebas y publicación en GitHub Pages
-# En cada push se genera la plataforma con build.py y se pasan todas las pruebas, de dos formas a la vez (CI-OPT-01, fase 3, paso 2):
-#  - build: la suite secuencial de siempre (tools/test_all.sh);
-#  - grupo (matriz de grupos_ci en runners aislados) + puerta: la misma suite repartida en paralelo.
-# Durante el periodo de equivalencia (5 ejecuciones con el mismo PASS/FAIL prueba a prueba) se exigen las dos y el trabajo
-# equivalencia las compara. El selector CI-OPT-01 solo informa; nunca decide qué se ejecuta.
-# Solo en main, y solo si todo pasa, se publica dist/ en GitHub Pages.
+# En cada push se genera la plataforma con build.py y se pasa la suite global repartida en los grupos de grupos_ci
+# (tools/ci/mapa_pruebas.json), cada uno en su runner (CI-OPT-01, fase 3). La puerta exige que todos los grupos pasen.
+# tools/test_all.sh sigue siendo la entrada única de la suite global en local; la unión de grupos_ci es igual a su lista.
+# El selector CI-OPT-01 solo informa (modo sombra); nunca decide qué se ejecuta.
+# Solo en main, y solo si la puerta pasa, se publica dist/ en GitHub Pages.
 on:
   push:
   workflow_dispatch:
@@ -14,17 +13,21 @@ permissions:
   id-token: write
 concurrency:
   group: pages-${{ github.ref }}
-  # R12: un push nuevo cancela el run anterior solo en ramas de trabajo; en main los runs se encolan y todos dejan evidencia.
+  # R12: un push nuevo cancela el run anterior solo en ramas de trabajo. En main no se cancela el run en curso
+  # (GitHub deja como mucho uno en espera: si llegan varios, el más reciente sustituye al que esperaba).
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
+    # Selector en modo sombra y artefacto dist/ para Pages. Las pruebas se ejecutan en los trabajos «grupo».
     runs-on: ubuntu-latest
-    timeout-minutes: 90   # temporal (11-12-2026): la suite global ronda los 50 min; ver docs/engineering/CI-OPT-01_FASE3_PARALELIZACION.md
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: ./.github/actions/preparar-pruebas
+        with:
+          libreoffice: 'false'
       - name: Pruebas específicas del selector CI-OPT-01
         id: selector_tests
         continue-on-error: true
@@ -43,51 +46,14 @@ jobs:
           else
             python3 tools/ci/seleccionar_pruebas.py --base-ref origin/main --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Generar y probar (suite global completa, sin selección)
-        id: full_suite
-        env:
-          F2_GUARDA_ESTRICTA: "1"
-        run: |
-          LOG="$RUNNER_TEMP/ci-opt-01-test-all.log"
-          LOG_TS="$RUNNER_TEMP/ci-opt-01-test-all-ts.log"
-          set +e
-          # CI-OPT-01 fase 3, paso 1: la misma ejecución de test_all.sh; cada línea se copia además, con su marca de tiempo,
-          # en LOG_TS solo para medir duraciones. El resultado sigue siendo el código de salida de test_all.sh.
-          sh -x tools/test_all.sh 2>&1 | python3 -u -c 'import sys,time
-          f=open(sys.argv[1],"w")
-          for l in iter(sys.stdin.readline,""):
-              sys.stdout.write(l); f.write("%.1f %s" % (time.time(),l)); f.flush()' "$LOG_TS" > "$LOG"
-          RESULT=${PIPESTATUS[0]}
-          cat "$LOG"
-          echo "exit_code=$RESULT" >> "$GITHUB_OUTPUT"
-          exit "$RESULT"
-      - name: Comparar selección propuesta con ejecución real
-        if: always()
-        env:
-          PLAN: ${{ runner.temp }}/ci-opt-01-shadow.json
-          LOG: ${{ runner.temp }}/ci-opt-01-test-all.log
-          SUITE_EXIT_CODE: ${{ steps.full_suite.outputs.exit_code || '1' }}
-        run: |
-          if [ ! -f "$PLAN" ]; then
-            echo "ERROR: no existe el informe del selector; no se puede comparar la ejecución." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          python3 tools/ci/seleccionar_pruebas.py --compare-log "$LOG" --suite-exit-code "$SUITE_EXIT_CODE" --output "$PLAN" --summary "$GITHUB_STEP_SUMMARY"
-      - name: Duraciones por prueba y por grupo (CI-OPT-01 fase 3, paso 1; informativo)
-        if: always()
-        continue-on-error: true
-        run: python3 tools/ci/ejecutar_grupo.py --duraciones "$RUNNER_TEMP/ci-opt-01-test-all-ts.log" --summary "$GITHUB_STEP_SUMMARY" --output "$RUNNER_TEMP/ci-opt-01-duraciones.json"
-      - name: Cobertura de los grupos de la fase 3 (unión de grupos_ci = test_all.sh)
-        if: always()
-        run: python3 tools/ci/ejecutar_grupo.py --cobertura
+      - name: Generar la plataforma (dist/ para Pages)
+        run: python3 build.py
       - name: Guardar informe del modo sombra
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: ci-opt-01-shadow-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/ci-opt-01-shadow.json
-            ${{ runner.temp }}/ci-opt-01-duraciones.json
+          path: ${{ runner.temp }}/ci-opt-01-shadow.json
           if-no-files-found: warn
       - name: Verificar integridad del selector y su informe
         if: always()
@@ -113,15 +79,12 @@ jobs:
               raise SystemExit("ERROR: clasificación indeterminada sin selección global conservadora.")
           print("Informe del selector estructuralmente válido.")
           PY
-      - name: Capturas de las pruebas (solo si fallan)
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with: { name: capturas, path: shots/, if-no-files-found: ignore }
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with: { path: dist }
   grupos_plan:
     # Lista de grupos leída de tools/ci/mapa_pruebas.json (grupos_ci): un grupo nuevo entra en la matriz sin tocar este archivo.
+    # La cobertura exige que la unión de grupos_ci sea exactamente la lista de tools/test_all.sh.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -187,46 +150,22 @@ jobs:
         env:
           RESULTADO_GRUPOS: ${{ needs.grupo.result }}
         run: |
-          python3 tools/ci/ejecutar_grupo.py --puerta "$RUNNER_TEMP/grupos" --summary "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci/ejecutar_grupo.py --puerta "$RUNNER_TEMP/grupos" --summary "$GITHUB_STEP_SUMMARY" \
+            --output "$RUNNER_TEMP/ci-opt-01-puerta.json"
           if [ "$RESULTADO_GRUPOS" != "success" ]; then
             echo "ERROR: la matriz de grupos terminó con «$RESULTADO_GRUPOS»." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-  equivalencia:
-    # Periodo de equivalencia (decisión del 13-12-2026): mismo PASS/FAIL prueba a prueba que la suite secuencial en 5 ejecuciones.
-    needs: [build, puerta]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with: { python-version: '3.12' }
-      - uses: actions/download-artifact@v7
-        continue-on-error: true   # si no hay ningún resultado, la comprobación siguiente lo trata como FALLO
-        with:
-          pattern: ci-opt-01-grupo-*
-          path: ${{ runner.temp }}/grupos
-      - uses: actions/download-artifact@v7
-        continue-on-error: true   # sin informe secuencial no hay equivalencia: la comparación da SIN_DATO y falla
-        with:
-          name: ci-opt-01-shadow-${{ github.run_id }}
-          path: ${{ runner.temp }}/secuencial
-      - name: Comparar grupos paralelos con la suite secuencial
-        run: |
-          python3 tools/ci/ejecutar_grupo.py --equivalencia "$RUNNER_TEMP/grupos" \
-            --secuencial "$RUNNER_TEMP/secuencial/ci-opt-01-shadow.json" \
-            --summary "$GITHUB_STEP_SUMMARY" --output "$RUNNER_TEMP/ci-opt-01-equivalencia.json"
-      - name: Guardar la comparación
+      - name: Guardar el resultado de la puerta (pruebas y duraciones por grupo)
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ci-opt-01-equivalencia-${{ github.run_id }}
-          path: ${{ runner.temp }}/ci-opt-01-equivalencia.json
+          name: ci-opt-01-puerta-${{ github.run_id }}
+          path: ${{ runner.temp }}/ci-opt-01-puerta.json
           if-no-files-found: warn
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [build, puerta, equivalencia]
+    needs: [build, puerta]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

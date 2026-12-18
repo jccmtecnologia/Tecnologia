@@ -9,7 +9,25 @@ AP=os.path.join(SDIR,"asignatura.json")
 OBJECTIVE={"objetiva-autoadministrada","objetiva-controlada"}
 EVIDENCE={"ninguna","objetiva-autoadministrada","objetiva-controlada"}
 MOTIVES={"fuera-de-plataforma","no-trabajado","solo-conocimiento"}
-CODE_RE=re.compile(r"\d+\.\d+")
+CRITERION_RE=re.compile(r"(?<![\d.])(\d+)\.(\d+)(?:\s+a\s+(\d+)\.(\d+))?(?![\d.])",re.I)
+def parse_criterion_codes(value):
+    """Expande códigos explícitos e intervalos inclusivos del campo criterio de lab.json."""
+    text=str(value or "")
+    codes=set()
+    errors=[]
+    for match in CRITERION_RE.finditer(text):
+        major,first=int(match.group(1)),int(match.group(2))
+        if match.group(3) is None:
+            codes.add(f"{major}.{first}")
+            continue
+        end_major,end=int(match.group(3)),int(match.group(4))
+        if end_major!=major:
+            errors.append(f"intervalo entre bloques distintos: {match.group(0)}")
+        elif end<first:
+            errors.append(f"intervalo descendente: {match.group(0)}")
+        else:
+            codes.update(f"{major}.{n}" for n in range(first,end+1))
+    return codes,errors
 def load_labs(assignment,subject_dir=SDIR):
     out={}
     for entry in assignment.get("labs",[]):
@@ -32,6 +50,11 @@ def validate(data,curriculum,assignment,labs):
     ass_labs={x.get("id"):x for x in assignment.get("labs",[])}
     corr=data.get("correspondencias")
     if not isinstance(corr,list): return ["correspondencias debe ser una lista."]
+    declared_by_lab={}
+    for lab,meta in labs.items():
+        declared,parse_errors=parse_criterion_codes(meta.get("criterio",""))
+        declared_by_lab[lab]=declared
+        errors.extend(f"{lab}: {message}" for message in parse_errors)
     seen_ids,seen_pairs,actual=set(),set(),{}
     for x in corr:
         if not isinstance(x,dict): errors.append("Cada correspondencia debe ser un objeto."); continue
@@ -71,12 +94,12 @@ def validate(data,curriculum,assignment,labs):
         elif x.get("alcance")!=expected_coverage(x): errors.append("Cobertura declarada distinta de la deducida: "+str(ident))
         if not isinstance(x.get("justificacion"),str) or not x["justificacion"].strip(): errors.append("Falta justificacion: "+str(ident))
         if x.get("codigoPAU")!=labs[lab].get("block"): errors.append("codigoPAU no coincide con block de lab.json: "+str(ident))
-        declared=set(CODE_RE.findall(str(labs[lab].get("criterio",""))))
+        declared=declared_by_lab.get(lab,set())
         code=elements.get(element,{}).get("codigo")
         if code not in declared: errors.append(f"{lab}: criterio {code} no declarado en lab.json.")
         if "objetiva-controlada" in ev and ass_labs[lab].get("simulacro",True) is False: errors.append("objetiva-controlada solo se admite en laboratorios con simulacro: true: "+lab)
     for lab,meta in labs.items():
-        declared=set(CODE_RE.findall(str(meta.get("criterio",""))))
+        declared=declared_by_lab.get(lab,set())
         expected={by_code[c] for c in declared if c in by_code}
         if expected!=actual.get(lab,set()): errors.append(f"Paridad {lab}: declarados={sorted(expected)} correspondencias={sorted(actual.get(lab,set()))}")
     pending={x.get("elemento") for x in curriculum.get("pendientes",[]) if isinstance(x,dict)}

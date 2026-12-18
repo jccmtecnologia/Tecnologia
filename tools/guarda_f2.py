@@ -22,7 +22,7 @@ import os, subprocess
 
 # rutas de F2 (cualquier cambio aquí convierte la rama en una rama de F2 para la guarda)
 F2_PAGINA = ('src/f2/',)
-F2_DATOS = ('src/curriculo/', 'src/tei2/f2/', 'src/dsdo/f2/')   # DSDO-7: correspondencias de Desarrollo Digital
+F2_DATOS = ('src/curriculo/', 'src/tei2/f2/', 'src/dsdo/f2/', 'src/tei1/f2/')   # DSDO-7 y TIN1: correspondencias curriculares
 F2_OTRAS = ('tools/test_profesorado.py', 'tools/validar_curriculo.py', 'tools/validar_correspondencias.py', 'tools/test_curriculo.py',
             'tools/guarda_f2.py', 'tools/test_guarda_f2.py', 'docs/F2/', 'docs/F2_')
 # rutas protegidas del núcleo y de PAU (F1): una rama de F2 no puede tocarlas.
