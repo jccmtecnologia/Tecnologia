@@ -107,6 +107,7 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 
 ## Manejo
 
+- **Empezar:** la lista «Montajes» está encima del banco y carga el elegido. Con el banco vacío, dos botones montan un ejemplo de Arduino o la ley de Ohm. Si el circuito es tuyo, la lista no lo cambia hasta que pulses «Cargar».
 - **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
 - **Deshacer y rehacer:** botones, o Ctrl+Z y Ctrl+Y. Arrastrar un deslizador cuenta como un solo cambio.

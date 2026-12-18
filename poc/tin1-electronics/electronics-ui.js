@@ -181,6 +181,7 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
  if(!live)boardNote=prompt?undefined:note;else{if(boardRunning)boardNote=undefined;note=boardNote} // el último aviso sigue a la vista hasta que el programa arranca
  const said=note===undefined?summary:note+(explain||(board&&!prompt&&!boardRunning)?" "+summary:"");if($("message").textContent!==said)$("message").textContent=said;
  renderPalette();if(!keepPanel)renderPanel();renderReadings();
+ $("emptyCard").hidden=components.length>0||wires.length>0||Boolean(guidedSession)||pending!==null;
  $("undo").disabled=!history.past.length;$("redo").disabled=!history.future.length;
  if(focused)document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
  if(!live)window.ElectronicsBench?.onChange?.();
@@ -277,7 +278,7 @@ function remember(tag=null){
 function travel(from,to,note){
  if(!from.length)return;
  to.push(snapshot());const s=JSON.parse(from.pop());
- components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;origin=s.origin;history.tag=null;
+ components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;setOrigin(s.origin);history.tag=null;
  selected=components.some(c=>c.id===selected)?selected:null;selectedWire=null;pending=null;setName(s.montageName);setMode(s.mode);draw({note});
 }
 const undo=()=>travel(history.past,history.future,"Cambio deshecho."),redo=()=>travel(history.future,history.past,"Cambio rehecho.");
@@ -316,7 +317,7 @@ function chooseTerminal(id){
 /* ---------- Montajes */
 function montageUrl(id){const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("montaje",id);return u.href}
 function loadMontage(id){
- const preset=model.buildPreset(id);remember();origin=id;
+ const preset=model.buildPreset(id);remember();setOrigin(id);
  components=preset.components;wires=preset.wires;selected=null;selectedWire=null;pending=null;next=freeNumber();
  frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);servoAngles.clear();setWhole(hasBoard());window.ArduinoVirtual?.openProgram(id);
  draw({note:"Montaje cargado: "+preset.label+(/[?.!]$/.test(preset.label)?"":".")+" Puedes modificarlo libremente."});
@@ -334,7 +335,7 @@ async function openMontage(file){
  let text=null;try{text=file.size>model.LIMITS.bytes?"x".repeat(model.LIMITS.bytes+1):await file.text()}catch(_){}
  const r=text===null?{ok:false,message:"No se ha podido leer el archivo."}:model.open(text);
  if(!r.ok){draw({note:"No se ha abierto «"+file.name.slice(0,60)+"». "+r.message+" Tu montaje sigue como estaba.",prompt:true});return}
- remember();origin=null;const s=r.state;
+ remember();setOrigin(null);const s=r.state;
  components=s.components;wires=s.wires;frequency=s.frequency;sourceVoltage=s.sourceVoltage;selected=null;selectedWire=null;pending=null;next=freeNumber();
  setName(s.name);setMode(s.mode);draw({note:"Montaje abierto: "+montageName+"."});
 }
@@ -342,27 +343,28 @@ async function copyText(text,source,done,hint){
  try{await navigator.clipboard.writeText(text);hint.textContent=done}
  catch(_){const r=document.createRange();r.selectNodeContents(source);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);hint.textContent="Texto seleccionado: cópialo con el menú o con Ctrl+C."}
 }
-/** El enlace solo se ofrece con un montaje elegido. */
-function updateMontageLink(){const share=$("montageShare");if(share){share.disabled=!$("montageSelect").value;$("montageLink").hidden=true}}
-function renderGuided(){
- const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();
- if(!guidedSession){
-  const montageHeading=document.createElement("div");montageHeading.className="guided-heading";montageHeading.textContent="MONTAJES PRECARGADOS";host.append(montageHeading);
-  const presetSelect=document.createElement("select");presetSelect.id="montageSelect";presetSelect.className="guided-select";
-  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Selecciona asignatura y montaje…";presetSelect.append(placeholder);
-  for(const subject of new Set(model.listPresets().map(p=>p.subject))){
-   const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica"}[subject]||subject;
-   model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=document.createElement("option");option.value=p.id;option.textContent=p.lab+" · "+p.label;group.append(option)});
-   presetSelect.append(group);
-  }
-  presetSelect.setAttribute("aria-label","Montaje precargado");presetSelect.addEventListener("change",updateMontageLink);
-  const actions=node("div","actions"),link=node("p","guided-hint");link.id="montageLink";link.hidden=true;
-  const share=button("Copiar enlace al montaje",()=>{const id=presetSelect.value;if(!id)return;const text=node("span",null,montageUrl(id)),done=node("span");link.replaceChildren(text,document.createTextNode(" "),done);link.hidden=false;copyText(montageUrl(id),text,"(enlace copiado)",done)});
-  share.id="montageShare";share.disabled=true;
-  actions.append(button("Cargar montaje",()=>{if(presetSelect.value)loadMontage(presetSelect.value)}),share);
-  host.append(presetSelect,actions,link);
-  const montageHint=document.createElement("p");montageHint.className="guided-hint";montageHint.textContent="Los montajes se cargan en el banco editable. Puedes cambiar componentes, conexiones, tensión y frecuencia después de cargarlos.";host.append(montageHint);
+/** Lista de montajes, encima del banco. Al elegir uno se carga, salvo que haya un circuito propio: entonces lo decide el botón. */
+function buildMontageBar(){
+ const host=$("montageBar"),row=node("div","montage-row"),label=node("label",null,"Montajes"),presetSelect=node("select","guided-select");presetSelect.id="montageSelect";label.htmlFor=presetSelect.id;
+ const placeholder=node("option",null,"Elige asignatura y montaje…");placeholder.value="";presetSelect.append(placeholder);
+ for(const subject of new Set(model.listPresets().map(p=>p.subject))){
+  const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica"}[subject]||subject;
+  model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=node("option",null,p.lab+" · "+p.label);option.value=p.id;group.append(option)});
+  presetSelect.append(group);
  }
+ const link=node("p","guided-hint");link.id="montageLink";link.hidden=true;
+ const share=button("Copiar enlace",()=>{const id=presetSelect.value;if(!id)return;const text=node("span",null,montageUrl(id)),done=node("span");link.replaceChildren(text,document.createTextNode(" "),done);link.hidden=false;copyText(montageUrl(id),text,"(enlace copiado)",done)});
+ share.id="montageShare";share.disabled=true;
+ const loader=button("Cargar",()=>{if(presetSelect.value)loadMontage(presetSelect.value)});loader.id="montageLoad";loader.disabled=true;
+ presetSelect.addEventListener("change",()=>{updateMontageLink();const id=presetSelect.value;if(!id||id===origin)return;if(window.ElectronicsBench.offer(id)){if($("lab").getBoundingClientRect().top>innerHeight*.8)$("benchPanel").scrollIntoView();return}draw({note:"En el banco hay un circuito tuyo. «Cargar» lo cambia por el montaje elegido; se puede deshacer.",prompt:true})});
+ row.append(label,presetSelect,loader,share);host.append(row,link);
+}
+/** El enlace solo se ofrece con un montaje elegido. */
+function updateMontageLink(){const share=$("montageShare");if(share){share.disabled=$("montageLoad").disabled=!$("montageSelect").value;$("montageLink").hidden=true}}
+/** De qué montaje sale el circuito del banco; null si es propio. La lista de montajes lo refleja. */
+function setOrigin(id){origin=id;$("montageSelect").value=id||"";updateMontageLink()}
+function renderGuided(){
+ const host=$("guidedPanel");if(!host||!window.GuidedExperiments)return;host.replaceChildren();$("montageBar").hidden=Boolean(guidedSession);
  const heading=document.createElement("div");heading.className="guided-heading";heading.textContent="PRÁCTICAS GUIADAS";host.append(heading);
  if(!guidedSession){
   const select=document.createElement("select");select.id="guidedSelect";select.setAttribute("aria-label","Práctica guiada");select.className="guided-select";
@@ -414,7 +416,7 @@ function startGuided(id){
 }
 function exitGuided(){
  if(guidedBackup){
-  const s=JSON.parse(guidedBackup.state);components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;origin=s.origin;
+  const s=JSON.parse(guidedBackup.state);components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;setOrigin(s.origin);
   selected=guidedBackup.selected;history.past=guidedBackup.past;history.future=guidedBackup.future;history.tag=null;setName(s.montageName);setMode(s.mode);
  }
  guidedBackup=null;guidedSession=null;selectedWire=null;pending=null;draw();renderGuided();
@@ -510,9 +512,10 @@ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()
 $("montageSave").addEventListener("click",saveMontage);$("montageOpen").addEventListener("click",()=>$("montageFile").click());
 $("montageFile").addEventListener("change",async()=>{const f=$("montageFile").files[0];$("montageFile").value="";if(f)await openMontage(f)});
 $("montageName").addEventListener("change",()=>setName($("montageName").value));
+$("emptyOhm").addEventListener("click",()=>loadMontage("tin1-ohm"));
 $("undo").addEventListener("click",undo);$("redo").addEventListener("click",redo);
 $("clearWires").addEventListener("click",()=>{if(!wires.length)return;remember();wires=[];selectedWire=null;pending=null;draw({note:"Cables borrados. Puedes deshacerlo."})});
-$("reset").addEventListener("click",()=>{if(!components.length&&!wires.length)return;remember();origin=null;components=[];wires=[];selected=null;selectedWire=null;pending=null;next=1;draw({note:"Banco vacío. Puedes deshacerlo."})});
+$("reset").addEventListener("click",()=>{if(!components.length&&!wires.length)return;remember();setOrigin(null);components=[];wires=[];selected=null;selectedWire=null;pending=null;next=1;draw({note:"Banco vacío. Puedes deshacerlo."})});
 document.addEventListener("keydown",e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="range";
  if(e.key==="Escape"&&pending){pending=null;draw({note:"Conexión cancelada.",prompt:true});return}
@@ -547,10 +550,10 @@ $("sketchDownload").addEventListener("click",()=>{
 });
 
 /* ---------- Arranque: ?montaje=<nombre> abre un montaje */
-draw();renderGuided();
+buildMontageBar();draw();renderGuided();
 const asked=new URLSearchParams(location.search).get("montaje");
 if(asked!==null){
- if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];$("undo").disabled=true;$("montageSelect").value=asked;updateMontageLink()}
+ if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];$("undo").disabled=true}
  else draw({note:"El enlace pide un montaje que no existe («"+asked.slice(0,40)+"»). Elige uno de la lista."});
 }
 })();
