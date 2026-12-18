@@ -8,7 +8,7 @@
 | 2 · Tecnologías habilitadoras digitales | `src/dasp/habilitadoras/` | disponible (PR DASP-2) |
 | 3 · Sistemas en la nube | `src/dasp/nube/` | disponible (PR DASP-3) |
 | 5 · Datos y su protección | `src/dasp/datos/` | disponible (PR DASP-4) |
-| 4 · Inteligencia artificial en el sector | `ia` | próximamente |
+| 4 · Inteligencia artificial en el sector | `src/dasp/ia/` | disponible (PR DASP-5) |
 | 6 · Proyecto de transformación digital | `proyecto` | próximamente |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de DASP.
@@ -107,7 +107,7 @@ Contenido: 14 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 
 ## Laboratorio RA5 · Datos y su protección
 
-Motor puro `dat.js` (objeto global `DAT`). Prueba `tools/test_dasp_dat.py`, puerto 8885, regla A46, grupo `DASP`.
+Motor puro `dat.js` (objeto global `DAT`). Prueba `tools/test_dasp_dat.py`, puerto 8885, regla A46, grupo `DASPB`.
 
 | Criterio | Dónde se trabaja |
 |---|---|
@@ -130,6 +130,30 @@ Contenido: 15 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 - Los datos del horno y del consumo se generan con una semilla. El modelo es una recta y no distingue causas.
 - El RPO es el tiempo entre copias y el RTO incluye solo la descarga, no la reinstalación.
 - El apartado de normativa es un resumen consultado en **diciembre de 2026**. Conviene revisarlo cada curso, en especial la ley española que incorpora la directiva NIS2, que seguía en tramitación. No es asesoramiento jurídico.
+
+## Laboratorio RA4 · Inteligencia artificial en el sector
+
+Motor puro `ial.js` (objeto global `IAL`). Prueba `tools/test_dasp_ial.py`, puerto 8886, regla A47, grupo `DASPB`.
+
+| Criterio | Dónde se trabaja |
+|---|---|
+| 4.a Automatización y optimización | Teoría, neurona (simulación 1B), inspección por cámara (simulación 2) y velocidad de corte (simulación 3) |
+| 4.b Big data, análisis y rentabilidad | Teoría y curva de aprendizaje con cuentas (simulación 4) |
+| 4.c Importancia presente y futura | Teoría (IA generativa, futuro, límites) y modelo de lenguaje (simulación 5B) |
+| 4.d Sectores con más implantación | Teoría con datos del INE y ocho usos por sector (simulación 1A) |
+| 4.e Lenguajes de programación | Teoría y seis tareas (simulación 5A) |
+| 4.f Influencia en el sector del título | Teoría (mecatrónica) y casos de las simulaciones 2 y 3 |
+
+Contenido: 17 apartados de teoría, cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. No repite el clasificador por reglas de TIN1-F: aquí la neurona aprende y el umbral se elige por coste.
+
+### Límites conocidos
+
+- Las cifras de implantación son del INE (primer trimestre de 2026, empresas de 10 o más personas empleadas, nota del 22-10-2026). **Hay que actualizarlas cada curso.**
+- La neurona es un perceptrón con dos medidas. Las puntuaciones de la cámara siguen una campana con desviación fija de 12 puntos.
+- El coste de mecanizado usa la ley de Taylor sin límites de potencia, rugosidad ni sujeción; el laboratorio lo advierte.
+- La curva de aprendizaje y el efecto de las etiquetas mal puestas son fórmulas didácticas, no leyes generales.
+- El modelo de lenguaje usa una sola palabra de contexto y un texto inventado de 11 frases.
+- La normativa es un resumen por niveles de riesgo consultado en **diciembre de 2026**, sin fechas de aplicación. No es asesoramiento jurídico.
 
 ## Piezas copiadas
 
