@@ -5,7 +5,7 @@
  */
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",{A1Program,A1Runtime,A1Boards,ArduinoPrograms}=window;
 const board=A1Boards.listBoardProfiles()[0],editor=$("vCode"),ROW=20,MAX_TEXT=20000;
-let program=null,runtime=null,running=false,last=0,frame=0,timer=0,current=null,kept=null,changed=true,monitor="",decoder=null,drawn=0;
+let program=null,runtime=null,running=false,last=null,frame=0,timer=0,current=null,kept=null,changed=true,monitor="",decoder=null,drawn=0;
 const inputs=new Map(); // tensión elegida para cada pin de entrada; null, al aire
 const num=(v,d=2)=>Number(v.toFixed(d)).toLocaleString("es-ES",{maximumFractionDigits:d});
 const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;};
@@ -69,7 +69,7 @@ function feed(r){
 function start(){
  if(timer&&!check())return;if(!program)return;
  if(changed||!runtime||runtime.status==="error")restart();
- running=true;last=performance.now();buttons();say("En marcha.");frame=requestAnimationFrame(tick);
+ running=true;last=null;buttons();say("En marcha.");frame=requestAnimationFrame(tick);
 }
 function pause(text){if(running&&text)say(text);running=false;cancelAnimationFrame(frame);buttons();}
 function restart(){
@@ -78,7 +78,7 @@ function restart(){
 }
 function tick(now){
  if(!running)return;
- const speed=Number($("vSpeed").value),micros=Math.min(100,now-last)*1000*speed;last=now;
+ const speed=Number($("vSpeed").value),micros=last===null?0:Math.max(0,Math.min(100,now-last))*1000*speed;last=now; // el primer fotograma solo pone el reloj en hora
  feed(runtime);const r=runtime.advance({micros,maxSteps:1.2e6});receive();
  if(r.status==="error"){failed();return;}
  $("vSlow").hidden=!r.behind;
@@ -166,7 +166,7 @@ const showValue=(t,v)=>t==="bool"?(v?"true":"false"):t==="char"?v+(v>31&&v<127?"
 function drawVariables(s){
  const rows=[...s.globals.map(v=>["",v]),...s.locals.map(v=>[s.function+"()",v])];
  $("vVars").replaceChildren(...rows.map(([where,v])=>{const tr=make("tr"),t=v.type.array||v.type;tr.append(make("td","",v.name+(where?" · "+where:"")),make("td","",A1Program.typeName(v.type)),make("td","",Array.isArray(v.value)?v.value.slice(0,12).map(x=>showValue(t,x)).join(", ")+(v.value.length>12?"…":""):showValue(t,v.value)));return tr;}));
- $("vVarsEmpty").hidden=rows.length>0;
+ $("vVarsEmpty").hidden=rows.length>0;$("vVarsEmpty").textContent=runtime.status==="ready"?"Aparecen al iniciar el programa.":"Ahora mismo no hay ninguna variable en uso.";
 }
 let shown="";
 function draw(){
