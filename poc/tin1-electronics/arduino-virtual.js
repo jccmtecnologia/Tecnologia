@@ -154,7 +154,7 @@ function drawInputs(pins){
     const l=make("label","","Tensión en "+p.name),r=make("input"),o=make("output");r.type="range";r.min=0;r.max=5;r.step=.01;r.value=value(p)??2.5;r.id="vIn"+p.name;l.htmlFor=r.id;o.htmlFor=r.id;
     r.addEventListener("input",()=>{inputs.set(p.name,Number(r.value));refresh();});row.append(l,r,o);
    }else if(p.mode==="INPUT_PULLUP"){
-    const b=make("button","action","");b.type="button";b.addEventListener("click",()=>{if(value(p)===0)inputs.set(p.name,null);else inputs.set(p.name,0);refresh();});row.append(make("span","","Pulsador en "+p.name+", a GND"),b);
+    const b=make("button","btn action","");b.type="button";b.addEventListener("click",()=>{if(value(p)===0)inputs.set(p.name,null);else inputs.set(p.name,0);refresh();});row.append(make("span","","Pulsador en "+p.name+", a GND"),b);
    }else{
     const l=make("label","","Entrada "+p.name),s=make("select","guided-select");s.id="vIn"+p.name;l.htmlFor=s.id;for(const [v,t] of [["0","0 V · LOW"],["5","5 V · HIGH"],["","Al aire"]]){const o=make("option","",t);o.value=v;s.append(o);}
     s.addEventListener("change",()=>{inputs.set(p.name,s.value===""?null:Number(s.value));refresh();});row.append(l,s);
