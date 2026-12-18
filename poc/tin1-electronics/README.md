@@ -14,8 +14,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 |---|---|---|
 | **Motor** · catálogo | `motor/e1/catalogo.js` | Tipos de componente, terminales, propiedades en unidades del SI y qué se sabe calcular con cada uno |
 | **Motor** · contrato | `motor/e1/circuito.js` | Circuito versionado (1.1.0): componentes, cables, nodos, validación, lectura y escritura |
-| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, voltímetros y amperímetros; en CA, también condensadores y bobinas |
-| Montajes | `montajes/montajes.js` | Los dieciséis montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
+| **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, potenciómetros, transistores NPN, motores, varias pilas, voltímetros y amperímetros; en CA, también condensadores y bobinas |
+| Montajes | `montajes/montajes.js` | Los diecinueve montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
@@ -26,9 +26,12 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 ### Límites que hay que conocer
 
-- La segunda fuente se puede colocar, pero no se calcula. El condensador y la bobina solo se calculan en CA; el LED y el diodo, solo en CC; el resto, en los dos modos. La paleta lo avisa.
+- El condensador y la bobina solo se calculan en CA; el LED, el diodo, el transistor, el motor y la segunda fuente, solo en CC; el resto, en los dos modos. La paleta lo avisa.
 - **LED y diodo:** caída de tensión fija, según el color. Los márgenes (20 mA recomendados, 30 mA como máximo) son orientativos. No se modela la ruptura en inversa: un LED real no debe soportar muchos voltios al revés.
 - **LDR y NTC:** curvas típicas, las mismas que el laboratorio de electrónica de PROR (10 kΩ a 10 lx y a 25 °C). No son las de un modelo concreto.
+- **Transistor NPN:** interruptor con los valores del laboratorio de electrónica de PROR: 0,7 V entre base y emisor, 0,2 V entre colector y emisor en saturación y ganancia constante. No se modelan sus límites de corriente ni la conducción en sentido inverso.
+- **Motor:** una resistencia igual a su tensión nominal entre su corriente nominal. No se modelan el arranque, la carga, la fuerza contraelectromotriz ni el pico de tensión al cortarlo. El giro del dibujo es orientativo: se considera parado por debajo del 10 % de su tensión. El diodo de protección se puede colocar, pero su efecto no se ve.
+- **Segunda fuente:** pila ideal. Si comparte los dos bornes con otra fuente, no se calcula y se explica. Si no comparte ninguno, se avisa de que falta la masa común.
 - **Voltímetro y amperímetro:** ideales; no alteran el circuito.
 - Una pieza sin cables, o que no llega a la fuente, no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
 - Los componentes son ideales. Una resonancia sin resistencia se explica; no se da un número.
@@ -57,6 +60,9 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `pror-pulsador` | Pulsador con resistencia de 10 kΩ a masa y voltímetro |
 | `pror-ldr` | LDR en un divisor con 10 kΩ y voltímetro |
 | `pror-ntc` | NTC en un divisor con 10 kΩ y voltímetro |
+| `pror-potenciometro` | Potenciómetro de 10 kΩ como divisor, con voltímetro |
+| `pror-transistor` | Motor de 6 V y 300 mA con transistor, diodo de protección y su propia pila; la orden, de 5 V |
+| `pror-sin-masa` | El mismo circuito sin unir los negativos: el motor no gira |
 
 ## Manejo
 
@@ -73,7 +79,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 Las comprueba `tests/test_electronics_layout.js`, que reconstruye el circuito a partir de lo dibujado y lo compara con los cables.
 
 - Un trazo solo toca terminales de su propio nodo y nunca atraviesa un componente. Dos nodos distintos solo se cruzan en perpendicular.
-- **Esquema:** la fuente, a la izquierda; lo que está en serie con ella, en horizontal; cada rama entre dos nodos, en una columna vertical. Toda derivación lleva un punto.
+- **Esquema:** la fuente, a la izquierda; lo que está en serie con ella, en horizontal; cada rama entre dos nodos, en una columna vertical. Toda derivación lleva un punto. El transistor y el potenciómetro van en vertical, con la base o el cursor a la izquierda.
 - **Banco:** la serie avanza por columnas, y las ramas en paralelo comparten columna en filas distintas. El color del cable indica su nodo: rojo, unido al positivo; negro, al negativo; otros, nodos intermedios.
 
 ## Arduino físico

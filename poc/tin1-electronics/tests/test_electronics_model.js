@@ -49,7 +49,7 @@ for(const mode of ["dc","ac"]){
 }
 
 // --- Piezas sin modelo, sueltas o aisladas: mismo criterio en los dos modos
-for(const [type,mode] of [["supply","dc"],["capacitor","dc"],["inductor","dc"],["led","ac"],["diode","ac"],["supply","ac"]]){
+for(const [type,mode] of [["motor","ac"],["transistor","ac"],["capacitor","dc"],["inductor","dc"],["led","ac"],["diode","ac"],["supply","ac"]]){
  const z=part(type,"Z1");
  close(I(run([r("R1",100),z],series("R1"),{mode})),.06,1e-9,type+" suelto no bloquea");
  const y=run([r("R1",100),z],series("R1","Z1"),{mode});noReading(y,"unsupported","NO_MODEL");assert.deepEqual(y.diagnostics[0].componentIds,["Z1"]);assert.match(y.diagnostics[0].message,/Z1/);
@@ -58,7 +58,7 @@ for(const mode of ["dc","ac"]){
  x=run([r("R1",100),r("R2",100),r("R3",100)],[...series("R1"),w("R2:0","R3:0")],{mode});
  assert.equal(x.ok,true,"una isla sin fuente no bloquea");close(I(x),.06);assert.equal(code(x),"ISOLATED_COMPONENTS");assert.deepEqual(x.diagnostics[0].componentIds,["R2","R3"]);assert.equal(x.components.R3.voltage.value,0);
 }
-assert.deepEqual(["resistor","capacitor","switch","led","supply","voltmeter"].map(M.supportedModes),[["dc","ac"],["ac"],["dc","ac"],["dc"],[],["dc","ac"]]);
+assert.deepEqual(["resistor","capacitor","switch","led","supply","voltmeter"].map(M.supportedModes),[["dc","ac"],["ac"],["dc","ac"],["dc"],["dc"],["dc","ac"]]);
 
 // --- Alterna, a mano
 const R=r("R",100),L=part("inductor","L",100),C=part("capacitor","C",100),f0=1/(2*Math.PI*Math.sqrt(.1*100e-6)),acRun=(p,q,f)=>run(p,q,{mode:"ac",frequency:f});
@@ -103,9 +103,9 @@ console.log("PASS: cálculo E1 en continua y alterna, diagnósticos y "+2*N+" re
 
 // --- Montajes: valores de antes de separar el motor (MOT-2). Los nombres son públicos (?montaje=…)
 const expected={"tin1-ohm":0.06,"tin1-series":0.01875,"tin1-parallel":0.08727272727272727,"tin1-mixed-a":0.02586206896551724,"tin1-mixed-b":0.015047021943573664,"tin2-wave":0.06,"tin2-rlc-resonance":0.06,"tin2-rlc-inductive":0.05431889932850168,"tin2-rlc-capacitive":0.05410108536786789,"tin2-rlc-parallel":0.06};
-assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,16),[...Object.keys(expected),"pror-led","pror-led-inverso","pror-led-paralelo","pror-pulsador","pror-ldr","pror-ntc"]);
+assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,19),[...Object.keys(expected),"pror-led","pror-led-inverso","pror-led-paralelo","pror-pulsador","pror-ldr","pror-ntc","pror-potenciometro","pror-transistor","pror-sin-masa"]);
 for(const p of M.listPresets()){
- const state=M.buildPreset(p.id),y=M.solve(state);assert.equal(y.ok,true,p.id);assert.deepEqual(y.diagnostics.map(d=>d.code),{"pror-led-inverso":["DIODE_REVERSED"],"pror-pulsador":["OPEN_CIRCUIT"]}[p.id]||[],p.id);
+ const state=M.buildPreset(p.id),y=M.solve(state);assert.equal(y.ok,true,p.id);assert.deepEqual(y.diagnostics.map(d=>d.code),{"pror-led-inverso":["DIODE_REVERSED"],"pror-pulsador":["OPEN_CIRCUIT"],"pror-sin-masa":["OPEN_CIRCUIT","NO_COMMON_GROUND"]}[p.id]||[],p.id);
  if(expected[p.id])close(I(y),expected[p.id],1e-9,p.id);
  // Guardar y abrir: mismo montaje y mismos resultados
  const saved=M.save({...state,name:p.label});assert.equal(saved.ok,true);const back=M.open(saved.text);assert.equal(back.ok,true,back.message);

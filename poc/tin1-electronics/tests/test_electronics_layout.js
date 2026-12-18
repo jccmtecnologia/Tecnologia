@@ -49,7 +49,7 @@ function check(components,wires,label){
   // Esquema
   const s=layoutSchematic(components,wires),sp={"SRC:0":s.source.terminals[0],"SRC:1":s.source.terminals[1]};
   assert.equal(Object.keys(s.symbols).length,components.length,label+": faltan símbolos en el esquema");
-  for(const c of components){sp[c.id+":0"]=s.symbols[c.id].terminals[0];sp[c.id+":1"]=s.symbols[c.id].terminals[1];}
+  for(const c of components)s.symbols[c.id].terminals.forEach((p,i)=>{sp[c.id+":"+i]=p;});
   const ss=segments(s.lines);
   assert.equal(key(terminals,drawnNets(ss,s.dots,sp)),expected,label+": el esquema dibuja otro circuito");
   noBodyCrossed(ss,[...components.map(c=>box(c.id,sp[c.id+":0"],sp[c.id+":1"],12)),box("la fuente",sp["SRC:0"],sp["SRC:1"],12)],label+" (esquema)");
@@ -73,7 +73,7 @@ function check(components,wires,label){
   return s;
 }
 
-// 1. Los diez montajes precargados
+// 1. Los montajes precargados
 for(const {id} of M.listPresets()){const p=M.buildPreset(id);check(p.components,p.wires,id);}
 
 // 2. Reglas de lectura del esquema: en serie con la fuente, horizontal; ramas entre nodos, vertical
@@ -117,4 +117,15 @@ for(let k=0;k<N;k++){
   for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
   check(ps,ws,"azar "+k+" "+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
 }
-console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en 10 montajes, 11 casos límite y "+N+" circuitos al azar.");
+// 6. Piezas con terminal de control (potenciómetro, transistor)
+const three=id=>({id,terminals:[0,1,2].map(i=>({id:id+":"+i}))});
+check([three("Q1")],[],"transistor suelto");
+check([three("Q1")],[w("SRC:0","Q1:2"),w("Q1:1","SRC:1")],"colector al aire");
+check([three("Q1")],[w("SRC:0","Q1:0"),w("Q1:0","Q1:2"),w("Q1:1","SRC:1")],"base unida al colector");
+check([three("Q1"),three("Q2")],[w("Q1:2","Q2:2")],"dos controles unidos");
+for(let k=0;k<N;k++){
+  const ps=Array.from({length:1+rnd(7)},(_,i)=>rnd(5)<2?three("X"+i):{id:"X"+i}),ts=["SRC:0","SRC:1",...ps.flatMap(p=>[p.id+":0",p.id+":1",...(p.terminals?[p.id+":2"]:[])])],ws=[];
+  for(let i=rnd(2*ps.length+4);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
+  check(ps,ws,"azar con control "+k+" "+JSON.stringify(ps.map(p=>p.terminals?3:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
+}
+console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 15 casos límite y "+2*N+" circuitos al azar.");

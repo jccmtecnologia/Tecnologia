@@ -9,6 +9,9 @@ function valueText(c,short=false){
  if(isMeter(c))return meterText(c);
  if(c.type==="led")return c.color||fmtPlain(c.value)+" V";
  if(b.unit==="Ω")return eng(c.value,"Ω");
+ if(c.type==="transistor")return short?"NPN":"ganancia "+fmtPlain(c.value);
+ if(c.type==="potentiometer")return fmtPlain(c.value)+" %"+(short?"":" · "+eng(c.second,"Ω"));
+ if(c.type==="motor")return fmtPlain(c.value)+" V"+(short?"":" · "+eng(c.second/1000,"A"));
  const own=fmtPlain(c.value)+" "+b.unit,r=short?null:model.sensorResistance(c);
  return r===null?own:own+" · "+eng(r,"Ω");
 }
@@ -38,6 +41,20 @@ function benchSymbol(c,x,y){
  else if(c.type==="ldr")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:16,fill:"#e8c9a0",stroke:"#8a5a2b","stroke-width":3}),el("path",{d:`M${x-9} ${y-7}h18v5h-18v5h18v5h-18`,stroke:"#b0503a","stroke-width":2.5,fill:"none"}));
  else if(c.type==="ntc")g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("ellipse",{cx:x,cy:y,rx:13,ry:16,fill:"#3f6f4a",stroke:"#24452d","stroke-width":3}),el("text",{x,y:y+5,"text-anchor":"middle",fill:"#fff","font-size":13,"font-weight":700},"t°"));
  else if(isMeter(c))g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:17,fill:"#172a3d",stroke:c.type==="voltmeter"?"#63b9ff":"#73d69a","stroke-width":3}),el("text",{x,y:y+6,"text-anchor":"middle",fill:"#fff","font-size":17,"font-weight":700},c.type==="voltmeter"?"V":"A"));
+ else if(c.type==="potentiometer"){
+  const a=(-135+270*c.value/100)*Math.PI/180;
+  g.push(el("path",{d:`M${x-30} ${y}h60 M${x} ${y-39}v24`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:18,fill:"#2f5f8f",stroke:"#1d3d5c","stroke-width":3}),el("circle",{cx:x,cy:y,r:11,fill:"#dfe6eb"}),el("path",{d:`M${x} ${y}l${(10*Math.sin(a)).toFixed(2)} ${(-10*Math.cos(a)).toFixed(2)}`,stroke:"#c0392b","stroke-width":4,"stroke-linecap":"round"}));
+ }
+ else if(c.type==="transistor"){
+  const on=model.componentReading(lastResult,c,wires)?.region,light={saturated:"#3fdc78",active:"#ffd23c"}[on]||"#59636b";
+  g.push(el("path",{d:`M${x-30} ${y}h60 M${x} ${y-39}v24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-18} ${y+9}a18 18 0 1 1 36 0z`,fill:"#23282d",stroke:"#0f1214","stroke-width":2}),el("circle",{cx:x,cy:y-2,r:5,fill:light,"data-transistor":on||"none"}));
+ }
+ else if(c.type==="motor"){
+  const m=model.motorState(lastResult,c),turning=Boolean(m&&m.turning),rotor=el("g",{class:"rotor"+(turning?" on":"")+(turning&&m.reverse?" reverse":""),"data-motor":turning?(m.reverse?"reverse":"on"):"off"});
+  if(turning)rotor.style.setProperty("--turn",Math.min(4,.9/m.share).toFixed(2)+"s");
+  rotor.append(el("path",{d:`M${x-11} ${y}h22 M${x} ${y-11}v22`,stroke:"#33424d","stroke-width":5,"stroke-linecap":"round"}),el("circle",{cx:x+11,cy:y,r:3.5,fill:"#d75c52"}),el("circle",{cx:x-11,cy:y,r:3.5,fill:"#33424d"}),el("path",{d:`M${x} ${y-12.5}v25`,stroke:"none"}));
+  g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:20,fill:"#c3ccd3",stroke:"#5a6871","stroke-width":3}),rotor);
+ }
  else if(c.type==="button")g.push(el("path",{d:`M${x-30} ${y}h12 M${x+18} ${y}h12`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-18,y:y-16,width:36,height:32,rx:5,fill:"#3b4650",stroke:"#1f272e","stroke-width":2}),el("circle",{cx:x,cy:y,r:c.enabled?8:11,fill:c.enabled?"#a83a32":"#e05a4f",stroke:"#5e1f1a","stroke-width":2}));
  else if(c.type==="switch")g.push(el("path",{d:`M${x-30} ${y}h12 M${x+18} ${y}h12 M${x-18} ${y}l${c.enabled?36:32} ${c.enabled?0:-17}`,stroke:"#30485d","stroke-width":5,fill:"none"}));
  else g.push(el("path",{d:`M${x-30} ${y}h6 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 h6`,stroke:"#b27c3f","stroke-width":5,fill:"none"}));
@@ -49,6 +66,8 @@ function drawBoard(b){
  rail(y+34,"#d75c52","+");rail(y+h-34,"#498ec1","−");
  g.append(el("rect",{x:x+21,y:y+62,width:w-42,height:h-124,fill:"url(#holes)"}));
 }
+/** Giro de un símbolo. Los que tienen terminal de control se reflejan para dejarlo siempre a la izquierda. */
+function turned(x,y,angle,c){return`rotate(${angle} ${x} ${y})`+(c.terminals.length>2&&angle===90?` translate(0 ${2*y}) scale(1 -1)`:"")}
 /** Intro o Espacio equivalen a pulsar con el ratón. */
 function activable(node,handler){node.addEventListener("click",handler);node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();handler(e)}});return node}
 /** Terminal: círculo visible y, encima, una zona de pulsación mayor, desplazada hacia fuera de la pieza. */
@@ -77,9 +96,13 @@ function draw({note,prompt=false,keepPanel=false}={}){
  components.forEach(c=>{
   const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
   g.append(el("rect",{x:x-34,y:y-34,width:68,height:84,class:"hit"}));
-  const symbol=el("g",bench.axis==="vertical"?{transform:`rotate(90 ${x} ${y})`}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
+  const symbol=el("g",bench.axis==="vertical"?{transform:turned(x,y,90,c)}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
   const side=bench.axis==="vertical";
-  g.append(el("text",{x:side?x+20:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c,true))));
+  g.append(el("text",{x:side?x+26:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c,true))));
+  if(c.terminals.length>2)c.terminals.forEach((t,i)=>{ // letra de cada terminal, para no confundirlos al cablear
+   const p=bench.points[t.id],[dx,dy]=side?[[14,-2],[14,14],[0,22]][i]:[[0,-14],[0,-14],[15,2]][i];
+   g.append(el("text",{x:p.x+dx,y:p.y+dy,"text-anchor":"middle",fill:"#273b4d","font-size":12,"font-weight":700,class:"pin"},t.name[0]));
+  });
   activable(g,()=>{if(selected===c.id&&model.BENCH[c.type].contact){toggle(c);return}selected=c.id;selectedWire=null;draw()});pg.append(g);
   c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],title(c)+", terminal "+t.name,{x,y})));
  });
@@ -92,7 +115,7 @@ function draw({note,prompt=false,keepPanel=false}={}){
  $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia total";
  $("thirdValue").textContent=!result.ok?"—":ac?(result.source.power.factor===null?"—":fmt(result.source.power.factor,3)):eng(result.source.power.active,"W");
  const s=result.source,z=s?.impedance,extra=result.diagnostics.map(d=>d.message).join(" ");
- const solved=!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente entrega "+eng(s.current.value,"A")+(components.some(c=>c.type==="led"||c.type==="diode")?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
+ const solved=!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente "+(s.current.value<0?"recibe ":"entrega ")+eng(Math.abs(s.current.value),"A")+(s.current.value<=0||components.some(c=>["led","diode","transistor","supply"].includes(c.type))?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
   :z.phaseDeg===null?"":"Circuito resuelto, en valores eficaces: Z = "+fmt(z.magnitude,2)+" Ω, φ = "+fmt(z.phaseDeg,1)+"°, P = "+fmt(s.power.active,3)+" W, Q = "+fmt(s.power.reactive,3)+" var.";
  const summary=[solved,extra].filter(Boolean).join(" ");
  const explain=!prompt&&wires.length>0&&extra!=="";
@@ -126,7 +149,7 @@ function renderSchematic(){
  else source.append(el("path",{d:`M${sx} ${sy-34}v28 M${sx-18} ${sy-6}h36 M${sx-9} ${sy+6}h18 M${sx} ${sy+6}v28`,class:"sch-part"}),el("text",{x:sx-22,y:sy-14,"text-anchor":"middle",class:"sch-label"},"+"));
  source.append(el("text",{x:sx-26,y:sy+5,"text-anchor":"end",class:"sch-value"},Number(sourceVoltage).toLocaleString("es-ES")+" V"));pg.append(source);
  components.forEach(c=>{
-  const {x,y,axis,flip}=s.symbols[c.id],vertical=axis==="vertical",angle=(vertical?90:0)+(flip?180:0),g=el("g"),symbol=el("g",angle?{transform:`rotate(${angle} ${x} ${y})`}:{});
+  const {x,y,axis,flip}=s.symbols[c.id],vertical=axis==="vertical",angle=(vertical?90:0)+(flip?180:0),g=el("g"),symbol=el("g",angle?{transform:turned(x,y,angle,c)}:{});
   const path=(d,extra={})=>symbol.append(el("path",{d,class:"sch-part",...extra}));
   const box=()=>path(`M${x-34} ${y}h10 M${x+24} ${y}h10 M${x-24} ${y-9}h48v18h-48z`),upright=(text,size=15)=>g.append(el("text",{x,y:y+5,"text-anchor":"middle",class:"sch-label","font-size":size},text));
   if(c.type==="resistor")box();
@@ -134,10 +157,13 @@ function renderSchematic(){
   else if(c.type==="ntc"){box();path(`M${x-20} ${y+18}h8L${x+18} ${y-18}`);}
   else if(isMeter(c)){path(`M${x-34} ${y}h19 M${x+15} ${y}h19`);symbol.append(el("circle",{cx:x,cy:y,r:15,class:"sch-part"}));upright(c.type==="voltmeter"?"V":"A");}
   else if(c.type==="diode")path(`M${x-34} ${y}h24v-12l20 12l-20 12v-12 M${x+10} ${y-12}v24 M${x+10} ${y}h24`);
+  else if(c.type==="potentiometer"){box();path(`M${x} ${y-34}v22 M${x-5} ${y-18}l5 8l5 -8`);}
+  else if(c.type==="transistor")path(`M${x} ${y-34}v22 M${x-15} ${y-12}h30 M${x-9} ${y-12}L${x-20} ${y}H${x-34} M${x+9} ${y-12}L${x+20} ${y}H${x+34} M${x+10.5} ${y-3}l7.5 1l0 -7.5`);
+  else if(c.type==="motor"){path(`M${x-34} ${y}h17 M${x+17} ${y}h17`);symbol.append(el("circle",{cx:x,cy:y,r:17,class:"sch-part"}));upright("M",16);}
   else if(c.type==="button")path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y-(c.enabled?0:9)}h36 M${x} ${y-(c.enabled?0:9)}v-13 M${x-7} ${y-(c.enabled?13:22)}h14`);
   else if(c.type==="capacitor")path(`M${x-34} ${y}h28 M${x-6} ${y-16}v32 M${x+6} ${y-16}v32 M${x+6} ${y}h28`);
   else if(c.type==="inductor")path(`M${x-34} ${y}h6 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 h6`);
-  else if(c.type==="switch")path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y}l${c.enabled?36:32} ${c.enabled?0:-17}`);
+  else if(c.type==="switch"){path(`M${x-34} ${y}h16 M${x+18} ${y}h16 M${x-18} ${y}l${c.enabled?36:32} ${c.enabled?0:-17}`);for(const d of [-18,18])symbol.append(el("circle",{cx:x+d,cy:y,r:3.5,class:"sch-dot"}));}
   else if(c.type==="led")path(`M${x-34} ${y}h24v-12l20 12l-20 12v-12 M${x+10} ${y-12}v24 M${x+10} ${y}h24 M${x-2} ${y-15}l7 -9m-5 1l5 -1l0 5 M${x+8} ${y-15}l7 -9m-5 1l5 -1l0 5`);
   else path(`M${x-34} ${y}h28 M${x-6} ${y-16}v32 M${x+6} ${y-8}v16 M${x+6} ${y}h28`);
   g.append(symbol);
@@ -299,7 +325,7 @@ function exitGuided(){
 }
 
 /* ---------- Panel de la pieza seleccionada y listas */
-function setValue(c,value){c.value=value;draw({keepPanel:true})}
+function setValue(c,value,key){c[key]=value;draw({keepPanel:true})}
 function toggle(c){remember();c.enabled=!c.enabled;draw({note:title(c)+": "+valueText(c)+"."})}
 function colorEditor(c){
  const row=node("div","property"),label=node("label",null,"Color"),select=node("select","guided-select");select.id="ledColor";label.htmlFor=select.id;
@@ -309,17 +335,17 @@ function colorEditor(c){
  row.append(label,select);return row;
 }
 /** Valor de una pieza: número libre y deslizador por los valores habituales (en resistencias, la serie comercial E12). */
-function valueEditor(c){
- const b=model.BENCH[c.type],unit=b.unit,row=node("div","property"),label=node("label",null,"Valor ("+unit+")"),number=node("input"),range=node("input");
+function valueEditor(c,key="value"){
+ const b=key==="second"?model.BENCH[c.type].second:model.BENCH[c.type],unit=b.unit,name=b.name||"Valor",row=node("div","property"),label=node("label",null,name+(unit?" ("+unit+")":"")),number=node("input"),range=node("input");
  const nearest=v=>b.scale.reduce((m,x,i)=>Math.abs(x-v)<Math.abs(b.scale[m]-v)?i:m,0),show=v=>String(v).replace(".",",");
- number.type="text";number.inputMode="decimal";number.id="valueNumber";label.htmlFor=number.id;number.value=show(c.value);
- range.type="range";range.min=0;range.max=b.scale.length-1;range.step=1;range.value=nearest(c.value);range.setAttribute("aria-label","Valor de "+ref(c)+" en "+unit);range.setAttribute("aria-valuetext",show(c.value)+" "+unit);
- range.addEventListener("input",()=>{const v=b.scale[Number(range.value)];remember("value:"+c.id);number.value=show(v);range.setAttribute("aria-valuetext",show(v)+" "+unit);number.removeAttribute("aria-invalid");setValue(c,v)});
+ number.type="text";number.inputMode="decimal";number.id=key+"Number";label.htmlFor=number.id;number.value=show(c[key]);
+ range.type="range";range.min=0;range.max=b.scale.length-1;range.step=1;range.value=nearest(c[key]);range.setAttribute("aria-label",name+" de "+ref(c)+(unit?" en "+unit:""));range.setAttribute("aria-valuetext",show(c[key])+" "+unit);
+ range.addEventListener("input",()=>{const v=b.scale[Number(range.value)];remember(key+":"+c.id);number.value=show(v);range.setAttribute("aria-valuetext",show(v)+" "+unit);number.removeAttribute("aria-invalid");setValue(c,v,key)});
  range.addEventListener("change",()=>{history.tag=null});
  number.addEventListener("change",()=>{
-  const v=number.value.trim()?Number(number.value.trim().replace(",",".")):NaN,wrong=model.valueError(c,v);
+  const v=number.value.trim()?Number(number.value.trim().replace(",",".")):NaN,wrong=model.valueError(c,v,key);
   if(wrong){number.setAttribute("aria-invalid","true");draw({keepPanel:true,note:wrong,prompt:true});return}
-  number.removeAttribute("aria-invalid");remember();range.value=nearest(v);setValue(c,v);
+  number.removeAttribute("aria-invalid");remember();range.value=nearest(v);setValue(c,v,key);
  });
  row.append(label,number,range);return row;
 }
@@ -332,7 +358,7 @@ function renderPanel(){
   const b=model.BENCH[c.type];
   if(b.contact){const t=button(b.actions[c.enabled?0:1],()=>toggle(c));t.dataset.focus="k:"+c.id;p.append(t)}
   else if(b.color)p.append(colorEditor(c));
-  else if(b.property)p.append(valueEditor(c));
+  else if(b.property){p.append(valueEditor(c));if(b.second)p.append(valueEditor(c,"second"))}
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
   const own=wires.filter(w=>w.a.startsWith(c.id+":")||w.b.startsWith(c.id+":"));
   p.append(button("Eliminar componente",()=>{remember();components=components.filter(x=>x!==c);wires=wires.filter(w=>!own.includes(w));selected=null;draw({note:title(c)+": eliminado con sus cables."})}));
@@ -352,8 +378,12 @@ function renderReadings(){
  const ac=mode==="ac",tail=ac?" RMS":"";
  const q=(v,unit)=>v===null?"—":eng(v,unit)+(unit==="W"?"":tail);
  const text=c=>{const r=model.componentReading(lastResult,c,wires);if(!r)return null;
-  return c.type==="voltmeter"?q(r.voltage,"V"):c.type==="ammeter"?q(r.current,"A"):q(r.voltage,"V")+" · "+q(r.current,"A")+" · "+q(r.power,"W")};
- const extra=c=>{const o=model.sensorResistance(c);return o===null?"":"Resistencia ahora: "+eng(o,"Ω")+". "};
+  return c.type==="voltmeter"?q(r.voltage,"V"):c.type==="ammeter"?q(r.current,"A"):c.type==="supply"?(r.current===0?"no entrega corriente":(r.delivers?"entrega ":"recibe ")+q(r.current,"A")+" · "+q(r.power,"W")):q(r.voltage,"V")+" · "+q(r.current,"A")+" · "+q(r.power,"W")};
+ const extra=c=>{const o=model.sensorResistance(c),r=model.componentReading(lastResult,c,wires);
+  if(r&&c.type==="transistor")return{off:"Cortado: no conduce, como un interruptor abierto.",active:"Conduce a medias.",saturated:"Saturado: conduce como un interruptor cerrado."}[r.region]+" Corriente de base: "+q(r.control.current,"A")+". Colector-emisor: ";
+  if(r&&c.type==="potentiometer")return"Entre el cursor y B: "+q(r.control.voltage,"V")+". Entre A y B: ";
+  if(r&&c.type==="motor"){const m=model.motorState(lastResult,c);return(m.turning?"Gira"+(m.reverse?" en sentido contrario":"")+": recibe el "+fmt(m.share*100,0)+" % de su tensión nominal. ":"Parado. ")}
+  return o===null?"":"Resistencia ahora: "+eng(o,"Ω")+". "};
  components.forEach(c=>{const n=document.querySelector(`[data-reading="${CSS.escape(c.id)}"]`);if(n)n.textContent=text(c)??""});
  const c=components.find(x=>x.id===selected),r=c&&model.componentReading(lastResult,c,wires),box=$("selectedReading");
  if(box)box.textContent=extra(c)+(text(c)??"Sin lectura.");

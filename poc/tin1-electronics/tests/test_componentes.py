@@ -157,5 +157,133 @@ r = uno([('resistor', 'R1', 1, 0, 100), ('voltmeter', 'V1', 1, 2, None)], 6); ok
 r = uno([('ammeter', 'A1', 1, 2, None), ('switch', 'S1', 1, 2, None), ('resistor', 'R1', 2, 0, 100)], 6); ok(r['components']['A1']['current'] is None and cod(r) == ['AMMETER_BYPASSED'] and cerca(r['source']['current']['value'], .06), 'amperímetro puenteado: sin lectura y explicado')
 r = uno([('ammeter', 'A1', 1, 2, None), ('switch', 'S1', 2, 3, None), ('resistor', 'R1', 3, 0, 100), ('resistor', 'R2', 2, 0, 200), ('ammeter', 'A2', 4, 0, None), ('resistor', 'R3', 3, 4, 300)], 6)
 ok(cerca(r['components']['A1']['current']['value'], .11) and cerca(r['components']['S1']['current']['value'], .08) and cerca(r['components']['A2']['current']['value'], .02), 'varios amperímetros y contactos seguidos: cada uno, su corriente')
+# 4. Transistor, potenciómetro, motor y varias pilas: mismo método, con cuatro estados por transistor
+VBE, VCE = .7, .2
+PROP.update({'motor': 'ratedVoltage', 'supply': 'voltage', 'transistor': 'gain', 'potentiometer': 'position'})
+
+
+def pieza3(t, i, v):
+    if t == 'motor': return [t, i, i, {'ratedVoltage': v[0], 'ratedCurrent': v[1]}]
+    if t == 'potentiometer': return [t, i, i, {'resistance': v[0], 'position': v[1]}]
+    return pieza(t, i, v)
+
+
+def circuito3(el, E):
+    nodo = {0: ['SRC:1'], 1: ['SRC:0']}
+    for t, i, ns, v in el:
+        for k, q in enumerate(ns): nodo.setdefault(q, []).append(f'{i}:{k}')
+    return {'p': [['source', 'SRC', 'Fuente', {'voltage': E, 'waveform': 'dc', 'frequency': 50}]] + [pieza3(t, i, v) for t, i, ns, v in el],
+            'w': [[q[0], x] for q in nodo.values() for x in q[1:]]}
+
+
+def soluciones(n, el, E):
+    """Todos los estados coherentes. Incógnitas: tensiones de nodo y corrientes de pilas y uniones que conducen."""
+    dio = [e for e in el if e[0] in ('diode', 'led')]; npn = [e for e in el if e[0] == 'transistor']
+    for est in itertools.product(*([(0, 1)] * len(dio) + [('off', 'act', 'sat', 'sin')] * len(npn))):
+        st = {e[1]: s for e, s in zip(dio + npn, est)}; g = []; ramas = [('SRC', 1, 0, E, 0)]; dep = []
+        for t, i, ns, v in el:
+            if t == 'resistor': g.append((*ns, 1 / v))
+            elif t == 'motor': g.append((*ns, v[1] / v[0]))
+            elif t == 'potentiometer': g += [(ns[0], ns[2], 1 / (v[0] * v[1])), (ns[2], ns[1], 1 / (v[0] * (1 - v[1])))]
+            elif t == 'supply': ramas.append((i, *ns, v, 0))
+            elif t in ('diode', 'led'):
+                if st[i]: ramas.append((i, *ns, v, RON))
+                else: g.append((*ns, GOFF))
+            elif t == 'transistor':
+                c, e, b = ns
+                if st[i] == 'off': g += [(b, e, GOFF), (c, e, GOFF)]
+                else:
+                    ramas.append((i + 'b', b, e, VBE, RON))
+                    if st[i] == 'sat': ramas.append((i + 'c', c, e, VCE, RON))
+                    else: g.append((c, e, GOFF))
+                    if st[i] == 'act': dep.append((i, c, e, v))
+        N = n - 1 + len(ramas); A = [[0.0] * N for _ in range(N)]; b = [0.0] * N; col = {r[0]: n - 1 + k for k, r in enumerate(ramas)}
+        for p, q, y in g:
+            for x, z in ((p, q), (q, p)):
+                if x: A[x - 1][x - 1] += y
+                if x and z: A[x - 1][z - 1] -= y
+        for i, p, q, v, r in ramas:
+            k = col[i]; A[k][k] = -r; b[k] = v
+            if p: A[p - 1][k] += 1; A[k][p - 1] += 1
+            if q: A[q - 1][k] -= 1; A[k][q - 1] -= 1
+        for i, c, e, gan in dep:
+            if c: A[c - 1][col[i + 'b']] += gan
+            if e: A[e - 1][col[i + 'b']] -= gan
+        x = gauss(A, b)
+        if x is None: continue
+        V = [0.0] + x[:n - 1]; I = {i: x[k] for i, k in col.items()}; bien = True
+        for t, i, ns, v in dio: bien &= I[i] >= -1e-9 if st[i] else V[ns[0]] - V[ns[1]] - v <= 1e-9
+        for t, i, (c, e, bb), gan in npn:
+            be, ce = V[bb] - V[e], V[c] - V[e]
+            if st[i] == 'off': bien &= be <= VBE + 1e-9
+            else:
+                ib = I[i + 'b']; bien &= ib >= -1e-9
+                if st[i] == 'act': bien &= ce >= VCE - 1e-9
+                if st[i] == 'sat': bien &= -1e-9 <= I[i + 'c'] <= gan * ib + 1e-6
+                if st[i] == 'sin': bien &= ce <= VCE + 1e-9
+        if bien: yield V, I, st
+
+
+random.seed(42); casos = []
+while len(casos) < 2000:
+    n = random.randint(3, 6); el = []; num = itertools.count(1)
+    def pon(t, ns, v): el.append((t, f'X{next(num)}', ns, v))
+    R = lambda: random.choice([47, 100, 220, 470, 1000, 4700, 10000])
+    for k in range(1, n): pon('resistor', tuple(random.sample([k, random.randrange(k)], 2)), R())
+    for _ in range(random.choice([1, 1, 2])): pon('transistor', tuple(random.sample(range(n), 3)), random.choice([50, 100, 200]))
+    for _ in range(random.randint(1, 3)):
+        a, b, c = random.sample(range(n), 3)
+        random.choice([lambda: pon('motor', (a, b), (random.choice([3, 6, 12]), random.choice([.1, .3, .5]))), lambda: pon('potentiometer', (a, b, c), (random.choice([1000, 10000]), random.choice([.1, .5, .9]))),
+                       lambda: pon('diode', (a, b), .7), lambda: pon('led', (a, b), 1.8), lambda: pon('resistor', (a, b), R())])()
+    if random.random() < .6:                              # otra pila, en serie con una resistencia: nodo nuevo
+        a, b = random.sample(range(n), 2); v = random.choice([1.5, 3, 4.5, 9]); pon('supply', (n, b), v); pon('resistor', (a, n), R()); n += 1
+    casos.append((n, el, random.choice([3, 5, 6, 9, 12])))
+res = motor([circuito3(el, E) for n, el, E in casos]); malos = []; cuenta = {'off': 0, 'active': 0, 'saturated': 0, 'limite': 0, 'varias': 0}
+for k, ((n, el, E), r) in enumerate(zip(casos, res)):
+    sol = list(soluciones(n, el, E))
+    if not sol: malos.append((k, 'el modelo no encuentra solución', r['status'])); continue
+    if r['status'] == 'short':
+        cuenta['limite'] += 1
+        if not any(abs(x) > 50 for V, I, st in sol for i, x in I.items()): malos.append((k, 'cortocircuito falso', r['diagnostics'][0]))
+        continue
+    if not r['ok']: malos.append((k, r['status'], r['diagnostics'][0]['message'])); continue
+    def lejos(V, I, st):                                  # mayor diferencia relativa entre el motor y una solución del modelo
+        esc = max(abs(x) for x in I.values()) + 1e-6; d = abs(r['source']['current']['value'] + I['SRC']) / esc
+        for t, i, ns, v in el:
+            c = r['components'][i]; d = max(d, abs(c['voltage']['value'] - V[ns[0]] + V[ns[1]]) / 12)
+            if t == 'supply': d = max(d, abs(c['current']['value'] - I[i]) / esc)
+            if t == 'transistor': d = max(d, abs(c['control']['current']['value'] - I.get(i + 'b', 0)) / esc, abs(c['current']['value'] - {'off': 0, 'sin': 0, 'act': v * I.get(i + 'b', 0), 'sat': I.get(i + 'c', 0)}[st[i]]) / esc)
+            if t == 'potentiometer': d = max(d, abs(c['control']['voltage']['value'] - V[ns[2]] + V[ns[1]]) / 12, abs(c['current']['value'] - (V[ns[0]] - V[ns[2]]) / v[0] / v[1]) / esc)
+        return d
+    d = min(lejos(*s) for s in sol); cuenta['varias'] += len({tuple(round(x, 4) for x in s[0]) for s in sol}) > 1
+    if d > 1e-4: malos.append((k, 'difiere', d))
+    for t, i, ns, v in el:
+        if t == 'transistor': cuenta[r['components'][i]['region']] += 1
+    P = sum(c['power']['active'] for c in r['components'].values())
+    if abs(P - r['source']['power']['active']) > 1e-6 * max(1, abs(P)): malos.append((k, 'balance de potencia', P, r['source']['power']['active']))
+ok(not malos and min(cuenta[x] for x in ('off', 'active', 'saturated')) > 50, f'2.000 circuitos al azar con transistores, potenciómetros, motores y otra pila: {cuenta} {len(malos)} {malos[:3]}')
+
+
+def uno3(el, E): return motor([circuito3(el, E)])[0]
+def orden(Rb, gan=100, extra=(), E=5): return uno3([('resistor', 'R1', (1, 2), Rb), ('transistor', 'Q1', (4, 0, 2), gan), ('motor', 'M1', (3, 4), (6, .3)), ('supply', 'F1', (3, 0), 6), *extra], E)
+mal = []
+for Rb in (100, 470, 1000, 2200, 4700, 10000, 47000):     # fórmulas del laboratorio C de PROR
+    ib = (5 - VBE) / Rb; sat = 5.8 / 20; ic = min(sat, 100 * ib); r = orden(Rb); q = r['components']['Q1']
+    if not (cerca(q['current']['value'], ic, 2e-4) and cerca(q['control']['current']['value'], ib, 2e-4) and q['region'] == ('saturated' if 100 * ib > sat else 'active') and cerca(r['components']['M1']['voltage']['value'], ic * 20, 2e-4)): mal.append(Rb)
+ok(not mal, f'motor de 6 V y 300 mA con transistor: mismos estados y corrientes que las fórmulas del laboratorio C {mal}')
+ok(cod(orden(470)) == [] and cod(orden(2200)) == ['TRANSISTOR_ACTIVE'], 'transistor: avisa cuando conduce a medias y calla cuando está saturado')
+r = uno3([('resistor', 'R1', (1, 2), 470), ('transistor', 'Q1', (4, 5, 2), 100), ('motor', 'M1', (3, 4), (6, .3)), ('supply', 'F1', (3, 5), 6)], 5)
+ok(r['ok'] and r['components']['M1']['current']['value'] == 0 and 'NO_COMMON_GROUND' in cod(r), 'sin masa común: el motor no recibe corriente y se explica')
+r = uno3([('transistor', 'Q1', (2, 0, 1), 100), ('resistor', 'R1', (1, 2), 100)], 5); ok(not r['ok'] and cod(r) == ['NO_CURRENT_LIMIT'], 'base sin resistencia: nada limita la corriente')
+r = uno3([('resistor', 'R1', (1, 2), 1000), ('transistor', 'Q1', (3, 0, 2), 100)], 5); ok('TRANSISTOR_NO_LOAD' in cod(r) and r['components']['Q1']['current']['value'] == 0, 'colector sin conectar: se explica')
+mal = [x for x in (0, .25, .5, 1) if not cerca(uno3([('potentiometer', 'P1', (1, 0, 2), (10000, x)), ('voltmeter', 'V1', (2, 0), None)], 5)['components']['V1']['voltage']['value'], 5 * (1 - x))]
+ok(not mal, f'potenciómetro: el cursor reparte la tensión, también en los extremos {mal}')
+r = uno3([('potentiometer', 'P1', (1, 0, 2), (10000, 0)), ('resistor', 'R1', (2, 0), 100)], 5); ok(cerca(r['source']['current']['value'], 5 / 100 + 5 / 10000), 'potenciómetro a tope con carga')
+r = uno3([('supply', 'F1', (1, 0), 3), ('resistor', 'R1', (1, 0), 100)], 5); ok(cod(r) == ['SOURCES_CONFLICT'], 'dos fuentes en paralelo: no se calcula y se explica')
+r = uno3([('supply', 'F1', (1, 2), 3), ('supply', 'F2', (2, 0), 3)], 5); ok(cod(r) == ['SOURCES_CONFLICT'], 'pilas en serie que cierran un anillo con la fuente: igual')
+r = uno3([('supply', 'F1', (2, 1), 3), ('resistor', 'R1', (2, 0), 100)], 5); ok(cerca(r['source']['current']['value'], .08) and cerca(r['components']['F1']['current']['value'], -.08), 'pila en serie con la fuente: se suman, 5 + 3 V')
+r = uno3([('supply', 'F1', (1, 2), 3), ('resistor', 'R1', (2, 0), 100)], 5); ok(cerca(r['source']['current']['value'], .02) and r['components']['F1']['power']['active'] > 0, 'pila en oposición: se restan y recibe energía')
+r = uno3([('motor', 'M1', (0, 1), (3, .1))], 6); ok(r['components']['M1']['voltage']['value'] == -6 and cod(r) == ['MOTOR_OVERVOLTAGE'], 'motor al revés y con el doble de tensión: signo contrario y aviso')
+r = uno3([('diode', 'D1', (0, 1), .7), ('motor', 'M1', (1, 0), (6, .3))], 6); ok(cod(r) == [], 'diodo de protección en paralelo con el motor: no se señala como error')
 print('TODO OK' if not fails else f'FALLAN {len(fails)}: ' + '; '.join(fails))
 sys.exit(1 if fails else 0)
