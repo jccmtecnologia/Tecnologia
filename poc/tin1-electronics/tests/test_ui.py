@@ -23,7 +23,7 @@ def ok(c, m):
 # 1. Lo publicado: todos los scripts de la página, iguales a la fuente y sin copias dentro del HTML
 html = open(os.path.join(POC, 'index.html'), encoding='utf-8').read()
 scripts = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)
-ok(len(scripts) == 11 and not re.search(r'<script>', html), f'página: once scripts con archivo propio y ninguno incrustado {scripts}')
+ok(len(scripts) == 16 and not re.search(r'<script>', html), f'página: dieciséis scripts con archivo propio y ninguno incrustado {scripts}')
 iguales = [f for f in ['index.html', *scripts] if os.path.isfile(os.path.join(DIST, f)) and filecmp.cmp(os.path.join(POC, f), os.path.join(DIST, f), False)]
 ok(len(iguales) == 1 + len(scripts), 'publicación: dist/ contiene la página y sus scripts, idénticos a poc/')
 if fails:

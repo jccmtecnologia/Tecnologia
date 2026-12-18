@@ -132,7 +132,7 @@ function solve(circuit){
  }
  const root=n=>base0.has(n)?base0.get(n).root:n,off=n=>base0.has(n)?base0.get(n).off:0;
  const top=Math.max(0,...edges.map(e=>abs(e.y))),peak=E+gates.reduce((m,g)=>g.fixed?m+g.drop:m,0);
- const onBase=q=>q.region!=="off",onCollector=q=>q.region==="active"||q.region==="sat";
+ const onBase=q=>q.region!=="off";
 
  /**
   * Tensión de cada nodo y isla a la que pertenece. `leak` deja pasar una fuga por lo que está cortado: solo sirve para decidir
