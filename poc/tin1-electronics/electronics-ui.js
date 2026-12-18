@@ -11,7 +11,7 @@ function valueText(c,short=false){
  if(c.type==="servo")return servoAngles.has(c.id)?fmtPlain(Math.round(servoAngles.get(c.id)))+"°":"sin señal";
  if(c.type==="led")return c.color||fmtPlain(c.value)+" V";
  if(b.unit==="Ω")return eng(c.value,"Ω");
- if(c.type==="transistor")return short?"NPN":"ganancia "+fmtPlain(c.value);
+ if(c.type==="transistor")return short?"NPN":"NPN · ganancia "+fmtPlain(c.value);
  if(c.type==="potentiometer")return fmtPlain(c.value)+" %"+(short?"":" · "+eng(c.second,"Ω"));
  if(c.type==="motor")return fmtPlain(c.value)+" V"+(short?"":" · "+eng(c.second/1000,"A"));
  const own=fmtPlain(c.value)+" "+b.unit,r=short?null:model.sensorResistance(c);
@@ -263,7 +263,7 @@ function renderSchematic(){
 }
 function fmt(n,d){return Number(n).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
-function button(label,handler,className="action"){const b=node("button",className,label);b.type="button";b.addEventListener("click",handler);return b}
+function button(label,handler,className="btn action"){const b=node("button",className,label);b.type="button";b.addEventListener("click",handler);return b}
 const guidedButton=(label,handler)=>button(label,handler);
 
 /* ---------- Deshacer y rehacer: copias del montaje antes de cada cambio */

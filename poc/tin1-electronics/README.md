@@ -22,6 +22,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | **Motor** · ejecución | `motor/a1/ejecucion.js` | Lo ejecuta con reloj virtual: pines, PWM, `delay`, `millis`, puerto serie y paso a paso |
 | **Motor** · puente | `motor/puente/puente.js` | Une los pines de la placa con el circuito. Es lo único que conoce los dos motores |
 | **Motor** · paquete | `paquete/educapp-motor.js` | Los siete archivos anteriores en uno, para copiarlo a un laboratorio. Lo genera `herramientas/empaquetar.js` |
+| Estilos | `estilos/` | Copia de los estilos y paletas de `src/core`. La genera `herramientas/estilos.js` |
 | Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
 | Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: editor, placa, entradas, monitor serie y variables |
@@ -47,7 +48,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - Cada pieza muestra su tensión, su corriente y su potencia. El indicador «Tensión» sigue a la pieza elegida. Para medir entre dos puntos cualesquiera, se añade un voltímetro en paralelo; para la corriente de una rama, un amperímetro en serie.
 - La placa es un fondo: sus contactos internos no forman parte del modelo.
 - **Las respuestas de las prácticas no se guardan ni se envían.** Al terminar se pueden copiar.
-- La página no guarda nada al cerrarla. Un montaje se conserva guardándolo en un archivo.
+- Al cerrar la página, el montaje no se guarda: para conservarlo, guárdalo en un archivo. Solo se recuerdan el estilo y la paleta, como en EducApp.
 
 ### Montajes enlazables
 
@@ -103,10 +104,11 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 - **PWM:** las lecturas del banco son la media del ciclo. No se simulan el filtrado ni la inercia.
 - **Servo:** gira al momento. Su consumo (10 mA a 5 V) es orientativo, en reposo; uno real pide mucho más al moverse.
 - Los tiempos de cada instrucción son aproximados. Los de `delay`, `millis`, `analogRead` y el puerto serie siguen a la placa.
-- El programa se conserva guardándolo en un archivo `.ino`; la página no guarda nada al cerrarla.
+- El programa se conserva guardándolo en un archivo `.ino`; la página no lo guarda al cerrarla.
 
 ## Manejo
 
+- **Estilo y paleta:** el botón ⚙ ofrece los mismos seis estilos y siete paletas que EducApp. La elección es común: vale para los laboratorios y para el banco. El banco, el esquema y el editor conservan sus colores.
 - **Empezar:** la lista «Montajes» está encima del banco y carga el elegido. Con el banco vacío, dos botones montan un ejemplo de Arduino o la ley de Ohm. Si el circuito es tuyo, la lista no lo cambia hasta que pulses «Cargar».
 - **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
@@ -157,6 +159,8 @@ python3 tools/test_electronics_model.py
 ```
 
 El segundo comando ejecuta **todo** lo que hay en `tests/` y es el que corre la CI (grupo `MOTOR`). Una prueba nueva en esa carpeta entra sola. Las de motor (`test_*.js`) se pueden lanzar por separado con `node`. Las de navegador usan los puertos 8950 (`test_ui.py`), 8951 (`test_arduino_ui.py`) y 8952 (`test_ejemplo_ui.py`); las dos primeras trabajan sobre `dist/`. Guardan capturas en `shots/motor_*` con `SHOTS=1`.
+
+Si cambian los estilos de `src/core`, `node herramientas/estilos.js` actualiza la copia; mientras tanto, `test_estilos.js` avisa sin bloquear. `test_estilos_ui.py` (puerto 8953) recorre las 42 combinaciones.
 
 Después de tocar `motor/`, hay que ejecutar `node herramientas/empaquetar.js`: `test_paquete.js` falla si el paquete no está al día o si cambia algo público.
 
