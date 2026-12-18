@@ -7,7 +7,7 @@
 | 1 · Digitalización y entornos IT/OT | `src/dasp/digitalizacion/` | disponible (PR DASP-1) |
 | 2 · Tecnologías habilitadoras digitales | `src/dasp/habilitadoras/` | disponible (PR DASP-2) |
 | 3 · Sistemas en la nube | `src/dasp/nube/` | disponible (PR DASP-3) |
-| 5 · Datos y su protección | `datos` | próximamente |
+| 5 · Datos y su protección | `src/dasp/datos/` | disponible (PR DASP-4) |
 | 4 · Inteligencia artificial en el sector | `ia` | próximamente |
 | 6 · Proyecto de transformación digital | `proyecto` | próximamente |
 
@@ -104,6 +104,32 @@ Contenido: 14 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 - El tiempo de respuesta suma latencia, envío y cálculo, sin colas ni tamaño de la respuesta.
 - Los nombres edge y fog no tienen una frontera única: el laboratorio fija una por la ubicación del equipo y lo advierte.
 - La disponibilidad supone fallos independientes.
+
+## Laboratorio RA5 · Datos y su protección
+
+Motor puro `dat.js` (objeto global `DAT`). Prueba `tools/test_dasp_dat.py`, puerto 8885, regla A46, grupo `DASP`.
+
+| Criterio | Dónde se trabaja |
+|---|---|
+| 5.a Dato e información | Teoría y limpieza de las lecturas de un horno (simulación 1B) |
+| 5.b Ciclo de vida del dato | Teoría y siete situaciones (simulación 1A) |
+| 5.c Big data, análisis, aprendizaje automático, profundo e IA | Teoría (relación) |
+| 5.d Características del big data | Teoría y medida de volumen, velocidad y variedad (simulación 2) |
+| 5.e Etapas de la ciencia de datos | Teoría, orden de las etapas y modelo de consumo (simulación 3) |
+| 5.f Almacenaje en la nube | Teoría, niveles y copias (simulación 4) |
+| 5.g Importancia del cloud computing | Teoría y crecimiento de los datos (simulación 4A) |
+| 5.h Objetivos de la ciencia de datos | Teoría y caso de la fuga de aire (simulación 3B) |
+| 5.i Seguridad y regulación | Teoría (amenazas, ámbitos y normativa), datos personales y medidas con presupuesto (simulación 5) |
+
+Contenido: 15 apartados de teoría, cinco simulaciones, seis cálculos, 10 problemas, 78 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Precios, pérdidas, frecuencias y efectos de las medidas son **inventados u orientativos**. El efecto de varias medidas se multiplica, como si fueran independientes.
+- Los umbrales de big data (10 TB al año, 1000 registros por segundo, 20 % no estructurado) son del laboratorio: no existe una cifra oficial.
+- Los datos del horno y del consumo se generan con una semilla. El modelo es una recta y no distingue causas.
+- El RPO es el tiempo entre copias y el RTO incluye solo la descarga, no la reinstalación.
+- El apartado de normativa es un resumen consultado en **diciembre de 2026**. Conviene revisarlo cada curso, en especial la ley española que incorpora la directiva NIS2, que seguía en tramitación. No es asesoramiento jurídico.
 
 ## Piezas copiadas
 
