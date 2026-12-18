@@ -13,7 +13,8 @@ function parseLine(line){
  return{version:1,type:"analog",board:data.board.trim(),channel:data.channel,raw:data.raw,max:data.max,value:data.raw/data.max,receivedAt:Date.now()};
 }
 class ArduinoSerial{
- constructor({onData=()=>{},onStatus=()=>{},onError=()=>{}}={}){this.onData=onData;this.onStatus=onStatus;this.onError=onError;this.port=null;this.reader=null;this.stopping=false;this.buffer="";}
+ constructor({onData=()=>{},onStatus=()=>{},onError=()=>{}}={}){this.onData=onData;this.onStatus=onStatus;this.onError=onError;this.port=null;this.reader=null;this.stopping=false;this.buffer="";this.loop=null;}
+ /** onStatus("connected"), onStatus("disconnected") si lo pide el usuario y onStatus("lost") si se corta sola. */
  async connect(){
   if(this.port)throw new Error("Ya existe una conexión serie activa.");
   if(!root.navigator||!root.navigator.serial||typeof root.navigator.serial.requestPort!=="function")throw new Error("Web Serial no está disponible. Usa Chrome o Edge compatible y un contexto seguro (HTTPS).");
@@ -21,10 +22,12 @@ class ArduinoSerial{
   const port=await root.navigator.serial.requestPort();
   await port.open({baudRate:115200});
   this.port=port;this.onStatus("connected");
-  this.readLoop(port).catch(error=>{if(!this.stopping)this.onError(error);this.onStatus("disconnected");});
+  // El flujo puede terminar por un error o porque la placa lo cierra: en los dos casos se avisa y se puede volver a conectar.
+  this.loop=this.readLoop(port).catch(error=>{if(!this.stopping)this.onError(error);}).then(()=>{if(!this.stopping)this.onStatus("lost");});
  }
  async readLoop(port){
   const reader=port.readable.getReader();this.reader=reader;const decoder=new TextDecoder();
+  let first=true; // al conectar se suele entrar a mitad de una trama: si la primera línea no es válida, no es un error
   try{
    while(!this.stopping){
     const{value,done}=await reader.read();if(done)break;
@@ -33,7 +36,9 @@ class ArduinoSerial{
     let index;while((index=this.buffer.indexOf("\n"))>=0){
      const line=this.buffer.slice(0,index).trim();this.buffer=this.buffer.slice(index+1);
      if(!line)continue;
-     try{this.onData(parseLine(line))}catch(error){this.onError(error)}
+     const opening=first;first=false;
+     let data;try{data=parseLine(line)}catch(error){if(!opening)this.onError(error);continue;}
+     this.onData(data);
     }
    }
   }finally{
@@ -46,6 +51,7 @@ class ArduinoSerial{
   this.stopping=true;const reader=this.reader,port=this.port;
   if(reader){try{await reader.cancel()}catch(_){}}
   if(port&&!reader){this.port=null;try{await port.close()}catch(_){}}
+  if(this.loop){await this.loop;this.loop=null;} // el puerto queda cerrado antes de avisar: se puede reconectar al momento
   this.onStatus("disconnected");
  }
 }

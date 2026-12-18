@@ -3,6 +3,7 @@
 Motor independiente de EducApp, reutilizable entre asignaturas, y su primer consumidor: un banco electrónico virtual para TIN1, TIN2 y Proyectos de Robótica de 4.º ESO. Se desarrolla en paralelo a los laboratorios y no forma parte de ellos.
 
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
+- **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
 
@@ -14,7 +15,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
 | Prácticas guiadas | `guided-experiments.js` | Ley de Ohm y resonancia RLC: predicción, medida y reflexión |
-| Arduino físico | `arduino-serial.js`, `arduino/potentiometer_json_v1.ino` | Lectura opcional de un potenciómetro por Web Serial |
+| Arduino físico | `arduino-serial.js`, `arduino/potentiometer_json_v1.ino`, `arduino-sketch.js` | Lectura opcional de un potenciómetro por Web Serial. La página ofrece el programa: `arduino-sketch.js` es una copia del `.ino` y una prueba comprueba que son iguales |
 | Contrato E1.1 | `electronics-contract.js` | Circuito versionado y serializable. **La página aún no lo usa** (MOT-3) |
 | Catálogo A1.1 | `microcontroller-catalog.js` | Arduino Uno Rev3. **La página aún no lo usa** (MOT-5) |
 | Página | `index.html`, `electronics-ui.js` | Interfaz del banco |
@@ -24,10 +25,33 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - El LED y la segunda fuente se pueden colocar, pero no se calculan. El condensador y la bobina solo se calculan en CA, y el interruptor, solo en CC. La paleta lo avisa.
 - Una pieza sin cables no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
 - Los componentes son ideales. Una resonancia sin resistencia se explica; no se da un número.
-- El voltímetro y el amperímetro muestran la tensión de la fuente y la corriente total. No son sondas que se puedan mover.
+- Cada pieza muestra su tensión, su corriente y su potencia. El voltímetro dibujado sigue a la pieza elegida; todavía no hay sondas entre dos puntos cualesquiera (MOT-4).
 - La placa es un fondo: sus contactos internos no forman parte del modelo.
 - **Las respuestas de las prácticas no se guardan ni se envían.** Al terminar se pueden copiar.
-- No se pueden guardar montajes todavía.
+- No se pueden guardar montajes todavía (MOT-3). Se puede deshacer y rehacer mientras la página está abierta.
+
+### Montajes enlazables
+
+| Nombre | Montaje |
+|---|---|
+| `tin1-ohm` | Ley de Ohm, 100 Ω |
+| `tin1-series` | Serie, 100 Ω + 220 Ω |
+| `tin1-parallel` | Paralelo, 100 Ω ∥ 220 Ω |
+| `tin1-mixed-a` | Mixto, R1 + (R2 ∥ R3) |
+| `tin1-mixed-b` | Mixto, (R1 ∥ R2) + R3 |
+| `tin2-wave` | Onda sinusoidal con carga resistiva |
+| `tin2-rlc-resonance` | RLC serie en resonancia |
+| `tin2-rlc-inductive` | RLC serie inductivo |
+| `tin2-rlc-capacitive` | RLC serie capacitivo |
+| `tin2-rlc-parallel` | RLC paralelo |
+
+## Manejo
+
+- **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
+- **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
+- **Deshacer y rehacer:** botones, o Ctrl+Z y Ctrl+Y. Arrastrar un deslizador cuenta como un solo cambio.
+- **Valores:** con el deslizador o escribiendo el número, también con coma decimal.
+- En un móvil, el banco se desplaza en horizontal y las zonas de pulsación miden 24 px o más.
 
 ## Reglas de dibujo
 
@@ -42,7 +66,7 @@ Las comprueba `tests/test_electronics_layout.js`, que reconstruye el circuito a 
 Requiere Chrome o Edge de escritorio y HTTPS o `localhost`. Sin placa, el banco funciona igual.
 
 1. Conecta los extremos del potenciómetro a 5V y GND, y el cursor a A0. Alimenta la placa por USB.
-2. Carga `arduino/potentiometer_json_v1.ino` con el IDE de Arduino.
+2. Carga `arduino/potentiometer_json_v1.ino` con el IDE de Arduino (también se descarga desde la página) y cierra su monitor serie.
 3. Pulsa «Conectar placa» y elige el puerto.
 
 **No conectes cargas ni actuadores a los pines.** La lectura no está calibrada y no modifica el circuito simulado. Una trama por línea, a 115200 baudios:
