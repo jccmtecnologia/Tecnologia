@@ -192,6 +192,14 @@ try:
             pg.focus(f'[data-terminal="{t}"]'); pg.keyboard.press(k)
         ok(txt('#amps') == '60 mA', 'teclado: ley de Ohm montada con Intro y Espacio')
 
+        # Código de colores: las bandas siguen al valor, en la pieza y en el panel
+        pg.reload(); pg.wait_for_timeout(200); pg.click('[data-add=resistor]'); bandas = lambda s: pg.eval_on_selector_all(s + ' [data-band]', 'n=>n.map(b=>b.dataset.band).join(" ")')
+        vistas = []
+        for v in ('100', '220', '4700', '10000', '1000000', '4,7', '475', '1234'): pg.fill('#valueNumber', v); pg.press('#valueNumber', 'Enter'); vistas.append((bandas('#parts'), bandas('#properties')))
+        ok([a for a, _ in vistas] == ['marrón negro marrón dorado', 'rojo rojo marrón dorado', 'amarillo violeta rojo dorado', 'marrón negro naranja dorado', 'marrón negro verde dorado', 'amarillo violeta dorado dorado', 'amarillo violeta verde negro marrón', 'marrón rojo naranja marrón marrón'] and all(a == b for a, b in vistas), f'resistencia: las bandas cambian con el valor {vistas[-2:]}')
+        ok('más próximo' in txt('#resistorBands') and '1,23 kΩ' in txt('#resistorBands'), f'resistencia: si el valor no tiene código, se dice · {txt("#resistorBands")}')
+        pg.evaluate("()=>{const r=document.querySelector('#properties input[type=range]');r.value=0;r.dispatchEvent(new Event('input'))}"); ok(bandas('#parts') == 'marrón negro negro dorado' and 'marrón, negro, negro y dorado' in txt('#resistorBands'), 'resistencia: las bandas siguen al deslizador')
+
         # 6. Muchas piezas sueltas caben en los dos dibujos
         pg.reload(); pg.wait_for_timeout(200)
         for _ in range(9): pg.click('[data-add=resistor]')

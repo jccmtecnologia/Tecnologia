@@ -146,4 +146,14 @@ assert.equal(tweak(q=>{q.components[0].id="F";q.components[0].terminals.forEach(
  close(Math.hypot(q.voltage,l.voltage-k.voltage),6,1e-9,"V² = VR² + (VL − VC)²");assert.equal(l.power,0);assert.equal(k.power,0);
  const loose=r("Z",100);assert.equal(M.componentReading(y,loose,p.wires),null);assert.equal(M.componentReading({ok:false},loose,[w("Z:0","SRC:0")]),null);
 }
+// Código de colores: se lee como lo haría una persona y se compara con el valor
+{
+ const M=require("../electronics-model.js"),names=["negro","marrón","rojo","naranja","amarillo","verde","azul","violeta","gris","blanco"];
+ const decode=b=>{const n=b.map(x=>x.name),tol=n.pop(),times=n.pop(),power=times==="dorado"?-1:times==="plateado"?-2:names.indexOf(times);assert.ok(power>=-2&&n.every(x=>names.includes(x)));assert.equal(tol,n.length===2?"dorado":"marrón");return Number(n.map(x=>names.indexOf(x)).join("")+"e"+power);};
+ for(const v of M.BENCH.resistor.scale){const c=M.resistorBands(v);assert.equal(c.bands.length,4,v+" Ω es de la serie E12: cuatro bandas");assert.equal(decode(c.bands),v);assert.equal(c.ohms,v);}
+ let x=7;const rnd=()=>(x=(x*16807)%2147483647)/2147483647;
+ for(let k=0;k<5000;k++){const v=10**(-1+8*rnd()),c=M.resistorBands(v),r=decode(c.bands);assert.ok(Math.abs(r-c.ohms)<=1e-9*r&&Math.abs(r-v)<=(v<1?.051*v:.00501*v),v+" → "+r);}
+ assert.deepEqual([.1,.47,1,9.95,99.96,1e7].map(v=>decode(M.resistorBands(v).bands)),[.1,.47,1,9.95,100,1e7]);
+ assert.deepEqual([0,-5,.01,NaN,Infinity].map(M.resistorBands),[null,null,null,null,null]);
+}
 console.log("PASS: adaptador del banco, montajes, guardar y abrir, archivos no válidos y lecturas por pieza.");

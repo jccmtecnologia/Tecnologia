@@ -77,7 +77,7 @@ function advance(micros){feed(runtime);return bench.pins().length?bench.advance(
 function start(){
  if(timer&&!check())return;if(!program)return;
  if(changed||!runtime||runtime.status==="error")restart();
- running=true;last=null;buttons();say("En marcha.");frame=requestAnimationFrame(tick);
+ running=true;last=null;buttons();say(current&&bench.empty()&&bench.has(current.id)?"En marcha, solo la placa. «Montar su circuito» la une a sus componentes.":"En marcha.");frame=requestAnimationFrame(tick);
 }
 function pause(text){if(running&&text)say(text);running=false;cancelAnimationFrame(frame);buttons();}
 function restart(){
@@ -200,13 +200,18 @@ function draw(){
 // ---------- Programas, archivos y enlaces ----------
 const picker=$("vProgram");
 for(const p of ArduinoPrograms.list()){const o=make("option","",p.label);o.value=p.id;picker.append(o);}
-function link(){$("vLink").disabled=!current;$("vHint").textContent=current?current.hint:"";picker.value=current?current.id:"";$("vMount").hidden=!(current&&bench.has(current.id));$("bProgram").textContent=current?"«"+current.label+"»":"tu programa";}
+/** Montar el circuito del programa o, si ya está en el banco, ir a verlo. */
+function mountButton(){const b=$("vMount"),there=Boolean(current)&&bench.loaded()===current.id;b.hidden=!(current&&bench.has(current.id));b.textContent=there?"Ver su circuito":"Montar su circuito";b.classList.toggle("primary",!there);}
+function link(){$("vLink").disabled=!current;$("vHint").textContent=current?current.hint:"";picker.value=current?current.id:"";mountButton();$("bProgram").textContent=current?"«"+current.label+"»":"tu programa";}
 function open(text,from,keep=true){
  pause();const mine=!current&&editor.value.trim()&&keep?editor.value:null;
  editor.value=text;editor.scrollTop=0;current=from;inputs.clear();monitor="";showMonitor();link();gutter();layoutKey="";check();
  if(mine&&mine!==text){kept=mine;$("vBack").hidden=false;}else{kept=null;$("vBack").hidden=true;}
 }
-picker.addEventListener("change",()=>{const p=ArduinoPrograms.get(picker.value);if(p)open(p.source,p);});
+picker.addEventListener("change",()=>{const p=ArduinoPrograms.get(picker.value);if(!p)return;
+ if(bench.offer(p.id))say("Su circuito ya está montado en el banco. Pulsa Iniciar."); // montar también abre el programa
+ else{open(p.source,p);if(bench.has(p.id)&&program)say("Programa correcto. En el banco sigue tu circuito: «Montar su circuito» lo cambia por el del programa.");}
+});
 $("vBack").addEventListener("click",()=>{if(kept!==null)open(kept,null,false);});
 $("vSave").addEventListener("click",()=>{
  const a=make("a");a.href=URL.createObjectURL(new Blob([editor.value],{type:"text/plain;charset=utf-8"}));a.download=(current?current.id.replace(/-/g,"_"):"mi_programa")+".ino";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -232,13 +237,13 @@ $("vStep").addEventListener("click",step);
 for(const id of ["vReset","bReset"])$(id).addEventListener("click",()=>{pause();if(timer&&!check())return;if(program){restart();draw();say("Placa reiniciada. Pulsa Iniciar.");}});
 
 $("bCode").addEventListener("click",()=>{$("virtualPanel").scrollIntoView();editor.focus({preventScroll:true});});
-$("vMount").addEventListener("click",()=>{bench.load(current.id);$("benchPanel").scrollIntoView();$("bRun").focus({preventScroll:true});});
+$("vMount").addEventListener("click",()=>{if(bench.loaded()!==current.id)bench.load(current.id);$("benchPanel").scrollIntoView();$("bRun").focus({preventScroll:true});});
 window.ArduinoVirtual={
  /** Abre el programa de ejemplo de un montaje, si lo tiene. El que hubiera escrito se puede recuperar. */
  openProgram(id){const p=ArduinoPrograms.get(id);if(p)open(p.source,p);},
  usedPins:()=>runtime?shownPins(runtime.snapshot()).map(p=>p.name):[]
 };
-bench.onChange=refresh; // al cambiar el circuito cambian las entradas
+bench.onChange=()=>{mountButton();refresh();}; // al cambiar el circuito cambian las entradas
 
 const params=new URLSearchParams(location.search),asked=params.get("programa"),first=ArduinoPrograms.get(params.get("montaje"))||ArduinoPrograms.get(asked)||ArduinoPrograms.get("arduino-parpadeo");
 open(first.source,first);

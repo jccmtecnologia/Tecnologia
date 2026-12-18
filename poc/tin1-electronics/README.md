@@ -97,7 +97,8 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 - **Errores:** se comprueban al escribir. Con un error, el programa no se inicia. Los avisos no lo impiden: `=` por `==`, `60*1000` que no cabe en un `int`, un pin sin `pinMode`…
 - **Entradas:** pulsadores, niveles y tensiones de los pines que lee el programa.
 - **No se admite:** bibliotecas distintas de Servo (Wire, SPI…), interrupciones, punteros, `struct`, `class` y tablas de dos dimensiones. Se rechaza con su línea.
-- **Unido al circuito:** añade al banco un «Pin de la placa» por cada pin que uses y cabléalo. Con algún pin en el banco, la fuente principal son los 5 V de la placa. Los pines que no estén en el banco se manejan desde el panel.
+- **Unido al circuito:** la placa se dibuja en el banco, junto a la protoboard, con sus zócalos en el orden real y los cables que salen de ellos. Al elegir un programa de ejemplo se monta también su circuito; si en el banco hay uno propio, se conserva y se ofrece «Montar su circuito».
+- **Para cablearla a mano:** añade «Placa Arduino», pulsa uno de sus pines, 5V o GND, y después otro terminal. Con la placa, la fuente principal son sus 5 V. Los pines que no estén cableados se manejan desde el panel.
 - **Avisos eléctricos:** más de 20 mA por un pin, un LED sin resistencia, dos salidas enfrentadas, un motor conectado a un pin, un servo sin alimentar…
 - **PWM:** las lecturas del banco son la media del ciclo. No se simulan el filtrado ni la inercia.
 - **Servo:** gira al momento. Su consumo (10 mA a 5 V) es orientativo, en reposo; uno real pide mucho más al moverse.
@@ -110,9 +111,10 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
 - **Deshacer y rehacer:** botones, o Ctrl+Z y Ctrl+Y. Arrastrar un deslizador cuenta como un solo cambio.
 - **Guardar y abrir:** el montaje se guarda en un archivo `.json` del equipo, con el contrato del motor. Al abrir uno que no encaja, se explica el motivo y el montaje actual no cambia.
+- **Código de colores:** las bandas de cada resistencia siguen a su valor, y el panel las nombra. Son cuatro (±5 %) o, si el valor tiene tres cifras, cinco (±1 %). Si no hay código exacto, se dibuja el más próximo y se dice.
 - **Valores:** con el deslizador o escribiendo el número, también con coma decimal. En las resistencias, el deslizador recorre la serie comercial E12.
 - **Pulsador e interruptor:** elígelos y vuelve a pulsarlos, o usa el botón del panel.
-- En un móvil, el banco se desplaza en horizontal y las zonas de pulsación miden 24 px o más.
+- En un móvil, un montaje con placa se ve entero. «Ampliar para cablear» lo agranda: entonces se desplaza en horizontal y las zonas de pulsación miden 24 px o más.
 
 ## Reglas de dibujo
 

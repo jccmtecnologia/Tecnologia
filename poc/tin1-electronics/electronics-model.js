@@ -118,6 +118,21 @@ function valueError(c,value,key="value"){
  if(wrong)return wrong[0].toUpperCase()+wrong.slice(1);
  return value>b.max?top:null;
 }
+/** Código de colores: cifra o número de ceros → [nombre, color]. Los mismos colores que el laboratorio de electrónica de PROR. */
+const BAND_COLORS=[["negro","#1b1b1b"],["marrón","#7a4a21"],["rojo","#d83a3a"],["naranja","#f08a24"],["amarillo","#f2d024"],["verde","#2f9e57"],["azul","#2f6fd6"],["violeta","#8a4fc9"],["gris","#8d939b"],["blanco","#f4f4f4"]];
+const GOLD=["dorado","#b8892b"],SILVER=["plateado","#b9bec4"];
+/**
+ * Bandas de una resistencia: cuatro (dos cifras, ceros y tolerancia del 5 %) o, si hacen falta tres cifras, cinco (1 %).
+ * Devuelve {bands: [{name, color}], ohms, tolerance}; `ohms` es el valor que se lee en ellas, el más próximo con tres cifras.
+ * null si el valor no tiene código: menos de 0,1 Ω.
+ */
+function resistorBands(value){
+ if(!(value>=.0995)||!(value<1e11))return null;
+ const read=n=>{const [m,e]=value.toExponential(n-1).split("e");return{digits:m.replace(".",""),zeros:Number(e)-n+1,ohms:Number(m+"e"+e)};};
+ const two=read(2),three=read(3),use=two.ohms===three.ohms||three.zeros<-2?two:three,five=use===three;
+ const colors=[...[...use.digits].map(d=>BAND_COLORS[d]),use.zeros===-1?GOLD:use.zeros===-2?SILVER:BAND_COLORS[use.zeros],five?BAND_COLORS[1]:GOLD];
+ return{bands:colors.map(([name,color])=>({name,color})),ohms:use.ohms,tolerance:five?1:5};
+}
 /** Resistencia actual de un sensor, en ohmios, o null. */
 function sensorResistance(c){return c.type==="ldr"||c.type==="ntc"?solver.resistanceOf(toCircuit({components:[c],wires:[]}).components[1]):null;}
 /** Cómo luce un LED: apagado, débil, normal, en riesgo o quemado. */
@@ -149,7 +164,7 @@ function buildPreset(id){
  return{...listPresets().find(x=>x.id===id),components:p.parts.map(([type,cid,value])=>{ // LED: color; contacto: cerrado o no; dos ajustes: [valor, segundo]; lo demás: valor
   const c=makeComponent(type,cid);if(type==="led")setColor(c,value);else if(Array.isArray(value))[c.value,c.second]=value;else if(typeof value==="boolean")c.enabled=value;else if(value!==undefined)c.value=value;return c;}),wires:p.wires.map(([a,b])=>({a,b}))};
 }
-const api={TYPES,BENCH,PINS,BOARD_VOLTAGE,pinOf,boardPin,boardPins,link,LED_COLORS,LIMITS,makeComponent,setColor,valueError,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
+const api={TYPES,BENCH,PINS,BOARD_VOLTAGE,pinOf,boardPin,boardPins,link,LED_COLORS,LIMITS,makeComponent,setColor,valueError,resistorBands,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
 if(node)module.exports=api;
 root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

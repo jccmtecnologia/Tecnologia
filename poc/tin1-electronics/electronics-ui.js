@@ -1,4 +1,4 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null,boardStates=null,boardRunning=false,boardLink=null,boardResult=null,boardShown="",boardNote,pressing=false;const servoAngles=new Map();const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
+(()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null,boardStates=null,boardRunning=false,boardLink=null,boardResult=null,boardShown="",boardNote,pressing=false;const FREE="FREE:";const servoAngles=new Map();const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
 const ref=model.reference,hasBoard=()=>components.some(c=>c.type==="pin"),title=c=>c.type==="pin"?"Pin "+model.pinOf(c.id):ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
 const isMeter=c=>c.type==="voltmeter"||c.type==="ammeter";
@@ -35,9 +35,23 @@ function eng(value,unit){
  const p=[[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"]].find(q=>Math.abs(value)>=q[0]*(1-1e-9))||[1e-9,"n"];
  return Number((value/p[0]).toPrecision(3)).toLocaleString("es-ES")+" "+p[1]+unit;
 }
+/** Resistencia con las bandas de su valor. Entre la última, la tolerancia, y las demás queda más espacio. */
+function resistorDrawing(value,x,y,length,height){
+ const code=model.resistorBands(value),body=length*.68,left=x-body/2,bands=code?code.bands:[],w=body*(bands.length>4?.085:.1),gap=body*(bands.length>4?.15:.185);
+ return[el("path",{d:`M${x-length/2} ${y}h${length}`,stroke:"#8996a0","stroke-width":height/6.5}),el("rect",{x:left,y:y-height/2,width:body,height,rx:height*.27,fill:"#ead7ae",stroke:"#7d6a45","stroke-width":height*.08}),
+  ...bands.map((b,i)=>el("rect",{x:(i===bands.length-1?left+body*.87-w:left+body*.13+i*gap).toFixed(2),y:y-height*.46,width:w.toFixed(2),height:height*.92,fill:b.color,"data-band":b.name}))];
+}
+/** Cómo se lee el código de colores de una resistencia. */
+function bandsText(value){
+ const code=model.resistorBands(value);if(!code)return"Un valor tan pequeño no tiene código de colores.";
+ const names=code.bands.map(b=>b.name),last=names.pop();
+ return"Colores: "+names.join(", ")+" y "+last+" ("+eng(code.ohms,"Ω")+", ±"+code.tolerance+" %)."+(Math.abs(code.ohms-value)>1e-9*value?" Es el valor con código más próximo.":"");
+}
+function bandsFigure(c){const s=el("svg",{viewBox:"0 0 210 52",class:"bands","aria-hidden":"true"});s.append(...resistorDrawing(c.value,105,26,200,40));return s}
+function renderBands(c){const box=$("resistorBands");if(box)box.replaceChildren(bandsFigure(c),node("p","guided-hint",bandsText(c.value)))}
 function benchSymbol(c,x,y){
  const g=[];
- if(c.type==="resistor"){g.push(el("rect",{x:x-23,y:y-13,width:46,height:26,rx:7,fill:"#d6a64a",stroke:"#805d2b","stroke-width":3}));[-13,-4,9,16].forEach((dx,i)=>g.push(el("path",{d:`M${x+dx} ${y-12}v24`,stroke:["#80502d","#b14d36","#80502d","#76502c"][i],"stroke-width":4})));}
+ if(c.type==="resistor")g.push(...resistorDrawing(c.value,x,y,60,26));
  else if(c.type==="capacitor")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-18}v36`,stroke:"#3c6d9a","stroke-width":6}));
  else if(c.type==="supply")g.push(el("path",{d:`M${x-30} ${y}h24 M${x+6} ${y}h24`,stroke:"#8996a0","stroke-width":4}),el("path",{d:`M${x-6} ${y-18}v36 M${x+6} ${y-9}v18`,stroke:"#b5852a","stroke-width":6}));
  else if(c.type==="led"){
@@ -45,11 +59,6 @@ function benchSymbol(c,x,y){
   if(glow)g.push(el("circle",{cx:x,cy:y,r:state==="weak"?20:27,fill:light,opacity:glow*.5,class:"led-glow"}));
   g.push(el("path",{d:`M${x-30} ${y}h60`,stroke:"#8996a0","stroke-width":4}),el("circle",{cx:x,cy:y,r:14,fill:state==="burnt"?"#3a3330":light,"fill-opacity":state==="off"?.35:1,stroke:"#4a5963","stroke-width":3,"data-led":state}),
    state==="burnt"?el("path",{d:`M${x-7} ${y-7}l14 14m0 -14l-14 14`,stroke:"#ff7a5c","stroke-width":3}):el("path",{d:`M${x-6} ${y-7}v14l11 -7z M${x+6} ${y-7}v14`,fill:"#33424d",stroke:"#33424d","stroke-width":2}));
- }
- else if(c.type==="pin"){
-  const p=pinState(c),out=p&&p.used&&p.mode==="OUTPUT",level=out?(p.duty??p.level):0;
-  g.push(el("path",{d:`M${x+10} ${y}h20`,stroke:"#8996a0","stroke-width":4}),el("rect",{x:x-30,y:y-16,width:42,height:32,rx:5,fill:"#1f5f6b",stroke:"#123e47","stroke-width":3}),
-   el("circle",{cx:x+10,cy:y,r:5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.5,"data-pin-state":pinText(c)}));
  }
  else if(c.type==="servo"){
   const a=servoAngles.has(c.id)?servoAngles.get(c.id):90;
@@ -85,15 +94,37 @@ function drawBoard(b){
  rail(y+34,"#d75c52","+");rail(y+h-34,"#498ec1","−");
  g.append(el("rect",{x:x+21,y:y+62,width:w-42,height:h-124,fill:"url(#holes)"}));
 }
+/** Placa Arduino Uno, con el LED del pin 13. Los pines cableables son terminales; el resto de la fila solo es dibujo. */
+function drawUno(u){
+ const g=$("uno");g.replaceChildren();if(!u)return;
+ const {x,y,width:w,height:h,sockets}=u,up=sockets.filter(s=>s.top),down=sockets.filter(s=>!s.top);
+ const strip=row=>el("rect",{x:row[0].x-13,y:row[0].y-12,width:row[row.length-1].x-row[0].x+26,height:24,rx:3,class:"uno-strip"});
+ g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb"}),el("rect",{x:x-8,y:y+42,width:62,height:48,rx:3,fill:"#c5ccd1",stroke:"#7f8a92","stroke-width":2}),el("rect",{x:x-4,y:y+h-62,width:50,height:34,rx:3,fill:"#15191c"}),
+  el("rect",{x:x+232,y:y+88,width:180,height:32,rx:3,fill:"#15191c"}),el("text",{x:x+322,y:y+108,"text-anchor":"middle",fill:"#c9d3d9","font-size":12},"ATmega328P"),el("text",{x:x+78,y:y+114,fill:"#fff","font-size":19,"font-weight":700},"UNO"),el("text",{x:x+126,y:y+113,fill:"#cfe3e7","font-size":12},"placa virtual"),
+  strip(up.slice(0,6)),strip(up.slice(6)),strip(down.slice(0,7)),strip(down.slice(7)));
+ const usable=n=>model.PINS.includes(n)||n==="5V"||n==="GND",pwm=["3","5","6","9","10","11"];
+ for(const s of sockets){g.append(el("circle",{cx:s.x,cy:s.y,r:5,class:"uno-hole"}));
+  if(s.name)g.append(el("text",{x:s.x,y:s.y+(s.top?30:-21),"text-anchor":"middle",class:"uno-label"+(usable(s.name)?"":" off")},(pwm.includes(s.name)?"~":"")+s.name))}
+ const p=boardStates?.find(q=>q.name==="D13"),lit=p&&p.mode==="OUTPUT"?(p.duty??p.level):0;
+ g.append(el("circle",{cx:x+84,cy:y+80,r:6,fill:"#ffc94d","fill-opacity":lit?(.3+.7*lit).toFixed(2):.15,stroke:"#0f3a43","data-uno-led":lit?"on":"off"}),el("text",{x:x+95,y:y+84,fill:"#cfe3e7","font-size":12},"L"));
+}
+/** Pin en uso: su número en la placa, para elegirlo, y una luz con su estado (roja, salida; azul, entrada). */
+function pinMark(c,{x,y},top){
+ const p=pinState(c),out=p&&p.used&&p.mode==="OUTPUT",level=out?(p.duty??p.level):0,g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id}),down=top?1:-1;
+ g.append(el("rect",{x:x-13,y:top?y+14:y-46,width:26,height:32,rx:4,class:"uno-tag"}),el("circle",{cx:x,cy:y+down*39,r:4.5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.2,"data-pin-state":pinText(c)}));
+ return activable(g,()=>{selected=c.id;selectedWire=null;draw()});
+}
 /** Giro de un símbolo. Los que tienen terminal de control se reflejan para dejarlo siempre a la izquierda. */
 function turned(x,y,angle,c){return`rotate(${angle} ${x} ${y})`+(c.terminals.length>2&&angle===90?` translate(0 ${2*y}) scale(1 -1)`:"")}
 /** Intro o Espacio equivalen a pulsar con el ratón. */
 function activable(node,handler){node.addEventListener("click",handler);node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();handler(e)}});return node}
 /** Terminal: círculo visible y, encima, una zona de pulsación mayor, desplazada hacia fuera de la pieza. */
 function terminalNode(id,point,label,centre){
- const g=el("g",{class:"terminal"+(pending===id?" pending":""),tabindex:"0",role:"button","aria-pressed":String(pending===id),"aria-label":label,"data-terminal":id,"data-focus":"t:"+id});
+ const socket=bench.uno&&(id.startsWith("SRC")||id.startsWith(FREE)||id.startsWith("PIN")); // en la placa, los zócalos están juntos
+ const g=el("g",{class:"terminal"+(pending===id?" pending":"")+(id.startsWith(FREE)?" free":""),tabindex:"0",role:"button","aria-pressed":String(pending===id),"aria-label":label,"data-terminal":id,"data-focus":"t:"+id});
  const dx=centre?Math.sign(point.x-centre.x)*6:0,dy=centre?Math.sign(point.y-centre.y)*6:0;
- g.append(el("circle",{cx:point.x,cy:point.y,r:9,class:"terminal-dot"}),el("circle",{cx:point.x+dx,cy:point.y+dy,r:centre?20:18,class:"hit"}));
+ if(socket)g.append(el("circle",{cx:point.x,cy:point.y,r:id.startsWith(FREE)?5:8,class:"terminal-dot"}),el("rect",{x:point.x-13.5,y:point.y-14,width:27,height:28,class:"hit"}));
+ else g.append(el("circle",{cx:point.x,cy:point.y,r:9,class:"terminal-dot"}),el("circle",{cx:point.x+dx,cy:point.y+dy,r:centre?20:18,class:"hit"}));
  return activable(g,e=>{e.stopPropagation();chooseTerminal(id)});
 }
 function benchState(){return{components,wires,mode,frequency,sourceVoltage,name:montageName}}
@@ -109,7 +140,7 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
  const result=board?boardResult.result:model.solve(benchState());lastResult=result; // primero el cálculo: los LED y los instrumentos se dibujan con él
  bench=layoutEngine.layoutBench(components,wires,orientation);
  const wg=$("wires"),pg=$("parts"),tg=$("terminals");wg.replaceChildren();pg.replaceChildren();tg.replaceChildren();
- svg.setAttribute("viewBox",`0 0 ${bench.width} ${bench.height}`);drawBoard(bench.board);
+ svg.setAttribute("viewBox",`0 0 ${bench.width} ${bench.height}`);svg.style.setProperty("--w",bench.width);svg.classList.toggle("with-uno",Boolean(bench.uno));drawBoard(bench.board);drawUno(bench.uno);
  bench.routes.forEach((r,i)=>{if(!r)return;
   const d="M"+r.points.map(p=>p.x+" "+p.y).join("L"),g=el("g",{class:"wire-group"+(selectedWire===wires[i]?" selected":"")});
   g.append(el("path",{d,class:"wire "+r.role}),el("path",{d,class:"wire-hit"}));g.addEventListener("click",()=>{selectWire(wires[i])});
@@ -117,25 +148,26 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
  });
  const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
  tg.append(terminalNode("SRC:0",bench.points["SRC:0"],board?"5 V de la placa":"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],board?"GND de la placa":"Fuente principal, negativo"));
+ if(bench.uno)for(const s of bench.uno.sockets)if(model.PINS.includes(s.name)&&!components.some(c=>c.id==="PIN"+s.name))tg.append(terminalNode(FREE+s.name,s,"Pin "+s.name+" de la placa, libre"));
  components.forEach(c=>{
+  if(c.type==="pin"){const at=bench.points[c.id+":0"];pg.append(pinMark(c,at,at.y<bench.uno.y+bench.uno.height/2));tg.append(terminalNode(c.terminals[0].id,at,title(c)+", terminal"));return}
   const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
   g.append(el("rect",{x:x-34,y:y-34,width:68,height:84,class:"hit"}));
   const symbol=el("g",bench.axis==="vertical"?{transform:turned(x,y,90,c)}:{});symbol.append(...benchSymbol(c,x,y));g.append(symbol);
   const side=bench.axis==="vertical";
   g.append(el("text",{x:side?x+26:x,y:side?y+5:y+33,"text-anchor":side?"start":"middle",fill:"#273b4d","font-size":13,"font-weight":700},ref(c)+(side?"":" · "+valueText(c,true))));
-  const marks=el("g",{"aria-hidden":"true","pointer-events":"none"}); // letras y número de pin: solo dibujo, fuera del nombre del botón
+  const marks=el("g",{"aria-hidden":"true","pointer-events":"none"}); // letras: solo dibujo, fuera del nombre del botón
   if(c.terminals.length>2)c.terminals.forEach((t,i)=>{ // letra de cada terminal, para no confundirlos al cablear
    const p=bench.points[t.id],[dx,dy]=side?[[14,-2],[14,14],[0,22]][i]:[[0,-14],[0,-14],[15,2]][i];
    marks.append(el("text",{x:p.x+dx,y:p.y+dy,"text-anchor":"middle",fill:"#273b4d","font-size":12,"font-weight":700,class:"pin"},t.name[0]));
   });
-  if(c.type==="pin"){const p=bench.axis==="vertical"?{x,y:y-4}:{x:x-11,y:y+6};marks.append(el("text",{...p,"text-anchor":"middle",fill:"#fff","font-size":16,"font-weight":700},model.pinOf(c.id)))}
    activable(g,()=>{if(selected===c.id&&model.BENCH[c.type].contact){toggle(c);return}selected=c.id;selectedWire=null;draw()});pg.append(g,marks);
   c.terminals.forEach((t,i)=>tg.append(terminalNode(t.id,bench.points[c.id+":"+i],title(c)+", terminal "+t.name,{x,y})));
  });
  const ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
  renderScope(result);renderSchematic();
  $("modeAC").disabled=$("sourceVoltage").disabled=board;$("boardBar").hidden=!board;
- $("sourceLabel").textContent=board?"PLACA · 5 V y GND":ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
+ $("sourcePosts").setAttribute("display",board?"none":"inline");$("sourceNote").setAttribute("display",board?"inline":"none");$("sourceLabel").textContent=board?"PLACA ARDUINO":ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
  $("sourceDisplay").textContent=Number.isFinite(sourceVoltage)?volts:"—";
  $("volts").textContent=result.ok?volts:"—";
  $("amps").textContent=result.ok?eng(result.source.current.value,"A")+(ac?" RMS":""):"—";
@@ -169,7 +201,11 @@ window.ElectronicsBench={
  advance:(runtime,options)=>linked().advance(runtime,options),
  /** Enseña en el banco el estado de los pines. Mientras se pulsa una pieza no se redibuja, para no perder la pulsación. */
  show(states,running){boardStates=states;boardRunning=running;if(hasBoard()&&!pressing&&boardKey(states)!==boardShown)draw({live:true,keepPanel:true})},
- has:id=>model.listPresets().some(p=>p.id===id),load:id=>loadMontage(id),onChange:null
+ has:id=>model.listPresets().some(p=>p.id===id),load:id=>loadMontage(id),onChange:null,
+ /** Montaje precargado que hay en el banco, o null. */
+ loaded:()=>origin,empty:()=>!components.length,
+ /** Monta el circuito de un programa si no borra un circuito propio: banco vacío u otro montaje precargado. Se puede deshacer. */
+ offer(id){if(guidedSession||!this.has(id)||(components.length&&!origin))return false;loadMontage(id);return true}
 };
 /** La paleta avisa de qué sabe calcular el banco con cada pieza. */
 function renderPalette(){document.querySelectorAll("[data-modes]").forEach(n=>{const m=model.supportedModes(n.dataset.modes);n.textContent=m.length===2?"":m.length?"solo en "+(m[0]==="dc"?"continua":"alterna"):"aún sin cálculo"})}
@@ -230,8 +266,9 @@ function button(label,handler,className="action"){const b=node("button",classNam
 const guidedButton=(label,handler)=>button(label,handler);
 
 /* ---------- Deshacer y rehacer: copias del montaje antes de cada cambio */
+let origin=null; // montaje precargado del que sale el circuito; null si es propio
 const history={past:[],future:[],tag:null};
-function snapshot(){return JSON.stringify({components,wires,next,mode,frequency,sourceVoltage,montageName})}
+function snapshot(){return JSON.stringify({components,wires,next,mode,frequency,sourceVoltage,montageName,origin})}
 /** Guarda el estado anterior a un cambio. Los cambios seguidos con la misma etiqueta (arrastrar un deslizador) cuentan como uno. */
 function remember(tag=null){
  if(tag&&tag===history.tag)return;
@@ -240,7 +277,7 @@ function remember(tag=null){
 function travel(from,to,note){
  if(!from.length)return;
  to.push(snapshot());const s=JSON.parse(from.pop());
- components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;history.tag=null;
+ components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;origin=s.origin;history.tag=null;
  selected=components.some(c=>c.id===selected)?selected:null;selectedWire=null;pending=null;setName(s.montageName);setMode(s.mode);draw({note});
 }
 const undo=()=>travel(history.past,history.future,"Cambio deshecho."),redo=()=>travel(history.future,history.past,"Cambio rehecho.");
@@ -254,28 +291,34 @@ function setMode(value){
  $("frequency").disabled=dc;$("frequency").value=Number(frequency.toPrecision(6));$("sourceVoltage").value=sourceVoltage;
 }
 
+/** En un móvil, el banco se ve entero, para mirar, o ampliado y deslizable, para cablear con el dedo. */
+function setWhole(on){$("stage").classList.toggle("whole",on);$("zoom").textContent=on?"Ampliar para cablear":"Ver el banco entero"}
+$("zoom").addEventListener("click",()=>setWhole(!$("stage").classList.contains("whole")));
+
 /* ---------- Cables */
 function terminalName(id){
- if(id==="SRC:0")return hasBoard()?"5 V":"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
+ if(id.startsWith(FREE))return"pin "+id.slice(FREE.length);if(id==="SRC:0")return hasBoard()?"5 V":"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
  const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?c.type==="pin"?ref(c):ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
 }
 function wireName(w){return terminalName(w.a)+" — "+terminalName(w.b)}
 function selectWire(w){selectedWire=w;selected=null;draw({note:"Cable seleccionado: "+wireName(w)+".",prompt:true})}
 function removeWire(w){remember();const name=wireName(w);wires=wires.filter(x=>x!==w);selectedWire=null;draw({note:"Cable quitado: "+name+"."})}
+/** Un pin libre de la placa entra en el montaje al cablearlo. */
+function claimPin(id){if(!id.startsWith(FREE))return id;const c=model.makeComponent("pin","PIN"+id.slice(FREE.length));components.push(c);return c.terminals[0].id}
 function chooseTerminal(id){
  if(!pending){pending=id;draw({note:"Has elegido "+terminalName(id)+". Elige ahora el otro terminal.",prompt:true});return}
  if(pending===id){pending=null;draw({note:"Conexión cancelada.",prompt:true});return}
  const from=pending;pending=null;
  if(wires.some(w=>(w.a===from&&w.b===id)||(w.a===id&&w.b===from))){draw({note:"Esos terminales ya están unidos por un cable.",prompt:true});return}
- remember();wires.push({a:from,b:id});draw();
+ remember();wires.push({a:claimPin(from),b:claimPin(id)});draw();
 }
 
 /* ---------- Montajes */
 function montageUrl(id){const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("montaje",id);return u.href}
 function loadMontage(id){
- const preset=model.buildPreset(id);remember();
+ const preset=model.buildPreset(id);remember();origin=id;
  components=preset.components;wires=preset.wires;selected=null;selectedWire=null;pending=null;next=freeNumber();
- frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);servoAngles.clear();window.ArduinoVirtual?.openProgram(id);
+ frequency=preset.frequency;sourceVoltage=preset.sourceVoltage;setName(preset.label);setMode(preset.mode);servoAngles.clear();setWhole(hasBoard());window.ArduinoVirtual?.openProgram(id);
  draw({note:"Montaje cargado: "+preset.label+(/[?.!]$/.test(preset.label)?"":".")+" Puedes modificarlo libremente."});
 }
 /* ---------- Guardar y abrir: un archivo en el equipo de quien lo usa; la página no guarda nada */
@@ -291,7 +334,7 @@ async function openMontage(file){
  let text=null;try{text=file.size>model.LIMITS.bytes?"x".repeat(model.LIMITS.bytes+1):await file.text()}catch(_){}
  const r=text===null?{ok:false,message:"No se ha podido leer el archivo."}:model.open(text);
  if(!r.ok){draw({note:"No se ha abierto «"+file.name.slice(0,60)+"». "+r.message+" Tu montaje sigue como estaba.",prompt:true});return}
- remember();const s=r.state;
+ remember();origin=null;const s=r.state;
  components=s.components;wires=s.wires;frequency=s.frequency;sourceVoltage=s.sourceVoltage;selected=null;selectedWire=null;pending=null;next=freeNumber();
  setName(s.name);setMode(s.mode);draw({note:"Montaje abierto: "+montageName+"."});
 }
@@ -371,14 +414,14 @@ function startGuided(id){
 }
 function exitGuided(){
  if(guidedBackup){
-  const s=JSON.parse(guidedBackup.state);components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;
+  const s=JSON.parse(guidedBackup.state);components=s.components;wires=s.wires;next=s.next;frequency=s.frequency;sourceVoltage=s.sourceVoltage;origin=s.origin;
   selected=guidedBackup.selected;history.past=guidedBackup.past;history.future=guidedBackup.future;history.tag=null;setName(s.montageName);setMode(s.mode);
  }
  guidedBackup=null;guidedSession=null;selectedWire=null;pending=null;draw();renderGuided();
 }
 
 /* ---------- Panel de la pieza seleccionada y listas */
-function setValue(c,value,key){c[key]=value;draw({keepPanel:true})}
+function setValue(c,value,key){c[key]=value;draw({keepPanel:true});if(c.type==="resistor")renderBands(c)}
 function toggle(c){remember();c.enabled=!c.enabled;draw({note:title(c)+": "+valueText(c)+"."})}
 function colorEditor(c){
  const row=node("div","property"),label=node("label",null,"Color"),select=node("select","guided-select");select.id="ledColor";label.htmlFor=select.id;
@@ -424,6 +467,7 @@ function renderPanel(){
   else if(b.color)p.append(colorEditor(c));
   else if(c.type==="pin")p.append(pinEditor(c));
   else if(b.property){p.append(valueEditor(c));if(b.second)p.append(valueEditor(c,"second"))}
+  if(c.type==="resistor"){const box=node("div");box.id="resistorBands";p.append(box);renderBands(c)}
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
   const own=wires.filter(w=>w.a.startsWith(c.id+":")||w.b.startsWith(c.id+":"));
   p.append(button("Eliminar componente",()=>{remember();components=components.filter(x=>x!==c);wires=wires.filter(w=>!own.includes(w));selected=null;draw({note:title(c)+": eliminado con sus cables."})}));
@@ -462,13 +506,13 @@ for(const [id,value] of [["modeDC","dc"],["modeAC","ac"]])$(id).addEventListener
 $("frequency").addEventListener("change",()=>{remember();frequency=Number($("frequency").value);draw()});
 $("sourceVoltage").addEventListener("change",()=>{remember();sourceVoltage=Number($("sourceVoltage").value);draw()});
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const pin=b.dataset.add==="pin"?freePin():null;if(pin===undefined){draw({note:"Ya están todos los pines en el banco.",prompt:true});return}
- remember();const c=model.makeComponent(b.dataset.add,pin?"PIN"+pin:String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
+ setWhole(false);remember();const c=model.makeComponent(b.dataset.add,pin?"PIN"+pin:String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:pin?"Placa Arduino: en el banco, con el pin "+pin+". Para cablear, pulsa cualquiera de sus pines y después otro terminal.":title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
 $("montageSave").addEventListener("click",saveMontage);$("montageOpen").addEventListener("click",()=>$("montageFile").click());
 $("montageFile").addEventListener("change",async()=>{const f=$("montageFile").files[0];$("montageFile").value="";if(f)await openMontage(f)});
 $("montageName").addEventListener("change",()=>setName($("montageName").value));
 $("undo").addEventListener("click",undo);$("redo").addEventListener("click",redo);
 $("clearWires").addEventListener("click",()=>{if(!wires.length)return;remember();wires=[];selectedWire=null;pending=null;draw({note:"Cables borrados. Puedes deshacerlo."})});
-$("reset").addEventListener("click",()=>{if(!components.length&&!wires.length)return;remember();components=[];wires=[];selected=null;selectedWire=null;pending=null;next=1;draw({note:"Banco vacío. Puedes deshacerlo."})});
+$("reset").addEventListener("click",()=>{if(!components.length&&!wires.length)return;remember();origin=null;components=[];wires=[];selected=null;selectedWire=null;pending=null;next=1;draw({note:"Banco vacío. Puedes deshacerlo."})});
 document.addEventListener("keydown",e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="range";
  if(e.key==="Escape"&&pending){pending=null;draw({note:"Conexión cancelada.",prompt:true});return}
@@ -506,7 +550,7 @@ $("sketchDownload").addEventListener("click",()=>{
 draw();renderGuided();
 const asked=new URLSearchParams(location.search).get("montaje");
 if(asked!==null){
- if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];draw({note:$("message").textContent});$("montageSelect").value=asked;updateMontageLink()}
+ if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];$("undo").disabled=true;$("montageSelect").value=asked;updateMontageLink()}
  else draw({note:"El enlace pide un montaje que no existe («"+asked.slice(0,40)+"»). Elige uno de la lista."});
 }
 })();
