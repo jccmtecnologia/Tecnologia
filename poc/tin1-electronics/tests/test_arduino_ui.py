@@ -79,6 +79,12 @@ try:
         pg.set_input_files('#vFile', os.path.join(POC, 'arduino', 'potentiometer_json_v1.ino')); pg.wait_for_timeout(250); pg.click('#vRun'); espera("document.getElementById('vSerial').textContent.includes('\"raw\":512')"); ok('correcto' in st() or st() == 'En marcha.', 'abrir .ino: el programa de la placa real funciona aquí')
         pg.click('[data-add=resistor]'); ok(pg.locator('#partsList .part, #partsList button').count() >= 1 and st() == 'En marcha.', 'el banco sigue funcionando con la placa en marcha')
 
+        # El navegador puede dar al primer fotograma una hora anterior a la del clic: no debe parar el programa
+        q = br.new_page(); malos = []; q.on('pageerror', lambda e: malos.append(str(e)))
+        q.add_init_script("const r=window.requestAnimationFrame.bind(window);let n=0;window.requestAnimationFrame=f=>r(t=>f(n++?t:t-500))")
+        q.goto(URL + '?programa=arduino-millis'); q.wait_for_timeout(150); q.click('#vRun'); q.wait_for_timeout(400)
+        ok(not malos and q.inner_text('#vTime') not in ('—', '0 s'), f'arranque: un primer fotograma con hora anterior no para el programa {malos[:1]}'); q.close()
+
         # 6. Teclado y móvil
         pg.goto(URL + '?programa=arduino-parpadeo'); pg.wait_for_timeout(150); pg.focus('#vCode'); pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.id!=='vCode'"), 'teclado: el tabulador sale del editor')
         pg.focus('#vRun'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100); ok(st() == 'En marcha.', 'teclado: Intro inicia el programa')
