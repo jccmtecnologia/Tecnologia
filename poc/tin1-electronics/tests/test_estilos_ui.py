@@ -59,12 +59,29 @@ try:
         ok(not mal, f'42 combinaciones: se aplican, todo cabe y el circuito no cambia {len(mal)} {[m for m in mal if 'mismatch' not in m][:6] or mal[:2]}')
         print('✔ accesibilidad (axe): 42 combinaciones sin avisos' if axe and not mal else 'OMITIDA: accesibilidad, falta axe-core' if not axe else '· accesibilidad: ver arriba')
 
+        # Aspecto del banco: sigue al estilo o se elige. Se lee igual en los tres: rótulos, cables y bandas de color
+        pg.set_viewport_size({'width': 1300, 'height': 1000}); aspecto = lambda: pg.get_attribute('#benchPanel', 'data-look'); sigue = {}
+        for e in ESTILOS: pg.evaluate("e=>PLATSKIN.apply(e,'actual')", e); sigue[e] = aspecto()
+        ok(sigue == {'glass': 'neon', 'classic': 'realista', 'paper': 'realista', 'doodle': 'realista', 'sketch': 'plano', 'rough': 'plano'} and 'plano técnico' in pg.inner_text('#benchLook option:first-child'), f'aspecto: sigue al estilo {sigue}')
+        luz = '''look=>{const st=getComputedStyle(document.getElementById('benchPanel')),rgb=c=>{const x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);return [...x.getImageData(0,0,1,1).data].slice(0,3)},
+          l=c=>{const v=rgb(c).map(q=>q/255).map(q=>q<=.03928?q/12.92:((q+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},k=(a,b)=>{const p=l(a),q=l(b);return (Math.max(p,q)+.05)/(Math.min(p,q)+.05)},v=n=>st.getPropertyValue(n).trim(),f=v('--proto-flat');
+          return {rotulo:k(v('--lbl'),f),cable:Math.min(...['--w-plus','--w-minus','--w-0','--w-1','--w-2'].map(n=>k(v(n),f))),seleccion:k(v('--pick'),f)}}'''
+        dibujo = pg.evaluate(LECTURAS); lee = {}; bandas = set(); fotos = []
+        for a in ('realista', 'neon', 'plano'):
+            pg.select_option('#benchLook', a); lee[a] = {n: round(v, 1) for n, v in pg.evaluate(luz, a).items()}
+            bandas.add(tuple(pg.eval_on_selector_all('#parts [data-band]', 'n=>n.map(b=>getComputedStyle(b).fill)')))
+            fotos.append(pg.locator('#stage').screenshot(path=os.path.join(ROOT, 'shots', f'motor_estilo_banco_{a}.png') if os.environ.get('SHOTS') else None))
+            if pg.evaluate(LECTURAS) != dibujo or aspecto() != a: fails.append(f'aspecto {a}: cambia el circuito')
+        ok(all(v['rotulo'] >= 4.5 and v['cable'] >= 3 and v['seleccion'] >= 3 for v in lee.values()), f'aspecto: rótulos (4,5) y cables (3) con contraste suficiente {lee}')
+        ok(len(bandas) == 1 and len(set(fotos)) == 3, 'aspecto: tres dibujos distintos con las mismas bandas de color')
+        pg.evaluate("PLATSKIN.apply('glass','actual')"); a = aspecto(); pg.select_option('#benchLook', ''); ok(a == 'plano' and aspecto() == 'neon', 'aspecto: lo elegido a mano no cambia con el estilo, y se puede volver a seguirlo')
+
         # Con el teclado, y sin perder el trabajo. Solo se guardan las dos preferencias de EducApp
         pg.set_viewport_size({'width': 1300, 'height': 1000}); pg.goto(URL + '?montaje=tin1-ohm'); pg.wait_for_timeout(200)
         ok(pg.evaluate('localStorage.length') == 0, 'la página no guarda nada si no se toca el selector')
         pg.focus('#setBtn'); pg.keyboard.press('Enter'); pg.locator('#setPanel input[name=setSty]:checked').focus(); pg.keyboard.press('ArrowDown'); pg.locator('#setPanel input[name=setPal]:checked').focus(); pg.keyboard.press('ArrowRight'); pg.keyboard.press('Escape')
         ok(pg.evaluate("[document.documentElement.dataset.style,document.documentElement.dataset.pal]") == ['classic', 'dark'] and pg.is_hidden('#setPanel') and pg.inner_text('#amps') == '60 mA' and pg.evaluate("document.activeElement.id") == 'setBtn', 'selector con el teclado: cambia el estilo y el montaje sigue')
-        ok(pg.evaluate('JSON.stringify(Object.keys(localStorage).sort())') == '["plat.palette","plat.style"]', 'solo se guardan las dos preferencias de aspecto')
+        ok(pg.evaluate('JSON.stringify(Object.keys(localStorage).sort())') == '["plat.palette","plat.style"]', 'solo se guardan las dos preferencias de aspecto'); pg.select_option('#benchLook', 'plano'); ok(pg.evaluate('localStorage.length') == 2, 'el aspecto del banco no se guarda')
         pg.reload(); pg.wait_for_timeout(200); ok(pg.evaluate("document.body.classList.contains('st-classic')"), 'al volver, se conserva')
 
         # La elección es común con EducApp, en los dos sentidos

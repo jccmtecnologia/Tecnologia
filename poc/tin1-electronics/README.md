@@ -108,7 +108,8 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 
 ## Manejo
 
-- **Estilo y paleta:** el botón ⚙ ofrece los mismos seis estilos y siete paletas que EducApp. La elección es común: vale para los laboratorios y para el banco. El banco, el esquema y el editor conservan sus colores.
+- **Estilo y paleta:** el botón ⚙ ofrece los mismos seis estilos y siete paletas que EducApp. La elección es común: vale para los laboratorios y para el banco. El esquema y el editor conservan sus colores.
+- **Aspecto del banco:** Realista, Neón o Plano técnico. Sigue al estilo (Cristal, Neón; Boceto y Rough, Plano técnico; los demás, Realista) o se elige en «Aspecto»; esa elección no se guarda. Solo cambia el dibujo: ni medidas, ni valores, ni bandas de color.
 - **Empezar:** la lista «Montajes» está encima del banco y carga el elegido. Con el banco vacío, dos botones montan un ejemplo de Arduino o la ley de Ohm. Si el circuito es tuyo, la lista no lo cambia hasta que pulses «Cargar».
 - **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
 - **Quitar un cable:** púlsalo en el dibujo o búscalo en la lista «Cables».
