@@ -4,7 +4,7 @@
  *
  *   const union = BoardLink.create({circuit, board});   // circuit: contrato E1, con componentes `pin` y metadata.pin = "D9", "A0"…
  *   const {result, volts, servos, diagnostics} = union.solve(pines);   // pines: A1Runtime…pinStates(), o null con la placa parada
- *   for (const pin in volts) programa.setInput(pin, volts[pin]);
+ *   const ahora = union.advance(programa, {micros});                   // ejecuta el programa y calcula el circuito a la vez
  *
  * La fuente principal del circuito es la salida de 5 V de la placa.
  * - PWM: el circuito se calcula en cada tramo del ciclo (los pines con PWM empiezan a la vez) y las lecturas son la media.
@@ -14,7 +14,7 @@
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="0.1.0";
+const VERSION="1.0.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
@@ -73,7 +73,21 @@ function create({circuit,board}){
   for(const r of phases)for(const d of r.diagnostics)if(d.code!=="OPEN_CIRCUIT"&&(r===phases[0]||d.severity==="warning"))add(d);
   return{result:{...result,status:"solved",diagnostics},volts:Object.fromEntries(own.map(p=>{const v=result.components[p.c.id].voltage;return[p.name,v?v.value:null];})),servos:turning,diagnostics};
  }
- return{solve,pins:own.map(p=>p.name)};
+ /**
+  * Avanza el programa con el circuito: en cada cambio de una salida vuelve a calcular las entradas. Termina siempre. Devuelve lo
+  * mismo que `solve` y, además, `status` y `behind` (no ha llegado al tiempo pedido).
+  */
+ function advance(runtime,{micros,maxSteps=2e6}={}){
+  let left=micros,steps=maxSteps,r;
+  const join=()=>{const o=solve(runtime.pinStates());for(const name in o.volts)runtime.setInput(name,o.volts[name]);return o;};
+  for(let k=0;;k++){
+   join();const before=runtime.micros();
+   r=runtime.advance({micros:left,maxSteps:steps,stopOnPinChange:true});left-=r.micros-before;steps-=r.steps;
+   if(!r.pinChange||r.status==="error"||left<=0||steps<=0||k>=3000)break;
+  }
+  return{...join(),status:r.status,behind:r.status!=="error"&&left>0};
+ }
+ return{solve,advance,pins:own.map(p=>p.name)};
 }
 const api={VERSION,create};
 if(node)module.exports=api;

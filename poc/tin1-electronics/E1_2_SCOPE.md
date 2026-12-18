@@ -39,7 +39,6 @@
 | `potentiometer` | `resistance` (Ω), `position` (0 a 1; parte de la resistencia entre A y el cursor) | CC y CA |
 | `transistor` (NPN) | `gain` | CC |
 | `motor` | `ratedVoltage` (V), `ratedCurrent` (A) | CC |
-
 | `servo` | ninguna | CC |
 | `pin` (de una placa) | `state`: `input`, `pullup`, `high` o `low` | CC |
 
@@ -94,18 +93,21 @@ Mismo formato en continua y en alterna:
 
 ## 3. Ejemplo desde otro laboratorio
 
-Carga, en este orden, `catalogo.js`, `circuito.js` y `calculo.js`:
+Con el paquete (`GUIA.md`, §2):
 
 ```js
-let c = E1Circuit.createCircuit({ id: "demo", name: "Ley de Ohm" }).circuit;
-c = E1Circuit.addComponent(c, E1Catalog.build("source", "F", "Fuente", { voltage: 9, waveform: "dc", frequency: 50 })).circuit;
-c = E1Circuit.addComponent(c, E1Catalog.build("resistor", "R1", "R1", { resistance: 450 })).circuit;
-c = E1Circuit.connectTerminals(c, "F:0", "R1:0").circuit;
-c = E1Circuit.connectTerminals(c, "R1:1", "F:1").circuit;
-E1Solver.solve(c).source.current.value;   // 0.02 A
+const { E1Circuit, E1Solver } = EducAppMotor;
+const { ok, circuit, diagnostics } = E1Circuit.composeCircuit({
+  name: "Ley de Ohm",
+  parts: [["source", "F", { voltage: 9, waveform: "dc", frequency: 50 }], ["resistor", "R1", { resistance: 450 }]],
+  wires: [["F:0", "R1:0"], ["R1:1", "F:1"]]
+});
+E1Solver.solve(circuit).source.current.value;   // 0.02 A
 ```
 
-El contrato no se considera estable hasta la v1.0 (MOT-7). Quien lo copie debe anotar `E1Solver.VERSION`.
+Cada pieza es `[tipo, nombre, propiedades, metadata]`; las dos últimas son opcionales. Para cambiar un circuito pieza a pieza están `addComponent`, `removeComponent`, `connectTerminals` y `disconnectTerminals`, que devuelven uno nuevo.
+
+El contrato es estable desde la 1.0: qué puede cambiar y qué no, en `GUIA.md`, §5.
 
 ## 4. Validación
 

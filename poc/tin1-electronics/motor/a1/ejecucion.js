@@ -11,11 +11,12 @@
  *   r.snapshot()                                      // estado: pines, variables, línea, avisos
  *   r.takeOutput()                                    // texto enviado por el puerto serie desde la última vez
  *
+ * También son públicos `status` ("ready", "running" o "error"), `line` y `fault`, el diagnóstico que paró el programa. Lo demás es interno.
  * Los tiempos de cada instrucción son aproximados; los de delay, millis, la conversión analógica y el puerto serie siguen a la placa.
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
-const {OP,WRAP,Fault}=programs;
-const VERSION="0.2.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const {WRAP,Fault,bytes}=programs.internal;
+const VERSION="1.0.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
 const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 
@@ -153,7 +154,7 @@ class Runtime{
   const p=this.pins.find(x=>x.name===pin||x.number===pin);if(!p)throw new RangeError("No existe el pin "+pin+".");
   if(volts===null)this.inputs.delete(p.number);else if(Number.isFinite(volts))this.inputs.set(p.number,volts);else throw new TypeError("La tensión debe ser un número o null.");
  }
- servo(id){if(!this.servoList.has(id))this.servoList.set(id,{pin:null,us:1500});return this.servoList.get(id);}
+ servo(id){if(!this.servoList.has(id))this.servoList.set(id,{pin:null,us:1502});return this.servoList.get(id);}
  moveServo(id,us){const s=this.servo(id);s.us=us;if(s.pin)this.change(s.pin,{pulse:us});else this.warn("SERVO_DETACHED","El servo no está conectado a ningún pin: falta .attach(pin); en setup().",id);return 0;}
  // --- Tiempo y puerto serie
  sleep(cycles){this.wake=this.cycles+cycles;}
@@ -168,7 +169,7 @@ class Runtime{
  send(t){
   if(!this.baud)return false;
   const each=this.byteTime();let at=Math.max(this.cycles,this.arriving.length?this.arriving[this.arriving.length-1][0]:0);
-  for(const c of programs.bytes(String(t))){at+=each;this.arriving.push([at,c.charCodeAt(0)]);}
+  for(const c of bytes(String(t))){at+=each;this.arriving.push([at,c.charCodeAt(0)]);}
   if(this.blocked&&this.arriving.length)this.wake=Math.min(this.wake,this.arriving[0][0]);
   return true;
  }
@@ -246,8 +247,8 @@ class Runtime{
  /** Avanza `micros` de tiempo virtual. `behind` es true si se agotaron las instrucciones antes de llegar. */
  advance({micros,maxSteps=2e6,stopOnPinChange=false}={}){
   if(!(micros>=0))throw new TypeError("Indica cuántos microsegundos avanzar.");
-  const target=this.cycles+micros*16;this.run(target,maxSteps,false,stopOnPinChange);
-  return{status:this.status,micros:this.cycles/16,steps:this.steps,pinChange:this.changed,behind:this.status!=="error"&&this.cycles<target};
+  const target=this.cycles+micros*16,before=this.steps;this.run(target,maxSteps,false,stopOnPinChange);
+  return{status:this.status,micros:this.cycles/16,steps:this.steps-before,pinChange:this.changed,behind:this.status!=="error"&&this.cycles<target};
  }
  /** Ejecuta hasta la línea siguiente. Las esperas (delay) se saltan: el reloj virtual avanza de golpe. */
  step(){this.run(Infinity,1e6,true,false);return{status:this.status,micros:this.cycles/16,line:this.line};}
@@ -255,10 +256,12 @@ class Runtime{
  pinStates(){
   return this.pins.map(p=>({name:p.name,number:p.number,mode:p.mode,used:p.set||p.read,analog:p.analog,pwm:p.pwm,level:p.mode==="OUTPUT"?p.level:p.mode==="INPUT_PULLUP"?1:0,duty:p.pulse!==null?p.pulse/SERVO_PERIOD:p.duty===null?null:p.duty/255,tone:p.tone,pulse:p.pulse,volts:this.volts(p)}));
  }
+ /** Reloj de la placa en microsegundos. */
+ micros(){return this.cycles/16;}
  snapshot(){
   const show=(v,g)=>({name:g.name,type:g.type||g.ty,value:v&&v.data?v.data.slice():v}),f=this.frames[this.frames.length-1];
   const locals=f?f[2].names.map((g,k)=>g&&this.S[this.base+k]!==undefined?show(this.S[this.base+k],g):null).filter(Boolean):[];
-  return{status:this.status,micros:this.cycles/16,line:this.line,function:f?f[2].name:null,waiting:this.wake>this.cycles,reading:Boolean(this.blocked),baud:this.baud,
+  return{status:this.status,micros:this.cycles/16,line:this.line,function:f?f[2].name:null,fault:this.fault,waiting:this.wake>this.cycles,sending:this.txEnd>this.cycles,reading:Boolean(this.blocked),baud:this.baud,
    pins:this.pinStates(),
    globals:this.program.globals.map((g,k)=>g.name&&!g.constant&&g.type!=="Servo"&&this.G[k]!==undefined?show(this.G[k],g):null).filter(Boolean),locals,diagnostics:this.diagnostics.slice()};
  }

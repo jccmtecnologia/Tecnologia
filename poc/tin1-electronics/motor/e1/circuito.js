@@ -177,7 +177,22 @@ function getCircuitRevision(circuit){
  const v=validateCircuit(circuit);if(!v.valid)return{ok:false,revision:null,diagnostics:v.diagnostics};
  return{ok:true,revision:revisionOf(circuit),diagnostics:[]};
 }
-const api={SCHEMA_VERSION,createCircuit,addComponent,removeComponent,connectTerminals,disconnectTerminals,buildNetlist,validateCircuit,serializeCircuit,deserializeCircuit,getCircuitRevision};
+/**
+ * Circuito completo a partir de una descripción corta:
+ *   composeCircuit({name, parts: [[tipo, id, propiedades, metadata], …], wires: [["R1:1", "D1:0"], …]})
+ * Cada terminal es el id de la pieza y su posición. Devuelve {ok, circuit, diagnostics}, como las demás operaciones.
+ */
+function composeCircuit({id="circuit-1",name="Circuito",parts=[],wires=[],metadata={}}={}){
+ const c=emptyCircuit({id,name,metadata});
+ for(const p of parts){
+  if(!Array.isArray(p)||!catalog.typeOf(p[0]))return resultFor(null,[diagnostic("UNKNOWN_COMPONENT_TYPE","Tipo de componente desconocido: "+String(Array.isArray(p)?p[0]:p),"$.parts")]);
+  const [type,pid,properties,extra]=p,item=catalog.build(type,String(pid),String(pid),properties||(type==="pin"?{state:"input"}:{}));
+  if(extra)item.metadata=cloneJson(extra);c.components.push(item);
+ }
+ c.wires=wires.map((w,i)=>({id:"w"+(i+1),from:Array.isArray(w)?w[0]:w,to:Array.isArray(w)?w[1]:null}));
+ return resultFor(c,validateCircuit(c).diagnostics);
+}
+const api={SCHEMA_VERSION,composeCircuit,createCircuit,addComponent,removeComponent,connectTerminals,disconnectTerminals,buildNetlist,validateCircuit,serializeCircuit,deserializeCircuit,getCircuitRevision};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 root.E1Circuit=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

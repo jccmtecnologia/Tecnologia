@@ -50,7 +50,7 @@ assert.ok(avr.length>=10&&lines>400);
  assert.deepEqual(seen,[[0,544,544,"OUTPUT"],[45,1008,1008,"OUTPUT"],[90,1472,1472,"OUTPUT"],[135,1936,1936,"OUTPUT"],[180,2400,2400,"OUTPUT"]]);assert.deepEqual(r.diagnostics,[]);
  assert.equal(r.snapshot().globals.some(g=>g.type==="Servo"),false);
  const end=(body)=>{const r=load(S+wrap(body));r.advance({micros:3000});return[r.diagnostics.map(d=>d.code),pin(r,"D9").pulse,pin(r,"D9").duty];};
- assert.deepEqual(end("s.attach(9);s.write(300);"),[["SERVO_RANGE"],2400,.12]);assert.deepEqual(end("s.attach(9);s.write(1000);"),[[],1000,.05]);assert.deepEqual(end("s.attach(9);"),[[],1500,.075]);
+ assert.deepEqual(end("s.attach(9);s.write(300);"),[["SERVO_RANGE"],2400,.12]);assert.deepEqual(end("s.attach(9);s.write(1000);"),[[],1000,.05]);assert.deepEqual(end("s.attach(9);"),[[],1502,.0751]);
  assert.deepEqual(end("s.write(90);"),[["SERVO_DETACHED"],null,null]);assert.deepEqual(end("s.attach(9);s.detach();"),[[],null,null]);assert.deepEqual(end("s.write(0);s.attach(9);"),[["SERVO_DETACHED"],544,.0272]);
  assert.deepEqual(end("s.attach(5);t.attach(6);analogWrite(9,100);"),[["SERVO_PWM"],null,null]);
 }

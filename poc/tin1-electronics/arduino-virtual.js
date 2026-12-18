@@ -70,16 +70,8 @@ function feed(r){
  if(wired.length)join(r,states);
 }
 function join(r,states=r.pinStates()){const {volts}=bench.solve(states);for(const name in volts)r.setInput(name,volts[name]);}
-/** Avanza el programa. Con pines en el banco, se para en cada cambio de una salida para volver a calcular el circuito. */
-function advance(micros){
- feed(runtime);const joined=bench.pins().length>0,end=runtime.cycles+micros*16;let steps=1.2e6,r;
- for(let k=0;k<3000;k++){
-  const before=runtime.steps;r=runtime.advance({micros:Math.max(0,end-runtime.cycles)/16,maxSteps:steps,stopOnPinChange:joined});steps-=runtime.steps-before;
-  if(!r.pinChange||r.status==="error"||runtime.cycles>=end||steps<=0)break;
-  if(joined)join(runtime);
- }
- return{status:r.status,behind:r.status!=="error"&&runtime.cycles<end};
-}
+/** Avanza el programa; con pines en el banco, a la vez que su circuito. */
+function advance(micros){feed(runtime);return bench.pins().length?bench.advance(runtime,{micros,maxSteps:1.2e6}):runtime.advance({micros,maxSteps:1.2e6});}
 
 // ---------- Ejecución ----------
 function start(){
@@ -197,7 +189,7 @@ function draw(){
   n.setAttribute("class",p.used?(out?"out":"in"):"");fill.setAttribute("opacity",p.used?(.12+.88*on).toFixed(2):0);tip.textContent=p.name+(p.used?": "+pinText(p):"");
  }
  const led=s.pins[13],light=led.mode==="OUTPUT"?(led.duty??led.level):0;$("vLed").setAttribute("opacity",light?.3+.7*light:.15);$("vLed").dataset.on=light?"true":"false";
- $("vTx").setAttribute("opacity",runtime.txEnd>runtime.cycles?1:.2);
+ $("vTx").setAttribute("opacity",s.sending?1:.2);
  $("vTime").textContent=num(s.micros/1e6,s.micros<1e7?3:1)+" s"+(s.reading?" · esperando datos del puerto serie":s.waiting?" · en un delay":"");
  const wired=bench.pins(),pinsHtml=used.map(p=>p.name+" · "+pinText(p)+(wired.length&&!wired.includes(p.name)?" · no está en el banco":""));
  if(shown!==pinsHtml.join()){shown=pinsHtml.join();$("vPins").replaceChildren(...used.map((p,i)=>{const li=make("li","",pinsHtml[i]);li.dataset.state=p.name;return li;}));}

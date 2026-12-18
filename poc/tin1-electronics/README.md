@@ -5,7 +5,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
-- **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos; [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual, y [PUENTE_SCOPE.md](PUENTE_SCOPE.md), la unión de los dos. Cada uno incluye un ejemplo de uso desde otro laboratorio.
+- **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.0.0. [Cambios](CAMBIOS.md).
+- **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos; [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual, y [PUENTE_SCOPE.md](PUENTE_SCOPE.md), la unión de los dos.
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
 
@@ -20,6 +21,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | **Motor** · programas | `motor/a1/programa.js` | Lee y comprueba un programa de Arduino. Errores y avisos en español, con su línea |
 | **Motor** · ejecución | `motor/a1/ejecucion.js` | Lo ejecuta con reloj virtual: pines, PWM, `delay`, `millis`, puerto serie y paso a paso |
 | **Motor** · puente | `motor/puente/puente.js` | Une los pines de la placa con el circuito. Es lo único que conoce los dos motores |
+| **Motor** · paquete | `paquete/educapp-motor.js` | Los siete archivos anteriores en uno, para copiarlo a un laboratorio. Lo genera `herramientas/empaquetar.js` |
+| Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
 | Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: editor, placa, entradas, monitor serie y variables |
 | Montajes | `montajes/montajes.js` | Los veintisiete montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
@@ -150,6 +153,8 @@ python3 build.py
 python3 tools/test_electronics_model.py
 ```
 
-El segundo comando ejecuta **todo** lo que hay en `tests/` y es el que corre la CI (grupo `MOTOR`). Una prueba nueva en esa carpeta entra sola. Las de motor (`test_*.js`) se pueden lanzar por separado con `node`. Las de navegador (`test_ui.py` y `test_arduino_ui.py`) trabajan sobre `dist/`, usan los puertos 8950 y 8951 y guardan capturas en `shots/motor_*` con `SHOTS=1`.
+El segundo comando ejecuta **todo** lo que hay en `tests/` y es el que corre la CI (grupo `MOTOR`). Una prueba nueva en esa carpeta entra sola. Las de motor (`test_*.js`) se pueden lanzar por separado con `node`. Las de navegador usan los puertos 8950 (`test_ui.py`), 8951 (`test_arduino_ui.py`) y 8952 (`test_ejemplo_ui.py`); las dos primeras trabajan sobre `dist/`. Guardan capturas en `shots/motor_*` con `SHOTS=1`.
+
+Después de tocar `motor/`, hay que ejecutar `node herramientas/empaquetar.js`: `test_paquete.js` falla si el paquete no está al día o si cambia algo público.
 
 Las pruebas con hardware real se documentan aparte y nunca se dan por superadas sin haberlas hecho.
