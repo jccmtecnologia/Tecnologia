@@ -2,7 +2,7 @@
 
 - **Especificación de referencia:** `docs/engineering/A1_MICROCONTROLLER_ENGINE.md` v0.1.0.
 - **Incremento:** A1.1 — catálogo de placas, perfiles y capacidades.
-- **Estado:** implementado y fusionado (#133). Su prueba corre en la CI desde MOT-1 (grupo `MOTOR`). La página todavía no usa el catálogo.
+- **Estado:** implementado y fusionado (#133). Su prueba corre en la CI desde MOT-1 (grupo `MOTOR`). Desde MOT-5 es `motor/a1/placas.js` (`A1Boards`) y lo usa la placa virtual.
 - **Rama:** `docs/a1-1-board-catalog`.
 
 ## 1. Objetivo

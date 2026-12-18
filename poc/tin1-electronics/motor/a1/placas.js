@@ -1,4 +1,5 @@
 (function(root){"use strict";
+/** Motor A1 · catálogo de placas: pines, capacidades y límites declarados por el fabricante. */
 const SCHEMA_VERSION="1.0.0";
 const CAPABILITIES=["digital-input","digital-output","analog-input","pwm-output","uart-rx","uart-tx","external-interrupt","spi-ss","spi-mosi","spi-miso","spi-sck","i2c-sda","i2c-scl"];
 const SOURCE="https://store.arduino.cc/products/arduino-uno-rev3";
@@ -83,5 +84,5 @@ function getPinCapabilities(boardId,pinId){
 }
 const api={SCHEMA_VERSION,CAPABILITIES,listBoardProfiles,getBoardProfile,validateBoardProfile,getPinCapabilities};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
-root.MicrocontrollerCatalog=api;
+root.A1Boards=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

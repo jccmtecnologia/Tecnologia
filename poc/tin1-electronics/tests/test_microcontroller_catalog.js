@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const C=require("../microcontroller-catalog.js");
+const C=require("../motor/a1/placas.js");
 const profiles=C.listBoardProfiles();
 assert.equal(profiles.length,1,"A1.1 incorpora solo el perfil confirmado Arduino Uno Rev3");
 const uno=profiles[0];
