@@ -2,7 +2,7 @@
 
 - **Especificación de referencia:** `docs/engineering/A1_MICROCONTROLLER_ENGINE.md` v0.1.0.
 - **Incremento:** A1.1 — catálogo de placas, perfiles y capacidades.
-- **Estado:** alcance aprobado; implementación A1.1 en curso.
+- **Estado:** implementado y fusionado (#133). Su prueba corre en la CI desde MOT-1 (grupo `MOTOR`). La página todavía no usa el catálogo.
 - **Rama:** `docs/a1-1-board-catalog`.
 
 ## 1. Objetivo

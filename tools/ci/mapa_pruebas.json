@@ -473,7 +473,7 @@
     {
       "id": "test_electronics_model",
       "path": "tools/test_electronics_model.py",
-      "scope": "PoC TIN1 · motor de banco electrónico",
+      "scope": "Motor de electrónica y Arduino (PoC independiente): todas las pruebas de poc/tin1-electronics/tests/, también la de navegador",
       "required": true,
       "dependencies": []
     }
@@ -1211,7 +1211,9 @@
       "test_tei1_auto",
       "test_tei1_sos",
       "test_tei1_proy",
-      "test_build_seguro",
+      "test_build_seguro"
+    ],
+    "MOTOR": [
       "test_electronics_model"
     ],
     "DSDO": [
