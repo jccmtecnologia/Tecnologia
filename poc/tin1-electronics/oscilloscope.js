@@ -17,7 +17,20 @@
     const factor=Number.isFinite(scale)&&scale>0?scale:height/max;
     return values.map((v,i)=>`${i?"L":"M"}${(x+width*i/(values.length-1)).toFixed(2)} ${(y-v*factor).toFixed(2)}`).join(" ");
   }
-  const api={samples,path};
+  /** Menor valor de la serie 1-2-5 que no baja del mínimo: las posiciones de un mando real. */
+  function scale125(minimum){
+    if(!Number.isFinite(minimum)||minimum<=0)return 1;
+    const decade=Math.pow(10,Math.floor(Math.log10(minimum)));
+    return Number(([1,2,5,10].find(k=>k*decade>=minimum*(1-1e-9))*decade).toPrecision(1));
+  }
+  /**
+   * Escalas por división. La tensión ocupa entre 1,44 y 3,6 divisiones y la corriente entre 0,56 y 1,4:
+   * así las dos trazas no se tapan aunque estén en fase. La ventana muestra de 2 a 5 periodos en 10 divisiones.
+   */
+  function settings({voltagePeak,currentPeak,frequency}){
+    return{voltsPerDiv:scale125(voltagePeak/3.6),ampsPerDiv:scale125(currentPeak/1.4),secondsPerDiv:scale125(.2/frequency)};
+  }
+  const api={samples,path,scale125,settings};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.ElectronicsOscilloscope=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

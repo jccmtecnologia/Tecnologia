@@ -1,10 +1,29 @@
 (function(root){"use strict";
 const TYPES={resistor:{label:"Resistencia",terminals:["A","B"],value:100,unit:"Ω"},capacitor:{label:"Condensador",terminals:["+","−"],value:100,unit:"µF"},supply:{label:"Segunda fuente",terminals:["+","−"],value:3,unit:"V"},led:{label:"LED",terminals:["Ánodo","Cátodo"],value:2,unit:"V"},switch:{label:"Interruptor",terminals:["A","B"],value:1,unit:"estado"},inductor:{label:"Bobina",terminals:["A","B"],value:10,unit:"mH"}};
 function makeComponent(type,id){if(!TYPES[type])throw new RangeError("Componente no admitido");return{id,type,label:TYPES[type].label,terminals:TYPES[type].terminals.map((name,index)=>({id:id+":"+index,name})),value:TYPES[type].value,enabled:true};}
+/** Una pieza sin ningún cable no forma parte del circuito: no interviene en el cálculo ni lo bloquea. */
+function wiredOnly(components,wires){
+ const used=new Set();for(const w of wires)if(w){used.add(String(w.a));used.add(String(w.b));}
+ return components.filter(c=>used.has(c.id+":0")||used.has(c.id+":1"));
+}
+const UNSUPPORTED={
+ dc:{capacitor:"un condensador solo se calcula en corriente alterna",inductor:"una bobina solo se calcula en corriente alterna",led:"el banco todavía no calcula circuitos con LED",supply:"el banco todavía no calcula circuitos con una segunda fuente"},
+ ac:{switch:"un interruptor solo se calcula en corriente continua",led:"el banco todavía no calcula circuitos con LED",supply:"el banco todavía no calcula circuitos con una segunda fuente"}
+};
+function unsupportedReason(components,mode){
+ const c=components.find(x=>UNSUPPORTED[mode][x.type]);
+ return c?"Sin lecturas: "+UNSUPPORTED[mode][c.type]+" ("+c.label+" "+reference(c)+"). Quita la pieza o sus cables.":null;
+}
+/** Referencia visible: los componentes añadidos a mano tienen identificador numérico (R1, C2, D3…). */
+const PREFIX={resistor:"R",capacitor:"C",inductor:"L",switch:"S",led:"D",supply:"V"};
+function reference(c){return /^\d+$/.test(c.id)?PREFIX[c.type]+c.id:c.id;}
+/** Tipos que el banco sabe calcular en cada modo. La interfaz lo avisa en la paleta. */
+function supportedModes(type){return["dc","ac"].filter(m=>TYPES[type]&&!UNSUPPORTED[m][type]);}
 function calculateCircuit(components,wires,sourceVoltage=6){
  if(!Array.isArray(components)||!Array.isArray(wires))return{valid:false,current:0,voltage:0,reason:"Componentes y conexiones deben ser listas."};
  if(!Number.isFinite(sourceVoltage)||sourceVoltage<=0)return{valid:false,current:0,voltage:0,reason:"La tensión de la fuente debe ser positiva y finita."};
- if(components.some(c=>!["resistor","switch"].includes(c.type)))return{valid:false,current:0,voltage:0,reason:"El análisis DC admite resistencias e interruptores ideales. Condensadores, LED, bobinas y fuentes adicionales requieren modelos específicos."};
+ components=wiredOnly(components,wires);
+ const unsupported=unsupportedReason(components,"dc");if(unsupported)return{valid:false,current:0,voltage:0,reason:unsupported};
  const parent=new Map(),find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p},union=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)};
  wires.forEach(w=>union(w.a,w.b));
  // Un interruptor cerrado equivale a un conductor ideal; uno abierto no une sus nodos.
@@ -35,8 +54,9 @@ function calculateACCircuit(components,wires,sourceVoltage=6,frequency=50){
  if(!Array.isArray(components)||!Array.isArray(wires))return invalid("Componentes y conexiones deben ser listas.");
  if(!Number.isFinite(sourceVoltage)||sourceVoltage<=0)return invalid("La tensión RMS debe ser positiva y finita.");
  if(!Number.isFinite(frequency)||frequency<=0)return invalid("La frecuencia debe ser positiva y finita.");
- if(!components.length)return invalid("Añade componentes para cerrar el circuito.");
- if(components.some(c=>!["resistor","capacitor","inductor"].includes(c.type)))return invalid("El análisis CA admite únicamente resistencias, condensadores y bobinas con modelo ideal.");
+ components=wiredOnly(components,wires);
+ if(!components.length)return invalid("Añade componentes y conéctalos para cerrar el circuito.");
+ const unsupported=unsupportedReason(components,"ac");if(unsupported)return invalid(unsupported);
  const parent=new Map();
  const find=x=>{if(!parent.has(x))parent.set(x,x);const p=parent.get(x);if(p!==x){parent.set(x,find(p));}return parent.get(x);};
  const union=(a,b)=>{const x=find(a),y=find(b);if(x!==y)parent.set(x,y);};
@@ -75,10 +95,12 @@ function calculateACCircuit(components,wires,sourceVoltage=6,frequency=50){
    else if(other===p)A[i][N]=add(A[i][N],mul(y,{re:sourceVoltage,im:0}));
   }
  }
+ const scale=Math.max(...edges.map(e=>Math.hypot(e.y.re,e.y.im)));
  for(let col=0;col<N;col++){
   let pivot=col,best=0;
   for(let row=col;row<N;row++){const z=A[row][col],m=Math.hypot(z.re,z.im);if(m>best){best=m;pivot=row;}}
-  if(best<1e-14)return invalid("La red tiene nodos flotantes o una matriz singular.");
+  // Todos los nodos tienen camino a la fuente: una matriz singular solo puede deberse a reactancias que se anulan.
+  if(best<=1e-12*scale)return invalid("Resonancia sin resistencia: con L y C ideales la corriente o la tensión serían infinitas. Añade una resistencia o cambia la frecuencia.");
   [A[col],A[pivot]]=[A[pivot],A[col]];
   const d=A[col][col];for(let j=col;j<=N;j++)A[col][j]=div(A[col][j],d);
   for(let row=0;row<N;row++){if(row===col)continue;const f=A[row][col];for(let j=col;j<=N;j++)A[row][j]=sub(A[row][j],mul(f,A[col][j]));}
@@ -87,6 +109,10 @@ function calculateACCircuit(components,wires,sourceVoltage=6,frequency=50){
  const branches=edges.map(e=>{const voltage=sub(V(e.a),V(e.b)),current=mul(voltage,e.y);return{id:e.id,type:e.type,voltageRms:Math.hypot(voltage.re,voltage.im),voltagePhaseDeg:Math.atan2(voltage.im,voltage.re)*180/Math.PI,currentRms:Math.hypot(current.re,current.im),currentPhaseDeg:Math.atan2(current.im,current.re)*180/Math.PI,activePower:voltage.re*current.re+voltage.im*current.im,reactivePower:voltage.im*current.re-voltage.re*current.im};});
  let total=zero();
  for(const e of edges){if(e.a===p)total=add(total,mul(sub(V(e.a),V(e.b)),e.y));else if(e.b===p)total=add(total,mul(sub(V(e.b),V(e.a)),e.y));}
+ const largest=Math.max(...branches.map(b=>b.currentRms));
+ if(Math.hypot(total.re,total.im)<=1e-12*largest)
+  // LC paralelo ideal en resonancia: circula corriente entre L y C, pero la fuente no entrega nada.
+  return{valid:true,voltageRms:sourceVoltage,frequency,omega,impedance:{real:null,imaginary:null,magnitude:Infinity,phaseDeg:null},current:{real:0,imaginary:0,rms:0,phaseDeg:0},currentRms:0,power:{active:0,reactive:0,apparent:0,powerFactor:null},branches,reason:"Resonancia paralelo ideal: la corriente circula entre L y C, la fuente no entrega corriente y la impedancia es infinita."};
  const z=div({re:sourceVoltage,im:0},total),currentRms=Math.hypot(total.re,total.im),phase=Math.atan2(total.im,total.re)*180/Math.PI;
  const P=sourceVoltage*total.re,Q=-sourceVoltage*total.im,S=sourceVoltage*currentRms;
  return{valid:true,voltageRms:sourceVoltage,frequency,omega,impedance:{real:z.re,imaginary:z.im,magnitude:Math.hypot(z.re,z.im),phaseDeg:Math.atan2(z.im,z.re)*180/Math.PI},current:{real:total.re,imaginary:total.im,rms:currentRms,phaseDeg:phase},currentRms,power:{active:P,reactive:Q,apparent:S,powerFactor:S?P/S:0},branches,reason:"Red RLC ideal en régimen sinusoidal permanente, resuelta por análisis nodal complejo. Valores de fuente y ramas en RMS."};
@@ -108,8 +134,8 @@ function listPresets(){return PRESETS.map(({id,subject,lab,label,mode,frequency,
 function buildPreset(id){
  const preset=PRESETS.find(item=>item.id===id);
  if(!preset)throw new RangeError("Montaje precargado desconocido: "+id);
- return{...listPresets().find(item=>item.id===id),components:preset.parts.map(([type,componentId,value])=>{const c=makeComponent(type,componentId);c.value=value;return c}),wires:preset.wires.map(([a,b],i)=>({a,b,color:["red","black","blue","green"][i%4]}))};
+ return{...listPresets().find(item=>item.id===id),components:preset.parts.map(([type,componentId,value])=>{const c=makeComponent(type,componentId);c.value=value;return c}),wires:preset.wires.map(([a,b])=>({a,b}))};
 }
 
-const api={TYPES,makeComponent,calculateCircuit,calculateACCircuit,PRESETS,listPresets,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
+const api={TYPES,supportedModes,reference,makeComponent,calculateCircuit,calculateACCircuit,PRESETS,listPresets,buildPreset};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

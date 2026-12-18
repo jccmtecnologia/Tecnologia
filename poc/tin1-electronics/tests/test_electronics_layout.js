@@ -1,95 +1,120 @@
 "use strict";
-const assert = require("node:assert/strict");
-const { layoutComponents } = require("../electronics-layout.js");
-const parts = ids => ids.map(id => ({ id }));
-const wire = (a,b) => ({ a,b });
+/* Geometría del banco y del esquema. La comprobación central es independiente del trazado: reconstruye la conectividad
+   a partir de lo dibujado (trazos, puntos de unión y terminales) y la compara con la de los cables. */
+const assert=require("node:assert/strict");
+const {connectivity,layoutBench,layoutSchematic}=require("../electronics-layout.js");
+const M=require("../electronics-model.js");
+const EPS=0.01,near=(a,b)=>Math.abs(a-b)<EPS;
 
-const series = layoutComponents(parts(["R1","R2","R3"]), [
-  wire("SRC:0","R1:0"), wire("R1:1","R2:0"), wire("R2:1","R3:0")
-]);
-assert.ok(series.positions.R1.x < series.positions.R2.x);
-assert.ok(series.positions.R2.x < series.positions.R3.x);
-assert.equal(series.positions.R1.y, series.positions.R2.y);
-assert.equal(series.positions.R2.y, series.positions.R3.y);
-
-const parallel = layoutComponents(parts(["R1","R2","R3"]), [
-  wire("SRC:0","R1:0"), wire("SRC:0","R2:0"), wire("SRC:0","R3:0"),
-  wire("R1:1","SRC:1"), wire("R2:1","SRC:1"), wire("R3:1","SRC:1")
-]);
-assert.equal(parallel.positions.R1.x, parallel.positions.R2.x);
-assert.equal(parallel.positions.R2.x, parallel.positions.R3.x);
-assert.notEqual(parallel.positions.R1.y, parallel.positions.R2.y);
-assert.notEqual(parallel.positions.R2.y, parallel.positions.R3.y);
-assert.equal(parallel.orientation, "vertical");
-
-const mixed = layoutComponents(parts(["R1","R2","R3"]), [
-  wire("SRC:0","R1:0"), wire("R1:1","R2:0"), wire("R1:1","R3:0"),
-  wire("R2:1","SRC:1"), wire("R3:1","SRC:1")
-]);
-assert.ok(mixed.positions.R1.x < mixed.positions.R2.x);
-assert.equal(mixed.positions.R2.x, mixed.positions.R3.x);
-assert.notEqual(mixed.positions.R2.y, mixed.positions.R3.y);
-assert.equal(mixed.orientation, "vertical");
-
-const vertical = layoutComponents(parts(["R1","R2"]), [
-  wire("SRC:0","R1:0"), wire("R1:1","R2:0")
-], "vertical");
-assert.ok(vertical.positions.R1.y < vertical.positions.R2.y);
-assert.equal(vertical.orientation, "vertical");
-
-const autoSeries = layoutComponents(parts(["R1","R2","R3"]), [
-  wire("SRC:0","R1:0"), wire("R1:1","R2:0"), wire("R2:1","R3:0")
-]);
-assert.equal(autoSeries.orientation, "horizontal");
-
-const disconnected = layoutComponents(parts(["R1","R2"]), [wire("SRC:0","R1:0")]);
-assert.ok(disconnected.positions.R2.x > disconnected.positions.R1.x);
-assert.equal(Object.keys(disconnected.positions).length, 2);
-
-// Orientación gráfica de cada elemento según los nodos eléctricos de bifurcación.
-const model = require("../electronics-model.js");
-const presetLayout = id => {
-  const preset = model.buildPreset(id);
-  return layoutComponents(preset.components, preset.wires, "auto");
+function segments(lines){
+  const out=[];
+  for(const l of lines)for(let i=1;i<l.points.length;i++){
+    const a=l.points[i-1],b=l.points[i];
+    if(near(a.x,b.x)&&near(a.y,b.y))continue;
+    assert.ok(near(a.x,b.x)||near(a.y,b.y),"los trazos son horizontales o verticales");
+    out.push({x1:Math.min(a.x,b.x),x2:Math.max(a.x,b.x),y1:Math.min(a.y,b.y),y2:Math.max(a.y,b.y),net:l.net});
+  }
+  return out;
+}
+const on=(s,p)=>p.x>=s.x1-EPS&&p.x<=s.x2+EPS&&p.y>=s.y1-EPS&&p.y<=s.y2+EPS;
+const isEnd=(s,p)=>(near(p.x,s.x1)&&near(p.y,s.y1))||(near(p.x,s.x2)&&near(p.y,s.y2));
+const overlap=(s,t)=>{ // superposición de longitud apreciable
+  const w=Math.min(s.x2,t.x2)-Math.max(s.x1,t.x1),h=Math.min(s.y2,t.y2)-Math.max(s.y1,t.y1);
+  return w>-EPS&&h>-EPS&&Math.max(w,h)>EPS&&Math.min(w,h)<EPS&&near(s.x2-s.x1,0)===near(t.x2-t.x1,0);
 };
-const mixedA = presetLayout("tin1-mixed-a"); // R1 + (R2 || R3)
-assert.equal(mixedA.componentOrientations.R1, "horizontal");
-assert.equal(mixedA.componentOrientations.R2, "vertical");
-assert.equal(mixedA.componentOrientations.R3, "vertical");
-const mixedB = presetLayout("tin1-mixed-b"); // (R1 || R2) + R3
-assert.equal(mixedB.componentOrientations.R1, "vertical");
-assert.equal(mixedB.componentOrientations.R2, "vertical");
-assert.equal(mixedB.componentOrientations.R3, "horizontal");
-const parallelPreset = presetLayout("tin1-parallel");
-assert.ok(Object.values(parallelPreset.componentOrientations).every(axis => axis === "vertical"));
-const seriesPreset = presetLayout("tin1-series");
-assert.ok(Object.values(seriesPreset.componentOrientations).every(axis => axis === "horizontal"));
-const rlcParallel = presetLayout("tin2-rlc-parallel");
-assert.ok(Object.values(rlcParallel.componentOrientations).every(axis => axis === "vertical"));
+const key=(terminals,groupOf)=>{const g=new Map();for(const t of terminals){const k=groupOf(t);if(!g.has(k))g.set(k,[]);g.get(k).push(t);}return[...g.values()].map(v=>v.sort().join(" ")).sort().join(" | ");};
 
+/** Nodos que ve quien mira el dibujo: se unen los trazos que comparten extremo, se superponen o llevan un punto. */
+function drawnNets(segs,dots,points){
+  const par=segs.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i])),u=(i,j)=>{par[f(i)]=f(j);};
+  const ends=s=>[{x:s.x1,y:s.y1},{x:s.x2,y:s.y2}];
+  for(let i=0;i<segs.length;i++)for(let j=0;j<i;j++){
+    if(overlap(segs[i],segs[j])){u(i,j);continue;}
+    // Un extremo que cae sobre otro trazo se lee como unión.
+    if(ends(segs[i]).some(p=>on(segs[j],p))||ends(segs[j]).some(p=>on(segs[i],p)))u(i,j);
+  }
+  for(const d of dots){const t=segs.map((s,i)=>on(s,d)?i:-1).filter(i=>i>=0);t.slice(1).forEach(i=>u(t[0],i));}
+  return t=>{const i=segs.findIndex(s=>on(s,points[t]));return i<0?"suelto "+t:f(i);};
+}
+/** Ningún trazo atraviesa el cuerpo de un componente. */
+function noBodyCrossed(segs,bodies,label){
+  for(const b of bodies)for(const s of segs)
+    assert.ok(!(s.x1<b.x2-1&&s.x2>b.x1+1&&s.y1<b.y2-1&&s.y2>b.y1+1),label+": un cable atraviesa "+b.id);
+}
+const box=(id,a,b,half)=>a.x===b.x?{id,x1:a.x-half,x2:a.x+half,y1:Math.min(a.y,b.y),y2:Math.max(a.y,b.y)}:{id,x1:Math.min(a.x,b.x),x2:Math.max(a.x,b.x),y1:a.y-half,y2:a.y+half};
 
-// Las dos vistas comparten conectividad, no coordenadas:
-// protoboard por filas/columnas físicas y esquema con ramas en columnas propias.
-assert.notDeepEqual(parallel.positions.R1, parallel.schematicPositions.R1);
-assert.notEqual(parallel.schematicPositions.R1.x, parallel.schematicPositions.R2.x);
-assert.equal(parallel.schematicPositions.R1.y, parallel.schematicPositions.R2.y);
-assert.notEqual(parallel.schematicPositions.R2.x, parallel.schematicPositions.R3.x);
-assert.equal(parallel.schematicPositions.R2.y, parallel.schematicPositions.R3.y);
+function check(components,wires,label){
+  const {find,terminals}=connectivity(components,wires);
+  const expected=key(terminals,find);
+  // Esquema
+  const s=layoutSchematic(components,wires),sp={"SRC:0":s.source.terminals[0],"SRC:1":s.source.terminals[1]};
+  assert.equal(Object.keys(s.symbols).length,components.length,label+": faltan símbolos en el esquema");
+  for(const c of components){sp[c.id+":0"]=s.symbols[c.id].terminals[0];sp[c.id+":1"]=s.symbols[c.id].terminals[1];}
+  const ss=segments(s.lines);
+  assert.equal(key(terminals,drawnNets(ss,s.dots,sp)),expected,label+": el esquema dibuja otro circuito");
+  noBodyCrossed(ss,[...components.map(c=>box(c.id,sp[c.id+":0"],sp[c.id+":1"],12)),box("la fuente",sp["SRC:0"],sp["SRC:1"],12)],label+" (esquema)");
+  for(const p of Object.values(sp))assert.ok(p.x>0&&p.x<s.width&&p.y>0&&p.y<s.height,label+": fuera del esquema");
+  // Cruces sin punto: solo en perpendicular y por el interior de los dos trazos
+  for(const d of s.dots)assert.ok(ss.filter(q=>on(q,d)).every(q=>q.net===d.net),label+": un punto une nodos distintos");
+  // Toda derivación en T lleva su punto: sin él, se leería como un cruce
+  for(const q of ss)for(const e of [{x:q.x1,y:q.y1},{x:q.x2,y:q.y2}])
+    if(ss.some(t=>t!==q&&on(t,e)&&!isEnd(t,e)&&!overlap(t,q)))assert.ok(s.dots.some(d=>near(d.x,e.x)&&near(d.y,e.y)),label+": derivación sin punto de unión");
+  // Banco
+  for(const orientation of ["auto","vertical"]){
+    const b=layoutBench(components,wires,orientation),bs=segments(b.routes.filter(Boolean)),tag=label+" (banco "+orientation+")";
+    const seenBy=drawnNets(bs,[],b.points);
+    assert.equal(key(terminals,seenBy),expected,tag+": el banco dibuja otro circuito");
+    noBodyCrossed(bs,components.map(c=>box(c.id,b.points[c.id+":0"],b.points[c.id+":1"],15)),tag);
+    for(const c of components){const p=b.centres[c.id],q=b.board;
+      assert.ok(p.x>q.x&&p.x<q.x+q.width&&p.y>q.y&&p.y<q.y+q.height,tag+": "+c.id+" queda fuera de la placa");}
+    const keys=Object.values(b.centres).map(p=>p.x+","+p.y);
+    assert.equal(new Set(keys).size,keys.length,tag+": componentes superpuestos");
+  }
+  return s;
+}
 
-assert.notEqual(mixedA.schematicPositions.R2.x, mixedA.schematicPositions.R3.x);
-assert.equal(mixedA.schematicPositions.R2.y, mixedA.schematicPositions.R3.y);
-assert.notEqual(mixedA.positions.R2.y, mixedA.positions.R3.y);
-assert.notDeepEqual(mixedA.positions.R2, mixedA.schematicPositions.R2);
+// 1. Los diez montajes precargados
+for(const {id} of M.listPresets()){const p=M.buildPreset(id);check(p.components,p.wires,id);}
 
-assert.notEqual(mixedB.schematicPositions.R1.x, mixedB.schematicPositions.R2.x);
-assert.equal(mixedB.schematicPositions.R1.y, mixedB.schematicPositions.R2.y);
-assert.notDeepEqual(mixedB.positions.R1, mixedB.schematicPositions.R1);
+// 2. Reglas de lectura del esquema: en serie con la fuente, horizontal; ramas entre nodos, vertical
+const axes=id=>{const p=M.buildPreset(id),s=layoutSchematic(p.components,p.wires).symbols;return Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.axis]));};
+assert.deepEqual(axes("tin1-mixed-a"),{R1:"horizontal",R2:"vertical",R3:"vertical"});
+assert.deepEqual(axes("tin1-mixed-b"),{R3:"horizontal",R1:"vertical",R2:"vertical"});
+assert.deepEqual(axes("tin1-series"),{R1:"horizontal",R2:"horizontal"});
+assert.deepEqual(axes("tin1-parallel"),{R1:"vertical",R2:"vertical"});
+assert.deepEqual(axes("tin2-rlc-parallel"),{R1:"vertical",L1:"vertical",C1:"vertical"});
 
-// El preset RLC paralelo contiene R1, L1 y C1 (no R1/R2/R3).
-assert.notEqual(rlcParallel.schematicPositions.R1.x, rlcParallel.schematicPositions.L1.x);
-assert.notEqual(rlcParallel.schematicPositions.L1.x, rlcParallel.schematicPositions.C1.x);
-assert.equal(rlcParallel.schematicPositions.R1.y, rlcParallel.schematicPositions.L1.y);
-assert.equal(rlcParallel.schematicPositions.L1.y, rlcParallel.schematicPositions.C1.y);
-assert.notDeepEqual(rlcParallel.positions.R1, rlcParallel.schematicPositions.R1);
+// 3. Banco: la serie avanza por columnas y las ramas en paralelo comparten columna en filas distintas
+const bench=id=>{const p=M.buildPreset(id);return layoutBench(p.components,p.wires).centres;};
+let c=bench("tin1-series");assert.ok(c.R1.x<c.R2.x);assert.equal(c.R1.y,c.R2.y);
+c=bench("tin1-parallel");assert.equal(c.R1.x,c.R2.x);assert.notEqual(c.R1.y,c.R2.y);
+c=bench("tin1-mixed-a");assert.ok(c.R1.x<c.R2.x);assert.equal(c.R2.x,c.R3.x);
+const ohm=M.buildPreset("tin1-ohm"),ro=layoutBench(ohm.components,ohm.wires).routes.map(r=>r.role);
+assert.deepEqual(ro,["plus","minus"],"el color depende del nodo, no del orden");
+const rev=layoutBench(ohm.components,[...ohm.wires].reverse()).routes.map(r=>r.role);
+assert.deepEqual(rev,["minus","plus"]);
 
-console.log("PASS: dos geometrías independientes y topología compartida en serie, paralelo, mixto A/B y RLC.");
+// 4. Casos de construcción y topologías difíciles
+const parts=n=>Array.from({length:n},(_,i)=>({id:"X"+i}));
+const w=(a,b)=>({a,b});
+check([],[],"vacío");
+check([],[w("SRC:0","SRC:1")],"fuente en cortocircuito");
+check(parts(1),[],"componente suelto");
+check(parts(12),[],"doce componentes sueltos");
+check(parts(1),[w("SRC:0","X0:0")],"un solo cable");
+check(parts(1),[w("X0:0","X0:1")],"componente puenteado y suelto");
+check(parts(2),[w("SRC:0","X0:0"),w("X0:1","SRC:1"),w("X0:1","X1:0")],"rama colgante");
+check(parts(2),[w("SRC:0","X0:0"),w("X0:1","SRC:1"),w("X1:0","X1:1"),w("X1:0","X0:1")],"componente puenteado en el negativo");
+check(parts(3),[w("X0:1","X1:0"),w("X1:1","X2:0"),w("X2:1","X0:0")],"anillo sin fuente");
+check(parts(5),[w("SRC:0","X0:0"),w("SRC:0","X1:0"),w("X0:1","X2:0"),w("X1:1","X3:0"),w("X2:1","SRC:1"),w("X3:1","SRC:1"),w("X0:1","X4:0"),w("X1:1","X4:1")],"puente de Wheatstone");
+check(parts(4),[w("SRC:0","X0:0"),w("X0:1","X1:0"),w("X1:1","SRC:1"),w("SRC:0","X2:0"),w("X2:1","X3:0"),w("X3:1","SRC:1")],"dos ramas en serie en paralelo");
+
+// 5. Circuitos al azar, conexos o no, con cables redundantes
+let seed=20261218;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return Math.floor(seed/2147483648*n);};
+const N=4000;
+for(let k=0;k<N;k++){
+  const ps=parts(1+rnd(8)),ts=["SRC:0","SRC:1",...ps.flatMap(p=>[p.id+":0",p.id+":1"])],ws=[];
+  for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
+  check(ps,ws,"azar "+k+" "+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
+}
+console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en 10 montajes, 11 casos límite y "+N+" circuitos al azar.");

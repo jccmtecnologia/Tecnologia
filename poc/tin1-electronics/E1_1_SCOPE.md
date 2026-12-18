@@ -2,7 +2,7 @@
 
 - **Especificación de referencia:** `docs/engineering/E1_ELECTRONICS_ENGINE.md` v0.1.0.
 - **Incremento:** E1.1 — contrato y serialización.
-- **Estado:** alcance técnico preparado; implementación ampliada; ejecución de pruebas y CI pendiente.
+- **Estado:** implementado y fusionado (#132). Su prueba corre en la CI desde MOT-1 (grupo `MOTOR`). La página todavía no usa el contrato.
 - **Rama:** `feat/e1-1-electronics-contract`.
 
 ## 1. Objetivo

@@ -82,3 +82,29 @@ assert.ok(presetResults["tin2-rlc-inductive"].impedance.imaginary>0);
 assert.ok(presetResults["tin2-rlc-capacitive"].impedance.imaginary<0);
 assert.throws(()=>M.buildPreset("not-a-preset"),RangeError);
 console.log("PASS: catálogo TIN1/TIN2, 10 montajes, topologías DC/AC y respuestas RLC.");
+
+// Piezas sueltas y no admitidas
+for(const type of ["led","supply","capacitor","inductor"]){
+  const loose=M.makeComponent(type,"Z1");
+  x=M.calculateCircuit([r("R1",100),loose],[w("SRC:0","R1:0"),w("R1:1","SRC:1")],6);
+  assert.equal(x.valid,true,type+" suelto no debe bloquear la lectura");assert.ok(Math.abs(x.current-.06)<1e-10);
+  x=M.calculateCircuit([r("R1",100),loose],[w("SRC:0","R1:0"),w("R1:1","Z1:0"),w("Z1:1","SRC:1")],6);
+  assert.equal(x.valid,false,type+" conectado no tiene modelo en CC");assert.match(x.reason,/Z1/,"el aviso nombra la pieza");
+}
+x=M.calculateACCircuit([R,M.makeComponent("switch","Z1")],[w("SRC:0","R:0"),w("R:1","SRC:1")],6,50);assert.equal(x.valid,true);
+x=M.calculateACCircuit([R,M.makeComponent("switch","Z1")],[w("SRC:0","R:0"),w("R:1","Z1:0"),w("Z1:1","SRC:1")],6,50);
+assert.equal(x.valid,false);assert.match(x.reason,/interruptor.*Z1/);
+assert.deepEqual(M.supportedModes("resistor"),["dc","ac"]);assert.deepEqual(M.supportedModes("capacitor"),["ac"]);
+assert.deepEqual(M.supportedModes("switch"),["dc"]);assert.deepEqual(M.supportedModes("led"),[]);
+
+// Resonancias ideales: nunca un resultado «válido» con NaN
+const finiteOrNull=v=>v===null||v===Infinity||Number.isFinite(v);
+for(const f of [freq,freq*(1+1e-15),freq*(1-1e-15)]){
+  x=M.calculateACCircuit([L,C],[w("SRC:0","L:0"),w("SRC:0","C:0"),w("L:1","SRC:1"),w("C:1","SRC:1")],6,f);
+  assert.equal(x.valid,true);assert.equal(x.currentRms,0);assert.equal(x.impedance.magnitude,Infinity);assert.equal(x.power.powerFactor,null);
+  assert.ok(Object.values(x.impedance).every(finiteOrNull));assert.ok(x.branches.every(q=>q.currentRms>0.1),"L y C sí conducen");
+  x=M.calculateACCircuit([L,C],[w("SRC:0","L:0"),w("L:1","C:0"),w("C:1","SRC:1")],6,f);
+  assert.equal(x.valid,false);assert.match(x.reason,/Resonancia sin resistencia/);
+}
+x=M.calculateACCircuit([L,C],[w("SRC:0","L:0"),w("L:1","C:0"),w("C:1","SRC:1")],6,50);assert.equal(x.valid,true,"fuera de resonancia sí hay solución");
+console.log("PASS: piezas sueltas, avisos de modelo y resonancias ideales sin NaN.");

@@ -6,20 +6,37 @@ const experiments=[
 function list(){return experiments.map(e=>({id:e.id,title:e.title,mode:e.mode,level:e.level,objective:e.objective,stepCount:e.steps.length}));}
 function get(id){const e=experiments.find(x=>x.id===id);if(!e)throw new RangeError("Ensayo guiado desconocido: "+id);return JSON.parse(JSON.stringify(e));}
 function createSession(id){get(id);return{experimentId:id,currentStep:0,answers:{},status:"in_progress"};}
+/** Número escrito por el alumnado: admite coma decimal y rechaza la respuesta vacía. */
+function parseNumber(value){
+ if(typeof value==="number")return value;
+ const text=String(value??"").trim().replace(",",".");
+ return text===""?NaN:Number(text);
+}
+/** Recuento de lo comprobado automáticamente y copia en texto de las respuestas. */
+function summary(session){
+ const e=get(session.experimentId),checked=e.steps.filter(s=>s.kind!=="reflection"&&session.answers[s.id]);
+ const passed=checked.filter(s=>session.answers[s.id].passed).length;
+ const show=v=>typeof v==="number"?String(Number(v.toPrecision(6))).replace(".",","):v;
+ const lines=e.steps.filter(s=>session.answers[s.id]).map(s=>{
+  const a=session.answers[s.id];
+  return s.instruction+"\n→ "+show(a.value)+(s.unit?" "+s.unit:"")+(s.kind==="reflection"?"":a.passed?" (correcto)":" (revisar; valor esperado: "+show(s.expected)+" "+s.unit+")");
+ });
+ return{passed,total:checked.length,text:[e.title,"Comprobaciones correctas: "+passed+" de "+checked.length,...lines].join("\n\n")};
+}
 function submit(session,value,result){
  if(!session||session.status!=="in_progress")throw new Error("La sesión no está activa.");
  const e=get(session.experimentId),step=e.steps[session.currentStep];if(!step)throw new Error("No quedan pasos pendientes.");
  if(step.kind==="reflection"){
   if(typeof value!=="string"||!value.trim())throw new TypeError("Escribe una reflexión antes de continuar.");
-  session.answers[step.id]={value:value.trim(),passed:true,feedback:"Reflexión registrada; su valoración requiere revisión docente."};
+  session.answers[step.id]={value:value.trim(),passed:true,feedback:"Reflexión anotada. No se corrige automáticamente ni se guarda al salir."};
  }else{
-  const actual=step.kind==="prediction"?Number(value):step.quantity.split(".").reduce((o,k)=>o==null?undefined:o[k],result);
-  if(!Number.isFinite(actual))throw new TypeError(step.kind==="prediction"?"La predicción debe ser numérica.":"El resultado del circuito no contiene una medida válida.");
+  const actual=step.kind==="prediction"?parseNumber(value):step.quantity.split(".").reduce((o,k)=>o==null?undefined:o[k],result);
+  if(!Number.isFinite(actual))throw new TypeError(step.kind==="prediction"?"Escribe un número como predicción antes de continuar.":"El resultado del circuito no contiene una medida válida.");
   const error=Math.abs(actual-step.expected),passed=error<=step.tolerance;
   session.answers[step.id]={value:actual,passed,feedback:passed?"Correcto: el valor está dentro de la tolerancia.":`Revisa el cálculo. Valor esperado aproximado: ${step.expected} ${step.unit}.`,error};
  }
  session.currentStep+=1;if(session.currentStep>=e.steps.length)session.status="completed";
  return{session,step,answer:session.answers[step.id]};
 }
-const api={list,get,createSession,submit};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.GuidedExperiments=api;
+const api={list,get,createSession,submit,summary};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.GuidedExperiments=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

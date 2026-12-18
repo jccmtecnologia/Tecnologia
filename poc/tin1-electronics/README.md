@@ -1,124 +1,73 @@
-# PoC TIN1 — Banco electrónico virtual
+# Motor de electrónica y Arduino (E1 + A1) · banco electrónico virtual
 
-Prototipo independiente ubicado en `poc/tin1-electronics/`. No forma parte de los laboratorios productivos. La PoC no debe modificar `src/**`, `tools/**`, `.github/**`, workflows, build, dependencias ni configuración global de EducApp.
+Motor independiente de EducApp, reutilizable entre asignaturas, y su primer consumidor: un banco electrónico virtual para TIN1, TIN2 y Proyectos de Robótica de 4.º ESO. Se desarrolla en paralelo a los laboratorios y no forma parte de ellos.
 
-## Objetivo
+- **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
+- **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
+- **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
 
-Laboratorio electrónico reutilizable para TIN1 y como recurso de prácticas de Robótica de 4.º ESO. Debe combinar un banco físico virtual configurable, un esquema eléctrico sincronizado, un modelo matemático verificable y experiencias guiadas y libres.
+## Qué hace hoy
 
-## Alcance funcional objetivo
+| Pieza | Archivo | Alcance |
+|---|---|---|
+| Cálculo | `electronics-model.js` | CC: resistencias e interruptores ideales, por análisis nodal. CA: redes RLC ideales en régimen permanente, por análisis nodal complejo. También contiene los diez montajes de TIN1 y TIN2 (saldrán del motor en MOT-3) |
+| Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
+| Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
+| Prácticas guiadas | `guided-experiments.js` | Ley de Ohm y resonancia RLC: predicción, medida y reflexión |
+| Arduino físico | `arduino-serial.js`, `arduino/potentiometer_json_v1.ino` | Lectura opcional de un potenciómetro por Web Serial |
+| Contrato E1.1 | `electronics-contract.js` | Circuito versionado y serializable. **La página aún no lo usa** (MOT-3) |
+| Catálogo A1.1 | `microcontroller-catalog.js` | Arduino Uno Rev3. **La página aún no lo usa** (MOT-5) |
+| Página | `index.html`, `electronics-ui.js` | Interfaz del banco |
 
-- Banco 2D configurable y esquema eléctrico sincronizados sobre un único modelo de circuito.
-- Creación libre, conexiones por terminales y montajes precargados.
-- CC: redes resistivas y componentes con modelos físicos explícitos.
-- CA: impedancias complejas, fasores, RLC serie/paralelo/mixtos, resonancia, desfase y potencias.
-- Instrumentos conectados al modelo: amperímetro, voltímetro y osciloscopio de dos canales con representación sinusoidal de régimen permanente en CA y niveles constantes en CC; amplitud derivada de RMS y desfase de corriente derivado del análisis fasorial. No modela transitorios ni señales físicas.
-- Ensayos guiados con instrucciones, predicciones, medidas, resultados y retroalimentación; también modo libre.
-- Guardado/importación/exportación de montajes dentro del ámbito de la PoC.
-- Accesibilidad, adaptación móvil y funcionamiento sin hardware conectado.
+### Límites que hay que conocer
 
-## Integración Arduino — Robótica 4.º ESO
+- El LED y la segunda fuente se pueden colocar, pero no se calculan. El condensador y la bobina solo se calculan en CA, y el interruptor, solo en CC. La paleta lo avisa.
+- Una pieza sin cables no interviene. Una pieza conectada sin modelo deja el circuito sin lecturas, y el mensaje dice cuál es.
+- Los componentes son ideales. Una resonancia sin resistencia se explica; no se da un número.
+- El voltímetro y el amperímetro muestran la tensión de la fuente y la corriente total. No son sondas que se puedan mover.
+- La placa es un fondo: sus contactos internos no forman parte del modelo.
+- **Las respuestas de las prácticas no se guardan ni se envían.** Al terminar se pueden copiar.
+- No se pueden guardar montajes todavía.
 
-La conexión física será opcional y no condicionará el uso del simulador. Primera práctica prevista: leer un potenciómetro conectado a una entrada analógica Arduino y representar el valor en el banco.
+## Reglas de dibujo
 
-- Adaptador de hardware desacoplado del motor eléctrico y de la interfaz.
-- Protocolo serie de líneas JSON versionado, validado y documentado; lectura analógica normalizada y metadatos de placa/canal.
-- Código Arduino de ejemplo y guía de cableado con alimentación USB y masa común; no alimentar cargas externas desde pines de E/S.
-- Web Serial cuando esté disponible y bajo acción explícita del usuario; alternativa de simulación si el navegador o dispositivo no lo admite.
-- Permisos revocables, selección explícita de puerto, manejo de desconexión, datos malformados y límites de frecuencia.
-- El hardware físico no se tratará como instrumento de medida calibrado ni se usará para accionar actuadores en esta primera fase.
+Las comprueba `tests/test_electronics_layout.js`, que reconstruye el circuito a partir de lo dibujado y lo compara con los cables.
 
-## Arquitectura y garantías
+- Un trazo solo toca terminales de su propio nodo y nunca atraviesa un componente. Dos nodos distintos solo se cruzan en perpendicular.
+- **Esquema:** la fuente, a la izquierda; lo que está en serie con ella, en horizontal; cada rama entre dos nodos, en una columna vertical. Toda derivación lleva un punto.
+- **Banco:** la serie avanza por columnas, y las ramas en paralelo comparten columna en filas distintas. El color del cable indica su nodo: rojo, unido al positivo; negro, al negativo; otros, nodos intermedios.
 
-- Un único modelo de circuito será la fuente de verdad para el banco visual, el esquema y los instrumentos.
-- Los cálculos DC y AC serán módulos independientes con contratos y pruebas propios.
-- No se presentarán lecturas si el circuito es inválido, está abierto o contiene modelos no soportados.
-- Los instrumentos deberán tener impedancia/modelo de medida explícitos cuando afecten al circuito.
-- Las unidades, valores RMS/pico, convenciones de fase y sentido de corriente estarán documentados.
-- No se copiará código del ZIP de referencia sin auditoría; sus aproximaciones no se consideran validadas.
+## Arduino físico
 
-## Frontera Git obligatoria
+Requiere Chrome o Edge de escritorio y HTTPS o `localhost`. Sin placa, el banco funciona igual.
 
-Todos los cambios de implementación, documentación, ejemplos, pruebas y firmware de esta iniciativa deben quedar bajo `poc/tin1-electronics/**`. Quedan prohibidos cambios en cualquier ruta externa, en particular `src/**`, `tools/**`, `.github/**`, workflows, build, dependencias y configuración global. Si una validación automática requiere cambiar un workflow global, se detendrá el trabajo y se informará; no se sorteará ni se debilitará la CI.
+1. Conecta los extremos del potenciómetro a 5V y GND, y el cursor a A0. Alimenta la placa por USB.
+2. Carga `arduino/potentiometer_json_v1.ino` con el IDE de Arduino.
+3. Pulsa «Conectar placa» y elige el puerto.
 
-Las PR solo podrán fusionarse si el diff completo contiene exclusivamente rutas de la PoC, la CI exigible está verde para el HEAD exacto, las pruebas requeridas están presentes y ejecutadas, y la fusión no activa una publicación fuera de la autorización. Si el despliegue automático de Pages se activaría, se detendrá antes de fusionar.
+**No conectes cargas ni actuadores a los pines.** La lectura no está calibrada y no modifica el circuito simulado. Una trama por línea, a 115200 baudios:
 
-## Validación
-
-Cada incremento tendrá pruebas específicas ejecutables sin hardware. La integración Arduino tendrá pruebas del parser/protocolo con datos simulados y casos de desconexión. Los ensayos físicos se documentarán por separado y nunca se declararán superados sin evidencia de ejecución en hardware real.
-
-## Estado actual de partida
-
-El motor resuelve redes resistivas lineales DC y redes RLC ideales en CA mediante análisis nodal real y complejo, respectivamente. El osciloscopio representa señales calculadas en régimen permanente y el esquema está sincronizado con el banco 2D. La instrumentación no está modelada como impedancia insertada en el circuito; no se simulan transitorios ni señales físicas. El motor de ensayos guiados dispone de un catálogo inicial DC/CA integrado en la interfaz: permite iniciar una práctica, cargar su circuito de referencia, avanzar por predicción, medida y reflexión, y salir recuperando el montaje libre que estaba activo. Las reflexiones quedan registradas sin calificación automática. La lectura opcional de un potenciómetro Arduino ya dispone de adaptador Web Serial y firmware de ejemplo; la validación con placa física real sigue pendiente.
-
-
-## Catálogo de montajes precargados — TIN-ELECTRONICS-02
-
-El panel del banco incluye un selector de montajes organizado por asignatura. La selección carga componentes y conexiones reales en el mismo modelo editable que utiliza el simulador; no crea una representación gráfica aislada. Tras cargarlo, el usuario puede modificar valores, cableado, tensión y frecuencia, o volver al modo de creación libre.
-
-**TIN1 — corriente continua**
-- Ley de Ohm con una resistencia.
-- Asociaciones en serie y en paralelo.
-- Dos topologías mixtas: R1 + (R2 ∥ R3) y (R1 ∥ R2) + R3.
-
-**TIN2 — corriente alterna**
-- Onda sinusoidal con carga resistiva y visualización en el osciloscopio.
-- RLC serie en resonancia, por debajo y por encima de la frecuencia de resonancia.
-- RLC paralelo con ramas resistiva, inductiva y capacitiva.
-
-Los montajes RLC usan componentes ideales y valores de referencia R=100 Ω, L=100 mH y C=100 µF; las frecuencias se muestran como parámetros iniciales editables. La representación de onda corresponde a régimen sinusoidal permanente, no a transitorios ni a una señal física. El catálogo no altera las prácticas guiadas existentes ni el montaje libre que el usuario puede crear manualmente.
-
-Prueba específica ampliada: `node poc/tin1-electronics/tests/test_electronics_model.js`. Comprueba los diez montajes, topologías, validez de los cálculos DC/AC y el signo de la reactancia en los casos RLC inductivo y capacitivo. La CI general actual no ejecuta directamente esta prueba de la PoC; se debe informar de su ejecución local por separado y no inferirla del resultado global.
-
-
-## Osciloscopio — incremento inicial
-
-El osciloscopio de dos canales representa la tensión de la fuente y la corriente total calculada. En CA genera dos ciclos de régimen sinusoidal permanente usando magnitudes RMS convertidas a pico y el desfase de corriente devuelto por el modelo. En CC muestra niveles constantes. Las trazas se ocultan atenuadas cuando el circuito no es válido. Esta vista es una representación matemática del modelo, no una captura de señal física ni un osciloscopio transitorio.
-
-Pruebas específicas: `node poc/tin1-electronics/tests/test_oscilloscope.js`.
-
-
-## Esquema eléctrico sincronizado — incremento inicial
-
-Se añade una segunda representación esquemática alimentada por el mismo estado de componentes y conexiones que el banco 2D. Añadir, retirar o cablear componentes actualiza ambas vistas en la misma operación. La simbología es una representación inicial simplificada; no sustituye todavía a un editor de esquemas normalizado ni incorpora análisis de nodos visuales avanzados.
-
-
-## Motor inicial de ensayos guiados — incremento aislado
-
-Se incorpora `guided-experiments.js` con un catálogo inicial de dos prácticas: Ley de Ohm en CC y resonancia de un RLC serie ideal en CA. El motor gestiona sesiones, pasos de predicción, comprobación de medidas numéricas con tolerancia y reflexiones abiertas. Las reflexiones quedan registradas para revisión docente; no reciben una calificación automática.
-
-Este incremento entrega el motor y sus pruebas unitarias, pero todavía no incorpora la selección ni la interfaz de ensayos en el banco visual. Los circuitos de catálogo son especificaciones de montaje; la conexión automática con el modelo y la interfaz se abordará en un incremento posterior. Prueba específica: `node poc/tin1-electronics/tests/test_guided_experiments.js`.
-
-
-## Integración inicial de ensayos guiados en la interfaz
-
-El panel de prácticas permite seleccionar e iniciar las dos experiencias del catálogo. Al comenzar, conserva una copia del montaje libre y carga los componentes, conexiones, modo y parámetros de la práctica en el mismo modelo eléctrico que alimenta el banco y el esquema. La salida de la práctica restaura el montaje libre anterior. Las medidas se comprueban contra tolerancias del catálogo y las reflexiones se registran para revisión docente. La integración está embebida en `index.html` porque el empaquetado actual de la PoC solo copia los tres archivos estáticos previstos; no se modifica `build.py` ni ningún workflow.
-
-Validación ejecutada en Node 24: `test_guided_experiments.js`, `test_electronics_model.js` y `test_oscilloscope.js`; además, comprobación sintáctica de los módulos y ejecución de `python3 build.py`. La prueba automatizada de interacción real en navegador queda pendiente: el entorno de validación no dispone de Playwright, Puppeteer ni jsdom.
-
-
-## Integración Arduino — lectura analógica inicial
-
-El panel Arduino conecta, bajo acción explícita del usuario, con una placa compatible mediante Web Serial a 115200 baudios. La conexión requiere un navegador compatible (por ejemplo, Chrome o Edge) y un contexto seguro HTTPS o localhost. Si Web Serial no está disponible, el banco y las prácticas simuladas siguen funcionando sin cambios.
-
-El firmware de ejemplo está en `arduino/potentiometer_json_v1.ino`. Para Arduino UNO/Nano clásico de ADC de 10 bits, conecta los extremos del potenciómetro a 5V y GND y el cursor a A0; alimenta la placa por USB. El firmware transmite una línea JSON cada 100 ms. No conectes cargas ni actuadores a los pines de E/S.
-
-Contrato serie v1 (una trama por línea):
 ```json
 {"version":1,"type":"analog","board":"uno","channel":0,"raw":512,"max":1023,"value":0.500489}
 ```
 
-El adaptador valida versión, tipo, placa, canal, rango ADC, longitud y coherencia de la lectura normalizada. Las lecturas se muestran como valor bruto y porcentaje normalizado; no se consideran medidas calibradas y no modifican la fuente ni accionan el circuito simulado. La desconexión es explícita y los errores de trama se notifican sin detener el simulador.
+La conexión con una placa real **no se ha probado**: solo está comprobada con un puerto simulado.
 
-Prueba específica sin hardware: `node poc/tin1-electronics/tests/test_arduino_serial.js`. La conexión física, permisos reales y lectura de una placa no se declaran validados hasta probarlos con hardware real.
+## Frontera del trabajo
 
+- Todo queda bajo `poc/tin1-electronics/**`. El motor no importa nada de `src/`, y `src/` no importa nada del motor.
+- Excepción autorizada por el profesor (18-12-2026), una sola vez, en MOT-1: `tools/test_electronics_model.py`, el grupo de CI `MOTOR` en `tools/ci/mapa_pruebas.json` y su línea en el inventario de pruebas.
+- Fusionar en `main` publica la demo. Está autorizado con la CI del último commit en verde y sin CI de `main` en marcha.
+- Si hiciera falta tocar `src/**`, `build.py`, `.github/**` u otra ruta, se para y se consulta.
+- Sin dependencias ni código de terceros.
 
-## Auto-layout y esquemas topológicos — TIN-ELECTRONICS-03
+## Pruebas
 
-El incremento de auto-layout reorganiza los componentes del banco y el esquema sincronizado a partir de las conexiones reales del circuito. La distribución automática conserva recorridos en horizontal cuando son lineales y cambia a disposición vertical cuando detecta ramas paralelas; el usuario también puede forzar una disposición global horizontal o vertical. Los componentes sin conexión permanecen visibles al final de la distribución.
+```
+python3 build.py
+python3 tools/test_electronics_model.py
+```
 
-El motor gráfico trabaja sobre una proyección del grafo de conectividad y no modifica el modelo eléctrico, los terminales, los cables ni los parámetros. Los trazados se dibujan con segmentos ortogonales para facilitar la lectura. El esquema amplía su área vertical para admitir ramas separadas.
+El segundo comando ejecuta **todo** lo que hay en `tests/` y es el que corre la CI (grupo `MOTOR`). Una prueba nueva en esa carpeta entra sola. Las de motor (`test_*.js`) se pueden lanzar por separado con `node`. La de navegador (`test_ui.py`) trabaja sobre `dist/`, usa el puerto 8950 y guarda capturas en `shots/motor_*` con `SHOTS=1`.
 
-Prueba específica: `node poc/tin1-electronics/tests/test_electronics_layout.js`. Comprueba distribución en serie, paralelo y mixto, orientación vertical y visibilidad de componentes desconectados. Debe ejecutarse junto con las pruebas existentes de modelo, prácticas guiadas, osciloscopio y adaptador serie. La CI global no debe darse por equivalente a estas pruebas específicas si no las ejecuta explícitamente.
-
-Límites: la distribución automática es una heurística determinista basada en profundidad de conectividad; no es un optimizador geométrico completo. En redes con ciclos complejos o muchos nodos pueden persistir cruces de cables y será necesario evaluar casos adicionales sin alterar la topología eléctrica.
+Las pruebas con hardware real se documentan aparte y nunca se dan por superadas sin haberlas hecho.
