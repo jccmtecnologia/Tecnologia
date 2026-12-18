@@ -6,9 +6,10 @@
 
 ## 1. Uso desde otro laboratorio
 
-Carga, en este orden, `placas.js`, `programa.js` y `ejecucion.js`:
+Con el paquete (`GUIA.md`, §3):
 
 ```js
+const { A1Boards, A1Program, A1Runtime } = EducAppMotor;
 const { ok, program, diagnostics } = A1Program.check(texto);
 const r = A1Runtime.create({ program, board: A1Boards.getBoardProfile("arduino.uno.rev3").profile });
 r.setInput("A0", 2.5);                  // voltios; null, al aire
@@ -42,12 +43,14 @@ Devuelve `{ok, diagnostics, program}`. Cada diagnóstico es `{code, message, sev
 
 | Operación | Qué hace |
 |---|---|
-| `advance({micros, maxSteps, stopOnPinChange})` | Avanza. Devuelve `{status, micros, pinChange, behind}` |
+| `advance({micros, maxSteps, stopOnPinChange})` | Avanza. Devuelve `{status, micros, pinChange, behind, steps}`; `steps` son los pasos de esa llamada |
 | `step()` | Hasta la línea siguiente. Las esperas se saltan |
 | `reset()` | Como el botón de la placa. Las entradas se conservan |
 | `setInput(pin, voltios)`, `send(texto)`, `takeOutput()` | Entradas y puerto serie. El texto enviado va en bytes UTF-8 |
 | `pinStates()` | Solo los pines, más rápido. `duty` es la parte del tiempo en HIGH; `pulse`, la duración del pulso de un servo en µs |
-| `snapshot()` | `status` (`ready`, `running`, `error`), reloj, línea, pines, variables y avisos |
+| `micros()` | Tiempo de la placa, en µs |
+| `status`, `line`, `fault` | Estado (`ready`, `running`, `error`), línea actual y, si se ha parado, el motivo: `{code, message, line}` |
+| `snapshot()` | Todo lo anterior, los pines, las variables, los avisos y `sending` (si el puerto serie está enviando) |
 
 Fieles a la placa: tamaño y desbordamiento de los números, redondeo de los decimales, serie de `random`, niveles de entrada (LOW por debajo de 1,5 V, HIGH por encima de 3 V), ADC de 10 bits, pines con PWM, espera cuando se llenan los 64 caracteres del puerto serie y pérdida de los que no caben.
 
@@ -62,6 +65,7 @@ Fieles a la placa: tamaño y desbordamiento de los números, redondeo de los dec
 ## 4. Validación
 
 - **Comparación con la placa emulada, en local:** 1.000 programas al azar (51.908 líneas de salida) compilados con avr-gcc 7.3 y el núcleo Arduino AVR 1.8.6 y ejecutados en simavr 1.6: ninguna diferencia. Las herramientas no forman parte del repositorio; 14 de esos programas y sus resultados quedan en `tests/datos/programas_avr.json` y corren en la CI.
+- **Servo, frente a la biblioteca original emulada, en local:** 316 casos de `write`, `writeMicroseconds`, `read` y `readMicroseconds`, todos iguales tras corregir la posición inicial (1502 µs). El pulso medido en el pin es hasta 24 µs más corto que el pedido, por el tiempo que gasta la propia biblioteca; el motor da el valor pedido.
 - `tests/test_arduino_virtual.js`: pines, tiempo, puerto serie, programas sin fin, errores con su línea y 3.000 programas estropeados al azar.
 - `tests/test_arduino_ui.py`: la página, con teclado y en un móvil de 360 px.
 - **OMITIDA:** la misma comparación con una placa física.

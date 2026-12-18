@@ -165,6 +165,8 @@ window.ElectronicsBench={
  pins:()=>model.boardPins(components),
  /** Tensiones que el circuito pone en cada pin, según lo que hace el programa. */
  solve:states=>linked().solve(states),
+ /** Avanza el programa con el circuito del banco. */
+ advance:(runtime,options)=>linked().advance(runtime,options),
  /** Enseña en el banco el estado de los pines. Mientras se pulsa una pieza no se redibuja, para no perder la pulsación. */
  show(states,running){boardStates=states;boardRunning=running;if(hasBoard()&&!pressing&&boardKey(states)!==boardShown)draw({live:true,keepPanel:true})},
  has:id=>model.listPresets().some(p=>p.id===id),load:id=>loadMontage(id),onChange:null

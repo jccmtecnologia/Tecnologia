@@ -12,18 +12,19 @@
 
 ## Uso desde otro laboratorio
 
-Carga los archivos de `motor/e1/`, los de `motor/a1/` y después `motor/puente/puente.js`:
+Con el paquete (`GUIA.md`, §4):
 
 ```js
-const union = BoardLink.create({ circuit, board });   // otra unión si cambia el circuito
-const fin = r.cycles + 16 * micros;
-while (r.cycles < fin) {
-  const { volts } = union.solve(r.pinStates());
-  for (const pin in volts) r.setInput(pin, volts[pin]);
-  r.advance({ micros: (fin - r.cycles) / 16, stopOnPinChange: true });
-}
-const { result, servos, diagnostics } = union.solve(r.pinStates());   // para dibujar
+const { BoardLink } = EducAppMotor;
+const union = BoardLink.create({ circuit, board });        // otra unión si cambia el circuito
+const { result, servos, diagnostics, status, behind } = union.advance(placa, { micros: 16000 });
 ```
+
+| Operación | Qué hace |
+|---|---|
+| `union.advance(placa, {micros, maxSteps})` | Avanza la placa y recalcula el circuito cada vez que cambia una salida. Devuelve lo de `solve`, el `status` de la placa y `behind` si no ha dado tiempo |
+| `union.solve(estados)` | Calcula el circuito con unos pines dados (`placa.pinStates()`), sin avanzar. Con `null`, la placa está apagada |
+| `union.pins` | Los pines de la placa que hay en el circuito |
 
 `result` tiene el formato de `E1Solver.solve`. Con un cortocircuito, `result.ok` es `false` y todas las entradas quedan a 0 V.
 

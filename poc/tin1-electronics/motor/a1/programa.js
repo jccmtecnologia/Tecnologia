@@ -8,7 +8,7 @@
  * Los tipos tienen el tamaño real de la placa: int, 16 bits; long y float, 32. El programa resultante es una lista de
  * instrucciones sencillas para una pila, que ejecuta `ejecucion.js`.
  */
-const VERSION="0.2.0",MAX_SOURCE=40000,SRAM=2048;
+const VERSION="1.0.0",MAX_SOURCE=40000,SRAM=2048;
 
 // ---------- Tipos ----------
 const T={
@@ -787,7 +787,7 @@ function check(source){
  for(const e of problems)add("error",e.code,e.message,e.at);
  return done(problems.length?null:program);
 }
-const api={VERSION,OP,WRAP,Fault,TYPES:NAMES,check,typeName,bytes};
+const api={VERSION,check,typeName,internal:{OP,WRAP,Fault,bytes}}; // `internal` es para ejecucion.js y puede cambiar
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 root.A1Program=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
