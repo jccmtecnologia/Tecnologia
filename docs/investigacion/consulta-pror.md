@@ -50,6 +50,11 @@ Se incluyen 7 referencias. Son recursos de consulta, no fuentes normativas del c
    - A. Sí, después de revisar esta propuesta.
    - B. No, mantener únicamente los informes.
 
+## Respuesta del profesor (formulario del 18-12-2026)
+
+1. Las referencias de fabricante y universidad (Arduino, micro:bit, Autodesk Tinkercad y MIT App Inventor) se mantienen como consulta ampliada, no como fuente normativa.
+2. Sí: las 7 referencias se incorporan a `src/pror/consulta.json` en la PR que crea la asignatura, tras comprobar los enlaces.
+
 ## Validación
 
 | Comprobación | Estado | Motivo |
