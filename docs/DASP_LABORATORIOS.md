@@ -9,7 +9,7 @@
 | 3 · Sistemas en la nube | `src/dasp/nube/` | disponible (PR DASP-3) |
 | 5 · Datos y su protección | `src/dasp/datos/` | disponible (PR DASP-4) |
 | 4 · Inteligencia artificial en el sector | `src/dasp/ia/` | disponible (PR DASP-5) |
-| 6 · Proyecto de transformación digital | `proyecto` | próximamente |
+| 6 · Proyecto de transformación digital | `src/dasp/proyecto/` | disponible (PR DASP-6) |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de DASP.
 
@@ -154,6 +154,33 @@ Contenido: 17 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 - La curva de aprendizaje y el efecto de las etiquetas mal puestas son fórmulas didácticas, no leyes generales.
 - El modelo de lenguaje usa una sola palabra de contexto y un texto inventado de 11 frases.
 - La normativa es un resumen por niveles de riesgo consultado en **diciembre de 2026**, sin fechas de aplicación. No es asesoramiento jurídico.
+
+## Laboratorio RA6 · Proyecto de transformación digital
+
+Laboratorio integrador: una empresa ficticia (Transmisiones Júcar) recorre las cinco simulaciones y sus decisiones pasan a la memoria final. No usa código de los otros laboratorios. Motor puro `ptd.js` (objeto global `PTD`). Prueba `tools/test_dasp_ptd.py`, puerto 8887, regla A48, grupo `DASPB`.
+
+| Criterio | Dónde se trabaja |
+|---|---|
+| 6.a Objetivos estratégicos | Teoría, ocho frases y pesos (simulación 1) |
+| 6.b Producción/negocio y comunicaciones | Teoría y documentos entre áreas (simulación 2) |
+| 6.c Áreas susceptibles de digitalizarse | Teoría y prioridad de siete áreas (simulación 1B) |
+| 6.d Encaje de las áreas digitalizadas | Teoría y red de once documentos (simulación 2) |
+| 6.e Necesidades presentes y futuras | Teoría y crecimiento (simulación 2); plan (simulación 3) |
+| 6.f Áreas y tecnologías | Teoría y nueve tareas del plan (simulación 3) |
+| 6.g Brechas de seguridad por área | Teoría y matriz de riesgos (simulación 4B) |
+| 6.h Tratamiento y análisis de los datos | Teoría y siete datos (simulación 4A) |
+| 6.i Integración de datos, aplicaciones y plataformas | Teoría y conexiones una a una o plataforma (simulación 2) |
+| 6.j Documentar los cambios | Teoría y memoria del proyecto (simulación 5B) |
+| 6.k Idoneidad de los recursos humanos | Teoría y reparto de funciones (simulación 5A) |
+
+Contenido: 17 apartados de teoría, cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Niveles, influencias, documentos, costes, ahorros, riesgos y competencias están **inventados para el ejercicio**.
+- El plan no limita cuántas tareas puede llevar a la vez el equipo: solo tiene en cuenta las dependencias.
+- El precio de la integración (simulación 2) y el plan (simulación 3) son cálculos separados.
+- La memoria no se guarda ni se envía: el alumnado la copia a un documento. Lo que escribe se muestra como texto, nunca como HTML.
 
 ## Piezas copiadas
 

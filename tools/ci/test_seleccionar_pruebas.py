@@ -73,8 +73,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A45": "src/dasp/nube/theory.js",
             "A46": "src/dasp/datos/theory.js",
             "A47": "src/dasp/ia/theory.js",
+            "A48": "src/dasp/proyecto/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 48)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 49)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -444,8 +445,18 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(p["path_decisions"][0]["rule"], "A47")
                 self.assertFalse(p["global_required"])
 
+    def test_dasp_proyecto_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/proyecto/theory.js", "src/dasp/proyecto/ptd.js", "src/dasp/proyecto/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_ptd", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dasp_thd", "test_dasp_nub", "test_dasp_dat", "test_dasp_ial", "test_dsdo_redes"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A48")
+                self.assertFalse(p["global_required"])
+
     def test_each_dasp_lab_selects_only_its_own_test(self):
-        propias = {"digitalizacion": "test_dasp_dig", "habilitadoras": "test_dasp_thd", "nube": "test_dasp_nub", "datos": "test_dasp_dat", "ia": "test_dasp_ial"}
+        propias = {"digitalizacion": "test_dasp_dig", "habilitadoras": "test_dasp_thd", "nube": "test_dasp_nub", "datos": "test_dasp_dat", "ia": "test_dasp_ial", "proyecto": "test_dasp_ptd"}
         for lab, prueba in propias.items():
             with self.subTest(lab=lab):
                 p = self.plan([f"src/dasp/{lab}/lab.json"])
