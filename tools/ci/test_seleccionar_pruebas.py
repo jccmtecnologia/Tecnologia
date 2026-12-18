@@ -62,8 +62,20 @@ class SelectorRulesTests(unittest.TestCase):
             "A34": "src/dsdo/ciudadania/theory.js",
             "A35": "src/dsdo/f2/correspondencias.json",
             "A36": "src/curriculo/clm-d83-2022/dsdo.json",
+            "A37": "src/tei1/materiales/theory.js",
+            "A38": "src/tei1/automaticos/theory.js",
+            "A39": "src/tei1/sostenible/theory.js",
+            "A40": "src/tei1/proyectos/theory.js",
+            "A41": "src/tei1/f2/correspondencias.json",
+            "A42": "src/dasp/digitalizacion/theory.js",
+            "A43": "src/dasp/asignatura.json",
+            "A44": "src/dasp/habilitadoras/theory.js",
+            "A45": "src/dasp/nube/theory.js",
+            "A46": "src/dasp/datos/theory.js",
+            "A47": "src/dasp/ia/theory.js",
+            "A48": "src/dasp/proyecto/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 37)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 49)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -264,6 +276,42 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(p["path_decisions"][0]["rule"], "A26")
                 self.assertFalse(p["global_required"])
 
+
+    def test_tei1_materiales_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/materiales/theory.js", "src/tei1/materiales/mat.js", "src/tei1/materiales/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_mat", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_mec", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A37")
+                self.assertFalse(p["global_required"])
+
+    def test_tei1_automaticos_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/automaticos/theory.js", "src/tei1/automaticos/auto.js", "src/tei1/automaticos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_auto", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_mat", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A38")
+                self.assertFalse(p["global_required"])
+
+    def test_tei1_sostenible_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/sostenible/theory.js", "src/tei1/sostenible/sos.js", "src/tei1/sostenible/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_sos", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_auto", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A39")
+                self.assertFalse(p["global_required"])
+
+    def test_tei1_proyectos_change_selects_its_own_test_only(self):
+        for path in ("src/tei1/proyectos/theory.js", "src/tei1/proyectos/pry.js", "src/tei1/proyectos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tei1_proy", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_tei1_sos", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A40")
+                self.assertFalse(p["global_required"])
     def test_dsdo_redes_change_selects_its_own_test_only(self):
         for path in ("src/dsdo/redes/theory.js", "src/dsdo/redes/net.js", "src/dsdo/redes/lab.json"):
             with self.subTest(path=path):
@@ -328,6 +376,14 @@ class SelectorRulesTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertNotIn("test_dsdo_f2", self.plan([path])["selected_tests"])
 
+    def test_ti1_f2_change_selects_f2_and_portal_contracts(self):
+        p = self.plan(["src/tei1/f2/correspondencias.json"])
+        self.assertEqual(set(p["selected_tests"]), {"test_tei1_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+        self.assertEqual(p["path_decisions"][0]["rule"], "A41")
+        self.assertFalse(p["global_required"])
+        self.assertEqual(p["scopes"], ["F2"])
+        self.assertEqual(classify_scope("src/tei1/f2/correspondencias.json"), "F2")
+
     def test_dsdo_shared_config_and_unknown_paths_are_global(self):
         p = self.plan(["src/dsdo/asignatura.json"])
         self.assertTrue(p["global_required"])
@@ -335,6 +391,89 @@ class SelectorRulesTests(unittest.TestCase):
         p = self.plan(["src/dsdo/lab-nuevo/theory.js"])
         self.assertEqual(p["path_decisions"][0]["rule"], "A20")
         self.assertTrue(p["global_required"])
+
+    def test_dasp_digitalizacion_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/digitalizacion/theory.js", "src/dasp/digitalizacion/dig.js", "src/dasp/digitalizacion/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_dig", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_dsdo_redes", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A42")
+                self.assertFalse(p["global_required"])
+                self.assertNotIn("test_dasp_thd", p["selected_tests"])
+                self.assertNotIn("test_dasp_nub", p["selected_tests"])
+
+    def test_dasp_habilitadoras_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/habilitadoras/theory.js", "src/dasp/habilitadoras/thd.js", "src/dasp/habilitadoras/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_thd", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_dasp_dig", p["selected_tests"])
+                self.assertNotIn("test_dasp_nub", p["selected_tests"])
+                self.assertNotIn("test_dsdo_redes", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A44")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_nube_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/nube/theory.js", "src/dasp/nube/nub.js", "src/dasp/nube/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_nub", "test_aislamiento", "test_build_seguro"})
+                self.assertNotIn("test_dasp_dig", p["selected_tests"])
+                self.assertNotIn("test_dasp_thd", p["selected_tests"])
+                self.assertNotIn("test_dsdo_redes", p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A45")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_datos_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/datos/theory.js", "src/dasp/datos/dat.js", "src/dasp/datos/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_dat", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dasp_thd", "test_dasp_nub", "test_dsdo_redes"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A46")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_ia_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/ia/theory.js", "src/dasp/ia/ial.js", "src/dasp/ia/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_ial", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dasp_thd", "test_dasp_nub", "test_dasp_dat", "test_dsdo_redes"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A47")
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_proyecto_change_selects_its_own_test_only(self):
+        for path in ("src/dasp/proyecto/theory.js", "src/dasp/proyecto/ptd.js", "src/dasp/proyecto/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_dasp_ptd", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_dasp_dig", "test_dasp_thd", "test_dasp_nub", "test_dasp_dat", "test_dasp_ial", "test_dsdo_redes"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A48")
+                self.assertFalse(p["global_required"])
+
+    def test_each_dasp_lab_selects_only_its_own_test(self):
+        propias = {"digitalizacion": "test_dasp_dig", "habilitadoras": "test_dasp_thd", "nube": "test_dasp_nub", "datos": "test_dasp_dat", "ia": "test_dasp_ial", "proyecto": "test_dasp_ptd"}
+        for lab, prueba in propias.items():
+            with self.subTest(lab=lab):
+                p = self.plan([f"src/dasp/{lab}/lab.json"])
+                self.assertEqual({t for t in p["selected_tests"] if t.startswith("test_dasp_")}, {prueba})
+                self.assertFalse(p["global_required"])
+
+    def test_dasp_shared_config_and_unknown_paths_are_global(self):
+        p = self.plan(["src/dasp/asignatura.json"])
+        self.assertTrue(p["global_required"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A43")
+        p = self.plan(["src/dasp/lab-nuevo/theory.js"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+        self.assertTrue(p["global_required"])
+        # su consulta.json la cubre la regla general de fuentes de consulta (A21), no la de reserva
+        p = self.plan(["src/dasp/consulta.json"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A21")
+        self.assertFalse(p["global_required"])
 
     def test_ti1_mecanismos_change_selects_its_own_test_not_the_cc_one(self):
         for path in ("src/tei1/mecanismos/theory.js", "src/tei1/mecanismos/mec.js", "src/tei1/mecanismos/lab.json"):
@@ -387,7 +526,7 @@ class SelectorRulesTests(unittest.TestCase):
     def test_coverage_check_detects_a_test_missing_from_the_map(self):
         # control negativo de check_suite_coverage con un mapa sin las pruebas de TI I
         d = json.loads(json.dumps(DATA))
-        faltantes_esperados = {*self.TI1_TESTS, "test_contexto_navegacion"}
+        faltantes_esperados = {*self.TI1_TESTS, "test_contexto_navegacion", "test_electronics_model"}
         d["suite_tests"] = [x for x in d["suite_tests"] if x["id"] not in faltantes_esperados]
         d["global_test_set"] = [x["id"] for x in d["suite_tests"]]
         ok, missing, stale, missing_files = check_suite_coverage(DEFAULT_MAP.parents[2] / "tools" / "test_all.sh", d)
@@ -626,6 +765,23 @@ class GruposFase3Tests(unittest.TestCase):
         self.assertFalse(ok); self.assertEqual(len(problemas), 2)
         extra = {"grupo": "GX", "prerrequisitos": "PASS", "pruebas": {}}
         self.assertFalse(self.E.puerta({"G1": ok_g1, "G2": ok_g2, "GX": extra}, d)[0])
+
+    def test_gate_summary_and_output(self):
+        import io, contextlib
+        with tempfile.TemporaryDirectory() as tmp:
+            for g, tests in DATA["grupos_ci"].items():
+                (Path(tmp) / g).mkdir()
+                (Path(tmp) / g / "r.json").write_text(json.dumps({
+                    "grupo": g, "prerrequisitos": "PASS", "pruebas": {t: "PASS" for t in tests},
+                    "segundos": {t: 1.0 for t in tests}}), encoding="utf-8")
+            out = Path(tmp) / "puerta.json"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(self.E.main(["--puerta", tmp, "--output", str(out)]), 0)
+            j = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual((j["puerta"], j["problemas"]), ("PASS", []))
+            self.assertEqual(sorted(j["grupos"]), sorted(DATA["grupos_ci"]))
+            self.assertIn("| L1 | 4 / 4 | 4.0 |", buf.getvalue())
 
     def test_gate_reads_results_from_nested_artifact_folders(self):
         with tempfile.TemporaryDirectory() as tmp:

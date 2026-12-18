@@ -25,6 +25,7 @@
     "test_fuentes_enlaces",
     "test_guarda_f2",
     "test_profesorado",
+    "test_tei1_f2",
     "test_portales_docencia",
     "test_contexto_navegacion",
     "test_motor_evaluacion",
@@ -41,6 +42,10 @@
     "test_tei1_cc",
     "test_tei1_mec",
     "test_tei1_prog",
+    "test_tei1_mat",
+    "test_tei1_auto",
+    "test_tei1_sos",
+    "test_tei1_proy",
     "test_dsdo_redes",
     "test_dsdo_dispositivos",
     "test_dsdo_programacion",
@@ -48,8 +53,15 @@
     "test_dsdo_contenidos",
     "test_dsdo_ciudadania",
     "test_dsdo_f2",
+    "test_dasp_dig",
+    "test_dasp_thd",
+    "test_dasp_nub",
+    "test_dasp_dat",
+    "test_dasp_ial",
+    "test_dasp_ptd",
     "test_aislamiento",
-    "test_build_seguro"
+    "test_build_seguro",
+    "test_electronics_model"
   ],
   "suite_tests": [
     {
@@ -207,6 +219,13 @@
       "dependencies": []
     },
     {
+      "id": "test_tei1_f2",
+      "path": "tools/test_tei1_f2.py",
+      "scope": "F2 · correspondencias y herramientas docentes de TIN1",
+      "required": true,
+      "dependencies": []
+    },
+    {
       "id": "test_portales_docencia",
       "path": "tools/test_portales_docencia.py",
       "scope": "Compartido · portales de entrada F1 y Docencia/F2",
@@ -319,6 +338,34 @@
       "dependencies": []
     },
     {
+      "id": "test_tei1_mat",
+      "path": "tools/test_tei1_mat.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de materiales y fabricación",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_auto",
+      "path": "tools/test_tei1_auto.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de sistemas automáticos",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_sos",
+      "path": "tools/test_tei1_sos.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de tecnología sostenible",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tei1_proy",
+      "path": "tools/test_tei1_proy.py",
+      "scope": "Tecnología e Ingeniería I · laboratorio de proyectos de investigación y desarrollo",
+      "required": true,
+      "dependencies": []
+    },
+    {
       "id": "test_dsdo_redes",
       "path": "tools/test_dsdo_redes.py",
       "scope": "Desarrollo Digital · laboratorio de redes y sistemas interconectados",
@@ -368,6 +415,48 @@
       "dependencies": []
     },
     {
+      "id": "test_dasp_dig",
+      "path": "tools/test_dasp_dig.py",
+      "scope": "DASP · laboratorio de digitalización y entornos IT/OT (RA1)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_thd",
+      "path": "tools/test_dasp_thd.py",
+      "scope": "DASP · laboratorio de tecnologías habilitadoras digitales (RA2)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_nub",
+      "path": "tools/test_dasp_nub.py",
+      "scope": "DASP · laboratorio de sistemas en la nube (RA3)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_dat",
+      "path": "tools/test_dasp_dat.py",
+      "scope": "DASP · laboratorio de datos y su protección (RA5)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_ial",
+      "path": "tools/test_dasp_ial.py",
+      "scope": "DASP · laboratorio de inteligencia artificial en el sector (RA4)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_dasp_ptd",
+      "path": "tools/test_dasp_ptd.py",
+      "scope": "DASP · laboratorio del proyecto de transformación digital (RA6)",
+      "required": true,
+      "dependencies": []
+    },
+    {
       "id": "test_aislamiento",
       "path": "tools/test_aislamiento.py",
       "scope": "TI I/TI II/Desarrollo Digital · aislamiento de laboratorios, asignaturas y almacenamiento",
@@ -378,6 +467,13 @@
       "id": "test_build_seguro",
       "path": "tools/test_build_seguro.py",
       "scope": "Build · rutas de salida, sustitución con rollback, indexación y ejecutor sin omisiones",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_electronics_model",
+      "path": "tools/test_electronics_model.py",
+      "scope": "PoC TIN1 · motor de banco electrónico",
       "required": true,
       "dependencies": []
     }
@@ -799,6 +895,54 @@
       ]
     },
     {
+      "id": "A37",
+      "description": "Laboratorio de materiales y fabricación de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/materiales/"
+      ],
+      "tests": [
+        "test_tei1_mat",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A38",
+      "description": "Laboratorio de sistemas automáticos de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/automaticos/"
+      ],
+      "tests": [
+        "test_tei1_auto",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A39",
+      "description": "Laboratorio de tecnología sostenible de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/sostenible/"
+      ],
+      "tests": [
+        "test_tei1_sos",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A40",
+      "description": "Laboratorio de proyectos de investigación y desarrollo de TI I (rutas desconocidas bajo src/tei1/ caen en A20)",
+      "patterns": [
+        "src/tei1/proyectos/"
+      ],
+      "tests": [
+        "test_tei1_proy",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A28",
       "description": "Configuración compartida de Desarrollo Digital (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
       "exact": [
@@ -893,6 +1037,100 @@
       ]
     },
     {
+      "id": "A41",
+      "description": "F2 de Tecnología e Ingeniería I: correspondencias de los siete laboratorios con el catálogo publicado y herramientas docentes",
+      "patterns": [
+        "src/tei1/f2/"
+      ],
+      "tests": [
+        "test_tei1_f2",
+        "test_profesorado",
+        "test_portales_docencia",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A42",
+      "description": "Laboratorio de digitalización de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/digitalizacion/"
+      ],
+      "tests": [
+        "test_dasp_dig",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A43",
+      "description": "Configuración compartida de DASP (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/dasp/asignatura.json"
+      ],
+      "global": true
+    },
+    {
+      "id": "A44",
+      "description": "Laboratorio de tecnologías habilitadoras digitales de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/habilitadoras/"
+      ],
+      "tests": [
+        "test_dasp_thd",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A45",
+      "description": "Laboratorio de sistemas en la nube de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/nube/"
+      ],
+      "tests": [
+        "test_dasp_nub",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A46",
+      "description": "Laboratorio de datos y su protección de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/datos/"
+      ],
+      "tests": [
+        "test_dasp_dat",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A47",
+      "description": "Laboratorio de inteligencia artificial en el sector de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/ia/"
+      ],
+      "tests": [
+        "test_dasp_ial",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A48",
+      "description": "Laboratorio del proyecto de transformación digital de DASP (rutas desconocidas bajo src/dasp/ caen en A20)",
+      "patterns": [
+        "src/dasp/proyecto/"
+      ],
+      "tests": [
+        "test_dasp_ptd",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -951,6 +1189,7 @@
       "test_fuentes_enlaces",
       "test_guarda_f2",
       "test_profesorado",
+      "test_tei1_f2",
       "test_portales_docencia",
       "test_contexto_navegacion",
       "test_motor_evaluacion",
@@ -965,8 +1204,15 @@
       "test_tei1_cc",
       "test_tei1_mec",
       "test_tei1_prog",
-      "test_aislamiento",
-      "test_build_seguro"
+      "test_aislamiento"
+    ],
+    "TI1B": [
+      "test_tei1_mat",
+      "test_tei1_auto",
+      "test_tei1_sos",
+      "test_tei1_proy",
+      "test_build_seguro",
+      "test_electronics_model"
     ],
     "DSDO": [
       "test_dsdo_redes",
@@ -976,6 +1222,16 @@
       "test_dsdo_contenidos",
       "test_dsdo_ciudadania",
       "test_dsdo_f2"
+    ],
+    "DASP": [
+      "test_dasp_dig",
+      "test_dasp_thd",
+      "test_dasp_nub"
+    ],
+    "DASPB": [
+      "test_dasp_dat",
+      "test_dasp_ial",
+      "test_dasp_ptd"
     ]
   }
 }

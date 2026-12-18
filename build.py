@@ -337,11 +337,14 @@ def portal_page(title, desc, up, h1, lead, body, crumb='', extra='', consulta=''
             '<br>Material didáctico original de uso educativo. Funciona sin conexión una vez instalado.<br>' + LICENSE_HTML + FX_PIE + '</footer>\n' + FX_OFICIALES + consulta
             + '<script>' + PORTAL_JS + rd(CORE, 'js', 'settings.js') + rd(CORE, 'js', 'backup.js') + rd(CORE, 'js', 'sketchy.js') + rd(CORE, 'js', 'chart.js') + rd(CORE, 'js', 'fuentes.js') + (rd(CORE, 'js', 'contexto_f1.js') if contexto_f1 else '') + '</script>\n' + extra + '</body></html>\n')
 
+UNIDAD = {'corta': 'Bloque', 'titulo': 'Bloques de saberes básicos'}   # asignatura.json puede cambiarla con «unidad» (FP: resultados de aprendizaje)
+
 def lab_card(subj, item, m, st):
     blk = item.get('block', '')
+    uni = esc({**UNIDAD, **subj.get('unidad', {})}['corta'])
     if m:  # disponible
         prog = {'subject': subj['id'], 'id': m['id'], 'sections': st.get('sections', 1), 'legacy': m.get('legacy', {})}
-        chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
+        chips = (f'<span class="pt-chip ok">Disponible</span><span class="pt-chip">{uni} {blk} · {esc(subj["blocks"].get(blk, ""))}</span>'
                  f'<span class="pt-chip">Criterio {m.get("criterio", "")}</span>')
         facts = (f'{st.get("sections", 0)} apartados de teoría · {st.get("questions", 0)} preguntas · {st.get("challenges", 0)} retos · '
                  f'{st.get("problems", 0)} problemas ' + ('tipo PAU' if subj.get('pau') else 'resueltos'))
@@ -352,7 +355,7 @@ def lab_card(subj, item, m, st):
                 f'<a class="btn" href="{m["id"]}/#retos">📝 Retos y test</a></div></article>')
     st_ = item.get('status', 'próximamente')
     chips = (f'<span class="pt-chip {"prep" if st_ == "en preparación" else ""}">{esc(st_.capitalize())}</span>'
-             f'<span class="pt-chip">Bloque {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
+             f'<span class="pt-chip">{uni} {blk} · {esc(subj["blocks"].get(blk, ""))}</span>')
     return (f'<article class="pt-card off" aria-disabled="true"><h3><span class="pt-ic">{item.get("icon", "")}</span>{esc(item.get("title") or item.get("short") or item["id"])}</h3>'
             f'<div class="pt-chips">{chips}</div><p>{esc(item.get("card", ""))}</p></article>')
 
@@ -908,6 +911,33 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
+    # La PoC es opcional en copias temporales/aisladas del repositorio, pero si está presente
+    # debe estar completa. Se publica fuera de la navegación y de los módulos productivos.
+    demo_src = os.path.join(ROOT, 'poc', 'tin1-electronics')
+    demo_required = ('index.html', 'electronics-model.js', 'electronics-ui.js')
+    if os.path.isdir(demo_src):
+        demo_missing = [name for name in demo_required if not os.path.isfile(os.path.join(demo_src, name))]
+        if demo_missing:
+            sys.exit('PoC electrónica incompleta; faltan archivos: ' + ', '.join(demo_missing))
+        # Copiar también todos los scripts locales declarados por index.html. Así, un nuevo
+        # motor o módulo añadido a la página no puede quedarse fuera del artefacto publicado.
+        demo_html = rd(demo_src, 'index.html')
+        demo_scripts = re.findall(r"""<script\b[^>]*\bsrc=["']([^"']+)["']""", demo_html, re.I)
+        demo_files = list(demo_required)
+        for asset in demo_scripts:
+            if re.match(r'^(?:[a-z]+:|//|/)', asset, re.I) or '..' in asset.split('/'):
+                sys.exit('Referencia de script no local o insegura en PoC electrónica: ' + asset)
+            if asset not in demo_files:
+                demo_files.append(asset)
+        demo_missing = [name for name in demo_files if not os.path.isfile(os.path.join(demo_src, name))]
+        if demo_missing:
+            sys.exit('PoC electrónica incompleta; faltan scripts referenciados: ' + ', '.join(demo_missing))
+        demo_dst = os.path.join(DIST, 'poc', 'tin1-electronics')
+        for name in demo_files:
+            target = os.path.join(demo_dst, name)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(os.path.join(demo_src, name), target)
+        print('  PoC electrónica: demo independiente ·', ', '.join(demo_files))
     subjects, shortcuts, singles = [], [], []
     docencia_tools = []   # herramientas F2 realmente generadas; alimenta el índice docente sin rutas duplicadas
     for sid in sids:
@@ -1015,7 +1045,7 @@ def construir(sids, opts):
         body = (f'<section class="panel active"><h2>{subj["icon"]} {esc(subj["name"])} · {esc(subj["course"])}</h2><p>{esc(subj["intro"])}</p>' + srch +
                 '<div class="card rchart" id="ptChart"><h3>✏️ Tu progreso</h3><p class="muted">Teoría estudiada y nota media de los tests de cada laboratorio, en este dispositivo.</p></div>'
                 f'<div class="pt-grid">{"".join(cards)}</div>'
-                f'<div class="pt-sec"><h3>Bloques de saberes básicos</h3><div class="pt-blocks">{blocks}</div>'
+                f'<div class="pt-sec"><h3>{esc({**UNIDAD, **subj.get("unidad", {})}["titulo"])}</h3><div class="pt-blocks">{blocks}</div>'
                 f'<p class="muted" style="font-size:14px">{avail} {"laboratorio disponible" if avail==1 else "laboratorios disponibles"}. El progreso se guarda en este dispositivo; para copiarlo a otro, usa ⚙ → Tu progreso.</p></div>' + dl + '</section>\n')
         wr(os.path.join(DIST, sid, 'index.html'),
            portal_page(f'{subj["name"]} · {PLATFORM["name"]}', subj['intro'], '../', f'{subj["icon"]} {esc(subj["name"])}',

@@ -1,0 +1,157 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>En muchas fábricas, el autómata de una línea sabe al instante que un motor se ha calentado, pero la oficina se entera al día siguiente, cuando alguien teclea un parte escrito a mano. <b>Digitalizar</b> es conectar esos dos mundos y cambiar la forma de trabajar gracias a los datos. Aquí vas a medir qué se gana, qué cuesta y qué riesgos aparecen.</p>
+<div class="grid">
+<div class="card"><h3>📄 Del papel al dato</h3><p>Tiempo, errores y retorno de digitalizar los partes de mantenimiento de un taller.</p><div class="formula">meses = inversión / ahorro neto mensual</div></div>
+<div class="card"><h3>🏢 Entornos IT y OT</h3><p>Qué equipos y departamentos pertenecen a cada entorno y cuánto cuesta que uno se pare.</p><div class="formula">A = MTBF/(MTBF + MTTR)</div></div>
+<div class="card"><h3>🧩 Planta y negocio</h3><p>Once tecnologías, sus requisitos y un presupuesto limitado: elige la mejor cartera.</p><div class="formula">valor = años · beneficio − coste</div></div>
+<div class="card"><h3>🔗 Conexión y extremo a extremo</h3><p>Cuántos datos suben de la planta, con qué retraso, cómo se protege la red y qué gana la empresa entera.</p><div class="formula">en curso = demanda · plazo</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Pasar un papel a PDF no es digitalizar un proceso: solo cambia el soporte. Hay digitalización cuando los datos <b>cambian la forma de trabajar</b>.</li>
+<li><b>IT</b> es la tecnología de la información (oficina, gestión) y <b>OT</b>, la tecnología de operación (máquinas, control). Tienen prioridades distintas, y por eso conectarlas exige cuidado.</li>
+<li>La mayor ventaja no está en digitalizar un departamento, sino en que <b>los datos no se vuelvan a teclear</b> desde el pedido hasta la expedición.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría RA1</b>: recorrido por los siete criterios de evaluación, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="proceso">
+<h2>Simulación 1 · Del papel al dato</h2>
+<h3>A · Partes de mantenimiento: papel o aplicación</h3>
+<p>En el taller de la empresa ficticia <b>Envasados Tajo</b>, cada avería genera un parte en papel que después alguien pasa al ordenador. Compara ese proceso con el registro directo en una tableta: horas, errores y tiempo para recuperar la inversión.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="prN">Partes al mes N: <b id="prNV">300</b></label><input id="prN" type="range" min="20" max="2000" step="10" value="300"></div>
+<div><label for="prTc">Corregir un error: <b id="prTcV">20</b> min</label><input id="prTc" type="range" min="5" max="60" step="1" value="20"></div></div>
+<div class="vrow"><div><label for="prTp">Rellenar en papel: <b id="prTpV">8</b> min</label><input id="prTp" type="range" min="2" max="30" step="0.5" value="8"></div>
+<div><label for="prTt">Pasar al ordenador: <b id="prTtV">5</b> min</label><input id="prTt" type="range" min="0" max="20" step="0.5" value="5"></div>
+<div><label for="prEp">Errores en papel: <b id="prEpV">8</b> %</label><input id="prEp" type="range" min="0" max="20" step="0.5" value="8"></div></div>
+<div class="vrow"><div><label for="prTd">Registrar en digital: <b id="prTdV">4</b> min</label><input id="prTd" type="range" min="1" max="20" step="0.5" value="4"></div>
+<div><label for="prEd">Errores en digital: <b id="prEdV">2</b> %</label><input id="prEd" type="range" min="0" max="10" step="0.5" value="2"></div></div>
+<div class="vrow"><div><label for="prCh">Coste del trabajo: <b id="prChV">22</b> €/h</label><input id="prCh" type="range" min="10" max="50" step="1" value="22"></div>
+<div><label for="prInv">Inversión inicial: <b id="prInvV">9000</b> €</label><input id="prInv" type="range" min="500" max="30000" step="100" value="9000"></div>
+<div><label for="prCu">Cuota de la aplicación: <b id="prCuV">90</b> €/mes</label><input id="prCu" type="range" min="0" max="300" step="5" value="90"></div>
+<div><label for="prY">Periodo de estudio: <b id="prYV">3</b> años</label><input id="prY" type="range" min="1" max="8" step="1" value="3"></div></div>
+<div class="playbar"><button class="btn" type="button" id="prRes">↺ Valores del ejemplo</button></div>
+<p id="prTxt"></p>
+</div>
+<div class="card"><h3>Horas al mes</h3><div class="svgstage" id="prFig2"></div><h3>Ahorro neto acumulado</h3><div class="svgstage" id="prFig"></div></div>
+</div>
+<div class="kgrid" id="prKp"></div>
+<h3>B · ¿Digitización, digitalización o transformación digital?</h3>
+<p>Clasifica seis situaciones según lo que cambia: solo el soporte, el proceso o la empresa entera.</p>
+<div class="card"><h3>Seis situaciones</h3><div id="csBox"></div><div class="playbar"><button class="btn primary" type="button" id="csChk">✔ Comprobar</button><button class="btn" type="button" id="csRes">↺ Empezar de nuevo</button></div><p id="csOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="entornos">
+<h2>Simulación 2 · Entornos IT y OT</h2>
+<h3>A · ¿Oficina, planta o frontera?</h3>
+<p>Decide a qué entorno pertenece cada equipo o departamento de una empresa industrial. Pista: ¿trabaja con <b>información</b> o gobierna un <b>proceso físico</b>?</p>
+<div class="card"><h3>Diez equipos y departamentos</h3><div id="elBox"></div><div class="playbar"><button class="btn primary" type="button" id="elChk">✔ Comprobar</button><button class="btn" type="button" id="elRes">↺ Empezar de nuevo</button></div><p id="elOut" role="status"></p></div>
+<h3>B · ¿Qué pasa si uno se para?</h3>
+<p>La línea solo produce si funcionan a la vez el autómata, la red industrial y el servidor que le envía las órdenes: están <b>en serie</b>. Calcula la disponibilidad del conjunto y prueba a duplicar un equipo.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="dsB1">Autómata: MTBF: <b id="dsB1V">40000</b> h</label><input id="dsB1" type="range" min="500" max="60000" step="500" value="40000"></div>
+<div><label for="dsR1">Autómata: MTTR: <b id="dsR1V">8</b> h</label><input id="dsR1" type="range" min="0.5" max="72" step="0.5" value="8"></div></div>
+<div class="vrow"><div><label for="dsB2">Red industrial: MTBF: <b id="dsB2V">20000</b> h</label><input id="dsB2" type="range" min="500" max="60000" step="500" value="20000"></div>
+<div><label for="dsR2">Red industrial: MTTR: <b id="dsR2V">4</b> h</label><input id="dsR2" type="range" min="0.5" max="72" step="0.5" value="4"></div></div>
+<div class="vrow"><div><label for="dsB3">Servidor: MTBF: <b id="dsB3V">5000</b> h</label><input id="dsB3" type="range" min="500" max="60000" step="500" value="5000"></div>
+<div><label for="dsR3">Servidor: MTTR: <b id="dsR3V">24</b> h</label><input id="dsR3" type="range" min="0.5" max="72" step="0.5" value="24"></div></div>
+<label for="dsRed">Equipo duplicado</label><select id="dsRed"><option value="-1" selected>Ninguno</option><option value="0">Autómata</option><option value="1">Red industrial</option><option value="2">Servidor</option></select>
+<div class="vrow"><div><label for="dsH">Horas de producción al año: <b id="dsHV">6000</b> h</label><input id="dsH" type="range" min="1000" max="8760" step="20" value="6000"></div>
+<div><label for="dsC">Coste de una hora parada: <b id="dsCV">400</b> €/h</label><input id="dsC" type="range" min="50" max="5000" step="50" value="400"></div></div>
+<div class="playbar"><button class="btn" type="button" id="dsRes">↺ Valores del ejemplo</button></div>
+<p id="dsTxt"></p>
+</div>
+<div class="card"><h3>Equipos en serie</h3><div class="svgstage" id="dsFig"></div></div>
+</div>
+<div class="kgrid" id="dsKp"></div>
+</section>
+
+<section class="panel" id="tecnologias">
+<h2>Simulación 3 · Tecnologías de planta y de negocio</h2>
+<p>La empresa ficticia <b>Mecanizados Júcar</b> estudia once tecnologías. Unas se aplican en <b>planta</b> y otras en <b>negocio</b>, y varias necesitan los datos de otra para servir de algo: un MES sin SCADA no tiene qué gestionar. Elige una cartera que quepa en el presupuesto.</p>
+<div class="lab">
+<div class="card">
+<div class="chkrow" id="teBox"></div>
+<div class="vrow"><div><label for="teP">Presupuesto: <b id="tePV">90</b> k€</label><input id="teP" type="range" min="10" max="180" step="1" value="90"></div>
+<div><label for="teY">Plazo de estudio: <b id="teYV">5</b> años</label><input id="teY" type="range" min="1" max="8" step="1" value="5"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="teBest">🔎 Buscar la mejor cartera</button><button class="btn" type="button" id="teRes">↺ Valores del ejemplo</button></div>
+<p id="teTxt" role="status"></p>
+</div>
+<div class="card"><h3>Coste, presupuesto y beneficio</h3><div class="svgstage" id="teFig"></div><h3>¿Qué necesita cada tecnología?</h3><div class="svgstage" id="teReq"></div></div>
+</div>
+<div class="kgrid" id="teKp"></div>
+<p class="muted">Costes y beneficios en miles de euros (k€), orientativos. Una tecnología a la que le falta un requisito se paga, pero no da beneficio.</p>
+</section>
+
+<section class="panel" id="conexion">
+<h2>Simulación 4 · Conexión entre IT y OT</h2>
+<h3>A · El viaje del dato, del sensor al ERP</h3>
+<p>Cada nivel de la pirámide lee los datos del inferior cada cierto tiempo y los <b>resume</b>. Al subir hay menos datos y más información, pero también más <b>retraso</b>. Elige una decisión y busca en qué nivel debe tomarse.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="flM">Máquinas: <b id="flMV">12</b></label><input id="flM" type="range" min="1" max="60" step="1" value="12"></div>
+<div><label for="flV">Variables por máquina: <b id="flVV">20</b></label><input id="flV" type="range" min="1" max="100" step="1" value="20"></div>
+<div><label for="flB">Bytes por dato: <b id="flBV">8</b> B</label><input id="flB" type="range" min="1" max="32" step="1" value="8"></div></div>
+<div class="vrow"><div><label for="flT1">Lectura del autómata: <b id="flT1V">10</b> ms</label><input id="flT1" type="range" min="2" max="200" step="1" value="10"></div>
+<div><label for="flT2">Lectura del SCADA: <b id="flT2V">1</b> s</label><input id="flT2" type="range" min="0.5" max="30" step="0.5" value="1"></div>
+<div><label for="flT3">Resumen del MES: <b id="flT3V">5</b> min</label><input id="flT3" type="range" min="1" max="60" step="1" value="5"></div></div>
+<label for="flT4">Envío al ERP</label><select id="flT4"><option value="1">Cada hora</option><option value="4">Cada 4 h</option><option value="8">Cada turno (8 h)</option><option value="24" selected>Cada día</option></select>
+<label for="flF">Decisión que hay que tomar</label><select id="flF"><option value="eje">Parar un eje al llegar al final de carrera (50 ms)</option><option value="vel">Corregir la velocidad de una cinta (0,5 s)</option><option value="avi" selected>Avisar al operario de una temperatura alta (60 s)</option><option value="rep">Replanificar el turno tras una avería (2 h)</option><option value="fac">Facturar las piezas entregadas (48 h)</option></select>
+<div class="playbar"><button class="btn" type="button" id="flRes">↺ Valores del ejemplo</button></div>
+<p id="flTxt"></p>
+</div>
+<div class="card"><h3>Caudal y retraso en cada nivel</h3><div class="svgstage" id="flFig"></div></div>
+</div>
+<div class="kgrid" id="flKp"></div>
+<h3>B · ¿Quién puede hablar con quién?</h3>
+<p>Conectar la planta trae datos, pero también riesgos. Compara tres formas de organizar la red: elige un equipo de origen, como si estuviera infectado, y comprueba hasta dónde llega saltando de uno a otro.</p>
+<div class="lab">
+<div class="card">
+<label for="rdQ">Organización de la red</label><select id="rdQ"><option value="plana" selected>Red plana (todo conectado)</option><option value="fw">Cortafuegos entre IT y OT</option><option value="dmz">Zona intermedia (DMZ) con históricos</option></select>
+<div class="vrow"><div><label for="rdA">Equipo de origen</label><select id="rdA"></select></div><div><label for="rdB">Equipo de destino</label><select id="rdB"></select></div></div>
+<div><label for="rdP">Probabilidad de éxito de cada salto p: <b id="rdPV">50</b> %</label><input id="rdP" type="range" min="5" max="100" step="5" value="50"></div>
+<p id="rdTxt"></p>
+</div>
+<div class="card"><h3>Zonas y camino</h3><div class="svgstage" id="rdFig"></div></div>
+</div>
+<div class="kgrid" id="rdKp"></div>
+</section>
+
+<section class="panel" id="cadena">
+<h2>Simulación 5 · La empresa de extremo a extremo</h2>
+<p>Un pedido de <b>Envasados Tajo</b> pasa por seis etapas. En cada una hay trabajo y espera, y entre dos etapas hay un <b>traspaso</b> en el que alguien vuelve a teclear los datos. El traspaso solo desaparece si <b>las dos etapas</b> son digitales. Compara tres islas digitales con tres etapas seguidas.</p>
+<div class="lab">
+<div class="card">
+<div class="chkrow" id="caBox"></div>
+<div class="playbar"><button class="btn" type="button" id="caIs">Tres islas</button><button class="btn" type="button" id="caCo">Tres seguidas</button><button class="btn primary" type="button" id="caTo">Extremo a extremo</button></div>
+<div class="vrow"><div><label for="caFe">Espera que queda al digitalizar: <b id="caFeV">40</b> %</label><input id="caFe" type="range" min="10" max="100" step="5" value="40"></div>
+<div><label for="caFr">Errores que quedan al digitalizar: <b id="caFrV">25</b> %</label><input id="caFr" type="range" min="0" max="100" step="5" value="25"></div>
+<div><label for="caTr">Traspaso manual: <b id="caTrV">4</b> h</label><input id="caTr" type="range" min="0" max="12" step="0.5" value="4"></div></div>
+<div class="vrow"><div><label for="caD">Pedidos al día: <b id="caDV">10</b></label><input id="caD" type="range" min="1" max="60" step="1" value="10"></div>
+<div><label for="caH">Horas por jornada: <b id="caHV">8</b> h</label><input id="caH" type="range" min="6" max="24" step="1" value="8"></div></div>
+<div class="playbar"><button class="btn" type="button" id="caRes">↺ Todo en papel</button></div>
+<p id="caTxt"></p>
+</div>
+<div class="card"><h3>Plazo de entrega de un pedido (horas laborables)</h3><div class="svgstage" id="caFig"></div></div>
+</div>
+<div class="kgrid" id="caKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>💶 Retorno de una inversión</h3><div class="vrow"><div><label for="c1i">Inversión (€)</label><input id="c1i" type="text" value="12000" inputmode="decimal"></div><div><label for="c1a">Ahorro anual (€)</label><input id="c1a" type="text" value="6500" inputmode="decimal"></div><div><label for="c1c">Cuota anual (€)</label><input id="c1c" type="text" value="500" inputmode="decimal"></div><div><label for="c1y">Años</label><input id="c1y" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⏱️ Disponibilidad</h3><div class="vrow"><div><label for="c2b">MTBF (h)</label><input id="c2b" type="text" value="2000" inputmode="decimal"></div><div><label for="c2r">MTTR (h)</label><input id="c2r" type="text" value="10" inputmode="decimal"></div><div><label for="c2h">Horas al año</label><input id="c2h" type="text" value="6000" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⛓️ Equipos en serie</h3><label for="c3l">Disponibilidades en %, separadas por punto y coma</label><input id="c3l" type="text" value="99,9; 99,5; 98" inputmode="text"><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📡 Caudal de datos</h3><div class="vrow"><div><label for="c4v">Variables</label><input id="c4v" type="text" value="400" inputmode="decimal"></div><div><label for="c4b">Bytes por dato</label><input id="c4b" type="text" value="4" inputmode="decimal"></div><div><label for="c4t">Periodo (s)</label><input id="c4t" type="text" value="2" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>📦 Plazo y pedidos en curso</h3><div class="vrow"><div><label for="c5v">Trabajo útil (h)</label><input id="c5v" type="text" value="22" inputmode="decimal"></div><div><label for="c5l">Plazo (h)</label><input id="c5l" type="text" value="96" inputmode="decimal"></div><div><label for="c5d">Pedidos al día</label><input id="c5d" type="text" value="10" inputmode="decimal"></div><div><label for="c5h">Horas por jornada</label><input id="c5h" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>✍️ Errores acumulados</h3><div class="vrow"><div><label for="c6n">Veces que se teclea</label><input id="c6n" type="text" value="5" inputmode="decimal"></div><div><label for="c6p">Error cada vez (%)</label><input id="c6p" type="text" value="3" inputmode="decimal"></div><div><label for="c6d">Documentos</label><input id="c6d" type="text" value="200" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
