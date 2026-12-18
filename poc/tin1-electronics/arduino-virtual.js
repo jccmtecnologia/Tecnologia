@@ -201,7 +201,7 @@ function draw(){
 const picker=$("vProgram");
 for(const p of ArduinoPrograms.list()){const o=make("option","",p.label);o.value=p.id;picker.append(o);}
 /** Montar el circuito del programa o, si ya está en el banco, ir a verlo. */
-function mountButton(){const b=$("vMount"),there=Boolean(current)&&bench.loaded()===current.id;b.hidden=!(current&&bench.has(current.id));b.textContent=there?"Ver su circuito":"Montar su circuito";b.classList.toggle("primary",!there);}
+function mountButton(){const b=$("vMount"),there=Boolean(current)&&bench.loaded()===current.id;b.hidden=!(current&&bench.has(current.id));b.textContent=there?"Ver su circuito":"Montar su circuito";b.classList.toggle("primary",!there);const e=$("emptyProgram");e.hidden=b.hidden;e.textContent=current?"Arduino: "+current.label:"";}
 function link(){$("vLink").disabled=!current;$("vHint").textContent=current?current.hint:"";picker.value=current?current.id:"";mountButton();$("bProgram").textContent=current?"«"+current.label+"»":"tu programa";}
 function open(text,from,keep=true){
  pause();const mine=!current&&editor.value.trim()&&keep?editor.value:null;
@@ -237,7 +237,7 @@ $("vStep").addEventListener("click",step);
 for(const id of ["vReset","bReset"])$(id).addEventListener("click",()=>{pause();if(timer&&!check())return;if(program){restart();draw();say("Placa reiniciada. Pulsa Iniciar.");}});
 
 $("bCode").addEventListener("click",()=>{$("virtualPanel").scrollIntoView();editor.focus({preventScroll:true});});
-$("vMount").addEventListener("click",()=>{if(bench.loaded()!==current.id)bench.load(current.id);$("benchPanel").scrollIntoView();$("bRun").focus({preventScroll:true});});
+for(const id of ["vMount","emptyProgram"])$(id).addEventListener("click",()=>{if(bench.loaded()!==current.id)bench.load(current.id);$("benchPanel").scrollIntoView();$("bRun").focus({preventScroll:true});});
 window.ArduinoVirtual={
  /** Abre el programa de ejemplo de un montaje, si lo tiene. El que hubiera escrito se puede recuperar. */
  openProgram(id){const p=ArduinoPrograms.get(id);if(p)open(p.source,p);},

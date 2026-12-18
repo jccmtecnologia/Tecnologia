@@ -43,7 +43,7 @@ try:
         BAD = re.compile(r'NaN|undefined|Infinity|\[object')
 
         def load(i):
-            pg.select_option('#montageSelect', i); pg.click('text=Cargar montaje'); pg.wait_for_timeout(40)
+            pg.select_option('#montageSelect', ''); pg.select_option('#montageSelect', i); 'circuito tuyo' in txt('#message') and pg.click('#montageLoad'); pg.wait_for_timeout(40)
 
         def wire(a, b):
             for t in (a, b): pg.evaluate('t=>document.querySelector(`[data-terminal="${t}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}))', t)
@@ -199,6 +199,18 @@ try:
         ok([a for a, _ in vistas] == ['marrón negro marrón dorado', 'rojo rojo marrón dorado', 'amarillo violeta rojo dorado', 'marrón negro naranja dorado', 'marrón negro verde dorado', 'amarillo violeta dorado dorado', 'amarillo violeta verde negro marrón', 'marrón rojo naranja marrón marrón'] and all(a == b for a, b in vistas), f'resistencia: las bandas cambian con el valor {vistas[-2:]}')
         ok('más próximo' in txt('#resistorBands') and '1,23 kΩ' in txt('#resistorBands'), f'resistencia: si el valor no tiene código, se dice · {txt("#resistorBands")}')
         pg.evaluate("()=>{const r=document.querySelector('#properties input[type=range]');r.value=0;r.dispatchEvent(new Event('input'))}"); ok(bandas('#parts') == 'marrón negro negro dorado' and 'marrón, negro, negro y dorado' in txt('#resistorBands'), 'resistencia: las bandas siguen al deslizador')
+
+        # Arranque: banco vacío con una invitación; la lista de montajes, encima del banco y a la vista
+        pg.goto(URL); pg.wait_for_timeout(200); y = lambda s: pg.locator(s).bounding_box()['y']
+        ok(pg.is_visible('#emptyCard') and y('#montageSelect') < y('#lab') and y('#montageSelect') < 500 and 'Parpadeo' in txt('#emptyProgram'), 'arranque: el banco vacío dice cómo empezar y los montajes están arriba')
+        pg.click('#emptyOhm'); ok(txt('#amps') == '60 mA' and pg.is_hidden('#emptyCard') and pg.input_value('#montageSelect') == 'tin1-ohm', 'arranque: un botón monta la ley de Ohm'); pg.click('#undo'); ok(pg.is_visible('#emptyCard') and pg.input_value('#montageSelect') == '', 'deshacer devuelve el banco vacío')
+        pg.click('#emptyProgram'); pg.wait_for_timeout(100); ok(pg.locator('.uno-pcb').count() == 1 and pg.input_value('#montageSelect') == 'arduino-parpadeo' and pg.evaluate("document.activeElement.id==='bRun'"), 'arranque: otro monta el programa elegido, con su placa')
+        pg.select_option('#montageSelect', 'pror-ldr'); pg.wait_for_timeout(60); ok('Montaje cargado' in txt('#message') and pg.locator('.uno-pcb').count() == 0, 'elegir un montaje de la lista lo carga')
+        pg.click('#reset'); pg.click('[data-add=led]'); pg.select_option('#montageSelect', 'tin1-ohm'); pg.wait_for_timeout(60); a = pg.locator('#partsList .part').count(), txt('#message'); pg.click('#montageLoad')
+        ok(a[0] == 1 and 'circuito tuyo' in a[1] and txt('#amps') == '60 mA', 'con un circuito propio, la lista avisa y no lo borra hasta pulsar «Cargar»')
+        for ancho in (1300, 980, 800, 360):
+            pg.set_viewport_size({'width': ancho, 'height': 900}); pg.wait_for_timeout(60); largos = pg.eval_on_selector_all('.tool', "n=>n.filter(b=>[...b.querySelectorAll('span,small')].some(s=>{const r=document.createRange();r.selectNodeContents(s);const q=r.getBoundingClientRect(),c=b.getBoundingClientRect();return q.width>0&&(q.left<c.left||q.right>c.right)})).map(b=>b.textContent)"); ok(not largos and pg.evaluate('document.documentElement.scrollWidth') <= ancho, f'paleta a {ancho} px: los nombres caben en su botón {largos}')
+        pg.set_viewport_size({'width': 1300, 'height': 1000})
 
         # 6. Muchas piezas sueltas caben en los dos dibujos
         pg.reload(); pg.wait_for_timeout(200)
