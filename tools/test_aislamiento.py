@@ -152,7 +152,7 @@ try:
         ok(len(f2d(hf)) == 4 and cambian == set(f2d(hf)), f'solo cambian las 4 páginas y descargas F2 de Desarrollo Digital, que sí leen el catálogo ({sorted(cambian)})')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/dsdo.json'), catd)
     catp = os.path.join(R, 'src/curriculo/clm-rd659-2023/dasp.json')
-    if ok(os.path.exists(catp), 'existe el catálogo curricular de DASP (borrador) para comprobar que los laboratorios no lo consumen'):
+    if ok(os.path.exists(catp), 'existe el catálogo curricular de DASP para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catp, encoding='utf-8'))
         for el in c['elementos']:   # resultados de aprendizaje y criterios: se alteran los textos, no la estructura
             if el['tipo'] in ('resultado-aprendizaje', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']

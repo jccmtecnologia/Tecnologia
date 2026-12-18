@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-rd659-2023.dasp",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "alcance": {
     "materia": "Digitalización aplicada a los sectores productivos (GS)",
     "modulo": "1665",
@@ -1513,6 +1513,6 @@
   ],
   "pendientes": [],
   "pendientesDocentes": [
-    "Conformidad docente final del catálogo."
+    "Cotejo docente detallado del texto literal de los 6 resultados de aprendizaje y 45 criterios: el profesor decidió el 17-12-2026 publicar el catálogo con conformidad general al cerrar los laboratorios, sin revisión elemento a elemento; la transcripción procede de un cotejo documental asistido, que no sustituye al cotejo humano."
   ]
 }

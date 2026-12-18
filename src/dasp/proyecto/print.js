@@ -21,7 +21,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Digitalización aplicada a los sectores productivos · RA6</div><h1>Proyecto de transformación digital</h1><p class="pr-sub">De los objetivos de la empresa a la memoria del proyecto.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.camino()}<div class="pr-strip"><div><b>Objetivo</b>qué, cuánto y cuándo</div><div><b>Encaje</b>escribir una vez</div><div><b>Plan</b>margen 0 = crítica</div></div></div>
- <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresa, personas y datos ficticios. Catálogo curricular en borrador (v0.1.0).</div></div>`};
+ <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresa, personas y datos ficticios. Catálogo curricular publicado (v0.2.0).</div></div>`};
 return {RES,cover,figCaps:{camino:'Fases del proyecto.',capas:'Capas que deben encajar.',redEj:'Documentos entre áreas.',ganEj:'Calendario y camino crítico.',matEj:'Matriz de riesgos inicial.'},
  resIntro:'<h2>Ficha · Proyecto de transformación digital</h2><p>RA6 del módulo 1665, criterios 6.a a 6.k.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Proyecto de transformación digital · Módulo 1665 · Castilla-La Mancha',mapHead:'Criterio'};

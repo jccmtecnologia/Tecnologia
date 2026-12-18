@@ -17,7 +17,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 - Resultados de aprendizaje y criterios: Real Decreto 659/2023, anexo VII (BOE n.º 174, pp. 106430–106431).
 - Duración: **50 h** en este ciclo en Castilla-La Mancha (Decreto 80/2024, anexo IA-3.18) y **30 h** de referencia estatal. Son magnitudes de ámbitos distintos: no se reparte la diferencia como contenido.
-- Catálogo `src/curriculo/clm-rd659-2023/dasp.json`: en borrador (v0.1.0). Los laboratorios no lo consumen.
+- Catálogo `src/curriculo/clm-rd659-2023/dasp.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 17-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y DASP sigue sin F2.
 
 ## Decisiones del profesor (17-12-2026)
 

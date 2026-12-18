@@ -21,7 +21,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Digitalización aplicada a los sectores productivos · RA4</div><h1>Inteligencia artificial en el sector</h1><p class="pr-sub">Aprender de ejemplos, automatizar, optimizar, rentabilidad, sectores y lenguajes.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.neurona()}<div class="pr-strip"><div><b>Aprender</b>corregir pesos</div><div><b>Decidir</b>coste de cada error</div><div><b>Comprobar</b>con casos nuevos</div></div></div>
- <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas y datos ficticios. Catálogo curricular en borrador (v0.1.0).</div></div>`};
+ <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas y datos ficticios. Catálogo curricular publicado (v0.2.0).</div></div>`};
 return {RES,cover,figCaps:{neurona:'Una neurona artificial.',ciclo:'Ciclo de un modelo.',campEj:'Puntuaciones y umbral.',corteEj:'Coste por pieza según la velocidad.',apEj:'Curva de aprendizaje.'},
  resIntro:'<h2>Ficha · Inteligencia artificial en el sector</h2><p>RA4 del módulo 1665, criterios 4.a a 4.f.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Inteligencia artificial en el sector · Módulo 1665 · Castilla-La Mancha',mapHead:'Criterio'};
