@@ -19,7 +19,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Digitalización aplicada a los sectores productivos · RA2</div><h1>Tecnologías habilitadoras digitales</h1><p class="pr-sub">Características, aplicaciones, sostenibilidad, nuevos mercados e informe.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.cicloEj()}<div class="pr-strip"><div><b>Autonomía</b>carga/corriente media</div><div><b>Equilibrio</b>utillaje/diferencia</div><div><b>Ley cúbica</b>P ∝ n³</div></div></div>
- <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular en borrador (v0.1.0).</div></div>`};
+ <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular publicado (v0.2.0).</div></div>`};
 return {RES,cover,figCaps:{cicloEj:'Las tecnologías según lo que hacen con el dato.',autoEj:'Autonomía con cada comunicación.',loteEj:'Coste por pieza y lote de equilibrio.',cronoEj:'Persona sola y célula con cobot.',bloques:'Bloques encadenados.',potEj:'Compuerta frente a variador.',servEj:'Venta frente a servicio.'},
  resIntro:'<h2>Ficha · Tecnologías habilitadoras digitales</h2><p>RA2 del módulo 1665, criterios 2.a a 2.g.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Tecnologías habilitadoras · Módulo 1665 · Castilla-La Mancha',mapHead:'Criterio'};

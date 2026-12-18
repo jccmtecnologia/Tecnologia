@@ -17,7 +17,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Digitalización aplicada a los sectores productivos · RA1</div><h1>Digitalización y entornos IT/OT</h1><p class="pr-sub">Concepto, organización, entornos, tecnologías, conexión y empresa de extremo a extremo.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.itot()}<div class="pr-strip"><div><b>Digitalizar</b>cambiar el proceso</div><div><b>Disponibilidad</b>MTBF/(MTBF + MTTR)</div><div><b>En curso</b>demanda · plazo</div></div></div>
- <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular en borrador (v0.1.0).</div></div>`};
+ <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular publicado (v0.2.0).</div></div>`};
 return {RES,cover,figCaps:{niveles:'Tres niveles de cambio digital.',retornoEj:'Ahorro neto acumulado del taller de ejemplo.',itot:'Entornos IT y OT.',requisitos:'Requisitos entre tecnologías.',dmzEj:'Red con zona intermedia.',cadenaEj:'Cadena con tres etapas seguidas digitalizadas.'},
  resIntro:'<h2>Ficha · Digitalización y entornos IT/OT</h2><p>RA1 del módulo 1665, criterios 1.a a 1.g.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Digitalización e IT/OT · Módulo 1665 · Castilla-La Mancha',mapHead:'Criterio'};

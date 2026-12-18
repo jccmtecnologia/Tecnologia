@@ -22,7 +22,7 @@
 | DSDO | Desarrollo Digital | 1.º Bachillerato; optativa autonómica | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/dsdo.json` | 6 competencias, 15 criterios, 6 bloques, 25 saberes | `publicado` v0.2.0 | | Sí (seis laboratorios en `src/dsdo/` y F2: mapa curricular, calculadora, Mis evaluaciones y plantilla) |
 | TIN1 | Tecnología e Ingeniería I | 1.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/ti1.json` | 6 competencias, 17 criterios, 7 bloques, 22 saberes | `publicado` v0.2.0 | Sí |
 | TIN2 | Tecnología e Ingeniería II | 2.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; Decreto 19/2024; marco estatal RD 243/2022 | `src/curriculo/clm-d83-2022/ti.json` | 6 competencias, 14 criterios, 7 bloques, 16 saberes | `publicado` v0.2.0 | Sí |
-| DASP | Digitalización aplicada a los sectores productivos (GS), módulo 1665 | 1.º CFGS Mecatrónica Industrial; módulo profesional | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y corrección | `src/curriculo/clm-rd659-2023/dasp.json` | 6 resultados de aprendizaje, 45 criterios | `borrador` v0.1.0 | No |
+| DASP | Digitalización aplicada a los sectores productivos (GS), módulo 1665 | 1.º CFGS Mecatrónica Industrial; módulo profesional | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y corrección | `src/curriculo/clm-rd659-2023/dasp.json` | 6 resultados de aprendizaje, 45 criterios | `publicado` v0.2.0 | Sí (seis laboratorios en `src/dasp/`; sin F2) |
 
 **Lectura del estado:** TIN2 es el único catálogo en estado técnico `publicado`. Los otros seis permanecen en `borrador`; no se promocionan por el mero hecho de estar incorporados o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
 
@@ -65,7 +65,7 @@ En el corte de esta matriz, `src/platform.json` declara `tei2`, `tei1` y `dsdo`.
 
 - TIN1, TIN2 y DSDO son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; Seguridad digital, bloque E; Producción digital de contenidos, bloque C; y Ciudadanía digital, bloque F; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
 - La declaración de TIN1/TIN2 no implica que ambas dispongan de las mismas funcionalidades F2: la generación de profesorado/calculadora depende de que exista el contrato de correspondencias de la materia.
-- DESD, DASP, PROR y TECD existen como catálogos curriculares en el repositorio, pero no están declarados como materias de la PWA en este corte.
+- DESD, PROR y TECD existen como catálogos curriculares en el repositorio, pero no están declarados como materias de la PWA en este corte. DASP sí lo está, con un laboratorio por resultado de aprendizaje y sin F2.
 - DSDO dispone de F2 desde DSDO-7 (12-12-2026): catálogo publicado (v0.2.0, con conformidad docente general y sin cotejo elemento a elemento), correspondencias de sus seis laboratorios con los 15 criterios (`src/dsdo/f2/correspondencias.json`, en borrador) y las páginas de mapa curricular, calculadora, Mis evaluaciones y plantilla; sin vista PAU. TIN1 sigue sin F2.
 - Los laboratorios son unidades didácticas o de aprendizaje; no son materias ni catálogos curriculares independientes.
 

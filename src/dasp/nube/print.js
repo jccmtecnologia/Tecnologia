@@ -18,7 +18,7 @@ banco:()=>`<p>Dos problemas por simulación con apartados puntuados.</p>${bancoR
 const cover=function(mode){const ext=mode==='ext';
  return `<div class="pr-cover"><div><div class="pr-kicker">Digitalización aplicada a los sectores productivos · RA3</div><h1>Sistemas en la nube</h1><p class="pr-sub">Niveles, funciones, edge, fog, mist y sistemas conectados.</p><span class="pr-mode">${ext?'Versión extendida':'Resumen'}</span></div>
  <div>${FIG.zonas()}<div class="pr-strip"><div><b>Respuesta</b>latencia + envío + cálculo</div><div><b>Conexiones</b>m + k</div><div><b>Siempre tuyos</b>datos y permisos</div></div></div>
- <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular en borrador (v0.1.0).</div></div>`};
+ <div class="pr-foot">Material didáctico original para el módulo 1665, 1.º CFGS Mecatrónica Industrial (Castilla-La Mancha). Empresas ficticias y datos orientativos. Catálogo curricular publicado (v0.2.0).</div></div>`};
 return {RES,cover,figCaps:{capasEj:'Reparto de capas en cada modelo.',demandaEj:'Demanda de un día y servidores propios.',nivelesEj:'Tiempo de respuesta en cada nivel.',zonas:'Nube, fog, edge y mist.',filtroEj:'Filtrado en el borde.',redEj:'Conexiones con intermediario.'},
  resIntro:'<h2>Ficha · Sistemas en la nube</h2><p>RA3 del módulo 1665, criterios 3.a a 3.e.</p>',
  resSkip:['inicio','formulario'],formulario:'formulario',formularioTitle:'Resumen y fórmulas',end:'Sistemas en la nube · Módulo 1665 · Castilla-La Mancha',mapHead:'Criterio'};
