@@ -61,9 +61,9 @@ La ausencia de catálogo en esta matriz no significa que la materia carezca de c
 
 ## 5. Despliegue actual de la PWA
 
-En el corte de esta matriz, `src/platform.json` declara `tei2`, `tei1` y `dsdo`. Por tanto:
+En el corte de esta matriz, `src/platform.json` declara `tei2`, `tei1`, `dsdo` y `dasp`. Por tanto:
 
-- TIN1, TIN2 y DSDO son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; Seguridad digital, bloque E; Producción digital de contenidos, bloque C; y Ciudadanía digital, bloque F; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
+- TIN1, TIN2, DSDO y DASP son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; Seguridad digital, bloque E; Producción digital de contenidos, bloque C; y Ciudadanía digital, bloque F; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
 - La declaración de TIN1/TIN2 no implica que ambas dispongan de las mismas funcionalidades F2: la generación de profesorado/calculadora depende de que exista el contrato de correspondencias de la materia.
 - DESD, PROR y TECD existen como catálogos curriculares en el repositorio, pero no están declarados como materias de la PWA en este corte. DASP sí lo está, con un laboratorio por resultado de aprendizaje y sin F2.
 - DSDO dispone de F2 desde DSDO-7 (12-12-2026): catálogo publicado (v0.2.0, con conformidad docente general y sin cotejo elemento a elemento), correspondencias de sus seis laboratorios con los 15 criterios (`src/dsdo/f2/correspondencias.json`, en borrador) y las páginas de mapa curricular, calculadora, Mis evaluaciones y plantilla; sin vista PAU. TIN1 sigue sin F2.
