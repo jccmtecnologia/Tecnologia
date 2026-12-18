@@ -21,6 +21,6 @@
   {"id": "nube", "block": "3"},
   {"id": "ia", "block": "4"},
   {"id": "datos", "block": "5"},
-  {"id": "proyecto", "block": "6", "icon": "🗺️", "title": "Proyecto de transformación digital", "card": "Transformación digital de una empresa ficticia del sector, de los objetivos al plan."}
+  {"id": "proyecto", "block": "6"}
  ]
 }
