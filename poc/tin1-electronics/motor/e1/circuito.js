@@ -1,5 +1,13 @@
 (function(root){"use strict";
-const SCHEMA_VERSION="1.0.0";
+/**
+ * Motor E1 · contrato de circuito (E1.2, esquema 1.1.0). Documento JSON con componentes y cables.
+ * Los nodos eléctricos no se guardan: se calculan con buildNetlist a partir de los cables, así no pueden contradecirse.
+ * Todas las operaciones son puras: no modifican la entrada y devuelven {ok, …, diagnostics}.
+ */
+const catalog=typeof module!=="undefined"&&module.exports?require("./catalogo.js"):root.E1Catalog;
+const SCHEMA_VERSION="1.1.0";
+/** Versiones anteriores que se actualizan al leer. La 1.0.0 (E1.1) solo tenía componentes. */
+const MIGRATIONS={"1.0.0":c=>({...c,schemaVersion:"1.1.0"})};
 const ARRAY_FIELDS=["components","nets","wires","boards","views"];
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function diagnostic(code,message,path,severity="error"){return{code,message,path,severity};}
@@ -49,7 +57,7 @@ function validateCircuit(circuit){
  if(typeof circuit.name!=="string")errors.push(diagnostic("INVALID_NAME","El nombre debe ser una cadena.","$.name"));
  for(const field of ARRAY_FIELDS)if(own(circuit,field)&&!Array.isArray(circuit[field]))errors.push(diagnostic("INVALID_ARRAY","El campo debe ser una lista.","$."+field));
  if(own(circuit,"metadata")&&!isPlainObject(circuit.metadata))errors.push(diagnostic("INVALID_METADATA","Los metadatos deben ser un objeto JSON simple.","$.metadata"));
- const ids=new Set(),refs=new Set();
+ const ids=new Set(),refs=new Set(),references=new Set();
  if(Array.isArray(circuit.components)){
   circuit.components.forEach((c,i)=>{
    const p="$.components["+i+"]";
@@ -58,13 +66,27 @@ function validateCircuit(circuit){
    for(const k of ["id","type","reference","properties","terminals","modelId","metadata"])if(!own(c,k))errors.push(diagnostic("REQUIRED_FIELD","Falta el campo obligatorio '"+k+"'.",p+"."+k));
    if(typeof c.id!=="string"||!c.id.trim())errors.push(diagnostic("INVALID_ID","El id del componente debe ser una cadena no vacía.",p+".id"));
    else if(ids.has(c.id))errors.push(diagnostic("DUPLICATE_COMPONENT_ID","Id de componente duplicado: "+c.id,p+".id"));else ids.add(c.id);
+   const known=typeof c.type==="string"?catalog.typeOf(c.type):null;
    if(typeof c.type!=="string"||!c.type.trim())errors.push(diagnostic("INVALID_COMPONENT_TYPE","El tipo debe ser una cadena no vacía.",p+".type"));
+   else if(!known)errors.push(diagnostic("UNKNOWN_COMPONENT_TYPE","Tipo de componente desconocido: "+c.type,p+".type"));
    if(typeof c.reference!=="string"||!c.reference.trim())errors.push(diagnostic("INVALID_REFERENCE","La referencia debe ser una cadena no vacía.",p+".reference"));
+   else if(references.has(c.reference))errors.push(diagnostic("DUPLICATE_REFERENCE","Hay dos componentes con la referencia "+c.reference+".",p+".reference"));else references.add(c.reference);
    if(!isPlainObject(c.properties))errors.push(diagnostic("INVALID_PROPERTIES","Las propiedades deben ser un objeto.",p+".properties"));
+   else if(known){
+    validateAllowedKeys(c.properties,Object.keys(known.properties),p+".properties",errors);
+    for(const [k,spec] of Object.entries(known.properties)){
+     if(!own(c.properties,k)){errors.push(diagnostic("REQUIRED_PROPERTY","Falta la propiedad '"+k+"'.",p+".properties."+k));continue;}
+     const wrong=catalog.propertyError(c.properties[k],spec);
+     if(wrong)errors.push(diagnostic("INVALID_PROPERTY_VALUE",(typeof c.reference==="string"?c.reference+": ":"")+wrong,p+".properties."+k));
+    }
+   }
+   if(known&&c.modelId!==known.modelId)errors.push(diagnostic("MODEL_MISMATCH","El modelo de un componente '"+c.type+"' debe ser "+known.modelId+".",p+".modelId"));
    if(c.modelId!==null&&typeof c.modelId!=="string")errors.push(diagnostic("INVALID_MODEL_ID","modelId debe ser una cadena o null.",p+".modelId"));
    if(!isPlainObject(c.metadata))errors.push(diagnostic("INVALID_METADATA","Los metadatos deben ser un objeto.",p+".metadata"));
    if(!Array.isArray(c.terminals))errors.push(diagnostic("INVALID_TERMINALS","Los terminales deben ser una lista.",p+".terminals"));
-   else c.terminals.forEach((t,j)=>{
+   else{
+    if(known&&c.terminals.length!==known.terminals.length)errors.push(diagnostic("TERMINAL_COUNT","Un componente '"+c.type+"' tiene "+known.terminals.length+" terminales.",p+".terminals"));
+    c.terminals.forEach((t,j)=>{
     const tp=p+".terminals["+j+"]";
     if(!isPlainObject(t)){errors.push(diagnostic("INVALID_TERMINAL","El terminal debe ser un objeto.",tp));return;}
     validateAllowedKeys(t,["id","componentId","name","role","constraints"],tp,errors);
@@ -75,10 +97,27 @@ function validateCircuit(circuit){
     if(typeof t.name!=="string"||!t.name.trim())errors.push(diagnostic("INVALID_TERMINAL_NAME","El nombre del terminal debe ser una cadena no vacía.",tp+".name"));
     if(typeof t.role!=="string"||!t.role.trim())errors.push(diagnostic("INVALID_TERMINAL_ROLE","El rol del terminal debe ser una cadena no vacía.",tp+".role"));
     if(!isPlainObject(t.constraints))errors.push(diagnostic("INVALID_CONSTRAINTS","constraints debe ser un objeto.",tp+".constraints"));
-   });
+    });
+   }
   });
  }
- for(const field of ["nets","wires","boards","views"])if(Array.isArray(circuit[field])&&circuit[field].length)errors.push(diagnostic("RESERVED_COLLECTION_NOT_EMPTY","La colección está reservada para una fase posterior y debe permanecer vacía en E1.1.","$."+field,"error"));
+ if(Array.isArray(circuit.wires)){
+  const wireIds=new Set(),pairs=new Set();
+  circuit.wires.forEach((w,i)=>{
+   const p="$.wires["+i+"]";
+   if(!isPlainObject(w)){errors.push(diagnostic("INVALID_WIRE","El cable debe ser un objeto.",p));return;}
+   validateAllowedKeys(w,["id","from","to"],p,errors);
+   if(typeof w.id!=="string"||!w.id.trim())errors.push(diagnostic("INVALID_WIRE_ID","El id del cable debe ser una cadena no vacía.",p+".id"));
+   else if(wireIds.has(w.id))errors.push(diagnostic("DUPLICATE_WIRE_ID","Id de cable duplicado: "+w.id,p+".id"));else wireIds.add(w.id);
+   let ends=0;
+   for(const k of ["from","to"])if(typeof w[k]!=="string"||!refs.has(w[k]))errors.push(diagnostic("UNKNOWN_TERMINAL","El cable llega a un terminal que no existe: "+String(w[k]),p+"."+k));else ends++;
+   if(ends<2)return;
+   if(w.from===w.to){errors.push(diagnostic("WIRE_LOOP","Un cable no puede unir un terminal consigo mismo.",p));return;}
+   const pair=JSON.stringify([w.from,w.to].sort());
+   if(pairs.has(pair))errors.push(diagnostic("DUPLICATE_WIRE","Ya hay un cable entre esos dos terminales.",p));else pairs.add(pair);
+  });
+ }
+ for(const field of ["nets","boards","views"])if(Array.isArray(circuit[field])&&circuit[field].length)errors.push(diagnostic("RESERVED_COLLECTION_NOT_EMPTY","La colección está reservada para una fase posterior y debe permanecer vacía en E1.2.","$."+field,"error"));
  return{valid:errors.length===0,diagnostics:errors};
 }
 function resultFor(circuit,diagnostics=[]){return{ok:diagnostics.length===0,circuit:diagnostics.length===0?circuit:null,diagnostics};}
@@ -94,8 +133,35 @@ function removeComponent(circuit,componentId){
  const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
  if(typeof componentId!=="string"||!componentId)return resultFor(null,[diagnostic("INVALID_ID","Indica un id de componente válido.","$.componentId")]);
  if(!circuit.components.some(c=>c.id===componentId))return resultFor(null,[diagnostic("COMPONENT_NOT_FOUND","No existe el componente '"+componentId+"'.","$.componentId")]);
- const next=cloneJson(circuit);next.components=next.components.filter(c=>c.id!==componentId);
+ const next=cloneJson(circuit),gone=new Set(next.components.find(c=>c.id===componentId).terminals.map(t=>t.id));
+ next.components=next.components.filter(c=>c.id!==componentId);
+ next.wires=next.wires.filter(w=>!gone.has(w.from)&&!gone.has(w.to)); // sus cables se van con él
  return resultFor(next,validateCircuit(next).diagnostics);
+}
+/** Añade un cable entre dos terminales. Si no se indica `id`, se asigna el primero libre (w1, w2…). */
+function connectTerminals(circuit,from,to,id){
+ const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
+ const next=cloneJson(circuit),used=new Set(next.wires.map(w=>w.id));
+ let wireId=id;if(wireId===undefined){let n=1;while(used.has("w"+n))n++;wireId="w"+n;}
+ next.wires.push({id:wireId,from,to});
+ return resultFor(next,validateCircuit(next).diagnostics);
+}
+function disconnectTerminals(circuit,wireId){
+ const v=validateCircuit(circuit);if(!v.valid)return resultFor(null,v.diagnostics);
+ if(!circuit.wires.some(w=>w.id===wireId))return resultFor(null,[diagnostic("WIRE_NOT_FOUND","No existe el cable '"+String(wireId)+"'.","$.wireId")]);
+ const next=cloneJson(circuit);next.wires=next.wires.filter(w=>w.id!==wireId);
+ return resultFor(next,validateCircuit(next).diagnostics);
+}
+/** Nodos eléctricos: conjuntos de terminales unidos por cables. El resultado no depende del orden de los cables. */
+function buildNetlist(circuit){
+ const v=validateCircuit(circuit);if(!v.valid)return{ok:false,nets:null,netOf:null,diagnostics:v.diagnostics};
+ const parent=new Map(circuit.components.flatMap(c=>c.terminals.map(t=>[t.id,t.id])));
+ const find=t=>{while(parent.get(t)!==t){parent.set(t,parent.get(parent.get(t)));t=parent.get(t);}return t;};
+ for(const w of circuit.wires){const a=find(w.from),b=find(w.to);if(a!==b)parent.set(a,b);}
+ const groups=new Map();
+ for(const t of [...parent.keys()].sort()){const r=find(t);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(t);}
+ const nets=[...groups.values()].map((terminalIds,i)=>({id:"N"+(i+1),terminalIds}));
+ return{ok:true,nets,netOf:Object.fromEntries(nets.flatMap(n=>n.terminalIds.map(t=>[t,n.id]))),diagnostics:[]};
 }
 function serializeCircuit(circuit){
  const v=validateCircuit(circuit);if(!v.valid)return{ok:false,json:null,diagnostics:v.diagnostics};
@@ -104,13 +170,14 @@ function serializeCircuit(circuit){
 function deserializeCircuit(json){
  if(typeof json!=="string")return resultFor(null,[diagnostic("INVALID_JSON_INPUT","La entrada debe ser una cadena JSON.","$")]);
  let value;try{value=JSON.parse(json);}catch(e){return resultFor(null,[diagnostic("INVALID_JSON","JSON no válido: "+e.message,"$")]);}
+ for(let i=0;isPlainObject(value)&&own(MIGRATIONS,String(value.schemaVersion))&&i<10;i++)value=MIGRATIONS[value.schemaVersion](value);
  const v=validateCircuit(value);return resultFor(value,v.diagnostics);
 }
 function getCircuitRevision(circuit){
  const v=validateCircuit(circuit);if(!v.valid)return{ok:false,revision:null,diagnostics:v.diagnostics};
  return{ok:true,revision:revisionOf(circuit),diagnostics:[]};
 }
-const api={SCHEMA_VERSION,createCircuit,addComponent,removeComponent,validateCircuit,serializeCircuit,deserializeCircuit,getCircuitRevision};
+const api={SCHEMA_VERSION,createCircuit,addComponent,removeComponent,connectTerminals,disconnectTerminals,buildNetlist,validateCircuit,serializeCircuit,deserializeCircuit,getCircuitRevision};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
-root.ElectronicsContract=api;
+root.E1Circuit=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
