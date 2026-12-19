@@ -16,9 +16,10 @@
 <li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
 <li><b>Teoría C</b>: recorrido por los tres saberes del bloque.</li>
 <li>La programación de la placa se trabaja en el bloque D, y los robots completos, en el bloque E.</li></ul></div>
-<div class="card poc" style="margin-top:14px"><h3>🧪 Banco electrónico libre (experimental)</h3>
-<p>Si quieres montar circuitos de resistencias a tu gusto, prueba el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a>. Necesita conexión a internet y es una <b>demostración independiente</b>: no calcula LED, transistores ni motores.</p>
-<p>También puede leer un potenciómetro conectado a una placa Arduino. Esa función es <b>opcional</b> y <b>no se ha probado con una placa real</b>. Requiere Chrome o Edge en un ordenador, solo lee (no mueve nada) y nunca se deben conectar motores ni otras cargas a los pines.</p></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Banco electrónico virtual</h3>
+<p>¿Quieres cablear los circuitos tú? El <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una <b>demostración independiente</b> que necesita conexión a internet. Calcula circuitos de continua con <b>LED, sensores, transistores y motores</b>, y lleva una placa Arduino virtual. En cada simulación tienes el enlace a su montaje, por ejemplo, el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led" target="_blank" rel="noopener noreferrer">LED con su resistencia</a>.</p>
+<p>Sus piezas son ideales: no calcula el pico de corriente de un motor al arrancar ni el de tensión al pararlo. La placa virtual no se ha comparado con una física.</p>
+<p>También puede leer un potenciómetro conectado a una placa Arduino de verdad. Esa función es <b>opcional</b> y <b>no se ha probado con una placa real</b>. Requiere Chrome o Edge en un ordenador, solo lee (no mueve nada) y nunca se deben conectar motores ni otras cargas a los pines.</p></div>
 </section>
 
 <section class="panel" id="senales">
@@ -60,6 +61,7 @@
 <div class="card"><h3>Circuito</h3><div class="svgstage" id="ldFig"></div><h3>La resistencia, por sus colores</h3><div class="svgstage" id="ldFig2"></div><h3>Señal PWM</h3><div class="svgstage" id="ldFig3"></div></div></div>
 <div class="kgrid" id="ldKp"></div>
 <p class="muted">Modelo simplificado: la tensión del LED es fija. Menos de 0,5 mA no se aprecia; hasta 5 mA luce poco; de 5 a 20 mA, bien; de 20 a 30 mA se calienta; por encima, se quema. El dibujo del pulso supone una señal de 5 V.</p>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led" target="_blank" rel="noopener noreferrer">LED con su resistencia</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led-inverso" target="_blank" rel="noopener noreferrer">LED al revés</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led-paralelo" target="_blank" rel="noopener noreferrer">dos LED en paralelo</a>.</p>
 <h3>B · Lee los símbolos</h3>
 <p>Un esquema usa dibujos normalizados para que lo entienda cualquiera. Pon nombre a estos ocho.</p>
 <div class="card"><h3>Ocho componentes</h3><div id="syBox"></div><div class="playbar"><button class="btn primary" type="button" id="syChk">✔ Comprobar</button><button class="btn" type="button" id="syRes">↺ Empezar de nuevo</button></div><p id="syOut" role="status"></p></div>
@@ -76,6 +78,7 @@
 <div class="playbar"><button class="btn primary" type="button" id="dvBest">🎯 Mejor resistencia</button><button class="btn" type="button" id="dvRes">↺ Valores del ejemplo</button></div><p id="dvTxt" role="status"></p></div>
 <div class="card"><h3>Divisor de tensión</h3><div class="svgstage" id="dvFig"></div></div></div>
 <div class="kgrid" id="dvKp"></div>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-ldr" target="_blank" rel="noopener noreferrer">LDR en un divisor</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-ntc" target="_blank" rel="noopener noreferrer">NTC en un divisor</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-potenciometro" target="_blank" rel="noopener noreferrer">potenciómetro</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-pulsador" target="_blank" rel="noopener noreferrer">pulsador con su resistencia a masa</a>.</p>
 <h3>¿Cuándo actuar? Umbral y margen</h3>
 <p>Anochece (o se enfría el taller) poco a poco, y las lecturas tiemblan. Con un solo umbral, el faro parpadea. Añade un <b>margen</b> entre encender y apagar.</p>
 <div class="lab"><div class="card">
@@ -102,6 +105,7 @@
 <div class="playbar"><button class="btn primary" type="button" id="trBest">🎯 Resistencia recomendada</button><button class="btn" type="button" id="trRes">↺ Valores del ejemplo</button></div><p id="trTxt" role="status"></p></div>
 <div class="card"><h3>Circuito</h3><div class="svgstage" id="trFig"></div><h3>De la base al motor</h3><div class="svgstage" id="trFig2"></div></div></div>
 <div class="kgrid" id="trKp"></div>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-transistor" target="_blank" rel="noopener noreferrer">motor con transistor</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-sin-masa" target="_blank" rel="noopener noreferrer">una avería: ¿por qué no gira?</a>.</p>
 <p class="muted">Modelo simplificado: V<sub>BE</sub> = 0,7 V, V<sub>CE</sub> = 0,2 V en saturación, y el motor se comporta como una resistencia. Un motor real pide bastante más corriente al arrancar o si se bloquea.</p>
 </section>
 

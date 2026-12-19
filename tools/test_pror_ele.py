@@ -14,6 +14,7 @@ def ok(c, m):
     print(('✔ ' if c else '✘ ') + m)
     if not c: fails.append(m)
     return c
+BANCO = 'https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/'
 BAD = re.compile(r'NaN|undefined|\[object|Infinity')
 URL = f'http://localhost:{PORT}/pror/electronica/'
 os.makedirs(os.path.join(D, 'shots'), exist_ok=True)
@@ -76,7 +77,12 @@ with sync_playwright() as p:
     ok(pg.locator('nav button[data-tab]').count() == 9, 'nueve pestañas: inicio, teoría, cinco simulaciones, calculadora y retos')
     ids = pg.evaluate("[...document.querySelectorAll('[id]')].map(e=>e.id)"); ok(len(ids) == len(set(ids)), f'sin identificadores repetidos {[i for i in set(ids) if ids.count(i) > 1][:3]}')
     sinl = pg.evaluate("[...document.querySelectorAll('.panel input[id],.panel select[id]')].filter(e=>!e.labels.length&&e.id!=='prMode').map(e=>e.id)"); ok(not sinl, f'todos los controles del laboratorio tienen etiqueta (prMode es del núcleo) {sinl[:4]}')
-    poc = pg.locator('#inicio .poc').inner_text(); ok(all(x in poc for x in ('demostración independiente', 'opcional', 'no se ha probado con una placa real', 'Chrome o Edge', 'solo lee')) and pg.locator('#inicio .poc a[href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/"]').count() == 1, 'inicio: enlace al banco experimental con sus avisos (no calcula LED ni motores, sin probar con placa real, navegador y solo lectura)')
+    poc = pg.locator('#inicio .poc').inner_text(); ok(all(x in poc for x in ('demostración independiente', 'LED, sensores, transistores y motores', 'opcional', 'no se ha probado con una placa real', 'Chrome o Edge', 'solo lee')) and 'no calcula LED' not in poc and pg.locator(f'#inicio .poc a[href="{BANCO}"]').count() == 1, 'inicio: enlace al banco virtual con lo que calcula y sus avisos (piezas ideales, sin probar con placa real, navegador y solo lectura)')
+    def montajes(s): return {h.split('=')[1] for h in pg.evaluate(f"[...document.querySelectorAll('{s} a[href*=\"?montaje=\"]')].map(a=>a.href)") if h.startswith(BANCO + '?montaje=')}
+    MONT = re.findall(r'id:"((?:pror|arduino)-[a-z-]+)"', open(os.path.join(D, 'poc/tin1-electronics/montajes/montajes.js'), encoding='utf-8').read())
+    en = {k: montajes('#' + k) for k in ('led', 'sensor', 'motor')}
+    ok(en == {'led': {'pror-led', 'pror-led-inverso', 'pror-led-paralelo'}, 'sensor': {'pror-ldr', 'pror-ntc', 'pror-potenciometro', 'pror-pulsador'}, 'motor': {'pror-transistor', 'pror-sin-masa'}}, f'simulaciones 2, 3 y 4: enlazan sus montajes del banco {en}')
+    pg.evaluate("window.__goTheory('simulacion')"); pg.wait_for_timeout(50); en = montajes('#teoriaApp'); ok(len(MONT) == 17 and en == set(MONT), f'teoría: enlaza los nueve montajes pror-* y los ocho arduino-* que existen en el banco {sorted(set(MONT) ^ en)}')
     def clasif(pre, clave):
         n = len(clave)
         for i, c in enumerate(clave): sel(pg, f'{pre}{i}', c)

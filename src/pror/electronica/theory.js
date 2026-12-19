@@ -3,6 +3,7 @@ LAB.theory=function(h){
 const {eq,tip,warn,tbl,fig,det}=h;
 const kf=(svg,cap)=>`<div class="kfig">${fig(svg,cap)}</div>`;
 const sb=(l,t)=>`<p class="muted"><b>Saber C.${l}</b> · ${t}</p>`;
+const lk=(m,t)=>`<a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=${m}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const GRP=['Punto de partida','Señales','Componentes y circuitos analógicos','Electrónica digital y montaje','Práctica y consulta'];
 const SABERES=[
  ['C.01 · Señal analógica y digital','senales','senales','senales','p'],
@@ -122,8 +123,15 @@ ${warn('Trabaja siempre con pilas, USB o fuentes de laboratorio de baja tensión
 ${tbl(['El modelo dice','La realidad añade'],[['El LED rojo tiene 1,8 V','Cambia con la corriente, el fabricante y la temperatura'],['β = 100','Puede ser 60 o 250 en dos piezas iguales'],['La pila da 6 V','Baja al pedirle corriente y al gastarse'],['Cable perfecto','Contactos flojos y ruido']])}
 <h4>Cómo usarlo bien</h4>
 <ol><li><b>Predice</b> el resultado antes de pulsar.</li><li>Cambia <b>una sola cosa</b> cada vez.</li><li>Lleva el circuito al límite: oscuridad total, motor bloqueado, pila gastada.</li><li>Anota en qué se parecen y en qué no la simulación y el montaje.</li></ol>
-<div class="poc"><p><b>Para montar a tu gusto:</b> el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una demostración <b>experimental</b> e independiente, para circuitos de resistencias (y de condensadores y bobinas en alterna).</p>
-<p>Incluye una lectura <b>opcional</b> de un potenciómetro con una placa Arduino. <b>No se ha probado con una placa real</b>; necesita internet y Chrome o Edge en un ordenador; solo lee, y no se deben conectar motores ni otras cargas a los pines.</p></div>
+<div class="poc"><p><b>Para montar a tu gusto:</b> el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una demostración independiente que necesita internet. Calcula circuitos de continua con resistencias, LED, sensores, transistores y motores, y redes de alterna sencillas. Las piezas son ideales, sin picos al arrancar ni al parar.</p></div>
+${tbl(['Montajes listos para abrir','Qué mirar'],[
+[lk('pror-led','LED')+' · '+lk('pror-led-inverso','al revés')+' · '+lk('pror-led-paralelo','dos en paralelo'),'La corriente de cada LED'],
+[lk('pror-pulsador','Pulsador')+' · '+lk('pror-potenciometro','potenciómetro'),'La tensión que llega a la entrada'],
+[lk('pror-ldr','LDR')+' · '+lk('pror-ntc','NTC'),'Cómo cambia con la luz o el calor'],
+[lk('pror-transistor','Motor con transistor')+' · '+lk('pror-sin-masa','sin masa común'),'Por qué uno gira y el otro no']])}
+<h4>Con una placa Arduino virtual</h4>
+<p>Estos montajes traen su programa, que puedes cambiar: ${lk('arduino-parpadeo','parpadeo')}, ${lk('arduino-semaforo','semáforo')}, ${lk('arduino-pulsador','pulsador')}, ${lk('arduino-potenciometro','brillo con potenciómetro')}, ${lk('arduino-millis','parpadeo y pulsador a la vez')}, ${lk('arduino-ordenes','motor con órdenes')}, ${lk('arduino-luz-nocturna','luz nocturna')} y ${lk('arduino-servo','servo')}. La placa es virtual y no se ha comparado con una física. Programar se aprende en el bloque D.</p>
+<p>El banco incluye, además, una lectura <b>opcional</b> de un potenciómetro con una placa Arduino de verdad. <b>No se ha probado con una placa real</b>; necesita Chrome o Edge en un ordenador; solo lee, y no se deben conectar motores ni otras cargas a los pines.</p>
 <p>Hay más simuladores y manuales en las <b>fuentes de consulta</b> de la asignatura.</p>`,go:{tab:'calculos',l:'Comprobar cálculos en la Calculadora',quiz:'calculos'}},
 {id:'resueltos',g:4,t:'Cuestiones resueltas',html:()=>`
 ${det('1 · Una placa de 10 bits y 5 V recibe 3,2 V. ¿Qué número lee?',`<div class="eqb">3,2/5 · 1024 = 655,36 → <b>655</b></div><p>Se queda con la parte entera: el escalón al que ha llegado.</p>`)}
