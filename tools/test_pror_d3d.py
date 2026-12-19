@@ -142,7 +142,11 @@ with sync_playwright() as p:
     n0 = pg.locator('#mdL button').count(); pg.click('#mdUp'); cam = pg.locator('#mdL button').first.inner_text().startswith('−'); pg.click('#mdDel'); pg.click('#mdCl'); vac = pg.locator('#mdSTL').is_disabled() and pg.locator('#mdC').is_hidden(); pg.click('#mdChk'); av = pill('mdT') == 'Sin pieza'
     for _ in range(11): pg.click('#mdAdd')
     ok(n0 == 2 and cam and vac and av and pg.locator('#mdL button').count() == 10 and pill('mdT') == 'Diez formas', 'simulación 1: subir, quitar, vaciar, aviso de pieza vacía y máximo de diez formas')
-    pon(pg, mdP='puente'); a0 = pg.locator('#mdV svg').inner_html(); pg.click('#gmR'); pg.wait_for_timeout(80); a1 = pg.locator('#mdV svg').inner_html(); bx = pg.locator('#mdV').bounding_box(); pg.mouse.move(bx['x'] + 200, bx['y'] + 100); pg.mouse.down(); pg.mouse.move(bx['x'] + 260, bx['y'] + 130, steps=4); pg.mouse.up(); pg.wait_for_timeout(80); a2 = pg.locator('#mdV svg').inner_html(); ok(len({a0, a1, a2}) == 3, 'visor: gira con los botones y arrastrando')
+    def redibuja(antes):                             # el visor pinta en el siguiente fotograma: se espera al cambio (máximo 10 s), no un tiempo fijo
+        try: pg.wait_for_function("a=>document.querySelector('#mdV svg').innerHTML!==a", arg=antes, timeout=10000)
+        except Exception: pass
+        return pg.locator('#mdV svg').inner_html()
+    pon(pg, mdP='puente'); a0 = pg.locator('#mdV svg').inner_html(); pg.click('#gmR'); a1 = redibuja(a0); bx = pg.locator('#mdV').bounding_box(); pg.mouse.move(bx['x'] + 200, bx['y'] + 100); pg.mouse.down(); pg.mouse.move(bx['x'] + 260, bx['y'] + 130, steps=4); pg.mouse.up(); a2 = redibuja(a1); ok(len({a0, a1, a2}) == 3, 'visor: gira con los botones y arrastrando')
     # ---- simulación 2: visibilidad de las aristas por trazado de rayos sobre el modelo independiente
     tab(pg, 'vistas'); bad = []; nseg = [0, 0]; DIRE = {'al': (0, -1, 0), 'pl': (0, 0, 1), 'pe': (-1, 0, 0)}
     for k in range(24):
