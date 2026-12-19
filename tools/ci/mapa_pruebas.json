@@ -62,6 +62,7 @@
     "test_pror_ele",
     "test_pror_prg",
     "test_pror_aut",
+    "test_pror_d3d",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -477,6 +478,13 @@
       "id": "test_pror_aut",
       "path": "tools/test_pror_aut.py",
       "scope": "PROR · laboratorio de automatización y robótica (bloque E)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pror_d3d",
+      "path": "tools/test_pror_d3d.py",
+      "scope": "PROR · laboratorio de diseño 3D y fabricación digital (bloque B)",
       "required": true,
       "dependencies": []
     },
@@ -1199,6 +1207,18 @@
       ]
     },
     {
+      "id": "A53",
+      "description": "Laboratorio de diseño 3D y fabricación digital de PROR (rutas desconocidas bajo src/pror/ caen en A20)",
+      "patterns": [
+        "src/pror/diseno/"
+      ],
+      "tests": [
+        "test_pror_d3d",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1308,7 +1328,8 @@
       "test_pror_prg"
     ],
     "PRORB": [
-      "test_pror_aut"
+      "test_pror_aut",
+      "test_pror_d3d"
     ]
   }
 }
