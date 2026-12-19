@@ -7,7 +7,7 @@
 | C · Electrónica analógica y digital aplicadas a la robótica | `src/pror/electronica/` | disponible (PR PROR-1) |
 | D · Pensamiento computacional: programación de sistemas técnicos | `src/pror/programacion/` | disponible (PR PROR-2) |
 | E · Automatización y robótica | `src/pror/automatizacion/` | disponible (PR PROR-3) |
-| B · Diseño 3D y fabricación digital | — | previsto |
+| B · Diseño 3D y fabricación digital | `src/pror/diseno/` | disponible (PR PROR-4) |
 | F · Desarrollo sostenible en la robótica | — | previsto |
 | A · Proceso de resolución de problemas (integrador) | — | previsto |
 
@@ -100,3 +100,28 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - Las ruedas no patinan ni aceleran, y el brazo no comprueba si el codo toca el suelo.
 - No se calculan el arranque del motor, el pico al pararlo ni el tiempo de giro del servo. No se ha comparado con un montaje físico.
 - Los 24 ejemplos y las 60 cajas de prueba del clasificador son inventados. Los alcances y velocidades de las tecnologías de comunicación son orientativos.
+
+## Laboratorio B · Diseño 3D y fabricación digital
+
+Motor propio `d3r.js` (objeto global `D3R`), sin EducAppMotor. Prueba `tools/test_pror_d3d.py`, puerto 8891, regla A53, grupo `PRORB`.
+
+| Saber | Dónde se trabaja |
+|---|---|
+| B.01 Programas CAD en 3D para el diseño y la fabricación de piezas | Modelador con seis formas y tres operaciones, tres encargos y exportación a STL (simulación 1); vistas, escala y cotas (2) |
+| B.02 Técnicas de fabricación digital: impresión 3D y corte | Orientación, capas, relleno, soportes y coste (3); caja con pestañas para corte láser y exportación a SVG (4); holguras, fallos y elección de la técnica (5) |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. La relación con el criterio 2.2 es una propuesta de trabajo.
+
+### Cómo está hecho
+
+- **Sólidos:** listas de caras planas. Unión, resta e intersección con árboles BSP, de escritura propia.
+- **Visor:** SVG, sin WebGL ni dependencias. El árbol BSP da el orden exacto de dibujo. Se gira arrastrando o con botones.
+- **STL:** texto, en milímetros, con malla cerrada: la prueba comprueba que cada arista tiene su contraria.
+- **Vistas:** sistema europeo, con aristas ocultas a trazos y contorno de las superficies curvas.
+
+### Límites conocidos
+
+- Cilindros y conos de 32 caras y esfera de 16 × 8: su volumen es algo menor que el exacto (0,6 % en el cilindro). Máximo de diez formas por pieza.
+- El plano solo acota las medidas totales y en pantalla no está a escala.
+- Tiempo, masa y coste de impresión son estimaciones: sin aceleraciones, techos interiores ni calentamiento. Todo voladizo de más de 45° cuenta como zona en el aire, también los puentes cortos.
+- Las holguras, el ancho de corte, las densidades y los precios son orientativos. No se ha comparado con una impresora ni con una cortadora reales.
