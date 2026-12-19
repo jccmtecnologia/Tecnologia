@@ -17,14 +17,14 @@
 | Código local | Materia / módulo | Etapa, curso y naturaleza | Referencia curricular principal | Catálogo en el repositorio | Contenido registrado | Estado técnico | PWA |
 |---|---|---|---|---|---:|---|---|
 | DESD | Desarrollo Digital | 2.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/desd.json` | 4 competencias, 12 criterios, 4 bloques, 16 saberes | `borrador` v0.1.0 | No |
-| PROR | Proyectos de Robótica | 4.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/pror.json` | 5 competencias, 12 criterios, 6 bloques, 22 saberes | `borrador` v0.1.0 | Sí (laboratorios en `src/pror/`; sin F2) |
+| PROR | Proyectos de Robótica | 4.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/pror.json` | 5 competencias, 12 criterios, 6 bloques, 22 saberes | `publicado` v0.2.0 | Sí (seis laboratorios en `src/pror/`; sin F2) |
 | TECD | Tecnología y Digitalización | ESO; materia de etapa ofertada en 1.º y 3.º | Decreto 82/2022, anexo II; corrección de errores; Decreto 31/2024 | `src/curriculo/clm-d82-2022/tecd.json` | 7 competencias, 16 criterios, 5 bloques, 26 saberes | `borrador` v0.1.0 | No |
 | DSDO | Desarrollo Digital | 1.º Bachillerato; optativa autonómica | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/dsdo.json` | 6 competencias, 15 criterios, 6 bloques, 25 saberes | `publicado` v0.2.0 | | Sí (seis laboratorios en `src/dsdo/` y F2: mapa curricular, calculadora, Mis evaluaciones y plantilla) |
 | TIN1 | Tecnología e Ingeniería I | 1.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/ti1.json` | 6 competencias, 17 criterios, 7 bloques, 22 saberes | `publicado` v0.2.0 | Sí |
 | TIN2 | Tecnología e Ingeniería II | 2.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; Decreto 19/2024; marco estatal RD 243/2022 | `src/curriculo/clm-d83-2022/ti.json` | 6 competencias, 14 criterios, 7 bloques, 16 saberes | `publicado` v0.2.0 | Sí |
 | DASP | Digitalización aplicada a los sectores productivos (GS), módulo 1665 | 1.º CFGS Mecatrónica Industrial; módulo profesional | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y corrección | `src/curriculo/clm-rd659-2023/dasp.json` | 6 resultados de aprendizaje, 45 criterios | `publicado` v0.2.0 | Sí (seis laboratorios en `src/dasp/`; sin F2) |
 
-**Lectura del estado:** TIN2 es el único catálogo en estado técnico `publicado`. Los otros seis permanecen en `borrador`; no se promocionan por el mero hecho de estar incorporados o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
+**Lectura del estado:** TIN2, TIN1, DSDO, DASP y PROR están en estado técnico `publicado`; los cuatro últimos, con conformidad docente general y sin cotejo elemento a elemento. DESD y TECD permanecen en `borrador`; no se promocionan por el mero hecho de estar incorporados o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
 
 ## 3. Materias identificadas aún sin catálogo propio en este alcance
 

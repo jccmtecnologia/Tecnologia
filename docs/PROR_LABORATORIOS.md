@@ -16,7 +16,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 ## Normativa
 
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24670–24673): 5 competencias, 12 criterios, 6 bloques y 22 saberes.
-- Catálogo `src/curriculo/clm-d82-2022/pror.json`: en borrador (v0.1.0). Se publicará al cerrar los laboratorios. Los laboratorios no lo consumen.
+- Catálogo `src/curriculo/clm-d82-2022/pror.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 18-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y PROR sigue sin F2.
 
 ## Decisiones del profesor (18-12-2026)
 
