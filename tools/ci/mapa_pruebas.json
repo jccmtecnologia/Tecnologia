@@ -60,6 +60,7 @@
     "test_dasp_ial",
     "test_dasp_ptd",
     "test_pror_ele",
+    "test_pror_prg",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -461,6 +462,13 @@
       "id": "test_pror_ele",
       "path": "tools/test_pror_ele.py",
       "scope": "PROR · laboratorio de electrónica para robots (bloque C)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pror_prg",
+      "path": "tools/test_pror_prg.py",
+      "scope": "PROR · laboratorio de programación de robots (bloque D)",
       "required": true,
       "dependencies": []
     },
@@ -1159,6 +1167,18 @@
       "global": true
     },
     {
+      "id": "A51",
+      "description": "Laboratorio de programación de robots de PROR (rutas desconocidas bajo src/pror/ caen en A20)",
+      "patterns": [
+        "src/pror/programacion/"
+      ],
+      "tests": [
+        "test_pror_prg",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1264,7 +1284,8 @@
       "test_dasp_ptd"
     ],
     "PROR": [
-      "test_pror_ele"
+      "test_pror_ele",
+      "test_pror_prg"
     ]
   }
 }

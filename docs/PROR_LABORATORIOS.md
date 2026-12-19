@@ -5,7 +5,7 @@
 | Bloque | Laboratorio | Estado |
 |---|---|---|
 | C · Electrónica analógica y digital aplicadas a la robótica | `src/pror/electronica/` | disponible (PR PROR-1) |
-| D · Pensamiento computacional: programación de sistemas técnicos | — | previsto |
+| D · Pensamiento computacional: programación de sistemas técnicos | `src/pror/programacion/` | disponible (PR PROR-2) |
 | E · Automatización y robótica | — | previsto |
 | B · Diseño 3D y fabricación digital | — | previsto |
 | F · Desarrollo sostenible en la robótica | — | previsto |
@@ -22,7 +22,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 1. Seis laboratorios, uno por bloque: C → D → E → B → F → A. El A integra los demás sin depender de su código.
 2. Profundidad completa, como en TI I, con lenguaje de 4.º de ESO. Sin PAU.
-3. Motor propio en cada laboratorio, con copias deliberadas e independientes de piezas puntuales. La PoC de electrónica (E1/A1) se enlaza como banco libre y no se integra.
+3. Motor propio en cada laboratorio, con copias deliberadas e independientes de piezas puntuales. La PoC de electrónica (E1/A1) se enlaza como banco libre. **Cambio del 19-12-2026:** los laboratorios D y E pueden llevar dentro una copia sin editar de EducAppMotor 1.0 (`poc/tin1-electronics/paquete/educapp-motor.js`) en lugar de escribir otro intérprete de Arduino u otro cálculo de circuitos. B, F y A no cambian, y en C solo cambian textos y enlaces.
 4. Bloque B con visor 3D propio, laminado e impresión simulados, corte y exportación a STL.
 5. Lectura de Arduino por Web Serial: solo como enlace a la PoC y con avisos.
 6. Catálogo publicado al cerrar F1. F2 queda para después.
@@ -46,4 +46,31 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - El transistor usa V_BE = 0,7 V y V_CE = 0,2 V en saturación, y el motor se trata como una resistencia: no se calcula la corriente de arranque ni el pico al desconectar.
 - Las curvas de la LDR (10 kΩ a 10 lux, pendiente 0,7) y de la NTC (10 kΩ a 25 °C, B = 3950 K) son típicas, no de un modelo concreto.
 - Los 20 mA por pin son la corriente recomendada para Arduino Uno. Otras placas admiten menos.
-- El enlace a la PoC necesita conexión. Su lectura de Arduino no se ha probado con una placa real.
+- El banco virtual necesita conexión. Se enlazan sus nueve montajes `pror-*` y los ocho `arduino-*` (`?montaje=<nombre>`); la prueba comprueba que existen. Su lectura de Arduino no se ha probado con una placa real.
+
+## Laboratorio D · Programación de robots
+
+Motor propio `prr.js` (objeto global `PRR`) y copia de EducAppMotor 1.0.0 (`educapp-motor.js`). Prueba `tools/test_pror_prg.py`, puerto 8889, regla A51, grupo `PROR`.
+
+| Saber | Dónde se trabaja |
+|---|---|
+| D.01 Programación por bloques y con código | Cuatro misiones en una cuadrícula, con el código equivalente (simulación 1) |
+| D.02 Algoritmos, diagramas de flujo | Clasificador de símbolos y tres diagramas paso a paso con su traza (2) |
+| D.03 Elementos básicos de programación | Tipos y operadores ejecutados en la placa virtual, condiciones con Y, O y NO (3); bucles y funciones (1) |
+| D.04 Plataformas de control y prototipos | Editor de Arduino con placa virtual, cinco programas de partida y `delay` frente a `millis` (4) |
+| D.05 Aplicaciones en dispositivos móviles | Componentes y eventos, mando que envía mensajes al programa del robot y ocupación del canal (5) |
+
+Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. La relación con los criterios 2.4, 3.1 y 3.2 es una propuesta de trabajo.
+
+### Qué es propio y qué es de EducAppMotor
+
+- **Propio:** cuadrícula y bloques, diagramas de flujo, generador de pulsaciones, canal serie y calculadora.
+- **EducAppMotor:** ejecuta las operaciones con tipos (3A), el editor de programas y el contador de pulsaciones (4), y el programa del robot que lee los mensajes (5B).
+- La copia no se edita. Para actualizarla se vuelve a copiar el paquete. La prueba falla si la copia difiere del paquete con el mismo número de versión.
+
+### Límites conocidos
+
+- La placa virtual no se ha comparado con una física (sí con un microcontrolador emulado). No admite interrupciones ni bibliotecas distintas de Servo.
+- Los tamaños de los tipos son los de un Arduino Uno.
+- El enlace Bluetooth se representa como un puerto serie a 9600 baudios. En el cálculo del canal, la cola no tiene límite.
+- El código que se enseña junto a los bloques es equivalente, pero `avanza( )` y las demás son funciones del robot, no de Arduino.

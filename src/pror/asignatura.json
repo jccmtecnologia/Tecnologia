@@ -15,6 +15,7 @@
   "F": "Desarrollo sostenible en la robótica"
  },
  "labs": [
-  {"id": "electronica", "block": "C"}
+  {"id": "electronica", "block": "C"},
+  {"id": "programacion", "block": "D"}
  ]
 }
