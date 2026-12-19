@@ -16,6 +16,7 @@
  },
  "labs": [
   {"id": "electronica", "block": "C"},
-  {"id": "programacion", "block": "D"}
+  {"id": "programacion", "block": "D"},
+  {"id": "automatizacion", "block": "E"}
  ]
 }

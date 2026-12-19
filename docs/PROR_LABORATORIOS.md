@@ -6,7 +6,7 @@
 |---|---|---|
 | C · Electrónica analógica y digital aplicadas a la robótica | `src/pror/electronica/` | disponible (PR PROR-1) |
 | D · Pensamiento computacional: programación de sistemas técnicos | `src/pror/programacion/` | disponible (PR PROR-2) |
-| E · Automatización y robótica | — | previsto |
+| E · Automatización y robótica | `src/pror/automatizacion/` | disponible (PR PROR-3) |
 | B · Diseño 3D y fabricación digital | — | previsto |
 | F · Desarrollo sostenible en la robótica | — | previsto |
 | A · Proceso de resolución de problemas (integrador) | — | previsto |
@@ -74,3 +74,29 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 - Los tamaños de los tipos son los de un Arduino Uno.
 - El enlace Bluetooth se representa como un puerto serie a 9600 baudios. En el cálculo del canal, la cola no tiene límite.
 - El código que se enseña junto a los bloques es equivalente, pero `avanza( )` y las demás son funciones del robot, no de Arduino.
+
+## Laboratorio E · Automatización y robótica
+
+Motor propio `aur.js` (objeto global `AUR`) y copia de EducAppMotor 1.0.0. Prueba `tools/test_pror_aut.py`, puerto 8890, regla A52, grupo `PRORB`.
+
+| Saber | Dónde se trabaja |
+|---|---|
+| E.01 Sensores y actuadores básicos | Clasificador, eco con temperatura e inclinación, y codificador de rueda (simulación 1) |
+| E.02 Componentes, grados de libertad, movimientos y posicionamiento | Robot de dos ruedas (3); brazo de dos articulaciones, grados de libertad y posicionamiento (4) |
+| E.03 Diseño, construcción y control, de manera física | Tres automatismos con circuito, programa y averías (2); teoría de montaje y seguridad. La construcción física queda para el aula |
+| E.04 Iniciación a la inteligencia artificial y big data | Clasificador por vecinos más cercanos, regla frente a aprendizaje y datos de una flota (5) |
+| E.05 Comunicación alámbrica e inalámbrica. Internet de las cosas | Elección de tecnología y datos de una flota (5); teoría |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. La relación con los criterios 2.1, 2.3 y 2.4 es una propuesta de trabajo.
+
+### Qué es propio y qué es de EducAppMotor
+
+- **Propio:** eco, codificador, cinemática de las ruedas y del brazo, clasificador, comunicaciones y calculadora.
+- **EducAppMotor:** el circuito y el programa de los tres automatismos (simulación 2), unidos con `BoardLink`. La copia no se edita.
+
+### Límites conocidos
+
+- El eco se pierde a más de 15° de inclinación y fuera de 2 a 400 cm: valores orientativos de un sensor de aula.
+- Las ruedas no patinan ni aceleran, y el brazo no comprueba si el codo toca el suelo.
+- No se calculan el arranque del motor, el pico al pararlo ni el tiempo de giro del servo. No se ha comparado con un montaje físico.
+- Los 24 ejemplos y las 60 cajas de prueba del clasificador son inventados. Los alcances y velocidades de las tecnologías de comunicación son orientativos.
