@@ -1,0 +1,14 @@
+/* ===== Simulación 5 · Presentar y mejorar ===== */
+(function(){
+clas('fb',PYR.FB,PYR.NFB);const RU={ruA:3,ruB:3,ruC:2,ruD:3,ruE:2};
+function calc(){rot(Object.keys(RU),0);const v=Object.keys(RU).map(rv),r=PYR.nota(v);$('ruFg').innerHTML=FIG.rubrica(v,r);kcards('ruKp',[['Valoración',nf(r.s,2)+' / 10','media ponderada'],['Punto más flojo',r.m+' de 4',r.peor.length+(r.peor.length===1?' criterio':' criterios')]]);
+ $('ruTx').innerHTML=r.m===4?si(true,'Todo al máximo','¿Seguro? Pide a otro equipo que os valore y compara.'):si(r.m>=3,r.m>=3?'Muy buen nivel':'Siguiente paso',`<b>${PYR.RUB[r.peor[0]][0]}.</b> ${PYR.RUB[r.peor[0]][2]}`)}
+oye(RU,calc);
+const ME={meN:'n',meU:'u',meS:'s',meR:'r',meA:'a',meP:'p',meO:'o',meE:'e',meM:'m'},VA=$('meOut').innerHTML,lee=()=>Object.fromEntries(Object.entries(ME).map(([k,c])=>[c,$(k).value])),ul=l=>l.length?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">—</p>',pa=s=>`<p>${esc(s.trim()||'—')}</p>`;
+function prepara(){const o=lee(),f=PYR.memoria(o);$('meTx').innerHTML=f.length?si(false,'Incompleta','Falta: '+f.join(', ')+'.'):si(true,'Completa','Léela en voz alta a alguien de fuera del grupo. Si pregunta algo, añádelo.');
+ $('meOut').innerHTML=`<div class="informe"><h4>Necesidad</h4>${pa(o.n)}<h4>Quién lo usa</h4>${pa(o.u)}<h4>Cómo funciona</h4><p>Mide: ${esc(o.s.trim()||'—')}. Decide: ${esc(o.r.trim()||'—')}. Actúa: ${esc(o.a.trim()||'—')}.</p><h4>Pruebas</h4>${ul(PYR.lin(o.p))}<h4>Sostenibilidad</h4>${pa(o.o)}<h4>Equipo</h4>${ul(PYR.lin(o.e))}<h4>Próxima mejora</h4>${pa(o.m)}</div>`;return o}
+$('meGo').addEventListener('click',prepara);$('meCl').addEventListener('click',()=>{Object.keys(ME).forEach(k=>{$(k).value=''});$('meTx').textContent='';$('meOut').innerHTML=VA});
+$('meIn').addEventListener('click',()=>{const o=IDEAS[IDEAS.length-1];if(!o){$('meTx').innerHTML=si(false,'Sin ideas','Guarda antes una en la simulación 1.');return}const n=PYR.NEC[o.n];$('meN').value=n[0];$('meU').value=n[4][0].toUpperCase()+n[4].slice(1);$('meS').value=PYR.SEN[o.s][0];$('meR').value=PYR.REG[o.r];$('meA').value=PYR.ACT[o.a][0];$('meTx').innerHTML=si(true,'Idea traída','Es la última que guardaste. Completa la regla con sus valores.')});
+$('meDl').addEventListener('click',()=>{const o=prepara(),b=l=>PYR.lin(l).map(x=>'- '+x).join('\n')||'-',v=s=>s.trim()||'-',t=`MEMORIA DEL PROYECTO\n\nNecesidad: ${v(o.n)}\nQuién lo usa: ${v(o.u)}\n\nSensor: ${v(o.s)}\nRegla: ${v(o.r)}\nActuador: ${v(o.a)}\n\nPruebas:\n${b(o.p)}\n\nSostenibilidad: ${v(o.o)}\n\nEquipo:\n${b(o.e)}\n\nPróxima mejora: ${v(o.m)}\n`,u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='memoria_proyecto.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+calc();
+})();
