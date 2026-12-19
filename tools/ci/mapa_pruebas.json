@@ -61,6 +61,7 @@
     "test_dasp_ptd",
     "test_pror_ele",
     "test_pror_prg",
+    "test_pror_aut",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -469,6 +470,13 @@
       "id": "test_pror_prg",
       "path": "tools/test_pror_prg.py",
       "scope": "PROR · laboratorio de programación de robots (bloque D)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pror_aut",
+      "path": "tools/test_pror_aut.py",
+      "scope": "PROR · laboratorio de automatización y robótica (bloque E)",
       "required": true,
       "dependencies": []
     },
@@ -1179,6 +1187,18 @@
       ]
     },
     {
+      "id": "A52",
+      "description": "Laboratorio de automatización y robótica de PROR (rutas desconocidas bajo src/pror/ caen en A20)",
+      "patterns": [
+        "src/pror/automatizacion/"
+      ],
+      "tests": [
+        "test_pror_aut",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1286,6 +1306,9 @@
     "PROR": [
       "test_pror_ele",
       "test_pror_prg"
+    ],
+    "PRORB": [
+      "test_pror_aut"
     ]
   }
 }

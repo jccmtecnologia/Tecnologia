@@ -77,8 +77,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A49": "src/pror/electronica/theory.js",
             "A50": "src/pror/asignatura.json",
             "A51": "src/pror/programacion/theory.js",
+            "A52": "src/pror/automatizacion/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 52)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 53)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -496,6 +497,16 @@ class SelectorRulesTests(unittest.TestCase):
                 for otra in ("test_pror_ele", "test_dasp_dig", "test_dsdo_redes", "test_tei1_cc"):
                     self.assertNotIn(otra, p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A51")
+                self.assertFalse(p["global_required"])
+
+    def test_pror_automatizacion_change_selects_its_own_test_only(self):
+        for path in ("src/pror/automatizacion/theory.js", "src/pror/automatizacion/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_pror_aut", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_pror_ele", "test_pror_prg", "test_dasp_dig", "test_dsdo_redes", "test_tei1_cc"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A52")
                 self.assertFalse(p["global_required"])
 
     def test_pror_shared_config_and_unknown_paths_are_global(self):
