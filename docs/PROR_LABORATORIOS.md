@@ -9,7 +9,7 @@
 | E · Automatización y robótica | `src/pror/automatizacion/` | disponible (PR PROR-3) |
 | B · Diseño 3D y fabricación digital | `src/pror/diseno/` | disponible (PR PROR-4) |
 | F · Desarrollo sostenible en la robótica | `src/pror/sostenible/` | disponible (PR PROR-5) |
-| A · Proceso de resolución de problemas (integrador) | — | previsto |
+| A · Proceso de resolución de problemas (integrador) | `src/pror/proyecto/` | disponible (PR PROR-6) |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de PROR.
 
@@ -147,3 +147,24 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 - No se descuenta nada por reciclar al final, ni se suma la huella de fabricar el robot industrial.
 - La colocación de piezas prueba todas las particiones de la plancha en dos zonas; no garantiza el mejor resultado posible.
 - La ficha de investigación no se guarda ni se envía: se descarga en un archivo de texto. El programa comprueba que esté completa, no que sea cierta.
+
+## Laboratorio A · Proyecto de robótica (integrador)
+
+Motor propio `pyr.js` (objeto global `PYR`), sin EducAppMotor ni código de los otros cinco laboratorios. Prueba `tools/test_pror_pry.py`, puerto 8893, regla A55, grupo `PRORC`.
+
+| Saber | Dónde se trabaja |
+|---|---|
+| A.01 Generación de ideas y su aplicación en sistemas automáticos | Enunciados, máquina de ideas y SCAMPER (simulación 1) |
+| A.02 Proyectos colaborativos y cooperativos para el centro y el entorno | Reparto de tareas y convivencia (2); calendario con imprevistos (3); valoración, comentarios y memoria (5) |
+| A.03 Motivación e interés | Estrategias para salir de un atasco (3) y apartados de teoría propios |
+| A.04 Herramientas digitales de programación y simulación | Simulación de un aula con ventana automática, caza del fallo en cinco programas y elección de herramientas (4) |
+
+Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos. La relación con los criterios 1.1 y 1.2 es una propuesta de trabajo.
+
+### Límites conocidos
+
+- La máquina de ideas juzga con una tabla fija: 22 de 540 mezclas encajan. Una mezcla rechazada puede tener una defensa razonable.
+- El reparto y el calendario usan personas, tareas y duraciones inventadas.
+- El modelo de CO₂ supone aire mezclado por igual, un aula de 150 m³, 18 L por persona y hora y 0,9 renovaciones por hora con la ventana cerrada. El valor de 1000 ppm es una referencia habitual, no un límite legal. No se ha comparado con un medidor.
+- La valoración es una autoevaluación para mejorar, no la calificación de la materia, y no se conecta con F2.
+- Las ideas y la memoria no se guardan ni se envían: la memoria se descarga en un archivo de texto.

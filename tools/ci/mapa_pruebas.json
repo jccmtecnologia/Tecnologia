@@ -64,6 +64,7 @@
     "test_pror_aut",
     "test_pror_d3d",
     "test_pror_sos",
+    "test_pror_pry",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -493,6 +494,13 @@
       "id": "test_pror_sos",
       "path": "tools/test_pror_sos.py",
       "scope": "PROR · laboratorio de robótica sostenible (bloque F)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_pror_pry",
+      "path": "tools/test_pror_pry.py",
+      "scope": "PROR · laboratorio integrador de proyecto de robótica (bloque A)",
       "required": true,
       "dependencies": []
     },
@@ -1239,6 +1247,18 @@
       ]
     },
     {
+      "id": "A55",
+      "description": "Laboratorio integrador de proyecto de robótica de PROR (rutas desconocidas bajo src/pror/ caen en A20)",
+      "patterns": [
+        "src/pror/proyecto/"
+      ],
+      "tests": [
+        "test_pror_pry",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1352,7 +1372,8 @@
       "test_pror_d3d"
     ],
     "PRORC": [
-      "test_pror_sos"
+      "test_pror_sos",
+      "test_pror_pry"
     ]
   }
 }

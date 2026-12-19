@@ -19,6 +19,7 @@
   {"id": "programacion", "block": "D"},
   {"id": "automatizacion", "block": "E"},
   {"id": "diseno", "block": "B"},
-  {"id": "sostenible", "block": "F"}
+  {"id": "sostenible", "block": "F"},
+  {"id": "proyecto", "block": "A"}
  ]
 }
