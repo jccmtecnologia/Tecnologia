@@ -174,7 +174,7 @@ try:
         shutil.copy(os.path.join(D, 'src/curriculo/clm-rd659-2023/dasp.json'), catp)   # se restaura el archivo en la copia temporal
         ok(leer(catp) == leer(os.path.join(D, 'src/curriculo/clm-rd659-2023/dasp.json')), 'el catálogo de DASP queda restaurado en la copia temporal')
     catr = os.path.join(R, 'src/curriculo/clm-d82-2022/pror.json')
-    if ok(os.path.exists(catr), 'existe el catálogo curricular de PROR (borrador) para comprobar que los laboratorios no lo consumen'):
+    if ok(os.path.exists(catr), 'existe el catálogo curricular de PROR para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catr, encoding='utf-8'))
         for el in c['elementos']:   # competencias y criterios: se alteran los textos, no la estructura
             if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']

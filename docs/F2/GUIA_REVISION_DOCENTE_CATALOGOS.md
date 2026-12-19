@@ -76,7 +76,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 ### 4.3 PROR — Proyectos de Robótica, 4.º ESO
 
 - **Archivo:** `src/curriculo/clm-d82-2022/pror.json`
-- **Versión/estado en main:** `0.1.0` / `borrador`.
+- **Versión/estado en main:** `0.2.0` / `publicado` desde el cierre de los laboratorios, con la conformidad general del profesor (decisión del 18-12-2026) y sin cotejo elemento a elemento.
 - **Contenido registrado:** 5 competencias, 12 criterios, 6 bloques y 22 saberes.
 - **Localizador curricular principal:** Decreto 82/2022, DOCM, Anexo II, pp. 24670–24674.
 - **Normas asociadas:** Decreto 82/2022; corrección de errores; Decreto 31/2024.
