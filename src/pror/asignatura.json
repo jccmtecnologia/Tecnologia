@@ -18,6 +18,7 @@
   {"id": "electronica", "block": "C"},
   {"id": "programacion", "block": "D"},
   {"id": "automatizacion", "block": "E"},
-  {"id": "diseno", "block": "B"}
+  {"id": "diseno", "block": "B"},
+  {"id": "sostenible", "block": "F"}
  ]
 }

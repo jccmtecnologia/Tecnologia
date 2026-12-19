@@ -8,7 +8,7 @@
 | D · Pensamiento computacional: programación de sistemas técnicos | `src/pror/programacion/` | disponible (PR PROR-2) |
 | E · Automatización y robótica | `src/pror/automatizacion/` | disponible (PR PROR-3) |
 | B · Diseño 3D y fabricación digital | `src/pror/diseno/` | disponible (PR PROR-4) |
-| F · Desarrollo sostenible en la robótica | — | previsto |
+| F · Desarrollo sostenible en la robótica | `src/pror/sostenible/` | disponible (PR PROR-5) |
 | A · Proceso de resolución de problemas (integrador) | — | previsto |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de PROR.
@@ -125,3 +125,25 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - El plano solo acota las medidas totales y en pantalla no está a escala.
 - Tiempo, masa y coste de impresión son estimaciones: sin aceleraciones, techos interiores ni calentamiento. Todo voladizo de más de 45° cuenta como zona en el aire, también los puentes cortos.
 - Las holguras, el ancho de corte, las densidades y los precios son orientativos. No se ha comparado con una impresora ni con una cortadora reales.
+
+## Laboratorio F · Robótica sostenible
+
+Motor propio `sor.js` (objeto global `SOR`), sin EducAppMotor. Prueba `tools/test_pror_sos.py`, puerto 8892, regla A54, grupo `PRORC`.
+
+| Saber | Dónde se trabaja |
+|---|---|
+| F.01 Sostenibilidad en la selección de materiales y en el diseño de procesos y sistemas | Huella de un robot en diez años, matriz de decisión y las cinco erres (simulación 1); consumo en reposo, panel solar y riego con sensor y previsión (2) |
+| F.02 Fabricación sostenible mediante robots | Aprovechar planchas, comparar una serie a mano y con robot, y efecto rebote (3) |
+| F.03 Contribución de la IA al desarrollo sostenible | Recogida de contenedores con predicción, balance de energía de una IA y ODS (4) |
+
+La simulación 5 trabaja los criterios 5.1 (fuentes fiables y datos contrastados) y 5.2 (mensajes engañosos y ficha de investigación con ventajas, inconvenientes, personas afectadas y fuentes). La relación con los criterios es una propuesta de trabajo.
+
+Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas, 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Los factores de emisión son orientativos y están redondeados (red eléctrica, 0,12 kg de CO₂/kWh; aluminio nuevo, 9 kg/kg; reciclado, 0,6). No sirven para un informe oficial.
+- Los datos del taller, del huerto, de los contenedores y de la IA son inventados. La previsión del tiempo y la predicción de llenado aciertan siempre; en la realidad, no.
+- No se descuenta nada por reciclar al final, ni se suma la huella de fabricar el robot industrial.
+- La colocación de piezas prueba todas las particiones de la plancha en dos zonas; no garantiza el mejor resultado posible.
+- La ficha de investigación no se guarda ni se envía: se descarga en un archivo de texto. El programa comprueba que esté completa, no que sea cierta.

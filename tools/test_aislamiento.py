@@ -84,12 +84,13 @@ try:
            'src/pror/programacion/lab.json', 'src/pror/programacion/theory.js',
            'src/pror/automatizacion/lab.json', 'src/pror/automatizacion/theory.js',
            'src/pror/diseno/lab.json', 'src/pror/diseno/theory.js',
+           'src/pror/sostenible/lab.json', 'src/pror/sostenible/theory.js',
            'tools/test_all.sh', '.github/workflows/pages.yml', 'tools/search_index.js', 'tools/stats.js']
     falta = [r for r in req if not os.path.exists(os.path.join(D, r))]
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_tei1_auto', 'test_tei1_sos', 'test_tei1_proy', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2', 'test_dasp_dig', 'test_dasp_thd', 'test_dasp_nub', 'test_dasp_dat', 'test_dasp_ial', 'test_dasp_ptd', 'test_pror_ele', 'test_pror_prg', 'test_pror_aut', 'test_pror_d3d'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_tei1_auto', 'test_tei1_sos', 'test_tei1_proy', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2', 'test_dasp_dig', 'test_dasp_thd', 'test_dasp_nub', 'test_dasp_dat', 'test_dasp_ial', 'test_dasp_ptd', 'test_pror_ele', 'test_pror_prg', 'test_pror_aut', 'test_pror_d3d', 'test_pror_sos'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
