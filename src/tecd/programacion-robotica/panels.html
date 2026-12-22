@@ -1,0 +1,149 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La <b>casa de maqueta</b> ya tiene paredes, luces y motores. Ahora le falta <b>saber qué hacer</b>: encender la luz cuando oscurece, avisar al móvil o mandar un robot a dar una vuelta. Eso es programar: explicar un plan con tanta claridad que hasta una máquina pueda seguirlo.</p>
+<div class="grid">
+<div class="card"><h3>🔷 Algoritmos</h3><p>Pon pasos en orden y completa los huecos de un diagrama de flujo.</p><div class="formula">leer → ¿…? → actuar</div></div>
+<div class="card"><h3>🐢 Dibujar con bloques</h3><p>Programa una tortuga que dibuja paredes, tejados y un rosetón.</p><div class="formula">repite 4: avanza, gira 90°</div></div>
+<div class="card"><h3>📱 App e inteligencia artificial</h3><p>Programa el mando de una lámpara y enseña a una máquina a reconocer dibujos.</p><div class="formula">cuando… → haz…</div></div>
+<div class="card"><h3>🤖 Control y robots</h3><p>Automatiza una luz, programa una placa, sigue una línea y caza errores.</p><div class="formula">sensor → programa → actuador</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Algoritmos</td><td class="t">Ordenar pasos; dos diagramas con huecos</td><td class="t">Termostato con margen</td></tr>
+<tr><td>2 · Dibujar con bloques</td><td class="t">Secuencias y repeticiones</td><td class="t">Repeticiones anidadas y variables</td></tr>
+<tr><td>3 · App e IA</td><td class="t">Eventos; el mando de la luz</td><td class="t">Enseñar a una máquina con ejemplos</td></tr>
+<tr><td>4 · Control y red</td><td class="t">Elegir el umbral de una luz</td><td class="t">Margen, placa Arduino y averías de red</td></tr>
+<tr><td>5 · Robot y errores</td><td class="t">Sigue-líneas; tres programas con error</td><td class="t">Velocidad y sensores; otros tres programas</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>💪 Aquí equivocarse es parte del trabajo</h3>
+<p>Casi ningún programa funciona a la primera, tampoco los de quienes se dedican a ello. Un error no dice que no valgas: dice <b>dónde mirar</b>. Cambia <b>una sola cosa</b>, prueba otra vez y compara.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C</b>: recorrido por los cinco saberes del bloque.</li>
+<li>Antes de pulsar «Ejecutar», di en voz alta qué crees que va a pasar.</li></ul></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Banco electrónico virtual</h3>
+<p>Si quieres unir un programa con un circuito cableado por ti, el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=arduino-parpadeo" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una <b>demostración independiente</b> que necesita conexión a internet. Su placa y sus piezas son virtuales y no se han comparado con un montaje real.</p></div>
+</section>
+
+<section class="panel" id="algoritmos">
+<h2>Simulación 1 · Algoritmos y diagramas</h2>
+<h3>A · Pon los pasos en orden <span class="niv n1">Base · 1.º</span></h3>
+<p>Un <b>algoritmo</b> es una lista de pasos ordenados que resuelve un problema. Mueve los pasos con las flechas. A veces hay <b>más de un orden correcto</b>.</p>
+<div class="card"><label for="orK">Algoritmo</label><select id="orK"><option value="0">Regar la jardinera</option><option value="1">Dejar la casa cerrada</option></select><p id="orEn"></p>
+<ol class="ords" id="orBox"></ol>
+<div class="playbar"><button class="btn primary" type="button" id="orChk">▶ Probar</button><button class="btn" type="button" id="orRes">↺ Desordenar otra vez</button></div><p id="orOut" role="status"></p></div>
+<h3>B · Diagramas con huecos</h3>
+<p>Elige qué va en los huecos <b>A</b>, <b>B</b> y <b>C</b>. Después, prueba el diagrama con <b>todos</b> los casos. Los dos primeros son de <span class="niv n1">Base · 1.º</span> El termostato, de <span class="niv n3">Ampliación · 3.º</span></p>
+<div class="lab"><div class="card">
+<label for="huK">Diagrama</label><select id="huK"><option value="0">La luz del pasillo</option><option value="1">El contador de visitas</option><option value="2">El termostato con margen</option></select>
+<p id="huEn"></p>
+<label for="hu0">Hueco A</label><select id="hu0"></select><label for="hu1">Hueco B</label><select id="hu1"></select><label for="hu2">Hueco C</label><select id="hu2"></select>
+<div class="playbar"><button class="btn primary" type="button" id="huChk">▶ Probar todos los casos</button><button class="btn" type="button" id="huRes">↺ Empezar de nuevo</button></div>
+<p id="huOut" role="status"></p><div class="tblwrap" id="huTab"></div></div>
+<div class="card"><h3>Diagrama de flujo</h3><div class="svgstage" id="huFig"></div></div></div>
+</section>
+
+<section class="panel" id="dibujar">
+<h2>Simulación 2 · Dibujar con bloques</h2>
+<p>Una tortuga con un lápiz obedece tus bloques. Tienes que cubrir el dibujo <b>azul</b>. Los bloques nuevos se añaden <b>detrás del que esté señalado</b>; si señalas «dentro», se meten en la repetición.</p>
+<div class="lab"><div class="card">
+<label for="toM">Dibujo</label><select id="toM"></select><p id="toEn"></p>
+<div class="vrow"><div><label for="toD">Distancia</label><select id="toD"><option value="10">10 cm</option><option value="20">20 cm</option><option value="30">30 cm</option><option value="40">40 cm</option><option value="50">50 cm</option><option value="60" selected>60 cm</option><option value="0">lado (variable)</option></select></div>
+<div><label for="toG">Ángulo</label><select id="toG"><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option><option value="72">72°</option><option value="90" selected>90°</option><option value="120">120°</option><option value="144">144°</option></select></div>
+<div><label for="toN">Repeticiones</label><select id="toN"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div></div>
+<div class="pal" id="toPal"><button class="btn" type="button" data-b="av">⬆ Avanza</button><button class="btn" type="button" data-b="de">↻ Derecha</button><button class="btn" type="button" data-b="iz">↺ Izquierda</button><button class="btn" type="button" data-b="re">🔁 Repite</button><button class="btn" type="button" data-b="sa">⤴ Salta</button><button class="btn" type="button" data-b="mas">➕ lado + 10</button></div>
+<div class="playbar"><button class="btn" type="button" id="toUp">▲ Subir</button><button class="btn" type="button" id="toDn">▼ Bajar</button><button class="btn" type="button" id="toDel">🗑 Quitar</button><button class="btn" type="button" id="toCl">Vaciar</button></div>
+<div class="blq" id="toProg"></div></div>
+<div class="card"><h3>El papel</h3><div class="svgstage" id="toFig"></div>
+<div class="playbar"><button class="btn primary" type="button" id="toRun">▶ Ejecutar</button><button class="btn" type="button" id="toStep">⏭ Un paso</button><button class="btn" type="button" id="toRes">⏮ Al principio</button></div>
+<div class="playbar"><button class="btn primary" type="button" id="toChk">✔ Comprobar</button><button class="btn" type="button" id="toTip">💡 Pista</button></div>
+<p id="toTxt" role="status"></p>
+<details><summary>El mismo programa en Python</summary><pre class="code" id="toCod" tabindex="0" aria-label="Programa en Python"></pre><p class="muted">Usa la biblioteca <i>turtle</i>. Allí las distancias son píxeles, no centímetros. Puedes copiarlo y ejecutarlo en un ordenador con Python.</p></details></div></div>
+<div class="kgrid" id="toKp"></div>
+</section>
+
+<section class="panel" id="appia">
+<h2>Simulación 3 · App e inteligencia artificial</h2>
+<h3>A · ¿Cuándo ocurre? <span class="niv n1">Base · 1.º</span></h3>
+<p>Una app no va de principio a fin: <b>espera eventos</b> y responde. Elige el evento que pone en marcha cada tarea.</p>
+<div class="card"><h3>Siete tareas</h3><div id="evBox"></div><div class="playbar"><button class="btn primary" type="button" id="evChk">✔ Comprobar</button><button class="btn" type="button" id="evRes">↺ Empezar de nuevo</button></div><p id="evOut" role="status"></p></div>
+<h3>B · El mando de la luz <span class="niv n1">Base · 1.º</span></h3>
+<p>Programa los cuatro eventos. El brillo empieza en 50 y tiene que quedarse <b>siempre</b> entre 0 y 100.</p>
+<div class="lab"><div class="card"><div id="mnBox"></div><div class="playbar"><button class="btn primary" type="button" id="mnChk">✔ Comprobar la app</button><button class="btn" type="button" id="mnRes">↺ Empezar de nuevo</button></div><p id="mnOut" role="status"></p><div class="tblwrap" id="mnTab"></div></div>
+<div class="card"><h3>Pruébala</h3><div class="svgstage" id="mnFig"></div><div class="pal" id="mnPal"><button class="btn" type="button" data-e="1">−</button><button class="btn" type="button" data-e="0">+</button><button class="btn" type="button" data-e="2">Apagar</button><button class="btn" type="button" data-e="3">📳 Agitar</button></div><p id="mnTxt" role="status"></p></div></div>
+<h3>C · Enseña a la máquina <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>La casa obedece a dibujos: un <b>aro</b> enciende la luz, una <b>cruz</b> la apaga y una <b>raya</b> abre la puerta. Nadie le ha dado reglas: compara tu dibujo con los <b>ejemplos</b> que conoce y se queda con el más parecido.</p>
+<div class="lab"><div class="card">
+<label for="iaE">Ejemplos de partida</label><select id="iaE"></select>
+<h3>Lo que ha visto</h3><div class="svgstage" id="iaEj"></div>
+<h3>Tu dibujo</h3><div class="pix" id="iaPix" role="group" aria-label="Cuadrícula de cinco por cinco para dibujar"></div><p id="iaTxt" role="status"></p>
+<label for="iaC">Enséñaselo como…</label><select id="iaC"><option value="o">aro (enciende)</option><option value="x">cruz (apaga)</option><option value="r">raya (abre la puerta)</option></select>
+<div class="playbar"><button class="btn primary" type="button" id="iaAdd">🎓 Añadir como ejemplo</button><button class="btn" type="button" id="iaCl">Borrar el dibujo</button><button class="btn" type="button" id="iaRes">↺ Quitar mis ejemplos</button></div></div>
+<div class="card"><h3>Examen: doce dibujos que no ha visto</h3><div class="svgstage" id="iaFig"></div><p id="iaOut" role="status"></p></div></div>
+<div class="kgrid" id="iaKp"></div>
+<p class="muted">Modelo muy sencillo: cuenta cuántas casillas cambian entre dos dibujos. Los sistemas reales comparan de otras formas y usan muchísimos más ejemplos, pero también dependen de con qué se les ha enseñado. Tus dibujos no se guardan ni se envían.</p>
+</section>
+
+<section class="panel" id="control">
+<h2>Simulación 4 · Control e internet de las cosas</h2>
+<h3>A · La luz del porche</h3>
+<p>Un sensor mide la luz cada cinco minutos, de 0 (oscuro) a 1000. El umbral es de <span class="niv n1">Base · 1.º</span> El margen, de <span class="niv n3">Ampliación · 3.º</span></p>
+<div class="lab"><div class="card">
+<label for="luO">Encender la luz cuando la lectura sea…</label><select id="luO"><option value="&lt;">menor que el umbral</option><option value="&gt;">mayor que el umbral</option></select>
+<label for="luU">Umbral: <b id="luUV">120</b></label><input id="luU" type="range" min="0" max="1000" step="20" value="120">
+<label for="luH">Margen para apagar: <b id="luHV">0</b></label><input id="luH" type="range" min="0" max="200" step="20" value="0">
+<div class="playbar"><button class="btn" type="button" id="luRes">↺ Valores del ejemplo</button></div><p id="luTxt" role="status"></p><pre class="code" id="luCod" tabindex="0" aria-label="Regla de la luz"></pre></div>
+<div class="card"><h3>Un día entero</h3><div class="svgstage" id="luFig"></div></div></div>
+<div class="kgrid" id="luKp"></div>
+<p class="muted">Día inventado: amanece a las 7 y anochece a las 20. Se considera que hace falta luz por debajo de 300. Los pequeños saltos de la curva imitan nubes y sombras.</p>
+<h3>B · Arregla el programa de la placa <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>La placa virtual entiende Arduino. Cada programa tiene algo mal. Prueba, <b>cámbialo</b> y comprueba.</p>
+<div class="lab"><div class="card">
+<label for="paP">Programa</label><select id="paP"></select>
+<p id="paHint"></p><label for="paC">Código</label><textarea id="paC" class="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="paChk">✔ Comprobar</button><button class="btn" type="button" id="paRes">↺ Recuperar el original</button></div>
+<div id="paTxt" role="status"></div></div>
+<div class="card"><h3>La placa</h3><div class="svgstage" id="paFig"></div>
+<div class="chkrow"><label for="paB"><input type="checkbox" id="paB"> <span>Timbre apretado (pin 2)</span></label></div>
+<label for="paV">Lectura del sensor en A0: <b id="paVV">500</b></label><input id="paV" type="range" min="0" max="1023" step="1" value="500">
+<div class="playbar"><button class="btn primary" type="button" id="paRun">▶ Ejecutar</button><button class="btn" type="button" id="paStop">⏹ Parar</button></div>
+<h3>Puerto serie</h3><div class="serie" id="paSer" tabindex="0" aria-label="Texto que envía la placa"></div></div></div>
+<h3>C · ¿Y si se corta internet? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>En la <b>internet de las cosas</b>, los objetos envían y reciben datos por la red. Pero no todos dependen de lo mismo. Elige una avería y predice qué <b>sigue funcionando</b>.</p>
+<div class="lab"><div class="card"><label for="ioF">Avería</label><select id="ioF"></select><div id="ioBox"></div>
+<div class="playbar"><button class="btn primary" type="button" id="ioChk">✔ Comprobar</button><button class="btn" type="button" id="ioRes">↺ Empezar de nuevo</button></div><p id="ioOut" role="status"></p></div>
+<div class="card"><h3>El camino de los mensajes</h3><div class="svgstage" id="ioFig"></div><p class="muted">El móvil del instituto usa la red de datos del teléfono, que en este modelo nunca falla. La placa y las luces se alimentan del enchufe.</p></div></div>
+</section>
+
+<section class="panel" id="robot">
+<h2>Simulación 5 · Robot y caza del error</h2>
+<h3>A · Sigue la línea</h3>
+<p>El robot tiene dos sensores delante. Cada uno dice si debajo hay <b>negro</b> o <b>blanco</b>. Elige qué hace en cada caso. El óvalo es de <span class="niv n1">Base · 1.º</span> Ajustar la velocidad y los sensores, de <span class="niv n3">Ampliación · 3.º</span></p>
+<div class="lab"><div class="card">
+<label for="roK">Circuito</label><select id="roK"><option value="0">El óvalo</option><option value="1">El trébol</option></select>
+<div class="clrow"><label for="ro0">Los dos ven <b>blanco</b></label><select id="ro0"></select></div><div class="clrow"><label for="ro1">Solo el <b>derecho</b> ve negro</label><select id="ro1"></select></div><div class="clrow"><label for="ro2">Solo el <b>izquierdo</b> ve negro</label><select id="ro2"></select></div><div class="clrow"><label for="ro3">Los dos ven <b>negro</b></label><select id="ro3"></select></div>
+<div class="vrow"><div><label for="roV">Velocidad: <b id="roVV">15</b> cm/s</label><input id="roV" type="range" min="5" max="60" step="5" value="15"></div><div><label for="roS">Separación: <b id="roSV">4</b> cm</label><input id="roS" type="range" min="2" max="8" step="1" value="4"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="roRun">▶ Poner en marcha</button><button class="btn" type="button" id="roEnd">⏩ Ver el final</button><button class="btn" type="button" id="roRes">↺ Empezar de nuevo</button></div><p id="roTxt" role="status"></p></div>
+<div class="card"><h3>La pista, desde arriba</h3><div class="svgstage" id="roFig"></div><p class="muted">Sensor rojo: ve negro. Sensor blanco: ve blanco.</p></div></div>
+<div class="kgrid" id="roKp"></div>
+<p class="muted">Modelo simplificado: línea de 2 cm, sensores 4 cm por delante del eje, ruedas que no patinan y diez lecturas por segundo.</p>
+<h3>B · La caza del error</h3>
+<p>Seis programas <b>casi</b> correctos. Mira qué casos fallan, elige <b>un solo cambio</b> y vuelve a probar. Los tres primeros son de <span class="niv n1">Base · 1.º</span> Los demás, de <span class="niv n3">Ampliación · 3.º</span></p>
+<div class="lab"><div class="card"><label for="buK">Programa</label><select id="buK"></select><p id="buEn"></p><pre class="code" id="buCod" tabindex="0" aria-label="Programa"></pre>
+<label for="buF">Cambio que pruebas</label><select id="buF"></select></div>
+<div class="card"><h3>Pruebas</h3><div class="tblwrap" id="buTab"></div><p id="buTxt" role="status"></p><div class="kgrid" id="buKp"></div></div></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🐢 Polígono con la tortuga</h3><div class="vrow"><div><label for="c1n">Número de lados</label><input id="c1n" type="text" value="6" inputmode="numeric"></div><div><label for="c1l">Lado (cm)</label><input id="c1l" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🔁 Vueltas de un bucle</h3><div class="vrow"><div><label for="c2a">Desde</label><input id="c2a" type="text" value="1" inputmode="numeric"></div><div><label for="c2b">Hasta, incluido</label><input id="c2b" type="text" value="10" inputmode="numeric"></div><div><label for="c2p">De … en …</label><input id="c2p" type="text" value="1" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📈 Lectura de un sensor</h3><div class="vrow"><div><label for="c3l">Lectura (0 a 1023)</label><input id="c3l" type="text" value="300" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>💡 Brillo con analogWrite</h3><div class="vrow"><div><label for="c4p">Brillo que quieres (%)</label><input id="c4p" type="text" value="40" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🤖 Ruedas del robot</h3><div class="vrow"><div><label for="c5d">Diámetro de la rueda (cm)</label><input id="c5d" type="text" value="6,5" inputmode="decimal"></div><div><label for="c5r">Vueltas por minuto</label><input id="c5r" type="text" value="60" inputmode="decimal"></div><div><label for="c5s">Distancia (cm)</label><input id="c5s" type="text" value="100" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🧠 Aciertos de una IA</h3><div class="vrow"><div><label for="c6a">Aciertos en la prueba</label><input id="c6a" type="text" value="10" inputmode="numeric"></div><div><label for="c6t">Ejemplos de la prueba</label><input id="c6t" type="text" value="12" inputmode="numeric"></div><div><label for="c6u">Usos previstos</label><input id="c6u" type="text" value="300" inputmode="numeric"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

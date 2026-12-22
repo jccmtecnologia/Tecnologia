@@ -1,0 +1,33 @@
+/* ===== Banco de problemas · programación y robótica (2 por simulación; resultados comprobados con un modelo independiente en tools/test_tecd_prg.py) ===== */
+(function(){
+const P=(id,t,niv,enun,aps,sol,res)=>({id,t,res,html:`<details data-bp="${id}"><summary>Problema ${id} · ${t} <span class="niv n${niv}">${niv===1?'Base · 1.º':'Ampliación · 3.º'}</span> <span class="pts">2,5 p</span></summary><p><b>Enunciado.</b> ${enun}</p><ol type="a">${aps.map(a=>`<li>${a}</li>`).join('')}</ol><h4>Solución</h4><div class="eqb">${sol}</div></details>`});
+LAB.banco={
+ intro:'<p>Dos problemas por simulación, con apartados puntuados (2,5 puntos en total), nivel y solución razonada. Intenta resolver cada problema en tu cuaderno antes de abrir la solución.</p>',
+ groups:[
+ {k:'algoritmos',n:'Simulación 1 · Algoritmos y diagramas',d:'Seguir y probar un algoritmo.',p:[
+  P('1.1','La luz del pasillo',1,'La luz se enciende solo si la lectura es menor que 300 y pasa alguien. En los demás casos, se apaga.',['(1 p) Di si queda encendida o apagada con: luz 250 y pasa alguien; luz 250 y no pasa nadie; luz 300 y pasa alguien.','(0,75 p) ¿Cuántos casos hay al combinar «oscuro o claro» con «pasa alguien o no»? ¿En cuántos se enciende?','(0,75 p) Se añade otra condición: «es de noche en el reloj». ¿Cuántos casos hay ahora?'],
+   'a) <b>Encendida</b>; <b>apagada</b>; <b>apagada</b>, porque 300 no es menor que 300<br>b) 2 · 2 = <b>4 casos</b>; se enciende en <b>1</b><br>c) 2 · 2 · 2 = <b>8 casos</b>','encendida, apagada, apagada; 4 y 1; 8'),
+  P('1.2','El termostato que no descansa',3,'La temperatura del salón va dando estas lecturas: 19,5 · 20,5 · 19,5 · 20,5 · 19,5 · 20,5 °C. La calefacción empieza apagada.',['(1 p) Con un solo umbral (encender si T &lt; 20; si no, apagar), ¿cuántas veces cambia de estado?','(1 p) Con margen (encender por debajo de 19, apagar por encima de 21 y, si no, dejarla como está), ¿cuántas veces cambia?','(0,5 p) ¿Por qué interesa que cambie poco?'],
+   'a) Encendida, apagada, encendida, apagada, encendida, apagada: <b>6 cambios</b><br>b) Ninguna lectura baja de 19 ni pasa de 21: <b>0 cambios</b><br>c) Encender y apagar sin parar <b>gasta la caldera</b> y resulta incómodo','6; 0; se estropea menos')]},
+ {k:'dibujar',n:'Simulación 2 · Dibujar con bloques',d:'Repeticiones y variables.',p:[
+  P('2.1','La ventana de cinco lados',1,'La tortuga tiene que dibujar un pentágono regular de 40 cm de lado.',['(1 p) ¿Cuántos grados gira en cada esquina?','(0,75 p) ¿Cuántos centímetros dibuja en total?','(0,75 p) ¿Cuántos bloques hacen falta sin usar «repite»? ¿Y usándolo?'],
+   'a) 360/5 = <b>72°</b><br>b) 5 · 40 = <b>200 cm</b><br>c) Sin repetir, 5 avances y 5 giros: <b>10 bloques</b>. Con «repite», <b>3 bloques</b>','72°; 200 cm; 10 y 3'),
+  P('2.2','Un caracol más grande',3,'La variable <i>lado</i> empieza en 10. El programa repite 10 veces: avanza <i>lado</i>, gira 90° y suma 10 a <i>lado</i>.',['(0,75 p) ¿Cuánto mide el último trazo?','(1 p) ¿Cuántos centímetros dibuja en total?','(0,75 p) ¿Cuánto vale <i>lado</i> al terminar?'],
+   'a) 10, 20, 30… el décimo mide <b>100 cm</b><br>b) 10 · (10 + 100)/2 = <b>550 cm</b><br>c) Después del último trazo se suma otra vez: <b>110</b>','100 cm; 550 cm; 110')]},
+ {k:'appia',n:'Simulación 3 · App e inteligencia artificial',d:'Límites de una app y nota de una IA.',p:[
+  P('3.1','El brillo que se pasa',1,'En una app, el brillo vale 70. El botón + suma 10 y el botón − resta 10, sin comprobar los límites.',['(0,75 p) Se toca + cinco veces. ¿Cuánto vale el brillo?','(0,75 p) ¿Cuánto debería valer si el máximo es 100?','(1 p) Después se toca − tres veces. Calcula el resultado en la app sin límites y en la corregida.'],
+   'a) 70 + 50 = <b>120</b><br>b) <b>100</b><br>c) Sin límites: 120 − 30 = <b>90</b>. Corregida: 100 − 30 = <b>70</b>','120; 100; 90 y 70'),
+  P('3.2','¿Qué ha dibujado?',3,'Una máquina reconoce dibujos buscando el ejemplo más parecido. En una prueba con 40 dibujos nuevos acierta 34.',['(0,75 p) ¿Qué porcentaje de aciertos tiene?','(0,75 p) ¿Cuántos fallos se esperan en 200 usos?','(1 p) Un dibujo se diferencia en 6 casillas del aro, en 4 de la cruz y en 9 de la raya. ¿Qué responde? ¿Es seguro que acierte?'],
+   'a) 34/40 = <b>85 %</b><br>b) 15 % de 200 = <b>30 fallos</b><br>c) <b>Cruz</b>, la que menos se diferencia. <b>No es seguro</b>: solo es lo más parecido a lo que ha visto','85 %; 30; cruz, no es seguro')]},
+ {k:'control',n:'Simulación 4 · Control e internet de las cosas',d:'Umbrales y mensajes.',p:[
+  P('4.1','Cinco lecturas al anochecer',1,'La luz del porche se enciende si la lectura es menor que 300; si no, se apaga. Empieza apagada y llegan estas lecturas: 420, 310, 290, 305 y 280.',['(1 p) ¿Con qué lecturas queda encendida?','(0,75 p) ¿Cuántas veces cambia de estado?','(0,75 p) ¿Qué pasaría con un umbral de 250?'],
+   'a) Con <b>290</b> y con <b>280</b><br>b) Se enciende, se apaga y se enciende: <b>3 cambios</b><br>c) Ninguna lectura es menor que 250: <b>no se enciende nunca</b>','290 y 280; 3; no se enciende'),
+  P('4.2','El huerto conectado',3,'Un sensor de humedad envía un mensaje de 50 bytes a la nube cada 10 minutos.',['(1 p) ¿Cuántos mensajes manda en un día? ¿Cuántos kilobytes son (1 kB = 1000 bytes)?','(0,75 p) Internet falla durante 3 horas y los mensajes no se guardan. ¿Cuántos se pierden?','(0,75 p) ¿Dónde debe tomarse la decisión de regar para que el huerto no dependa de la conexión?'],
+   'a) 6 · 24 = <b>144 mensajes</b> · 144 · 50 = 7200 bytes = <b>7,2 kB</b><br>b) 6 · 3 = <b>18 mensajes</b><br>c) <b>En la propia placa</b>, que lee el sensor y abre la válvula','144 y 7,2 kB; 18; en la placa')]},
+ {k:'robot',n:'Simulación 5 · Robot y caza del error',d:'Sensores, velocidad y tiempo.',p:[
+  P('5.1','Una vuelta a la pista',1,'Un robot sigue-líneas con dos sensores recorre una pista de 210 cm a 15 cm/s.',['(0,75 p) ¿Cuánto tarda en dar una vuelta?','(0,75 p) ¿Cuántas combinaciones distintas pueden dar sus dos sensores?','(1 p) El sensor izquierdo ve negro y el derecho, blanco. ¿Hacia dónde debe girar? ¿Por qué?'],
+   'a) 210/15 = <b>14 s</b><br>b) 2 · 2 = <b>4</b><br>c) <b>A la izquierda</b>: la línea se ha ido hacia ese lado','14 s; 4; a la izquierda'),
+  P('5.2','Ruedas nuevas',3,'Un robot tiene ruedas de 6 cm de diámetro que giran a 90 vueltas por minuto. Lee sus sensores 10 veces por segundo.',['(1 p) ¿Cuánto avanza en una vuelta de rueda? ¿A qué velocidad va?','(0,75 p) ¿Cuánto tarda en recorrer 2 metros?','(0,75 p) ¿Cuántos centímetros avanza entre dos lecturas?'],
+   'a) π · 6 = <b>18,85 cm</b> · 90/60 = 1,5 vueltas/s · <b>28,27 cm/s</b><br>b) 200/28,27 = <b>7,07 s</b><br>c) 28,27/10 = <b>2,83 cm</b>','18,85 cm y 28,27 cm/s; 7,07 s; 2,83 cm')]}
+ ]};
+})();
