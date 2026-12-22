@@ -70,6 +70,7 @@
     "test_tecd_mat",
     "test_tecd_com",
     "test_tecd_prg",
+    "test_tecd_ent",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -541,6 +542,13 @@
       "id": "test_tecd_prg",
       "path": "tools/test_tecd_prg.py",
       "scope": "TECD · laboratorio de programación y robótica (bloque C)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tecd_ent",
+      "path": "tools/test_tecd_ent.py",
+      "scope": "TECD · laboratorio de entorno digital personal (bloque D)",
       "required": true,
       "dependencies": []
     },
@@ -1367,6 +1375,18 @@
       ]
     },
     {
+      "id": "A62",
+      "description": "Laboratorio de entorno digital personal de TECD (rutas desconocidas bajo src/tecd/ caen en A20)",
+      "patterns": [
+        "src/tecd/entorno-digital/"
+      ],
+      "tests": [
+        "test_tecd_ent",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1491,6 +1511,9 @@
     "TECDB": [
       "test_tecd_com",
       "test_tecd_prg"
+    ],
+    "TECDC": [
+      "test_tecd_ent"
     ]
   }
 }

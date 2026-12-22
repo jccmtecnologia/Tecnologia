@@ -9,7 +9,7 @@
 | A.3 · Materiales y taller | `src/tecd/materiales-taller/` | disponible (PR TECD-3) |
 | B · Comunicación y difusión de ideas | `src/tecd/comunicacion/` | disponible (PR TECD-4) |
 | C · Programación y robótica | `src/tecd/programacion-robotica/` | disponible (PR TECD-5) |
-| D · Entorno digital personal | — | pendiente |
+| D · Entorno digital personal | `src/tecd/entorno-digital/` | disponible (PR TECD-6) |
 | E · Tecnología sostenible | — | pendiente |
 | A · Proyecto (integrador) | — | pendiente |
 
@@ -158,3 +158,36 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - Red: cada servicio funciona o no funciona. El móvil de fuera de casa siempre tiene datos.
 - Robot: ruedas que no patinan ni aceleran, giro con una rueda parada, línea de 2 cm y diez lecturas por segundo. La velocidad a la que pierde la línea es la de este modelo, no la de un robot real.
 - Las recomendaciones sobre asistentes de IA son generales. La edad mínima y las normas dependen de cada servicio y de cada centro.
+
+## Laboratorio D · Entorno digital personal
+
+Motor puro `edp.js` (objeto global `EDP`), sin EducAppMotor. Prueba `tools/test_tecd_ent.py`, puerto 8899, regla A62, grupo `TECDC` (los grupos `TECD` y `TECDB` ya estaban completos).
+
+Trabaja los saberes **D.01** a **D.06** y, sobre todo, los criterios **1.3**, **6.1**, **6.2** y **6.3**. No repite los laboratorios de Dispositivos, Redes y Seguridad de DSDO (aquí no hay binario, direcciones IP, cifrado ni medidor de contraseñas), ni las averías de red del laboratorio C, ni las licencias Creative Commons del laboratorio B.
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · El equipo | Hardware y software; servicio técnico con doce averías | Memoria y programas abiertos |
+| 2 · Conectar | Elegir la conexión; router y banda | Repetidor; archivo en paquetes |
+| 3 · Herramientas | Permisos; avisos del aula virtual | Elegir programa por licencia, requisitos y precio |
+| 4 · Guardar | Ordenar archivos; regla 3-2-1 frente a cinco desastres | Copia completa, diferencial e incremental |
+| 5 · Seguridad y bienestar | Ocho amenazas; qué hacer y a quién acudir | Claves repetidas y segundo paso |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Privacidad y trato de los riesgos
+
+- Todo es simulado, con personas, cuentas y programas inventados. No hay ningún campo de contraseña: las claves son letras, y la calculadora solo pide cuántos símbolos tienen. La prueba lo comprueba.
+- Ciberacoso, sextorsión, imagen sin permiso, contenido inadecuado y engaño de adultos se tratan sin detalles explícitos, sin culpar a quien los sufre y diciendo dónde pedir ayuda.
+- Teléfonos cotejados el 22-12-2026 con páginas y documentos de INCIBE, ANAR y la AEPD: 017 (de 8:00 a 23:00, todos los días), 116 111 y 900 20 20 10 (a cualquier hora) y Canal prioritario de la AEPD. Conviene revisarlos cada curso.
+
+### Límites conocidos
+
+- Averías: una sola causa por caso y resultados siempre claros. Los minutos de cada prueba son orientativos.
+- Memoria: consumos orientativos y paso brusco de fluido a lento al superar la memoria instalada. Los sistemas reales comprimen y descargan parte.
+- Wifi: propagación en el espacio libre más una pérdida fija por pared (10 y 15 dB el tabique; 22 y 30 dB el hormigón), sin reflejos ni interferencias. Velocidades orientativas. El repetidor reparte a la mitad.
+- Paquetes: cabecera de 40 bytes, pérdidas regulares que se repiten una sola vez, sin esperas ni confirmaciones.
+- Avisos: 3 minutos para recuperar la concentración y un máximo de 10 interrupciones por semana son supuestos de aula.
+- Copias: se suponen al día. El pendrive se desconecta después de copiar y el portátil y la mochila duermen en casa. Cada día cambian archivos distintos y la copia completa no se daña.
+- Cuentas: quien controla el correo entra en todas las que no tienen segundo paso, y el segundo paso nunca falla.
+- Los consejos son generales y no sustituyen al protocolo del centro.

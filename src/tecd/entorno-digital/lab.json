@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "entorno-digital",
+ "icon": "💻",
+ "title": "Laboratorio de Entorno Digital Personal",
+ "short": "Entorno digital personal",
+ "printHead": "Tecnología y Digitalización · Bloque D Entorno digital personal",
+ "block": "D",
+ "card": "Pon a punto tu entorno digital: averías paso a paso, memoria, cobertura wifi, paquetes de datos, permisos y avisos, licencias de programas, copias de seguridad, amenazas, cuentas y bienestar digital. Todo con datos inventados.",
+ "saberes": "D. Dispositivos digitales y problemas técnicos sencillos. Comunicación digital y tecnologías inalámbricas. Plataformas de aprendizaje. Herramientas de creación y propiedad intelectual. Organización y copias de seguridad. Seguridad en la red y bienestar digital.",
+ "criterio": "1.3, 6.1, 6.2 y 6.3",
+ "docTitle": "Laboratorio de Entorno Digital Personal · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque D de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): hardware y software, averías, wifi, paquetes, permisos, licencias de programas, copias de seguridad, amenazas, contraseñas y bienestar digital, con teoría, test y retos.",
+ "h1": "💻 Laboratorio de Entorno Digital Personal",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque D. Equipos, conexiones, programas, archivos y cuentas que funcionan bien y no te dan disgustos.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque D<br>Uso educativo. Las personas, las cuentas y los programas son inventados. No se piden ni se guardan datos personales ni contraseñas.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría D"},
+  {"id": "equipos", "label": "El equipo"},
+  {"id": "conectar", "label": "Conectar"},
+  {"id": "herramientas", "label": "Herramientas"},
+  {"id": "guardar", "label": "Guardar"},
+  {"id": "seguridad", "label": "Seguridad y bienestar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Entorno digital personal",
+  "p": "Hardware y software, averías, memoria, conexiones sin cable, cobertura wifi, paquetes, plataformas, permisos, licencias, organización, copias de seguridad, amenazas, contraseñas y bienestar digital, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["edp.js"],
+ "scripts": ["util.js", "edp.js", "figs.js", "sims_equipos.js", "sims_conectar.js", "sims_herramientas.js", "sims_guardar.js", "sims_seguridad.js", "sims_calculos.js"]
+}

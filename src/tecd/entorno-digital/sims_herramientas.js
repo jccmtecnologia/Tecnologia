@@ -1,0 +1,19 @@
+/* ===== Simulación 3 · Herramientas ===== */
+(function(){
+opta('peA',EDP.APS.map((a,i)=>[i,a[0]]));const nom=l=>l.map(i=>EDP.PER[i].toLowerCase()).join(', '),P=EDP.PER.map((_,i)=>'pe'+i);
+function pe(){const a=rv('peA'),on=P.map(k=>$(k).checked),o=EDP.permisos({a,on});$('peFig').innerHTML=FIG.permF({a,on});
+ kcards('peKp',[['Permisos dados',o.n,'de 6'],['Faltan',o.f.length,o.f.length?'así no funciona':'puede trabajar'],['Sobran',o.s.length,o.s.length?'los pide sin necesidad':'ninguno de más']]);
+ $('peTxt').innerHTML=({falta:'<span class="pill ko">No funcionará</span> Le falta algo imprescindible. ',sobra:`<span class="pill ko">Demasiados permisos</span> No necesita: ${nom(o.s)}. `,opc:`<span class="pill ok">Aceptable</span> Funciona. Es opcional: ${nom(o.o)}. `,justo:'<span class="pill ok">Lo justo</span> Ni uno más de los necesarios. '}[o.e])+(o.e==='falta'?'':EDP.APS[a][3])}
+const cero=()=>{P.forEach((k,i)=>{$(k).checked=true});pe()};$('peA').addEventListener('change',cero);P.forEach(k=>$(k).addEventListener('change',pe));$('peRes').addEventListener('click',cero);cero();
+const N=EDP.AVI.map((_,i)=>'nt'+i);N.forEach(k=>opta(k,EDP.MOD));
+function nt(){const m=N.map(k=>$(k).value),o=EDP.avisos(m);$('ntFig').innerHTML=FIG.avisosF(m);
+ kcards('ntKp',[['Interrupciones',o.int,'por semana'],['Tiempo perdido',o.min+' min','3 min para volver a concentrarte'],['En el resumen',o.res,'avisos, una vez al día'],['No te llegan',o.per,'avisos que te servían']]);
+ $('ntTxt').innerHTML={pierde:'<span class="pill ko">Se te escapará algo importante</span> Has desactivado un aviso que no puede esperar.',tarde:'<span class="pill ko">Puedes enterarte tarde</span> Un cambio de fecha o un mensaje del profesorado no debería esperar al resumen.',mucho:'<span class="pill ko">Demasiadas interrupciones</span> Pasa al resumen lo que puede esperar.',util:'<span class="pill ko">Te pierdes cosas útiles</span> Mejor en el resumen que desactivado.',bien:'<span class="pill ok">Bien configurado</span> Te enteras de lo importante y trabajas con calma.'}[o.e]}
+N.forEach(k=>$(k).addEventListener('change',nt));const n0=()=>{N.forEach(k=>{$(k).value='m'});nt()};$('ntRes').addEventListener('click',n0);n0();
+opta('swS',EDP.SIS);const E={swS:'W',swO:true,swA:false,swL:false,swG:1000,swN:5,swM:9},si=(b,t)=>`<td class="${b?'ok':'ko'}">${b?'✔':'✘'}${t?' '+t:''}</td>`,eu=x=>x?nf(x,0)+' €':'gratis';
+function sw(){const q={s:$('swS').value,off:$('swO').checked,ad:$('swA').checked,ab:$('swL').checked,G:rv('swG'),n:rv('swN'),m:rv('swM')},o=EDP.programas(q);['swG','swN','swM'].forEach(k=>{$(k+'V').textContent=nf(rv(k),0)});
+ $('swTab').innerHTML=`<table><thead><tr><th>Programa</th><th class="t">Licencia</th><th>Sistema</th><th>Espacio</th><th>Sin conexión</th><th>Sin publicidad</th><th>Código abierto</th><th>Precio</th></tr></thead><tbody>${EDP.PRG.map((p,i)=>{const r=o.l[i];return `<tr${r.ok?' class="cur"':''}><td>${p[0]}</td><td class="t">${p[1]}</td>${si(r.sis)}${si(r.esp,p[3]?nf(p[3],0)+' MB':'web')}${si(p[4])}${si(!p[5])}${si(p[6])}<td>${eu(r.eur)}</td></tr>`}).join('')}</tbody></table>`;
+ kcards('swKp',[['Programas que sirven',o.n+' de 5','cumplen todo lo que pides'],['El más barato',o.mej?o.mej.nom:'ninguno',o.mej?eu(o.mej.eur)+' en total':'quita alguna condición'],['La suscripción costaría',eu(o.l[3].eur),`${plu(q.n,'equipo','equipos')}, ${plu(q.m,'mes','meses')}`]]);
+ $('swTxt').innerHTML=!o.n?'<span class="pill ko">Ninguno cumple todo</span> Mira qué condición es de verdad imprescindible.':`<span class="pill ok">Hay dónde elegir</span> ${o.n===1?'Solo sirve':'Sirven'}: ${o.l.filter(x=>x.ok).map(x=>x.nom).join(', ')}.${o.mej.nom==='Estudio 30'&&!o.mej.eur?' Ojo: la prueba caduca a los 30 días.':''}`}
+Object.keys(E).forEach(k=>$(k).addEventListener('input',sw));$('swRes').addEventListener('click',()=>{pon(E);sw()});pon(E);sw();
+})();

@@ -1,0 +1,157 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>El grupo de la <b>casa de maqueta</b> trabaja con portátiles, móviles, una nube y un montón de archivos. Tu misión: que todo funcione, que <b>nada se pierda</b> y que nadie lo pase mal.</p>
+<div class="grid">
+<div class="card"><h3>🛠️ El equipo</h3><p>Haz de servicio técnico: prueba, descarta causas y encuentra la avería antes de tocar nada.</p><div class="formula">observar → probar → descartar</div></div>
+<div class="card"><h3>📶 Conectar</h3><p>Coloca el router para que la señal llegue a toda la casa y mira cómo viaja un archivo en trozos.</p><div class="formula">más paredes, menos señal</div></div>
+<div class="card"><h3>🧩 Herramientas</h3><p>Da solo los permisos necesarios, calma los avisos y elige programas sin gastar de más.</p><div class="formula">lo justo, y ni un permiso más</div></div>
+<div class="card"><h3>💾 Guardar y proteger</h3><p>Ordena los archivos, haz copias que resistan un desastre y corta el efecto dominó de las claves repetidas.</p><div class="formula">copias: 3 - 2 - 1</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · El equipo</td><td class="t">Hardware y software; servicio técnico</td><td class="t">Memoria y programas abiertos</td></tr>
+<tr><td>2 · Conectar</td><td class="t">Elegir la conexión; cobertura wifi</td><td class="t">Paquetes de datos; el repetidor</td></tr>
+<tr><td>3 · Herramientas</td><td class="t">Permisos; avisos del aula virtual</td><td class="t">Licencias y precio de los programas</td></tr>
+<tr><td>4 · Guardar</td><td class="t">Ordenar archivos; regla 3-2-1</td><td class="t">Completa, diferencial e incremental</td></tr>
+<tr><td>5 · Seguridad y bienestar</td><td class="t">Amenazas; qué hacer y a quién acudir</td><td class="t">Claves repetidas y segundo paso</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>🔒 Aquí no hace falta ningún dato tuyo</h3>
+<p>Las personas, las cuentas y los programas son <b>ficticios</b>. Este laboratorio <b>no pide ni guarda contraseñas</b>, y nada de lo que marques se envía a nadie. No escribas datos personales en ninguna casilla.</p></div>
+<div class="card" style="margin-top:14px"><h3>🤝 Si algo te preocupa de verdad</h3>
+<p>Cuéntaselo a una <b>persona adulta de confianza</b> o en el instituto. También puedes llamar gratis:</p>
+<ul><li><b>116 111</b> o <b>900 20 20 10</b>, teléfono ANAR para menores, a cualquier hora.</li>
+<li><b>017</b>, ayuda en ciberseguridad del INCIBE, todos los días de 8:00 a 23:00.</li>
+<li><b>112</b>, si hay peligro inmediato.</li></ul></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido por los seis saberes del bloque.</li></ul></div>
+</section>
+
+<section class="panel" id="equipos">
+<h2>Simulación 1 · El equipo</h2>
+<h3>A · ¿Qué es cada cosa? <span class="niv n1">Base · 1.º</span></h3>
+<p>El <b>hardware</b> es lo que se puede tocar. El <b>software</b>, los programas. Clasifica cada elemento por lo que hace.</p>
+<div class="card"><h3>Ocho elementos</h3><div id="pzBox"></div><div class="playbar"><button class="btn primary" type="button" id="pzChk">✔ Comprobar</button><button class="btn" type="button" id="pzRes">↺ Empezar de nuevo</button></div><p id="pzOut" role="status"></p></div>
+<h3>B · Servicio técnico <span class="niv n1">Base · 1.º</span></h3>
+<p>Llega un equipo que falla. Haz pruebas: cada una <b>descarta</b> algunas causas. Cuando solo quede una, elígela.</p>
+<div class="lab"><div class="card">
+<div><label for="avQ">Qué falla</label><select id="avQ"></select></div><div><label for="avC">Caso</label><select id="avC"></select></div><p id="avT"></p><div class="prub" id="avP"></div><div><label for="avD">Tu diagnóstico</label><select id="avD"></select></div><div class="playbar"><button class="btn" type="button" id="avRes">↺ Empezar de nuevo</button></div>
+<p id="avTxt" role="status"></p></div>
+<div class="card"><h3>Causas que aún caben</h3><ol class="segl" id="avL"></ol><p class="muted">Un buen técnico empieza por lo rápido y no cambia dos cosas a la vez: si lo hace, no sabe cuál era la culpable.</p></div></div>
+<div class="kgrid" id="avKp"></div>
+<h3>C · ¿Cabe todo en la memoria? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Cada programa abierto ocupa sitio en la <b>memoria RAM</b>. Si no cabe, el equipo usa el disco y se vuelve lento.</p>
+<div class="lab"><div class="card">
+<div><label for="raM">Memoria del equipo</label><select id="raM"></select></div><div class="chkrow"><label for="ra0"><input type="checkbox" id="ra0"> <span>Navegador con 10 pestañas (2 GB)</span></label><label for="ra1"><input type="checkbox" id="ra1"> <span>Videollamada (1 GB)</span></label><label for="ra2"><input type="checkbox" id="ra2"> <span>Hoja de cálculo (0,5 GB)</span></label><label for="ra3"><input type="checkbox" id="ra3"> <span>Música (0,3 GB)</span></label><label for="ra4"><input type="checkbox" id="ra4"> <span>Editor de fotos (2,5 GB)</span></label><label for="ra5"><input type="checkbox" id="ra5"> <span>CAD en 3D (3,5 GB)</span></label><label for="ra6"><input type="checkbox" id="ra6"> <span>Videojuego (6 GB)</span></label></div><div class="playbar"><button class="btn" type="button" id="raRes">↺ Valores del ejemplo</button></div>
+<p id="raTxt" role="status"></p></div>
+<div class="card"><h3>Reparto de la memoria</h3><div class="svgstage" id="raFig"></div></div></div>
+<div class="kgrid" id="raKp"></div>
+<p class="muted">Consumos orientativos. El sistema operativo ocupa 3 GB. Los sistemas reales comprimen y descargan parte de la memoria, así que el paso de fluido a lento es más suave.</p>
+</section>
+
+<section class="panel" id="conectar">
+<h2>Simulación 2 · Conectar</h2>
+<h3>A · ¿Con qué se conecta? <span class="niv n1">Base · 1.º</span></h3>
+<p>Piensa en la <b>distancia</b>, en la velocidad y en si el aparato se mueve.</p>
+<div class="card"><h3>Ocho situaciones</h3><div id="tcBox"></div><div class="playbar"><button class="btn primary" type="button" id="tcChk">✔ Comprobar</button><button class="btn" type="button" id="tcRes">↺ Empezar de nuevo</button></div><p id="tcOut" role="status"></p></div>
+<h3>B · El router, en su sitio <span class="niv n1">Base · 1.º</span></h3>
+<p>Elige dónde poner el router y la <b>banda</b>. La de 5 GHz es más rápida, pero le cuesta más atravesar paredes. El repetidor es de <span class="niv n3">Ampliación · 3.º</span>.</p>
+<div class="lab"><div class="card">
+<div><label for="wfR">Router en</label><select id="wfR"></select></div><div><label for="wfK">Banda</label><select id="wfK"></select></div><div><label for="wfP">Repetidor en</label><select id="wfP"></select></div><div class="playbar"><button class="btn" type="button" id="wfRes">↺ Valores del ejemplo</button></div>
+<p id="wfTxt" role="status"></p></div>
+<div class="card"><h3>La casa, vista desde arriba</h3><div class="svgstage" id="wfFig"></div></div></div>
+<div class="kgrid" id="wfKp"></div>
+<p class="muted">La señal se mide en dBm: cuanto más cerca de 0, mejor. −50 es mejor que −80. Velocidades y pérdidas en las paredes, orientativas.</p>
+<h3>C · Un archivo en trozos <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Por la red no viaja el archivo entero, sino en <b>paquetes</b>. Cada uno lleva 40 bytes de cabecera con el origen, el destino y su número. Los que se pierden se vuelven a enviar.</p>
+<div class="lab"><div class="card">
+<div><label for="pqT">Archivo: <b id="pqTV">100</b> kB</label><input id="pqT" type="range" min="1" max="500" step="1" value="100"></div><div><label for="pqC">Datos en cada paquete: <b id="pqCV">1400</b> bytes</label><input id="pqC" type="range" min="200" max="1400" step="100" value="1400"></div><div><label for="pqQ">Paquetes que se pierden</label><select id="pqQ"></select></div><div><label for="pqV">Velocidad: <b id="pqVV">10</b> Mb/s</label><input id="pqV" type="range" min="1" max="100" step="1" value="10"></div><div class="playbar"><button class="btn" type="button" id="pqRes">↺ Valores del ejemplo</button></div>
+<p id="pqTxt" role="status"></p></div>
+<div class="card"><h3>El viaje</h3><div class="svgstage" id="pqFig"></div></div></div>
+<div class="kgrid" id="pqKp"></div>
+</section>
+
+<section class="panel" id="herramientas">
+<h2>Simulación 3 · Herramientas</h2>
+<h3>A · Permisos <span class="niv n1">Base · 1.º</span></h3>
+<p>Una aplicación recién instalada lo pide <b>todo</b>. Quita lo que no necesita para hacer su trabajo.</p>
+<div class="lab"><div class="card">
+<div><label for="peA">Aplicación</label><select id="peA"></select></div><div class="chkrow"><label for="pe0"><input type="checkbox" id="pe0"> <span>Cámara</span></label><label for="pe1"><input type="checkbox" id="pe1"> <span>Micrófono</span></label><label for="pe2"><input type="checkbox" id="pe2"> <span>Ubicación</span></label><label for="pe3"><input type="checkbox" id="pe3"> <span>Contactos</span></label><label for="pe4"><input type="checkbox" id="pe4"> <span>Archivos</span></label><label for="pe5"><input type="checkbox" id="pe5"> <span>Notificaciones</span></label></div><div class="playbar"><button class="btn" type="button" id="peRes">↺ Darle todos los permisos</button></div>
+<p id="peTxt" role="status"></p></div>
+<div class="card"><h3>Ajustes del móvil</h3><div class="svgstage" id="peFig"></div></div></div>
+<div class="kgrid" id="peKp"></div>
+<h3>B · Los avisos del aula virtual <span class="niv n1">Base · 1.º</span></h3>
+<p>Decide cómo te llega cada aviso. El objetivo: enterarte de lo importante con <b>10 interrupciones por semana</b> como máximo.</p>
+<div class="lab"><div class="card">
+<div><label for="nt0">Tareas nuevas y cambios de fecha (5 por semana)</label><select id="nt0"></select></div><div><label for="nt1">Mensajes del profesorado (3 por semana)</label><select id="nt1"></select></div><div><label for="nt2">Notas publicadas (2 por semana)</label><select id="nt2"></select></div><div><label for="nt3">Foro de la clase (20 por semana)</label><select id="nt3"></select></div><div><label for="nt4">Novedades y publicidad (15 por semana)</label><select id="nt4"></select></div><div class="playbar"><button class="btn" type="button" id="ntRes">↺ Todo al momento</button></div>
+<p id="ntTxt" role="status"></p></div>
+<div class="card"><h3>Tu semana</h3><div class="svgstage" id="ntFig"></div></div></div>
+<div class="kgrid" id="ntKp"></div>
+<h3>C · ¿Qué programa instalamos? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El grupo necesita un editor de imágenes. Marca lo que es <b>imprescindible</b> y compara el precio total.</p>
+<div class="card">
+<div><label for="swS">Sistema operativo</label><select id="swS"></select></div><div class="chkrow"><label for="swO"><input type="checkbox" id="swO"> <span>Tiene que funcionar sin conexión</span></label><label for="swA"><input type="checkbox" id="swA"> <span>No queremos publicidad</span></label><label for="swL"><input type="checkbox" id="swL"> <span>Queremos poder cambiar el programa (código abierto)</span></label></div>
+<div class="vrow"><div><label for="swG">Espacio libre: <b id="swGV">1000</b> MB</label><input id="swG" type="range" min="0" max="5000" step="100" value="1000"></div><div><label for="swN">Equipos: <b id="swNV">5</b></label><input id="swN" type="range" min="1" max="30" step="1" value="5"></div><div><label for="swM">Meses de uso: <b id="swMV">9</b></label><input id="swM" type="range" min="1" max="24" step="1" value="9"></div></div>
+<div class="playbar"><button class="btn" type="button" id="swRes">↺ Valores del ejemplo</button></div><p id="swTxt" role="status"></p><div class="tblwrap" id="swTab"></div></div>
+<div class="kgrid" id="swKp"></div>
+<p class="muted">En el móvil, desliza la tabla hacia los lados para verla entera. Programas y precios inventados: FotoPro, 12 € al mes por equipo; Estudio 30, gratis el primer mes y después 40 € por equipo, una sola vez.</p>
+</section>
+
+<section class="panel" id="guardar">
+<h2>Simulación 4 · Guardar</h2>
+<h3>A · Cada archivo en su carpeta <span class="niv n1">Base · 1.º</span></h3>
+<p>La carpeta de descargas del grupo es un caos. Manda cada archivo a su sitio.</p>
+<div class="card"><h3>Ocho archivos</h3><div id="arBox"></div><div class="playbar"><button class="btn primary" type="button" id="arChk">✔ Comprobar</button><button class="btn" type="button" id="arRes">↺ Empezar de nuevo</button></div><p id="arOut" role="status"></p></div>
+<h3>B · La regla 3-2-1 <span class="niv n1">Base · 1.º</span></h3>
+<p><b>3</b> ejemplares, en <b>2</b> tipos de soporte, con <b>1</b> fuera de casa. Añade copias hasta que el trabajo resista los cinco desastres.</p>
+<div class="lab"><div class="card">
+<div class="chkrow"><label for="cpU"><input type="checkbox" id="cpU"> <span>Copia en el pendrive de la mochila</span></label><label for="cpD"><input type="checkbox" id="cpD"> <span>Copia en un disco externo, en casa</span></label><label for="cpE"><input type="checkbox" id="cpE"> <span>Dejo ese disco siempre enchufado al portátil</span></label><label for="cpI"><input type="checkbox" id="cpI"> <span>Copia en un equipo del instituto</span></label></div><div><label for="cpN">Nube</label><select id="cpN"></select></div><div class="playbar"><button class="btn" type="button" id="cpRes">↺ Valores del ejemplo</button></div>
+<p id="cpTxt" role="status"></p></div>
+<div class="card"><h3>Dónde está tu trabajo</h3><div class="svgstage" id="cpFig"></div><div class="tblwrap" id="cpTab"></div></div></div>
+<div class="kgrid" id="cpKp"></div>
+<p class="muted">Se supone que el portátil y la mochila duermen en casa y que las copias están al día. Muchas nubes reales guardan una papelera o un historial durante unos días: compruébalo en la tuya.</p>
+<h3>C · Tres formas de copiar <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El domingo se hace una copia <b>completa</b>. Las noches siguientes se elige una estrategia. ¿Qué hace falta para recuperar el trabajo?</p>
+<div class="lab"><div class="card">
+<div><label for="rpE">Estrategia</label><select id="rpE"></select></div><div class="vrow"><div><label for="rpF">Copia completa: <b id="rpFV">50</b> GB</label><input id="rpF" type="range" min="10" max="200" step="10" value="50"></div><div><label for="rpC">Cambia cada día: <b id="rpCV">2</b> GB</label><input id="rpC" type="range" min="1" max="10" step="1" value="2"></div></div><div class="vrow"><div><label for="rpD">Días desde el domingo: <b id="rpDV">5</b></label><input id="rpD" type="range" min="0" max="6" step="1" value="5"></div><div><label for="rpV">Velocidad del disco: <b id="rpVV">40</b> MB/s</label><input id="rpV" type="range" min="10" max="200" step="10" value="40"></div></div><div><label for="rpX">Copia dañada: <b id="rpXV">ninguna</b></label><input id="rpX" type="range" min="0" max="6" step="1" value="0"></div><div class="playbar"><button class="btn" type="button" id="rpRes">↺ Valores del ejemplo</button></div>
+<p id="rpTxt" role="status"></p></div>
+<div class="card"><h3>Las copias de la semana</h3><div class="svgstage" id="rpFig"></div></div></div>
+<div class="kgrid" id="rpKp"></div>
+<p class="muted">Diferencial: guarda lo que ha cambiado desde la completa. Incremental: solo lo que ha cambiado desde la copia anterior. Se supone que cada día cambian archivos distintos.</p>
+</section>
+
+<section class="panel" id="seguridad">
+<h2>Simulación 5 · Seguridad y bienestar</h2>
+<h3>A · Ponle nombre a la amenaza <span class="niv n1">Base · 1.º</span></h3>
+<p>Saber cómo se llama ayuda a buscar cómo defenderse.</p>
+<div class="card"><h3>Ocho casos</h3><div id="amBox"></div><div class="playbar"><button class="btn primary" type="button" id="amChk">✔ Comprobar</button><button class="btn" type="button" id="amRes">↺ Empezar de nuevo</button></div><p id="amOut" role="status"></p></div>
+<h3>B · ¿Qué harías? <span class="niv n1">Base · 1.º</span></h3>
+<p>Son historias <b>inventadas</b>. Elige una y marca los pasos que darías. Si alguna se parece a algo que te pasa, no tienes que resolverlo tú solo o tú sola.</p>
+<div class="lab"><div class="card">
+<div><label for="ayS">Situación</label><select id="ayS"></select></div><p id="ayT"></p><div class="chkrow"><label for="ay0"><input type="checkbox" id="ay0"> <span>Se lo cuento a una persona adulta de confianza</span></label><label for="ay1"><input type="checkbox" id="ay1"> <span>Guardo pruebas, sin enviárselas a nadie más</span></label><label for="ay2"><input type="checkbox" id="ay2"> <span>Bloqueo y denuncio en la plataforma</span></label><label for="ay3"><input type="checkbox" id="ay3"> <span>Pido que lo retiren</span></label><label for="ay4"><input type="checkbox" id="ay4"> <span>Contesto con insultos</span></label><label for="ay5"><input type="checkbox" id="ay5"> <span>Pago o hago lo que me piden</span></label><label for="ay6"><input type="checkbox" id="ay6"> <span>Se lo reenvío a mis amistades</span></label><label for="ay7"><input type="checkbox" id="ay7"> <span>Lo borro todo y no digo nada</span></label></div><div class="playbar"><button class="btn primary" type="button" id="ayChk">Ver si ayuda</button><button class="btn" type="button" id="ayRes">↺ Quitar todo</button></div>
+<p id="ayTxt" role="status"></p></div>
+<div class="card"><h3>A quién acudir</h3><div class="svgstage" id="ayFig"></div><p><b>116 111</b> y <b>900 20 20 10</b>: ANAR, para menores, a cualquier hora. <b>017</b>: ciberseguridad, de 8:00 a 23:00. <b>112</b>: peligro inmediato. Las llamadas son gratuitas.</p></div></div>
+<div class="kgrid" id="ayKp"></div>
+<h3>C · Efecto dominó <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Nora tiene cinco cuentas. Una de esas empresas sufre un robo de datos y su clave queda <b>al descubierto</b>. ¿Cuántas cuentas caen? Aquí las claves son solo letras.</p>
+<div class="lab"><div class="card">
+<div class="ctas" id="cuBox"></div><div><label for="cuL">Quién sufre el robo de datos</label><select id="cuL"></select></div><div class="playbar"><button class="btn" type="button" id="cuRes">↺ Valores del ejemplo</button></div>
+<p id="cuTxt" role="status"></p></div>
+<div class="card"><h3>Las cuentas de Nora</h3><div class="svgstage" id="cuFig"></div></div></div>
+<div class="kgrid" id="cuKp"></div>
+<p class="muted">Quien controla el correo puede pedir «he olvidado mi contraseña» en las demás cuentas. Se supone que el segundo paso no depende del correo y que nadie se lo entrega al atacante.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>💾 ¿Caben los archivos?</h3><div class="vrow"><div><label for="c1n">Archivos</label><input id="c1n" type="text" value="250" inputmode="decimal"></div><div><label for="c1m">Tamaño de cada uno (MB)</label><input id="c1m" type="text" value="4" inputmode="decimal"></div><div><label for="c1g">Espacio libre (GB)</label><input id="c1g" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📦 Paquetes</h3><div class="vrow"><div><label for="c2t">Archivo (kB)</label><input id="c2t" type="text" value="100" inputmode="decimal"></div><div><label for="c2c">Datos por paquete (bytes)</label><input id="c2c" type="text" value="1400" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>💶 Precio de una suscripción</h3><div class="vrow"><div><label for="c3p">Precio al mes (€)</label><input id="c3p" type="text" value="12" inputmode="decimal"></div><div><label for="c3n">Equipos</label><input id="c3n" type="text" value="5" inputmode="decimal"></div><div><label for="c3m">Meses</label><input id="c3m" type="text" value="9" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔑 Claves posibles</h3><div class="vrow"><div><label for="c4l">Longitud de la clave</label><input id="c4l" type="text" value="8" inputmode="decimal"></div><div><label for="c4s">Símbolos distintos</label><input id="c4s" type="text" value="26" inputmode="decimal"></div><div><label for="c4v">Intentos por segundo</label><input id="c4v" type="text" value="1000000" inputmode="decimal"></div></div><p class="muted">No escribas ninguna clave: solo cuántos símbolos tiene.</p><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>📱 Tiempo de pantalla</h3><div class="vrow"><div><label for="c5m">Minutos al día</label><input id="c5m" type="text" value="120" inputmode="decimal"></div><div><label for="c5d">Días por semana</label><input id="c5d" type="text" value="7" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>⏱️ Duración de una copia</h3><div class="vrow"><div><label for="c6g">Tamaño (GB)</label><input id="c6g" type="text" value="50" inputmode="decimal"></div><div><label for="c6v">Velocidad (MB/s)</label><input id="c6v" type="text" value="40" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

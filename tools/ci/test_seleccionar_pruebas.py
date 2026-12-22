@@ -87,8 +87,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A59": "src/tecd/materiales-taller/theory.js",
             "A60": "src/tecd/comunicacion/theory.js",
             "A61": "src/tecd/programacion-robotica/theory.js",
+            "A62": "src/tecd/entorno-digital/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 62)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 63)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -608,6 +609,16 @@ class SelectorRulesTests(unittest.TestCase):
                 for otra in ("test_tecd_ele", "test_tecd_est", "test_tecd_mat", "test_tecd_com", "test_pror_prg", "test_dasp_dig", "test_dsdo_redes", "test_tei1_prog"):
                     self.assertNotIn(otra, p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A61")
+                self.assertFalse(p["global_required"])
+
+    def test_tecd_entorno_change_selects_its_own_test_only(self):
+        for path in ("src/tecd/entorno-digital/theory.js", "src/tecd/entorno-digital/edp.js", "src/tecd/entorno-digital/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tecd_ent", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_tecd_ele", "test_tecd_est", "test_tecd_mat", "test_tecd_com", "test_tecd_prg", "test_dsdo_seguridad", "test_dsdo_dispositivos", "test_dasp_dig"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A62")
                 self.assertFalse(p["global_required"])
 
     def test_tecd_shared_config_and_unknown_paths_are_global(self):
