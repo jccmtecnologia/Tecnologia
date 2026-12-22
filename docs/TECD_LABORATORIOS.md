@@ -5,7 +5,7 @@
 | Bloque | Laboratorio | Estado |
 |---|---|---|
 | A.1 · Electricidad y electrónica básica | `src/tecd/electricidad/` | disponible (PR TECD-1) |
-| A · Estructuras y mecanismos | — | pendiente |
+| A.2 · Estructuras y mecanismos | `src/tecd/estructuras-mecanismos/` | disponible (PR TECD-2) |
 | A · Materiales y taller | — | pendiente |
 | B · Comunicación y difusión de ideas | — | pendiente |
 | C · Programación y robótica | — | pendiente |
@@ -53,3 +53,28 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - Potencias de los aparatos, precio de la energía y máximo de la regleta (3500 W): orientativos.
 - LDR de 10 kΩ a 10 lux y pendiente 0,7; transistor con ganancia 100, 0,7 V en la base y 0,2 V en saturación: típicos, no de un modelo concreto. Los márgenes del LED (0,5, 5, 20 y 30 mA) también son orientativos.
 - El banco virtual necesita conexión. Se enlazan seis de sus montajes y la prueba comprueba que existen. No se ha comparado con un montaje real.
+
+## Laboratorio A.2 · Estructuras y mecanismos
+
+Motor puro `esm.js` (objeto global `ESM`), sin EducAppMotor. Prueba `tools/test_tecd_est.py`, puerto 8895, regla A58, grupo `TECD`.
+
+Trabaja los saberes **A.04** y **A.05** y, sobre todo, los criterios **3.1** y **3.2**. No repite los laboratorios de Mecanismos de TI I ni de Estructuras de TI II: aquí no se calculan esfuerzos en barras ni potencias, y la fuerza de giro solo se compara, salvo en el ascensor.
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Esfuerzos y perfiles | Los cinco esfuerzos | La misma tira de cartón doblada de cuatro formas |
+| 2 · Torres y triángulos | Vuelco con lastre; diagonales de tres entramados | — (la fórmula del ángulo, en teoría y problemas) |
+| 3 · Palancas y poleas | Tres géneros; polea fija y móvil | Polipastos |
+| 4 · Transmitir el giro | Correa, correa cruzada, engranajes y cadena | Tren de cuatro ruedas |
+| 5 · Cambiar el movimiento | Cremallera y tornillo | Biela, leva y ascensor de la maqueta |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+La relación de transmisión se define como i = n₂/n₁, igual que en TI I, y se avisa de que algunos libros usan la inversa.
+
+### Límites conocidos
+
+- Perfiles: cartón de 2000 MPa, uniones perfectas y sin torsión ni abollamiento. Por eso el ángulo en L sale más rígido que el tubo, y se avisa de que en la realidad el tubo suele ganar. Los límites de 1/200 y 1/20 son orientativos.
+- Entramados: barras rígidas y uniones que giran sin rozamiento. El dibujo deformado es una de las posiciones posibles.
+- Palancas, poleas y transmisiones sin rozamiento, sin peso propio y sin deslizamiento.
+- Ascensor: motor de 5000 rpm y 1 mN·m, y rendimiento del 40 %, orientativos. Se supone que el motor no pierde velocidad con la carga.
