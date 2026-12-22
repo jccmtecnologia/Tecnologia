@@ -19,6 +19,7 @@
   {"id": "materiales-taller", "block": "A"},
   {"id": "comunicacion", "block": "B"},
   {"id": "programacion-robotica", "block": "C"},
-  {"id": "entorno-digital", "block": "D"}
+  {"id": "entorno-digital", "block": "D"},
+  {"id": "tecnologia-sostenible", "block": "E"}
  ]
 }

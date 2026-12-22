@@ -1,0 +1,149 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La <b>casa de maqueta</b> ya tiene luz, motor y wifi. Ahora toca preguntarse lo más importante: ¿nuestros inventos <b>ayudan a las personas</b> y <b>caben en el planeta</b>?</p>
+<div class="grid">
+<div class="card"><h3>💡 Innovar</h3><p>Recorre la historia de los inventos y mejora un horno solar cambiando una sola cosa cada vez.</p><div class="formula">probar → medir → comparar</div></div>
+<div class="card"><h3>🔧 Durar</h3><p>Descubre por qué dejamos de usar los aparatos y cuándo compensa repararlos.</p><div class="formula">precio / años de uso</div></div>
+<div class="card"><h3>⚖️ Impacto y ética</h3><p>Mira quién gana y quién pierde con cada tecnología, y pon condiciones en el consejo de ética.</p><div class="formula">¿a quién ayuda?, ¿a quién deja fuera?</div></div>
+<div class="card"><h3>🎯 Objetivos para 2030</h3><p>Prepara un plan para el instituto con metas, dinero limitado y números que se puedan comprobar.</p><div class="formula">menos promesas, más datos</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Innovar</td><td class="t">Historia de los inventos; horno solar</td><td class="t">Cómo se extiende una innovación</td></tr>
+<tr><td>2 · Durar</td><td class="t">Tipos de obsolescencia; reparar o cambiar</td><td class="t">El circuito de los materiales</td></tr>
+<tr><td>3 · Impacto</td><td class="t">A favor y en contra; cómo ir al instituto</td><td class="t">El efecto rebote</td></tr>
+<tr><td>4 · Emergentes y ética</td><td class="t">Ocho tecnologías; consejo de ética</td><td class="t">Que nadie se quede fuera</td></tr>
+<tr><td>5 · ODS</td><td class="t">Proyectos y objetivos; plan del instituto</td><td class="t">¿Llegaremos a 2030?</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>🔎 Números para pensar, no para copiar</h3>
+<p>Los consumos, los precios y las emisiones son <b>orientativos</b>. Sirven para comparar opciones. En un trabajo de verdad, busca datos actuales y di de dónde salen.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría E</b>: recorrido por los dos saberes del bloque.</li></ul></div>
+</section>
+
+<section class="panel" id="innovar">
+<h2>Simulación 1 · Innovar</h2>
+<h3>A · ¿De qué época es? <span class="niv n1">Base · 1.º</span></h3>
+<p>Coloca cada invento en su época. Al comprobar verás qué <b>aportó</b> y qué <b>consecuencias</b> tuvo.</p>
+<div class="card"><h3>Ocho inventos</h3><div id="ivBox"></div><div class="playbar"><button class="btn primary" type="button" id="ivChk">✔ Comprobar</button><button class="btn" type="button" id="ivRes">↺ Empezar de nuevo</button></div><p id="ivOut" role="status"></p></div>
+<h3>B · Investiga con un horno solar <span class="niv n1">Base · 1.º</span></h3>
+<p>Una caja, un plástico y papel de aluminio pueden cocinar con el sol. Quieres llegar a <b>80 °C</b>. Para saber qué mejora de verdad, cambia <b>una sola cosa</b> en cada ensayo.</p>
+<div class="lab"><div class="card">
+<div><label for="hoC">Interior de la caja</label><select id="hoC"></select></div><div><label for="hoT">Tapa</label><select id="hoT"></select></div><div><label for="hoR">Reflectores de aluminio</label><select id="hoR"></select></div><div><label for="hoA">Aislante en las paredes</label><select id="hoA"></select></div><div class="playbar"><button class="btn primary" type="button" id="hoGo">🌡️ Ensayar</button><button class="btn" type="button" id="hoRes">↺ Borrar los ensayos</button></div>
+<p id="hoTxt" role="status"></p><div class="tblwrap" id="hoTab"></div></div>
+<div class="card"><h3>Último ensayo</h3><div class="svgstage" id="hoFig"></div></div></div>
+<div class="kgrid" id="hoKp"></div>
+<p class="muted">En el móvil, desliza la tabla hacia los lados. Si montas uno de verdad, hazlo con una persona adulta: el reflejo daña la vista y la olla quema.</p>
+<h3>C · Cómo se extiende una innovación <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>En un pueblo de <b>1000 hogares</b> llega la cocina solar. Unos se animan solos; otros, al ver que sus vecinos la usan.</p>
+<div class="lab"><div class="card">
+<div><label for="diP">Se animan solos cada año: <b id="diPV">1</b> %</label><input id="diP" type="range" min="0" max="5" step="0.5" value="1"></div><div><label for="diQ">Fuerza de la imitación: <b id="diQV">40</b> %</label><input id="diQ" type="range" min="10" max="80" step="5" value="40"></div><div><label for="diA">Año que miras: <b id="diAV">8</b></label><input id="diA" type="range" min="1" max="30" step="1" value="8"></div><div class="playbar"><button class="btn" type="button" id="diRes">↺ Valores del ejemplo</button></div>
+<p id="diTxt" role="status"></p></div>
+<div class="card"><h3>Hogares que la usan</h3><div class="svgstage" id="diFig"></div></div></div>
+<div class="kgrid" id="diKp"></div>
+<p class="muted">Línea azul: hogares que ya la usan. Barras naranjas: hogares nuevos cada año, dibujados a otra escala.</p>
+</section>
+
+<section class="panel" id="durar">
+<h2>Simulación 2 · Durar</h2>
+<h3>A · ¿Por qué lo dejamos de usar? <span class="niv n1">Base · 1.º</span></h3>
+<p>La <b>obsolescencia</b> es dejar de usar algo antes de que se gaste. Tiene varias causas.</p>
+<div class="card"><h3>Ocho casos</h3><div id="obBox"></div><div class="playbar"><button class="btn primary" type="button" id="obChk">✔ Comprobar</button><button class="btn" type="button" id="obRes">↺ Empezar de nuevo</button></div><p id="obOut" role="status"></p></div>
+<h3>B · ¿Reparar o cambiar? <span class="niv n1">Base · 1.º</span></h3>
+<p>No mires solo el precio: reparte el gasto entre los <b>años de uso</b> que te da cada opción.</p>
+<div class="lab"><div class="card">
+<div><label for="rpA">Aparato</label><select id="rpA"></select></div><div><label for="rpM">Avería</label><select id="rpM"></select></div><div><label for="rpG">Años que tiene: <b id="rpGV">3</b></label><input id="rpG" type="range" min="0" max="10" step="1" value="3"></div><div class="vrow"><div><label for="rpP">Precio del arreglo: <b id="rpPV">90</b> €</label><input id="rpP" type="range" min="10" max="300" step="10" value="90"></div><div><label for="rpY">Años más si se arregla: <b id="rpYV">2</b></label><input id="rpY" type="range" min="1" max="6" step="1" value="2"></div></div><div class="vrow"><div><label for="rpN">Precio de uno nuevo: <b id="rpNV">300</b> €</label><input id="rpN" type="range" min="100" max="1000" step="20" value="300"></div><div><label for="rpZ">Años que durará el nuevo: <b id="rpZV">4</b></label><input id="rpZ" type="range" min="2" max="12" step="1" value="4"></div></div><div class="playbar"><button class="btn" type="button" id="rpRes">↺ Valores del ejemplo</button></div>
+<p id="rpTxt" role="status"></p></div>
+<div class="card"><h3>Por cada año de uso</h3><div class="svgstage" id="rpFig"></div></div></div>
+<div class="kgrid" id="rpKp"></div>
+<p class="muted">Se cuenta el CO₂ de fabricar, no el de la electricidad que gasta. En una lavadora muy antigua, el consumo también importa.</p>
+<h3>C · El circuito de los materiales <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Un barrio de <b>1000 personas</b>, cada una con su móvil. ¿Qué evita más minería: que duren, que se reparen o que se reciclen?</p>
+<div class="lab"><div class="card">
+<div><label for="ciL">Años que dura un móvil: <b id="ciLV">3</b></label><input id="ciL" type="range" min="2" max="7" step="1" value="3"></div><div><label for="ciR">Se reparan (y duran 2 años más): <b id="ciRV">0</b> %</label><input id="ciR" type="range" min="0" max="100" step="10" value="0"></div><div><label for="ciC">Se llevan al punto limpio: <b id="ciCV">20</b> %</label><input id="ciC" type="range" min="0" max="100" step="10" value="20"></div><div class="playbar"><button class="btn" type="button" id="ciRes">↺ Valores del ejemplo</button></div>
+<p id="ciTxt" role="status"></p></div>
+<div class="card"><h3>De la mina a la mano</h3><div class="svgstage" id="ciFig"></div></div></div>
+<div class="kgrid" id="ciKp"></div>
+</section>
+
+<section class="panel" id="impacto">
+<h2>Simulación 3 · Impacto</h2>
+<h3>A · Dos caras de un avance <span class="niv n1">Base · 1.º</span></h3>
+<p>A un pueblo llegan internet rápido y un parque solar. Clasifica cada <b>efecto</b>: social, ambiental o económico, a favor o en contra.</p>
+<div class="card"><h3>Ocho efectos</h3><div id="imBox"></div><div class="playbar"><button class="btn primary" type="button" id="imChk">✔ Comprobar</button><button class="btn" type="button" id="imRes">↺ Empezar de nuevo</button></div><p id="imOut" role="status"></p></div>
+<h3>B · ¿Cómo vamos al instituto? <span class="niv n1">Base · 1.º</span></h3>
+<p>Compara cinco formas de hacer el mismo viaje. El CO₂ de un vehículo se reparte entre quienes van dentro.</p>
+<div class="lab"><div class="card">
+<div><label for="moM">Cómo vas</label><select id="moM"></select></div><div><label for="moD">Distancia: <b id="moDV">5</b> km</label><input id="moD" type="range" min="0.5" max="15" step="0.5" value="5"></div><div class="vrow"><div><label for="moO">Personas en el coche: <b id="moOV">1</b></label><input id="moO" type="range" min="1" max="5" step="1" value="1"></div><div><label for="moB">Viajeros en el autobús: <b id="moBV">25</b></label><input id="moB" type="range" min="5" max="50" step="5" value="25"></div></div><div class="playbar"><button class="btn" type="button" id="moRes">↺ Valores del ejemplo</button></div>
+<p id="moTxt" role="status"></p></div>
+<div class="card"><h3>El mismo viaje, cinco maneras</h3><div class="svgstage" id="moFig"></div></div></div>
+<div class="kgrid" id="moKp"></div>
+<p class="muted">Solo se cuenta el uso, no fabricar el vehículo. Valores por kilómetro: coche de gasolina, 170 g; eléctrico, 20 g (por producir la electricidad); autobús, 1000 g entre todos.</p>
+<h3>C · El efecto rebote <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Cambias bombillas antiguas por luces led. Como gastan poco, pones más y las dejas encendidas. ¿Cuánto ahorras <b>de verdad</b>?</p>
+<div class="lab"><div class="card">
+<h4>Antes</h4><div class="vrow"><div><label for="rbP">Potencia: <b id="rbPV">50</b> W</label><input id="rbP" type="range" min="30" max="100" step="5" value="50"></div><div><label for="rbN">Bombillas: <b id="rbNV">5</b></label><input id="rbN" type="range" min="1" max="20" step="1" value="5"></div><div><label for="rbH">Horas al día: <b id="rbHV">3</b></label><input id="rbH" type="range" min="1" max="12" step="1" value="3"></div></div><h4>Después</h4><div class="vrow"><div><label for="rbQ">Potencia: <b id="rbQV">8</b> W</label><input id="rbQ" type="range" min="5" max="25" step="1" value="8"></div><div><label for="rbM">Luces led: <b id="rbMV">15</b></label><input id="rbM" type="range" min="1" max="40" step="1" value="15"></div><div><label for="rbK">Horas al día: <b id="rbKV">5</b></label><input id="rbK" type="range" min="1" max="24" step="1" value="5"></div></div><div class="playbar"><button class="btn" type="button" id="rbRes">↺ Valores del ejemplo</button></div>
+<p id="rbTxt" role="status"></p></div>
+<div class="card"><h3>Electricidad de un año</h3><div class="svgstage" id="rbFig"></div></div></div>
+<div class="kgrid" id="rbKp"></div>
+</section>
+
+<section class="panel" id="emergentes">
+<h2>Simulación 4 · Emergentes y ética</h2>
+<h3>A · Ponle nombre a la tecnología <span class="niv n1">Base · 1.º</span></h3>
+<p>Son tecnologías <b>emergentes</b>: ya funcionan, pero todavía están cambiando y sus efectos no se conocen del todo.</p>
+<div class="card"><h3>Ocho usos</h3><div id="emBox"></div><div class="playbar"><button class="btn primary" type="button" id="emChk">✔ Comprobar</button><button class="btn" type="button" id="emRes">↺ Empezar de nuevo</button></div><p id="emOut" role="status"></p></div>
+<h3>B · El consejo de ética <span class="niv n1">Base · 1.º</span></h3>
+<p>Que algo <b>se pueda</b> hacer no significa que <b>se deba</b>. Lee la propuesta, decide y marca las condiciones que pondrías.</p>
+<div class="lab"><div class="card">
+<div><label for="etK">Propuesta</label><select id="etK"></select></div><p id="etT"></p><div><label for="etD">Tu decisión</label><select id="etD"></select></div><div class="chkrow"><label for="et0"><input type="checkbox" id="et0"> <span>Pedir permiso y explicar para qué es</span></label><label for="et1"><input type="checkbox" id="et1"> <span>Recoger solo los datos necesarios y borrarlos</span></label><label for="et2"><input type="checkbox" id="et2"> <span>Que decida una persona y se pueda reclamar</span></label><label for="et3"><input type="checkbox" id="et3"> <span>Comprobar que funciona igual de bien con todo el mundo</span></label><label for="et4"><input type="checkbox" id="et4"> <span>Asegurar que no puede hacer daño</span></label><label for="et5"><input type="checkbox" id="et5"> <span>Ofrecer otra vía a quien no pueda o no quiera usarla</span></label></div><div class="playbar"><button class="btn primary" type="button" id="etChk">✔ Comprobar</button><button class="btn" type="button" id="etRes">↺ Empezar de nuevo</button></div>
+<p id="etTxt" role="status"></p></div>
+<div class="card"><h3>Condiciones del consejo</h3><div class="svgstage" id="etFig"></div></div></div>
+<div class="kgrid" id="etKp"></div>
+<p class="muted">En ética hay debate. La respuesta de la app es una propuesta razonada: si piensas otra cosa, defiéndela con argumentos en clase.</p>
+<h3>C · Que nadie se quede fuera <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El centro de salud quiere que la cita se pida <b>solo con una aplicación</b>. De cada 100 personas, 54 tienen alguna barrera. Reparte el dinero.</p>
+<div class="lab"><div class="card">
+<div><label for="brB">Presupuesto: <b id="brBV">8000</b> €</label><input id="brB" type="range" min="0" max="18000" step="500" value="8000"></div><div class="chkrow"><label for="br0"><input type="checkbox" id="br0"> <span>Antena para la aldea sin cobertura (6000 €)</span></label><label for="br1"><input type="checkbox" id="br1"> <span>Préstamo de tabletas (3000 €)</span></label><label for="br2"><input type="checkbox" id="br2"> <span>Talleres para aprender a usarla (2000 €)</span></label><label for="br3"><input type="checkbox" id="br3"> <span>Aplicación accesible: voz, letra grande y contraste (2500 €)</span></label><label for="br4"><input type="checkbox" id="br4"> <span>Mantener la ventanilla con una persona (4000 €)</span></label></div><div class="playbar"><button class="btn" type="button" id="brRes">↺ Valores del ejemplo</button></div>
+<p id="brTxt" role="status"></p></div>
+<div class="card"><h3>Cien personas</h3><div class="svgstage" id="brFig"></div></div></div>
+<div class="kgrid" id="brKp"></div>
+</section>
+
+<section class="panel" id="ods">
+<h2>Simulación 5 · Objetivos de Desarrollo Sostenible</h2>
+<h3>A · ¿A qué objetivo ayuda más? <span class="niv n1">Base · 1.º</span></h3>
+<p>Los <b>ODS</b> son 17 objetivos que los países de la ONU acordaron en 2015 para cumplir en 2030. Un proyecto puede ayudar a varios: elige el <b>principal</b>.</p>
+<div class="card"><h3>Ocho proyectos</h3><div id="odBox"></div><div class="playbar"><button class="btn primary" type="button" id="odChk">✔ Comprobar</button><button class="btn" type="button" id="odRes">↺ Empezar de nuevo</button></div><p id="odOut" role="status"></p></div>
+<h3>B · El plan del instituto <span class="niv n1">Base · 1.º</span></h3>
+<p>Tienes <b>12 000 €</b> para bajar la electricidad un <b>20 %</b>, el agua un <b>20 %</b> y los residuos un <b>25 %</b>. Elige medidas que cumplan las <b>tres metas</b>.</p>
+<div class="lab"><div class="card">
+<div class="chkrow"><label for="pl0"><input type="checkbox" id="pl0"> <span>Luces led · 4000 €, −9000 kWh</span></label><label for="pl1"><input type="checkbox" id="pl1"> <span>Placas solares en el tejado · 9000 €, −14 000 kWh</span></label><label for="pl2"><input type="checkbox" id="pl2"> <span>Apagar del todo los equipos por la noche · 300 €, −3000 kWh</span></label><label for="pl3"><input type="checkbox" id="pl3"> <span>Grifos con temporizador · 1200 €, −250 m³</span></label><label for="pl4"><input type="checkbox" id="pl4"> <span>Agua de lluvia para el huerto · 2500 €, −200 m³</span></label><label for="pl5"><input type="checkbox" id="pl5"> <span>Compostar los restos de comida · 400 €, −700 kg</span></label><label for="pl6"><input type="checkbox" id="pl6"> <span>Fuentes para rellenar botellas · 1500 €, −500 kg</span></label><label for="pl7"><input type="checkbox" id="pl7"> <span>Taller de reparación del alumnado · 800 €, −300 kg</span></label></div><div class="playbar"><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div>
+<p id="plTxt" role="status"></p></div>
+<div class="card"><h3>Metas</h3><div class="svgstage" id="plFig"></div><h3>Objetivos a los que ayuda</h3><div class="svgstage" id="plOds"></div></div></div>
+<div class="kgrid" id="plKp"></div>
+<p class="muted">En un año, el instituto gasta 60 000 kWh de la red y 1500 m³ de agua, y produce 4000 kg de residuos. Los ahorros son orientativos y se suman sin más.</p>
+<h3>C · ¿Llegaremos a 2030? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Prometer una meta es fácil. Con <b>dos medidas</b> se puede calcular el ritmo y ver si se llegará a tiempo.</p>
+<div class="lab"><div class="card">
+<div><label for="riK">Indicador</label><select id="riK"></select></div><div class="vrow"><div><label for="riT">Primer año: <b id="riTV">2018</b></label><input id="riT" type="range" min="2008" max="2018" step="1" value="2018"></div><div><label for="riV">Valor ese año: <b id="riVV">20</b> %</label><input id="riV" type="range" min="0" max="100" step="1" value="20"></div></div><div class="vrow"><div><label for="riU">Último año medido: <b id="riUV">2026</b></label><input id="riU" type="range" min="2019" max="2029" step="1" value="2026"></div><div><label for="riW">Valor ese año: <b id="riWV">44</b> %</label><input id="riW" type="range" min="0" max="100" step="1" value="44"></div></div><div><label for="riM">Meta para 2030: <b id="riMV">60</b> %</label><input id="riM" type="range" min="0" max="100" step="1" value="60"></div><div class="playbar"><button class="btn" type="button" id="riRes">↺ Valores del ejemplo</button></div>
+<p id="riTxt" role="status"></p></div>
+<div class="card"><h3>Lo medido y la previsión</h3><div class="svgstage" id="riFig"></div></div></div>
+<div class="kgrid" id="riKp"></div>
+<p class="muted">Tres indicadores son inventados. El de aparatos eléctricos es real: según la ONU, en 2010 se recicló de forma documentada el 23,5 % (8 de 34 millones de toneladas) y en 2022, el 22,3 %. Aquí se redondean a 24 y 22. El 38 % no es una meta oficial, sino el caso optimista de ese informe (Global E-waste Monitor 2024).</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>💶 Coste por año de uso</h3><div class="vrow"><div><label for="c1p">Precio (€)</label><input id="c1p" type="text" value="300" inputmode="decimal"></div><div><label for="c1r">Reparaciones (€)</label><input id="c1r" type="text" value="60" inputmode="decimal"></div><div><label for="c1a">Años de uso</label><input id="c1a" type="text" value="6" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🚌 CO₂ de un viaje diario</h3><div class="vrow"><div><label for="c2g">Vehículo (g/km)</label><input id="c2g" type="text" value="170" inputmode="decimal"></div><div><label for="c2d">Distancia de ida (km)</label><input id="c2d" type="text" value="5" inputmode="decimal"></div><div><label for="c2n">Personas</label><input id="c2n" type="text" value="1" inputmode="decimal"></div><div><label for="c2k">Días</label><input id="c2k" type="text" value="175" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>↩️ Efecto rebote</h3><div class="vrow"><div><label for="c3a">Consumo de antes (kWh)</label><input id="c3a" type="text" value="273,75" inputmode="decimal"></div><div><label for="c3e">Consumo previsto (kWh)</label><input id="c3e" type="text" value="43,8" inputmode="decimal"></div><div><label for="c3r">Consumo real (kWh)</label><input id="c3r" type="text" value="219" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔌 Residuos electrónicos</h3><div class="vrow"><div><label for="c4p">Habitantes</label><input id="c4p" type="text" value="5000" inputmode="decimal"></div><div><label for="c4k">Kilos por persona y año</label><input id="c4k" type="text" value="20" inputmode="decimal"></div><div><label for="c4r">Se recicla (%)</label><input id="c4r" type="text" value="40" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🎯 Ritmo hacia una meta</h3><div class="vrow"><div><label for="c5a">Primer valor</label><input id="c5a" type="text" value="20" inputmode="decimal"></div><div><label for="c5b">Último valor</label><input id="c5b" type="text" value="44" inputmode="decimal"></div><div><label for="c5n">Años entre los dos</label><input id="c5n" type="text" value="8" inputmode="decimal"></div><div><label for="c5m">Meta</label><input id="c5m" type="text" value="60" inputmode="decimal"></div><div><label for="c5q">Años que quedan</label><input id="c5q" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>⏳ Recuperar la inversión</h3><div class="vrow"><div><label for="c6c">Coste de la mejora (€)</label><input id="c6c" type="text" value="4000" inputmode="decimal"></div><div><label for="c6k">Ahorro al año (kWh)</label><input id="c6k" type="text" value="9000" inputmode="decimal"></div><div><label for="c6p">Precio del kWh (€)</label><input id="c6p" type="text" value="0,15" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
