@@ -1,0 +1,142 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p><b>Rocinante</b> es el robot del taller: lleva cajas, esquiva obstáculos y enciende sus faros cuando oscurece. Para eso necesita <b>sentidos</b> (sensores), un <b>cerebro</b> (la placa) y <b>músculos</b> (motores). La electrónica es lo que los une. Aquí vas a diseñar cada pieza y a comprobar por qué a veces no funciona.</p>
+<div class="grid">
+<div class="card"><h3>〰️ Señales</h3><p>El mundo es continuo; la placa solo entiende números. ¿Qué se pierde al traducir?</p><div class="formula">código = V/V<sub>ref</sub> · 2ⁿ</div></div>
+<div class="card"><h3>🔴 LED y símbolos</h3><p>Elige la resistencia para que el LED luzca sin quemarse y lee sus colores.</p><div class="formula">R = (V − V<sub>LED</sub>)/I</div></div>
+<div class="card"><h3>🌗 Sensores</h3><p>Convierte luz o temperatura en una tensión y decide cuándo actuar.</p><div class="formula">V = 5 · R₂/(R₁ + R₂)</div></div>
+<div class="card"><h3>⚙️ Motor y lógica</h3><p>Mueve un motor sin dañar la placa y combina sensores con puertas lógicas.</p><div class="formula">I<sub>C</sub> = β · I<sub>B</sub></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un pin de la placa da <b>información</b>, no fuerza. En un Arduino Uno conviene no pasar de <b>20 mA</b> por pin.</li>
+<li>Todo circuito necesita un camino de vuelta: sin <b>masa común</b> no hay señal.</li>
+<li>Primero se simula, luego se monta <b>sin tensión</b>, se revisa y solo entonces se conecta.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C</b>: recorrido por los tres saberes del bloque.</li>
+<li>La programación de la placa se trabaja en el bloque D, y los robots completos, en el bloque E.</li></ul></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Banco electrónico virtual</h3>
+<p>¿Quieres cablear los circuitos tú? El <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una <b>demostración independiente</b> que necesita conexión a internet. Calcula circuitos de continua con <b>LED, sensores, transistores y motores</b>, y lleva una placa Arduino virtual. En cada simulación tienes el enlace a su montaje, por ejemplo, el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led" target="_blank" rel="noopener noreferrer">LED con su resistencia</a>.</p>
+<p>Sus piezas son ideales: no calcula el pico de corriente de un motor al arrancar ni el de tensión al pararlo. La placa virtual no se ha comparado con una física.</p>
+<p>También puede leer un potenciómetro conectado a una placa Arduino de verdad. Esa función es <b>opcional</b> y <b>no se ha probado con una placa real</b>. Requiere Chrome o Edge en un ordenador, solo lee (no mueve nada) y nunca se deben conectar motores ni otras cargas a los pines.</p></div>
+</section>
+
+<section class="panel" id="senales">
+<h2>Simulación 1 · Señales</h2>
+<h3>A · ¿Analógica o digital?</h3>
+<p>Una señal <b>analógica</b> puede tomar cualquier valor intermedio. Una <b>digital</b> solo tiene unos pocos estados, normalmente dos.</p>
+<div class="card"><h3>Ocho señales del robot</h3><div id="snBox"></div><div class="playbar"><button class="btn primary" type="button" id="snChk">✔ Comprobar</button><button class="btn" type="button" id="snRes">↺ Empezar de nuevo</button></div><p id="snOut" role="status"></p></div>
+<h3>B · Una lectura de la placa</h3>
+<p>El convertidor de la placa reparte la tensión de referencia en 2ⁿ escalones iguales y guarda el número del escalón.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="adV">Tensión del sensor: <b id="adVV">3,2</b> V</label><input id="adV" type="range" min="0" max="6" step="0.01" value="3.2"></div>
+<div><label for="adR">Tensión de referencia</label><select id="adR"><option value="5">5 V (Arduino Uno)</option><option value="3.3">3,3 V (micro:bit, ESP32)</option></select></div>
+<div><label for="adN">Bits del convertidor: <b id="adNV">10</b></label><input id="adN" type="range" min="1" max="12" step="1" value="10"></div></div>
+<div class="playbar"><button class="btn" type="button" id="adRes">↺ Valores del ejemplo</button></div><p id="adTxt" role="status"></p></div>
+<div class="card"><h3>Lo que guarda la placa</h3><div class="kgrid" id="adKp"></div></div></div>
+<h3>C · Muchas lecturas: el muestreo</h3>
+<p>Un sensor vibra y la placa lo mira cada cierto tiempo. Si mira pocas veces, ve una señal que no existe.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="muF">Frecuencia de la señal: <b id="muFV">2</b> Hz</label><input id="muF" type="range" min="1" max="20" step="1" value="2"></div>
+<div><label for="muM">Muestras por segundo: <b id="muMV">40</b></label><input id="muM" type="range" min="2" max="200" step="1" value="40"></div>
+<div><label for="muN">Bits: <b id="muNV">3</b></label><input id="muN" type="range" min="1" max="10" step="1" value="3"></div></div>
+<div class="playbar"><button class="btn" type="button" id="muRes">↺ Valores del ejemplo</button></div><p id="muTxt" role="status"></p></div>
+<div class="card"><h3>Señal y copia digital</h3><div class="svgstage" id="muFig"></div></div></div>
+<div class="kgrid" id="muKp"></div>
+</section>
+
+<section class="panel" id="led">
+<h2>Simulación 2 · LED y símbolos</h2>
+<h3>A · Un faro para Rocinante</h3>
+<p>Un LED no limita su corriente: de eso se encarga una <b>resistencia en serie</b>. Elígela tú entre los valores que se venden.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="ldV">Tensión de alimentación: <b id="ldVV">5</b> V</label><input id="ldV" type="range" min="3" max="12" step="0.5" value="5"></div>
+<div><label for="ldC">Color del LED</label><select id="ldC"><option value="r">rojo (1,8 V)</option><option value="am">amarillo (2 V)</option><option value="ve">verde (2,1 V)</option><option value="az">azul (3 V)</option><option value="bl">blanco (3 V)</option></select></div></div>
+<div class="vrow"><div><label for="ldN">LED en serie: <b id="ldNV">1</b></label><input id="ldN" type="range" min="1" max="4" step="1" value="1"></div>
+<div><label for="ldI">Corriente deseada: <b id="ldIV">10</b> mA</label><input id="ldI" type="range" min="2" max="20" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="ldR">Resistencia montada</label><select id="ldR"><option value="47">47 Ω</option><option value="56">56 Ω</option><option value="68">68 Ω</option><option value="82">82 Ω</option><option value="100" selected>100 Ω</option><option value="120">120 Ω</option><option value="150">150 Ω</option><option value="180">180 Ω</option><option value="220">220 Ω</option><option value="270">270 Ω</option><option value="330">330 Ω</option><option value="390">390 Ω</option><option value="470">470 Ω</option><option value="560">560 Ω</option><option value="680">680 Ω</option><option value="820">820 Ω</option><option value="1000">1 kΩ</option><option value="1200">1,2 kΩ</option><option value="1500">1,5 kΩ</option><option value="1800">1,8 kΩ</option><option value="2200">2,2 kΩ</option><option value="2700">2,7 kΩ</option><option value="3300">3,3 kΩ</option><option value="3900">3,9 kΩ</option><option value="4700">4,7 kΩ</option><option value="5600">5,6 kΩ</option><option value="6800">6,8 kΩ</option><option value="8200">8,2 kΩ</option><option value="10000">10 kΩ</option></select></div>
+<div><label for="ldD">Ciclo de trabajo (PWM): <b id="ldDV">100</b> %</label><input id="ldD" type="range" min="0" max="100" step="5" value="100"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="ldBest">🎯 Poner la recomendada</button><button class="btn" type="button" id="ldRes">↺ Valores del ejemplo</button></div><p id="ldTxt" role="status"></p></div>
+<div class="card"><h3>Circuito</h3><div class="svgstage" id="ldFig"></div><h3>La resistencia, por sus colores</h3><div class="svgstage" id="ldFig2"></div><h3>Señal PWM</h3><div class="svgstage" id="ldFig3"></div></div></div>
+<div class="kgrid" id="ldKp"></div>
+<p class="muted">Modelo simplificado: la tensión del LED es fija. Menos de 0,5 mA no se aprecia; hasta 5 mA luce poco; de 5 a 20 mA, bien; de 20 a 30 mA se calienta; por encima, se quema. El dibujo del pulso supone una señal de 5 V.</p>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led" target="_blank" rel="noopener noreferrer">LED con su resistencia</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led-inverso" target="_blank" rel="noopener noreferrer">LED al revés</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led-paralelo" target="_blank" rel="noopener noreferrer">dos LED en paralelo</a>.</p>
+<h3>B · Lee los símbolos</h3>
+<p>Un esquema usa dibujos normalizados para que lo entienda cualquiera. Pon nombre a estos ocho.</p>
+<div class="card"><h3>Ocho componentes</h3><div id="syBox"></div><div class="playbar"><button class="btn primary" type="button" id="syChk">✔ Comprobar</button><button class="btn" type="button" id="syRes">↺ Empezar de nuevo</button></div><p id="syOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="sensor">
+<h2>Simulación 3 · Sensores que deciden</h2>
+<p>Una LDR o una NTC cambian de <b>resistencia</b>, pero la placa solo mide <b>tensión</b>. Un divisor con una resistencia fija hace la traducción.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="dvS">Sensor</label><select id="dvS"><option value="ldr">LDR (luz)</option><option value="ntc">NTC (temperatura)</option></select></div>
+<div><label for="dvR">Resistencia fija</label><select id="dvR"><option value="100">100 Ω</option><option value="120">120 Ω</option><option value="150">150 Ω</option><option value="180">180 Ω</option><option value="220">220 Ω</option><option value="270">270 Ω</option><option value="330">330 Ω</option><option value="390">390 Ω</option><option value="470">470 Ω</option><option value="560">560 Ω</option><option value="680">680 Ω</option><option value="820">820 Ω</option><option value="1000" selected>1 kΩ</option><option value="1200">1,2 kΩ</option><option value="1500">1,5 kΩ</option><option value="1800">1,8 kΩ</option><option value="2200">2,2 kΩ</option><option value="2700">2,7 kΩ</option><option value="3300">3,3 kΩ</option><option value="3900">3,9 kΩ</option><option value="4700">4,7 kΩ</option><option value="5600">5,6 kΩ</option><option value="6800">6,8 kΩ</option><option value="8200">8,2 kΩ</option><option value="10000">10 kΩ</option><option value="12000">12 kΩ</option><option value="15000">15 kΩ</option><option value="18000">18 kΩ</option><option value="22000">22 kΩ</option><option value="27000">27 kΩ</option><option value="33000">33 kΩ</option><option value="39000">39 kΩ</option><option value="47000">47 kΩ</option><option value="56000">56 kΩ</option><option value="68000">68 kΩ</option><option value="82000">82 kΩ</option><option value="100000">100 kΩ</option></select></div>
+<div><label for="dvP">Posición de la resistencia fija</label><select id="dvP"><option value="ab">abajo, a masa</option><option value="ar">arriba, a 5 V</option></select></div></div>
+<div id="dvLw"><div><label for="dvL">Luz: <b id="dvLV">10 lux</b></label><input id="dvL" type="range" min="0" max="4" step="0.02" value="1"></div></div><div id="dvTw" hidden><div><label for="dvT">Temperatura: <b id="dvTV">25</b> °C</label><input id="dvT" type="range" min="-10" max="80" step="1" value="25"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="dvBest">🎯 Mejor resistencia</button><button class="btn" type="button" id="dvRes">↺ Valores del ejemplo</button></div><p id="dvTxt" role="status"></p></div>
+<div class="card"><h3>Divisor de tensión</h3><div class="svgstage" id="dvFig"></div></div></div>
+<div class="kgrid" id="dvKp"></div>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-ldr" target="_blank" rel="noopener noreferrer">LDR en un divisor</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-ntc" target="_blank" rel="noopener noreferrer">NTC en un divisor</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-potenciometro" target="_blank" rel="noopener noreferrer">potenciómetro</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-pulsador" target="_blank" rel="noopener noreferrer">pulsador con su resistencia a masa</a>.</p>
+<h3>¿Cuándo actuar? Umbral y margen</h3>
+<p>Anochece (o se enfría el taller) poco a poco, y las lecturas tiemblan. Con un solo umbral, el faro parpadea. Añade un <b>margen</b> entre encender y apagar.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="paA">La salida se activa si la lectura es</label><select id="paA"><option value="m">menor que el umbral</option><option value="M">mayor que el umbral</option></select></div>
+<div><label for="paU">Umbral: <b id="paUV">300</b></label><input id="paU" type="range" min="0" max="1023" step="1" value="300"></div>
+<div><label for="paH">Margen (histéresis): <b id="paHV">0</b></label><input id="paH" type="range" min="0" max="150" step="5" value="0"></div>
+<div><label for="paN">Ruido: <b id="paNV">25</b></label><input id="paN" type="range" min="0" max="60" step="1" value="25"></div></div>
+<div class="playbar"><button class="btn" type="button" id="paNew">🎲 Otro ruido</button><button class="btn" type="button" id="paRes">↺ Valores del ejemplo</button></div><p id="paTxt" role="status"></p></div>
+<div class="card"><h3>80 lecturas seguidas</h3><div class="svgstage" id="paFig"></div><details><summary>Ver las lecturas</summary><p class="qclist" id="paLis"></p></details></div></div>
+<p class="muted">Curvas típicas: LDR de 10 kΩ a 10 lux y NTC de 10 kΩ a 25 °C. Las lecturas van de 500 a 5 lux, o de 40 a 10 °C. Convertidor de 10 bits con 5 V.</p>
+</section>
+
+<section class="panel" id="motor">
+<h2>Simulación 4 · Motor y transistor</h2>
+<p>El motor de Rocinante pide cientos de miliamperios; un pin solo debe dar unos 20. El <b>transistor</b> es un interruptor que se abre y se cierra con muy poca corriente.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="trV">Fuente del motor: <b id="trVV">6</b> V</label><input id="trV" type="range" min="3" max="12" step="0.5" value="6"></div>
+<div><label for="trI">Corriente nominal del motor: <b id="trIV">300</b> mA</label><input id="trI" type="range" min="50" max="1000" step="10" value="300"></div></div>
+<div class="vrow"><div><label for="trB">Resistencia de base</label><select id="trB"><option value="47">47 Ω</option><option value="56">56 Ω</option><option value="68">68 Ω</option><option value="82">82 Ω</option><option value="100">100 Ω</option><option value="120">120 Ω</option><option value="150">150 Ω</option><option value="180">180 Ω</option><option value="220">220 Ω</option><option value="270">270 Ω</option><option value="330">330 Ω</option><option value="390">390 Ω</option><option value="470">470 Ω</option><option value="560">560 Ω</option><option value="680">680 Ω</option><option value="820">820 Ω</option><option value="1000">1 kΩ</option><option value="1200">1,2 kΩ</option><option value="1500">1,5 kΩ</option><option value="1800">1,8 kΩ</option><option value="2200">2,2 kΩ</option><option value="2700">2,7 kΩ</option><option value="3300">3,3 kΩ</option><option value="3900">3,9 kΩ</option><option value="4700" selected>4,7 kΩ</option><option value="5600">5,6 kΩ</option><option value="6800">6,8 kΩ</option><option value="8200">8,2 kΩ</option><option value="10000">10 kΩ</option></select></div>
+<div><label for="trG">Ganancia β: <b id="trGV">100</b></label><input id="trG" type="range" min="50" max="300" step="10" value="100"></div></div>
+<div class="vrow"><div><label for="trP">Tensión del pin</label><select id="trP"><option value="5">5 V</option><option value="3.3">3,3 V</option></select></div>
+<div><label for="trW">Ciclo de trabajo (velocidad): <b id="trWV">100</b> %</label><input id="trW" type="range" min="0" max="100" step="5" value="100"></div></div>
+<div class="chkrow"><label for="trD"><input type="checkbox" id="trD"> <span>Diodo de protección en paralelo con el motor</span></label></div>
+<div class="playbar"><button class="btn primary" type="button" id="trBest">🎯 Resistencia recomendada</button><button class="btn" type="button" id="trRes">↺ Valores del ejemplo</button></div><p id="trTxt" role="status"></p></div>
+<div class="card"><h3>Circuito</h3><div class="svgstage" id="trFig"></div><h3>De la base al motor</h3><div class="svgstage" id="trFig2"></div></div></div>
+<div class="kgrid" id="trKp"></div>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-transistor" target="_blank" rel="noopener noreferrer">motor con transistor</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-sin-masa" target="_blank" rel="noopener noreferrer">una avería: ¿por qué no gira?</a>.</p>
+<p class="muted">Modelo simplificado: V<sub>BE</sub> = 0,7 V, V<sub>CE</sub> = 0,2 V en saturación, y el motor se comporta como una resistencia. Un motor real pide bastante más corriente al arrancar o si se bloquea.</p>
+</section>
+
+<section class="panel" id="logica">
+<h2>Simulación 5 · Puertas lógicas y averías</h2>
+<h3>A · Combina tres sensores</h3>
+<p>Elige una misión y construye un circuito con dos puertas. Puedes invertir cualquier entrada con una puerta NO.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="loM">Misión</label><select id="loM"><option value="0">1 · Avanzar con seguridad</option><option value="1">2 · Alarma del almacén</option><option value="2">3 · Dos interruptores y una emergencia</option><option value="3">4 · Parada de la máquina</option></select></div></div>
+<p id="loEn"></p>
+<div class="vrow"><div><label for="lo1">Primera puerta (A y B)</label><select id="lo1"><option value="and">Y (AND)</option><option value="or">O (OR)</option><option value="nand">NO-Y (NAND)</option><option value="nor">NO-O (NOR)</option><option value="xor">O exclusiva (XOR)</option></select></div>
+<div><label for="lo2">Segunda puerta (con C)</label><select id="lo2"><option value="and">Y (AND)</option><option value="or">O (OR)</option><option value="nand">NO-Y (NAND)</option><option value="nor">NO-O (NOR)</option><option value="xor">O exclusiva (XOR)</option></select></div></div>
+<div class="ejes"><label for="loNA"><input type="checkbox" id="loNA"> <span>Invertir A</span></label><label for="loNB"><input type="checkbox" id="loNB"> <span>Invertir B</span></label><label for="loNC"><input type="checkbox" id="loNC"> <span>Invertir C</span></label></div>
+<h4>Prueba las entradas</h4><div class="ejes"><label for="loA"><input type="checkbox" id="loA"> <span>A = 1</span></label><label for="loB"><input type="checkbox" id="loB"> <span>B = 1</span></label><label for="loC"><input type="checkbox" id="loC"> <span>C = 1</span></label></div>
+<div class="playbar"><button class="btn primary" type="button" id="loChk">✔ Comprobar la misión</button><button class="btn" type="button" id="loRes">↺ Empezar de nuevo</button></div><p id="loTxt" role="status"></p></div>
+<div class="card"><h3>Tu circuito</h3><div class="svgstage" id="loFig"></div><div class="tblwrap tt" id="loTab"></div></div></div>
+<div class="kgrid" id="loKp"></div>
+<h3>B · El taller de averías</h3>
+<p>Rocinante ha vuelto del patio con problemas. Lee cada síntoma y elige la causa más probable, sin repetir ninguna.</p>
+<div class="card"><h3>Seis averías</h3><div id="avBox"></div><div class="playbar"><button class="btn primary" type="button" id="avChk">✔ Comprobar</button><button class="btn" type="button" id="avRes">↺ Empezar de nuevo</button></div><p id="avOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔴 Resistencia de un LED</h3><div class="vrow"><div><label for="c1v">Alimentación (V)</label><input id="c1v" type="text" value="5" inputmode="decimal"></div><div><label for="c1f">Tensión del LED (V)</label><input id="c1f" type="text" value="1,8" inputmode="decimal"></div><div><label for="c1n">LED en serie</label><input id="c1n" type="text" value="1" inputmode="decimal"></div><div><label for="c1i">Corriente (mA)</label><input id="c1i" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🎨 Código de colores</h3><div class="vrow"><div><label for="c2a">1.ª banda</label><select id="c2a"><option value="1">marrón</option><option value="2">rojo</option><option value="3">naranja</option><option value="4" selected>amarillo</option><option value="5">verde</option><option value="6">azul</option><option value="7">violeta</option><option value="8">gris</option><option value="9">blanco</option></select></div><div><label for="c2b">2.ª banda</label><select id="c2b"><option value="0">negro</option><option value="1">marrón</option><option value="2">rojo</option><option value="3">naranja</option><option value="4">amarillo</option><option value="5">verde</option><option value="6">azul</option><option value="7" selected>violeta</option><option value="8">gris</option><option value="9">blanco</option></select></div><div><label for="c2m">Multiplicador</label><select id="c2m"><option value="0">negro</option><option value="1">marrón</option><option value="2" selected>rojo</option><option value="3">naranja</option><option value="4">amarillo</option><option value="5">verde</option><option value="6">azul</option></select></div><div><label for="c2t">Tolerancia</label><select id="c2t"><option value="5">dorado (5 %)</option><option value="10">plateado (10 %)</option><option value="1">marrón (1 %)</option></select></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>〰️ Conversión a digital</h3><div class="vrow"><div><label for="c3v">Tensión (V)</label><input id="c3v" type="text" value="3,2" inputmode="decimal"></div><div><label for="c3r">Referencia (V)</label><input id="c3r" type="text" value="5" inputmode="decimal"></div><div><label for="c3n">Bits</label><input id="c3n" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🌗 Divisor de tensión</h3><div class="vrow"><div><label for="c4v">Alimentación (V)</label><input id="c4v" type="text" value="5" inputmode="decimal"></div><div><label for="c4a">Resistencia de arriba (Ω)</label><input id="c4a" type="text" value="10000" inputmode="decimal"></div><div><label for="c4b">Resistencia de abajo (Ω)</label><input id="c4b" type="text" value="4700" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>⚙️ Resistencia de base</h3><div class="vrow"><div><label for="c5i">Corriente del motor (mA)</label><input id="c5i" type="text" value="300" inputmode="decimal"></div><div><label for="c5g">Ganancia β</label><input id="c5g" type="text" value="100" inputmode="decimal"></div><div><label for="c5p">Tensión del pin (V)</label><input id="c5p" type="text" value="5" inputmode="decimal"></div><div><label for="c5k">Margen (veces)</label><input id="c5k" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🎚️ PWM</h3><div class="vrow"><div><label for="c6n">Valor de analogWrite (0 a 255)</label><input id="c6n" type="text" value="128" inputmode="decimal"></div><div><label for="c6v">Tensión alta (V)</label><input id="c6v" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

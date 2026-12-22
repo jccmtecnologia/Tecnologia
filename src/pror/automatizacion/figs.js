@@ -1,0 +1,60 @@
+/* ===== Figuras del laboratorio de automatización y robótica (SVG). Primitivas y gráfica: copia deliberada e independiente del laboratorio de electrónica para robots ===== */
+const FIG=(function(){
+const T=SV.TX,L=SV.L,R=(x,y,w,h,f,s,o)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(w,0))}" height="${f1(Math.max(h,0))}" rx="4" fill="${f}" stroke="${s||'none'}" stroke-width="1.5"${o||''}/>`;
+const C=(x,y,r,f,s,w)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${f||'none'}" stroke="${s||'none'}" stroke-width="${w||1.5}"/>`;
+const PL=(pts,c,w,d)=>`<polyline points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w||2}" stroke-linejoin="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+const AR=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return L(x1,y1,x2,y2,c||KC.ln,1.8)+`<polygon points="${f1(x2)},${f1(y2)} ${f1(x2-h*Math.cos(a-.4))},${f1(y2-h*Math.sin(a-.4))} ${f1(x2-h*Math.cos(a+.4))},${f1(y2-h*Math.sin(a+.4))}" fill="${c||KC.ln}"/>`};
+const BOX=(x,y,w,h,t,c)=>R(x,y,w,h,(c||KC.b)+'22',c||KC.b)+T(x+w/2,y+h/2+4,t,{s:12,c:KC.ln});
+/* Gráfica de líneas genérica: o = {W,H,x0,x1,y0,y1,xs:[...], ser:[{y:[...],c,w,d}], hl:[{v,c,t}], vl:[{v,c,t}], xl, yl, lbl} */
+function plot(o){
+ const W=o.W||560,H=o.H||250,l=50,r=W-16,t=16,b=H-34,X=v=>l+(v-o.x0)/(o.x1-o.x0)*(r-l),Y=v=>b-(v-o.y0)/(o.y1-o.y0)*(b-t),cl=v=>Math.max(t-6,Math.min(b+6,v));
+ let g=L(l,b,r,b,KC.mu,1)+L(l,b,l,t,KC.mu,1);
+ const ty=nice(o.y0,o.y1),tx=nice(o.x0,o.x1);
+ ty.forEach(v=>{g+=L(l-3,Y(v),r,Y(v),'rgba(169,186,203,.15)',1)+T(l-6,Y(v)+4,nf(v,2),{a:'end',s:10})});
+ tx.forEach(v=>{g+=L(X(v),b,X(v),b+3,KC.mu,1)+T(X(v),b+15,nf(v,2),{s:10})});
+ (o.hl||[]).forEach(h=>{g+=L(l,Y(h.v),r,Y(h.v),h.c,1.5)+(h.t?T(h.l?l+6:r-4,Y(h.v)-5,h.t,{a:h.l?'start':'end',s:11,c:h.c,b:1}):'')});
+ (o.vl||[]).forEach(h=>{g+=`<line x1="${f1(X(h.v))}" y1="${t}" x2="${f1(X(h.v))}" y2="${b}" stroke="${h.c}" stroke-width="1.2" stroke-dasharray="4 4"/>`+(h.t?T(X(h.v)>r-90?X(h.v)-4:X(h.v)+4,t+12,h.t,{a:X(h.v)>r-90?'end':'start',s:11,c:h.c}):'')});
+ (o.band||[]).forEach(h=>{g+=R(X(h.a),t,X(h.b)-X(h.a),b-t,h.c)});
+ (o.ser||[]).forEach(s=>{const xs=s.x||o.xs,st=Math.max(1,Math.floor(xs.length/400)),p=[];for(let i=0;i<xs.length;i+=st)p.push([X(xs[i]),cl(Y(s.y[i]))]);if((xs.length-1)%st)p.push([X(xs[xs.length-1]),cl(Y(s.y[s.y.length-1]))]);g+=PL(p,s.c,s.w,s.d)}); /* s.x: abscisas propias de la serie */
+ (o.pts||[]).forEach(p=>{g+=C(X(p.x),cl(Y(p.y)),p.r||3,p.c)});
+ if(o.xl)g+=T(r,H-4,o.xl,{a:'end',s:11});if(o.yl)g+=T(l+4,t+2,o.yl,{a:'start',s:11});
+ if(o.leg)o.leg.forEach((q,i)=>{g+=L(l+10+i*150,H-8,l+28+i*150,H-8,q[1],3)+T(l+32+i*150,H-4,q[0],{a:'start',s:11,c:q[1]})});
+ return SV.svg(W,H,g,o.lbl||'Gráfica')}
+function nice(a,b){const span=b-a||1,st0=span/5,p=Math.pow(10,Math.floor(Math.log10(st0))),st=[1,2,2.5,5,10].map(k=>k*p).find(s=>s>=st0)||10*p,out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(Math.round(v/st)*st);return out}
+const PG=(p,f,s,w)=>`<polygon points="${p.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${f||'none'}" stroke="${s||'none'}" stroke-width="${w||1.5}" stroke-linejoin="round"/>`;
+const DSH=(x1,y1,x2,y2,c,w)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w||1.4}" stroke-dasharray="5 4"/>`;
+/* a en grados, sentido horario en pantalla; 0 = mirando a la derecha */
+function robot(x,y,a,r,c){return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${f1(r/20*100)/100})"><rect x="-15" y="-19" width="14" height="6" rx="2" fill="${KC.mu}"/><rect x="-15" y="13" width="14" height="6" rx="2" fill="${KC.mu}"/><rect x="-17" y="-14" width="30" height="28" rx="7" fill="${c||KC.acc}"/><circle cx="8" cy="-6" r="3" fill="#0a1524"/><circle cx="8" cy="6" r="3" fill="#0a1524"/><polygon points="14,-6 21,0 14,6" fill="${c||KC.acc}"/></g>`}
+/* ---------- 1 · Eco ---------- */
+function eco(o,r){const X=d=>90+Math.min(d,450)/450*420,x=X(o.d),a=o.a*Math.PI/180,h=54,y=84;let g=robot(58,y,0,26)+L(70,150,540,150,KC.mu,1);
+ for(let k=0;k<=400;k+=100)g+=L(X(k),146,X(k),154,KC.mu,1.2)+T(X(k),167,k+' cm',{s:10.5});
+ g+=L(x-h*Math.sin(a),y-h*Math.cos(a),x+h*Math.sin(a),y+h*Math.cos(a),KC.ln,5);
+ for(let k=1;k<=4;k++){const q=92+(x-100)*k/4.6;if(x>130)g+=`<path d="M${f1(q)} ${f1(y-8-k*3)}Q${f1(q+7)} ${y} ${f1(q)} ${f1(y+8+k*3)}" fill="none" stroke="${KC.b}" stroke-width="2"/>`}
+ if(o.a>0){const b=2*a,l=70;g+=AR(x-4,y,x-4-l*Math.cos(b),y+l*Math.sin(b),r.ve?KC.g:KC.r)}else if(x>130)g+=AR(x-6,y+22,100,y+22,r.ve?KC.g:KC.r);
+ return SV.svg(560,176,g+T(300,20,r.ve?'el eco vuelve en '+nf(r.t,0)+' µs':'el sensor no recibe un eco útil',{s:13,b:1,c:r.ve?KC.g:KC.r}),'Sensor de ultrasonidos frente a una pared')}
+function encoder(o,r){const n=Math.min(o.N,40),a=k=>2*Math.PI*k/n;let g=C(110,92,72,KC.b+'18',KC.b,2.5)+C(110,92,9,KC.b);for(let k=0;k<n;k++)g+=L(110+46*Math.cos(a(k)),92+46*Math.sin(a(k)),110+62*Math.cos(a(k)),92+62*Math.sin(a(k)),k===0?KC.acc:KC.mu,n>30?2:4);
+ return SV.svg(560,186,g+T(110,182,o.N+' pulsos por vuelta',{s:12})+L(220,150,540,150,KC.mu,2)+AR(230,132,230+Math.min(300,Math.max(14,r.d/4000*300)),132,KC.g)+T(230,118,'avanza '+nf(r.d/10,1)+' cm',{a:'start',s:15,b:1,c:KC.g})+T(230,60,'1 vuelta = '+nf(r.p/10,2)+' cm',{a:'start',s:13,c:KC.ln})+T(230,82,'1 pulso = '+nf(r.res,2)+' mm',{a:'start',s:13,c:KC.acc}),'Rueda con un codificador')}
+/* ---------- 2 · Cadena sensor, placa y actuador ---------- */
+function cadena(o){const bx=(x,t,l,c)=>R(x,34,150,104,c+'1c',c)+T(x+75,54,t,{s:13,b:1,c:KC.ln})+l.map((s,i)=>T(x+75,78+i*20,s,{s:12.5,c:i?KC.mu:KC.ln})).join('');
+ return SV.svg(560,150,bx(14,'Sensor',o.s,KC.b)+AR(166,86,202,86,o.ls?KC.g:KC.r)+bx(205,'Placa',o.p,KC.acc)+AR(357,86,393,86,o.la?KC.g:KC.r)+bx(396,'Actuador',o.a,KC.g)+T(184,24,o.ls?'':'✖',{s:16,c:KC.r,b:1})+T(375,24,o.la?'':'✖',{s:16,c:KC.r,b:1}),'Cadena del automatismo: sensor, placa y actuador')}
+function faro(i,lux){const b=Math.min(1,i/.0145),n=Math.min(1,Math.log10(Math.max(lux,1))/3);return SV.svg(560,150,`<rect width="560" height="150" rx="8" fill="rgb(${Math.round(12+n*110)},${Math.round(20+n*150)},${Math.round(44+n*180)})"/>`+(b>.005?PG([[150,78],[540,10],[540,146],[150,92]],`rgba(255,236,170,${f1(b*75)/100})`):'')+robot(110,85,0,52)+T(20,22,nf(lux,1)+' lux',{a:'start',s:13,b:1,c:n>.6?'#0a1524':KC.ln}),'Robot con los faros '+(b>.2?'encendidos':'apagados'))}
+function ventila(v,t){const f=Math.min(1,v/5.8);let g='';for(let k=0;k<4;k++)g+=`<ellipse cx="150" cy="50" rx="15" ry="32" fill="${KC.b}${f>.03?'cc':'55'}" transform="rotate(${k*90+f*40} 150 80)"/>`;return SV.svg(560,160,C(150,80,66,'none',KC.mu,3)+g+C(150,80,9,KC.ln)+(f>.03?[0,1,2].map(k=>AR(232,50+k*30,232+30+f*200,50+k*30,KC.b)).join(''):'')+T(500,30,nf(t,0)+' °C',{s:16,b:1,c:t>35?KC.r:KC.ln})+T(500,52,'motor a '+nf(f*100,0)+' %',{s:12}),'Ventilador')}
+function barrera(a,ok){const q=-a*Math.PI/180;return SV.svg(560,184,L(20,160,540,160,KC.mu,3)+R(90,84,36,76,KC.acc+'44',KC.acc)+L(108,92,108+330*Math.cos(q),92+330*Math.sin(q),ok?KC.r:KC.mu,9)+C(108,92,9,KC.ln)+robot(500,138,180,22)+T(300,176,ok?'ángulo: '+nf(a,0)+'°':'el servo no tiene fuerza',{s:13,b:1,c:KC.ln}),'Barrera del almacén')}
+/* ---------- 3 · Trayectoria ---------- */
+function tray(o,r,m){const P=[];for(let k=0;k<=160;k++)P.push(r.p(o.t*k/160));const xs=P.map(p=>p[0]).concat(m.x,0),ys=P.map(p=>p[1]).concat(m.y,0),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2,h=Math.max(Math.max(...xs)-Math.min(...xs)+30,(Math.max(...ys)-Math.min(...ys)+30)*1.6,110),s=540/h,X=x=>280+(x-cx)*s,Y=y=>180-(y-cy)*s,pa=[10,20,50,100,200,500,1000,2000].find(q=>h/q<=12)||5000;let g='';
+ for(let k=Math.ceil((cx-h/2)/pa);k<=(cx+h/2)/pa;k++)g+=L(X(k*pa),8,X(k*pa),352,'rgba(169,186,203,.13)',1)+T(X(k*pa),350,k*pa,{s:10});for(let k=Math.ceil((cy-180/s)/pa);k<=(cy+180/s)/pa;k++)g+=L(8,Y(k*pa),552,Y(k*pa),'rgba(169,186,203,.13)',1)+T(12,Y(k*pa)-3,k*pa,{s:10,a:'start'});
+ const rr=Math.max(9,Math.min(22,o.L*s*.62));return SV.svg(560,360,g+C(X(m.x),Y(m.y),Math.max(6,AUR.TOL*s),KC.g+'44',KC.g,2)+T(X(m.x),Y(m.y)-Math.max(6,AUR.TOL*s)-5,'meta',{s:11,c:KC.g})+`<g opacity=".4">${robot(X(0),Y(0),-90,rr,KC.mu)}</g>`+PL(P.map(p=>[X(p[0]),Y(p[1])]),KC.b,2.5)+robot(X(r.f[0]),Y(r.f[1]),-90-r.f[2]*180/Math.PI,rr)+T(548,20,'cm',{a:'end',s:11}),'Trayectoria del robot vista desde arriba')}
+/* ---------- 4 · Brazo ---------- */
+function brazo(o,r,m,ll){const M=o.p+o.q,s=150/Math.max(M,10),X=x=>280+x*s*1.6,Y=y=>250-y*s*1.6,k=s*1.6,arc=(q,c)=>`<path d="M${f1(X(q))} ${f1(Y(0))}A${f1(q*k)} ${f1(q*k)} 0 0 0 ${f1(X(-q))} ${f1(Y(0))}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ return SV.svg(560,330,arc(M,KC.b)+(Math.abs(o.p-o.q)>.5?arc(Math.abs(o.p-o.q),KC.b):'')+L(20,250,540,250,KC.mu,2)+R(252,250,56,26,KC.mu+'55',KC.mu)+(m?R(X(m.x)-11,Y(m.y)-11,22,22,(ll?KC.g:KC.acc)+'44',ll?KC.g:KC.acc)+T(X(m.x),Y(m.y)+26,'caja',{s:11}):'')+L(X(0),Y(0),X(r.x1),Y(r.y1),KC.acc,11)+L(X(r.x1),Y(r.y1),X(r.x),Y(r.y),KC.v,8)+C(X(0),Y(0),8,KC.ln)+C(X(r.x1),Y(r.y1),7,KC.ln)+C(X(r.x),Y(r.y),6,ll?KC.g:KC.r)+T(280,300,'pinza en ('+nf(r.x,1)+'; '+nf(r.y,1)+') cm',{s:13,b:1,c:KC.ln})+T(280,320,'línea de puntos: hasta dónde llega',{s:11}),'Brazo de dos articulaciones')}
+/* ---------- 5 · Mapa de decisiones ---------- */
+function mapaK(E,k,x,v){const X=w=>50+w/10*490,Y=h=>250-(h-10)/40*226,co=[KC.b,KC.acc];let g='';for(let i=0;i<25;i++)for(let j=0;j<16;j++){const w=(i+.5)*.4,h=10+(j+.5)*2.5;g+=`<rect x="${f1(X(w-.2))}" y="${f1(Y(h+1.25))}" width="20" height="14.6" fill="${co[AUR.vecinos(E,[w,h],k).c]}" opacity=".16"/>`}
+ for(let w=0;w<=10;w+=2)g+=T(X(w),266,w,{s:10.5});for(let h=10;h<=50;h+=10)g+=T(44,Y(h)+4,h,{s:10.5,a:'end'});
+ v.forEach(i=>{g+=L(X(x[0]),Y(x[1]),X(E[i][0]),Y(E[i][1]),KC.ln,1.2)});
+ E.forEach(e=>{g+=e[2]?R(X(e[0])-6,Y(e[1])-6,12,12,co[1],'#0a1524'):C(X(e[0]),Y(e[1]),6.5,co[0],'#0a1524')});
+ return SV.svg(560,290,g+PG([[X(x[0]),Y(x[1])-12],[X(x[0])+11,Y(x[1])+8],[X(x[0])-11,Y(x[1])+8]],KC.g,'#0a1524',2)+T(540,284,'peso (kg)',{a:'end',s:11})+T(54,18,'lado (cm)',{a:'start',s:11}),'Ejemplos por peso y tamaño, y decisión en cada zona')+'<p class="muted">Círculo azul: ropa. Cuadrado naranja: libros. Triángulo verde: caja nueva, unida a sus vecinas. El fondo indica qué se decidiría en cada zona.</p>'}
+/* ---------- Teoría ---------- */
+function lazo(){const b=(x,y,t,c)=>R(x,y,112,44,c+'22',c)+T(x+56,y+27,t,{s:13,c:KC.ln});return SV.svg(560,180,b(20,40,'deseado',KC.b)+AR(132,62,172,62)+C(188,62,14,'none',KC.ln,2)+T(188,67,'−',{s:16,b:1,c:KC.ln})+AR(202,62,236,62)+b(238,40,'programa',KC.acc)+AR(350,62,394,62)+b(396,40,'actuador',KC.g)+PL([[508,62],[536,62],[536,140],[352,140]],KC.mu,1.8)+AR(370,140,352,140)+b(238,118,'sensor',KC.v)+PL([[238,140],[188,140],[188,90]],KC.mu,1.8)+AR(188,100,188,78)+T(300,24,'se mide el resultado y se corrige: lazo cerrado',{s:12}),'Sistema de control en lazo cerrado')}
+function partes(){const l=[['Cerebro','placa y programa',KC.acc],['Sentidos','sensores',KC.b],['Músculos','motores y servos',KC.g],['Esqueleto','chasis y mecanismos',KC.mu],['Energía','batería',KC.r],['Voz y oído','comunicación',KC.v]];return SV.svg(560,190,robot(280,96,0,74)+l.map(([a,b,c],i)=>{const iz=i<3,x=iz?14:396,y=12+(i%3)*58;return R(x,y,150,46,c+'22',c)+T(x+75,y+20,a,{s:13,b:1,c:KC.ln})+T(x+75,y+37,b,{s:11.5})+L(iz?164:396,y+23,iz?212:350,96+(i%3-1)*24,c,1.2)}).join(''),'Partes de un robot')}
+const ecEj=()=>{const o={d:180,T:20,a:0};return eco(o,AUR.eco(o))},enEj=()=>{const o={D:65,N:20,n:120,s:2};return encoder(o,AUR.rueda(o))},trEj=()=>{const o={vi:22,vd:18,L:12,t:4.7};return tray(o,AUR.ruedas(o),AUR.METAS[1])},brEj=()=>{const o={p:12,q:10,a:70,b:-60};return brazo(o,AUR.brazo(o),null,false)},kEj=()=>{const E=AUR.entreno(0),x=[5,30];return mapaK(E,3,x,AUR.vecinos(E,x,3).i).split('<p class')[0]},caEj=()=>cadena({s:['LDR: 10 kΩ','2,5 V en A0'],p:['lee 512','pin 9: LOW'],a:['faro apagado','0 mA'],ls:1,la:1});
+return {plot,eco,encoder,cadena,faro,ventila,barrera,tray,brazo,mapaK,lazo,partes,ecEj,enEj,trEj,brEj,kEj,caEj}})();

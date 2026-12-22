@@ -1,0 +1,147 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>«La nube» suena a algo lejano y sin forma, pero son <b>ordenadores de otra empresa</b>, en un edificio concreto, que usas por la red y pagas según lo que gastas. Eso permite tener mucha potencia sin comprarla. También significa que, si se cae internet, te quedas sin ella. Por eso parte del trabajo se queda cerca de la máquina: en el <b>borde</b>.</p>
+<div class="grid">
+<div class="card"><h3>🧱 Niveles de servicio</h3><p>IaaS, PaaS y SaaS: qué hace el proveedor y qué sigue siendo tarea tuya.</p><div class="formula">cliente + proveedor = 7 capas</div></div>
+<div class="card"><h3>📈 Coste y elasticidad</h3><p>Comprar para el pico o alquilar lo que se usa. Depende de cómo sea tu demanda.</p><div class="formula">uso = consumo/capacidad</div></div>
+<div class="card"><h3>📍 Edge, fog y mist</h3><p>Dónde conviene procesar para responder a tiempo.</p><div class="formula">t = latencia + envío + cálculo</div></div>
+<div class="card"><h3>🔌 Borde y conexión</h3><p>Filtrar antes de enviar, aguantar los cortes y unir muchos sistemas sin enredarlos.</p><div class="formula">m · k frente a m + k</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>La nube no elimina los servidores ni el trabajo: <b>reparte</b> quién se ocupa de cada cosa.</li>
+<li>No todo debe subir. Cuanto más urgente es una decisión, <b>más cerca</b> de la máquina debe tomarse.</li>
+<li>Antes de conectar algo, pregunta: <b>¿qué hace cuando se queda sin internet?</b></li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría RA3</b>: recorrido por los cinco criterios de evaluación.</li>
+<li>El almacenamiento y la protección de los datos se estudian en el laboratorio del RA5.</li></ul></div>
+</section>
+
+<section class="panel" id="servicios">
+<h2>Simulación 1 · Niveles de servicio de la nube</h2>
+<h3>A · ¿IaaS, PaaS o SaaS?</h3>
+<p>Decide qué se contrata en cada caso: <b>máquinas</b> virtuales y redes, una <b>plataforma</b> para tu programa o una <b>aplicación</b> terminada.</p>
+<div class="card"><h3>Nueve servicios</h3><div id="svBox"></div><div class="playbar"><button class="btn primary" type="button" id="svChk">✔ Comprobar</button><button class="btn" type="button" id="svRes">↺ Empezar de nuevo</button></div><p id="svOut" role="status"></p></div>
+<h3>B · ¿Quién se ocupa de qué?</h3>
+<p>Toda aplicación necesita siete capas. Elige un modelo y observa cuáles gestiona tu empresa y cuántas horas de trabajo supone.</p>
+<div class="lab">
+<div class="card">
+<label for="rpM">Modelo</label><select id="rpM"><option value="propio">Servidor propio</option><option value="iaas" selected>IaaS · infraestructura como servicio</option><option value="paas">PaaS · plataforma como servicio</option><option value="saas">SaaS · aplicación como servicio</option></select>
+<div class="vrow"><div><label for="rpN">Aplicaciones de la empresa: <b id="rpNV">4</b></label><input id="rpN" type="range" min="1" max="20" step="1" value="4"></div>
+<div><label for="rpC">Coste del personal: <b id="rpCV">28</b> €/h</label><input id="rpC" type="range" min="15" max="60" step="1" value="28"></div></div>
+<p id="rpTxt"></p>
+</div>
+<div class="card"><h3>Reparto de responsabilidades</h3><div class="svgstage" id="rpFig"></div></div>
+</div>
+<div class="kgrid" id="rpKp"></div>
+</section>
+
+<section class="panel" id="coste">
+<h2>Simulación 2 · Coste y elasticidad</h2>
+<p>El departamento de diseño de <b>Mecanizados Júcar</b> lanza cálculos muy pesados unas horas al día. Con servidores propios hay que comprar para el <b>pico</b>. La nube puede crecer y encoger: es la <b>elasticidad</b>.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="cnB">Demanda base: <b id="cnBV">2</b> unidades</label><input id="cnB" type="range" min="0" max="40" step="1" value="2"></div>
+<div><label for="cnP">Demanda en el pico: <b id="cnPV">10</b> unidades</label><input id="cnP" type="range" min="1" max="60" step="1" value="10"></div>
+<div><label for="cnH">Horas de pico: <b id="cnHV">10</b> h/día</label><input id="cnH" type="range" min="0" max="24" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="cnR">Reserva al comprar: <b id="cnRV">20</b> %</label><input id="cnR" type="range" min="0" max="50" step="5" value="20"></div>
+<div><label for="cnI">Precio de cada unidad: <b id="cnIV">1500</b> €</label><input id="cnI" type="range" min="500" max="8000" step="100" value="1500"></div>
+<div><label for="cnM">Mantenimiento por unidad: <b id="cnMV">15</b> €/mes</label><input id="cnM" type="range" min="0" max="200" step="5" value="15"></div></div>
+<div class="vrow"><div><label for="cnU">Precio en la nube: <b id="cnUV">0,12</b> €/unidad·h</label><input id="cnU" type="range" min="0.01" max="0.6" step="0.01" value="0.12"></div>
+<div><label for="cnT">Periodo: <b id="cnTV">48</b> meses</label><input id="cnT" type="range" min="6" max="96" step="6" value="48"></div></div>
+<div class="playbar"><button class="btn" type="button" id="cnRes">↺ Valores del ejemplo</button></div>
+<p id="cnTxt"></p>
+</div>
+<div class="card"><h3>Demanda de un día</h3><div class="svgstage" id="cnFig"></div><h3>Coste acumulado</h3><div class="svgstage" id="cnFig2"></div></div>
+</div>
+<div class="kgrid" id="cnKp"></div>
+<p class="muted">Una «unidad» es una capacidad de cálculo de referencia. Precios orientativos, con meses de 30 días. No se incluyen la transferencia de datos ni la migración.</p>
+</section>
+
+<section class="panel" id="capas">
+<h2>Simulación 3 · Edge, fog y mist</h2>
+<p>Una cámara revisa las etiquetas de una línea. ¿Dónde se analiza la imagen? En el propio sensor (<b>mist</b>), junto a la máquina (<b>edge</b>), en un servidor de la planta (<b>fog</b>) o en la <b>nube</b>. Arriba hay más potencia, pero también más distancia.</p>
+<div class="lab">
+<div class="card">
+<label for="zoE">Ejemplo</label><select id="zoE"><option value="vis" selected>Revisar una etiqueta por imagen</option><option value="vib">Detectar un golpe en una vibración</option><option value="mod">Recalcular el plan con datos de varias plantas</option><option value="par">Frenar una cinta cuando se atasca</option></select>
+<div class="vrow"><div><label for="zoD">Datos que se envían: <b id="zoDV">200</b> kB</label><input id="zoD" type="range" min="0.1" max="5000" step="0.1" value="200"></div>
+<div><label for="zoO">Cálculo necesario: <b id="zoOV">500</b> Mop</label><input id="zoO" type="range" min="0.1" max="50000" step="0.1" value="500"></div>
+<div><label for="zoT">Plazo: <b id="zoTV">100</b> ms</label><input id="zoT" type="range" min="5" max="60000" step="5" value="100"></div></div>
+<div class="vrow"><div><label for="zoP">Red de la planta: <b id="zoPV">100</b> Mbit/s</label><input id="zoP" type="range" min="10" max="1000" step="10" value="100"></div>
+<div><label for="zoV">Subida a internet: <b id="zoVV">20</b> Mbit/s</label><input id="zoV" type="range" min="1" max="500" step="1" value="20"></div>
+<div><label for="zoL">Latencia hasta la nube: <b id="zoLV">40</b> ms</label><input id="zoL" type="range" min="5" max="300" step="5" value="40"></div></div>
+<div class="chkrow"><label for="zoI"><input type="checkbox" id="zoI" checked> <span>Hay conexión a internet</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="zoRes">↺ Valores del ejemplo</button></div>
+<p id="zoTxt"></p>
+</div>
+<div class="card"><h3>Tiempo de respuesta en cada nivel</h3><div class="svgstage" id="zoFig"></div></div>
+</div>
+<div class="kgrid" id="zoKp"></div>
+<p class="muted">Mop: millones de operaciones. Potencias de referencia: 50, 2000, 20 000 y 500 000 Mop/s. La latencia es de ida y vuelta, y no se cuenta el tamaño de la respuesta.</p>
+</section>
+
+<section class="panel" id="borde">
+<h2>Simulación 4 · Filtrar en el borde</h2>
+<p>Los sensores de <b>Envasados Tajo</b> producen muchas lecturas casi iguales. Un equipo de borde las <b>resume</b>: cada cierto tiempo envía el mínimo, la media, el máximo y el número de lecturas, y solo manda completas las que se salen de lo normal. Si se corta la conexión, las guarda.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="boN">Sensores: <b id="boNV">60</b></label><input id="boN" type="range" min="1" max="500" step="1" value="60"></div>
+<div><label for="boB">Bytes por lectura: <b id="boBV">8</b> B</label><input id="boB" type="range" min="2" max="64" step="2" value="8"></div>
+<div><label for="boF">Lecturas por segundo: <b id="boFV">10</b></label><input id="boF" type="range" min="1" max="100" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="boT">Resumen cada: <b id="boTV">1</b> min</label><input id="boT" type="range" min="1" max="60" step="1" value="1"></div>
+<div><label for="boE">Lecturas excepcionales: <b id="boEV">1</b> %</label><input id="boE" type="range" min="0" max="20" step="0.5" value="1"></div>
+<div><label for="boV">Conexión de subida: <b id="boVV">500</b> kbit/s</label><input id="boV" type="range" min="10" max="5000" step="10" value="500"></div></div>
+<div class="vrow"><div><label for="boP">Precio de los datos: <b id="boPV">0,1</b> €/GB</label><input id="boP" type="range" min="0" max="2" step="0.05" value="0.1"></div>
+<div><label for="boH">Duración del corte: <b id="boHV">4</b> h</label><input id="boH" type="range" min="0" max="72" step="1" value="4"></div>
+<div><label for="boM">Memoria del borde: <b id="boMV">64</b> MB</label><input id="boM" type="range" min="1" max="512" step="1" value="64"></div></div>
+<div class="playbar"><button class="btn" type="button" id="boRes">↺ Valores del ejemplo</button></div>
+<p id="boTxt"></p>
+</div>
+<div class="card"><h3>Del sensor a la nube</h3><div class="svgstage" id="boFig"></div><h3>Datos en cola durante el corte</h3><div class="svgstage" id="boFig2"></div></div>
+</div>
+<div class="kgrid" id="boKp"></div>
+</section>
+
+<section class="panel" id="conectados">
+<h2>Simulación 5 · Sistemas conectados</h2>
+<h3>A · Unir sistemas sin enredarlos</h3>
+<p>Varias máquinas y programas <b>publican</b> datos y otros los <b>consultan</b>. Se pueden conectar uno a uno, o todos a un <b>intermediario</b> en la nube que reparte la información.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="inM">Sistemas que publican: <b id="inMV">5</b></label><input id="inM" type="range" min="1" max="30" step="1" value="5"></div>
+<div><label for="inK">Sistemas que consultan: <b id="inKV">4</b></label><input id="inK" type="range" min="1" max="30" step="1" value="4"></div></div>
+<div class="vrow"><div><label for="inH">Trabajo por conexión: <b id="inHV">12</b> h</label><input id="inH" type="range" min="1" max="80" step="1" value="12"></div>
+<div><label for="inC">Coste del trabajo: <b id="inCV">30</b> €/h</label><input id="inC" type="range" min="15" max="80" step="1" value="30"></div>
+<div><label for="inQ">Mensajes al día de cada uno: <b id="inQV">1440</b></label><input id="inQ" type="range" min="10" max="10000" step="10" value="1440"></div></div>
+<div class="playbar"><button class="btn" type="button" id="inRes">↺ Valores del ejemplo</button></div>
+<p id="inTxt"></p>
+</div>
+<div class="card"><h3>Directas y con intermediario</h3><div class="svgstage" id="inFig"></div></div>
+</div>
+<div class="kgrid" id="inKp"></div>
+<h3>B · ¿Y si se cae internet?</h3>
+<p>Un servicio en la nube necesita que funcionen a la vez la conexión y el proveedor. Compáralo con una función que se ejecuta junto a la máquina.</p>
+<div class="card"><div class="vrow"><div><label for="diA">Línea principal: <b id="diAV">99</b> %</label><input id="diA" type="range" min="90" max="99.99" step="0.01" value="99"></div>
+<div><label for="diB">Segunda línea (0 = no hay): <b id="diBV">0</b> %</label><input id="diB" type="range" min="0" max="99.99" step="0.01" value="0"></div>
+<div><label for="diN">Proveedor de la nube: <b id="diNV">99,9</b> %</label><input id="diN" type="range" min="99" max="99.99" step="0.01" value="99.9"></div>
+<div><label for="diL">Equipo local: <b id="diLV">99,95</b> %</label><input id="diL" type="range" min="95" max="99.99" step="0.01" value="99.95"></div></div>
+<div class="playbar"><button class="btn" type="button" id="diRes">↺ Valores del ejemplo</button></div>
+<p id="diTxt"></p>
+</div>
+<div class="kgrid" id="diKp"></div>
+<p class="muted">Se supone que las dos líneas fallan de forma independiente. Si comparten zanja, no es así.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>💶 Pago por uso</h3><div class="vrow"><div><label for="c1n">Unidades</label><input id="c1n" type="text" value="4" inputmode="decimal"></div><div><label for="c1h">Horas al día</label><input id="c1h" type="text" value="8" inputmode="decimal"></div><div><label for="c1c">Precio (€/h)</label><input id="c1c" type="text" value="0,12" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⬆️ Tiempo de subida</h3><div class="vrow"><div><label for="c2g">Archivo (GB)</label><input id="c2g" type="text" value="25" inputmode="decimal"></div><div><label for="c2v">Subida (Mbit/s)</label><input id="c2v" type="text" value="50" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🌍 Distancia y latencia</h3><div class="vrow"><div><label for="c3d">Distancia por fibra (km)</label><input id="c3d" type="text" value="1500" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>⏱️ Tiempo de respuesta</h3><div class="vrow"><div><label for="c4l">Latencia (ms)</label><input id="c4l" type="text" value="40" inputmode="decimal"></div><div><label for="c4d">Datos (kB)</label><input id="c4d" type="text" value="200" inputmode="decimal"></div><div><label for="c4v">Subida (Mbit/s)</label><input id="c4v" type="text" value="20" inputmode="decimal"></div><div><label for="c4c">Cálculo (ms)</label><input id="c4c" type="text" value="1" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🧮 Volumen mensual</h3><div class="vrow"><div><label for="c5q">Caudal (B/s)</label><input id="c5q" type="text" value="4800" inputmode="decimal"></div><div><label for="c5r">Reducción (%)</label><input id="c5r" type="text" value="98" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🔁 Dos conexiones</h3><div class="vrow"><div><label for="c6a">Línea 1 (%)</label><input id="c6a" type="text" value="99" inputmode="decimal"></div><div><label for="c6b">Línea 2 (%)</label><input id="c6b" type="text" value="97" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

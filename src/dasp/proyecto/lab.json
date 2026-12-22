@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "proyecto",
+ "icon": "🚀",
+ "title": "Laboratorio del Proyecto de Transformación Digital",
+ "short": "Proyecto de transformación digital",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA6 Proyecto de transformación digital",
+ "block": "6",
+ "card": "La transformación digital de una empresa ficticia de principio a fin: objetivos y prioridades por área, encaje e integración de las áreas digitalizadas, plan con camino crítico y cuentas, brechas de seguridad y tratamiento de datos, equipo de personas y memoria final.",
+ "saberes": "RA6 · Desarrolla un proyecto de transformación digital de una empresa de un sector relacionado con el título, teniendo en cuenta los cambios que se deben producir en función de los objetivos de la empresa.",
+ "criterio": "6.a a 6.k",
+ "docTitle": "Laboratorio del Proyecto de Transformación Digital · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA6 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): objetivos estratégicos, áreas que digitalizar, encaje e integración, planificación, brechas de seguridad, tratamiento de datos, recursos humanos y memoria del proyecto, con teoría, test y retos.",
+ "h1": "🚀 Laboratorio del Proyecto de Transformación Digital",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA6. Toma las decisiones de una empresa y sal con la memoria del proyecto escrita.",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA6<br>Uso educativo. La empresa y las personas son ficticias; los costes, los ahorros y los riesgos son inventados para el ejercicio.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA6"},
+  {"id": "objetivos", "label": "Objetivos y áreas"},
+  {"id": "encaje", "label": "Encaje e integración"},
+  {"id": "plan", "label": "Plan y cuentas"},
+  {"id": "riesgos", "label": "Datos y brechas"},
+  {"id": "memoria", "label": "Equipo y memoria"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Proyecto de transformación digital",
+  "p": "Objetivos estratégicos, áreas de producción, negocio y comunicaciones, diagnóstico, encaje entre áreas, integración, necesidades presentes y futuras, tecnologías por área, plan, brechas de seguridad, datos, personas y documentación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["ptd.js"],
+ "scripts": ["util.js", "ptd.js", "figs.js", "sims_objetivos.js", "sims_encaje.js", "sims_plan.js", "sims_riesgos.js", "sims_memoria.js", "sims_calculos.js"]
+}

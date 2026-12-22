@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas específicas de los catálogos curriculares de F2.1 (cuatro en borrador; TI I y Desarrollo Digital publicados)."""
+"""Pruebas específicas de los catálogos curriculares de F2.1 (dos en borrador; TI I, Desarrollo Digital, DASP y PROR publicados)."""
 import copy
 import json
 import os
@@ -41,8 +41,8 @@ def run():
                   for kind in ("competencia", "criterio", "bloque", "resultado-aprendizaje")}
         actual["saberes"] = sum(len(item.get("saberes", [])) for item in data["elementos"] if item.get("tipo") == "bloque")
         expect(actual == expected, f"{name}: recuentos {actual}; esperados {expected}")
-        esperado = "publicado" if name in ("TIN1", "DSDO") else "borrador"
-        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026 y DSDO el 12-12-2026; el resto sigue en borrador hasta la conformidad docente)")
+        esperado = "publicado" if name in ("TIN1", "DSDO", "DASP", "PROR") else "borrador"
+        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026, DSDO el 12-12-2026, DASP con la decisión del 17-12-2026 y PROR con la del 18-12-2026; el resto sigue en borrador hasta la conformidad docente)")
         expect(all(item.get("verificacion", {}).get("estado") == "cotejado" for item in data["elementos"]),
                f"{name}: hay elementos sin cotejo documental")
     expect(loaded["TECD"].get("alcance", {}).get("cursosDeOferta") == ["1º ESO", "3º ESO"],
@@ -92,6 +92,24 @@ def run():
            and [i["codigo"] for i in dsdo["elementos"] if i["tipo"] == "bloque"] == list("ABCDEF"),
            "DSDO: criterios 1.1-6.3 y bloques A-F")
 
+    # DASP: publicado (v0.2.0, decisión del profesor del 17-12-2026: conformidad general al cerrar los laboratorios, sin revisión elemento a elemento)
+    dasp = loaded["DASP"]
+    expect(dasp["version"] == "0.2.0" and not dasp["pendientes"], "DASP: versión 0.2.0 sin pendientes de elementos")
+    expect(not any("Conformidad docente final" in t for t in dasp["pendientesDocentes"]) and any("17-12-2026" in t and "sin revisión elemento a elemento" in t for t in dasp["pendientesDocentes"]),
+           "DASP: consta que la conformidad fue general, sin cotejo elemento a elemento")
+    expect([sum(i["tipo"] == "criterio" and i["padre"].endswith(f".ra.{n}") for i in dasp["elementos"]) for n in range(1, 7)] == [7, 7, 5, 6, 9, 11],
+           "DASP: criterios por resultado de aprendizaje (7, 7, 5, 6, 9 y 11)")
+
+    # PROR: publicado (v0.2.0, decisión del profesor del 18-12-2026: conformidad general al cerrar los laboratorios, sin revisión elemento a elemento)
+    pror = loaded["PROR"]
+    expect(pror["version"] == "0.2.0" and not pror["pendientes"] and not pror["pendientesFuentes"],
+           "PROR: versión 0.2.0 sin pendientes de elementos ni de fuentes")
+    expect(not any("Conformidad docente final" in t for t in pror["pendientesDocentes"]) and any("18-12-2026" in t and "sin revisión elemento a elemento" in t for t in pror["pendientesDocentes"]),
+           "PROR: consta que la conformidad fue general, sin cotejo elemento a elemento")
+    expect(sorted(i["codigo"] for i in pror["elementos"] if i["tipo"] == "criterio") == ["1.1", "1.2", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2"]
+           and [(i["codigo"], len(i["saberes"])) for i in pror["elementos"] if i["tipo"] == "bloque"] == [("A", 4), ("B", 2), ("C", 3), ("D", 5), ("E", 5), ("F", 3)],
+           "PROR: criterios 1.1-5.2 y bloques A-F con 4, 2, 3, 5, 5 y 3 saberes")
+
     # ARQ-01 (vigilancia): las competencias de TI I y TI II están duplicadas a propósito (decisión del 8-12-2026: «duplicar y vigilar»).
     # Cinco son idénticas; la 4 difiere solo por el artículo «la» (TI I conserva el literal oficial «de la ingeniería»).
     # Si divergen, la prueba falla: hay que decidir (ver docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md) y no resolverlo en silencio.
@@ -139,7 +157,7 @@ def run():
     expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
            "N-07: no publicar con fuentes normativas pendientes")
 
-    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos (TI I y DSDO publicados), vigilancia ARQ-01 y 7 pruebas negativas OK.")
+    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos (TI I, DSDO, DASP y PROR publicados), vigilancia ARQ-01 y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,96 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Ya sabes de circuitos, programas, piezas y sensores. Falta lo más importante: <b>usarlo para algo que importe</b>. En este laboratorio <b>Rocinante</b> deja el almacén y se viene al instituto. Vas a buscar un problema real de tu centro, inventar soluciones, repartir el trabajo, planificarlo, probarlo y contarlo.</p>
+<div class="grid">
+<div class="card"><h3>💡 Ideas</h3><p>Una máquina que combina necesidades, sensores y actuadores. ¿Cuál tiene sentido?</p><div class="formula">¿cómo podríamos…?</div></div>
+<div class="card"><h3>🤝 Equipo y plan</h3><p>Que cada persona aporte, aprenda y llegue a tiempo.</p><div class="formula">margen = entrega − final</div></div>
+<div class="card"><h3>🌬️ Prototipo</h3><p>Simula un aula que respira y caza el fallo de cinco programas.</p><div class="formula">probar es buscar fallos</div></div>
+<div class="card"><h3>📣 Presentar</h3><p>Valora tu proyecto y prepara la memoria.</p><div class="formula">qué, para quién, cómo y qué falta</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Primero el <b>problema</b>, después la tecnología.</li>
+<li>Un prototipo que falla hoy es una avería <b>menos</b> el día de la entrega.</li>
+<li>En un equipo, las ideas se critican; las personas, <b>no</b>.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido por los cuatro saberes del bloque.</li>
+<li>Este laboratorio reúne los otros cinco, pero se puede hacer solo. Si algo no te suena, búscalo en los bloques B a F.</li></ul></div>
+</section>
+
+<section class="panel" id="ideas">
+<h2>Simulación 1 · Ideas</h2>
+<h3>A · Problemas bien planteados</h3>
+<p>Un buen problema dice <b>qué pasa, a quién y cuándo</b>, sin decidir todavía la solución.</p>
+<div class="card"><h3>Seis enunciados</h3><div id="pbBox"></div><div class="playbar"><button class="btn primary" type="button" id="pbChk">✔ Comprobar</button><button class="btn" type="button" id="pbRes">↺ Empezar de nuevo</button></div><p id="pbOut" role="status"></p></div>
+<h3>B · La máquina de ideas</h3>
+<p>Combina una necesidad con un sensor, una regla y un actuador. Casi todas las mezclas son absurdas, y no pasa nada: buscamos las que encajan.</p>
+<div class="lab"><div class="card"><label for="idN">Necesidad</label><select id="idN"><option value="co2">El aire del aula se carga</option><option value="luz">Las luces del pasillo se quedan encendidas</option><option value="rie">Las plantas del patio se secan</option><option value="pue">La puerta de la entrada pesa demasiado</option><option value="rui">En el comedor hay demasiado ruido</option><option value="cal">El aula pasa de 30 °C en junio</option></select><label for="idS">Sensor</label><select id="idS"><option value="co2">Sensor de CO₂</option><option value="pir">Sensor de presencia</option><option value="hum">Sensor de humedad del suelo</option><option value="mic">Micrófono</option><option value="tem" selected>Sensor de temperatura</option><option value="dis">Sensor de distancia</option></select><label for="idR">Regla</label><select id="idR"><option value="uno">Un límite</option><option value="dos">Dos límites: encender y apagar</option><option value="rel">Un reloj</option></select><label for="idA">Actuador</label><select id="idA"><option value="led">Semáforo de LED</option><option value="rel">Relé con lámpara</option><option value="bom" selected>Bomba de agua</option><option value="mot">Motor</option><option value="ven">Ventilador</option></select><div class="playbar"><button class="btn primary" type="button" id="idRnd">🎲 Otra mezcla</button><button class="btn" type="button" id="idSav">⭐ Guardar idea</button><button class="btn" type="button" id="idRes">↺ Empezar de nuevo</button></div></div><div class="card"><h3>Medir, decidir, actuar</h3><div class="svgstage" id="idFg"></div><p id="idQ"></p><p id="idTx" role="status"></p><h3>Ideas guardadas</h3><div id="idLs"></div></div></div>
+<h3>C · Siete preguntas para retorcer una idea</h3>
+<p>La técnica <b>SCAMPER</b> cambia una idea con siete verbos. ¿Cuál se ha usado en cada pregunta?</p>
+<div class="card"><h3>Siete preguntas</h3><div id="scBox"></div><div class="playbar"><button class="btn primary" type="button" id="scChk">✔ Comprobar</button><button class="btn" type="button" id="scRes">↺ Empezar de nuevo</button></div><p id="scOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="equipo">
+<h2>Simulación 2 · Equipo</h2>
+<h3>A · Repartir para que todos aporten</h3>
+<p>Alba, Bilal, Carla y Diego hacen un semáforo del aire para su instituto. Reparte las ocho tareas. El número indica cuánto sabe cada persona, de 0 a 3.</p>
+<div class="tblwrap tt prieta" id="eqHb"></div>
+<div class="lab"><div class="card"><label for="eqH">Horas disponibles por persona: <b id="eqHV"></b> h</label><input id="eqH" type="range" min="4" max="12" step="1" value="6"><div id="eqTk"></div><div class="playbar"><button class="btn primary" type="button" id="eqAuto">🤖 Proponer un reparto</button><button class="btn" type="button" id="eqRes">↺ Empezar de nuevo</button></div></div><div class="card"><h3>Carga de cada persona</h3><div class="svgstage" id="eqFg"></div><div class="kgrid" id="eqKp"></div><p id="eqTx" role="status"></p></div></div>
+<h3>B · ¿Y si surge un problema en el grupo?</h3>
+<div class="card"><h3>Seis situaciones</h3><div id="cvBox"></div><div class="playbar"><button class="btn primary" type="button" id="cvChk">✔ Comprobar</button><button class="btn" type="button" id="cvRes">↺ Empezar de nuevo</button></div><p id="cvOut" role="status"></p></div>
+<p class="muted">Personas y tareas inventadas. El programa busca un reparto equilibrado, pero no sabe qué le apetece a cada cual: preguntad siempre.</p>
+</section>
+
+<section class="panel" id="plan">
+<h2>Simulación 3 · Plan</h2>
+<h3>A · Las siete fases, en orden</h3>
+<div class="card"><h3>¿Qué va antes?</h3><div id="orBox"></div><div class="playbar"><button class="btn primary" type="button" id="orChk">✔ Comprobar</button><button class="btn" type="button" id="orRes">↺ Empezar de nuevo</button></div><p id="orOut" role="status"></p></div>
+<h3>B · ¿Llegaremos a la entrega?</h3>
+<p>El calendario se construye solo: cada tarea empieza cuando han acabado las anteriores y hay manos libres. Prueba a añadir gente… y sorpresas.</p>
+<div class="lab"><div class="card"><div class="vrow"><div><label for="plP">Personas: <b id="plPV"></b></label><input id="plP" type="range" min="2" max="5" step="1" value="3"></div><div><label for="plD">Sesiones hasta la entrega: <b id="plDV"></b></label><input id="plD" type="range" min="10" max="26" step="1" value="18"></div></div><h3>Sorpresas</h3><div class="chkrow"><label for="plX"><input type="checkbox" id="plX"> <span>El material llega 3 sesiones tarde</span></label><label for="plY"><input type="checkbox" id="plY"> <span>Nos saltamos la simulación</span></label><label for="plZ"><input type="checkbox" id="plZ"> <span>La caja impresa no encaja y hay que repetirla</span></label></div><div class="playbar"><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div><p id="plTx" role="status"></p></div><div class="card"><h3>Calendario</h3><div class="svgstage" id="plFg"></div><div class="kgrid" id="plKp"></div></div></div>
+<h3>C · Nos hemos atascado</h3>
+<p>Atascarse es normal. Elige la estrategia que mejor encaja.</p>
+<div class="card"><h3>Seis atascos</h3><div id="atBox"></div><div class="playbar"><button class="btn primary" type="button" id="atChk">✔ Comprobar</button><button class="btn" type="button" id="atRes">↺ Empezar de nuevo</button></div><p id="atOut" role="status"></p></div>
+<p class="muted">Una sesión es una clase. Saltarse la simulación ahorra 2 sesiones al principio y cuesta 4 más al probar: es un supuesto de este ejemplo.</p>
+</section>
+
+<section class="panel" id="prototipo">
+<h2>Simulación 4 · Prototipo</h2>
+<h3>A · El aula que respira</h3>
+<p>Respirar llena el aula de <b>CO₂</b>. Un sensor y un motor pueden abrir la ventana solo cuando hace falta. Simúlalo antes de construirlo.</p>
+<div class="lab"><div class="card"><label for="coM">Cómo funciona</label><select id="coM"><option value="nada">Ventana cerrada</option><option value="siempre">Ventana siempre abierta</option><option value="auto" selected>Automática, con sensor</option></select><div class="vrow"><div><label for="coN">Personas en el aula: <b id="coNV"></b></label><input id="coN" type="range" min="0" max="35" step="1" value="26"></div><div><label for="coA">Aire que entra con la ventana abierta: <b id="coAV"></b> renov./h</label><input id="coA" type="range" min="2" max="14" step="1" value="8"></div></div><div id="coQ"><div class="vrow"><div><label for="coU">Se abre al llegar a: <b id="coUV"></b> ppm</label><input id="coU" type="range" min="700" max="1400" step="50" value="1000"></div><div><label for="coB">Se cierra al bajar: <b id="coBV"></b> ppm</label><input id="coB" type="range" min="0" max="400" step="50" value="0"></div></div><label for="coS">El sensor mide cada: <b id="coSV"></b> min</label><input id="coS" type="range" min="1" max="20" step="1" value="1"></div><div class="playbar"><button class="btn" type="button" id="coRes">↺ Valores del ejemplo</button></div><p id="coTx" role="status"></p></div><div class="card"><h3>Una mañana</h3><div class="svgstage" id="coFg"></div><div class="kgrid" id="coKp"></div></div></div>
+<h3>B · Caza el fallo</h3>
+<p>La norma dice: <b>abrir con 1000 ppm o más, cerrar con 800 o menos y, entre los dos, no cambiar nada. El botón abre siempre.</b> Cinco programas dicen cumplirla. Busca qué prueba los hace fallar.</p>
+<div class="lab"><div class="card"><label for="fcV">Programa</label><select id="fcV"><option value="0">Programa 1</option><option value="1">Programa 2</option><option value="2">Programa 3</option><option value="3">Programa 4</option><option value="4">Programa 5</option></select><label for="fcC">CO₂ medido: <b id="fcCV"></b> ppm</label><input id="fcC" type="range" min="400" max="2000" step="20" value="600"><label for="fcE">La ventana estaba</label><select id="fcE"><option value="0">cerrada</option><option value="1">abierta</option></select><div class="chkrow"><label for="fcB"><input type="checkbox" id="fcB"> <span>Alguien pulsa el botón</span></label></div><div class="playbar"><button class="btn primary" type="button" id="fcGo">🧪 Probar</button><button class="btn" type="button" id="fcOk">👍 Creo que no tiene fallos</button><button class="btn" type="button" id="fcRes">↺ Empezar de nuevo</button></div></div><div class="card"><h3>Pruebas hechas</h3><div id="fcSt"></div><p id="fcTx" role="status"></p><div class="tblwrap tt prieta" id="fcTb"></div></div></div>
+<h3>C · ¿Qué herramienta digital uso?</h3>
+<div class="card"><h3>Seis necesidades</h3><div id="heBox"></div><div class="playbar"><button class="btn primary" type="button" id="heChk">✔ Comprobar</button><button class="btn" type="button" id="heRes">↺ Empezar de nuevo</button></div><p id="heOut" role="status"></p></div>
+<p class="muted">Aula de 150 m³, aire mezclado por igual, 420 ppm en la calle y 18 litros de CO₂ por persona y hora. Con la ventana cerrada, el aire se renueva 0,9 veces por hora por puertas y rendijas. Es un modelo: no sustituye a un medidor.</p>
+</section>
+
+<section class="panel" id="presentar">
+<h2>Simulación 5 · Presentar y mejorar</h2>
+<h3>A · Valora tu proyecto</h3>
+<p>Puntúa cada criterio: 1, hay que empezar; 2, en camino; 3, bien; 4, muy bien. Sé sincero: la nota solo la ves tú.</p>
+<div class="lab"><div class="card"><label for="ruA">Funciona y se ha probado: <b id="ruAV"></b></label><input id="ruA" type="range" min="1" max="4" step="1" value="3"><label for="ruB">Resuelve una necesidad real: <b id="ruBV"></b></label><input id="ruB" type="range" min="1" max="4" step="1" value="3"><label for="ruC">Es sostenible: <b id="ruCV"></b></label><input id="ruC" type="range" min="1" max="4" step="1" value="2"><label for="ruD">Trabajo en equipo: <b id="ruDV"></b></label><input id="ruD" type="range" min="1" max="4" step="1" value="3"><label for="ruE">Se explica bien: <b id="ruEV"></b></label><input id="ruE" type="range" min="1" max="4" step="1" value="2"></div><div class="card"><h3>Tu valoración</h3><div class="svgstage" id="ruFg"></div><div class="kgrid" id="ruKp"></div><p id="ruTx" role="status"></p></div></div>
+<h3>B · Opinar para ayudar</h3>
+<p>Vuestros compañeros opinan del proyecto. ¿Qué comentarios sirven para mejorar?</p>
+<div class="card"><h3>Seis comentarios</h3><div id="fbBox"></div><div class="playbar"><button class="btn primary" type="button" id="fbChk">✔ Comprobar</button><button class="btn" type="button" id="fbRes">↺ Empezar de nuevo</button></div><p id="fbOut" role="status"></p></div>
+<h3>C · La memoria del proyecto</h3>
+<p>Nueve apartados cortos. Si guardaste una idea en la simulación 1, puedes traerla. Escribe una prueba o una persona <b>en cada línea</b>.</p>
+<div class="lab"><div class="card"><label for="meN">Necesidad</label><input id="meN" type="text" maxlength="200"><label for="meU">¿Quién lo usa?</label><input id="meU" type="text" maxlength="200"><label for="meS">Sensor</label><input id="meS" type="text" maxlength="200"><label for="meR">Regla</label><input id="meR" type="text" maxlength="200" placeholder="Por ejemplo: abre con 1000 ppm y cierra con 800"><label for="meA">Actuador</label><input id="meA" type="text" maxlength="200"><label for="meP">Pruebas y resultados</label><textarea id="meP" rows="3" maxlength="1200" placeholder="Al menos tres"></textarea><label for="meO">¿Por qué es sostenible?</label><input id="meO" type="text" maxlength="200"><label for="meE">Quién ha hecho qué</label><textarea id="meE" rows="3" maxlength="1200" placeholder="Una persona en cada línea"></textarea><label for="meM">Próxima mejora</label><input id="meM" type="text" maxlength="200"><div class="playbar"><button class="btn" type="button" id="meIn">⭐ Traer mi idea</button><button class="btn primary" type="button" id="meGo">📄 Preparar la memoria</button><button class="btn" type="button" id="meDl">⬇ Descargar texto</button><button class="btn" type="button" id="meCl">Vaciar</button></div><p id="meTx" role="status"></p></div><div class="card"><h3>La memoria</h3><div id="meOut"><p class="muted">Rellena los campos y pulsa «Preparar la memoria».</p></div></div></div>
+<p class="muted">Lo que escribes no se guarda ni se envía: si cierras la página, se pierde. No pongas datos personales más allá del nombre de pila.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🎲 Cuántas ideas salen</h3><div class="vrow"><div><label for="c1a">Necesidades</label><input id="c1a" type="text" value="6" inputmode="decimal"></div><div><label for="c1b">Sensores</label><input id="c1b" type="text" value="6" inputmode="decimal"></div><div><label for="c1c">Actuadores</label><input id="c1c" type="text" value="5" inputmode="decimal"></div><div><label for="c1d">Reglas</label><input id="c1d" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🗓️ Sesiones necesarias</h3><div class="vrow"><div><label for="c2h">Trabajo total (h)</label><input id="c2h" type="text" value="23" inputmode="decimal"></div><div><label for="c2p">Personas</label><input id="c2p" type="text" value="4" inputmode="decimal"></div><div><label for="c2s">Horas por sesión</label><input id="c2s" type="text" value="0,9" inputmode="decimal"></div><div><label for="c2m">Margen (%)</label><input id="c2m" type="text" value="25" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>💶 Presupuesto</h3><div class="vrow"><div><label for="c3m">Materiales (€)</label><input id="c3m" type="text" value="38" inputmode="decimal"></div><div><label for="c3i">Para imprevistos (%)</label><input id="c3i" type="text" value="15" inputmode="decimal"></div><div><label for="c3p">Personas</label><input id="c3p" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔗 Que todo funcione a la vez</h3><div class="vrow"><div><label for="c4p">Fiabilidad de cada parte (%)</label><input id="c4p" type="text" value="95" inputmode="decimal"></div><div><label for="c4n">Número de partes</label><input id="c4n" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🌬️ Subida del CO₂</h3><div class="vrow"><div><label for="c5n">Personas</label><input id="c5n" type="text" value="26" inputmode="decimal"></div><div><label for="c5v">Volumen del aula (m³)</label><input id="c5v" type="text" value="150" inputmode="decimal"></div><div><label for="c5t">Minutos con todo cerrado</label><input id="c5t" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🪟 Aire para cada persona</h3><div class="vrow"><div><label for="c6r">Renovaciones por hora</label><input id="c6r" type="text" value="8" inputmode="decimal"></div><div><label for="c6v">Volumen del aula (m³)</label><input id="c6v" type="text" value="150" inputmode="decimal"></div><div><label for="c6n">Personas</label><input id="c6n" type="text" value="26" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

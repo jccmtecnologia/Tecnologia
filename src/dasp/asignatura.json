@@ -1,0 +1,26 @@
+{
+ "id": "dasp",
+ "name": "Digitalización aplicada a los sectores productivos",
+ "course": "1.º CFGS Mecatrónica Industrial",
+ "region": "Castilla-La Mancha",
+ "icon": "🏭",
+ "accesosDirectos": false,
+ "unidad": {"corta": "RA", "titulo": "Resultados de aprendizaje"},
+ "intro": "Laboratorios interactivos del módulo profesional 1665 (Formación Profesional de grado superior), uno por resultado de aprendizaje del Real Decreto 659/2023, con ejemplos de mecatrónica industrial. En Castilla-La Mancha el módulo tiene 50 horas en este ciclo (Decreto 80/2024); la referencia estatal del currículo básico es de 30 horas. Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "1": "Digitalización y entornos IT/OT",
+  "2": "Tecnologías habilitadoras digitales",
+  "3": "Sistemas en la nube",
+  "4": "Inteligencia artificial en el sector",
+  "5": "Datos y su protección",
+  "6": "Proyecto de transformación digital"
+ },
+ "labs": [
+  {"id": "digitalizacion", "block": "1"},
+  {"id": "habilitadoras", "block": "2"},
+  {"id": "nube", "block": "3"},
+  {"id": "ia", "block": "4"},
+  {"id": "datos", "block": "5"},
+  {"id": "proyecto", "block": "6"}
+ ]
+}
