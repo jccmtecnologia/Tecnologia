@@ -6,7 +6,7 @@
 |---|---|---|
 | A.1 · Electricidad y electrónica básica | `src/tecd/electricidad/` | disponible (PR TECD-1) |
 | A.2 · Estructuras y mecanismos | `src/tecd/estructuras-mecanismos/` | disponible (PR TECD-2) |
-| A · Materiales y taller | — | pendiente |
+| A.3 · Materiales y taller | `src/tecd/materiales-taller/` | disponible (PR TECD-3) |
 | B · Comunicación y difusión de ideas | — | pendiente |
 | C · Programación y robótica | — | pendiente |
 | D · Entorno digital personal | — | pendiente |
@@ -78,3 +78,29 @@ La relación de transmisión se define como i = n₂/n₁, igual que en TI I, y 
 - Entramados: barras rígidas y uniones que giran sin rozamiento. El dibujo deformado es una de las posiciones posibles.
 - Palancas, poleas y transmisiones sin rozamiento, sin peso propio y sin deslizamiento.
 - Ascensor: motor de 5000 rpm y 1 mN·m, y rendimiento del 40 %, orientativos. Se supone que el motor no pierde velocidad con la carga.
+
+## Laboratorio A.3 · Materiales y taller
+
+Motor puro `mtt.js` (objeto global `MTT`), sin EducAppMotor. Prueba `tools/test_tecd_mat.py`, puerto 8896, regla A59, grupo `TECD`.
+
+Trabaja los saberes **A.07** y **A.08** y, sobre todo, los criterios **2.2** y **3.1**. No repite los laboratorios de Materiales de TI I ni de Diseño 3D de PROR: aquí no hay ensayos mecánicos ni modelado, y la fabricación digital es una introducción.
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Familias y ensayos | Las cinco familias | Muestra misteriosa: densidad, flotación, imán y conductividad |
+| 2 · Elegir el material | Seis encargos con condiciones | Tabla de pesos con seis materiales |
+| 3 · Residuos y huella | A qué contenedor va cada residuo | Huella de carbono de una pieza |
+| 4 · Medir y despiezar | Despiece con el ancho del corte | Lectura del calibre |
+| 5 · Taller seguro | Herramientas y lista previa al taladro | Velocidad de giro; láser o impresora 3D |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Densidades, precios y huellas de carbono orientativos. La huella cubre el material y el camión, no el taller ni el final de la vida. Con la misma masa, las piezas no tienen el mismo tamaño ni la misma resistencia.
+- En la tabla de pesos todos los paneles tienen el mismo grosor: en un proyecto real, los metálicos serían más finos.
+- Contenedores: colores habituales en España. Cada ayuntamiento puede tener normas propias.
+- Despiece en filas y columnas, sin mezclar direcciones ni tener en cuenta la veta.
+- Velocidades de corte para broca de acero rápido (60, 60, 25 y 20 m/min), con un máximo de 3000 rpm: orientativas.
+- Láser (30/grosor mm/s, hasta 6 mm) e impresora (8 mm³/s, 30 % de paredes y tapas): supuestos de aula, sin tiempos de preparación.
+- No sustituye a la formación en seguridad del centro ni a las instrucciones de cada máquina.

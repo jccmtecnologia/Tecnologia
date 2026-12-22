@@ -67,6 +67,7 @@
     "test_pror_pry",
     "test_tecd_ele",
     "test_tecd_est",
+    "test_tecd_mat",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -517,6 +518,13 @@
       "id": "test_tecd_est",
       "path": "tools/test_tecd_est.py",
       "scope": "TECD · laboratorio de estructuras y mecanismos (bloque A)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tecd_mat",
+      "path": "tools/test_tecd_mat.py",
+      "scope": "TECD · laboratorio de materiales y taller (bloque A)",
       "required": true,
       "dependencies": []
     },
@@ -1307,6 +1315,18 @@
       ]
     },
     {
+      "id": "A59",
+      "description": "Laboratorio de materiales y taller de TECD (rutas desconocidas bajo src/tecd/ caen en A20)",
+      "patterns": [
+        "src/tecd/materiales-taller/"
+      ],
+      "tests": [
+        "test_tecd_mat",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1425,7 +1445,8 @@
     ],
     "TECD": [
       "test_tecd_ele",
-      "test_tecd_est"
+      "test_tecd_est",
+      "test_tecd_mat"
     ]
   }
 }
