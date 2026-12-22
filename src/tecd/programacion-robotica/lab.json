@@ -1,0 +1,80 @@
+{
+ "subject": "tecd",
+ "id": "programacion-robotica",
+ "icon": "🤖",
+ "title": "Laboratorio de Programación y Robótica",
+ "short": "Programación y robótica",
+ "printHead": "Tecnología y Digitalización · Bloque C Pensamiento computacional, programación y robótica",
+ "block": "C",
+ "card": "Haz que la casa de maqueta piense: ordena algoritmos, dibuja con bloques, programa una app, enseña a una máquina con ejemplos, automatiza una luz, arregla programas de una placa, sigue una línea con un robot y caza errores.",
+ "saberes": "C. Algorítmica y diagramas de flujo. Aplicaciones informáticas sencillas e introducción a la inteligencia artificial. Sistemas de control programado e internet de las cosas. Fundamentos de robótica. El error y la depuración como parte del aprendizaje.",
+ "criterio": "5.1, 5.2 y 5.3",
+ "docTitle": "Laboratorio de Programación y Robótica · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque C de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): algoritmos, diagramas de flujo, programación por bloques, aplicaciones y eventos, inteligencia artificial, control programado, placa Arduino virtual, internet de las cosas, robot sigue-líneas y depuración, con teoría, test y retos.",
+ "h1": "🤖 Laboratorio de Programación y Robótica",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque C. Enseña a la casa de maqueta a notar, decidir y actuar.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque C<br>Uso educativo. Los modelos son simplificados y la placa y el robot son virtuales: no se han comparado con un montaje real.",
+ "tabs": [
+  {
+   "id": "inicio",
+   "label": "Inicio"
+  },
+  {
+   "id": "teoria",
+   "label": "📖 Teoría C"
+  },
+  {
+   "id": "algoritmos",
+   "label": "Algoritmos"
+  },
+  {
+   "id": "dibujar",
+   "label": "Dibujar con bloques"
+  },
+  {
+   "id": "appia",
+   "label": "App e IA"
+  },
+  {
+   "id": "control",
+   "label": "Control y red"
+  },
+  {
+   "id": "robot",
+   "label": "Robot y errores"
+  },
+  {
+   "id": "calculos",
+   "label": "Calculadora"
+  },
+  {
+   "id": "retos",
+   "label": "Retos y test"
+  }
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Programación y robótica",
+  "p": "Algoritmos, diagramas de flujo, estructuras de programación, variables, aplicaciones y eventos, inteligencia artificial y su uso responsable, sistemas de control, placas, internet de las cosas, robots, montaje y depuración, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "prb.js"
+ ],
+ "scripts": [
+  "util.js",
+  "educapp-motor.js",
+  "prb.js",
+  "figs.js",
+  "sims_algoritmos.js",
+  "sims_dibujar.js",
+  "sims_appia.js",
+  "sims_control.js",
+  "sims_robot.js",
+  "sims_calculos.js"
+ ]
+}

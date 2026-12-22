@@ -8,7 +8,7 @@
 | A.2 · Estructuras y mecanismos | `src/tecd/estructuras-mecanismos/` | disponible (PR TECD-2) |
 | A.3 · Materiales y taller | `src/tecd/materiales-taller/` | disponible (PR TECD-3) |
 | B · Comunicación y difusión de ideas | `src/tecd/comunicacion/` | disponible (PR TECD-4) |
-| C · Programación y robótica | — | pendiente |
+| C · Programación y robótica | `src/tecd/programacion-robotica/` | disponible (PR TECD-5) |
 | D · Entorno digital personal | — | pendiente |
 | E · Tecnología sostenible | — | pendiente |
 | A · Proyecto (integrador) | — | pendiente |
@@ -131,3 +131,30 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - CAD 2D: las órdenes (`rect`, `circ`, `linea`, `copia`) son propias del laboratorio, no de un programa real.
 - Fotos: 3 bytes por píxel, compresión fija (10 o 30) y límites de 300 y 150 ppp, orientativos.
 - Licencias resumidas, sin las excepciones legales. Las normas de publicación de fotos son las de cada centro.
+
+## Laboratorio C · Programación y robótica
+
+Motor puro `prb.js` (objeto global `PRB`) y copia de EducAppMotor 1.0.0 (`educapp-motor.js`), que ejecuta los programas de Arduino. Prueba `tools/test_tecd_prg.py`, puerto 8898, regla A61, grupo `TECDB`.
+
+Trabaja los saberes **C.01** a **C.05** y, sobre todo, los criterios **5.1**, **5.2** y **5.3**. No repite el laboratorio de Programación de PROR (aquí no hay misiones en cuadrícula, tipos de datos, `millis` ni canal serie) ni el de Automatización (aquí no hay cinemática del brazo ni circuitos).
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Algoritmos | Ordenar pasos; dos diagramas de flujo con huecos | Termostato con margen |
+| 2 · Dibujar con bloques | Tortuga: secuencias y repeticiones | Repeticiones anidadas y variable; código en Python |
+| 3 · App e IA | Eventos; mando de una luz con límites | Clasificador que aprende de ejemplos, con sesgo |
+| 4 · Control y red | Umbral de una luz | Margen, cuatro programas de Arduino que hay que arreglar y averías de red |
+| 5 · Robot y errores | Sigue-líneas; tres programas con error | Velocidad y separación de sensores; otros tres programas |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Diagramas: de las 27 combinaciones de huecos de cada uno, solo una cumple todos los casos.
+- Tortuga: dos dibujos se consideran iguales si coinciden sus trozos de 10 cm con menos de 0,2 cm de error; repasar un trazo no cuenta como fallo.
+- Clasificador: dibujos de 5 × 5 casillas, un solo método (el ejemplo más parecido) y un examen fijo de doce dibujos inventados. Las notas (5, 5 y 10 de 12) dependen de esos dibujos. Los del alumnado no se guardan ni se envían.
+- Luz del porche: día inventado, con pequeños saltos regulares que imitan nubes. Los límites de aviso (45 minutos y dos cambios al día) son orientativos.
+- Placa virtual: la de EducAppMotor, con un pulsador, un sensor en A0 y una luz en el pin 9. No se ha comparado con una placa física en este laboratorio.
+- Red: cada servicio funciona o no funciona. El móvil de fuera de casa siempre tiene datos.
+- Robot: ruedas que no patinan ni aceleran, giro con una rueda parada, línea de 2 cm y diez lecturas por segundo. La velocidad a la que pierde la línea es la de este modelo, no la de un robot real.
+- Las recomendaciones sobre asistentes de IA son generales. La edad mínima y las normas dependen de cada servicio y de cada centro.
