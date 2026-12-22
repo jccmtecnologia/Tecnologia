@@ -259,6 +259,10 @@ LMSSetValue(k,v){LOG[k]=v;return 'true'},LMSCommit(){LOG.commits=(LOG.commits||0
         plat = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))
         sids = [x if isinstance(x, str) else x['id'] for x in plat['subjects']]
         malos, vistos = [], {True: 0, False: 0}
+        cab_mal, cab_n = [], {True: 0, False: 0}
+        def cabecera(q):   # texto de la portada y de la segunda página del PDF que se imprimiría ahora
+            f = os.path.join(tmp, 'cab.pdf'); q.emulate_media(media='print'); q.pdf(path=f, prefer_css_page_size=True, print_background=True, page_ranges='1-2'); q.emulate_media(media='screen')
+            return (subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True, check=True).stdout.split('\f') + ['', ''])[:2]
         for sid in sids:
             asig = json.load(open(os.path.join(D, 'src', sid, 'asignatura.json'), encoding='utf-8')); con_pau = bool(asig.get('pau'))
             for lab in asig['labs']:
@@ -271,7 +275,12 @@ LMSSetValue(k,v){LOG[k]=v;return 'true'},LMSCommit(){LOG.commits=(LOG.commits||0
                 intro_ok = intro is None or (('errores típicos de la PAU' in intro.group(1)) == con_pau and 'errores típicos' in intro.group(1))
                 if r['pau'] is not con_pau or not botones_ok or not intro_ok: malos.append((sid, lid, r['pau'], r['b'][:1], intro.group(1)[-60:] if intro else None))
                 if r['b']: vistos[con_pau] += 1
+                if r['pr']:   # cabecera impresa: «· PAU» solo en asignaturas con PAU, y ninguna en la portada
+                    pg.evaluate("window.__printPrepare('res')"); p1, p2 = cabecera(pg); pg.evaluate('window.__printClean()'); lin = (p2.strip().split('\n') or [''])[0].rstrip(); cab_n[con_pau] += 1
+                    if not lin.endswith('Castilla-La Mancha · PAU' if con_pau else 'Castilla-La Mancha') or 'Mancha · PAU' in p1 or pg.evaluate("[...document.head.querySelectorAll('style')].filter(x=>x.textContent.startsWith('@page')).length"): cab_mal.append((sid, lid, lin[-60:]))
         ok(not malos and vistos[True] > 0 and vistos[False] > 0, f'NUC-PAU: «Problemas tipo PAU» y los errores típicos «de la PAU» solo en asignaturas con PAU; en las demás, «Problemas resueltos» ({vistos[True]} labs con PAU y {vistos[False]} sin PAU con banco) {malos[:2]}')
+        ok(not cab_mal and cab_n[True] > 0 and cab_n[False] > 0, f'NUC-PAU: la cabecera impresa dice «· PAU» solo en asignaturas con PAU ({cab_n[True]} con y {cab_n[False]} sin) {cab_mal[:3]}')
+        pg.goto(U + 'tei2/pau/?conv=2025-26'); pg.wait_for_timeout(600); p1, p2 = cabecera(pg); ok('Castilla-La Mancha · PAU' in p2 and 'Castilla-La Mancha · PAU' not in p1, 'NUC-PAU: el simulacro conserva «Castilla-La Mancha · PAU» en la cabecera impresa, salvo en la primera página')
         b.close()
 finally:
     S.terminate(); shutil.rmtree(tmp, ignore_errors=True)
