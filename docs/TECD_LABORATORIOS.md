@@ -7,7 +7,7 @@
 | A.1 · Electricidad y electrónica básica | `src/tecd/electricidad/` | disponible (PR TECD-1) |
 | A.2 · Estructuras y mecanismos | `src/tecd/estructuras-mecanismos/` | disponible (PR TECD-2) |
 | A.3 · Materiales y taller | `src/tecd/materiales-taller/` | disponible (PR TECD-3) |
-| B · Comunicación y difusión de ideas | — | pendiente |
+| B · Comunicación y difusión de ideas | `src/tecd/comunicacion/` | disponible (PR TECD-4) |
 | C · Programación y robótica | — | pendiente |
 | D · Entorno digital personal | — | pendiente |
 | E · Tecnología sostenible | — | pendiente |
@@ -104,3 +104,30 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - Velocidades de corte para broca de acero rápido (60, 60, 25 y 20 m/min), con un máximo de 3000 rpm: orientativas.
 - Láser (30/grosor mm/s, hasta 6 mm) e impresora (8 mm³/s, 30 % de paredes y tapas): supuestos de aula, sin tiempos de preparación.
 - No sustituye a la formación en seguridad del centro ni a las instrucciones de cada máquina.
+
+## Laboratorio B · Comunicación y difusión de ideas
+
+Motor puro `cdi.js` (objeto global `CDI`), sin EducAppMotor. Prueba `tools/test_tecd_com.py`, puerto 8897, regla A60, grupo `TECDB` (el grupo `TECD` ya estaba completo).
+
+Trabaja los saberes **B.01** a **B.04** y, sobre todo, los criterios **4.1** y **6.2**. No repite el laboratorio de Diseño 3D de PROR (aquí no hay visor 3D ni descarga de STL) ni los de Contenidos y Ciudadanía de DSDO (aquí no se combinan licencias ni se calculan sonido o vídeo).
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Mensajes claros | Vocabulario técnico; mensaje según la situación y el canal | Copias por correo o documento compartido |
+| 2 · Vistas | Dibujar alzado, planta y perfil izquierdo de una pieza de cubos | Construir la pieza desde sus vistas |
+| 3 · Escala y cotas | Elegir escala normalizada y hoja | Acotar una placa sin que falte ni sobre |
+| 4 · Dibujar con CAD | Plano 2D por coordenadas | Extruir y revolucionar un perfil |
+| 5 · Publicar | Formatos; licencias Creative Commons | Resolución de impresión, tamaño y subida |
+
+Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Mensajes: cuatro situaciones inventadas, cada una con su canal recomendado según un criterio sencillo. En la vida real puede haber otras opciones válidas.
+- Trabajo en equipo: sin mezcla automática de copias; con copias, la última sustituye a la anterior por completo.
+- Vistas: sistema europeo y solo el contorno relleno. No se dibujan las aristas interiores ni las ocultas. Cubos apilados sin huecos, hasta tres.
+- Escalas: hoja apaisada con 10 mm de margen, sin reservar sitio para las cotas ni el cajetín.
+- Cotas: una sola placa con diez cotas posibles. No se evalúa la colocación de las cotas, solo cuáles se eligen.
+- CAD 2D: las órdenes (`rect`, `circ`, `linea`, `copia`) son propias del laboratorio, no de un programa real.
+- Fotos: 3 bytes por píxel, compresión fija (10 o 30) y límites de 300 y 150 ppp, orientativos.
+- Licencias resumidas, sin las excepciones legales. Las normas de publicación de fotos son las de cada centro.

@@ -68,6 +68,7 @@
     "test_tecd_ele",
     "test_tecd_est",
     "test_tecd_mat",
+    "test_tecd_com",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -525,6 +526,13 @@
       "id": "test_tecd_mat",
       "path": "tools/test_tecd_mat.py",
       "scope": "TECD · laboratorio de materiales y taller (bloque A)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tecd_com",
+      "path": "tools/test_tecd_com.py",
+      "scope": "TECD · laboratorio de comunicación y difusión de ideas (bloque B)",
       "required": true,
       "dependencies": []
     },
@@ -1327,6 +1335,18 @@
       ]
     },
     {
+      "id": "A60",
+      "description": "Laboratorio de comunicación y difusión de ideas de TECD (rutas desconocidas bajo src/tecd/ caen en A20)",
+      "patterns": [
+        "src/tecd/comunicacion/"
+      ],
+      "tests": [
+        "test_tecd_com",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1447,6 +1467,9 @@
       "test_tecd_ele",
       "test_tecd_est",
       "test_tecd_mat"
+    ],
+    "TECDB": [
+      "test_tecd_com"
     ]
   }
 }

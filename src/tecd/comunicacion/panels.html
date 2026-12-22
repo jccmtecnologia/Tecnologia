@@ -1,0 +1,141 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La <b>casa de maqueta</b> está en tu cabeza. Si la cuentas mal, tu grupo construirá otra. Aquí practicas las tres formas de contarla: con <b>palabras</b>, con <b>dibujos</b> y con <b>archivos</b>.</p>
+<div class="grid">
+<div class="card"><h3>💬 Mensajes claros</h3><p>Usa la palabra exacta, elige el canal y trabaja en equipo sin pisar los cambios de nadie.</p><div class="formula">qué + dónde + para cuándo</div></div>
+<div class="card"><h3>🧊 Vistas</h3><p>Dibuja una pieza desde delante, desde la izquierda y desde arriba. Después, haz el camino contrario.</p><div class="formula">alzado · planta · perfil</div></div>
+<div class="card"><h3>📏 Escala, cotas y CAD</h3><p>Mete un aula en un folio, pon solo las cotas que hacen falta y dibuja con coordenadas.</p><div class="formula">escala = dibujo / realidad</div></div>
+<div class="card"><h3>🌐 Publicar</h3><p>Elige el formato, respeta la licencia y comprueba si una foto da para un cartel.</p><div class="formula">ppp = píxeles / pulgadas</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Mensajes claros</td><td class="t">Vocabulario; mensaje y canal</td><td class="t">Cambios de dos personas a la vez</td></tr>
+<tr><td>2 · Vistas</td><td class="t">Dibujar las tres vistas</td><td class="t">Construir la pieza desde sus vistas</td></tr>
+<tr><td>3 · Escala y cotas</td><td class="t">Elegir la escala y la hoja</td><td class="t">Acotar sin que falte ni sobre</td></tr>
+<tr><td>4 · Dibujar con CAD</td><td class="t">Dibujo 2D por coordenadas</td><td class="t">Extruir y revolucionar un perfil</td></tr>
+<tr><td>5 · Publicar</td><td class="t">Formatos y licencias</td><td class="t">Resolución, tamaño y subida</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>🔒 Todo es inventado</h3>
+<p>Los mensajes y las personas de este laboratorio son <b>ficticios</b>. Nada de lo que hagas aquí se envía a nadie. En la vida real, no publiques datos ni fotos de otras personas <b>sin su permiso</b>.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido por los cuatro saberes del bloque.</li>
+<li>Ten a mano papel, lápiz y regla: varias actividades salen mejor si las dibujas antes.</li></ul></div>
+</section>
+
+<section class="panel" id="mensajes">
+<h2>Simulación 1 · Mensajes claros</h2>
+<h3>A · La palabra exacta <span class="niv n1">Base · 1.º</span></h3>
+<p>Alguien del grupo no recuerda cómo se llaman las cosas. Traduce lo que dice a <b>vocabulario técnico</b>.</p>
+<div class="card"><h3>Ocho descripciones</h3><div id="voBox"></div><div class="playbar"><button class="btn primary" type="button" id="voChk">✔ Comprobar</button><button class="btn" type="button" id="voRes">↺ Empezar de nuevo</button></div><p id="voOut" role="status"></p></div>
+<h3>B · El mensaje <span class="niv n1">Base · 1.º</span></h3>
+<p>Elige una situación y un <b>canal</b>. Después decide qué lleva el mensaje. No todos los canales piden lo mismo.</p>
+<div class="lab"><div class="card">
+<div><label for="msS">Situación</label><select id="msS"></select></div><div><label for="msC">Canal</label><select id="msC"></select></div><div class="chkrow"><label for="ms1"><input type="checkbox" id="ms1"> <span>Pongo un asunto que dice de qué va</span></label><label for="ms2"><input type="checkbox" id="ms2"> <span>Saludo y me despido</span></label><label for="ms3"><input type="checkbox" id="ms3"> <span>Doy los datos concretos</span></label><label for="ms4"><input type="checkbox" id="ms4"> <span>Repaso la ortografía antes de enviar</span></label><label for="ms5"><input type="checkbox" id="ms5"> <span>Lo escribo TODO EN MAYÚSCULAS</span></label><label for="ms6"><input type="checkbox" id="ms6" checked> <span>Añado un reproche</span></label><label for="ms7"><input type="checkbox" id="ms7"> <span>Pongo en copia a toda la clase</span></label></div><div class="playbar"><button class="btn" type="button" id="msRes">↺ Empezar de nuevo</button></div>
+<p id="msTxt" role="status"></p></div>
+<div class="card"><h3>Así lo recibirán</h3><div class="msj" id="msFig"></div></div></div>
+<div class="kgrid" id="msKp"></div>
+<h3>C · Dos personas, un documento <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Ana y Leo cambian los datos del plano <b>a la vez</b>, cada uno desde su casa. Marca qué cambia cada uno y compara las dos formas de trabajar.</p>
+<div class="lab"><div class="card">
+<div><label for="eqM">Forma de trabajar</label><select id="eqM"></select></div><div><label for="eqU">Quién envía la última copia</label><select id="eqU"></select></div><div class="vrow"><div class="chkrow"><h4>Ana cambia</h4><label for="ea0"><input type="checkbox" id="ea0" checked> <span>Largo de la fachada</span></label><label for="ea1"><input type="checkbox" id="ea1" checked> <span>Alto de la puerta</span></label><label for="ea2"><input type="checkbox" id="ea2"> <span>Ancho de la ventana</span></label><label for="ea3"><input type="checkbox" id="ea3"> <span>Material</span></label></div><div class="chkrow"><h4>Leo cambia</h4><label for="el0"><input type="checkbox" id="el0" checked> <span>Largo de la fachada</span></label><label for="el1"><input type="checkbox" id="el1"> <span>Alto de la puerta</span></label><label for="el2"><input type="checkbox" id="el2"> <span>Ancho de la ventana</span></label><label for="el3"><input type="checkbox" id="el3" checked> <span>Material</span></label></div></div><div class="playbar"><button class="btn" type="button" id="eqRes">↺ Valores del ejemplo</button></div>
+<p id="eqTxt" role="status"></p></div>
+<div class="card"><h3>El documento que queda</h3><div class="svgstage" id="eqFig"></div></div></div>
+<div class="kgrid" id="eqKp"></div>
+<p class="muted">Con copias, cada persona parte del mismo original y la última copia recibida sustituye a la anterior. Con un documento compartido y su historial, se guarda quién cambió cada dato.</p>
+</section>
+
+<section class="panel" id="vistas">
+<h2>Simulación 2 · Vistas</h2>
+<h3>A · Dibuja las tres vistas <span class="niv n1">Base · 1.º</span></h3>
+<p>La pieza está hecha con cubos. Pulsa las casillas que se ven <b>ocupadas</b> desde cada lado. El perfil es el <b>izquierdo</b> y se dibuja a la derecha del alzado.</p>
+<div class="lab"><div class="card">
+<div><label for="viK">Pieza</label><select id="viK"></select></div><div class="vgs" id="viG"></div><div class="playbar"><button class="btn primary" type="button" id="viChk">✔ Comprobar</button><button class="btn" type="button" id="viSol">Ver la solución</button><button class="btn" type="button" id="viRes">↺ Borrar</button></div>
+<p id="viTxt" role="status"></p></div>
+<div class="card"><h3>La pieza</h3><div class="svgstage" id="viFig"></div></div></div>
+<div class="kgrid" id="viKp"></div>
+<p class="muted">Aquí solo se dibuja el contorno relleno de cada vista. En un plano se dibujan también las aristas que se ven por dentro y, con línea discontinua, las ocultas.</p>
+<h3>B · Construye la pieza <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Ahora al revés: te dan las vistas y tú colocas los cubos. Cada pulsación añade un cubo, hasta tres; la siguiente vacía la casilla. La fila de abajo es la de <b>delante</b>.</p>
+<div class="lab"><div class="card">
+<div><label for="coK">Encargo</label><select id="coK"></select></div><div class="svgstage" id="coVis"></div><div class="vgs" id="coG"></div><div class="playbar"><button class="btn primary" type="button" id="coChk">✔ Comprobar</button><button class="btn" type="button" id="coRes">↺ Vaciar</button></div>
+<p id="coTxt" role="status"></p></div>
+<div class="card"><h3>Lo que llevas construido</h3><div class="svgstage" id="coFig"></div></div></div>
+<div class="kgrid" id="coKp"></div>
+</section>
+
+<section class="panel" id="escalas">
+<h2>Simulación 3 · Escala y cotas</h2>
+<h3>A · ¿Qué escala elijo? <span class="niv n1">Base · 1.º</span></h3>
+<p>El dibujo debe <b>caber</b> en la hoja y ser <b>lo más grande posible</b>. Usa solo escalas normalizadas.</p>
+<div class="lab"><div class="card">
+<div><label for="esK">Qué dibujas</label><select id="esK"></select></div><div><label for="esE">Escala</label><select id="esE"></select></div><div><label for="esP">Hoja</label><select id="esP"></select></div>
+<p id="esTxt" role="status"></p></div>
+<div class="card"><h3>La hoja</h3><div class="svgstage" id="esFig"></div></div></div>
+<div class="kgrid" id="esKp"></div>
+<p class="muted">Hoja apaisada con 10 mm de margen por cada lado. En un plano real hay que dejar también sitio para las cotas y el cajetín.</p>
+<h3>B · Ni una cota de más ni de menos <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Marca las cotas necesarias para fabricar esta placa. Si un dato se puede calcular con los demás, esa cota <b>sobra</b>.</p>
+<div class="lab"><div class="card">
+<div class="chkrow"><label for="ac0"><input type="checkbox" id="ac0"> <span>Del borde izquierdo al centro del agujero</span></label><label for="ac1"><input type="checkbox" id="ac1"> <span>Del centro del agujero al escalón</span></label><label for="ac2"><input type="checkbox" id="ac2"> <span>Del escalón al borde derecho</span></label><label for="ac3"><input type="checkbox" id="ac3"> <span>Del borde izquierdo al escalón</span></label><label for="ac4"><input type="checkbox" id="ac4"> <span>Largo total</span></label><label for="ac5"><input type="checkbox" id="ac5"> <span>De la base al centro del agujero</span></label><label for="ac6"><input type="checkbox" id="ac6"> <span>Alto del lado derecho</span></label><label for="ac7"><input type="checkbox" id="ac7"> <span>Alto del escalón</span></label><label for="ac8"><input type="checkbox" id="ac8"> <span>Alto total</span></label><label for="ac9"><input type="checkbox" id="ac9"> <span>Diámetro del agujero</span></label></div><div class="playbar"><button class="btn primary" type="button" id="acChk">✔ Comprobar</button><button class="btn" type="button" id="acRes">↺ Quitar todas</button></div>
+<p id="acTxt" role="status"></p></div>
+<div class="card"><h3>La placa</h3><div class="svgstage" id="acFig"></div></div></div>
+<div class="kgrid" id="acKp"></div>
+<p class="muted">Hay varias soluciones correctas. La mejor lleva siempre las dos medidas totales, porque son las que necesitas para cortar el trozo de material.</p>
+</section>
+
+<section class="panel" id="cad">
+<h2>Simulación 4 · Dibujar con CAD</h2>
+<h3>A · Dibujo en 2D por coordenadas <span class="niv n1">Base · 1.º</span></h3>
+<p>Un programa de CAD guarda <b>figuras con medidas exactas</b>, no trazos. Escribe una orden en cada línea. El punto (0, 0) es la esquina de abajo a la izquierda.</p>
+<div class="lab"><div class="card">
+<div><label for="cdM">Modelo</label><select id="cdM"></select></div><p id="cdE"></p><div><label for="cdT">Órdenes</label><textarea id="cdT" class="cad" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div><div class="playbar"><button class="btn" type="button" id="cdR">+ rect</button><button class="btn" type="button" id="cdC">+ circ</button><button class="btn" type="button" id="cdL">+ linea</button><button class="btn" type="button" id="cdK">+ copia</button></div><div class="playbar"><button class="btn" type="button" id="cdSol">Ver la solución</button><button class="btn" type="button" id="cdRes">↺ Borrar</button></div>
+<p id="cdTxt" role="status"></p></div>
+<div class="card"><h3>El plano</h3><div class="svgstage" id="cdFig"></div></div></div>
+<div class="kgrid" id="cdKp"></div>
+<div class="tblwrap"><table><thead><tr><th>Orden</th><th class="t">Qué dibuja</th></tr></thead><tbody><tr><td>rect x y ancho alto</td><td class="t">Rectángulo desde su esquina de abajo a la izquierda</td></tr><tr><td>circ x y radio</td><td class="t">Circunferencia desde su centro</td></tr><tr><td>linea xa ya xb yb</td><td class="t">Línea entre dos puntos</td></tr><tr><td>copia dx dy</td><td class="t">Repite la última figura desplazada; admite números negativos</td></tr></tbody></table></div>
+<h3>B · Del perfil al sólido <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Casi todas las piezas en 3D nacen de un dibujo plano, el <b>perfil</b>. <b>Extruir</b> es estirarlo; <b>revolucionar</b> es hacerlo girar alrededor de un eje.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="soO">Operación</label><select id="soO"></select></div><div><label for="soP">Perfil</label><select id="soP"></select></div></div><div class="vrow"><div><label for="soA">Base del perfil: <b id="soAV">20</b> mm</label><input id="soA" type="range" min="5" max="60" step="1" value="20"></div><div><label for="soB">Altura del perfil: <b id="soBV">40</b> mm</label><input id="soB" type="range" min="5" max="80" step="1" value="40"></div></div><div class="vrow"><div><label for="soL">Longitud al extruir: <b id="soLV">60</b> mm</label><input id="soL" type="range" min="5" max="100" step="1" value="60"></div><div><label for="soE">Distancia al eje de giro: <b id="soEV">0</b> mm</label><input id="soE" type="range" min="0" max="40" step="1" value="0"></div></div><div class="playbar"><button class="btn" type="button" id="soRes">↺ Valores del ejemplo</button></div>
+<p id="soTxt" role="status"></p></div>
+<div class="card"><h3>Perfil y sólido</h3><div class="svgstage" id="soFig"></div></div></div>
+<div class="kgrid" id="soKp"></div>
+</section>
+
+<section class="panel" id="publicar">
+<h2>Simulación 5 · Publicar</h2>
+<h3>A · ¿Qué formato le va bien? <span class="niv n1">Base · 1.º</span></h3>
+<p>El mismo proyecto acaba en archivos distintos. Piensa <b>quién lo abrirá y para qué</b>.</p>
+<div class="card"><h3>Ocho encargos</h3><div id="foBox"></div><div class="playbar"><button class="btn primary" type="button" id="foChk">✔ Comprobar</button><button class="btn" type="button" id="foRes">↺ Empezar de nuevo</button></div><p id="foOut" role="status"></p></div>
+<h3>B · ¿Puedo usar esa imagen? <span class="niv n1">Base · 1.º</span></h3>
+<p>Has encontrado una imagen para el cartel de tu proyecto. Mira su <b>licencia</b> y di qué vas a hacer con ella.</p>
+<div class="lab"><div class="card">
+<div><label for="liK">Licencia de la imagen</label><select id="liK"></select></div><div class="chkrow"><label for="li1"><input type="checkbox" id="li1"> <span>Pongo quién la ha hecho y su licencia</span></label><label for="li2"><input type="checkbox" id="li2"> <span>La recorto o le cambio los colores</span></label><label for="li3"><input type="checkbox" id="li3"> <span>Vendo el cartel</span></label><label for="li4"><input type="checkbox" id="li4"> <span>Publico mi cartel con la misma licencia</span></label></div>
+<p id="liTxt" role="status"></p></div>
+<div class="card"><h3>Lo que pide la licencia</h3><div class="svgstage" id="liFig"></div></div></div>
+<div class="kgrid" id="liKp"></div>
+<p class="muted">Resumen de las licencias Creative Commons. No sustituye al texto de cada licencia. La ley también permite, con límites, citar y usar fragmentos en clase.</p>
+<h3>C · ¿Da la foto para un cartel? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Una foto tiene un número fijo de <b>píxeles</b>. Cuanto más grande la imprimes, más grande se ve cada uno.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="imW">Ancho: <b id="imWV">1600</b> píxeles</label><input id="imW" type="range" min="400" max="6000" step="100" value="1600"></div><div><label for="imH">Alto: <b id="imHV">1200</b> píxeles</label><input id="imH" type="range" min="300" max="4000" step="100" value="1200"></div></div><div><label for="imC">Ancho impreso: <b id="imCV">30</b> cm</label><input id="imC" type="range" min="5" max="100" step="1" value="30"></div><div><label for="imQ">Compresión</label><select id="imQ"></select></div><div class="vrow"><div><label for="imN">Número de fotos: <b id="imNV">10</b></label><input id="imN" type="range" min="1" max="40" step="1" value="10"></div><div><label for="imV">Velocidad de subida: <b id="imVV">10</b> Mb/s</label><input id="imV" type="range" min="1" max="100" step="1" value="10"></div></div><div class="playbar"><button class="btn" type="button" id="imRes">↺ Valores del ejemplo</button></div>
+<p id="imTxt" role="status"></p></div>
+<div class="card"><h3>La foto en el papel</h3><div class="svgstage" id="imFig"></div></div></div>
+<div class="kgrid" id="imKp"></div>
+<p class="muted">Tres bytes por píxel y 1 MB = 1 000 000 bytes. La compresión del JPG depende de la foto: aquí se divide entre 10 o entre 30, como orientación. Para ver de cerca se piden unos 300 píxeles por pulgada; para un cartel que se mira a un metro o más, bastan unos 150.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📏 De la realidad al papel</h3><div class="vrow"><div><label for="c1r">Medida real (m)</label><input id="c1r" type="text" value="6" inputmode="decimal"></div><div><label for="c1n">Escala 1 :</label><input id="c1n" type="text" value="50" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🔎 ¿A qué escala está?</h3><div class="vrow"><div><label for="c2d">En el dibujo (mm)</label><input id="c2d" type="text" value="30" inputmode="decimal"></div><div><label for="c2r">En la realidad (mm)</label><input id="c2r" type="text" value="600" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🕳️ Placa con un agujero</h3><div class="vrow"><div><label for="c3a">Largo (mm)</label><input id="c3a" type="text" value="80" inputmode="decimal"></div><div><label for="c3b">Ancho (mm)</label><input id="c3b" type="text" value="60" inputmode="decimal"></div><div><label for="c3e">Grosor (mm)</label><input id="c3e" type="text" value="5" inputmode="decimal"></div><div><label for="c3d">Diámetro (mm)</label><input id="c3d" type="text" value="16" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🖼️ Píxeles para imprimir</h3><div class="vrow"><div><label for="c4a">Ancho (cm)</label><input id="c4a" type="text" value="20" inputmode="decimal"></div><div><label for="c4b">Alto (cm)</label><input id="c4b" type="text" value="15" inputmode="decimal"></div><div><label for="c4p">Píxeles por pulgada</label><input id="c4p" type="text" value="300" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>⬆️ Tiempo de subida</h3><div class="vrow"><div><label for="c5m">Tamaño (MB)</label><input id="c5m" type="text" value="45" inputmode="decimal"></div><div><label for="c5v">Velocidad (Mb/s)</label><input id="c5v" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🎤 Guion de la presentación</h3><div class="vrow"><div><label for="c6w">Palabras del guion</label><input id="c6w" type="text" value="600" inputmode="decimal"></div><div><label for="c6v">Palabras por minuto</label><input id="c6v" type="text" value="120" inputmode="decimal"></div><div><label for="c6d">Diapositivas</label><input id="c6d" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>
