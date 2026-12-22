@@ -123,3 +123,6 @@ body.lt .pau-convsel select{background:#fff;color:var(--ink);border-color:var(--
 .pau-bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 12px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
 .pau-terr{display:block;color:var(--orange);font-weight:700;font-size:14px}
 .pau-terr:empty{display:none}
+/* Cabecera impresa del simulacro. En la teoría la añade print.js, solo en las asignaturas con PAU */
+@page{@top-right{content:"Castilla-La Mancha · PAU"}}
+@page :first{@top-right{content:none}}
