@@ -1,0 +1,15 @@
+/* ===== Simulación 5 · Taller seguro ===== */
+(function(){
+clasificador({caja:'heBox',out:'heOut',btn:'heChk',res:'heRes',pre:'he',ops:MTT.NHER,filas:MTT.HER});
+$('taK').innerHTML=Object.entries(MTT.COR).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('');
+const pon=E=>Object.entries(E).forEach(([k,x])=>{if(typeof x==='boolean')$(k).checked=x;else $(k).value=x}),E1={taK:'pino',taD:5,taN:2000,ta1:false,ta2:false,ta3:false,ta4:true};
+function tal(){const q={k:$('taK').value,d:rv('taD'),n:rv('taN'),on:['ta1','ta2','ta3','ta4'].map(i=>$(i).checked)},o=MTT.taladro(q);$('taDV').textContent=nf(q.d,1);$('taNV').textContent=nf(q.n,0);$('taFig').innerHTML=FIG.taladroF({...q,o});
+ kcards('taKp',[['Seguridad',o.f.length?(o.f.length===1?'1 fallo':o.f.length+' fallos'):'correcta','se revisa antes de encender'],['Velocidad recomendada',nf(o.rec,0)+' rpm',o.id>MTT.RMAX?'el máximo del taladro':'n = 1000 · v/(π · D)'],['Velocidad elegida',nf(q.n,0)+' rpm','vale entre la mitad y vez y media'],['Velocidad de corte',nf(o.v,1)+' m/min','orientativa: '+MTT.COR[q.k][1]]]);
+ $('taTxt').innerHTML={para:'<span class="pill ko">No enciendas</span> '+o.f.join(' '),rapido:'<span class="pill ko">Demasiado rápido</span> '+(q.k==='pmma'?'El metacrilato se funde y se pega a la broca.':q.k==='pino'?'La madera se quema.':'La broca se calienta y pierde el filo.'),lento:'<span class="pill ko">Demasiado lento</span> La broca no corta bien y se atasca si aprietas.',bien:'<span class="pill ok">Adelante</span> Avanza despacio, sin forzar, y pon una madera debajo.'}[o.e]}
+['taK','taD','taN','ta1','ta2','ta3','ta4'].forEach(k=>$(k).addEventListener('input',tal));$('taRes').addEventListener('click',()=>{pon(E1);tal()});pon(E1);tal();
+const E2={diA:100,diB:60,diE:3,diN:1,diR:20,diZ:false},tm=s=>{const m=Math.round(s/60);return s<60?nf(s,0)+' s':s<3600?nf(s/60,1)+' min':Math.floor(m/60)+' h '+m%60+' min'};
+function dig(){const q={a:rv('diA'),b:rv('diB'),e:rv('diE'),n:rv('diN'),r:rv('diR'),z:$('diZ').checked},o=MTT.digital(q);['diA','diB','diE','diN','diR'].forEach(k=>{$(k+'V').textContent=nf(rv(k),1)});$('diFig').innerHTML=FIG.digitalF({...q,o});
+ kcards('diKp',[['Contorno que corta el láser',nf(o.P,0)+' mm','de todas las piezas'],['Tiempo de láser',o.laser?tm(o.tl):'—',o.laser?'contorno · grosor/30':o.c==='grosor'?'no corta más de 6 mm':'no hace relieves'],['Plástico depositado',nf(o.V/1000,2)+' cm³',nf(o.m,1)+' g de PLA'],['Tiempo de impresora',tm(o.ti),'volumen entre 8 mm³/s']]);
+ $('diTxt').innerHTML=o.laser?`<span class="pill ok">Láser</span> Para una plancha plana es ${nf(o.ti/o.tl,1)} veces más rápido.`:o.c==='grosor'?'<span class="pill ok">Impresora 3D</span> Es demasiado gruesa para este láser. También podrías pegar varias planchas.':'<span class="pill ok">Impresora 3D</span> El láser corta planchas planas; el relieve necesita capas.'}
+Object.keys(E2).forEach(k=>$(k).addEventListener('input',dig));$('diRes').addEventListener('click',()=>{pon(E2);dig()});pon(E2);dig();
+})();
