@@ -26,9 +26,6 @@ Se incluyen 7 referencias. Son recursos de consulta, no fuentes normativas del c
 - Se priorizan instituciones públicas, universidades, organismos técnicos y documentación oficial de fabricantes de tecnología educativa.
 - Se favorecen recursos abiertos y mantenidos, con URL estable y contenido útil para más de un curso.
 - Los manuales de fabricantes y herramientas (Arduino, micro:bit, Autodesk) se proponen como documentación técnica de sus plataformas, no como autoridad curricular ni como única fuente para definir contenidos.
-- Las publicaciones técnicas NIST/CISA y las especificaciones OPC UA son referencias de consulta profesional; el profesorado deberá seleccionar y adaptar los apartados adecuados al nivel educativo.
-- Los documentos UCLM de PAU y los modelos históricos se proponen solo para orientar la preparación y la práctica; no sustituyen al currículo oficial ni determinan por sí mismos los criterios de evaluación.
-- En materia de huella de carbono, REE y MITECO aportan datos/factores eléctricos oficiales, pero no proporcionan por sí solos el consumo energético específico de cada servicio digital; cualquier valor por servicio requiere una fuente y metodología separadas.
 
 ## Cambios aplicados en la PR
 
@@ -49,6 +46,11 @@ Se incluyen 7 referencias. Son recursos de consulta, no fuentes normativas del c
 2. ¿Autoriza que, en una fase posterior, se prepare una selección final para un futuro `consulta.json`?
    - A. Sí, después de revisar esta propuesta.
    - B. No, mantener únicamente los informes.
+
+## Respuesta del profesor (formulario del 22-12-2026)
+
+1. Las referencias de fabricante y universidad (Arduino, micro:bit, Autodesk Tinkercad y MIT App Inventor) se mantienen como consulta ampliada, no como fuente normativa.
+2. Sí: las 7 referencias se incorporan a `src/tecd/consulta.json` en la PR que crea la asignatura, tras comprobar los enlaces.
 
 ## Validación
 
