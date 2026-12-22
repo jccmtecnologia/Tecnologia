@@ -18,6 +18,7 @@
   {"id": "estructuras-mecanismos", "block": "A"},
   {"id": "materiales-taller", "block": "A"},
   {"id": "comunicacion", "block": "B"},
-  {"id": "programacion-robotica", "block": "C"}
+  {"id": "programacion-robotica", "block": "C"},
+  {"id": "entorno-digital", "block": "D"}
  ]
 }

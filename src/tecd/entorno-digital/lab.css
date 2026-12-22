@@ -1,0 +1,59 @@
+/* ===== Laboratorio de entorno digital personal (TECD, bloque D) ===== */
+.svgstage{background:#0a1524;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:4px}
+.svgstage svg{display:block;width:100%;height:auto}
+body.glass .svgstage{background:linear-gradient(160deg,rgba(var(--sink),.50),rgba(var(--sink),.30));border:1px solid rgba(var(--hi),.16)}
+.calcout{margin-top:10px;font-size:14px}.calcout p{margin:6px 0}
+.edok{color:var(--green)}.edko{color:var(--red)}
+.panel input[type=text],.panel textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1a2b;color:var(--ink)}
+body.glass .panel :is(input[type=text],textarea){background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2)}
+body.lt .panel :is(input[type=text],textarea){background:#fff}
+.calcgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tblwrap{overflow-x:auto;margin:8px 0}.tblwrap table{width:100%;border-collapse:collapse;font-size:14px}
+.tblwrap th,.tblwrap td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tblwrap th:first-child,.tblwrap td:first-child{text-align:left}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.vrow label{margin-top:6px}
+.kfig{max-width:520px;margin:0 auto}
+[hidden]{display:none!important}
+
+.anv{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mu,#a9bacb)}.anv input{width:110px}
+@media(prefers-reduced-motion:reduce){.anv::after{content:' · el movimiento empieza en pausa';font-size:12px}}
+.qclist{font-family:ui-monospace,monospace;font-size:13px;line-height:1.6;word-break:break-word}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.ok{background:rgba(126,232,180,.18);color:var(--green)}.pill.ko{background:rgba(255,138,138,.18);color:var(--red)}
+.segl{margin:6px 0 0 18px}.segl li{margin:3px 0}
+.tblwrap tr.best td{font-weight:700}
+.chkrow{display:flex;flex-direction:column;gap:6px;margin:10px 0}.chkrow label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}
+.chkrow input{width:20px;height:20px;flex:none}
+pre.code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.5;white-space:pre-wrap;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;overflow-x:auto}
+.tblwrap td.on{color:var(--green);font-weight:700}.tblwrap tr.cur td{background:rgba(255,194,122,.14)}
+.tblwrap.tt th,.tblwrap.tt td{text-align:center}
+.clrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,190px);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.clrow label{margin:0;font-weight:500}.clrow select{width:100%}.clrow small{grid-column:1/-1}
+.lab>.card{min-width:0}
+@media(max-width:520px){.clrow{grid-template-columns:minmax(0,1fr)}}
+.panel>.card+h3,.panel>.kgrid+h3{margin-top:22px}.chkrow h4{margin:6px 0 0}
+.informe{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}.informe h4{margin:8px 0 4px}.tblwrap td.t{text-align:left;white-space:normal;min-width:160px}
+
+.simb{display:inline-block;width:96px;vertical-align:middle;margin-right:10px}.simb svg{display:block;width:100%;height:auto}
+.clrow label .simb{background:#0a1524;border:1px solid var(--line);border-radius:8px;padding:4px}
+.ejes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}.ejes label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}.ejes input{width:20px;height:20px}
+.tblwrap td.ok{color:var(--green);font-weight:700}.tblwrap td.ko{color:var(--red);font-weight:700}
+.poc{border-left:4px solid #ffc27a;padding-left:12px}
+.panel .poc a{color:inherit;font-weight:700;text-decoration:underline}
+.panel>.lab+h3,.lab .card>.svgstage+h3{margin-top:20px}
+/* Nivel de cada apartado: base (1.º) o ampliación (3.º) */
+.niv{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:6px;border:1px solid currentColor}
+.niv.n1{color:var(--green)}.niv.n3{color:#ffc27a}
+body.lt .niv.n3{color:#8a4b00}
+.tblwrap select{min-width:120px}
+/* Pruebas de diagnóstico, cuentas y ayuda */
+.prub{display:grid;gap:6px;margin:10px 0}
+.prub button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;width:100%}
+.prub button small{grid-column:1/-1;font-weight:700;color:#ffc27a}.prub button:disabled{opacity:1;cursor:default}
+body.lt .prub button small{color:#8a4b00}
+.ctas{display:grid;gap:8px;margin:10px 0}.cta{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.cta label{margin:0}.cta .f2{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:500}.cta .f2 input{width:20px;height:20px;flex:none}
+.tblwrap th.t{text-align:left}
+.clrow.ancho{grid-template-columns:minmax(0,1fr) minmax(220px,300px)}.clrow.ancho select{white-space:normal}
+@media(max-width:620px){.clrow.ancho{grid-template-columns:minmax(0,1fr)}}
