@@ -10,7 +10,7 @@
 | B · Comunicación y difusión de ideas | `src/tecd/comunicacion/` | disponible (PR TECD-4) |
 | C · Programación y robótica | `src/tecd/programacion-robotica/` | disponible (PR TECD-5) |
 | D · Entorno digital personal | `src/tecd/entorno-digital/` | disponible (PR TECD-6) |
-| E · Tecnología sostenible | — | pendiente |
+| E · Tecnología sostenible | `src/tecd/tecnologia-sostenible/` | disponible (PR TECD-7) |
 | A · Proyecto (integrador) | — | pendiente |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de TECD.
@@ -191,3 +191,40 @@ Contenido: 13 apartados de teoría (17 con ficha, cuestiones, banco y resumen), 
 - Copias: se suponen al día. El pendrive se desconecta después de copiar y el portátil y la mochila duermen en casa. Cada día cambian archivos distintos y la copia completa no se daña.
 - Cuentas: quien controla el correo entra en todas las que no tienen segundo paso, y el segundo paso nunca falla.
 - Los consejos son generales y no sustituyen al protocolo del centro.
+
+## Laboratorio E · Tecnología sostenible
+
+Motor puro `tso.js` (objeto global `TSO`), sin EducAppMotor. Prueba `tools/test_tecd_sos.py`, puerto 8900, regla A63, grupo `TECDC`.
+
+Trabaja los saberes **E.01** y **E.02** y, sobre todo, los criterios **7.1** y **7.2**. No repite los laboratorios sostenibles de PROR, TI I y TI II (aquí no hay huella por ciclo de vida, fuentes fiables, centrales, mercado eléctrico ni matriz de impactos), ni los contenedores y la huella de una pieza del laboratorio A.3, ni las métricas y sesgos de un clasificador del C y de DSDO.
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Innovar | Historia de ocho inventos; horno solar con pruebas justas | Difusión de una innovación |
+| 2 · Durar | Causas de obsolescencia; reparar o cambiar, con garantía | Circuito de los materiales de los móviles |
+| 3 · Impacto | Efectos a favor y en contra; cómo ir al instituto | Efecto rebote |
+| 4 · Emergentes y ética | Ocho tecnologías; consejo de ética | Brecha digital |
+| 5 · ODS | Proyectos y objetivos; plan del instituto con tres metas | Ritmo hacia 2030 |
+
+Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Datos externos y normas (cotejados el 22-12-2026)
+
+- Residuos electrónicos: 62 millones de toneladas y 22,3 % de reciclaje documentado en 2022; 34 y 8 millones de toneladas en 2010; el 38 % es un escenario, no una meta (Global E-waste Monitor 2024, UIT y UNITAR). En la simulación 5C se redondean a 24 % y 22 %.
+- Garantía legal de 3 años (Ministerio de Derechos Sociales, Consumo y Agenda 2030). Recogida gratuita del aparato viejo al comprar uno equivalente (Real Decreto 110/2015, MITECO).
+- Móviles y tabletas desde el 20-06-2025: repuestos durante 7 años y actualizaciones durante 5 (Reglamento (UE) 2023/1670), con clase de reparabilidad en la etiqueta (Reglamento Delegado (UE) 2023/1669).
+- Emociones en centros educativos y en el trabajo: prohibición del artículo 5 del Reglamento de Inteligencia Artificial, con la excepción médica o de seguridad.
+- La Directiva (UE) 2024/1799, del derecho a reparar, no se menciona: el 22-12-2026 no se ha podido confirmar su transposición completa en España.
+
+### Límites conocidos
+
+- Horno solar: 800 W/m², 25 °C, sin viento ni comida dentro. Reflectores con un 15 % de luz extra cada uno. Pérdidas orientativas, no comparadas con un horno real.
+- Difusión: modelo de Bass por años, con 1000 hogares y sin abandonos.
+- Reparar: CO₂ de fabricación orientativo (60, 250 y 300 kg) y reparación con un 10 %. No cuenta la electricidad del uso.
+- Circuito: población y móviles constantes, 200 g por móvil, reparación única de 2 años y 70 % de recuperación, sin distinguir materiales.
+- Transporte: solo el uso; 170, 20 y 1000 g/km y velocidades medias orientativas.
+- Efecto rebote: solo el rebote directo, por más aparatos u horas.
+- Consejo de ética: respuestas propuestas para debatir, no soluciones únicas.
+- Brecha digital: personas y precios inventados; la ventanilla atiende a todo el que lo necesita.
+- Plan del instituto: los ahorros se suman sin interacciones. Solo 3 de las 256 combinaciones cumplen las tres metas con 12 000 €.
+- Ritmo hacia 2030: previsión lineal entre dos medidas.

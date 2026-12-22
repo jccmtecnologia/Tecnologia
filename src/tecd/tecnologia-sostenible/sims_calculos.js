@@ -1,0 +1,13 @@
+/* ===== Calculadora del laboratorio de tecnología sostenible ===== */
+(function(){
+const num=s=>{s=String(s).replace(/\s/g,'').replace('−','-').replace(',','.');return s===''?null:+s};
+const val=id=>num($(id).value),fin=(...l)=>l.every(x=>x!=null&&isFinite(x)),pos=(...l)=>fin(...l)&&l.every(x=>x>0),ko=(id,t)=>{$(id).innerHTML=`<p class="edko">${t||'Revisa los valores.'}</p>`};
+function c1(){const p=val('c1p'),r=val('c1r'),a=val('c1a');if(!pos(p,a)||!fin(r)||r<0)return ko('c1o');const t=p+r;$('c1o').innerHTML=`<p>${nf(p,2)} + ${nf(r,2)} = <b>${nf(t,2)} €</b> en total</p><p>${nf(t,2)}/${nf(a,1)} = <b>${nf(t/a,2)} €</b> por año</p><p>Al mes: <b>${nf(t/a/12,2)} €</b></p>`}
+function c2(){const g=val('c2g'),d=val('c2d'),n=val('c2n'),k=val('c2k');if(!pos(d,n,k)||!fin(g)||g<0)return ko('c2o');if(!Number.isInteger(n))return ko('c2o','Las personas van enteras.');const x=g*d*2/n;$('c2o').innerHTML=`<p>${nf(g,1)} · ${nf(d,1)} · 2/${nf(n,0)} = <b>${nf(x,1)} g</b> al día por persona</p><p>En ${nf(k,0)} días: <b>${nf(x*k/1000,2)} kg</b></p>`}
+function c3(){const a=val('c3a'),e=val('c3e'),r=val('c3r');if(!pos(a)||!fin(e,r)||e<0||r<0)return ko('c3o');if(e>=a)return ko('c3o','El consumo previsto debe ser menor que el de antes.');const x=(r-e)/(a-e)*100;$('c3o').innerHTML=`<p>Ahorro previsto: ${nf(a,1)} − ${nf(e,1)} = <b>${nf(a-e,1)} kWh</b></p><p>${r<=a?'Ahorro real':'Gasto de más'}: <b>${nf(Math.abs(a-r),1)} kWh</b></p><p>Efecto rebote: <b>${nf(Math.max(0,x),1)} %</b></p>`}
+function c4(){const p=val('c4p'),k=val('c4k'),r=val('c4r');if(!pos(p,k)||!fin(r)||r<0||r>100)return ko('c4o',r>100?'El porcentaje no puede pasar de 100.':'');const t=p*k;$('c4o').innerHTML=`<p>${nf(p,0)} · ${nf(k,1)} = <b>${nf(t/1000,2)} t</b> al año</p><p>Se recicla: <b>${nf(t*r/1e5,2)} t</b></p><p>Se pierde: <b>${nf(t*(100-r)/1e5,2)} t</b></p>`}
+function c5(){const a=val('c5a'),b=val('c5b'),n=val('c5n'),m=val('c5m'),q=val('c5q');if(!fin(a,b,m)||!pos(n,q))return ko('c5o');const r=(b-a)/n,x=(m-b)/q;$('c5o').innerHTML=`<p>Ritmo: (${nf(b,2)} − ${nf(a,2)})/${nf(n,1)} = <b>${nf(r,2)}</b> por año</p><p>Hace falta: (${nf(m,2)} − ${nf(b,2)})/${nf(q,1)} = <b>${nf(x,2)}</b> por año</p><p>Si sigue igual llegará a <b>${nf(b+r*q,2)}</b></p>`}
+function c6(){const c=val('c6c'),k=val('c6k'),p=val('c6p');if(!pos(c,k,p))return ko('c6o');const s=k*p;$('c6o').innerHTML=`<p>Ahorro: ${nf(k,1)} · ${nf(p,3)} = <b>${nf(s,2)} €</b> al año</p><p>${nf(c,2)}/${nf(s,2)} = <b>${nf(c/s,1)} años</b> para recuperar el dinero</p>`}
+const F=[c1,c2,c3,c4,c5,c6];[['c1p','c1r','c1a'],['c2g','c2d','c2n','c2k'],['c3a','c3e','c3r'],['c4p','c4k','c4r'],['c5a','c5b','c5n','c5m','c5q'],['c6c','c6k','c6p']].forEach((ids,k)=>ids.forEach(id=>$(id).addEventListener('input',F[k])));
+F.forEach(f=>f());
+})();
