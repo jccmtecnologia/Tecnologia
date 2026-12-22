@@ -1,0 +1,40 @@
+{
+ "subject": "pror",
+ "id": "sostenible",
+ "icon": "🌱",
+ "title": "Laboratorio de Robótica Sostenible",
+ "short": "Robótica sostenible",
+ "printHead": "Proyectos de Robótica · Bloque F Desarrollo sostenible en la robótica",
+ "block": "F",
+ "card": "Calcula la huella de un robot en todo su ciclo de vida, reduce su consumo, riega solo lo necesario, aprovecha mejor las planchas, acorta rutas con predicción y aprende a investigar con fuentes fiables.",
+ "saberes": "F. Desarrollo sostenible en la robótica.",
+ "criterio": "5.1 y 5.2",
+ "docTitle": "Laboratorio de Robótica Sostenible · Proyectos de Robótica",
+ "description": "Laboratorio interactivo del bloque F de Proyectos de Robótica (4.º ESO, Castilla-La Mancha): ciclo de vida y huella de carbono de un robot, consumo y autonomía, riego automático, fabricación con menos material y energía, inteligencia artificial y desarrollo sostenible, y búsqueda de información fiable, con teoría, test y retos.",
+ "h1": "🌱 Laboratorio de Robótica Sostenible",
+ "lead": "Proyectos de Robótica · 4.º ESO · Bloque F. Que un robot funcione no basta: tiene que merecer la pena.",
+ "footer": "Laboratorio didáctico original · Proyectos de Robótica · Bloque F<br>Uso educativo. Los factores de emisión son orientativos y los casos, inventados.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría F"},
+  {"id": "materiales", "label": "Materiales"},
+  {"id": "energia", "label": "Energía y agua"},
+  {"id": "fabrica", "label": "Fabricar"},
+  {"id": "ia", "label": "IA"},
+  {"id": "investigar", "label": "Investigar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Desarrollo sostenible en la robótica",
+  "p": "Ciclo de vida y huella, materiales, las cinco erres, baterías y residuos, consumo en reposo, automatismos que miden antes de actuar, fabricación con menos material y energía, efecto rebote, IA y Objetivos de Desarrollo Sostenible, fuentes fiables y ecopostureo, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["sor.js"],
+ "scripts": ["util.js", "sor.js", "figs.js", "sims_materiales.js", "sims_energia.js", "sims_fabrica.js", "sims_ia.js", "sims_investigar.js", "sims_calculos.js"]
+}

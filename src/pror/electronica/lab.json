@@ -1,0 +1,40 @@
+{
+ "subject": "pror",
+ "id": "electronica",
+ "icon": "💡",
+ "title": "Laboratorio de Electrónica para Robots",
+ "short": "Electrónica para robots",
+ "printHead": "Proyectos de Robótica · Bloque C Electrónica analógica y digital aplicadas a la robótica",
+ "block": "C",
+ "card": "Señales analógicas y digitales, LED con su resistencia y sus colores, sensores de luz y temperatura en un divisor, un transistor que mueve un motor, puertas lógicas y búsqueda de averías.",
+ "saberes": "C. Electrónica analógica y digital aplicadas a la robótica.",
+ "criterio": "2.1, 4.1 y 4.2",
+ "docTitle": "Laboratorio de Electrónica para Robots · Proyectos de Robótica",
+ "description": "Laboratorio interactivo del bloque C de Proyectos de Robótica (4.º ESO, Castilla-La Mancha): señales analógicas y digitales, componentes y simbología, y análisis, montaje y simulación de circuitos sencillos para robots, con teoría, test y retos.",
+ "h1": "💡 Laboratorio de Electrónica para Robots",
+ "lead": "Proyectos de Robótica · 4.º ESO · Bloque C. Dale sentidos, luces y fuerza a tu robot.",
+ "footer": "Laboratorio didáctico original · Proyectos de Robótica · Bloque C<br>Uso educativo. Los modelos son simplificados y los valores de los componentes, orientativos: comprueba siempre la hoja de datos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría C"},
+  {"id": "senales", "label": "Señales"},
+  {"id": "led", "label": "LED y símbolos"},
+  {"id": "sensor", "label": "Sensores"},
+  {"id": "motor", "label": "Motor y transistor"},
+  {"id": "logica", "label": "Puertas y averías"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Electrónica para robots",
+  "p": "Señales, conversión analógico-digital, PWM, ley de Ohm, simbología, LED, sensores, umbrales, transistores, puente en H, puertas lógicas, montaje y simulación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["elr.js"],
+ "scripts": ["util.js", "elr.js", "figs.js", "sims_senales.js", "sims_led.js", "sims_sensor.js", "sims_motor.js", "sims_logica.js", "sims_calculos.js"]
+}

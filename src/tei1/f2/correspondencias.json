@@ -1,0 +1,549 @@
+{
+  "esquema": "f2.correspondencias.v1",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "correspondencias": [
+    {
+      "id": "corr-0001",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.1.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Planificación de proyectos con Gantt y previsión ágil; comparación razonada de alternativas; representación CAD e imagen digital para documentar una propuesta."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Investigación autónoma y selección, referencia e interpretación crítica de fuentes reales.",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Diseño, fabricación y mejora iterativa de un prototipo propio.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 1.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0002",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.1.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Planificación y seguimiento de tareas y cargas mediante Gantt y planificación ágil; análisis simplificado del ciclo de vida del producto."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Gestión y coordinación de un proyecto real con iteraciones, prototipos y mejora continua.",
+          "motivo": "no-trabajado"
+        },
+        {
+          "componente": "Desarrollo cooperativo real de un producto socialmente responsable.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 1.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0003",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.1.3",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Reconocimiento de la organización del trabajo en equipo y de los roles y cargas en situaciones de planificación simuladas."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Escucha del razonamiento de otras personas, aportación mediante un rol asignado y cuidado del bienestar grupal en una colaboración real.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 1.3.",
+      "evidenciaPotencial": [
+        "ninguna"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0004",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.1.4",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Representación gráfica digital con coordenadas CAD; aplicación de formatos y escalas normalizados; documentación visual de una propuesta."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Elaboración completa de documentación técnica de un proyecto propio y producción de diagramas funcionales mediante medios manuales.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 1.4.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0005",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.1.5",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Preparación de representaciones gráficas e imágenes digitales con formatos y escalas adecuados para documentar soluciones tecnológicas."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Exposición y comunicación efectiva de una solución propia ante una audiencia, adaptando oralmente soporte, terminología y rigor.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 1.5.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0006",
+      "actividad": "lab:materiales",
+      "elemento": "clm-d83-2022.ti1.1.cr.2.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Análisis simplificado del ciclo de vida de un producto; control estadístico de calidad de una serie mediante medidas y parámetros Cp/Cpk."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Aplicación continuada de medidas de control y mejora en las etapas de un proceso productivo real, desde el diseño hasta la comercialización.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio materiales; no acredita por sí sola el logro completo del criterio 2.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "B",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0007",
+      "actividad": "lab:materiales",
+      "elemento": "clm-d83-2022.ti1.1.cr.2.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Comparación de materiales técnicos y nuevos materiales; selección mediante propiedades, prestaciones, masa, coste e indicadores de sostenibilidad."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Verificación de trazabilidad, condiciones éticas de suministro y comportamiento real del material en el producto fabricado.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio materiales; no acredita por sí sola el logro completo del criterio 2.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "B",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0008",
+      "actividad": "lab:materiales",
+      "elemento": "clm-d83-2022.ti1.1.cr.2.3",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Comparación de técnicas de fabricación y selección razonada de procesos; preparación de parámetros de fabricación aditiva FDM."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Fabricación física, ensayo y validación de un prototipo propio con las técnicas seleccionadas.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio materiales; no acredita por sí sola el logro completo del criterio 2.3.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "B",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0009",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.3.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Resolución de tareas simuladas mediante herramientas digitales de planificación, representación CAD y tratamiento de imagen."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Configuración autónoma y uso óptimo de distintas herramientas digitales externas en tareas reales asignadas.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 3.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0010",
+      "actividad": "lab:proyectos",
+      "elemento": "clm-d83-2022.ti1.1.cr.3.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Generación de recursos gráficos digitales y documentación visual en formatos y escalas normalizados."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Preparación y realización de una presentación completa de un proyecto propio ante otras personas.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio proyectos; no acredita por sí sola el logro completo del criterio 3.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "A",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0011",
+      "actividad": "lab:mecanismos",
+      "elemento": "clm-d83-2022.ti1.1.cr.4.1",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Resolución de problemas de transmisión y transformación del movimiento; cálculo y selección de mecanismos, soportes y uniones; ensayo y proyecto simulado de elevador."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Montaje y experimentación física con componentes mecánicos reales.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio mecanismos; no acredita por sí sola el logro completo del criterio 4.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "C",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0012",
+      "actividad": "lab:corriente-continua",
+      "elemento": "clm-d83-2022.ti1.1.cr.4.2",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Resolución y simulación de circuitos de corriente continua; cálculo de magnitudes, potencia y energía; interpretación de esquemas e instrumentos; aplicación a un motor de CC."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Montaje físico, medida instrumental real y experimentación con instalaciones eléctricas y máquinas reales.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio corriente-continua; no acredita por sí sola el logro completo del criterio 4.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "D",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0013",
+      "actividad": "lab:automaticos",
+      "elemento": "clm-d83-2022.ti1.1.cr.5.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Modelización y control de sistemas sencillos; automatización lógica y GRAFCET; supervisión SCADA, alarmas y OEE; mantenimiento predictivo y clasificación con datos simulados."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Programación y puesta en servicio de sistemas industriales reales con sensores, actuadores y datos de producción propios.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio automaticos; no acredita por sí sola el logro completo del criterio 5.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "F",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0014",
+      "actividad": "lab:automaticos",
+      "elemento": "clm-d83-2022.ti1.1.cr.5.2",
+      "origen": "lab.json",
+      "alcance": "amplia",
+      "trabaja": [
+        "Modelización y programación de movimientos de un brazo robótico 2R, motores paso a paso y robot diferencial; evaluación de posiciones y trayectorias."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Construcción, conexión y ensayo físico de un robot real.",
+          "motivo": "fuera-de-plataforma"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio automaticos; no acredita por sí sola el logro completo del criterio 5.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "F",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0015",
+      "actividad": "lab:programacion",
+      "elemento": "clm-d83-2022.ti1.1.cr.5.3",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Comprensión de tipos, expresiones, control de flujo y funciones; ejecución paso a paso, predicción del estado final y depuración de programas en un subconjunto textual de Python."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Uso de todas las construcciones, bibliotecas y entornos de un lenguaje de programación textual completo.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio programacion; no acredita por sí sola el logro completo del criterio 5.3.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "E",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0016",
+      "actividad": "lab:sostenible",
+      "elemento": "clm-d83-2022.ti1.1.cr.6.1",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Comparación de centrales hidráulicas, eólicas, fotovoltaicas y térmicas; cálculo de potencia, energía, rendimiento y emisiones; simulación de casación del mercado eléctrico."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Evaluación de instalaciones de generación y mercados reales mediante datos oficiales y medidas de explotación actualizadas.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio sostenible; no acredita por sí sola el logro completo del criterio 6.1.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "G",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    },
+    {
+      "id": "corr-0017",
+      "actividad": "lab:sostenible",
+      "elemento": "clm-d83-2022.ti1.1.cr.6.2",
+      "origen": "lab.json",
+      "alcance": "parcial",
+      "trabaja": [
+        "Análisis de circuitos eléctricos domésticos, consumo, iluminación, calefacción, ACS y autoconsumo; comparación de alternativas de eficiencia energética."
+      ],
+      "noTrabaja": [
+        {
+          "componente": "Auditoría de una vivienda real con inspección y medidas de sus instalaciones y hábitos de consumo.",
+          "motivo": "no-trabajado"
+        }
+      ],
+      "justificacion": "La correspondencia se limita a los componentes descritos y practicables en el laboratorio sostenible; no acredita por sí sola el logro completo del criterio 6.2.",
+      "evidenciaPotencial": [
+        "objetiva-autoadministrada"
+      ],
+      "autoevaluacion": true,
+      "codigoPAU": "G",
+      "lecturaProvisional": true,
+      "estado": "propuesta",
+      "validacion": null
+    }
+  ],
+  "scorm": [
+    {
+      "actividad": "scorm:proyectos",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.1.1",
+        "clm-d83-2022.ti1.1.cr.1.2",
+        "clm-d83-2022.ti1.1.cr.1.4",
+        "clm-d83-2022.ti1.1.cr.1.5",
+        "clm-d83-2022.ti1.1.cr.3.1",
+        "clm-d83-2022.ti1.1.cr.3.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:materiales",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.2.1",
+        "clm-d83-2022.ti1.1.cr.2.2",
+        "clm-d83-2022.ti1.1.cr.2.3"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:mecanismos",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.4.1"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:corriente-continua",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.4.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:programacion",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.5.3"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:automaticos",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.5.1",
+        "clm-d83-2022.ti1.1.cr.5.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    },
+    {
+      "actividad": "scorm:sostenible",
+      "recomendada": [
+        "clm-d83-2022.ti1.1.cr.6.1",
+        "clm-d83-2022.ti1.1.cr.6.2"
+      ],
+      "tecnica": {
+        "envia": [
+          "lesson_status: completed al abrir",
+          "score.raw 0-100: mejor nota de la prueba general"
+        ],
+        "notasPorCriterio": false
+      },
+      "comprobada": null
+    }
+  ]
+}

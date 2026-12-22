@@ -282,8 +282,9 @@ try:
             sin_copia = sorted(os.path.relpath(h, D).replace(os.sep, '/') for h in con_panel if 'data-keys=""' in open(h, encoding='utf-8').read())
             # DSDO-7: tres páginas por cada asignatura con src/<asignatura>/f2/correspondencias.json (TI II y Desarrollo Digital)
             con_f2 = [sid for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects'] if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json'))]
-            ok(sin_copia == sorted(f'dist/{sid}/profesorado/{p}index.html' for sid in con_f2 for p in ('calculadora/', 'evaluaciones/', '')) and 'tei2' in con_f2,
-               f'E solo las tres páginas F2 de cada asignatura con F2 ({", ".join(con_f2)}) llevan el selector sin claves que copiar (data-keys vacío) {sin_copia}')
+            # MOT-10: el banco de electrónica (poc/) lleva el mismo selector; tampoco guarda datos del alumnado
+            ok(sin_copia == sorted(['dist/poc/tin1-electronics/index.html'] + [f'dist/{sid}/profesorado/{p}index.html' for sid in con_f2 for p in ('calculadora/', 'evaluaciones/', '')]) and 'tei2' in con_f2,
+               f'E solo las tres páginas F2 de cada asignatura con F2 ({", ".join(con_f2)}) y el banco de electrónica llevan el selector sin claves que copiar (data-keys vacío) {sin_copia}')
             con = [h for h in con_panel if 'data-keys=""' not in open(h, encoding='utf-8').read()]
             mal = [os.path.relpath(h, D) for h in con if LISTA not in open(h, encoding='utf-8').read() or '/\\.cur$/.test(k)' in open(h, encoding='utf-8').read()]
             ok(len(con) >= 20 and not mal, f'E el arreglo está en las {len(con)} páginas generadas con el panel ⚙ (dist/ y out/) {mal}')

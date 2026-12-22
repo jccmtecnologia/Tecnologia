@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "digitalizacion",
+ "icon": "🖥️",
+ "title": "Laboratorio de Digitalización y entornos IT/OT",
+ "short": "Digitalización e IT/OT",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA1 Digitalización e IT/OT",
+ "block": "1",
+ "card": "Del papel al dato en un taller de mantenimiento, entornos IT y OT y su disponibilidad, cartera de tecnologías de planta y de negocio, conexión y segmentación de redes IT/OT, y ventajas de digitalizar la empresa de extremo a extremo.",
+ "saberes": "RA1 · Analiza el concepto de digitalización y su repercusión en los sectores productivos teniendo en cuenta la actividad de la empresa e identificando entornos IT y OT característicos.",
+ "criterio": "1.a a 1.g",
+ "docTitle": "Laboratorio de Digitalización y entornos IT/OT · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA1 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): retorno de digitalizar un proceso, clasificación y disponibilidad de entornos IT y OT, selección de tecnologías de planta y de negocio, flujo de datos y segmentación de la red IT/OT y cadena de valor digitalizada de extremo a extremo, con teoría, test y retos.",
+ "h1": "🖥️ Laboratorio de Digitalización y entornos IT/OT",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA1. Analiza qué cambia en una empresa industrial cuando digitaliza sus procesos y cómo se conectan la oficina (IT) y la planta (OT).",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA1<br>Uso educativo. Las empresas son ficticias; los modelos son simplificados y los costes, los tiempos y las tasas de error son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA1"},
+  {"id": "proceso", "label": "Del papel al dato"},
+  {"id": "entornos", "label": "Entornos IT y OT"},
+  {"id": "tecnologias", "label": "Planta y negocio"},
+  {"id": "conexion", "label": "Conexión IT/OT"},
+  {"id": "cadena", "label": "Extremo a extremo"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Digitalización y entornos IT/OT",
+  "p": "Concepto de digitalización, organización de la empresa, entornos IT y OT, departamentos, tecnologías de planta y de negocio, conexión IT/OT y empresa digitalizada de extremo a extremo, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["dig.js"],
+ "scripts": ["util.js", "dig.js", "figs.js", "sims_proceso.js", "sims_entornos.js", "sims_tecnologias.js", "sims_conexion.js", "sims_cadena.js", "sims_calculos.js"]
+}

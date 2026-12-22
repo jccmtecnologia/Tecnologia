@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "habilitadoras",
+ "icon": "📡",
+ "title": "Laboratorio de Tecnologías Habilitadoras Digitales",
+ "short": "Tecnologías habilitadoras",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA2 Tecnologías habilitadoras digitales",
+ "block": "2",
+ "card": "Diez tecnologías habilitadoras y el informe que las relaciona con su uso, nodos IIoT con su comunicación y su batería, fabricación aditiva y repuestos digitales, robótica colaborativa, ahorro de energía y venta de servicios en lugar de máquinas.",
+ "saberes": "RA2 · Caracteriza las tecnologías habilitadoras digitales necesarias para la adecuación/transformación de las empresas a entornos digitales describiendo sus características y aplicaciones.",
+ "criterio": "2.a a 2.g",
+ "docTitle": "Laboratorio de Tecnologías Habilitadoras Digitales · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA2 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): mapa de tecnologías habilitadoras e informe, elección de la comunicación y autonomía de un nodo IIoT, fabricación aditiva y lote de equilibrio, célula con robot colaborativo y distancia de separación, ahorro con variadores y venta de servicios, con teoría, test y retos.",
+ "h1": "📡 Laboratorio de Tecnologías Habilitadoras Digitales",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA2. Conoce las tecnologías que hacen posible la industria digital, calcula qué aportan y escribe el informe que las relaciona con su aplicación.",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA2<br>Uso educativo. Las empresas son ficticias; los modelos son simplificados y los costes, alcances, consumos y tiempos son orientativos. No sustituye a una evaluación de riesgos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA2"},
+  {"id": "mapa", "label": "Mapa e informe"},
+  {"id": "iiot", "label": "Nodos IIoT"},
+  {"id": "aditiva", "label": "Fabricación aditiva"},
+  {"id": "cobots", "label": "Cobots"},
+  {"id": "mercados", "label": "Sostenible y mercados"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Tecnologías habilitadoras digitales",
+  "p": "Qué son las tecnologías habilitadoras, características y aplicaciones de cada una, productos y servicios, economía sostenible, nuevos mercados, efecto en planta y en negocio, y cómo elaborar el informe, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["thd.js"],
+ "scripts": ["util.js", "thd.js", "figs.js", "sims_mapa.js", "sims_iiot.js", "sims_aditiva.js", "sims_cobots.js", "sims_mercados.js", "sims_calculos.js"]
+}

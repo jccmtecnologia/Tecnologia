@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "nube",
+ "icon": "☁️",
+ "title": "Laboratorio de Sistemas en la Nube",
+ "short": "Sistemas en la nube",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA3 Sistemas en la nube",
+ "block": "3",
+ "card": "Modelos de servicio y reparto de responsabilidades, coste de un servidor propio frente a la nube, dónde procesar entre mist, edge, fog y nube, filtrado de datos en el borde con cortes de conexión, e intercambio de información entre sistemas conectados.",
+ "saberes": "RA3 · Identifica sistemas basados en cloud/nube y su influencia en el desarrollo de los sistemas digitales.",
+ "criterio": "3.a a 3.e",
+ "docTitle": "Laboratorio de Sistemas en la Nube · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA3 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): IaaS, PaaS y SaaS, coste y elasticidad, edge, fog y mist computing, filtrado en el borde y memoria ante cortes, e integración de sistemas conectados, con teoría, test y retos.",
+ "h1": "☁️ Laboratorio de Sistemas en la Nube",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA3. Decide qué conviene llevar a la nube, qué debe quedarse junto a la máquina y qué pasa cuando se cae la conexión.",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA3<br>Uso educativo. Las empresas son ficticias; los modelos son simplificados y los precios, potencias, latencias y horas son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA3"},
+  {"id": "servicios", "label": "Niveles de servicio"},
+  {"id": "coste", "label": "Coste y elasticidad"},
+  {"id": "capas", "label": "Edge, fog y mist"},
+  {"id": "borde", "label": "Filtrar en el borde"},
+  {"id": "conectados", "label": "Sistemas conectados"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Sistemas en la nube",
+  "p": "Qué es la nube, niveles de servicio y de despliegue, funciones, coste y elasticidad, edge, fog y mist computing, ventajas en los sistemas conectados e inconvenientes, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["nub.js"],
+ "scripts": ["util.js", "nub.js", "figs.js", "sims_servicios.js", "sims_coste.js", "sims_capas.js", "sims_borde.js", "sims_conectados.js", "sims_calculos.js"]
+}

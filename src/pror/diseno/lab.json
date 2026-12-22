@@ -1,0 +1,40 @@
+{
+ "subject": "pror",
+ "id": "diseno",
+ "icon": "🧊",
+ "title": "Laboratorio de Diseño 3D y Fabricación Digital",
+ "short": "Diseño 3D y fabricación",
+ "printHead": "Proyectos de Robótica · Bloque B Diseño 3D y fabricación digital",
+ "block": "B",
+ "card": "Modela piezas en 3D sumando y restando formas, lee sus vistas y cotas, prepáralas para imprimir capa a capa, diseña cajas para corte láser y descarga tus modelos en STL.",
+ "saberes": "B. Diseño 3D y fabricación digital.",
+ "criterio": "2.2",
+ "docTitle": "Laboratorio de Diseño 3D y Fabricación Digital · Proyectos de Robótica",
+ "description": "Laboratorio interactivo del bloque B de Proyectos de Robótica (4.º ESO, Castilla-La Mancha): diseño asistido por ordenador en 3D, vistas y acotación, laminado e impresión 3D, corte digital, tolerancias y exportación a STL, con teoría, test y retos.",
+ "h1": "🧊 Laboratorio de Diseño 3D y Fabricación Digital",
+ "lead": "Proyectos de Robótica · 4.º ESO · Bloque B. Piensa la pieza, dibújala y conviértela en algo que se pueda tocar.",
+ "footer": "Laboratorio didáctico original · Proyectos de Robótica · Bloque B<br>Uso educativo. Los tiempos, pesos y precios son estimaciones: manda el programa laminador y la máquina de tu centro.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría B"},
+  {"id": "modelar", "label": "Modelar"},
+  {"id": "vistas", "label": "Vistas y cotas"},
+  {"id": "imprimir", "label": "Imprimir"},
+  {"id": "cortar", "label": "Cortar"},
+  {"id": "encajar", "label": "Ajustes y fallos"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Diseño 3D y fabricación digital",
+  "p": "Programas CAD, formas y operaciones, vistas, escalas y cotas, mallas y STL, impresión 3D, orientación y soportes, relleno, materiales, corte láser y fresado, pestañas, tolerancias y seguridad, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["d3r.js"],
+ "scripts": ["util.js", "d3r.js", "figs.js", "sims_modelar.js", "sims_vistas.js", "sims_imprimir.js", "sims_cortar.js", "sims_encajar.js", "sims_calculos.js"]
+}

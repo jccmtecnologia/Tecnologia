@@ -1,0 +1,97 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p><b>Rocinante</b> ya sabe leer sensores y seguir un programa. Ahora toca lo difícil: que todo funcione <b>a la vez y sin ayuda</b>. Aquí medirás distancias con ecos, montarás automatismos completos, conducirás un robot de dos ruedas, moverás un brazo y verás qué significa que una máquina «aprenda».</p>
+<div class="grid">
+<div class="card"><h3>👁️ Sensores y actuadores</h3><p>¿Cuánto se equivoca un sensor de distancia? ¿Y una rueda que cuenta vueltas?</p><div class="formula">d = v · t/2</div></div>
+<div class="card"><h3>🔁 Automatismos</h3><p>Circuito y programa juntos. Provoca averías y encuéntralas midiendo.</p><div class="formula">medir → decidir → actuar</div></div>
+<div class="card"><h3>🛞 Dos ruedas y un brazo</h3><p>Girar, avanzar y alcanzar una caja con las articulaciones justas.</p><div class="formula">R = v/ω</div></div>
+<div class="card"><h3>🧠 IA y comunicación</h3><p>Un clasificador que aprende de ejemplos y robots que se hablan.</p><div class="formula">¿a quién se parece más?</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un robot <b>mide, decide y actúa</b>, muchas veces por segundo.</li>
+<li>Ningún sensor es perfecto. Un buen robot cuenta con ello.</li>
+<li>La seguridad se diseña: ante la duda, el robot <b>se para</b>.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría E</b>: recorrido por los cinco saberes del bloque.</li>
+<li>Los circuitos se explican en el bloque C, y la programación, en el bloque D.</li></ul></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Para cablearlo tú</h3>
+<p>En el banco electrónico virtual puedes montar pieza a pieza circuitos parecidos: <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=arduino-luz-nocturna" target="_blank" rel="noopener noreferrer">luz nocturna</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=arduino-ordenes" target="_blank" rel="noopener noreferrer">motor con transistor</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=arduino-servo" target="_blank" rel="noopener noreferrer">servo</a>. Necesita conexión a internet. Su placa es <b>virtual</b>: no se ha comparado con una física.</p></div>
+</section>
+
+<section class="panel" id="sentidos">
+<h2>Simulación 1 · Sensores y actuadores</h2>
+<h3>A · La pieza adecuada</h3>
+<p>Rocinante necesita ocho cosas. Elige el componente que resuelve cada una.</p>
+<div class="card"><h3>Ocho necesidades</h3><div id="piBox"></div><div class="playbar"><button class="btn primary" type="button" id="piChk">✔ Comprobar</button><button class="btn" type="button" id="piRes">↺ Empezar de nuevo</button></div><p id="piOut" role="status"></p></div>
+<h3>B · Medir con un eco</h3>
+<p>El sensor de ultrasonidos lanza un pitido que no oímos y cuenta cuánto tarda en volver. El programa lo convierte en distancia.</p>
+<div class="lab"><div class="card"><label for="ecD">Distancia real: <b id="ecDV"></b> cm</label><input id="ecD" type="range" min="1" max="450" step="1" value="180"><label for="ecT">Temperatura del aire: <b id="ecTV"></b> °C</label><input id="ecT" type="range" min="-10" max="45" step="1" value="5"><label for="ecA">Inclinación de la pared: <b id="ecAV"></b> °</label><input id="ecA" type="range" min="0" max="45" step="1" value="0"><div class="chkrow"><label for="ecC"><input type="checkbox" id="ecC"> <span>El programa tiene en cuenta la temperatura</span></label></div><div class="playbar"><button class="btn" type="button" id="ecRes">↺ Valores del ejemplo</button></div><p id="ecTxt" role="status"></p></div><div class="card"><h3>El pitido y su eco</h3><div class="svgstage" id="ecFig"></div><div class="kgrid" id="ecKp"></div></div></div>
+<h3>C · Contar vueltas</h3>
+<p>Un <b>codificador</b> (encoder) da un número fijo de pulsos en cada vuelta de la rueda. Contándolos se sabe cuánto ha avanzado el robot.</p>
+<div class="lab"><div class="card"><label for="enD">Diámetro de la rueda: <b id="enDV"></b> mm</label><input id="enD" type="range" min="30" max="120" step="1" value="65"><label for="enN">Pulsos por vuelta: <b id="enNV"></b></label><input id="enN" type="range" min="4" max="40" step="1" value="20"><label for="enP">Pulsos contados: <b id="enPV"></b></label><input id="enP" type="range" min="0" max="400" step="1" value="120"><label for="enS">Tiempo: <b id="enSV"></b> s</label><input id="enS" type="range" min="0.5" max="10" step="0.5" value="2"><div class="playbar"><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div><p id="enTxt" role="status"></p></div><div class="card"><h3>La rueda</h3><div class="svgstage" id="enFig"></div><div class="kgrid" id="enKp"></div></div></div>
+<p class="muted">Modelo simplificado: alcance de 2 a 400 cm y eco perdido si la pared se inclina más de 15°, valores orientativos de un sensor de aula. La rueda no patina.</p>
+</section>
+
+<section class="panel" id="control">
+<h2>Simulación 2 · Automatismos</h2>
+<p>Tres sistemas completos: un circuito que se calcula y un programa de Arduino que se ejecuta, los dos a la vez. Cambia el ambiente, mejora el programa y después <b>provoca una avería</b> para aprender a encontrarla.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="coS">Automatismo</label><select id="coS"><option value="faros">Faros automáticos</option><option value="vent">Ventilador del motor</option><option value="barrera">Barrera del almacén</option></select></div><div><label for="coA">Avería</label><select id="coA"><option value="no">ninguna</option></select></div></div>
+<p id="coEn"></p>
+<div id="coE1"><label for="coL">Luz: <b id="coLV"></b> lux</label><input id="coL" type="range" min="0" max="3" step="0.02" value="2"></div><div id="coE2" hidden><label for="coT">Temperatura: <b id="coTV"></b> °C</label><input id="coT" type="range" min="10" max="60" step="1" value="30"></div><div id="coE3" class="chkrow" hidden><label for="coB"><input type="checkbox" id="coB"> <span>Pulsador apretado</span></label></div>
+<label for="coC">Programa</label><textarea id="coC" class="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="coRun">▶ Ejecutar</button><button class="btn" type="button" id="coStop">⏸ Pausa</button><button class="btn" type="button" id="coAdv">⏩ Avanzar 0,5 s</button><button class="btn" type="button" id="coRes">↺ Recuperar el programa</button></div><div id="coTxt" role="status"></div></div>
+<div class="card"><h3>Lo que hace el sistema</h3><div class="svgstage" id="coFig"></div><h3>Dónde mirar: de extremo a extremo</h3><div class="svgstage" id="coFig2"></div><div class="kgrid" id="coKp"></div><h3>Puerto serie</h3><div class="serie" id="coSer" tabindex="0" aria-label="Texto del puerto serie"></div></div></div>
+<p class="muted">Piezas ideales y curvas típicas. No se calcula la corriente de arranque del motor ni el pico al pararlo: en un montaje real, el motor lleva su diodo en paralelo.</p>
+</section>
+
+<section class="panel" id="movimiento">
+<h2>Simulación 3 · Robot de dos ruedas</h2>
+<p>Rocinante no tiene volante: gira porque una rueda va <b>más deprisa</b> que la otra. Busca las velocidades y el tiempo que lo llevan a la meta.</p>
+<div class="lab"><div class="card"><label for="moM">Meta</label><select id="moM"><option value="0">1 · Todo recto</option><option value="1">2 · Curva a la derecha</option><option value="2">3 · Curva a la izquierda</option><option value="3">4 · Media vuelta</option></select><div class="vrow"><div><label for="moI">Rueda izquierda: <b id="moIV"></b> cm/s</label><input id="moI" type="range" min="-40" max="40" step="1" value="20"></div><div><label for="moD">Rueda derecha: <b id="moDV"></b> cm/s</label><input id="moD" type="range" min="-40" max="40" step="1" value="16"></div></div><label for="moL">Distancia entre ruedas: <b id="moLV"></b> cm</label><input id="moL" type="range" min="8" max="30" step="1" value="12"><label for="moT">Tiempo: <b id="moTV"></b> s</label><input id="moT" type="range" min="0" max="10" step="0.1" value="3"><div class="playbar"><button class="btn" type="button" id="moTip">💡 Pista</button><button class="btn" type="button" id="moSpin">🔄 Girar en el sitio</button><button class="btn" type="button" id="moRes">↺ Valores del ejemplo</button></div><p id="moTxt" role="status"></p></div><div class="card"><h3>Visto desde arriba</h3><div class="svgstage" id="moFig"></div></div></div>
+<div class="kgrid" id="moKp"></div>
+<p class="muted">Modelo simplificado: las ruedas alcanzan su velocidad al instante y no patinan. La marca gris es la salida, mirando hacia arriba. Se llega a la meta con menos de 4 cm de error.</p>
+</section>
+
+<section class="panel" id="brazo">
+<h2>Simulación 4 · Brazo y grados de libertad</h2>
+<h3>A · Alcanza la caja</h3>
+<p>Este brazo tiene dos articulaciones. Mueve los ángulos a mano hasta tocar la caja y luego deja que el programa los calcule.</p>
+<div class="lab"><div class="card"><div class="vrow"><div><label for="brA">Hombro: <b id="brAV"></b> °</label><input id="brA" type="range" min="0" max="180" step="1" value="70"></div><div><label for="brB">Codo: <b id="brBV"></b> °</label><input id="brB" type="range" min="-160" max="160" step="1" value="-40"></div></div><div class="vrow"><div><label for="brP">Primer tramo: <b id="brPV"></b> cm</label><input id="brP" type="range" min="5" max="20" step="1" value="12"></div><div><label for="brQ">Segundo tramo: <b id="brQV"></b> cm</label><input id="brQ" type="range" min="5" max="20" step="1" value="10"></div></div><div class="playbar"><button class="btn" type="button" id="brNew">🎲 Otra caja</button><button class="btn primary" type="button" id="brUp">🤖 Calcular: codo arriba</button><button class="btn" type="button" id="brDn">🤖 Calcular: codo abajo</button><button class="btn" type="button" id="brRes">↺ Valores del ejemplo</button></div><p id="brTxt" role="status"></p></div><div class="card"><h3>El brazo</h3><div class="svgstage" id="brFig"></div></div></div>
+<div class="kgrid" id="brKp"></div>
+<h3>B · Cuenta los grados de libertad</h3>
+<p>Un <b>grado de libertad</b> es cada movimiento independiente: un giro o un desplazamiento.</p>
+<div class="card"><h3>Siete mecanismos</h3><div id="gdBox"></div><div class="playbar"><button class="btn primary" type="button" id="gdChk">✔ Comprobar</button><button class="btn" type="button" id="gdRes">↺ Empezar de nuevo</button></div><p id="gdOut" role="status"></p></div>
+<h3>C · ¿Dónde estoy?</h3>
+<p>Elige el sistema de posicionamiento más adecuado en cada caso.</p>
+<div class="card"><h3>Cinco situaciones</h3><div id="poBox"></div><div class="playbar"><button class="btn primary" type="button" id="poChk">✔ Comprobar</button><button class="btn" type="button" id="poRes">↺ Empezar de nuevo</button></div><p id="poOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="red">
+<h2>Simulación 5 · IA y comunicación</h2>
+<h3>A · Aprender de ejemplos</h3>
+<p>Nadie le ha dicho a Rocinante la regla para distinguir cajas de <b>ropa</b> y de <b>libros</b>. Solo ha visto 24 ejemplos. Ante una caja nueva, mira sus <b>k vecinas más parecidas</b> y vota.</p>
+<div class="lab"><div class="card"><div class="vrow"><div><label for="iaW">Peso de la caja nueva: <b id="iaWV"></b> kg</label><input id="iaW" type="range" min="0.5" max="10" step="0.1" value="5"></div><div><label for="iaH">Lado de la caja nueva: <b id="iaHV"></b> cm</label><input id="iaH" type="range" min="10" max="50" step="1" value="30"></div></div><label for="iaK">Vecinas que votan (k)</label><select id="iaK"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option><option value="11">11</option></select><div class="chkrow"><label for="iaE"><input type="checkbox" id="iaE"> <span>Cuatro ejemplos tienen la etiqueta equivocada</span></label></div><div class="playbar"><button class="btn" type="button" id="iaRes">↺ Valores del ejemplo</button></div><p id="iaTxt" role="status"></p></div><div class="card"><h3>Lo que ha aprendido</h3><div class="svgstage" id="iaFig"></div><div class="kgrid" id="iaKp"></div></div></div>
+<h3>B · ¿Regla, aprendizaje o big data?</h3>
+<p>No todo necesita inteligencia artificial. Elige la opción más sensata.</p>
+<div class="card"><h3>Seis tareas</h3><div id="niBox"></div><div class="playbar"><button class="btn primary" type="button" id="niChk">✔ Comprobar</button><button class="btn" type="button" id="niRes">↺ Empezar de nuevo</button></div><p id="niOut" role="status"></p></div>
+<h3>C · ¿Cómo se comunican?</h3>
+<p>Di qué necesita el robot y mira qué tecnologías sirven. Después, calcula cuántos datos genera toda la flota.</p>
+<div class="lab"><div class="card"><label for="teD">Distancia: <b id="teDV"></b> m</label><input id="teD" type="range" min="0" max="4" step="0.05" value="1.3"><label for="teV">Datos que hay que enviar</label><select id="teV"><option value="0.5" selected>unas pocas medidas (0,5 kbit/s)</option><option value="50">muchos sensores a la vez (50 kbit/s)</option><option value="3000">vídeo (3000 kbit/s)</option></select><div class="chkrow"><label for="teC"><input type="checkbox" id="teC"> <span>No puede haber cables</span></label><label for="teP"><input type="checkbox" id="teP"> <span>Funciona meses con una pila pequeña</span></label></div><h3>La flota, conectada</h3><div class="vrow"><div><label for="flN">Robots: <b id="flNV"></b></label><input id="flN" type="range" min="1" max="500" step="1" value="20"></div><div><label for="flB">Bytes por mensaje: <b id="flBV"></b></label><input id="flB" type="range" min="10" max="500" step="10" value="50"></div></div><label for="flS">Un mensaje cada: <b id="flSV"></b> s</label><input id="flS" type="range" min="1" max="600" step="1" value="10"><div class="playbar"><button class="btn" type="button" id="teRes">↺ Valores del ejemplo</button></div></div><div class="card"><h3>Tecnologías</h3><div class="tblwrap tt" id="teTab"></div><p id="teTxt" role="status"></p><div class="kgrid" id="flKp"></div></div></div>
+<p class="muted">Alcances y velocidades orientativos, para comparar. Dependen del equipo, de las paredes y de la normativa de cada banda.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>👂 Distancia por eco</h3><div class="vrow"><div><label for="c1t">Tiempo de ida y vuelta (µs)</label><input id="c1t" type="text" value="5800" inputmode="decimal"></div><div><label for="c1c">Temperatura (°C)</label><input id="c1c" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🛞 Velocidad de una rueda</h3><div class="vrow"><div><label for="c2d">Diámetro (mm)</label><input id="c2d" type="text" value="65" inputmode="decimal"></div><div><label for="c2n">Vueltas por minuto</label><input id="c2n" type="text" value="120" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔢 Pulsos para avanzar</h3><div class="vrow"><div><label for="c3x">Distancia (cm)</label><input id="c3x" type="text" value="100" inputmode="decimal"></div><div><label for="c3d">Diámetro (mm)</label><input id="c3d" type="text" value="65" inputmode="decimal"></div><div><label for="c3n">Pulsos por vuelta</label><input id="c3n" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔄 Girar en el sitio</h3><div class="vrow"><div><label for="c4a">Ángulo (°)</label><input id="c4a" type="text" value="90" inputmode="decimal"></div><div><label for="c4l">Entre ruedas (cm)</label><input id="c4l" type="text" value="12" inputmode="decimal"></div><div><label for="c4v">Velocidad de rueda (cm/s)</label><input id="c4v" type="text" value="15" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🔋 Autonomía</h3><div class="vrow"><div><label for="c5c">Batería (mAh)</label><input id="c5c" type="text" value="2000" inputmode="decimal"></div><div><label for="c5i">Consumo en marcha (mA)</label><input id="c5i" type="text" value="400" inputmode="decimal"></div><div><label for="c5s">Consumo en reposo (mA)</label><input id="c5s" type="text" value="20" inputmode="decimal"></div><div><label for="c5d">Tiempo en marcha (%)</label><input id="c5d" type="text" value="25" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>📡 Datos de una flota</h3><div class="vrow"><div><label for="c6n">Robots</label><input id="c6n" type="text" value="20" inputmode="decimal"></div><div><label for="c6b">Bytes por mensaje</label><input id="c6b" type="text" value="50" inputmode="decimal"></div><div><label for="c6s">Segundos entre mensajes</label><input id="c6s" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

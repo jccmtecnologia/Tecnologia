@@ -33,8 +33,8 @@ Idioma de trabajo: español (commits, PR, documentación y respuestas).
 
 ## 4. CI, fusión y publicación
 
-- Cada push lanza la suite global de dos formas: la secuencial (`build`, unos 50 min) y los grupos paralelos de `grupos_ci` con su `puerta` (unos 14 min). Mientras dure el periodo de equivalencia de CI-OPT-01, el trabajo `equivalencia` exige el mismo PASS/FAIL en ambas y `deploy` depende de las tres (ver `docs/engineering/CI-OPT-01_FASE3_PARALELIZACION.md` §6).
-- En una rama de trabajo, un push nuevo cancela el run anterior de esa rama; en `main` los runs se encolan. Conviene agrupar los commits antes de subir.
+- Cada push lanza la suite global repartida en los grupos paralelos de `grupos_ci`, más su `puerta` (unos 14 min). `deploy` depende de `build` (selector y `dist/`) y de la `puerta` (ver `docs/engineering/CI-OPT-01_FASE3_PARALELIZACION.md` §6). Una prueba nueva va en un grupo; si el grupo pasa de unos 12 min, conviene repartirlo.
+- En una rama de trabajo, un push nuevo cancela el run anterior de esa rama. En `main` el run en curso no se cancela, y queda como mucho uno en espera. Conviene agrupar los commits antes de subir.
 - Fusionar solo con el CI del **último SHA** de la rama en verde, usando el SHA exacto de la cabeza. **No fusionar mientras corre el CI de `main`.** Después de fusionar, comprobar que el CI de `main` y el `deploy` terminan en verde.
 - No modificar `.github/workflows/pages.yml`, `tools/test_all.sh`, el núcleo, TI I, TI II, PAU ni F2 fuera del scope autorizado.
 - **Parar y preguntar** si hay que tocar algo de lo anterior sin autorización, si hay que cambiar una decisión ya aprobada o si el CI sigue en rojo tras dos intentos de corrección.
@@ -60,3 +60,8 @@ La sesión principal (Opus) diseña, decide, revisa y fusiona. Puede delegar en 
 
 - El estado de cada trabajo largo se guarda en un plan del proyecto (p. ej. `claude/plan-<asignatura>.md`): decisiones tomadas, PR y runs, y lo pendiente. Se actualiza al cerrar cada fase.
 - Para empezar una asignatura nueva, mejor una conversación nueva que parta de este archivo, del plan de la asignatura y de los documentos de `docs/`. Seguir una conversación muy larga cuesta más contexto en cada mensaje.
+
+## 7. Trabajo preparado por otros asistentes (ChatGPT)
+
+- Las tareas de consulta en fuentes oficiales (cotejo de catálogos con el DOCM, registro de fuentes, propuestas de fuentes de consulta, datos orientativos que caducan) pueden llegar ya preparadas en **PR borrador** con rama `chatgpt/<tarea>-<sid>` y título que empieza por `[ChatGPT]`, y con un informe en `docs/investigacion/<tarea>-<sid>.md`.
+- Al empezar una asignatura o un laboratorio, buscar primero esas PR y esos informes (`docs/investigacion/`). Se revisan como cualquier otra contribución: diff, validadores y CI. Las dudas del informe se pasan al formulario del profesor. No se fusionan sin su autorización.
