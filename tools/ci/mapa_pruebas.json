@@ -65,6 +65,7 @@
     "test_pror_d3d",
     "test_pror_sos",
     "test_pror_pry",
+    "test_tecd_ele",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -501,6 +502,13 @@
       "id": "test_pror_pry",
       "path": "tools/test_pror_pry.py",
       "scope": "PROR · laboratorio integrador de proyecto de robótica (bloque A)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tecd_ele",
+      "path": "tools/test_tecd_ele.py",
+      "scope": "TECD · laboratorio de electricidad y electrónica básica (bloque A)",
       "required": true,
       "dependencies": []
     },
@@ -1259,6 +1267,26 @@
       ]
     },
     {
+      "id": "A56",
+      "description": "Laboratorio de electricidad y electrónica básica de TECD (rutas desconocidas bajo src/tecd/ caen en A20)",
+      "patterns": [
+        "src/tecd/electricidad/"
+      ],
+      "tests": [
+        "test_tecd_ele",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A57",
+      "description": "Configuración compartida de TECD (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/tecd/asignatura.json"
+      ],
+      "global": true
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1374,6 +1402,9 @@
     "PRORC": [
       "test_pror_sos",
       "test_pror_pry"
+    ],
+    "TECD": [
+      "test_tecd_ele"
     ]
   }
 }

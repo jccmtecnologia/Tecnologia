@@ -1,0 +1,19 @@
+{
+ "id": "tecd",
+ "name": "Tecnología y Digitalización",
+ "course": "1.º y 3.º ESO",
+ "region": "Castilla-La Mancha",
+ "icon": "🛠️",
+ "accesosDirectos": false,
+ "intro": "Laboratorios interactivos de Tecnología y Digitalización, materia de 1.º y 3.º de ESO, organizados por los bloques de saberes básicos del currículo de Castilla-La Mancha (Decreto 82/2022, modificado por el Decreto 31/2024). En cada laboratorio están marcados los contenidos de base (1.º) y los de ampliación (3.º). Ese reparto es una propuesta de trabajo: el currículo es único para los dos cursos. Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "A": "Proceso de resolución de problemas",
+  "B": "Comunicación y difusión de ideas",
+  "C": "Pensamiento computacional, programación y robótica",
+  "D": "Digitalización del entorno personal de aprendizaje",
+  "E": "Tecnología sostenible"
+ },
+ "labs": [
+  {"id": "electricidad", "block": "A"}
+ ]
+}

@@ -160,12 +160,12 @@ if REF_OF:
        and '<a href="https://ejemplo.es/fuente"' in html_prueba and '<a href="None"' not in html_prueba,
        'criterio 5 (regresión): una fuente sin URL se muestra como pendiente y las fuentes enlazadas conservan su enlace')
     ok('No acredita su vigencia ni su aplicabilidad' in REF_OF and not re.search(r'\bvigente\b|\baplicable\b', REF_OF, re.I), 'oficiales: aviso de que no acredita vigencia ni aplicabilidad, sin afirmarlas')
-# Páginas con fuentes aprobadas por el profesor: la de cada consulta.json del repositorio (DASP, 17-12-2026; PROR). Las demás siguen pendientes.
+# Páginas con fuentes aprobadas por el profesor: la de cada consulta.json del repositorio (DASP, 17-12-2026; PROR; TECD). Las demás siguen pendientes.
 CON = {'dist/' + os.path.relpath(os.path.dirname(p), os.path.join(D, 'src')).replace(os.sep, '/') + '/index.html': json.load(open(p, encoding='utf-8'))['referencias']
        for p in glob.glob(os.path.join(D, 'src', '**', 'consulta.json'), recursive=True)}
 vac = [k for k, h in paginas.items() if k not in CON and (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
-ok(set(CON) == {'dist/dasp/index.html', 'dist/pror/index.html'} and not vac,
-   f'criterio 8: solo los portales de DASP y PROR tienen consulta.json; las demás ventanas de consulta muestran el aviso de pendientes y no tienen tabla {sorted(CON)} {vac[:2]}')
+ok(set(CON) == {'dist/dasp/index.html', 'dist/pror/index.html', 'dist/tecd/index.html'} and not vac,
+   f'criterio 8: solo los portales de DASP, PROR y TECD tienen consulta.json; las demás ventanas de consulta muestran el aviso de pendientes y no tienen tabla {sorted(CON)} {vac[:2]}')
 mal = [k for k, refs in CON.items() if not (d := dialogo(paginas.get(k, ''), 'fx-consulta')) or 'pendientes de incorporación' in d[0]
        or [H.unescape(u) for u in re.findall(r'<a href="(https[^"]+)"', d[0])] != [r['url'] for r in refs] or not refs]
 ok(not mal, f'criterio 8: cada consulta.json aparece completo y en su orden en la ventana de su página {mal}')
