@@ -16,7 +16,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 ## Normativa
 
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24670–24673): 5 competencias, 12 criterios, 6 bloques y 22 saberes.
-- Catálogo `src/curriculo/clm-d82-2022/pror.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 18-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y PROR sigue sin F2, salvo los avisos para el profesorado.
+- Catálogo `src/curriculo/clm-d82-2022/pror.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 18-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen; sí las páginas de F2 (ver «Evaluación docente»).
 
 ## Decisiones del profesor (18-12-2026)
 
@@ -25,7 +25,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 3. Motor propio en cada laboratorio, con copias deliberadas e independientes de piezas puntuales. La PoC de electrónica (E1/A1) se enlaza como banco libre. **Cambio del 19-12-2026:** los laboratorios D y E pueden llevar dentro una copia sin editar de EducAppMotor 1.0 (`poc/tin1-electronics/paquete/educapp-motor.js`) en lugar de escribir otro intérprete de Arduino u otro cálculo de circuitos. B, F y A no cambian, y en C solo cambian textos y enlaces.
 4. Bloque B con visor 3D propio, laminado e impresión simulados, corte y exportación a STL.
 5. Lectura de Arduino por Web Serial: solo como enlace a la PoC y con avisos.
-6. Catálogo publicado al cerrar F1. F2 queda para después.
+6. Catálogo publicado al cerrar F1. F2 quedó para después y se añadió el 24-12-2026.
 7. Siete fuentes de consulta en `src/pror/consulta.json`. Las de fabricante y universidad figuran como consulta ampliada.
 
 ## Laboratorio C · Electrónica para robots
@@ -168,6 +168,14 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 - El modelo de CO₂ supone aire mezclado por igual, un aula de 150 m³, 18 L por persona y hora y 0,9 renovaciones por hora con la ventana cerrada. El valor de 1000 ppm es una referencia habitual, no un límite legal. No se ha comparado con un medidor.
 - La valoración es una autoevaluación para mejorar, no la calificación de la materia, y no se conecta con F2.
 - Las ideas y la memoria no se guardan ni se envían: la memoria se descarga en un archivo de texto.
+
+## Evaluación docente (F2)
+
+- `src/pror/f2/correspondencias.json` (en borrador, 14 correspondencias **propuestas**, pendientes de la validación del profesor): 7 amplias y 7 parciales. Cada una dice qué trabaja el laboratorio, qué no y por qué.
+- Decisión del 23-12-2026: los criterios 2.1 y 2.4 aparecen en los dos laboratorios que los trabajan. En la calculadora, cada criterio cuenta una sola vez.
+- Con esos datos, `build.py` genera el mapa curricular, la calculadora, «Mis evaluaciones» y la plantilla .xlsx.
+- Las simulaciones y los tests no ponen notas por criterio: la evidencia es autoadministrada.
+- Prueba: `tools/test_eso_f2.py` (puerto 8903, reglas A66 y A67, grupo `F2`).
 
 ## Avisos para el profesorado
 

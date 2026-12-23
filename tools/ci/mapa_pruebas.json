@@ -55,6 +55,7 @@
     "test_dsdo_contenidos",
     "test_dsdo_ciudadania",
     "test_dsdo_f2",
+    "test_eso_f2",
     "test_dasp_dig",
     "test_dasp_thd",
     "test_dasp_nub",
@@ -441,6 +442,13 @@
       "id": "test_dsdo_f2",
       "path": "tools/test_dsdo_f2.py",
       "scope": "Desarrollo Digital · catálogo publicado y F2 (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_eso_f2",
+      "path": "tools/test_eso_f2.py",
+      "scope": "ESO · F2 de PROR (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
       "required": true,
       "dependencies": []
     },
@@ -907,6 +915,21 @@
       ]
     },
     {
+      "id": "A67",
+      "description": "Catálogos curriculares de ESO con F2: los leen sus páginas docentes (antes que A15)",
+      "exact": [
+        "src/curriculo/clm-d82-2022/pror.json"
+      ],
+      "tests": [
+        "test_curriculo",
+        "test_catalogos",
+        "test_fuentes",
+        "test_profesorado",
+        "test_fuentes_enlaces",
+        "test_eso_f2"
+      ]
+    },
+    {
       "id": "A15",
       "description": "Datos y validadores curriculares F2",
       "patterns": [
@@ -949,7 +972,8 @@
         "test_copia",
         "test_profesorado",
         "test_modelo_evaluacion",
-        "test_dsdo_f2"
+        "test_dsdo_f2",
+        "test_eso_f2"
       ]
     },
     {
@@ -960,7 +984,8 @@
       ],
       "tests": [
         "test_profesorado",
-        "test_dsdo_f2"
+        "test_dsdo_f2",
+        "test_eso_f2"
       ]
     },
     {
@@ -1175,6 +1200,20 @@
       ],
       "tests": [
         "test_dsdo_f2",
+        "test_profesorado",
+        "test_portales_docencia",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A66",
+      "description": "F2 de las asignaturas de ESO: correspondencias de los laboratorios con el catálogo publicado y herramientas docentes (los avisos van antes, en A65)",
+      "patterns": [
+        "src/pror/f2/"
+      ],
+      "tests": [
+        "test_eso_f2",
         "test_profesorado",
         "test_portales_docencia",
         "test_aislamiento",
@@ -1521,6 +1560,7 @@
       "test_guarda_f2",
       "test_profesorado",
       "test_tei1_f2",
+      "test_eso_f2",
       "test_portales_docencia",
       "test_contexto_navegacion",
       "test_motor_evaluacion",
