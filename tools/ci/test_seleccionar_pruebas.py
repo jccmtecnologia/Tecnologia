@@ -90,8 +90,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A62": "src/tecd/entorno-digital/theory.js",
             "A63": "src/tecd/tecnologia-sostenible/theory.js",
             "A64": "src/tecd/proyecto/theory.js",
+            "A65": "src/tecd/f2/avisos.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 65)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 66)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)

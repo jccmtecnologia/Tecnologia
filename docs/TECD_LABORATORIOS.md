@@ -257,3 +257,12 @@ Contenido: 15 apartados de teoría, uno por cada parte de las simulaciones (19 c
 - Cadena: tiempos fijos, sin descansos, secado ni almacén limitado.
 - Paracaídas: velocidad de caída constante desde el principio, coeficiente 0,8 y viento de 1 m/s; sin cuerdas ni balanceo. No se ha comparado con uno real.
 - Mercadillo: encuesta inventada, que se cumple exactamente.
+
+## Avisos para el profesorado
+
+`src/tecd/f2/avisos.json` reúne lo que necesita revisión docente en los ocho laboratorios: qué revisar, por qué y con qué compararlo. Hay cuatro tipos: antes de clase, criterio docente, dato orientativo y revisar cada curso. Los simples límites de cada modelo, que no piden una decisión, siguen en «Límites conocidos».
+
+- Estado: lista **validada** por el profesor el 23-12-2026 (v1.0.0). Validar la lista no cierra los avisos: cada uno sigue pendiente de revisión.
+- Todavía no lo usa ninguna página. Después se mostrará en la tabla de Docencia F2 y dentro de cada laboratorio al entrar desde allí.
+- La web es pública: los avisos no pueden contener datos confidenciales ni soluciones.
+- Validador: `python3 tools/validar_avisos.py`. Prueba: `tools/test_avisos.py`, regla A65, grupo `F2`.
