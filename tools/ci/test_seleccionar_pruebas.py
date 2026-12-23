@@ -394,14 +394,16 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertNotIn("test_dsdo_f2", self.plan([path])["selected_tests"])
 
     def test_eso_f2_change_selects_f2_and_portal_contracts(self):
-        p = self.plan(["src/pror/f2/correspondencias.json"])
-        self.assertEqual(set(p["selected_tests"]), {"test_eso_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
-        self.assertEqual(p["path_decisions"][0]["rule"], "A66")
-        self.assertFalse(p["global_required"])
-        self.assertEqual(self.plan(["src/pror/f2/avisos.json"])["path_decisions"][0]["rule"], "A65")
-        cat = self.plan(["src/curriculo/clm-d82-2022/pror.json"])
-        self.assertEqual(cat["path_decisions"][0]["rule"], "A67")
-        self.assertIn("test_eso_f2", cat["selected_tests"])
+        for sid in ("pror", "tecd"):
+            with self.subTest(sid=sid):
+                p = self.plan([f"src/{sid}/f2/correspondencias.json"])
+                self.assertEqual(set(p["selected_tests"]), {"test_eso_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+                self.assertEqual(p["path_decisions"][0]["rule"], "A66")
+                self.assertFalse(p["global_required"])
+                self.assertEqual(self.plan([f"src/{sid}/f2/avisos.json"])["path_decisions"][0]["rule"], "A65")
+                cat = self.plan([f"src/curriculo/clm-d82-2022/{sid}.json"])
+                self.assertEqual(cat["path_decisions"][0]["rule"], "A67")
+                self.assertIn("test_eso_f2", cat["selected_tests"])
         self.assertNotIn("test_eso_f2", self.plan(["src/curriculo/clm-d82-2022/desd.json"])["selected_tests"])
 
     def test_ti1_f2_change_selects_f2_and_portal_contracts(self):

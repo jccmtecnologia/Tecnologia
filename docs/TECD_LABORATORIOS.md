@@ -19,7 +19,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24700–24706): 7 competencias, 16 criterios, 5 bloques y 26 saberes, sin separar cursos.
 - Cursos: 1.º y 3.º, según el artículo 9.2, letras a) y c), en la redacción del Decreto 31/2024 (DOCM n.º 126, 02-07-2024, p. 20763). Ver `docs/investigacion/cotejo-tecd.md`.
-- Catálogo `src/curriculo/clm-d82-2022/tecd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 22-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y TECD sigue sin F2.
+- Catálogo `src/curriculo/clm-d82-2022/tecd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 22-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen; sí las páginas de F2 (ver «Evaluación docente»).
 
 ## Decisiones del profesor (22-12-2026)
 
@@ -27,7 +27,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 2. Dos niveles marcados en cada laboratorio, base (1.º) y ampliación (3.º), con profundidad completa. Sin PAU. El reparto es una propuesta de trabajo: el Decreto no asigna contenidos a cursos.
 3. Motor propio en cada laboratorio, con copias puntuales e independientes. EducAppMotor 1.0, copiado sin editar, en Electricidad y en Programación y robótica.
 4. Bloque D todo simulado, sin cuentas ni datos personales.
-5. Catálogo publicado al cerrar F1. F2 queda para después.
+5. Catálogo publicado al cerrar F1. F2 quedó para después y se añadió el 24-12-2026.
 6. Siete fuentes de consulta en `src/tecd/consulta.json`. Las de fabricante y universidad figuran como consulta ampliada.
 
 ## Laboratorio A.1 · Electricidad y electrónica básica
@@ -268,3 +268,13 @@ Contenido: 15 apartados de teoría, uno por cada parte de las simulaciones (19 c
 - «Revisado» se guarda solo en el navegador (`educapp.f2.avisos.tecd`). La marca deja de valer si cambia el texto y, en «Revisar cada curso», cada 1 de septiembre. Para cerrar un aviso para todos se cambia su `estado` a `cerrado`.
 - La web es pública: los avisos no pueden contener datos confidenciales ni soluciones.
 - Validador: `python3 tools/validar_avisos.py`. Prueba: `tools/test_avisos.py`, regla A65, grupo `F2`.
+
+## Evaluación docente (F2)
+
+- `src/tecd/f2/correspondencias.json` (en borrador, 21 correspondencias **propuestas**, pendientes de la validación del profesor): 13 amplias y 8 parciales. Cada una dice qué trabaja el laboratorio, qué no y por qué.
+- Decisiones del 23-12-2026:
+  - los criterios 2.2, 3.1, 3.2 y 6.2 aparecen en todos los laboratorios que los trabajan, y en la calculadora cada criterio cuenta una sola vez;
+  - hay un solo F2 para 1.º y 3.º, porque el Decreto no reparte los criterios por cursos. Los pesos de cada curso se guardan como configuraciones distintas en «Mis evaluaciones».
+- Con esos datos, `build.py` genera el mapa curricular, la calculadora, «Mis evaluaciones» y la plantilla .xlsx.
+- Las simulaciones y los tests no ponen notas por criterio: la evidencia es autoadministrada.
+- Prueba: `tools/test_eso_f2.py` (puerto 8903, reglas A66 y A67, grupo `F2`).
