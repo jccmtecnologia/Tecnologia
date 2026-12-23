@@ -35,7 +35,7 @@ try:
             ok(not bad, f'{sid}: los filtros por laboratorio y tipo muestran justo lo que toca {bad[:2]}')
             pg.click('#f-limpiar'); ok(len(vis()) == len(av) and f'quedan {len(av)} sin revisar' in est(), f'{sid}: quitar filtros y recuento inicial')
             # marcas
-            x, cad = av[0]['id'], next(a['id'] for a in av if a['tipo'] == 'caduca'); mk = lambda i: pg.locator(f'#{i} input')
+            x, cad = next(a['id'] for a in av if a['tipo'] != 'caduca'), next(a['id'] for a in av if a['tipo'] == 'caduca'); mk = lambda i: pg.locator(f'#{i} input')
             mk(x).check(); mk(cad).check(); pg.reload(); ok(mk(x).is_checked() and mk(cad).is_checked() and f'quedan {len(av) - 2} sin revisar' in est(), f'{sid}: las marcas se conservan al recargar')
             ks = pg.evaluate('Object.keys(localStorage)'); ok([k for k in ks if not k.startswith('plat.')] == [f'educapp.f2.avisos.{sid}'], f'{sid}: solo se guarda la clave de avisos {ks}')
             sel('f-estado', 'hecho'); ok(set(vis()) == {x, cad}, f'{sid}: filtro «Revisados»'); sel('f-estado', 'falta'); ok(len(vis()) == len(av) - 2, f'{sid}: filtro «Sin revisar»')
