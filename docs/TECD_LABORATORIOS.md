@@ -264,6 +264,7 @@ Contenido: 15 apartados de teoría, uno por cada parte de las simulaciones (19 c
 
 - Estado: lista **validada** por el profesor el 23-12-2026 (v1.0.0). Validar la lista no cierra los avisos: cada uno sigue pendiente de revisión.
 - Se ve en la columna «Avisos» de `/Docencia/F2/` y en `tecd/profesorado/avisos/`, con filtros por laboratorio, tipo y estado.
+- Dentro de cada laboratorio, un botón «Avisos» muestra solo los suyos y lleva a la parte afectada. Aparece únicamente al entrar desde Docencia F2 (`educapp_context=f2`): no es un control de acceso. Los archivos sueltos y SCORM no lo llevan.
 - «Revisado» se guarda solo en el navegador (`educapp.f2.avisos.tecd`). La marca deja de valer si cambia el texto y, en «Revisar cada curso», cada 1 de septiembre. Para cerrar un aviso para todos se cambia su `estado` a `cerrado`.
 - La web es pública: los avisos no pueden contener datos confidenciales ni soluciones.
 - Validador: `python3 tools/validar_avisos.py`. Prueba: `tools/test_avisos.py`, regla A65, grupo `F2`.
