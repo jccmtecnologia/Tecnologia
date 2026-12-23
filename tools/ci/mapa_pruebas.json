@@ -72,6 +72,7 @@
     "test_tecd_prg",
     "test_tecd_ent",
     "test_tecd_sos",
+    "test_tecd_pry",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -557,6 +558,13 @@
       "id": "test_tecd_sos",
       "path": "tools/test_tecd_sos.py",
       "scope": "TECD · laboratorio de tecnología sostenible (bloque E)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_tecd_pry",
+      "path": "tools/test_tecd_pry.py",
+      "scope": "TECD · laboratorio de proyecto, integrador (bloque A)",
       "required": true,
       "dependencies": []
     },
@@ -1407,6 +1415,18 @@
       ]
     },
     {
+      "id": "A64",
+      "description": "Laboratorio de proyecto de TECD (rutas desconocidas bajo src/tecd/ caen en A20)",
+      "patterns": [
+        "src/tecd/proyecto/"
+      ],
+      "tests": [
+        "test_tecd_pry",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1535,6 +1555,9 @@
     "TECDC": [
       "test_tecd_ent",
       "test_tecd_sos"
+    ],
+    "TECDD": [
+      "test_tecd_pry"
     ]
   }
 }

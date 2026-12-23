@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "proyecto",
+ "icon": "🧩",
+ "title": "Laboratorio de Proyecto",
+ "short": "Proyecto",
+ "printHead": "Tecnología y Digitalización · Bloque A Proyecto",
+ "block": "A.4",
+ "card": "Un proyecto de principio a fin con la casa de maqueta: fases y estrategias, buscador y fuentes fiables, una linterna que se desmonta pieza a pieza, una casa con seis condiciones, el plan de taller, un paracaídas por versiones y el puesto del mercadillo.",
+ "saberes": "A. Estrategias, técnicas y marcos de resolución de problemas y sus fases. Búsqueda crítica de información. Análisis de productos y de sistemas tecnológicos. Emprendimiento, resiliencia, perseverancia y creatividad desde una perspectiva interdisciplinar.",
+ "criterio": "1.1, 1.2, 2.1 y 2.2",
+ "docTitle": "Laboratorio de Proyecto · Tecnología y Digitalización",
+ "description": "Laboratorio integrador del bloque A de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): fases de un proyecto, estrategias de resolución de problemas, búsqueda y contraste de información, análisis de objetos, elección de soluciones, plan de taller, trabajo en cadena, prototipos por versiones y emprendimiento, con teoría, test y retos.",
+ "h1": "🧩 Laboratorio de Proyecto",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque A. De un problema a una solución que funciona y se puede contar.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque A<br>Uso educativo. Las páginas web, las encuestas, los precios y las personas son inventados. Los tiempos y los rendimientos son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A"},
+  {"id": "problema", "label": "Problema"},
+  {"id": "investigar", "label": "Investigar"},
+  {"id": "analizar", "label": "Analizar"},
+  {"id": "idear", "label": "Idear y planificar"},
+  {"id": "emprender", "label": "Probar y emprender"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Proyecto",
+  "p": "Fases y estrategias, elección del problema, búsqueda y contraste de información, análisis de objetos y de sistemas, elección de soluciones, plan de taller, trabajo en cadena, actitudes, prototipos y emprendimiento, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["ptc.js"],
+ "scripts": ["util.js", "ptc.js", "figs.js", "sims_problema.js", "sims_investigar.js", "sims_analizar.js", "sims_idear.js", "sims_emprender.js", "sims_calculos.js"]
+}
