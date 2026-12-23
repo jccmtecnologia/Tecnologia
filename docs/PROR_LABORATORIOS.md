@@ -171,4 +171,4 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 
 ## Avisos para el profesorado
 
-`src/pror/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **propuesta**, pendiente de que el profesor valide la lista (v1.0.0, 23-12-2026). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).
+`src/pror/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **validado** por el profesor el 23-12-2026 (v1.0.0). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).

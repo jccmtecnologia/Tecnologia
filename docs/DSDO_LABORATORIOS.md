@@ -96,4 +96,4 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 ## Avisos para el profesorado
 
-`src/dsdo/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **propuesta**, pendiente de que el profesor valide la lista (v1.0.0, 23-12-2026). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).
+`src/dsdo/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **validado** por el profesor el 23-12-2026 (v1.0.0). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).

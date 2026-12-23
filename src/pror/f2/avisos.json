@@ -2,7 +2,7 @@
  "esquema": "educapp.avisos.v1",
  "sid": "pror",
  "version": "1.0.0",
- "estado": "propuesta",
+ "estado": "validado",
  "fecha": "2026-12-23",
  "tipos": {
   "clase": "Antes de clase",
