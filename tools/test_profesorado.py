@@ -58,17 +58,18 @@ textos = [e['texto'] for e in EL if e.get('texto')] + [s['texto'] for s in SAB] 
          [t for x in CS for t in x['trabaja']] + [n['componente'] for x in CS for n in x['noTrabaja']]
 fuera = HTML.replace(m.group(0), '') if m else HTML
 MOTOR_DIR = os.path.join(D, 'src', 'f2', 'motor')   # motor de evaluación bidireccional (PR-M1): código, no datos
+AVISOS = ['avisos.css', 'avisos.js', 'avisos_comun.js', 'avisos_indice.js']   # página de avisos para el profesorado: código; los avisos están en src/<asignatura>/f2/avisos.json
 codigo = (rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
-          + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css', 'evaluaciones.js', 'evaluaciones.css') if os.path.exists(os.path.join(D, 'src', 'f2', f)))
+          + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css', 'evaluaciones.js', 'evaluaciones.css', *AVISOS) if os.path.exists(os.path.join(D, 'src', 'f2', f)))
           + (''.join(rd(os.path.join(MOTOR_DIR, f)) for f in sorted(os.listdir(MOTOR_DIR))) if os.path.isdir(MOTOR_DIR) else ''))
 dup = [t for t in textos if len(t) >= 20 and (t in fuera or t in codigo)]
 ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copiado fuera de los JSON ({len(textos)} textos comprobados) {dup[:2]}')
-ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], ['motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
+ok(set(AVISOS) <= set(os.listdir(os.path.join(D, 'src', 'f2'))) and sorted(set(os.listdir(os.path.join(D, 'src', 'f2'))) - set(AVISOS)) in (['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], ['motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'evaluaciones.css', 'evaluaciones.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'evaluaciones.css', 'evaluaciones.js', 'inclusion.json', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'])
    and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) in (['evaluacion.js'], ['almacen.js', 'caso.js', 'evaluacion.js'], ['almacen.js', 'caso.js', 'copia.js', 'evaluacion.js'], ['almacen.js', 'caso.js', 'copia.js', 'evaluacion.js', 'libro_xlsx.js', 'pesos.js'])),
-   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso, el almacén, la copia de seguridad, el núcleo de ponderación (EV-C1) y el generador del libro .xlsx (M6-A1), más el catálogo orientativo de inclusión del libro (M6-C2), que no copia datos curriculares (sin copias de datos)')
+   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso, el almacén, la copia de seguridad, el núcleo de ponderación (EV-C1) y el generador del libro .xlsx (M6-A1), más el catálogo orientativo de inclusión del libro (M6-C2), que no copia datos curriculares, y el código de los avisos para el profesorado (sin copias de datos)')
 # A3 · análisis estático: sin red, sin runtime del alumnado, persistencia limitada al sistema visual común
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
 ejec = [x for x in scripts if 'application/json' not in x[0]]
