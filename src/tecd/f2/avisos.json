@@ -1,8 +1,8 @@
 {
  "esquema": "educapp.avisos.v1",
  "sid": "tecd",
- "version": "0.1.0",
- "estado": "propuesta",
+ "version": "1.0.0",
+ "estado": "validado",
  "fecha": "2026-12-23",
  "tipos": {
   "clase": "Antes de clase",
