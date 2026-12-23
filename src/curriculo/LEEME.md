@@ -61,7 +61,7 @@ Una versión publicada no se edita: cualquier corrección crea otra versión. El
 ## Validación
 
 - `python3 tools/validar_curriculo.py`: validador específico del catálogo TIN2 existente. No es un validador genérico.
-- `python3 tools/validar_catalogos.py`: validador estructural de los catálogos (dos en borrador; TIN1, DSDO, DASP y PROR publicados desde su v0.2.0).
+- `python3 tools/validar_catalogos.py`: validador estructural de los catálogos (uno en borrador, DESD; TIN1, DSDO, DASP, PROR y TECD publicados desde su v0.2.0).
 - `python3 tools/test_catalogos.py`: pruebas específicas de recuentos, estructura, jerarquía, referencias y anomalías.
 - `tools/test_all.sh` ejecuta la nueva prueba junto con las pruebas ya existentes. No se elimina ni sustituye ninguna prueba anterior.
 
