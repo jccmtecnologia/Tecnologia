@@ -89,8 +89,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A61": "src/tecd/programacion-robotica/theory.js",
             "A62": "src/tecd/entorno-digital/theory.js",
             "A63": "src/tecd/tecnologia-sostenible/theory.js",
+            "A64": "src/tecd/proyecto/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 64)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 65)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -630,6 +631,16 @@ class SelectorRulesTests(unittest.TestCase):
                 for otra in ("test_tecd_ele", "test_tecd_est", "test_tecd_mat", "test_tecd_com", "test_tecd_prg", "test_tecd_ent", "test_pror_sos", "test_tei1_sos", "test_dsdo_ciudadania"):
                     self.assertNotIn(otra, p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A63")
+                self.assertFalse(p["global_required"])
+
+    def test_tecd_proyecto_change_selects_its_own_test_only(self):
+        for path in ("src/tecd/proyecto/theory.js", "src/tecd/proyecto/ptc.js", "src/tecd/proyecto/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_tecd_pry", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_tecd_ele", "test_tecd_est", "test_tecd_mat", "test_tecd_com", "test_tecd_prg", "test_tecd_ent", "test_tecd_sos", "test_pror_pry", "test_tei1_proy", "test_dasp_ptd"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A64")
                 self.assertFalse(p["global_required"])
 
     def test_tecd_shared_config_and_unknown_paths_are_global(self):

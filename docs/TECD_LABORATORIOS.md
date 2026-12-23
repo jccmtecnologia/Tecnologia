@@ -11,7 +11,7 @@
 | C · Programación y robótica | `src/tecd/programacion-robotica/` | disponible (PR TECD-5) |
 | D · Entorno digital personal | `src/tecd/entorno-digital/` | disponible (PR TECD-6) |
 | E · Tecnología sostenible | `src/tecd/tecnologia-sostenible/` | disponible (PR TECD-7) |
-| A · Proyecto (integrador) | — | pendiente |
+| A.4 · Proyecto (integrador) | `src/tecd/proyecto/` | disponible (PR TECD-8) |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de TECD.
 
@@ -228,3 +228,32 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 - Brecha digital: personas y precios inventados; la ventanilla atiende a todo el que lo necesita.
 - Plan del instituto: los ahorros se suman sin interacciones. Solo 3 de las 256 combinaciones cumplen las tres metas con 12 000 €.
 - Ritmo hacia 2030: previsión lineal entre dos medidas.
+
+## Laboratorio A.4 · Proyecto (integrador)
+
+Motor puro `ptc.js` (objeto global `PTC`), sin EducAppMotor ni código de los otros siete laboratorios. Prueba `tools/test_tecd_pry.py`, puerto 8901, regla A64, grupo `TECDD` (los grupos `TECD`, `TECDB` y `TECDC` ya estaban completos).
+
+Trabaja los saberes **A.01**, **A.02**, **A.03** y **A.09** y, sobre todo, los criterios **1.1**, **1.2**, **2.1** y **2.2**. En la portada, una tabla indica qué laboratorio de la asignatura ayuda en cada necesidad del proyecto. No repite el laboratorio de Proyecto de PROR (aquí no hay máquina de ideas, SCAMPER, reparto de tareas por persona, convivencia ni calendario con sorpresas), ni los de Proyectos de TI I y TI II (aquí no hay camino crítico, punto muerto gráfico ni Kanban), ni la tabla de pesos del laboratorio A.3.
+
+| Simulación | Base · 1.º | Ampliación · 3.º |
+|---|---|---|
+| 1 · Problema | Fases; avería en una guirnalda, por mitades | Elegir el problema por tiempo perdido (Pareto) |
+| 2 · Investigar | Fiabilidad y pertinencia; buscador de 16 páginas | Contraste por orígenes distintos |
+| 3 · Analizar | Seis enfoques; desmontar una linterna | Linterna de manivela por bloques |
+| 4 · Idear y planificar | Casa con seis condiciones; plan de taller | Fabricar en cadena |
+| 5 · Probar y emprender | Actitudes; paracaídas por versiones | Puesto del mercadillo |
+
+Contenido: 15 apartados de teoría, uno por cada parte de las simulaciones (19 con ficha, cuestiones, banco y resumen), cinco simulaciones, seis cálculos, 10 problemas (cinco por nivel), 77 preguntas y 18 generadores de retos.
+
+### Límites conocidos
+
+- Guirnalda: un solo fallo y un comprobador que nunca se equivoca.
+- Problemas del taller: datos inventados. El límite del 60 % es orientativo y no tiene en cuenta el peligro, que se trata en la teoría.
+- Buscador: 16 páginas inventadas, sin orden de importancia, sinónimos ni anuncios. Se considera buena una búsqueda con al menos un 75 % de resultados útiles y 4 de las 5 páginas útiles.
+- Contraste: el límite del 20 % es orientativo. Los valores de los tres casos son habituales, no de un modelo concreto.
+- Linterna: un orden de desmontaje fijo. La de manivela usa rendimientos orientativos que no cambian con la velocidad de giro.
+- Casa: precios, sesiones y resistencias orientativos. Solo 2 de las 81 combinaciones cumplen las seis condiciones.
+- Plan de taller: tareas sin partir, dos parejas y una sierra. El mínimo son 7 sesiones.
+- Cadena: tiempos fijos, sin descansos, secado ni almacén limitado.
+- Paracaídas: velocidad de caída constante desde el principio, coeficiente 0,8 y viento de 1 m/s; sin cuerdas ni balanceo. No se ha comparado con uno real.
+- Mercadillo: encuesta inventada, que se cumple exactamente.
