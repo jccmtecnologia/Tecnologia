@@ -21,6 +21,7 @@
     "test_curriculo",
     "test_catalogos",
     "test_inventario_docencia",
+    "test_avisos",
     "test_fuentes",
     "test_fuentes_enlaces",
     "test_guarda_f2",
@@ -201,6 +202,13 @@
       "id": "test_inventario_docencia",
       "path": "tools/test_inventario_docencia.py",
       "scope": "F2 · inventario docente (asignatura, etapa, cursos y modelo de evaluación)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_avisos",
+      "path": "tools/test_avisos.py",
+      "scope": "F2 · avisos para el profesorado por laboratorio",
       "required": true,
       "dependencies": []
     },
@@ -846,6 +854,18 @@
       "pattern_regex": "^tools/gen_banco_[A-Za-z0-9_]+\\.py$"
     },
     {
+      "id": "A65",
+      "description": "Avisos para el profesorado (src/<sid>/f2/avisos.json) y su validador; va antes de A15",
+      "exact": [
+        "tools/validar_avisos.py"
+      ],
+      "pattern_regex": "^src/[^/]+/f2/avisos\\.json$",
+      "tests": [
+        "test_avisos",
+        "test_aislamiento"
+      ]
+    },
+    {
       "id": "A27",
       "description": "Inventario docente F2 y su validador (EV-A): lo consumen build.py y el índice /Docencia/F2/; va antes de A15 para no perder la prueba del portal",
       "exact": [
@@ -1481,6 +1501,7 @@
       "test_curriculo",
       "test_catalogos",
       "test_inventario_docencia",
+      "test_avisos",
       "test_fuentes",
       "test_fuentes_enlaces",
       "test_guarda_f2",
