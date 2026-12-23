@@ -180,8 +180,17 @@ try:
             'dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/tei2/profesorado/pau/index.html',
             'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
             'out/Plataforma_Laboratorios_PWA.zip', 'dist/Docencia/F2/index.html'}
+    PREV |= {'dist/tei2/profesorado/avisos/index.html', 'dist/tei2/profesorado/avisos/avisos.json'}   # avisos para el profesorado
+    # Los laboratorios de la PWA llevan un estilo y un bloque de avisos: quitados esos dos fragmentos exactos (una vez cada uno), deben ser idénticos byte a byte
+    css_av = rd(os.path.join(D, 'src', 'f2', 'avisos_lab.css')); sin_av = {}
+    for lab in (l['id'] for l in json.loads(rd(os.path.join(D, 'src', 'tei2', 'asignatura.json')))['labs']):
+        k = f'dist/tei2/{lab}/index.html'; h = rd(os.path.join(D, k))
+        js_av = '<script>\n' + ('window.F2_AVISOS_LAB=' + json.dumps({'lab': lab, 'url': '../profesorado/avisos/'}, ensure_ascii=False) + ';\n' + rd(os.path.join(D, 'src', 'f2', 'avisos_comun.js')) + rd(os.path.join(D, 'src', 'f2', 'avisos_lab.js'))).rstrip('\n') + '\n</script>\n'
+        sin_av[k] = h.count(css_av) == 1 and h.count(js_av) == 1 and h.replace(css_av, '').replace(js_av, '') == rd(os.path.join(t0, k))
+    ok(len(sin_av) == 11 and all(sin_av.values()), f'no regresión: los {len(sin_av)} laboratorios solo difieren de un build sin F2 en el estilo y el bloque de avisos {[k for k, v in sin_av.items() if not v][:4]}')
+    PREV |= set(sin_av)
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
-    ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
+    ok(not dif, f'no regresión: portal, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
     ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
        and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b
        and 'dist/tei2/profesorado/evaluaciones/index.html' not in a and 'dist/tei2/profesorado/evaluaciones/index.html' in b

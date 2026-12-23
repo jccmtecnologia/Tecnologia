@@ -93,3 +93,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 - Los consumos y factores de emisión del laboratorio de ciudadanía digital son orientativos: revisarlos en cada curso.
 - Los requisitos mínimos de los sistemas operativos cambian con cada versión: revisarlos en cada curso.
 - El selector de CI clasifica `src/dsdo/` con el ámbito informativo «otros» (`classify_scope` de `tools/ci/seleccionar_pruebas.py`); no cambia qué pruebas se seleccionan.
+
+## Avisos para el profesorado
+
+`src/dsdo/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **propuesta**, pendiente de que el profesor valide la lista (v1.0.0, 23-12-2026). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).

@@ -10,10 +10,10 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      Un build selectivo o tolerante es de validación: no puede escribir en dist/ ni out/ y queda marcado como no publicable.
   C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado. Los laboratorios de Desarrollo Digital
      no consumen su catálogo (dsdo.json): solo lo usan sus páginas F2 (profesorado, calculadora, Mis evaluaciones y plantilla, DSDO-7),
-     que no tienen vista PAU; la asignatura solo existe cuando se pide. DASP (hoy sin F2) se trata igual: solo existe cuando se pide,
+     que no tienen vista PAU; la asignatura solo existe cuando se pide. DASP (hoy sin F2, salvo la página de avisos) se trata igual: solo existe cuando se pide,
      es idéntica en el build completo y en el selectivo, no genera página de profesorado y sus laboratorios no consumen
      su catálogo (dasp.json): alterar sus textos no cambia ningún artefacto de dist/dasp.
-     PROR (hoy sin F2) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
+     PROR (hoy sin F2, salvo la página de avisos) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
      página de profesorado y sus laboratorios no consumen su catálogo (pror.json): alterar los textos de sus competencias y
      criterios no cambia ningún artefacto de dist/pror.
      TECD (hoy sin F2, salvo la página de avisos) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
@@ -148,7 +148,7 @@ try:
             if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(cat, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rc_ = build(R, *salida('catalogo_alterado')); hc = huellas(os.path.join(T, 'catalogo_alterado'))
-        f2ti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
+        f2ti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if (k.startswith('dist/tei1/profesorado/') and '/avisos/' not in k) or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
         labti1 = lambda h: {k: v for k, v in de(h, 'tei1').items() if k not in f2ti1(h)}
         ok(rc_.returncode == 0 and labti1(hc) == labti1(hf) and de(hc, 'tei2') == de(hf, 'tei2'),
            f'los laboratorios de TI I no consumen el catálogo curricular F2: alterar ti1.json no cambia sus {len(labti1(hf))} artefactos ni los de TI II')
@@ -158,11 +158,11 @@ try:
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d83-2022/ti1.json'), cat)
     else:
         ok(rf.returncode == 0 and set(de(hf, 'tei1')) == e1, 'TI I se compila completa sin el catálogo curricular de F2 (clm-d83-2022/ti1.json no está en esta rama)')
-    f2_ti1 = {k for k in de(hf, 'tei1') if k.startswith('dist/tei1/profesorado/') or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
+    f2_ti1 = {k for k in de(hf, 'tei1') if (k.startswith('dist/tei1/profesorado/') and '/avisos/' not in k) or k == 'dist/descargas/TEI1_plantilla_evaluacion_criterios.xlsx'}
     ok(len(f2_ti1) == 4 and 'dist/tei1/profesorado/index.html' in f2_ti1
        and 'dist/tei1/profesorado/calculadora/index.html' in f2_ti1
        and 'dist/tei1/profesorado/evaluaciones/index.html' in f2_ti1,
-       f'TI I genera sus 3 páginas y plantilla F2, sin vistas adicionales {sorted(f2_ti1)}')
+       f'TI I genera sus 3 páginas y plantilla F2, además de la de avisos (que no lee el catálogo), sin vistas adicionales {sorted(f2_ti1)}')
     catd = os.path.join(R, 'src/curriculo/clm-d83-2022/dsdo.json')
     if ok(os.path.exists(catd), 'existe el catálogo curricular de Desarrollo Digital (F2) para comprobar que los laboratorios no lo consumen'):
         c = json.load(open(catd, encoding='utf-8'))
@@ -170,7 +170,7 @@ try:
             if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(catd, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rcd = build(R, '--subjects', 'dsdo', *salida('catalogo_dsdo_alterado')); hcd = huellas(os.path.join(T, 'catalogo_dsdo_alterado'))
-        f2d = lambda h: {k: v for k, v in de(h, 'dsdo').items() if k.startswith('dist/dsdo/profesorado/') or k == 'dist/descargas/DSDO_plantilla_evaluacion_criterios.xlsx'}
+        f2d = lambda h: {k: v for k, v in de(h, 'dsdo').items() if (k.startswith('dist/dsdo/profesorado/') and '/avisos/' not in k) or k == 'dist/descargas/DSDO_plantilla_evaluacion_criterios.xlsx'}
         labd = lambda h: {k: v for k, v in de(h, 'dsdo').items() if k not in f2d(h)}
         ok(rcd.returncode == 0 and labd(hcd) == labd(hf) and len(labd(hf)) >= 6 * 4 + 1,   # el catálogo alterado sigue siendo válido: el build termina
            f'los laboratorios de Desarrollo Digital no consumen su catálogo curricular de F2: alterar dsdo.json no cambia ninguno de sus {len(labd(hf))} artefactos')
@@ -210,12 +210,9 @@ try:
            f'los laboratorios de TECD no consumen su catálogo curricular: alterar tecd.json no cambia ninguno de sus {len(de(hf, "tecd"))} artefactos de dist/tecd, descargas y out/ {rct.stderr[-200:] if rct.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d82-2022/tecd.json'), catt)   # se restaura el archivo en la copia temporal
         ok(leer(catt) == leer(os.path.join(D, 'src/curriculo/clm-d82-2022/tecd.json')), 'el catálogo de TECD queda restaurado en la copia temporal')
-    ok(all(os.listdir(os.path.join(T, b, 'dist/tecd/profesorado')) == ['avisos'] for b in ('completo', 'solo_tecd')),
-       'en dist/tecd/profesorado solo están los avisos: TECD no tiene el resto de F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/pror/profesorado')) and not os.path.exists(os.path.join(T, 'solo_pror/dist/pror/profesorado')),
-       'PROR no genera dist/pror/profesorado: hoy no tiene F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/dasp/profesorado')) and not os.path.exists(os.path.join(T, 'solo_dasp/dist/dasp/profesorado')),
-       'DASP no genera dist/dasp/profesorado: hoy no tiene F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
+    for sid in ('tecd', 'pror', 'dasp'):
+        ok(all(os.listdir(os.path.join(T, b, f'dist/{sid}/profesorado')) == ['avisos'] for b in ('completo', f'solo_{sid}')),
+           f'en dist/{sid}/profesorado solo están los avisos: {sid.upper()} no tiene el resto de F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
     ok(os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/index.html')) and not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/pau')),
        'Desarrollo Digital genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     # marca de validación

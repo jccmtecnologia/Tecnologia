@@ -16,7 +16,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 ## Normativa
 
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24670–24673): 5 competencias, 12 criterios, 6 bloques y 22 saberes.
-- Catálogo `src/curriculo/clm-d82-2022/pror.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 18-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y PROR sigue sin F2.
+- Catálogo `src/curriculo/clm-d82-2022/pror.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 18-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y PROR sigue sin F2, salvo los avisos para el profesorado.
 
 ## Decisiones del profesor (18-12-2026)
 
@@ -168,3 +168,7 @@ Contenido: 14 apartados de teoría (18 con ficha, cuestiones, banco y resumen), 
 - El modelo de CO₂ supone aire mezclado por igual, un aula de 150 m³, 18 L por persona y hora y 0,9 renovaciones por hora con la ventana cerrada. El valor de 1000 ppm es una referencia habitual, no un límite legal. No se ha comparado con un medidor.
 - La valoración es una autoevaluación para mejorar, no la calificación de la materia, y no se conecta con F2.
 - Las ideas y la memoria no se guardan ni se envían: la memoria se descarga en un archivo de texto.
+
+## Avisos para el profesorado
+
+`src/pror/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios. Estado: **propuesta**, pendiente de que el profesor valide la lista (v1.0.0, 23-12-2026). Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).
