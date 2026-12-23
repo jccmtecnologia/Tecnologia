@@ -22,6 +22,7 @@
     "test_catalogos",
     "test_inventario_docencia",
     "test_avisos",
+    "test_avisos_web",
     "test_fuentes",
     "test_fuentes_enlaces",
     "test_guarda_f2",
@@ -209,6 +210,13 @@
       "id": "test_avisos",
       "path": "tools/test_avisos.py",
       "scope": "F2 · avisos para el profesorado por laboratorio",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_avisos_web",
+      "path": "tools/test_avisos_web.py",
+      "scope": "F2 · página de avisos y columna del índice docente",
       "required": true,
       "dependencies": []
     },
@@ -855,13 +863,18 @@
     },
     {
       "id": "A65",
-      "description": "Avisos para el profesorado (src/<sid>/f2/avisos.json) y su validador; va antes de A15",
+      "description": "Avisos para el profesorado (src/<sid>/f2/avisos.json), su validador y su página (src/f2/avisos*); va antes de A15 y de A16",
+      "patterns": [
+        "src/f2/avisos"
+      ],
       "exact": [
         "tools/validar_avisos.py"
       ],
       "pattern_regex": "^src/[^/]+/f2/avisos\\.json$",
       "tests": [
         "test_avisos",
+        "test_avisos_web",
+        "test_portales_docencia",
         "test_aislamiento"
       ]
     },
@@ -1502,6 +1515,7 @@
       "test_catalogos",
       "test_inventario_docencia",
       "test_avisos",
+      "test_avisos_web",
       "test_fuentes",
       "test_fuentes_enlaces",
       "test_guarda_f2",

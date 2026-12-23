@@ -16,7 +16,7 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      PROR (hoy sin F2) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
      página de profesorado y sus laboratorios no consumen su catálogo (pror.json): alterar los textos de sus competencias y
      criterios no cambia ningún artefacto de dist/pror.
-     TECD (hoy sin F2) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
+     TECD (hoy sin F2, salvo la página de avisos) se trata igual: solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
      página de profesorado y su laboratorio no consume su catálogo (tecd.json): alterar los textos de sus competencias y
      criterios no cambia ningún artefacto de dist/tecd.
   D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
@@ -69,6 +69,7 @@ def esperados(sid, root=D):
         e |= {f'dist/{sid}/profesorado/index.html', f'dist/{sid}/profesorado/calculadora/index.html', f'dist/{sid}/profesorado/evaluaciones/index.html',
               f'dist/descargas/{S}_plantilla_evaluacion_criterios.xlsx'}
         if subj.get('pau'): e.add(f'dist/{sid}/profesorado/pau/index.html')   # PR-M3: plantilla .xlsx de la calculadora
+    if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'avisos.json')): e |= {f'dist/{sid}/profesorado/avisos/index.html', f'dist/{sid}/profesorado/avisos/avisos.json'}   # avisos para el profesorado
     return e
 def leer(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 def cargar(p): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
@@ -209,8 +210,8 @@ try:
            f'los laboratorios de TECD no consumen su catálogo curricular: alterar tecd.json no cambia ninguno de sus {len(de(hf, "tecd"))} artefactos de dist/tecd, descargas y out/ {rct.stderr[-200:] if rct.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d82-2022/tecd.json'), catt)   # se restaura el archivo en la copia temporal
         ok(leer(catt) == leer(os.path.join(D, 'src/curriculo/clm-d82-2022/tecd.json')), 'el catálogo de TECD queda restaurado en la copia temporal')
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/tecd/profesorado')) and not os.path.exists(os.path.join(T, 'solo_tecd/dist/tecd/profesorado')),
-       'TECD no genera dist/tecd/profesorado: hoy no tiene F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
+    ok(all(os.listdir(os.path.join(T, b, 'dist/tecd/profesorado')) == ['avisos'] for b in ('completo', 'solo_tecd')),
+       'en dist/tecd/profesorado solo están los avisos: TECD no tiene el resto de F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
     ok(not os.path.exists(os.path.join(T, 'completo/dist/pror/profesorado')) and not os.path.exists(os.path.join(T, 'solo_pror/dist/pror/profesorado')),
        'PROR no genera dist/pror/profesorado: hoy no tiene F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
     ok(not os.path.exists(os.path.join(T, 'completo/dist/dasp/profesorado')) and not os.path.exists(os.path.join(T, 'solo_dasp/dist/dasp/profesorado')),
@@ -235,8 +236,8 @@ try:
     for p in paginas:
         rel = os.path.relpath(p, dist).replace(os.sep, '/'); sid = rel.split('/')[0]; h = leer(p)
         if sid not in claves_ok: continue
-        # las páginas F2 (profesorado, calculadora y Mis evaluaciones) no tienen panel de «Tu progreso»; Mis evaluaciones solo escribe educapp.f2.motor.* (lo prueban test_profesorado, test_calculadora y test_evaluaciones)
-        if sid in claves_ok and rel not in (f'{sid}/profesorado/index.html', f'{sid}/profesorado/calculadora/index.html', f'{sid}/profesorado/evaluaciones/index.html'):
+        # las páginas F2 (profesorado, calculadora y Mis evaluaciones) no tienen panel de «Tu progreso»; Mis evaluaciones solo escribe educapp.f2.motor.* y la de avisos, educapp.f2.avisos.<sid> (lo prueban test_avisos_web, test_profesorado, test_calculadora y test_evaluaciones)
+        if sid in claves_ok and rel not in (f'{sid}/profesorado/index.html', f'{sid}/profesorado/calculadora/index.html', f'{sid}/profesorado/evaluaciones/index.html', f'{sid}/profesorado/avisos/index.html'):
             revisadas += 1
             dk = re.findall(r'id="setPanel"[^>]*data-keys="([^"]*)"', h)
             if dk != [claves_ok[sid]]: malos.append((rel, dk))

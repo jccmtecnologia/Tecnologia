@@ -61,6 +61,16 @@ def validar(datos, sid, src=os.path.join(RAIZ, 'src')):
     return e
 
 
+def lugar_legible(a, sid, src=os.path.join(RAIZ, 'src')):
+    """«Simulación 5B» o «Teoría · Bienestar digital», leído del propio laboratorio. Vacío en los avisos generales."""
+    if not a.get('lab'): return ''
+    d = os.path.join(src, sid, a['lab'])
+    if a['lugar'] == 'teoria':
+        return 'Teoría · ' + re.search(r"^\{id:'" + a['apartado'] + r"',g:\d+,t:'([^']*)'", leer(d, 'theory.js'), re.M)[1]
+    h = re.search(r'id="' + a['lugar'] + r'">\s*<h2>(Simulación \d+)', leer(d, 'panels.html'))
+    return (h[1] if h else next(t['label'] for t in json.loads(leer(d, 'lab.json'))['tabs'] if t['id'] == a['lugar'])) + a.get('parte', '')
+
+
 def archivos(src=os.path.join(RAIZ, 'src')):
     return sorted((os.path.basename(os.path.dirname(os.path.dirname(p))), p) for p in glob.glob(os.path.join(src, '*', 'f2', 'avisos.json')))
 
