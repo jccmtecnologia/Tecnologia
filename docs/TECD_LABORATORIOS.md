@@ -19,7 +19,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24700–24706): 7 competencias, 16 criterios, 5 bloques y 26 saberes, sin separar cursos.
 - Cursos: 1.º y 3.º, según el artículo 9.2, letras a) y c), en la redacción del Decreto 31/2024 (DOCM n.º 126, 02-07-2024, p. 20763). Ver `docs/investigacion/cotejo-tecd.md`.
-- Catálogo `src/curriculo/clm-d82-2022/tecd.json`: `borrador` v0.1.0. Los laboratorios no lo consumen y TECD no tiene F2.
+- Catálogo `src/curriculo/clm-d82-2022/tecd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 22-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y TECD sigue sin F2.
 
 ## Decisiones del profesor (22-12-2026)
 

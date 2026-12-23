@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-d82-2022.tecd",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "alcance": {
     "materia": "Tecnología y Digitalización",
     "cursoSolicitado": "1º ESO",
@@ -1508,6 +1508,6 @@
   "pendientes": [],
   "pendientesFuentes": [],
   "pendientesDocentes": [
-    "Conformidad docente final del catálogo."
+    "Cotejo docente detallado del texto literal de las 7 competencias, 16 criterios y 26 saberes: el profesor decidió el 22-12-2026 publicar el catálogo con conformidad general al cerrar los laboratorios, sin revisión elemento a elemento; la transcripción procede de un cotejo documental asistido, que no sustituye al cotejo humano."
   ]
 }
