@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F2 de las asignaturas de ESO: mapa curricular, calculadora, Mis evaluaciones y plantilla (hoy, PROR).
+"""F2 de las asignaturas de ESO: mapa curricular, calculadora, Mis evaluaciones y plantilla (PROR y TECD).
 
 A. Sin navegador: catálogo publicado; correspondencias válidas con el validador común y con las parejas laboratorio-criterio
    esperadas (un criterio puede estar en varios laboratorios); el validador rechaza 6 alteraciones; las páginas embeben los datos sin
@@ -20,6 +20,10 @@ ESPERADO = {
     'pror': {'nombre': 'Proyectos de Robótica', 'comp': 5, 'crit': 12, 'bloques': 6, 'saberes': 22, 'busca': ('ecopostureo', 1), 'bloque': {'C': 3, 'D': 3, 'E': 3, 'B': 1, 'F': 2, 'A': 2},
              'labs': {'electronica': ['2.1', '4.1', '4.2'], 'programacion': ['2.4', '3.1', '3.2'], 'automatizacion': ['2.1', '2.3', '2.4'], 'diseno': ['2.2'], 'sostenible': ['5.1', '5.2'], 'proyecto': ['1.1', '1.2']},
              'compartidos': {'2.1': 2, '2.4': 2}},
+    'tecd': {'nombre': 'Tecnología y Digitalización', 'comp': 7, 'crit': 16, 'bloques': 5, 'saberes': 26, 'busca': ('paracaídas', 1), 'bloque': {'A': 10, 'B': 2, 'C': 3, 'D': 4, 'E': 2},
+             'labs': {'electricidad': ['3.1', '3.2'], 'estructuras-mecanismos': ['3.1', '3.2'], 'materiales-taller': ['2.2', '3.1'], 'proyecto': ['1.1', '1.2', '2.1', '2.2'],
+                      'comunicacion': ['4.1', '6.2'], 'programacion-robotica': ['5.1', '5.2', '5.3'], 'entorno-digital': ['1.3', '6.1', '6.2', '6.3'], 'tecnologia-sostenible': ['7.1', '7.2']},
+             'compartidos': {'2.2': 2, '3.1': 3, '3.2': 2, '6.2': 2}},
 }
 fails = []
 def ok(c, m):
