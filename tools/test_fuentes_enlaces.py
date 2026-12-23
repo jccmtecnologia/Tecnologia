@@ -96,6 +96,8 @@ F2 = {f'{s}/profesorado/{pag}index.html' for s in SUBJ if os.path.exists(os.path
       for pag in ('', 'calculadora/', 'evaluaciones/')}
 F2 |= {f'{s}/profesorado/pau/index.html' for s, sj in SUBJ.items()
        if sj.get('pau') and os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))}
+# avisos para el profesorado: no dependen del resto de F2
+F2 |= {f'{s}/profesorado/avisos/index.html' for s in SUBJ if os.path.exists(os.path.join(D, 'src', s, 'f2', 'avisos.json'))}
 reales = {os.path.relpath(p, DIST).replace(os.sep, '/') for p in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True)}
 # La demo independiente no forma parte del inventario de páginas productivas de EducApp.
 reales_productivas = {p for p in reales if not p.startswith('poc/')}

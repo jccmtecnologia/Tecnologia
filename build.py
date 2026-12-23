@@ -34,6 +34,7 @@ PLATFORM = json.loads(rd(SRC, 'platform.json'))
 INVENTARIO_DOCENCIA = json.loads(rd(SRC, 'curriculo', 'inventario_docencia.json'))
 CAPACIDADES_DOCENCIA = {
     'laboratorio': 'Laboratorio',
+    'avisos': 'Avisos',
     'mapa': 'Mapa curricular',
     'calculadora': 'Calculadora',
     'evaluaciones': 'Evaluaciones',
@@ -396,6 +397,73 @@ def validar_catalogo_f2(cat):
     else:
         from validar_catalogos import validate
     return validate(cat)
+
+def datos_avisos(subj, sdir):
+    """Avisos para el profesorado (src/<asignatura>/f2/avisos.json) ya validados, con el lugar legible y la huella de su texto.
+    None si la asignatura no tiene. Solo salen los pendientes: los cerrados se conservan en el archivo de origen."""
+    p = os.path.join(sdir, 'f2', 'avisos.json')
+    if not os.path.exists(p): return None
+    import validar_avisos as va
+    try:
+        d = json.loads(rd(p)); errs = va.validar(d, subj['id'], SRC)
+    except (OSError, ValueError, KeyError) as e: sys.exit(f'Avisos de {subj["id"]}: no se pueden leer ({e})')
+    if errs: sys.exit(f'Avisos de {subj["id"]} no válidos:\n  ' + '\n  '.join(errs))
+    out = []
+    for a in d['avisos']:
+        if a['estado'] != 'pendiente': continue
+        txt = '|'.join(a[k] for k in ('tipo', *va.TEXTOS))
+        out.append({k: v for k, v in a.items() if k != 'estado'} | {'donde': va.lugar_legible(a, subj['id'], SRC), 'h': hashlib.sha256(txt.encode()).hexdigest()[:8]})
+    return {'sid': subj['id'], 'version': d['version'], 'tipos': d['tipos'], 'avisos': out}
+
+AVISO_TIPO = {'clase': 'Conviene resolverlo antes de usar esa parte con el alumnado.', 'criterio': 'Hay una respuesta o un límite propuesto que puedes cambiar.',
+              'dato': 'Es una cifra aproximada: compárala con la tuya.', 'caduca': 'Puede quedarse antiguo: la marca de revisado vale un curso.'}
+def build_avisos(subj, sdir, d):
+    """Página estática <asignatura>/profesorado/avisos/: todos los avisos en el HTML, con filtros por laboratorio, tipo y estado.
+    Solo guarda, en el navegador, qué avisos se han marcado como revisados (src/f2/avisos_comun.js). Sin red (connect-src 'none')."""
+    css = rd(SRC, 'f2', 'profesorado.css') + rd(SRC, 'f2', 'avisos.css')
+    code = rd(SRC, 'f2', 'avisos_comun.js') + rd(SRC, 'f2', 'avisos.js')
+    fx_js = rd(CORE, 'js', 'fuentes.js')
+    theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    grupos = [('general', 'Toda la asignatura', None)]
+    for i in subj['labs']:
+        try: m = json.loads(rd(sdir, i['id'], 'lab.json'))
+        except (OSError, ValueError): continue
+        grupos.append((i['id'], f'{m.get("icon", "")} {m["short"]}'.strip(), i['id']))
+    tag = lambda t: f'<span class="tag tipo t-{t}">{esc(d["tipos"][t])}</span>'
+    def tarjeta(a):
+        return (f'<article class="card aviso" id="{a["id"]}"><div class="cab">{tag(a["tipo"])}' + (f'<span class="ref">{esc(a["donde"])}</span>' if a['donde'] else '') +
+                f'<span class="id">{a["id"]}</span></div><h3>{esc(a["titulo"])}</h3>'
+                f'<dl class="def"><dt>Qué revisar</dt><dd>{esc(a["revisar"])}</dd><dt>Por qué</dt><dd>{esc(a["motivo"])}</dd><dt>Compáralo con</dt><dd>{esc(a["comparar"])}</dd></dl>'
+                f'<div class="pie"><label class="rev"><input type="checkbox" aria-label="Revisado: {esc(a["titulo"])}"> Revisado</label></div></article>\n')
+    cuerpo = ''
+    for k, n, lab in grupos:
+        l = [a for a in d['avisos'] if a['lab'] == lab]
+        if l: cuerpo += (f'<section class="grupo" aria-labelledby="g-{k}"><h2 id="g-{k}">{esc(n)}</h2>' +
+                         (f'<p><a href="../../{lab}/?educapp_context=f2">Abrir el laboratorio</a></p>' if lab else '') + '\n' + ''.join(map(tarjeta, l)) + '</section>\n')
+    op = lambda i, t, todo, l: f'<label for="{i}">{t}<select id="{i}" autocomplete="off"><option value="">{todo}</option>' + ''.join(f'<option value="{v}">{esc(n)}</option>' for v, n in l) + '</select></label>'
+    cuenta = lambda f: sum(map(f, d['avisos']))
+    title = f'Avisos para el profesorado · {subj["name"]}'
+    lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
+    return (head(f'{title} · {PLATFORM["name"]}', f'Lo que conviene revisar antes de usar en clase los laboratorios de {subj["name"]}.', 'pwa', '../../../', 'Avisos')
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
+            '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../../../Docencia/F2/">← Herramientas docentes</a></p>\n<h1>Avisos para el profesorado</h1>\n'
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])}. Reúne lo que necesita tu revisión en los laboratorios: qué mirar, por qué y con qué compararlo.</p>\n'
+            '</header>\n<main id="contenido" tabindex="-1">\n'
+            '<ul class="leyenda">' + ''.join(f'<li>{tag(t)} {AVISO_TIPO[t]}</li>' for t in d['tipos']) + '</ul>\n'
+            '<section class="tools no-print" aria-label="Filtros e impresión">\n<div class="filters">\n'
+            + op('f-lab', 'Laboratorio', 'Todos', [(k, f'{n} ({cuenta(lambda a: a["lab"] == lab)})') for k, n, lab in grupos if cuenta(lambda a: a['lab'] == lab)])
+            + op('f-tipo', 'Tipo', 'Todos', [(t, f'{n} ({cuenta(lambda a: a["tipo"] == t)})') for t, n in d['tipos'].items()])
+            + op('f-estado', 'Estado', 'Todos', [('falta', 'Sin revisar'), ('hecho', 'Revisados')]) +
+            '</div>\n<div class="actions"><button class="btn" type="button" id="f-limpiar">Quitar filtros</button><button class="btn" type="button" id="imprimir">Imprimir la vista</button></div>\n'
+            '<p class="status" id="estado" role="status" aria-live="polite"></p>\n</section>\n' + cuerpo +
+            '<p id="vacio" class="note" hidden>No hay avisos con esos filtros.</p>\n'
+            '<p class="note">«Revisado» se guarda solo en este navegador: no lo ve nadie más y se pierde si borras sus datos. Esta página es pública.</p>\n</main>\n'
+            f'<footer>{esc(PLATFORM["name"])} · Avisos v{esc(d["version"])}. Datos: <code>src/{subj["id"]}/f2/avisos.json</code>.<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
+            '<script type="application/json" id="f2-avisos">' + js({'sid': d['sid'], 'avisos': [{k: a[k] for k in ('id', 'lab', 'tipo', 'h')} for a in d['avisos']]}).replace('<', '\\u003c') + '</script>\n'
+            f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 def build_profesorado(subj, sdir):
     """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
@@ -1020,6 +1088,14 @@ def construir(sids, opts):
             wr(os.path.join(DIST, sid, 'profesorado', 'pau', 'index.html'), pau_prof)
             docencia_row['capacidades']['pauProfesorado'] = f'../../{sid}/profesorado/pau/'
             print(f'  {sid}/profesorado/pau: {len(pau_prof)//1024} KB')
+        # Avisos para el profesorado: página y lista en JSON (la usa el índice docente). No dependen del resto de F2.
+        d_avisos = datos_avisos(subj, sdir)
+        if d_avisos and d_avisos['avisos']:
+            wr(os.path.join(DIST, sid, 'profesorado', 'avisos', 'index.html'), build_avisos(subj, sdir, d_avisos))
+            wr(os.path.join(DIST, sid, 'profesorado', 'avisos', 'avisos.json'), js(d_avisos) + '\n')
+            docencia_row['capacidades']['avisos'] = f'../../{sid}/profesorado/avisos/'
+            docencia_row['avisos'] = len(d_avisos['avisos'])
+            print(f'  {sid}/profesorado/avisos: {len(d_avisos["avisos"])} avisos')
         # La fila representa la asignatura aunque alguna o todas las herramientas F2 sigan pendientes.
         docencia_tools.append(docencia_row)
         blocks = ''.join(f'<div><b>{k}</b>{esc(v)}</div>' for k, v in subj['blocks'].items())
@@ -1098,6 +1174,7 @@ def construir(sids, opts):
     por_asignatura = {fila['sid']: fila['capacidades'] for fila in docencia_tools}
     capacidades = [key for key in CAPACIDADES_DOCENCIA
                    if any(key in datos for datos in por_asignatura.values())]
+    n_avisos = {fila['sid']: fila['avisos'] for fila in docencia_tools if 'avisos' in fila}
     filas_docencia = []
     acciones = {'laboratorio': 'Ver laboratorios', 'mapa': 'Mapa curricular',
                 'calculadora': 'Calculadora', 'evaluaciones': 'Evaluaciones', 'pau': 'Simulacro PAU', 'pauProfesorado': 'PAU · Profesorado'}
@@ -1108,6 +1185,7 @@ def construir(sids, opts):
         def celda_capacidad(columna):
             destino = enlaces.get(columna)
             if not destino: return '<td><span class="muted">—</span></td>'
+            if columna == 'avisos': return f'<td><a href="{esc(destino)}" data-avisos="{sid}">{n_avisos[sid]} pendientes</a></td>'
             if columna in ('laboratorio', 'pau'): destino += '?educapp_context=f2'
             return f'<td><a href="{esc(destino)}">{acciones[columna]}</a></td>'
         celdas = ''.join(celda_capacidad(columna) for columna in capacidades)
@@ -1126,7 +1204,8 @@ def construir(sids, opts):
     wr(os.path.join(DIST, 'Docencia', 'F2', 'index.html'),
        portal_page('F2 · Docencia · ' + PLATFORM['name'], 'Índice de herramientas docentes F2 por asignatura.',
                    '../../', 'F2 · Herramientas docentes', 'Mapas curriculares, calculadoras y evaluaciones disponibles.',
-                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../?educapp_context=f2">F1</a>\n'))
+                   f2_body, '<a class="portal-link" href="../">← Portal Docencia</a> · <a class="portal-link" href="../../?educapp_context=f2">F1</a>\n',
+                   '<script>\n' + rd(SRC, 'f2', 'avisos_comun.js') + rd(SRC, 'f2', 'avisos_indice.js') + '</script>\n' if n_avisos else ''))
     manifest = {'name': PLATFORM['name'], 'short_name': PLATFORM['short'], 'description': PLATFORM['description'], 'lang': 'es',
                 'start_url': './', 'scope': './', 'id': './', 'display': 'standalone', 'orientation': 'any',
                 'background_color': '#0b1220', 'theme_color': '#0b1220', 'categories': ['education'],

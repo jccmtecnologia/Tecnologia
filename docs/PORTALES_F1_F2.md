@@ -51,6 +51,7 @@ La página no debe exigir autenticación, crear perfiles ni almacenar datos func
 
 Crear una página estática con una fila por cada catálogo curricular registrado y columnas derivadas de las capacidades generadas (las capacidades comunes y las exclusivas aparecen solo cuando corresponda). El inventario procede de `src/curriculo/inventario_docencia.json` y se valida contra los JSON curriculares de `src/curriculo/`; el código y rótulo identifican la materia, aunque todavía no tenga página generada. Las cuatro columnas de acceso solo enlazan destinos que existan en el build:
 
+- Avisos para el profesorado por materia, cuando exista `src/<asignatura>/f2/avisos.json` (no necesita el resto de F2).
 - Mapa curricular / consulta docente por materia.
 - Calculadora de evaluación por criterios por materia, cuando exista.
 - Mis evaluaciones por materia, cuando exista.

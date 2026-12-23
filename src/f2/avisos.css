@@ -1,0 +1,20 @@
+/* Página de avisos para el profesorado: se apoya en profesorado.css y profesorado-temas.css. */
+.grupo{margin:22px 0}.grupo h2{margin-bottom:4px}.grupo>p{margin:0 0 6px}
+.aviso{scroll-margin-top:12px}
+.aviso h3{margin:6px 0 4px}
+.aviso .cab{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.aviso dl.def{grid-template-columns:minmax(110px,max-content) 1fr}
+.aviso .pie{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}
+.aviso .rev{display:none;align-items:center;gap:8px;min-height:44px;font-weight:650;cursor:pointer}
+.conjs .aviso .rev{display:inline-flex}
+.aviso .rev input{width:20px;height:20px;accent-color:var(--green)}
+.aviso.hecho h3{text-decoration:line-through;text-decoration-thickness:1px}
+[hidden]{display:none!important}
+.tag.tipo{font-weight:700}
+/* el punto de color ayuda a localizar; el tipo siempre va escrito */
+.tag.tipo::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:1px solid currentColor}
+.tag.t-clase::before{background:#e5484d}.tag.t-criterio::before{background:#8e6cf0}.tag.t-dato::before{background:#3b8fdc}.tag.t-caduca::before{background:#f0952b}
+.leyenda{margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px;list-style:none;padding:0}
+.leyenda li{margin:0}
+@media (max-width:600px){.aviso dl.def{grid-template-columns:1fr}}
+@media print{.aviso .pie{display:none}.aviso .tag{color:#000}}
