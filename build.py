@@ -168,8 +168,10 @@ def build_lab(subj, lab_dir, mode):
     """mode: 'pwa' (dentro de dist/) o 'single' (un archivo autónomo)."""
     m = json.loads(rd(lab_dir, 'lab.json'))
     up = '../../'
+    # avisos para el profesorado: solo en la PWA y solo si la asignatura los tiene (src/f2/avisos_lab.js no actúa sin el contexto docente)
+    con_avisos = mode == 'pwa' and os.path.exists(os.path.join(SRC, subj['id'], 'f2', 'avisos.json'))
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + (rd(SRC, 'f2', 'avisos_lab.css') if con_avisos else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
@@ -199,6 +201,7 @@ def build_lab(subj, lab_dir, mode):
         core('pwa.js'),
     ]
     if mode == 'pwa': blocks.append(core('contexto_f1.js'))
+    if con_avisos: blocks.append('window.F2_AVISOS_LAB=' + js({'lab': m['id'], 'url': '../profesorado/avisos/'}) + ';\n' + rd(SRC, 'f2', 'avisos_comun.js') + rd(SRC, 'f2', 'avisos_lab.js'))
     for b in blocks:
         page += '<script>\n' + b.rstrip('\n') + '\n</script>\n'
     page += '</body></html>\n'

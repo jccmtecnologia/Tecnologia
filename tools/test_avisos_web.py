@@ -49,6 +49,31 @@ try:
             pg.goto(U); hs = pg.evaluate("[...document.querySelectorAll('.grupo a')].map(a=>a.href)"); ok(len(hs) == len({a['lab'] for a in av if a['lab']}) and all('educapp_context=f2' in h and pg.request.get(h).ok for h in hs), f'{sid}: los {len(hs)} enlaces a laboratorios existen y conservan el contexto docente')
             foto(pg, sid); mk(x).check(); pg.goto(URL + 'Docencia/F2/'); a_ = pg.locator(f'a[data-avisos="{sid}"]'); pg.wait_for_function(f"document.querySelector('a[data-avisos={sid}]').textContent==='{len(av) - 1} pendientes'"); ok(True, f'índice F2: la columna descuenta lo revisado ({a_.inner_text()})')
             foto(pg, 'indice'); a_.click(); ok(pg.url == U, 'índice F2: la celda abre la página de avisos'); ok(not err, f'{sid}: sin errores de consola ni de CSP {err[:2]}'); ctx.close()
+            # dentro de cada laboratorio
+            ctx = br.new_context(viewport={'width': 1200, 'height': 900}, service_workers='block'); pg = ctx.new_page(); err = []; pide = []; pg.on('pageerror', lambda e: err.append(str(e))); pg.on('request', lambda r: pide.append(r.url) if 'avisos' in r.url else None)
+            labs = [l['id'] for l in json.loads(va.leer(D, 'src', sid, 'asignatura.json'))['labs'] if os.path.exists(os.path.join(D, 'dist', sid, l['id'], 'index.html'))]; bad = []; sig = 0
+            for lab in labs:
+                mios = [a for a in av if a['lab'] == lab]; pg.goto(f'{URL}{sid}/{lab}/'); pg.wait_for_timeout(150)
+                if pg.locator('.av-btn, .av-panel, .f1-context').count() or pide: bad.append((lab, 'se ve sin contexto docente'))
+                pg.goto(f'{URL}{sid}/{lab}/?educapp_context=f2')
+                if not mios:
+                    pg.wait_for_timeout(300); bad += [(lab, 'botón sin avisos')] if pg.locator('.av-btn').count() else []; pide.clear(); continue
+                bt = pg.locator('.av-btn'); bt.wait_for(); ini = bt.inner_text(); bt.click(); d = pg.evaluate("[...document.querySelectorAll('.av-panel li')].map(l=>[l.querySelector('.av-tipo').textContent,l.querySelector('h3').textContent,...[...l.querySelectorAll('p')].map(x=>x.textContent)])")
+                if ini != f'Avisos: {len(mios)} sin revisar' or d != [[orig['tipos'][a['tipo']], a['titulo'], 'Qué revisar: ' + a['revisar'], 'Por qué: ' + a['motivo'], 'Compáralo con: ' + a['comparar']] for a in mios]: bad.append((lab, ini, d[:1]))
+                if lab == labs[0]: foto(pg, 'lab'); 
+                for i, a in enumerate(mios):
+                    if pg.locator('.av-panel').is_hidden(): bt.click()
+                    pg.locator('.av-panel li').nth(i).locator('button').click(); act = pg.locator('nav button.active').get_attribute('data-tab')
+                    if act != a['lugar'] or pg.locator('.av-panel').is_visible(): bad.append((a['id'], act))
+                    elif a.get('parte') and not pg.evaluate("([t,p])=>{const e=document.activeElement;return e.tagName==='H3'&&e.textContent.startsWith(p+' ·')&&e.closest('section.panel').id===t}", [a['lugar'], a['parte']]): bad.append((a['id'], 'no llega a la parte'))
+                    elif a.get('apartado') and a['apartado'] not in pg.evaluate("document.querySelector('#teoriaApp').innerHTML"): bad.append((a['id'], 'no llega al apartado'))
+                    sig += 1
+                pide.clear()
+            ok(not bad and sig == len([a for a in av if a['lab']]), f'{sid}: los {len(labs)} laboratorios muestran solo sus avisos con su etiqueta, solo desde Docencia F2, y los {sig} botones llevan a su sitio {bad[:3]}')
+            bt.click(); pg.locator('.av-panel input').first.check(); ok(bt.inner_text() == f'Avisos: {len(mios) - 1} sin revisar', f'{sid}: marcar en el laboratorio descuenta del botón'); pg.keyboard.press('Escape'); ok(pg.locator('.av-panel').is_hidden() and pg.evaluate("document.activeElement.className").endswith('av-btn') and bt.get_attribute('aria-expanded') == 'false', f'{sid}: Escape cierra el panel y devuelve el foco')
+            pg.goto(U); ok(mk(mios[0]['id']).is_checked(), f'{sid}: la marca del laboratorio se ve en la página de avisos'); ok(not err, f'{sid}: laboratorios sin errores de JavaScript {err[:2]}')
+            pg.set_viewport_size({'width': 360, 'height': 780}); pg.goto(f'{URL}{sid}/{mios[0]["lab"]}/?educapp_context=f2'); bt.click(); ok(pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{sid}: panel del laboratorio sin desbordamiento a 360 px'); foto(pg, 'm_lab'); pg.evaluate("PLATSKIN.apply('paper',PLATSKIN.palette)"); foto(pg, 'm_lab_paper')
+            un = va.leer(D, 'out', f'{sid.upper()}_{mios[0]["lab"]}_un_archivo.html'); ok(un and 'F2_AVISOS' not in un, f'{sid}: los archivos sueltos para el alumnado no llevan nada de los avisos'); ctx.close()
             ctx = br.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = ctx.new_page(); pg.goto(U); ok(pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{sid}: sin desbordamiento a 360 px'); foto(pg, 'm_' + sid); foto(pg, 'm2_' + sid, full_page=False)
             pg.evaluate("document.querySelector('.grupo').scrollIntoView()"); foto(pg, 'm3_' + sid); ctx.close()
             ctx = br.new_context(java_script_enabled=False); pg = ctx.new_page(); pg.goto(U); ok(pg.locator('.aviso').count() == len(av) and pg.locator('.aviso').last.is_visible() and not pg.locator('.rev').first.is_visible(), f'{sid}: sin JavaScript se leen todos los avisos')

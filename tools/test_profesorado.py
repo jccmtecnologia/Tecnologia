@@ -58,7 +58,7 @@ textos = [e['texto'] for e in EL if e.get('texto')] + [s['texto'] for s in SAB] 
          [t for x in CS for t in x['trabaja']] + [n['componente'] for x in CS for n in x['noTrabaja']]
 fuera = HTML.replace(m.group(0), '') if m else HTML
 MOTOR_DIR = os.path.join(D, 'src', 'f2', 'motor')   # motor de evaluación bidireccional (PR-M1): código, no datos
-AVISOS = ['avisos.css', 'avisos.js', 'avisos_comun.js', 'avisos_indice.js']   # página de avisos para el profesorado: código; los avisos están en src/<asignatura>/f2/avisos.json
+AVISOS = ['avisos.css', 'avisos.js', 'avisos_comun.js', 'avisos_indice.js', 'avisos_lab.css', 'avisos_lab.js']   # avisos para el profesorado (página, índice y laboratorios): código; los avisos están en src/<asignatura>/f2/avisos.json
 codigo = (rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
           + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css', 'evaluaciones.js', 'evaluaciones.css', *AVISOS) if os.path.exists(os.path.join(D, 'src', 'f2', f)))
           + (''.join(rd(os.path.join(MOTOR_DIR, f)) for f in sorted(os.listdir(MOTOR_DIR))) if os.path.isdir(MOTOR_DIR) else ''))
