@@ -1,0 +1,112 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La clase de Vega ha pasado <b>un día en el humedal</b>. Vuelven con fotos a contraluz, una grabación con un golpe en medio y un montón de vídeo. Tu misión: convertirlo en un vídeo corto que apetezca ver.</p>
+<div class="grid">
+<div class="card"><h3>🖼️ Imagen</h3><p>Arregla la luz, recorta y cambia el tamaño sin deformar. Mira qué se pierde al comprimir.</p><div class="formula">luz · forma · tamaño</div></div>
+<div class="card"><h3>🎧 Sonido</h3><p>Corta los silencios, quita el golpe y mezcla la voz con la música.</p><div class="formula">que se entienda la voz</div></div>
+<div class="card"><h3>🎬 Vídeo</h3><p>Ordena los planos, dales ritmo, prueba la cámara lenta y pon subtítulos.</p><div class="formula">entre 20 y 30 segundos</div></div>
+<div class="card"><h3>📤 Publicar</h3><p>Exporta con la calidad justa y decide qué se puede enseñar y qué no.</p><div class="formula">¿cabe? ¿tenemos permiso?</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🔒 Tu foto no sale de aquí</h3>
+<p>Las fotos de ejemplo, la grabación y los planos son <b>inventados</b>. Si quieres, puedes abrir <b>una foto tuya</b>: se abre en tu navegador, <b>no se envía ni se guarda</b>, y se borra al salir. Lo mismo pasa con los subtítulos que escribas. Elige una foto en la que <b>no salga nadie</b>, o pide permiso antes.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧰 Vale para cualquier editor</h3>
+<p>Aquí no se practica con un programa concreto. Recortar, ajustar el brillo, las pistas y la línea de tiempo están en casi todos los editores, aunque cambien de nombre o de sitio.</p></div>
+<div class="card" style="margin-top:14px"><h3>🗺️ Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C.2</b>: imagen, sonido y vídeo. Los textos y las presentaciones están en el laboratorio C.1.</li></ul></div>
+</section>
+
+<section class="panel" id="imagen">
+<h2>Simulación 1 · Imagen</h2>
+<h3>A · Retocar una foto</h3>
+<p>La misma foto, con cuatro defectos distintos. Arréglala. El <b>histograma</b> te dice cuántos píxeles hay de cada tono, del negro al blanco.</p>
+<div class="lab"><div class="card">
+<div><label for="fiS">Foto</label><select id="fiS"></select></div>
+<div class="propia"><label for="fiF">O abre una foto tuya</label><input id="fiF" type="file" accept="image/*"><p id="fiMsg" role="status">No se envía ni se guarda.</p><button class="btn" type="button" id="fiQui" hidden>🗑 Quitar mi foto</button></div>
+<div><label for="fiB">Brillo: <b id="fiBV">0</b></label><input id="fiB" type="range" min="-100" max="100" step="5" value="0"></div><div><label for="fiC">Contraste: <b id="fiCV">0</b></label><input id="fiC" type="range" min="-100" max="100" step="5" value="0"></div><div><label for="fiK">Color: <b id="fiKV">100</b> %</label><input id="fiK" type="range" min="0" max="300" step="10" value="100"></div>
+<div><label for="fiR">Recorte</label><select id="fiR"></select></div><div><label for="fiP">Posición del recorte: <b id="fiPV">50</b> %</label><input id="fiP" type="range" min="0" max="100" step="5" value="50"></div>
+<div class="playbar"><button class="btn" type="button" id="fiRes">↺ Quitar los cambios</button></div><p id="fiTxt" role="status"></p></div>
+<div class="card"><h3>Antes</h3><canvas class="foto" id="fiAnt" role="img" aria-label="Foto antes de retocar"></canvas><h3>Después</h3><canvas class="foto" id="fiDes" role="img" aria-label="Foto retocada"></canvas><h3>Histograma</h3><div class="svgstage" id="fiHis"></div></div></div>
+<div class="kgrid" id="fiKp"></div>
+<h3>B · Que encaje sin deformarse</h3>
+<p>Cada sitio pide una forma y un tamaño. ¿Qué haces con lo que no encaja?</p>
+<div class="lab"><div class="card"><div><label for="ajF">Foto de partida</label><select id="ajF"></select></div><div><label for="ajD">Dónde va</label><select id="ajD"></select></div><div><label for="ajM">Cómo la adaptas</label><select id="ajM"></select></div><div class="playbar"><button class="btn" type="button" id="ajRes">↺ Volver al principio</button></div><p id="ajTxt" role="status"></p></div>
+<div class="card"><h3>Así queda</h3><div class="svgstage" id="ajFig"></div></div></div>
+<div class="kgrid" id="ajKp"></div>
+<h3>C · Comprimir sin estropear</h3>
+<p>Baja la calidad poco a poco y mira de cerca. ¿Cuándo empieza a notarse?</p>
+<div class="lab"><div class="card"><div><label for="coI">Imagen</label><select id="coI"></select></div><div><label for="coF">Formato</label><select id="coF"></select></div><div><label for="coQ">Calidad del JPG: <b id="coQV">10</b></label><input id="coQ" type="range" min="5" max="100" step="5" value="10"></div><div class="playbar"><button class="btn" type="button" id="coRes">↺ Volver al principio</button></div><p id="coTxt" role="status"></p></div>
+<div class="card"><h3>Original</h3><canvas class="foto pix" id="coAnt" role="img" aria-label="Imagen original, ampliada"></canvas><h3>Comprimida</h3><canvas class="foto pix" id="coDes" role="img" aria-label="Imagen comprimida, ampliada"></canvas></div></div>
+<div class="kgrid" id="coKp"></div>
+<p class="muted">El tamaño es una estimación. Los programas reales comprimen mejor, pero el efecto es el mismo.</p>
+</section>
+
+<section class="panel" id="sonido">
+<h2>Simulación 2 · Sonido</h2>
+<h3>A · Limpiar una grabación</h3>
+<p>Hugo ha grabado dos frases, pero se oye poco, sobra silencio y entre medias se le cae la mochila. Pruébalo con el altavoz bajo.</p>
+<div class="lab"><div class="card">
+<div><label for="soI">Empieza en: <b id="soIV">0</b> s</label><input id="soI" type="range" min="0" max="5" step="0.1" value="0"></div><div><label for="soF">Termina en: <b id="soFV">12</b> s</label><input id="soF" type="range" min="6" max="12" step="0.1" value="12"></div><div><label for="soG">Volumen: <b id="soGV">100</b> %</label><input id="soG" type="range" min="50" max="400" step="10" value="100"></div>
+<div class="chkrow"><label for="soS"><input type="checkbox" id="soS"> <span>Silenciar el golpe (de 5,4 a 6,2 s)</span></label></div>
+<div class="playbar"><button class="btn primary" type="button" id="soPla">▶ Escuchar</button><button class="btn" type="button" id="soRes">↺ La grabación de Hugo</button></div><p id="soTxt" role="status"></p></div>
+<div class="card"><h3>La onda</h3><div class="svgstage" id="soFig"></div><p class="muted">Verde, lo que se oye. Gris, lo que cortas. Rojo, lo que se distorsiona.</p></div></div>
+<div class="kgrid" id="soKp"></div>
+<h3>B · Voz y música</h3>
+<p>La música acompaña. Si hay que esforzarse para entender la voz, está demasiado alta.</p>
+<div class="lab"><div class="card">
+<div><label for="meV">Volumen de la voz: <b id="meVV">60</b> %</label><input id="meV" type="range" min="0" max="100" step="5" value="60"></div><div><label for="meM">Volumen de la música: <b id="meMV">70</b> %</label><input id="meM" type="range" min="0" max="100" step="5" value="70"></div>
+<div class="chkrow"><label for="meD"><input type="checkbox" id="meD"> <span>Bajar la música sola cuando alguien habla</span></label></div>
+<div class="playbar"><button class="btn primary" type="button" id="mePla">▶ Escuchar</button><button class="btn" type="button" id="meRes">↺ Volver al principio</button></div><p id="meTxt" role="status"></p></div>
+<div class="card"><h3>Las dos pistas</h3><div class="svgstage" id="meFig"></div></div></div>
+<div class="kgrid" id="meKp"></div>
+<p class="muted">Los sonidos los crea el navegador: la «voz» es un zumbido, y la música, unas notas sueltas.</p>
+</section>
+
+<section class="panel" id="video">
+<h2>Simulación 3 · Vídeo</h2>
+<h3>A · Montar el vídeo</h3>
+<p>Elige los planos y su orden. El vídeo tiene que durar <b>entre 20 y 30 segundos</b>, con rótulo al principio y créditos al final.</p>
+<div class="lab"><div class="card"><div id="plBox"></div>
+<div><label for="plM">Cada plano dura, como mucho: <b id="plMV">20</b> s</label><input id="plM" type="range" min="2" max="20" step="1" value="20"></div><div><label for="plT">Paso de un plano a otro</label><select id="plT"></select></div>
+<div class="playbar"><button class="btn" type="button" id="plRes">↺ Volver al principio</button></div><p id="plTxt" role="status"></p></div>
+<div class="card"><h3>Monitor</h3><div class="svgstage" id="plMon"></div><div><label for="plH">Cabezal: <b id="plHV">0</b> s</label><input id="plH" type="range" min="0" max="100" step="1" value="0"></div><div class="playbar"><button class="btn primary" type="button" id="plPla">▶ Reproducir</button></div><h3>Línea de tiempo</h3><div class="svgstage" id="plFig"></div></div></div>
+<div class="kgrid" id="plKp"></div>
+<h3>B · Cámara lenta</h3>
+<p>Un vídeo son fotos muy seguidas. Para ir despacio y con suavidad, hacen falta más fotos por segundo.</p>
+<div class="lab"><div class="card"><div><label for="caG">Grabado a</label><select id="caG"></select></div><div><label for="caV">Velocidad</label><select id="caV"></select></div><div><label for="caS">Segundos grabados: <b id="caSV">4</b></label><input id="caS" type="range" min="1" max="20" step="1" value="4"></div><div class="playbar"><button class="btn" type="button" id="caRes">↺ Valores del ejemplo</button></div><p id="caTxt" role="status"></p></div>
+<div class="card"><h3>El vuelo, en un segundo</h3><div class="svgstage" id="caFig"></div></div></div>
+<div class="kgrid" id="caKp"></div>
+<h3>C · Subtítulos</h3>
+<p>Escribe un subtítulo y dale el tiempo justo para leerlo.</p>
+<div class="lab"><div class="card"><div><label for="suT">Texto</label><textarea id="suT" rows="3" maxlength="240" spellcheck="true"></textarea></div><div><label for="suS">En pantalla: <b id="suSV">2</b> s</label><input id="suS" type="range" min="0.5" max="10" step="0.5" value="2"></div><div class="playbar"><button class="btn" type="button" id="suRes">↺ Volver al principio</button></div><p id="suTxt" role="status"></p></div>
+<div class="card"><h3>Así se ve</h3><div class="svgstage" id="suFig"></div></div></div>
+<div class="kgrid" id="suKp"></div>
+</section>
+
+<section class="panel" id="publicar">
+<h2>Simulación 4 · Publicar</h2>
+<h3>A · ¿Qué herramienta lo arregla?</h3>
+<p>Repasa el trabajo de Vega antes de entregarlo.</p>
+<div class="card"><h3>Ocho arreglos</h3><div id="heBox"></div><div class="playbar"><button class="btn primary" type="button" id="heChk">✔ Comprobar</button><button class="btn" type="button" id="heRes">↺ Empezar de nuevo</button></div><p id="heOut" role="status"></p></div>
+<h3>B · Exportar: que quepa y se vea</h3>
+<p>El vídeo se grabó en 1080p. Elige la calidad según adónde va.</p>
+<div class="lab"><div class="card"><div><label for="exO">Dónde lo vas a poner</label><select id="exO"></select></div><p class="muted" id="exOT"></p><div><label for="exC">Calidad</label><select id="exC"></select></div><div><label for="exD">Duración: <b id="exDV">60</b> s</label><input id="exD" type="range" min="10" max="600" step="10" value="60"></div><div class="playbar"><button class="btn" type="button" id="exRes">↺ Valores del ejemplo</button></div><p id="exTxt" role="status"></p></div>
+<div class="card"><h3>¿Cabe?</h3><div class="svgstage" id="exFig"></div></div></div>
+<div class="kgrid" id="exKp"></div>
+<p class="muted">Los megabits por segundo son orientativos: cambian con el programa y con el movimiento que haya.</p>
+<h3>C · ¿Se puede publicar?</h3>
+<p>Que puedas grabar algo no significa que puedas publicarlo.</p>
+<div class="card"><h3>Ocho casos</h3><div id="puBox"></div><div class="playbar"><button class="btn primary" type="button" id="puChk">✔ Comprobar</button><button class="btn" type="button" id="puRes">↺ Empezar de nuevo</button></div><p id="puOut" role="status"></p><p class="muted">Son criterios generales, sin valor jurídico. Mandan las normas de tu centro.</p></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🖼️ Reducir una foto</h3><div class="vrow"><div><label for="c1w">Ancho (px)</label><input id="c1w" type="text" value="4000" inputmode="numeric"></div><div><label for="c1h">Alto (px)</label><input id="c1h" type="text" value="3000" inputmode="numeric"></div><div><label for="c1n">Ancho nuevo (px)</label><input id="c1n" type="text" value="1000" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🐢 Cámara lenta</h3><div class="vrow"><div><label for="c2g">Fotogramas/s</label><input id="c2g" type="text" value="120" inputmode="numeric"></div><div><label for="c2s">Segundos</label><input id="c2s" type="text" value="3" inputmode="decimal"></div><div><label for="c2v">Velocidad (%)</label><input id="c2v" type="text" value="25" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>💬 Tiempo de un subtítulo</h3><div class="vrow"><div><label for="c3n">Letras y espacios</label><input id="c3n" type="text" value="60" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📦 Peso de un vídeo</h3><div class="vrow"><div><label for="c4m">Mbit/s</label><input id="c4m" type="text" value="8" inputmode="decimal"></div><div><label for="c4d">Segundos</label><input id="c4d" type="text" value="60" inputmode="numeric"></div><div><label for="c4l">Límite (MB)</label><input id="c4l" type="text" value="100" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>

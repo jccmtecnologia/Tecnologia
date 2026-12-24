@@ -79,6 +79,7 @@
     "test_desd_aul",
     "test_desd_bus",
     "test_desd_tex",
+    "test_desd_isv",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -613,6 +614,13 @@
       "id": "test_desd_tex",
       "path": "tools/test_desd_tex.py",
       "scope": "DESD · laboratorio de textos y presentaciones (bloque C, primera parte)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_desd_isv",
+      "path": "tools/test_desd_isv.py",
+      "scope": "DESD · laboratorio de imagen, sonido y vídeo (bloque C, segunda parte)",
       "required": true,
       "dependencies": []
     },
@@ -1569,6 +1577,18 @@
       ]
     },
     {
+      "id": "A72",
+      "description": "Laboratorio de imagen, sonido y vídeo de DESD (rutas desconocidas bajo src/desd/ caen en A20)",
+      "patterns": [
+        "src/desd/imagen-sonido-video/"
+      ],
+      "tests": [
+        "test_desd_isv",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1708,6 +1728,9 @@
       "test_desd_aul",
       "test_desd_bus",
       "test_desd_tex"
+    ],
+    "DESDB": [
+      "test_desd_isv"
     ]
   }
 }

@@ -1,0 +1,50 @@
+{
+ "subject": "desd",
+ "id": "imagen-sonido-video",
+ "icon": "🎬",
+ "title": "Laboratorio de Imagen, Sonido y Vídeo",
+ "short": "Imagen, sonido y vídeo",
+ "printHead": "Desarrollo Digital · Bloque C Diseño y producción digital",
+ "block": "C.2",
+ "card": "Arregla fotos a contraluz, recorta sin deformar, mira qué se pierde al comprimir, limpia una grabación, mezcla voz y música, monta un vídeo, prueba la cámara lenta, pon subtítulos y decide qué se puede publicar.",
+ "saberes": "C. Imagen, sonido y vídeo digitales.",
+ "criterio": "3.1, 3.2 y 3.3",
+ "docTitle": "Laboratorio de Imagen, Sonido y Vídeo · Desarrollo Digital",
+ "description": "Laboratorio interactivo del bloque C de Desarrollo Digital (2.º ESO, Castilla-La Mancha): píxeles, retoque de fotos, recorte y tamaño, compresión JPG y PNG, edición y mezcla de sonido, montaje de vídeo, cámara lenta, subtítulos, exportación y permisos, con teoría, test y retos.",
+ "h1": "🎬 Laboratorio de Imagen, Sonido y Vídeo",
+ "lead": "Desarrollo Digital · 2.º ESO · Bloque C. De un día en el humedal a un vídeo que apetece ver.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Bloque C<br>Uso educativo. Las fotos de ejemplo, la grabación y los planos son inventados. Tu foto y lo que escribes no se envían ni se guardan.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría C.2"},
+  {"id": "imagen", "label": "Imagen"},
+  {"id": "sonido", "label": "Sonido"},
+  {"id": "video", "label": "Vídeo"},
+  {"id": "publicar", "label": "Publicar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Imagen, sonido y vídeo",
+  "p": "Píxeles, retoque, recorte, compresión, sonido, mezcla, grabación, montaje y publicación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "isv.js"
+ ],
+ "scripts": [
+  "util.js",
+  "isv.js",
+  "figs.js",
+  "sims_imagen.js",
+  "sims_sonido.js",
+  "sims_video.js",
+  "sims_publicar.js",
+  "sims_calculos.js"
+ ]
+}

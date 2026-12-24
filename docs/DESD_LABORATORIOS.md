@@ -7,7 +7,7 @@
 | 1 | A · Uso de entornos virtuales en el aula | `src/desd/aula-virtual/` | disponible (PR DESD-1) |
 | 2 | B · Buscar en Internet | `src/desd/buscar-internet/` | disponible (PR DESD-2) |
 | 3 | C.1 · Textos y presentaciones | `src/desd/textos-presentaciones/` | disponible (PR DESD-3) |
-| 4 | C.2 · Imagen, sonido y vídeo | — | pendiente |
+| 4 | C.2 · Imagen, sonido y vídeo | `src/desd/imagen-sonido-video/` | disponible (PR DESD-4) |
 | 5 | D · Programación creativa | — | pendiente |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de DESD.
@@ -25,7 +25,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 2. Profundidad intermedia: unos 9 apartados de teoría, 4 o 5 simulaciones, calculadora si aporta algo, 8 problemas, unas 50 preguntas y 12 retos. Sin PAU y sin niveles: es una materia de un solo curso.
 3. Motor propio en cada laboratorio, con copias puntuales e independientes.
 4. Programación creativa con bloques propios y el programa equivalente en texto.
-5. Sin cuentas ni contraseñas reales. Donde haga falta, se podrá abrir una imagen propia, que se procesa en el navegador y no se envía ni se guarda. El laboratorio A no lo necesita.
+5. Sin cuentas ni contraseñas reales. Donde haga falta, se podrá abrir una imagen propia, que se procesa en el navegador y no se envía ni se guarda. Solo la usa el laboratorio C.2.
 6. Catálogo publicado al cerrar F1; F2 y avisos, después.
 7. Seis fuentes de consulta en `src/desd/consulta.json`. La del Joint Research Centre está en inglés y figura como consulta ampliada.
 
@@ -118,3 +118,38 @@ Comparte temas con TECD (Comunicación: formatos) y DSDO (Contenidos), con casos
 - **Charla:** 5 segundos por diapositiva, 150 palabras por minuto como máximo y 20 segundos por diapositiva como mínimo son orientativos.
 - **Formatos:** se consideran los usos más comunes. Un PDF puede llevar formularios o vídeo, pero no siempre funcionan.
 - **Lector de pantalla:** las frases son un resumen escrito; no hay voz, y cada lector lo dice a su manera.
+
+## Laboratorio C.2 · Imagen, sonido y vídeo
+
+Motor puro `isv.js` (objeto global `ISV`). Prueba `tools/test_desd_isv.py`, puerto 8907, regla A72, grupo `DESDB`. Hilo conductor: la clase de Vega vuelve de un día en el humedal y prepara un vídeo corto.
+
+Trabaja el saber **C.03** (imagen, sonido y vídeo) y los criterios **3.1**, **3.2** y **3.3**.
+
+| Simulación | Partes |
+|---|---|
+| 1 · Imagen | A retocar una foto, de ejemplo o propia, con histograma y recorte; B adaptarla a otro tamaño sin deformar; C comprimir en JPG o PNG |
+| 2 · Sonido | A cortar, silenciar y subir el volumen; B mezclar voz y música |
+| 3 · Vídeo | A montar seis planos en una línea de tiempo; B cámara lenta y rápida; C subtítulos |
+| 4 · Publicar | A herramienta para cada arreglo; B calidad y peso al exportar; C qué se puede publicar |
+
+Contenido: 9 apartados de teoría (13 con ficha, cuestiones, banco y resumen), cuatro simulaciones, cuatro cálculos, 8 problemas, 50 preguntas y 12 generadores de retos.
+
+Comparte temas con DSDO (Contenidos: tamaño y compresión) y TECD (Comunicación: formatos, licencias y foto para un cartel). Aquí se edita: no se repite el cálculo del tamaño sin comprimir ni la resolución de impresión.
+
+### Foto propia
+
+- Se lee con `createImageBitmap`, se reduce a 320 píxeles de lado y se trabaja en memoria. No se conserva el archivo ni su nombre, no se guarda en el navegador y no se envía. No hay botón de descarga.
+- La prueba comprueba que no hay envíos, que no cambian `localStorage`, `sessionStorage`, IndexedDB ni las cachés, y que se avisa si el archivo no es una imagen válida.
+- Se recomienda una foto en la que no salga nadie. El programa no puede comprobarlo.
+
+### Límites conocidos
+
+- **Material:** la foto, la grabación y los planos los genera el propio laboratorio. No hay fotos ni voces reales. La «voz» es un zumbido.
+- **Retoque:** los límites de «oscura», «clara», «sin contraste», «sin color» y «te has pasado» son del laboratorio. En una foto propia son una orientación.
+- **Formatos de foto:** los que abra el navegador. HEIC, de algunos móviles, suele fallar, y se avisa.
+- **Compresión:** aplica la transformada y la tabla de luz del estándar JPG a los tres colores, y en PNG cuenta píxeles iguales seguidos. El tamaño es una estimación; los programas reales comprimen más.
+- **Mezcla:** la relación de 4 a 1 entre voz y música es orientativa. Las pautas WCAG (1.4.7, nivel AAA) piden unos 20 dB, 10 veces.
+- **Cámara lenta:** se considera que va a saltos por debajo de 24 imágenes por segundo.
+- **Subtítulos:** 37 letras por línea, dos líneas, 15 letras por segundo y 6 segundos como máximo son valores habituales, no normas.
+- **Exportar:** los megabits por segundo de cada calidad y los límites de cada destino son ejemplos.
+- **Publicar:** los ocho casos son criterios generales, sin valor jurídico. Mandan las normas del centro.

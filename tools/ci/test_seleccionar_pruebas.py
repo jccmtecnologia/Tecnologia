@@ -97,8 +97,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A69": "src/desd/asignatura.json",
             "A70": "src/desd/buscar-internet/theory.js",
             "A71": "src/desd/textos-presentaciones/theory.js",
+            "A72": "src/desd/imagen-sonido-video/theory.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 72)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 73)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -691,6 +692,16 @@ class SelectorRulesTests(unittest.TestCase):
                 for otra in ("test_desd_aul", "test_desd_bus", "test_tecd_com", "test_dsdo_contenidos"):
                     self.assertNotIn(otra, p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A71")
+                self.assertFalse(p["global_required"])
+
+    def test_desd_imagen_change_selects_its_own_test_only(self):
+        for path in ("src/desd/imagen-sonido-video/theory.js", "src/desd/imagen-sonido-video/isv.js", "src/desd/imagen-sonido-video/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_desd_isv", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_desd_aul", "test_desd_bus", "test_desd_tex", "test_tecd_com", "test_dsdo_contenidos"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A72")
                 self.assertFalse(p["global_required"])
 
     def test_desd_shared_config_and_unknown_paths_are_global(self):
