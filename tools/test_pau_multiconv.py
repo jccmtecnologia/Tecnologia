@@ -351,7 +351,9 @@ try:
         cu = pu.evaluate("__pau.examen.encode(__pau.examen.drawCon(['3','4','1','5']))")
         pu.fill('#pauCode', cu); pu.click('#pauCodeF button[type=submit]'); pu.wait_for_timeout(400)
         ops = pu.evaluate("[...document.querySelectorAll('#simApp select[data-a$=\"|u\"]')].map(s=>[...s.options].map(o=>o.textContent))")
-        ok(len(ops) > 0 and any(any(x in o for x in ('TJ', 'TW', 'TPa', 'TN', 'Tm')) for o in ops), f'U: en 2026-27 los desplegables de unidades llevan los prefijos hasta tera ({len(ops)} desplegables)')
+        # el examen es al azar: también valen las unidades eléctricas (hay sorteos sin ninguna mecánica con prefijo)
+        TERA = {'TJ', 'TW', 'TPa', 'TN', 'Tm', 'TV', 'TA', 'TΩ', 'TF', 'TH', 'THz', 'TVA', 'Tvar'}
+        ok(any(TERA & set(o) for o in ops), f'U: en 2026-27 los desplegables de unidades llevan los prefijos hasta tera ({len(ops)} desplegables)')
         # un campo con unidad: respuesta correcta en su unidad, y el mismo número con otro prefijo
         res = pu.evaluate("""(()=>{const S=__pau.S,X=__pau.examen.exam(S.idx);
           for(let i=0;i<X.length;i++){const o=X[i].opts.find(o=>o.k===S.ch[i])||X[i].opts[0];const k=o.p.k;if(!k)continue;
