@@ -80,6 +80,7 @@
     "test_desd_bus",
     "test_desd_tex",
     "test_desd_isv",
+    "test_desd_prg",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -621,6 +622,13 @@
       "id": "test_desd_isv",
       "path": "tools/test_desd_isv.py",
       "scope": "DESD · laboratorio de imagen, sonido y vídeo (bloque C, segunda parte)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_desd_prg",
+      "path": "tools/test_desd_prg.py",
+      "scope": "DESD · laboratorio de programación creativa (bloque D)",
       "required": true,
       "dependencies": []
     },
@@ -1589,6 +1597,18 @@
       ]
     },
     {
+      "id": "A73",
+      "description": "Laboratorio de programación creativa de DESD (rutas desconocidas bajo src/desd/ caen en A20)",
+      "patterns": [
+        "src/desd/programacion-creativa/"
+      ],
+      "tests": [
+        "test_desd_prg",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1730,7 +1750,8 @@
       "test_desd_tex"
     ],
     "DESDB": [
-      "test_desd_isv"
+      "test_desd_isv",
+      "test_desd_prg"
     ]
   }
 }

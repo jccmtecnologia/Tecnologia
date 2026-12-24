@@ -16,6 +16,7 @@
   {"id": "aula-virtual", "block": "A"},
   {"id": "buscar-internet", "block": "B"},
   {"id": "textos-presentaciones", "block": "C"},
-  {"id": "imagen-sonido-video", "block": "C"}
+  {"id": "imagen-sonido-video", "block": "C"},
+  {"id": "programacion-creativa", "block": "D"}
  ]
 }

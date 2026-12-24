@@ -1,0 +1,50 @@
+{
+ "subject": "desd",
+ "id": "programacion-creativa",
+ "icon": "🧩",
+ "title": "Laboratorio de Programación Creativa",
+ "short": "Programación creativa",
+ "printHead": "Desarrollo Digital · Bloque D Programación creativa",
+ "block": "D",
+ "card": "Programa con bloques a una luciérnaga y a un búho: muévelos, hazlos hablar y sonar, que se avisen y que respondan cuando los tocas. Sigue el orden, decide, repite, consigue un vuelo suave, compón una melodía y reparte un proyecto.",
+ "saberes": "D. Programación creativa: entornos, instrucciones y secuencia, condicionales y repetitivas, imágenes, sonidos y animación, y colaboración.",
+ "criterio": "4.1, 4.2 y 4.3",
+ "docTitle": "Laboratorio de Programación Creativa · Desarrollo Digital",
+ "description": "Laboratorio interactivo del bloque D de Desarrollo Digital (2.º ESO, Castilla-La Mancha): editor de bloques con escenario, personajes, sonido y el mismo programa en texto, orden de ejecución, condiciones, repeticiones, animación, melodías, comparación de soluciones y trabajo en equipo, con teoría, test y retos.",
+ "h1": "🧩 Laboratorio de Programación Creativa",
+ "lead": "Desarrollo Digital · 2.º ESO · Bloque D. Dales órdenes a una luciérnaga y a un búho, y monta tu propia historia.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Bloque D<br>Uso educativo. Los personajes son inventados. Tus programas y lo que escribes no se envían ni se guardan.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría D"},
+  {"id": "escenario", "label": "Escenario"},
+  {"id": "orden", "label": "Orden"},
+  {"id": "animar", "label": "Animación"},
+  {"id": "equipo", "label": "Equipo"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Programación creativa",
+  "p": "Entorno, coordenadas, instrucciones, orden, condiciones, repeticiones, animación, sonido, eventos y trabajo en equipo, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "pcr.js"
+ ],
+ "scripts": [
+  "util.js",
+  "pcr.js",
+  "figs.js",
+  "sims_escenario.js",
+  "sims_orden.js",
+  "sims_animar.js",
+  "sims_equipo.js",
+  "sims_calculos.js"
+ ]
+}
