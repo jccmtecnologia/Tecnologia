@@ -5,7 +5,7 @@
  "region": "Castilla-La Mancha",
  "icon": "💻",
  "accesosDirectos": false,
- "intro": "Laboratorios interactivos de Desarrollo Digital, materia optativa de 2.º de ESO, organizados por los bloques de saberes básicos del currículo de Castilla-La Mancha (Decreto 82/2022, modificado por el Decreto 31/2024). Todo es simulado: no hacen falta cuentas, contraseñas reales ni datos personales. Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "intro": "Laboratorios interactivos de Desarrollo Digital, materia optativa de 2.º de ESO, organizados por los bloques de saberes básicos del currículo de Castilla-La Mancha (Decreto 82/2022, modificado por el Decreto 31/2024). Los casos son simulados: no hacen falta cuentas, contraseñas reales ni datos personales. En el laboratorio de imagen se puede abrir una foto propia, que no se envía ni se guarda. Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
  "blocks": {
   "A": "Uso de entornos virtuales en el aula",
   "B": "Búsquedas en Internet",
@@ -15,6 +15,7 @@
  "labs": [
   {"id": "aula-virtual", "block": "A"},
   {"id": "buscar-internet", "block": "B"},
-  {"id": "textos-presentaciones", "block": "C"}
+  {"id": "textos-presentaciones", "block": "C"},
+  {"id": "imagen-sonido-video", "block": "C"}
  ]
 }
