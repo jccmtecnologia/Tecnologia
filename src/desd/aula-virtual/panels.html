@@ -1,0 +1,120 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p><b>Vega</b> llega a un instituto nuevo con el curso empezado. Le dan un usuario y un aula virtual llena de botones. Tu misión: ayudarla a <b>entrar, encontrar, entregar y entenderse</b> con su clase.</p>
+<div class="grid">
+<div class="card"><h3>🔑 Entrar</h3><p>Distingue los métodos de acceso, inventa contraseñas que aguanten y recupera una cuenta perdida.</p><div class="formula">larga · al azar · distinta</div></div>
+<div class="card"><h3>🧭 Encontrar y entregar</h3><p>Explora un aula simulada con seis misiones y entrega un trabajo sin sorpresas de última hora.</p><div class="formula">subir no es entregar</div></div>
+<div class="card"><h3>⚙️ Configurar</h3><p>Decide quién ve tus datos, haz que la pantalla se lea bien y ajusta los avisos para llegar a todo.</p><div class="formula">aviso a tiempo + un rato al día</div></div>
+<div class="card"><h3>💬 Comunicarse</h3><p>Elige el canal, escribe un mensaje que se entienda y enfría un foro que se calienta.</p><div class="formula">claro, útil y con respeto</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🔒 Aquí no hace falta ningún dato tuyo</h3>
+<p>El aula, las personas y los mensajes son <b>inventados</b>. Este laboratorio <b>no pide ni guarda contraseñas</b>, y nada de lo que marques se envía a nadie. No escribas ninguna clave tuya en ninguna casilla.</p></div>
+<div class="card" style="margin-top:14px"><h3>🏫 ¿Y el aula virtual de mi instituto?</h3>
+<p>Los botones pueden tener otro nombre o estar en otro sitio. Las ideas son las mismas: materias, tareas, calendario, foro, mensajes y perfil. Para entrar o recuperar tu cuenta, sigue siempre las <b>instrucciones de tu centro</b>.</p></div>
+<div class="card" style="margin-top:14px"><h3>🤝 Si algo te preocupa de verdad</h3>
+<p>Cuéntaselo a una <b>persona adulta de confianza</b> o en el instituto. También puedes llamar gratis:</p>
+<ul><li><b>116 111</b> o <b>900 20 20 10</b>, teléfono ANAR para menores, a cualquier hora.</li>
+<li><b>017</b>, ayuda en ciberseguridad del INCIBE, todos los días de 8:00 a 23:00.</li>
+<li><b>112</b>, si hay peligro inmediato.</li></ul></div>
+<div class="card" style="margin-top:14px"><h3>🗺️ Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido por los cuatro saberes del bloque.</li></ul></div>
+</section>
+
+<section class="panel" id="entrar">
+<h2>Simulación 1 · Entrar</h2>
+<h3>A · ¿Con qué se entra?</h3>
+<p>Hay varias maneras de identificarse. Di cuál se usa en cada caso.</p>
+<div class="card"><h3>Ocho situaciones</h3><div id="acBox"></div><div class="playbar"><button class="btn primary" type="button" id="acChk">✔ Comprobar</button><button class="btn" type="button" id="acRes">↺ Empezar de nuevo</button></div><p id="acOut" role="status"></p></div>
+<h3>B · Contraseñas que aguantan</h3>
+<p>No escribas ninguna tuya. Elige <b>cómo se inventa</b> y mira cuánto tardaría un programa en probar todas las posibilidades.</p>
+<div class="lab"><div class="card">
+<div><label for="pwF">Cómo se inventa</label><select id="pwF"></select></div>
+<div id="pwAz"><div><label for="pwL">Longitud: <b id="pwLV">8</b> caracteres</label><input id="pwL" type="range" min="4" max="20" step="1" value="8"></div><div><label for="pwS">Con qué caracteres</label><select id="pwS"></select></div></div>
+<div id="pwPa"><label for="pwN">Número de palabras: <b id="pwNV">4</b></label><input id="pwN" type="range" min="2" max="7" step="1" value="4"></div>
+<div class="chkrow"><label for="pwR"><input type="checkbox" id="pwR"> <span>La uso también en otra cuenta</span></label><label for="pwD"><input type="checkbox" id="pwD"> <span>Con segundo paso</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="pwRes">↺ Valores del ejemplo</button></div><p id="pwTxt" role="status"></p></div>
+<div class="card"><h3>Una muestra</h3><p class="muestra" id="pwEj"></p><div class="playbar"><button class="btn" type="button" id="pwOtra">🎲 Otra muestra</button></div><p class="muted">Es solo un ejemplo: no la uses. Está a la vista de cualquiera.</p><div class="svgstage" id="pwFig"></div></div></div>
+<div class="kgrid" id="pwKp"></div>
+<p class="muted">Cantidades orientativas: 1000 nombres, 100 años, 50 000 palabras con 1000 cambios típicos y una lista de 2000 palabras para el sorteo.</p>
+<h3>C · He olvidado mi contraseña</h3>
+<p>A Vega se le ha olvidado la suya. Decide qué hace en cada paso.</p>
+<div class="lab"><div class="card"><div id="rcBox"></div><div class="playbar"><button class="btn primary" type="button" id="rcChk">Ver qué ocurre</button><button class="btn" type="button" id="rcRes">↺ Empezar de nuevo</button></div></div>
+<div class="card"><h3>El camino de vuelta</h3><div class="svgstage" id="rcFig"></div><p id="rcTxt" role="status"></p></div></div>
+<div class="kgrid" id="rcKp"></div>
+</section>
+
+<section class="panel" id="aula">
+<h2>Simulación 2 · Encontrar y entregar</h2>
+<h3>A · Explora el aula de Vega</h3>
+<p>Elige una misión y pulsa los botones hasta dar con la respuesta. Intenta hacerlo con <b>pocos clics</b>.</p>
+<div class="card"><div><label for="auM">Misión</label><select id="auM"></select></div><p id="auPre"></p>
+<div class="aulav" style="margin-top:12px"><div class="barra" id="auBar"></div><div class="cuerpo" id="auCue"></div></div>
+<p id="auTxt" role="status"></p><div class="playbar"><button class="btn" type="button" id="auRes">↺ Volver a empezar</button></div></div>
+<div class="kgrid" id="auKp"></div>
+<h3>B · Entrega sin sorpresas</h3>
+<p>Elige la tarea y el archivo adecuado, déjalo en su sitio y calcula si da tiempo a subirlo.</p>
+<div class="lab"><div class="card">
+<div><label for="enT">Tarea</label><select id="enT"></select></div><div><label for="enA">Archivo</label><select id="enA"></select></div><div><label for="enS">Dónde lo dejas</label><select id="enS"></select></div><p id="enPed"></p>
+<div><label for="enM">Minutos que faltan para el cierre: <b id="enMV">30</b></label><input id="enM" type="range" min="0" max="120" step="1" value="30"></div><div><label for="enV">Velocidad de subida: <b id="enVV">5</b> Mb/s</label><input id="enV" type="range" min="1" max="20" step="1" value="5"></div>
+<div class="playbar"><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div><p id="enTxt" role="status"></p></div>
+<div class="card"><h3>Lista de comprobación</h3><ul class="segl" id="enLis" style="list-style:none;margin-left:0;padding-left:0"></ul><div class="svgstage" id="enFig"></div></div></div>
+<div class="kgrid" id="enKp"></div>
+<p class="muted">Un megabyte (MB) son 8 megabits (Mb). Se supone que la velocidad es constante.</p>
+</section>
+
+<section class="panel" id="ajustes">
+<h2>Simulación 3 · Configurar</h2>
+<h3>A · ¿Quién ve qué?</h3>
+<p>El perfil de Vega está abierto a cualquiera. Ajusta cada dato para que la reconozca quien trabaja con ella, y nadie más.</p>
+<div class="lab"><div class="card"><div id="pfBox"></div><div class="playbar"><button class="btn" type="button" id="pfRes">↺ Abrirlo todo</button></div></div>
+<div class="card"><h3>Lo que ven los demás</h3><div class="svgstage" id="pfFig"></div><p id="pfTxt" role="status"></p></div></div>
+<div class="kgrid" id="pfKp"></div>
+<p class="muted">Es una recomendación. En muchas aulas virtuales es el centro quien decide parte de estos ajustes.</p>
+<h3>B · Que se lea bien</h3>
+<p>Los ajustes de lectura ayudan a quien ve peor, y también a quien estudia de noche o en el autobús.</p>
+<div class="lab"><div class="card">
+<div><label for="leC">Colores</label><select id="leC"></select></div><div><label for="leP">Tamaño de la letra: <b id="lePV">12</b> px</label><input id="leP" type="range" min="10" max="32" step="1" value="12"></div><div><label for="leI">Interlineado: <b id="leIV">1</b></label><input id="leI" type="range" min="1" max="2" step="0.1" value="1"></div><div><label for="leW">Ancho de la columna: <b id="leWV">800</b> px</label><input id="leW" type="range" min="240" max="1200" step="40" value="800"></div>
+<div class="playbar"><button class="btn" type="button" id="leRes">↺ Valores del ejemplo</button></div></div>
+<div class="card"><h3>Vista previa</h3><div class="vista" id="leVis" tabindex="0" role="region" aria-label="Vista previa del texto"></div><p id="leTxt" role="status"></p></div></div>
+<div class="kgrid" id="leKp"></div>
+<p class="muted">El contraste se calcula con la fórmula de las pautas de accesibilidad WCAG. Va de 1 (iguales) a 21 (negro y blanco puros). Las letras por línea son aproximadas.</p>
+<h3>C · Avisos y agenda</h3>
+<p>Hay cinco tareas en dos semanas de clase. Elige con cuántos días de antelación te avisa el aula y cuánto trabajas al día.</p>
+<div class="lab"><div class="card">
+<div><label for="agN">El aviso llega <b id="agNV">1 día</b> antes</label><input id="agN" type="range" min="1" max="7" step="1" value="1"></div><div><label for="agM">Trabajo cada día: <b id="agMV">60</b> minutos</label><input id="agM" type="range" min="15" max="120" step="15" value="60"></div><div><label for="agO">Por dónde empiezo</label><select id="agO"></select></div>
+<div class="playbar"><button class="btn" type="button" id="agRes">↺ Valores del ejemplo</button></div><p id="agTxt" role="status"></p></div>
+<div class="card"><h3>Tus dos semanas</h3><div class="svgstage" id="agFig"></div></div></div>
+<div class="kgrid" id="agKp"></div>
+<p class="muted">Solo empiezas una tarea cuando te llega el aviso. El día de la entrega aún se puede trabajar en ella. Los minutos son orientativos.</p>
+</section>
+
+<section class="panel" id="comunicar">
+<h2>Simulación 4 · Comunicarse</h2>
+<h3>A · ¿Por dónde lo digo?</h3>
+<p>Piensa a quién le sirve el mensaje y si trata de algo privado.</p>
+<div class="card"><h3>Ocho mensajes</h3><div id="caBox"></div><div class="playbar"><button class="btn primary" type="button" id="caChk">✔ Comprobar</button><button class="btn" type="button" id="caRes">↺ Empezar de nuevo</button></div><p id="caOut" role="status"></p></div>
+<h3>B · Escribe el mensaje</h3>
+<p>El borrador de Vega no va a funcionar. Cambia cada parte hasta que quede <b>claro y respetuoso</b>.</p>
+<div class="lab"><div class="card"><div><label for="msS">Mensaje</label><select id="msS"></select></div><div id="msBox"></div><div class="playbar"><button class="btn" type="button" id="msRes">↺ Volver al borrador</button></div></div>
+<div class="card"><h3>Así se verá</h3><div class="carta" id="msVis"></div><p id="msTxt" role="status"></p></div></div>
+<div class="kgrid" id="msKp"></div>
+<h3>C · El foro se calienta</h3>
+<p>Es una historia <b>inventada</b>. En cada turno, elige qué haces y mira cómo cambia la temperatura.</p>
+<div class="lab"><div class="card"><div class="foro" id="hiBox"></div><div class="playbar"><button class="btn" type="button" id="hiRes">↺ Volver a empezar</button></div></div>
+<div class="card"><h3>Temperatura del foro</h3><div class="svgstage" id="hiFig"></div><p id="hiTxt" role="status"></p></div></div>
+<div class="kgrid" id="hiKp"></div>
+<p class="muted">Los puntos son un modelo sencillo para comparar respuestas. Si alguien recibe burlas de verdad, no intentes arreglarlo en solitario: cuéntalo.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔑 Contraseñas posibles</h3><div class="vrow"><div><label for="c1l">Longitud</label><input id="c1l" type="text" value="8" inputmode="decimal"></div><div><label for="c1s">Símbolos o palabras distintas</label><input id="c1s" type="text" value="26" inputmode="decimal"></div><div><label for="c1v">Intentos por segundo</label><input id="c1v" type="text" value="1000000" inputmode="decimal"></div></div><p class="muted">No escribas ninguna contraseña: solo cuántos símbolos tiene.</p><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⏫ Tiempo de subida</h3><div class="vrow"><div><label for="c2m">Archivo (MB)</label><input id="c2m" type="text" value="150" inputmode="decimal"></div><div><label for="c2v">Velocidad de subida (Mb/s)</label><input id="c2v" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📊 Nota con porcentajes</h3><div class="vrow"><div><label for="c3a">Nota 1</label><input id="c3a" type="text" value="8" inputmode="decimal"></div><div><label for="c3b">Nota 2</label><input id="c3b" type="text" value="6" inputmode="decimal"></div><div><label for="c3c">Nota 3</label><input id="c3c" type="text" value="7" inputmode="decimal"></div></div><div class="vrow"><div><label for="c3p">Peso 1 (%)</label><input id="c3p" type="text" value="50" inputmode="decimal"></div><div><label for="c3q">Peso 2 (%)</label><input id="c3q" type="text" value="30" inputmode="decimal"></div><div><label for="c3r">Peso 3 (%)</label><input id="c3r" type="text" value="20" inputmode="decimal"></div></div><p class="muted">Es un ejemplo de cálculo. Cómo se califica lo dice tu profesor o profesora.</p><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📅 Repartir el trabajo</h3><div class="vrow"><div><label for="c4m">Trabajo total (minutos)</label><input id="c4m" type="text" value="150" inputmode="decimal"></div><div><label for="c4d">Días que quedan</label><input id="c4d" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>

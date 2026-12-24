@@ -1,0 +1,39 @@
+{
+ "subject": "desd",
+ "id": "aula-virtual",
+ "icon": "🎓",
+ "title": "Laboratorio de Aula Virtual",
+ "short": "Aula virtual",
+ "printHead": "Desarrollo Digital · Bloque A Aula virtual",
+ "block": "A",
+ "card": "Muévete por un aula virtual inventada: métodos de acceso, contraseñas y su recuperación, encontrar y entregar tareas, perfil, lectura cómoda, agenda, canales y mensajes respetuosos. Sin cuentas ni datos reales.",
+ "saberes": "A. Presentación del entorno y seguridad de las contraseñas. Acceso a los contenidos de las aulas virtuales. Actividades, tareas y otros recursos. Comunicaciones y mensajería.",
+ "criterio": "1.1, 1.2 y 1.3",
+ "docTitle": "Laboratorio de Aula Virtual · Desarrollo Digital",
+ "description": "Laboratorio interactivo del bloque A de Desarrollo Digital (2.º ESO, Castilla-La Mancha): acceso al aula virtual, contraseñas y su recuperación, contenidos, tareas y entregas, perfil, accesibilidad, agenda, canales y mensajes, con teoría, test y retos.",
+ "h1": "🎓 Laboratorio de Aula Virtual",
+ "lead": "Desarrollo Digital · 2.º ESO · Bloque A. Entra con seguridad, encuentra lo que buscas, entrega a tiempo y comunícate bien.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Bloque A<br>Uso educativo. El aula, las personas y los mensajes son inventados. No se piden ni se guardan datos personales ni contraseñas.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A"},
+  {"id": "entrar", "label": "Entrar"},
+  {"id": "aula", "label": "Encontrar y entregar"},
+  {"id": "ajustes", "label": "Configurar"},
+  {"id": "comunicar", "label": "Comunicarse"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Aula virtual",
+  "p": "Partes del aula virtual, métodos de acceso, contraseñas, recuperación, contenidos, tareas, perfil y lectura, agenda y comunicación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["auv.js"],
+ "scripts": ["util.js", "auv.js", "figs.js", "sims_entrar.js", "sims_aula.js", "sims_ajustes.js", "sims_comunicar.js", "sims_calculos.js"]
+}

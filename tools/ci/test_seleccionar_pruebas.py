@@ -91,8 +91,12 @@ class SelectorRulesTests(unittest.TestCase):
             "A63": "src/tecd/tecnologia-sostenible/theory.js",
             "A64": "src/tecd/proyecto/theory.js",
             "A65": "src/tecd/f2/avisos.json",
+            "A66": "src/pror/f2/correspondencias.json",
+            "A67": "src/curriculo/clm-d82-2022/pror.json",
+            "A68": "src/desd/aula-virtual/theory.js",
+            "A69": "src/desd/asignatura.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 66)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 70)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -656,6 +660,27 @@ class SelectorRulesTests(unittest.TestCase):
                     self.assertNotIn(otra, p["selected_tests"])
                 self.assertEqual(p["path_decisions"][0]["rule"], "A64")
                 self.assertFalse(p["global_required"])
+
+    def test_desd_aula_virtual_change_selects_its_own_test_only(self):
+        for path in ("src/desd/aula-virtual/theory.js", "src/desd/aula-virtual/auv.js", "src/desd/aula-virtual/lab.json"):
+            with self.subTest(path=path):
+                p = self.plan([path])
+                self.assertEqual(set(p["selected_tests"]), {"test_desd_aul", "test_aislamiento", "test_build_seguro"})
+                for otra in ("test_tecd_ent", "test_tecd_com", "test_dsdo_seguridad", "test_dsdo_ciudadania", "test_dasp_dig"):
+                    self.assertNotIn(otra, p["selected_tests"])
+                self.assertEqual(p["path_decisions"][0]["rule"], "A68")
+                self.assertFalse(p["global_required"])
+
+    def test_desd_shared_config_and_unknown_paths_are_global(self):
+        p = self.plan(["src/desd/asignatura.json"])
+        self.assertTrue(p["global_required"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A69")
+        p = self.plan(["src/desd/lab-nuevo/theory.js"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A20")
+        self.assertTrue(p["global_required"])
+        p = self.plan(["src/desd/consulta.json"])
+        self.assertEqual(p["path_decisions"][0]["rule"], "A21")
+        self.assertFalse(p["global_required"])
 
     def test_tecd_shared_config_and_unknown_paths_are_global(self):
         p = self.plan(["src/tecd/asignatura.json"])

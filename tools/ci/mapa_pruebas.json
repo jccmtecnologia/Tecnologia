@@ -76,6 +76,7 @@
     "test_tecd_ent",
     "test_tecd_sos",
     "test_tecd_pry",
+    "test_desd_aul",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -589,6 +590,13 @@
       "id": "test_tecd_pry",
       "path": "tools/test_tecd_pry.py",
       "scope": "TECD · laboratorio de proyecto, integrador (bloque A)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_desd_aul",
+      "path": "tools/test_desd_aul.py",
+      "scope": "DESD · laboratorio de aula virtual (bloque A)",
       "required": true,
       "dependencies": []
     },
@@ -1501,6 +1509,26 @@
       ]
     },
     {
+      "id": "A68",
+      "description": "Laboratorio de aula virtual de DESD (rutas desconocidas bajo src/desd/ caen en A20)",
+      "patterns": [
+        "src/desd/aula-virtual/"
+      ],
+      "tests": [
+        "test_desd_aul",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
+      "id": "A69",
+      "description": "Configuración compartida de DESD (asignatura.json: portal, buscador, manifiesto y artefactos comunes)",
+      "exact": [
+        "src/desd/asignatura.json"
+      ],
+      "global": true
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1635,6 +1663,9 @@
     ],
     "TECDD": [
       "test_tecd_pry"
+    ],
+    "DESD": [
+      "test_desd_aul"
     ]
   }
 }
