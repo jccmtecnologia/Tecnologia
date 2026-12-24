@@ -1,0 +1,119 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La clase de Vega prepara <b>«Noche en el parque»</b>, una historia animada para la jornada de puertas abiertas. Hay dos protagonistas: <b>Lumi</b>, una luciérnaga, y <b>Bruno</b>, un búho. No saben hacer nada solos: tienes que programarlos.</p>
+<div class="grid">
+<div class="card"><h3>🎭 Escenario</h3><p>Conoce los bloques y úsalos: mover, hablar, sonar, avisar y responder a un toque.</p><div class="formula">evento → órdenes</div></div>
+<div class="card"><h3>🔢 Orden</h3><p>Sigue un programa paso a paso. Decide con condiciones y repite hasta que toque parar.</p><div class="formula">secuencia · si · repite</div></div>
+<div class="card"><h3>🦋 Animación</h3><p>Consigue un vuelo suave y compón una melodía con patrón.</p><div class="formula">saltos cortos y seguidos</div></div>
+<div class="card"><h3>🤝 Equipo</h3><p>Compara soluciones, reparte el trabajo y resuelve líos de grupo.</p><div class="formula">¿cuál es mejor? ¿para qué?</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🔒 Lo que haces se queda aquí</h3>
+<p>No hay cuentas ni conexión con nadie. Tus programas y lo que escribes <b>no se envían ni se guardan</b>: se borran al cerrar o recargar la página. Si un programa te gusta, copia su <b>texto</b> en tu cuaderno o en un documento.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧰 Vale para otros entornos</h3>
+<p>Eventos, repeticiones, disfraces y mensajes están en casi todos los entornos de bloques, aunque cambien de nombre o de color. El texto que verás al lado tiene la forma de <b>Python</b>, un lenguaje muy usado.</p></div>
+<div class="card" style="margin-top:14px"><h3>🗺️ Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li>Equivocarse es parte del trabajo: ejecuta, mira, cambia una cosa y vuelve a probar.</li></ul></div>
+</section>
+
+<section class="panel" id="escenario">
+<h2>Simulación 1 · Escenario</h2>
+<h3>A · ¿De qué familia es?</h3>
+<p>Los bloques se ordenan por familias. Saber dónde buscar ahorra mucho tiempo.</p>
+<div class="card"><h3>Ocho bloques</h3><div id="tiBox"></div><div class="playbar"><button class="btn primary" type="button" id="tiChk">✔ Comprobar</button><button class="btn" type="button" id="tiRes">↺ Empezar de nuevo</button></div><p id="tiOut" role="status"></p></div>
+<h3>B · Programa a Lumi y a Bruno</h3>
+<p>Elige una misión, monta el programa y ejecútalo. Cada personaje tiene <b>su propio programa</b>, y los dos funcionan a la vez.</p>
+<div class="lab editor"><div class="card">
+<div><label for="edM">Misión</label><select id="edM"></select></div><p id="edEn"></p>
+<div class="svgstage" id="edFig"></div>
+<div class="playbar"><button class="btn primary" type="button" id="edRun">▶ Ejecutar</button><button class="btn" type="button" id="edStep">⏭ Una décima</button><button class="btn" type="button" id="edRes">↺ Al principio</button></div>
+<div class="playbar"><button class="btn" type="button" id="edT0">👆 Tocar a Lumi</button><button class="btn" type="button" id="edT1">👆 Tocar a Bruno</button></div>
+<p id="edTxt" role="status"></p>
+<div class="playbar"><button class="btn primary" type="button" id="edChk">✔ Comprobar la misión</button><button class="btn" type="button" id="edTip">💡 Pista</button></div><ul class="reqs" id="edReq" aria-live="polite"></ul>
+<div class="ejes"><label for="edG"><input type="checkbox" id="edG"> <span>Cuadrícula</span></label><label for="edF"><input type="checkbox" id="edF"> <span>Empezar de noche</span></label><label for="edO"><input type="checkbox" id="edO" checked> <span>Con sonido</span></label></div>
+</div>
+<div class="card">
+<div><label for="edP">Programa de</label><select id="edP"></select></div>
+<div class="blq" id="edProg" role="group" aria-label="Programa del personaje"></div>
+<div class="playbar"><button class="btn" type="button" id="edUp">▲ Subir</button><button class="btn" type="button" id="edDn">▼ Bajar</button><button class="btn" type="button" id="edDel">🗑 Quitar</button><button class="btn" type="button" id="edPre">↺ Programa inicial</button></div>
+<div class="ajuste" id="edAj"><p id="edAjT"></p>
+<div data-f="x"><label for="edX">x: <b id="edXV">0</b></label><input id="edX" type="range" min="-240" max="240" step="10" value="0"></div>
+<div data-f="y"><label for="edY">y: <b id="edYV">0</b></label><input id="edY" type="range" min="-120" max="120" step="10" value="0"></div>
+<div data-f="n"><label for="edN">Cantidad: <b id="edNV">20</b></label><input id="edN" type="range" min="-100" max="100" step="5" value="20"></div>
+<div data-f="q"><label for="edQ">Puntos: <b id="edQV">1</b></label><input id="edQ" type="range" min="-3" max="3" step="1" value="1"></div>
+<div data-f="m"><label for="edT">Texto</label><input id="edT" type="text" maxlength="24" value="¡Hola!" autocomplete="off"></div>
+<div data-f="k"><label for="edK">Nota</label><select id="edK"></select></div>
+<div data-f="s"><label for="edS">Durante</label><select id="edS"></select></div>
+<div data-f="r"><label for="edR">Veces: <b id="edRV">4</b></label><input id="edR" type="range" min="1" max="20" step="1" value="4"></div>
+<div data-f="c"><label for="edC">Condición</label><select id="edC"></select></div>
+<div data-f="u"><label for="edU">Mayor que: <b id="edUV">0</b></label><input id="edU" type="range" min="-200" max="200" step="10" value="0"></div>
+<div data-f="z"><label for="edZ">Puntos o más: <b id="edZV">3</b></label><input id="edZ" type="range" min="1" max="10" step="1" value="3"></div>
+</div>
+<h3>Añadir un bloque</h3><div id="edPal"></div>
+</div>
+<div class="card cod"><h3>El mismo programa, en texto</h3><pre class="code" id="edCod" tabindex="0" aria-label="Programa en texto"></pre><p class="muted">Se marca lo que se está ejecutando. Las palabras «lumi», «bruno» y «juego» son de este laboratorio: en otro entorno serán otras.</p></div></div>
+<div class="kgrid" id="edKp"></div>
+</section>
+
+<section class="panel" id="orden">
+<h2>Simulación 2 · Orden</h2>
+<h3>A · Haz tú de ordenador</h3>
+<p>Lee el programa, sigue las órdenes en tu cuaderno y di <b>en qué x acaba Lumi</b>. Empieza en x: 0. Después, compruébalo paso a paso.</p>
+<div class="lab"><div class="card"><div><label for="orP">Programa</label><select id="orP"></select></div><div><label for="orA">Número de «ve a»: <b id="orAV">-40</b></label><input id="orA" type="range" min="-100" max="100" step="10" value="-40"></div><div><label for="orN">Número que cambia: <b id="orNV">4</b></label><input id="orN" type="range" min="2" max="8" step="1" value="4"></div>
+<h3>El programa</h3><div class="svgstage fblq" id="orBlo"></div><pre class="code" id="orCod" tabindex="0" aria-label="Programa que hay que seguir"></pre>
+<div><label for="orR">Lumi acaba en x =</label><input id="orR" type="text" inputmode="text" autocomplete="off" maxlength="8"></div>
+<div class="playbar"><button class="btn primary" type="button" id="orChk">✔ Comprobar</button><button class="btn" type="button" id="orRes">↺ Valores del ejemplo</button></div><p id="orTxt" role="status"></p></div>
+<div class="card"><h3>Paso a paso</h3><div class="playbar"><button class="btn" type="button" id="orStep">⏭ Siguiente orden</button><button class="btn" type="button" id="orAll">⏩ Todas</button></div><div class="svgstage" id="orFig"></div><div class="tblwrap" id="orTab"></div></div></div>
+<div class="kgrid" id="orKp"></div>
+<h3>B · Decidir con dos condiciones</h3>
+<p>Monta la condición para que Bruno haga justo lo que se pide. Hay cuatro casos posibles, y tienen que salir bien los cuatro.</p>
+<div class="lab"><div class="card"><div><label for="deM">Se pide</label><select id="deM"></select></div><p class="muted" id="deMT"></p><div><label for="deA">Primera condición</label><select id="deA"></select></div><div><label for="deO">Unión</label><select id="deO"></select></div><div><label for="deB">Segunda condición</label><select id="deB"></select></div><pre class="code" id="deCod" aria-label="Condición en texto"></pre><div class="playbar"><button class="btn" type="button" id="deRes">↺ Volver al principio</button></div></div>
+<div class="card"><h3>Los cuatro casos</h3><div class="tblwrap tt" id="deTab"></div><p id="deTxt" role="status"></p></div></div>
+<h3>C · ¿Hasta cuándo?</h3>
+<p>Lumi suma siempre lo mismo a x para llegar al farol, que está en x: 100. ¿Con qué condición se para?</p>
+<div class="lab"><div class="card"><div><label for="haS">Sale de x: <b id="haSV">-200</b></label><input id="haS" type="range" min="-200" max="0" step="10" value="-200"></div><div><label for="haP">Suma a x, cada vez: <b id="haPV">35</b></label><input id="haP" type="range" min="5" max="80" step="5" value="35"></div><div><label for="haC">Repite hasta que…</label><select id="haC"></select></div><div class="playbar"><button class="btn" type="button" id="haRes">↺ Volver al principio</button></div><p id="haTxt" role="status"></p></div>
+<div class="card"><h3>El camino</h3><div class="svgstage" id="haFig"></div><p class="muted">La franja amarilla es la zona en la que Lumi toca el farol.</p></div></div>
+<div class="kgrid" id="haKp"></div>
+</section>
+
+<section class="panel" id="animar">
+<h2>Simulación 3 · Animación</h2>
+<h3>A · Un vuelo suave</h3>
+<p>El programa es siempre el mismo: suma a x, cambia de disfraz y espera. Lo que cambia son los números.</p>
+<div class="lab"><div class="card"><div><label for="anP">Suma a x, en cada salto: <b id="anPV">60</b></label><input id="anP" type="range" min="2" max="60" step="2" value="60"></div><div><label for="anE">Espera entre saltos</label><select id="anE"></select></div><div><label for="anD">Disfraces</label><select id="anD"></select></div><div class="playbar"><button class="btn primary" type="button" id="anPla">▶ Ver el vuelo</button><button class="btn" type="button" id="anRes">↺ Volver al principio</button></div><p id="anTxt" role="status"></p></div>
+<div class="card"><h3>En marcha</h3><div class="svgstage" id="anVer"></div><h3>Las huellas</h3><div class="svgstage" id="anFig"></div></div></div>
+<div class="kgrid" id="anKp"></div>
+<h3>B · Una melodía con patrón</h3>
+<p>La música está llena de repeticiones. Si encuentras el <b>patrón</b>, el programa se acorta.</p>
+<div class="lab"><div class="card"><div class="notasg" id="muBox"></div><div><label for="muS">Cada nota dura</label><select id="muS"></select></div><div><label for="muR">Vueltas de la melodía: <b id="muRV">1</b></label><input id="muR" type="range" min="1" max="6" step="1" value="1"></div><div class="playbar"><button class="btn primary" type="button" id="muPla">▶ Escuchar</button><button class="btn" type="button" id="muRes">↺ Volver al principio</button></div><p id="muTxt" role="status"></p></div>
+<div class="card"><h3>Las notas</h3><div class="svgstage" id="muFig"></div><h3>El programa más corto</h3><pre class="code" id="muCod" tabindex="0" aria-label="Programa de la melodía en texto"></pre></div></div>
+<div class="kgrid" id="muKp"></div>
+</section>
+
+<section class="panel" id="equipo">
+<h2>Simulación 4 · Equipo</h2>
+<h3>A · Tres soluciones para lo mismo</h3>
+<p>Lumi enciende una fila de farolas. Los tres programas funcionan. ¿Cuál es mejor? Depende.</p>
+<div class="lab"><div class="card"><div><label for="cmK">Bloques para encender una farola: <b id="cmKV">3</b></label><input id="cmK" type="range" min="2" max="8" step="1" value="3"></div><div><label for="cmN">Farolas en la fila: <b id="cmNV">6</b></label><input id="cmN" type="range" min="1" max="12" step="1" value="6"></div><div><label for="cmU">Escenas en las que sale la fila: <b id="cmUV">1</b></label><input id="cmU" type="range" min="1" max="6" step="1" value="1"></div><div class="playbar"><button class="btn" type="button" id="cmRes">↺ Valores del ejemplo</button></div><p id="cmTxt" role="status"></p></div>
+<div class="card"><h3>Bloques de cada una</h3><div class="svgstage" id="cmFig"></div><div class="tblwrap" id="cmTab"></div><p class="muted">«Cambios» son los sitios que hay que tocar para corregir un número. Un bloque propio cuenta como uno al crearlo y uno cada vez que se usa.</p></div></div>
+<h3>B · Repartir el proyecto</h3>
+<p>Quedan <b>6 sesiones</b> de clase. Cada persona hace una tarea a la vez, y algunas tareas tienen que esperar a otras.</p>
+<div class="lab"><div class="card"><div id="rpBox"></div><div class="playbar"><button class="btn" type="button" id="rpRes">↺ Todo para Vega</button></div><p id="rpTxt" role="status"></p></div>
+<div class="card"><h3>La agenda</h3><div class="svgstage" id="rpFig"></div></div></div>
+<div class="kgrid" id="rpKp"></div>
+<h3>C · Líos de equipo</h3>
+<p>¿Qué habría que hacer en cada caso?</p>
+<div class="card"><h3>Ocho situaciones</h3><div id="juBox"></div><div class="playbar"><button class="btn primary" type="button" id="juChk">✔ Comprobar</button><button class="btn" type="button" id="juRes">↺ Empezar de nuevo</button></div><p id="juOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📍 ¿Dónde acaba?</h3><div class="vrow"><div><label for="c1a">x de salida</label><input id="c1a" type="text" value="-200" inputmode="text"></div><div><label for="c1p">Suma a x</label><input id="c1p" type="text" value="40" inputmode="text"></div><div><label for="c1n">Veces</label><input id="c1n" type="text" value="10" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🦋 Velocidad del vuelo</h3><div class="vrow"><div><label for="c2p">Puntos por salto</label><input id="c2p" type="text" value="20" inputmode="decimal"></div><div><label for="c2e">Espera (s)</label><input id="c2e" type="text" value="0,1" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🎵 Duración de una melodía</h3><div class="vrow"><div><label for="c3n">Notas</label><input id="c3n" type="text" value="8" inputmode="numeric"></div><div><label for="c3s">Segundos por nota</label><input id="c3s" type="text" value="0,5" inputmode="decimal"></div><div><label for="c3r">Veces</label><input id="c3r" type="text" value="3" inputmode="numeric"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔁 ¿Compensa repetir?</h3><div class="vrow"><div><label for="c4k">Bloques que se repiten</label><input id="c4k" type="text" value="4" inputmode="numeric"></div><div><label for="c4n">Veces</label><input id="c4n" type="text" value="10" inputmode="numeric"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>

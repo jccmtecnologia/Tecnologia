@@ -8,7 +8,7 @@
 | 2 | B · Buscar en Internet | `src/desd/buscar-internet/` | disponible (PR DESD-2) |
 | 3 | C.1 · Textos y presentaciones | `src/desd/textos-presentaciones/` | disponible (PR DESD-3) |
 | 4 | C.2 · Imagen, sonido y vídeo | `src/desd/imagen-sonido-video/` | disponible (PR DESD-4) |
-| 5 | D · Programación creativa | — | pendiente |
+| 5 | D · Programación creativa | `src/desd/programacion-creativa/` | disponible (PR DESD-5) |
 
 La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md). Este documento recoge solo lo propio de DESD.
 
@@ -153,3 +153,39 @@ Comparte temas con DSDO (Contenidos: tamaño y compresión) y TECD (Comunicació
 - **Subtítulos:** 37 letras por línea, dos líneas, 15 letras por segundo y 6 segundos como máximo son valores habituales, no normas.
 - **Exportar:** los megabits por segundo de cada calidad y los límites de cada destino son ejemplos.
 - **Publicar:** los ocho casos son criterios generales, sin valor jurídico. Mandan las normas del centro.
+
+## Laboratorio D · Programación creativa
+
+Motor puro `pcr.js` (objeto global `PCR`). Prueba `tools/test_desd_prg.py`, puerto 8908, regla A73, grupo `DESDB`. Hilo conductor: la clase de Vega prepara «Noche en el parque», una historia con Lumi, una luciérnaga, y Bruno, un búho.
+
+Trabaja los saberes **D.01 a D.05** y los criterios **4.1**, **4.2** y **4.3**.
+
+| Simulación | Partes |
+|---|---|
+| 1 · Escenario | A familias de bloques; B editor con dos personajes, tres eventos cada uno, 17 bloques, sonido, seis misiones y programa libre, con el programa equivalente en texto |
+| 2 · Orden | A seguir un programa y predecir dónde acaba; B decidir con dos condiciones; C condición de parada |
+| 3 · Animación | A vuelo suave: salto, espera y disfraces; B melodía de ocho notas y su patrón |
+| 4 · Equipo | A tres soluciones para lo mismo; B reparto de seis tareas; C ocho situaciones de grupo |
+
+Contenido: 9 apartados de teoría (13 con ficha, cuestiones, banco y resumen), cuatro simulaciones, cuatro cálculos, 8 problemas, 50 preguntas y 12 generadores de retos.
+
+Comparte temas con TECD (Programación y robótica: tortuga, app y robot), PROR (Programación) y DSDO (Programación en Python). Aquí hay escenario con coordenadas, dos programas a la vez, avisos, disfraces y sonido. El editor es propio: no comparte código con los demás.
+
+### Bloques y texto
+
+- El texto tiene la forma de Python y se puede analizar como tal, pero `lumi`, `bruno` y `juego` son de este laboratorio: no funciona en un Python cualquiera.
+- La prueba interpreta ese texto en Python y comprueba, décima a décima, que hace lo mismo que los bloques.
+- Cada orden dura 0,1 s, salvo «espera», «di» y «toca». Repetir y decidir no gastan tiempo, salvo en una vuelta vacía. Primero se atiende a Lumi y después a Bruno. Los avisos y los toques llegan en la décima siguiente. Si un evento se repite, su programa vuelve a empezar.
+- Límites: 60 bloques, tres niveles, 24 letras por bocadillo y dos minutos de ejecución.
+
+### Límites conocidos
+
+- **Privacidad:** los programas y los textos no se envían ni se guardan. Se pierden al recargar la página; no se puede exportar un programa, solo copiar su texto.
+- **Entornos:** no se imita ninguno. Los nombres y los colores de los bloques cambian de uno a otro.
+- **Editor:** se maneja tocando o con el teclado, sin arrastrar. No admite crear variables ni bloques propios: solo hay una variable, los puntos.
+- **Choques:** cada personaje se trata como un círculo.
+- **Animación:** los límites de 8 saltos por segundo, 30 puntos por salto y 40 y 600 puntos por segundo son del laboratorio.
+- **Melodías:** solo busca patrones de 1, 2 o 4 notas desde el principio.
+- **Comparar soluciones:** contar bloques y cambios es una medida sencilla. En la teoría se pone antes que funcione y se entienda.
+- **Reparto:** las duraciones y el máximo de 4 sesiones por persona son un ejemplo.
+- **Inteligencia artificial y proyectos públicos:** consejos generales; mandan las normas del centro.
