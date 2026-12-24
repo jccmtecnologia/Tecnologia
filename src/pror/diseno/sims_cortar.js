@@ -1,0 +1,11 @@
+/* ===== Simulación 4 · Cortar ===== */
+(function(){
+const EJ={coW:80,coD:60,coH:40,coE:3,coP:10,coK:.2,coV:15,coC:0};let r=null,o=null;
+function calc(){o={W:rv('coW'),D:rv('coD'),H:rv('coH'),e:rv('coE'),p:rv('coP'),k:rv('coK'),comp:$('coC').checked};r=D3R.caja(o);Object.keys(EJ).forEach(i=>{if($(i+'V'))$(i+'V').textContent=nf(rv(i),2)});const t=r.L/rv('coV')/60,int=(o.W-2*o.e)*(o.D-2*o.e)*(o.H-2*o.e)/1000;
+ kcards('coKp',[['Pestañas por lado',r.n.join(' · '),'ancho · fondo · alto, siempre impar'],['Ancho de pestaña',[o.W/r.n[0],o.D/r.n[1],o.H/r.n[2]].map(x=>nf(x,1)).join(' · ')+' mm','ancho · fondo · alto'],['Longitud de corte',nf(r.L/1000,2)+' m','seis caras'],['Tiempo de corte',nf(t,1)+' min','a '+nf(rv('coV'),0)+' mm/s'],['Madera de la caja',nf(r.A/100,1)+' cm²','sin contar los recortes'],['Interior',nf(int,0)+' cm³',[o.W-2*o.e,o.D-2*o.e,o.H-2*o.e].map(x=>nf(x,1)).join(' × ')+' mm'],['Juego de cada pestaña',nf(r.jue,2)+' mm',o.comp?'compensado en el dibujo':'dos veces el ancho de corte']]);
+ $('coF').innerHTML=FIG.corte(r,o);$('coF2').innerHTML=FIG.pestana(o,r.jue);
+ $('coT').innerHTML=r.jue>.25?'<span class="pill ko">Quedará floja</span> El láser estrecha la pestaña y ensancha el hueco. Marca «Compensar» para dibujarlas un poco más grandes.':r.jue<.05?'<span class="pill ok">Encaje justo</span> Entra a presión. Si cuesta, deja unas décimas de juego.':'<span class="pill ok">Encaje suave</span> Se monta a mano; con una gota de cola, queda firme.'}
+Object.keys(EJ).forEach(k=>$(k).addEventListener('input',calc));$('coRes').addEventListener('click',()=>{Object.entries(EJ).forEach(([k,x])=>{if(k==='coC')$(k).checked=!!x;else $(k).value=x});calc()});
+$('coSVG').addEventListener('click',()=>{const f=x=>Math.round(x*1000)/1000,s=5;let y=s,W=0;const l=r.F.map(p=>{const t=`<polygon points="${p.P.map(q=>f(s+q[0])+','+f(y+q[1])).join(' ')}"/>`;y+=p.b+s;W=Math.max(W,p.a+2*s);return t});baja('caja.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${f(W)}mm" height="${f(y)}mm" viewBox="0 0 ${f(W)} ${f(y)}" fill="none" stroke="#ff0000" stroke-width="0.1">\n${l.join('\n')}\n</svg>\n`,'image/svg+xml');$('coT').innerHTML='<span class="pill ok">SVG descargado</span> Está a tamaño real, en milímetros.'});
+calc();
+})();

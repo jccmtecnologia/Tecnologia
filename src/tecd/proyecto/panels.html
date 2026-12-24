@@ -1,0 +1,164 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Este laboratorio <b>une todos los demás</b>. Con la <b>casa de maqueta</b> de la clase vas a recorrer un proyecto de principio a fin: encontrar un problema, investigarlo, elegir una solución, planificarla, probarla y contarla.</p>
+<div class="grid">
+<div class="card"><h3>🎯 Problema</h3><p>Reconoce las fases de un proyecto y encuentra una avería con la mejor estrategia.</p><div class="formula">partir por la mitad gana tiempo</div></div>
+<div class="card"><h3>🔎 Investigar y analizar</h3><p>Busca bien, decide de qué fuentes te fías y desmonta una linterna pieza a pieza.</p><div class="formula">¿es fiable?, ¿viene al caso?</div></div>
+<div class="card"><h3>🧩 Idear y planificar</h3><p>Diseña una casa que cumpla seis condiciones y organiza el taller sin choques.</p><div class="formula">20 €, 9 sesiones, una sola sierra</div></div>
+<div class="card"><h3>🚀 Probar y emprender</h3><p>Mejora un paracaídas versión a versión y ponle precio a tu invento.</p><div class="formula">fallar → cambiar algo → medir</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Problema</td><td class="t">Fases de un proyecto; estrategias para encontrar un fallo</td><td class="t">Elegir el problema con datos</td></tr>
+<tr><td>2 · Investigar</td><td class="t">Fuentes fiables y pertinentes; buscar con palabras clave</td><td class="t">Contrastar un dato</td></tr>
+<tr><td>3 · Analizar</td><td class="t">Seis enfoques de un objeto; desmontar una linterna</td><td class="t">Un producto por bloques</td></tr>
+<tr><td>4 · Idear y planificar</td><td class="t">Una casa con seis condiciones; plan de taller</td><td class="t">Fabricar en cadena</td></tr>
+<tr><td>5 · Probar y emprender</td><td class="t">Actitudes; paracaídas por versiones</td><td class="t">El puesto del mercadillo</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>🧰 ¿Qué laboratorio te ayuda en cada fase?</h3>
+<div class="tblwrap"><table><thead><tr><th>Tu proyecto necesita…</th><th class="t">Busca este laboratorio</th></tr></thead><tbody>
+<tr><td class="t">Luz, interruptores o sensores</td><td class="t">Electricidad y electrónica básica</td></tr>
+<tr><td class="t">Que aguante o que se mueva</td><td class="t">Estructuras y mecanismos</td></tr>
+<tr><td class="t">Elegir materiales y usar herramientas</td><td class="t">Materiales y taller</td></tr>
+<tr><td class="t">Dibujar planos y explicarlo</td><td class="t">Comunicación y difusión de ideas</td></tr>
+<tr><td class="t">Que funcione solo</td><td class="t">Programación y robótica</td></tr>
+<tr><td class="t">Guardar y compartir archivos</td><td class="t">Entorno digital personal</td></tr>
+<tr><td class="t">Que dure y no dañe el planeta</td><td class="t">Tecnología sostenible</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A</b>: recorrido por los cuatro saberes que se trabajan aquí.</li>
+<li>Los precios, los tiempos, las páginas web y las encuestas son <b>inventados u orientativos</b>. En tu proyecto, usa datos tuyos.</li></ul></div>
+</section>
+
+<section class="panel" id="problema">
+<h2>Simulación 1 · Problema</h2>
+<h3>A · ¿En qué fase están? <span class="niv n1">Base · 1.º</span></h3>
+<p>Una clase mejora su casa de maqueta. Di a qué <b>fase</b> del proyecto corresponde cada momento.</p>
+<div class="card"><h3>Ocho momentos</h3><div id="faBox"></div><div class="playbar"><button class="btn primary" type="button" id="faChk">✔ Comprobar</button><button class="btn" type="button" id="faRes">↺ Empezar de nuevo</button></div><p id="faOut" role="status"></p></div>
+<h3>B · Encuentra la luz que falla <span class="niv n1">Base · 1.º</span></h3>
+<p>La guirnalda de la casa va en serie y tiene <b>un solo</b> contacto suelto. El comprobador pita si todo está bien desde el principio hasta la luz que elijas. ¿Cuál es la <b>mejor estrategia</b>?</p>
+<div class="lab"><div class="card">
+<div><label for="guN">Tamaño de la guirnalda</label><select id="guN"></select></div><div><label for="guK">Mides hasta la luz: <b id="guKV">1</b></label><input id="guK" type="range" min="1" max="15" step="1" value="1"></div><div class="playbar"><button class="btn primary" type="button" id="guGo">🔔 Medir</button><button class="btn" type="button" id="guRes">🎲 Otra guirnalda</button></div>
+<p id="guTxt" role="status"></p></div>
+<div class="card"><h3>La guirnalda</h3><div class="svgstage" id="guFig"></div></div></div>
+<div class="kgrid" id="guKp"></div>
+<p class="muted">Se mide con pilas, nunca con la guirnalda enchufada. Una de verdad, de las que van a la red, la revisa una persona adulta.</p>
+<h3>C · ¿Qué problema atacamos primero? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Durante una semana, la clase apunta cuánto tiempo se pierde en el taller. Lo que <b>más se repite</b> no siempre es lo que más cuesta.</p>
+<div class="lab"><div class="card">
+<div><label for="paO">Ordenar por</label><select id="paO"></select></div><h4>Problemas que vais a resolver</h4><div class="chkrow"><label for="pa0"><input type="checkbox" id="pa0"> <span>La puerta del armario chirría (15 veces, 0,2 min)</span></label><label for="pa1"><input type="checkbox" id="pa1"> <span>Buscar la herramienta (12 veces, 3 min)</span></label><label for="pa2"><input type="checkbox" id="pa2"> <span>El suelo queda sin recoger (5 veces, 4 min)</span></label><label for="pa3"><input type="checkbox" id="pa3"> <span>Hacer cola para el taladro (4 veces, 11 min)</span></label><label for="pa4"><input type="checkbox" id="pa4"> <span>Repetir una pieza mal medida (3 veces, 5 min)</span></label><label for="pa5"><input type="checkbox" id="pa5"> <span>El portátil está sin batería (2 veces, 4 min)</span></label></div><div><label for="paE">La mejora elimina: <b id="paEV">50</b> % de esa pérdida</label><input id="paE" type="range" min="10" max="100" step="10" value="50"></div><div class="playbar"><button class="btn" type="button" id="paRes">↺ Valores del ejemplo</button></div>
+<p id="paTxt" role="status"></p></div>
+<div class="card"><h3>De mayor a menor</h3><div class="svgstage" id="paFig"></div></div></div>
+<div class="kgrid" id="paKp"></div>
+</section>
+
+<section class="panel" id="investigar">
+<h2>Simulación 2 · Investigar</h2>
+<h3>A · ¿Me sirve esta fuente? <span class="niv n1">Base · 1.º</span></h3>
+<p>La pregunta es: <b>¿qué material aísla mejor del frío las paredes de la casa de maqueta?</b> Una fuente útil es <b>fiable</b> y además <b>viene al caso</b>.</p>
+<div class="card"><h3>Ocho fuentes</h3><div id="fuBox"></div><div class="playbar"><button class="btn primary" type="button" id="fuChk">✔ Comprobar</button><button class="btn" type="button" id="fuRes">↺ Empezar de nuevo</button></div><p id="fuOut" role="status"></p></div>
+<h3>B · El buscador <span class="niv n1">Base · 1.º</span></h3>
+<p>En esta red inventada hay <b>16 páginas</b> y solo <b>5</b> te ayudan a hacer una <b>puerta automática para la maqueta</b>. Encuéntralas sin llenarte de páginas inútiles.</p>
+<div class="lab"><div class="card">
+<h4>Que aparezcan estas palabras</h4><div class="chkrow"><label for="buP"><input type="checkbox" id="buP"> <span>puerta</span></label><label for="buA"><input type="checkbox" id="buA"> <span>automática</span></label><label for="buM"><input type="checkbox" id="buM"> <span>maqueta</span></label><label for="buS"><input type="checkbox" id="buS"> <span>sensor</span></label></div><h4>Filtros</h4><div class="chkrow"><label for="buG"><input type="checkbox" id="buG"> <span>Quitar las que hablan de «garaje»</span></label><label for="buT"><input type="checkbox" id="buT"> <span>Quitar las de venta</span></label><label for="buE"><input type="checkbox" id="buE"> <span>Solo páginas educativas</span></label></div><div class="playbar"><button class="btn" type="button" id="buRes">↺ Valores del ejemplo</button></div>
+<p id="buTxt" role="status"></p><div class="tblwrap" id="buTab"></div></div>
+<div class="card"><h3>Las 16 páginas</h3><div class="svgstage" id="buFig"></div></div></div>
+<div class="kgrid" id="buKp"></div>
+<p class="muted">Una página sale si tiene <b>todas</b> las palabras marcadas. Los buscadores reales ordenan los resultados y muestran anuncios: mira siempre quién escribe.</p>
+<h3>C · Contrastar un dato <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Un dato es más seguro si lo dan fuentes que <b>no se copian</b> entre sí. Elige cuáles usarías.</p>
+<div class="lab"><div class="card">
+<div><label for="ctK">Dato que buscas</label><select id="ctK"></select></div><div class="chkrow"><label for="ct0"><input type="checkbox" id="ct0"> <span id="ct0N"></span></label><label for="ct1"><input type="checkbox" id="ct1"> <span id="ct1N"></span></label><label for="ct2"><input type="checkbox" id="ct2"> <span id="ct2N"></span></label><label for="ct3"><input type="checkbox" id="ct3"> <span id="ct3N"></span></label><label for="ct4"><input type="checkbox" id="ct4"> <span id="ct4N"></span></label></div><div class="playbar"><button class="btn" type="button" id="ctRes">↺ Valores del ejemplo</button></div>
+<p id="ctTxt" role="status"></p></div>
+<div class="card"><h3>Qué dice cada fuente</h3><div class="svgstage" id="ctFig"></div></div></div>
+<div class="kgrid" id="ctKp"></div>
+<p class="muted">El límite del 20 % es orientativo: para una pieza que debe encajar haría falta mucha más precisión.</p>
+</section>
+
+<section class="panel" id="analizar">
+<h2>Simulación 3 · Analizar</h2>
+<h3>A · Seis maneras de mirar una linterna <span class="niv n1">Base · 1.º</span></h3>
+<p>Analizar un objeto es hacerle preguntas distintas. ¿Desde qué <b>enfoque</b> se ha escrito cada frase?</p>
+<div class="card"><h3>Ocho frases</h3><div id="eqBox"></div><div class="playbar"><button class="btn primary" type="button" id="eqChk">✔ Comprobar</button><button class="btn" type="button" id="eqRes">↺ Empezar de nuevo</button></div><p id="eqOut" role="status"></p></div>
+<h3>B · Desmonta la linterna <span class="niv n1">Base · 1.º</span></h3>
+<p>Llega hasta la pieza averiada quitando <b>solo lo necesario</b>. Fíjate en el orden: te hará falta para volver a montarla.</p>
+<div class="lab"><div class="card">
+<div><label for="dmK">Avería</label><select id="dmK"></select></div><div class="piezas" id="dmPz"></div><div class="playbar"><button class="btn" type="button" id="dmRes">↺ Volver a montarla</button></div>
+<p id="dmTxt" role="status"></p></div>
+<div class="card"><h3>La linterna por dentro</h3><div class="svgstage" id="dmFig"></div></div></div>
+<div class="kgrid" id="dmKp"></div>
+<p class="muted">Linterna de pilas AA. No desmontes nunca un aparato enchufado, un cargador ni una batería.</p>
+<h3>C · La linterna de manivela, por bloques <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Un producto se entiende mejor si lo divides en <b>bloques</b>. Cada uno recibe energía, entrega una parte y pierde el resto.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="dyP">Potencia de tu mano: <b id="dyPV">4</b> W</label><input id="dyP" type="range" min="2" max="10" step="1" value="4"></div><div><label for="dyT">Tiempo de manivela: <b id="dyTV">5</b> min</label><input id="dyT" type="range" min="1" max="10" step="1" value="5"></div></div><h4>Rendimiento de cada bloque</h4><div class="vrow"><div><label for="dyA">Engranajes: <b id="dyAV">80</b> %</label><input id="dyA" type="range" min="30" max="95" step="5" value="80"></div><div><label for="dyB">Generador: <b id="dyBV">50</b> %</label><input id="dyB" type="range" min="30" max="95" step="5" value="50"></div><div><label for="dyC">Batería: <b id="dyCV">70</b> %</label><input id="dyC" type="range" min="30" max="95" step="5" value="70"></div></div><div class="playbar"><button class="btn" type="button" id="dyRes">↺ Valores del ejemplo</button></div>
+<p id="dyTxt" role="status"></p></div>
+<div class="card"><h3>De la mano al led</h3><div class="svgstage" id="dyFig"></div></div></div>
+<div class="kgrid" id="dyKp"></div>
+<p class="muted">Rendimientos orientativos. El led consume 0,5 W y se supone que toda la energía guardada se usa.</p>
+</section>
+
+<section class="panel" id="idear">
+<h2>Simulación 4 · Idear y planificar</h2>
+<h3>A · Una casa con seis condiciones <span class="niv n1">Base · 1.º</span></h3>
+<p>Elige una solución para cada parte. La casa tiene que cumplir <b>las seis condiciones</b> a la vez. De las 81 combinaciones, muy pocas valen.</p>
+<div class="lab"><div class="card">
+<div><label for="mo0">Paredes</label><select id="mo0"></select></div><div><label for="mo1">Luz</label><select id="mo1"></select></div><div><label for="mo2">Puerta</label><select id="mo2"></select></div><div><label for="mo3">Tejado</label><select id="mo3"></select></div><div class="playbar"><button class="btn" type="button" id="moRes">↺ Valores del ejemplo</button></div>
+<p id="moTxt" role="status"></p><ul class="segl" id="moLs"></ul></div>
+<div class="card"><h3>Tu casa</h3><div class="svgstage" id="moFig"></div></div></div>
+<div class="kgrid" id="moKp"></div>
+<p class="muted">Precios, sesiones y resistencias orientativos.</p>
+<h3>B · El plan de taller <span class="niv n1">Base · 1.º</span></h3>
+<p>Dos parejas, <b>una sola sierra</b> y la entrega en la sesión 8. Decide en qué sesión <b>empieza</b> cada tarea.</p>
+<div class="lab"><div class="card">
+<div><label for="tp0">Cortar las paredes (2 sesiones, sierra): <b id="tp0V">1</b></label><input id="tp0" type="range" min="1" max="9" step="1" value="1"></div><div><label for="tp1">Montar las paredes (2, tras cortarlas): <b id="tp1V">2</b></label><input id="tp1" type="range" min="1" max="9" step="1" value="2"></div><div><label for="tp2">Cortar el tejado (1, sierra): <b id="tp2V">3</b></label><input id="tp2" type="range" min="1" max="9" step="1" value="3"></div><div><label for="tp3">Montar el circuito (2): <b id="tp3V">4</b></label><input id="tp3" type="range" min="1" max="9" step="1" value="4"></div><div><label for="tp4">Colocar las luces (1, tras paredes y circuito): <b id="tp4V">5</b></label><input id="tp4" type="range" min="1" max="9" step="1" value="5"></div><div><label for="tp5">Poner el tejado (1, tras cortarlo y colocar las luces): <b id="tp5V">6</b></label><input id="tp5" type="range" min="1" max="9" step="1" value="6"></div><div><label for="tp6">Probar todo (1, al final): <b id="tp6V">7</b></label><input id="tp6" type="range" min="1" max="9" step="1" value="7"></div><div class="playbar"><button class="btn" type="button" id="tpRes">↺ Valores del ejemplo</button></div>
+<p id="tpTxt" role="status"></p><ul class="segl" id="tpLs"></ul></div>
+<div class="card"><h3>El calendario</h3><div class="svgstage" id="tpFig"></div></div></div>
+<div class="kgrid" id="tpKp"></div>
+<p class="muted">El número indica la sesión en la que empieza la tarea.</p>
+<h3>C · Fabricar en cadena <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El colegio encarga muchas casas pequeñas. Reparte a <b>8 personas</b> en cuatro estaciones. La más lenta marca el ritmo de todas.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="cd0">Cortar: <b id="cd0V">1</b></label><input id="cd0" type="range" min="1" max="4" step="1" value="1"></div><div><label for="cd1">Lijar: <b id="cd1V">1</b></label><input id="cd1" type="range" min="1" max="4" step="1" value="1"></div><div><label for="cd2">Montar: <b id="cd2V">1</b></label><input id="cd2" type="range" min="1" max="4" step="1" value="1"></div><div><label for="cd3">Pintar: <b id="cd3V">1</b></label><input id="cd3" type="range" min="1" max="4" step="1" value="1"></div></div><div><label for="cdN">Casas del encargo: <b id="cdNV">30</b></label><input id="cdN" type="range" min="5" max="60" step="5" value="30"></div><div class="playbar"><button class="btn" type="button" id="cdRes">↺ Valores del ejemplo</button></div>
+<p id="cdTxt" role="status"></p></div>
+<div class="card"><h3>La cadena</h3><div class="svgstage" id="cdFig"></div></div></div>
+<div class="kgrid" id="cdKp"></div>
+<p class="muted">Cada persona se queda en su estación y trabaja una pieza cada vez. No se cuentan los descansos ni lo que tarda en secar la pintura.</p>
+</section>
+
+<section class="panel" id="emprender">
+<h2>Simulación 5 · Probar y emprender</h2>
+<h3>A · ¿Qué actitud es? <span class="niv n1">Base · 1.º</span></h3>
+<p>Los proyectos salen adelante por lo que sabes y también por <b>cómo te lo tomas</b>.</p>
+<div class="card"><h3>Ocho situaciones</h3><div id="acBox"></div><div class="playbar"><button class="btn primary" type="button" id="acChk">✔ Comprobar</button><button class="btn" type="button" id="acRes">↺ Empezar de nuevo</button></div><p id="acOut" role="status"></p></div>
+<h3>B · El paracaídas, versión a versión <span class="niv n1">Base · 1.º</span></h3>
+<p>Tiene que bajar entre <b>2 y 2,5 m/s</b>: más rápido se golpea; más despacio se lo lleva el viento. Lanza, mira el resultado y <b>cambia algo</b>.</p>
+<div class="lab"><div class="card">
+<div><label for="pcM">Carga: <b id="pcMV">60</b> g</label><input id="pcM" type="range" min="20" max="100" step="5" value="60"></div><div><label for="pcD">Diámetro: <b id="pcDV">30</b> cm</label><input id="pcD" type="range" min="20" max="100" step="5" value="30"></div><div><label for="pcK">Material</label><select id="pcK"></select></div><div class="playbar"><button class="btn primary" type="button" id="pcGo">🪂 Lanzar</button><button class="btn" type="button" id="pcRes">↺ Borrar las versiones</button></div>
+<p id="pcTxt" role="status"></p><div class="tblwrap" id="pcTab"></div></div>
+<div class="card"><h3>Último lanzamiento</h3><div class="svgstage" id="pcFig"></div></div></div>
+<div class="kgrid" id="pcKp"></div>
+<p class="muted">En el móvil, desliza la tabla hacia los lados. Si lo pruebas de verdad, lánzalo desde el suelo hacia arriba o con tu profesor o profesora, nunca asomándote a una ventana.</p>
+<h3>C · El puesto del mercadillo <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Vendéis casas de maqueta para pagar una excursión. Una encuesta a <b>100 familias</b> dice cuántas comprarían a cada precio. Decide <b>precio y cantidad</b>.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="mkP">Precio: <b id="mkPV">4</b> €</label><input id="mkP" type="range" min="2" max="12" step="1" value="4"></div><div><label for="mkQ">Casas fabricadas: <b id="mkQV">60</b></label><input id="mkQ" type="range" min="5" max="90" step="1" value="60"></div></div><div class="vrow"><div><label for="mkC">Coste de cada casa: <b id="mkCV">3</b> €</label><input id="mkC" type="range" min="1" max="6" step="0.5" value="3"></div><div><label for="mkF">Montar el puesto: <b id="mkFV">30</b> €</label><input id="mkF" type="range" min="0" max="100" step="5" value="30"></div></div><div class="playbar"><button class="btn" type="button" id="mkRes">↺ Valores del ejemplo</button></div>
+<p id="mkTxt" role="status"></p></div>
+<div class="card"><h3>La encuesta</h3><div class="svgstage" id="mkFig"></div></div></div>
+<div class="kgrid" id="mkKp"></div>
+<p class="muted">La encuesta es inventada. Decir «lo compraría» no es lo mismo que comprarlo: conviene probar con pocas unidades.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>✂️ Buscar por la mitad</h3><div class="vrow"><div><label for="c1n">Elementos que revisar</label><input id="c1n" type="text" value="16" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🔎 Calidad de una búsqueda</h3><div class="vrow"><div><label for="c2r">Resultados</label><input id="c2r" type="text" value="12" inputmode="decimal"></div><div><label for="c2u">Útiles que salen</label><input id="c2u" type="text" value="5" inputmode="decimal"></div><div><label for="c2t">Útiles que existen</label><input id="c2t" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔗 Rendimiento por bloques</h3><div class="vrow"><div><label for="c3e">Energía de entrada (J)</label><input id="c3e" type="text" value="1200" inputmode="decimal"></div><div><label for="c3a">Bloque 1 (%)</label><input id="c3a" type="text" value="80" inputmode="decimal"></div><div><label for="c3b">Bloque 2 (%)</label><input id="c3b" type="text" value="50" inputmode="decimal"></div><div><label for="c3c">Bloque 3 (%)</label><input id="c3c" type="text" value="70" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>💶 Presupuesto con imprevistos</h3><div class="vrow"><div><label for="c4m">Materiales (€)</label><input id="c4m" type="text" value="18,50" inputmode="decimal"></div><div><label for="c4k">Para imprevistos (%)</label><input id="c4k" type="text" value="10" inputmode="decimal"></div><div><label for="c4p">Personas</label><input id="c4p" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🪂 Bajada de un paracaídas</h3><div class="vrow"><div><label for="c5m">Masa total (g)</label><input id="c5m" type="text" value="60" inputmode="decimal"></div><div><label for="c5d">Diámetro (cm)</label><input id="c5d" type="text" value="55" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🛒 Cuentas del puesto</h3><div class="vrow"><div><label for="c6p">Precio (€)</label><input id="c6p" type="text" value="7" inputmode="decimal"></div><div><label for="c6c">Coste de cada una (€)</label><input id="c6c" type="text" value="3" inputmode="decimal"></div><div><label for="c6f">Gastos fijos (€)</label><input id="c6f" type="text" value="30" inputmode="decimal"></div><div><label for="c6n">Unidades vendidas</label><input id="c6n" type="text" value="44" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

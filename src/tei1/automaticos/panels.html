@@ -1,0 +1,204 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un sistema automático <b>mide</b>, <b>decide</b> y <b>actúa</b> sin que nadie tenga que intervenir a cada momento: el termostato que mantiene la temperatura de un aula, el autómata que llena un depósito, el SCADA que vigila una cámara frigorífica, el algoritmo que anticipa la avería de un motor o el robot que coloca una pieza. Aquí vas a modelizar, programar, supervisar y evaluar sistemas como esos.</p>
+<div class="grid">
+<div class="card"><h3>🌡️ Control</h3><p>Lazo abierto y lazo cerrado, control todo o nada con histéresis, proporcional y PI sobre un local que se calienta como un sistema de primer orden.</p><div class="formula">dT/dt = (Tₑ + G·u − T)/τ</div></div>
+<div class="card"><h3>🔀 Automatización</h3><p>Funciones lógicas de sensores y actuadores, y un depósito automático con dos sondas de nivel, su GRAFCET y su programa.</p><div class="formula">t = ΔV/(Q<sub>b</sub> − Q<sub>c</sub>)</div></div>
+<div class="card"><h3>🖥️ Supervisión</h3><p>Monitorización de una cámara frigorífica con alarmas y banda muerta, y los indicadores de una línea supervisada.</p><div class="formula">OEE = D · R · C</div></div>
+<div class="card"><h3>🤖 Emergentes y robótica</h3><p>Mantenimiento predictivo, un clasificador de averías que aprende de los datos, un brazo de dos articulaciones, motores paso a paso y un robot móvil.</p><div class="formula">x = L₁cos θ₁ + L₂cos(θ₁+θ₂)</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Un sistema de control tiene siempre los mismos elementos: una <b>consigna</b>, un <b>controlador</b> que decide, un <b>actuador</b> que actúa sobre el <b>proceso</b> y, si es de lazo cerrado, un <b>sensor</b> que mide la salida para compararla con la consigna.</li>
+<li><b>Modelizar</b> es describir con ecuaciones cómo responde un sistema. Con un modelo sencillo se puede predecir y elegir el controlador antes de montar nada.</li>
+<li>Un robot o un automatismo se <b>programa</b> con algoritmos sencillos (secuencias, condiciones y repeticiones) y se <b>evalúa</b> con datos: tiempos, errores, consumos e indicadores.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, explicación de cada variable y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría F</b>: recorrido teórico del bloque de sistemas automáticos, con cuestiones resueltas, banco de problemas y resumen.</li>
+<li><b>Retos y test</b>: preguntas por simulación, retos con datos aleatorios y una prueba general.</li></ul></div>
+</section>
+
+<section class="panel" id="control">
+<h2>Simulación 1 · Sistemas de control de temperatura</h2>
+<p>Un radiador de 2 kW calienta un local. El local se comporta como un <b>sistema de primer orden</b>: a plena potencia acabaría G grados por encima de la temperatura exterior, y tarda una <b>constante de tiempo τ</b> en recorrer el 63 % del camino. A mitad del ensayo se abre una ventana y la temperatura exterior baja: observa qué controladores corrigen esa <b>perturbación</b>.</p>
+<div class="lab">
+<div class="card">
+<label for="ctModo">Tipo de control</label><select id="ctModo"><option value="abierto">Lazo abierto (potencia fija)</option><option value="onoff" selected>Lazo cerrado · todo o nada con histéresis</option><option value="p">Lazo cerrado · proporcional (P)</option><option value="pi">Lazo cerrado · proporcional e integral (PI)</option></select>
+<div class="vrow"><div><label for="ctRef">Consigna: <b id="ctRefV">21</b> °C</label><input id="ctRef" type="range" min="15" max="25" step="0.5" value="21"></div>
+<div><label for="ctTa">Temperatura exterior Tₑ: <b id="ctTaV">10</b> °C</label><input id="ctTa" type="range" min="-5" max="15" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="ctG">Ganancia del local G: <b id="ctGV">20</b> °C</label><input id="ctG" type="range" min="10" max="40" step="1" value="20"></div>
+<div><label for="ctTau">Constante de tiempo τ: <b id="ctTauV">20</b> min</label><input id="ctTau" type="range" min="5" max="60" step="1" value="20"></div></div>
+<div class="ctAb"><label for="ctU0">Potencia fija u₀: <b id="ctU0V">55</b> %</label><input id="ctU0" type="range" min="0" max="100" step="1" value="55"></div>
+<div class="ctOn"><label for="ctH">Histéresis h: <b id="ctHV">1</b> °C</label><input id="ctH" type="range" min="0.2" max="4" step="0.1" value="1"></div>
+<div class="vrow ctPI"><div><label for="ctKc">Ganancia proporcional Kp: <b id="ctKcV">50</b> %/°C</label><input id="ctKc" type="range" min="5" max="200" step="5" value="50"></div>
+<div class="ctI"><label for="ctTi">Tiempo integral Ti: <b id="ctTiV">10</b> min</label><input id="ctTi" type="range" min="2" max="60" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="ctPe">Bajada por la ventana: <b id="ctPeV">4</b> °C</label><input id="ctPe" type="range" min="0" max="10" step="0.5" value="4"></div>
+<div><label for="ctDur">Duración del ensayo: <b id="ctDurV">160</b> min</label><input id="ctDur" type="range" min="60" max="300" step="10" value="160"></div></div>
+<div class="playbar"><button class="btn" type="button" id="ctRes">↺ Valores del ejemplo</button></div>
+<p id="ctTxt"></p>
+</div>
+<div class="card"><h3>Temperatura y potencia frente al tiempo</h3><div class="svgstage" id="ctFig"></div></div>
+</div>
+<div class="kgrid" id="ctKp"></div>
+</section>
+
+<section class="panel" id="automatizacion">
+<h2>Simulación 2 · Automatización programada</h2>
+<h3>A · Funciones lógicas de sensores y actuadores</h3>
+<p>Los sensores todo o nada dan un <b>1</b> o un <b>0</b>. El controlador combina esas entradas con una <b>función lógica</b> y decide si activa el actuador. Elige un sistema, cambia las entradas y comprueba la salida en la tabla de verdad.</p>
+<div class="lab">
+<div class="card">
+<label for="lgS">Sistema</label><select id="lgS"><option value="alarma">Alarma de una vivienda</option><option value="prensa">Prensa con mando a dos manos</option><option value="escalera">Luz de escalera conmutada</option></select>
+<div class="chkrow"><label><input type="checkbox" id="lgA"> <span id="lgAN">Sensor de presencia</span></label><label><input type="checkbox" id="lgB"> <span id="lgBN">Contacto de ventana abierta</span></label><label><input type="checkbox" id="lgC" checked> <span id="lgCN">Alarma conectada</span></label></div>
+<p id="lgTxt"></p>
+</div>
+<div class="card"><h3>Entradas, función y salida</h3><div class="svgstage" id="lgFig"></div><div class="tblwrap" id="lgTab"></div></div>
+</div>
+<div class="kgrid" id="lgKp"></div>
+<h3>B · Depósito automático con dos sondas de nivel</h3>
+<p>Una bomba llena un depósito del que se consume agua de forma continua. La bomba <b>arranca</b> cuando el agua baja de la sonda de nivel mínimo y <b>para</b> cuando llega a la de nivel máximo. Calcula los tiempos del ciclo, los arranques y la energía, y mira el GRAFCET y el programa del automatismo.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="dpA">Sección del depósito A: <b id="dpAV">2</b> m²</label><input id="dpA" type="range" min="0.5" max="10" step="0.1" value="2"></div>
+<div><label for="dpP">Potencia de la bomba: <b id="dpPV">0,75</b> kW</label><input id="dpP" type="range" min="0.25" max="5" step="0.05" value="0.75"></div></div>
+<div class="vrow"><div><label for="dpHmin">Sonda de nivel mínimo: <b id="dpHminV">0,5</b> m</label><input id="dpHmin" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+<div><label for="dpHmax">Sonda de nivel máximo: <b id="dpHmaxV">1,5</b> m</label><input id="dpHmax" type="range" min="0.5" max="3" step="0.05" value="1.5"></div></div>
+<div class="vrow"><div><label for="dpQb">Caudal de la bomba Q<sub>b</sub>: <b id="dpQbV">120</b> L/min</label><input id="dpQb" type="range" min="20" max="300" step="5" value="120"></div>
+<div><label for="dpQc">Consumo Q<sub>c</sub>: <b id="dpQcV">40</b> L/min</label><input id="dpQc" type="range" min="5" max="200" step="5" value="40"></div></div>
+<div class="playbar"><button class="btn" type="button" id="dpRes">↺ Valores del ejemplo</button></div>
+<p id="dpTxt"></p>
+</div>
+<div class="card"><h3>Nivel del agua y estado de la bomba</h3><div class="svgstage" id="dpFig"></div><details><summary>Programa del automatismo</summary><pre class="code" id="dpCod"></pre></details></div>
+</div>
+<div class="kgrid" id="dpKp"></div>
+</section>
+
+<section class="panel" id="scada">
+<h2>Simulación 3 · Supervisión (SCADA) y monitorización</h2>
+<h3>A · Monitorización de una cámara frigorífica</h3>
+<p>Un SCADA registra la temperatura de una cámara a 4 °C durante 24 horas. Configura el periodo de muestreo, las <b>alarmas alta y baja</b> y la <b>banda muerta</b>: sin banda muerta, el ruido del sensor hace que la alarma se active y se desactive muchas veces seguidas. Añade una incidencia y comprueba si el sistema la detecta.</p>
+<div class="lab">
+<div class="card">
+<label for="scEv">Incidencia</label><select id="scEv"><option value="ninguno">Sin incidencias</option><option value="puerta" selected>Puerta abierta de 14:00 a 14:30 (+5 °C)</option><option value="compresor">Fallo del compresor de 10:00 a 13:00 (+2 °C/h)</option></select>
+<div class="vrow"><div><label for="scAmp">Oscilación diaria: <b id="scAmpV">1,5</b> °C</label><input id="scAmp" type="range" min="0" max="4" step="0.1" value="1.5"></div>
+<div><label for="scRu">Ruido del sensor σ: <b id="scRuV">0,3</b> °C</label><input id="scRu" type="range" min="0" max="1.5" step="0.05" value="0.3"></div></div>
+<label for="scTs">Periodo de muestreo</label><select id="scTs"><option value="1">1 min</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select>
+<div class="vrow"><div><label for="scAH">Alarma alta AH: <b id="scAHV">8</b> °C</label><input id="scAH" type="range" min="5" max="12" step="0.5" value="8"></div>
+<div><label for="scAL">Alarma baja AL: <b id="scALV">1</b> °C</label><input id="scAL" type="range" min="-2" max="3" step="0.5" value="1"></div>
+<div><label for="scHb">Banda muerta: <b id="scHbV">0,5</b> °C</label><input id="scHb" type="range" min="0" max="2" step="0.1" value="0.5"></div></div>
+<div class="playbar"><button class="btn" type="button" id="scNew">🎲 Otra jornada</button><button class="btn" type="button" id="scRes">↺ Valores del ejemplo</button></div>
+<p id="scTxt"></p>
+</div>
+<div class="card"><h3>Tendencia de las 24 horas</h3><div class="svgstage" id="scFig"></div><details><summary>Registro de las muestras (°C)</summary><p class="qclist" id="scList"></p></details></div>
+</div>
+<div class="kgrid" id="scKp"></div>
+<h3>B · Indicadores de una línea supervisada (OEE)</h3>
+<p>El SCADA de una línea de producción cuenta el tiempo de parada, las piezas fabricadas y las defectuosas. Con esos datos calcula la <b>disponibilidad</b>, el <b>rendimiento</b> y la <b>calidad</b>, y su producto, la <b>eficiencia global del equipo</b> (OEE).</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="oeTp">Tiempo planificado: <b id="oeTpV">480</b> min</label><input id="oeTp" type="range" min="60" max="960" step="10" value="480"></div>
+<div><label for="oePar">Paradas: <b id="oeParV">45</b> min</label><input id="oePar" type="range" min="0" max="240" step="5" value="45"></div></div>
+<div class="vrow"><div><label for="oeCi">Tiempo de ciclo ideal: <b id="oeCiV">30</b> s/pieza</label><input id="oeCi" type="range" min="5" max="120" step="1" value="30"></div>
+<div><label for="oePz">Piezas fabricadas: <b id="oePzV">700</b></label><input id="oePz" type="range" min="50" max="5000" step="10" value="700"></div>
+<div><label for="oeDef">Piezas defectuosas: <b id="oeDefV">14</b></label><input id="oeDef" type="range" min="0" max="200" step="1" value="14"></div></div>
+<p id="oeTxt"></p>
+</div>
+<div class="card"><h3>Disponibilidad, rendimiento, calidad y OEE</h3><div class="svgstage" id="oeFig"></div></div>
+</div>
+<div class="kgrid" id="oeKp"></div>
+</section>
+
+<section class="panel" id="emergentes">
+<h2>Simulación 4 · Tecnologías emergentes en el control</h2>
+<h3>A · Mantenimiento predictivo con los datos de un sensor</h3>
+<p>Un sensor IoT envía cada día la <b>velocidad de vibración</b> de un motor. Con el desgaste, la vibración crece. Ajusta una <b>recta por mínimos cuadrados</b> a los datos y predice qué día se alcanzará el límite de alarma, para programar el mantenimiento antes de la avería.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="pdV0">Vibración inicial v₀: <b id="pdV0V">1,8</b> mm/s</label><input id="pdV0" type="range" min="0.5" max="4" step="0.1" value="1.8"></div>
+<div><label for="pdR">Desgaste: <b id="pdRV">0,05</b> mm/s al día</label><input id="pdR" type="range" min="0" max="0.2" step="0.005" value="0.05"></div></div>
+<div class="vrow"><div><label for="pdRu">Ruido de las medidas σ: <b id="pdRuV">0,25</b> mm/s</label><input id="pdRu" type="range" min="0" max="1" step="0.05" value="0.25"></div>
+<div><label for="pdN">Días medidos N: <b id="pdNV">30</b></label><input id="pdN" type="range" min="5" max="90" step="1" value="30"></div></div>
+<label for="pdLim">Límite de alarma: <b id="pdLimV">7,1</b> mm/s</label><input id="pdLim" type="range" min="2" max="11" step="0.1" value="7.1">
+<div class="playbar"><button class="btn" type="button" id="pdNew">🎲 Otras medidas</button><button class="btn" type="button" id="pdRes">↺ Valores del ejemplo</button></div>
+<p id="pdTxt"></p>
+</div>
+<div class="card"><h3>Medidas, recta ajustada y predicción</h3><div class="svgstage" id="pdFig"></div><details><summary>Medidas de los días 1 a N (mm/s)</summary><p class="qclist" id="pdList"></p></details></div>
+</div>
+<div class="kgrid" id="pdKp"></div>
+<h3>B · Un clasificador de averías que aprende de los datos</h3>
+<p>De cada motor se conocen la <b>temperatura</b> y la <b>vibración</b>, y si se averió. Una regla decide «avería» cuando se supera un umbral. Mueve los umbrales y observa la <b>matriz de confusión</b>, o pulsa <b>Entrenar</b>: el programa prueba todos los umbrales posibles y se queda con el que más acierta en estos datos.</p>
+<div class="lab">
+<div class="card">
+<label for="clOp">Regla</label><select id="clOp"><option value="o">Avería si T &gt; Tᵤ o V &gt; Vᵤ</option><option value="y">Avería si T &gt; Tᵤ y V &gt; Vᵤ</option></select>
+<div class="vrow"><div><label for="clT">Umbral de temperatura T<sub>u</sub>: <b id="clTV">65</b> °C</label><input id="clT" type="range" min="40" max="90" step="0.1" value="65"></div>
+<div><label for="clV">Umbral de vibración V<sub>u</sub>: <b id="clVV">4</b> mm/s</label><input id="clV" type="range" min="0" max="9" step="0.01" value="4"></div></div>
+<label for="clN">Motores del conjunto de datos: <b id="clNV">40</b></label><input id="clN" type="range" min="20" max="80" step="1" value="40">
+<div class="playbar"><button class="btn primary" type="button" id="clEnt">🧠 Entrenar</button><button class="btn" type="button" id="clNew">🎲 Otros motores</button><button class="btn" type="button" id="clRes">↺ Valores del ejemplo</button></div>
+<p id="clTxt"></p>
+</div>
+<div class="card"><h3>Motores y frontera de decisión</h3><div class="svgstage" id="clFig"></div><details><summary>Datos de los motores</summary><p class="qclist" id="clList"></p></details></div>
+</div>
+<div class="kgrid" id="clKp"></div>
+</section>
+
+<section class="panel" id="robotica">
+<h2>Simulación 5 · Robótica: modelización de movimientos</h2>
+<h3>A · Brazo robótico de dos articulaciones</h3>
+<p>Un brazo plano con dos eslabones y dos articulaciones de rotación. Con la <b>cinemática directa</b> se calcula dónde queda la pinza a partir de los ángulos; con la <b>inversa</b>, los ángulos que hay que dar para llevar la pinza a un punto. La zona sombreada es el <b>espacio de trabajo</b>.</p>
+<div class="lab">
+<div class="card">
+<label for="rbModo">Problema</label><select id="rbModo"><option value="directa">Cinemática directa (ángulos → posición)</option><option value="inversa">Cinemática inversa (posición → ángulos)</option></select>
+<div class="vrow"><div><label for="rbL1">Eslabón 1 L₁: <b id="rbL1V">20</b> cm</label><input id="rbL1" type="range" min="5" max="40" step="1" value="20"></div>
+<div><label for="rbL2">Eslabón 2 L₂: <b id="rbL2V">15</b> cm</label><input id="rbL2" type="range" min="5" max="40" step="1" value="15"></div></div>
+<div class="vrow rbDir"><div><label for="rbT1">Ángulo del hombro θ₁: <b id="rbT1V">45</b>°</label><input id="rbT1" type="range" min="0" max="180" step="1" value="45"></div>
+<div><label for="rbT2">Ángulo del codo θ₂: <b id="rbT2V">60</b>°</label><input id="rbT2" type="range" min="-150" max="150" step="1" value="60"></div></div>
+<div class="vrow rbInv" hidden><div><label for="rbX">Destino x: <b id="rbXV">20</b> cm</label><input id="rbX" type="range" min="-80" max="80" step="0.5" value="20"></div>
+<div><label for="rbY">Destino y: <b id="rbYV">15</b> cm</label><input id="rbY" type="range" min="0" max="80" step="0.5" value="15"></div>
+<div><label for="rbCodo">Configuración</label><select id="rbCodo"><option value="abajo">Codo abajo (θ₂ &gt; 0)</option><option value="arriba">Codo arriba (θ₂ &lt; 0)</option></select></div></div>
+<div class="playbar"><button class="btn" type="button" id="rbRes">↺ Valores del ejemplo</button></div>
+<p id="rbTxt"></p>
+</div>
+<div class="card"><h3>Brazo y espacio de trabajo</h3><div class="svgstage" id="rbFig"></div></div>
+</div>
+<div class="kgrid" id="rbKp"></div>
+<h3>B · Motores paso a paso de las articulaciones</h3>
+<p>Cada articulación la mueve un <b>motor paso a paso</b> con una reductora. El programa envía un número de <b>pasos</b>: calcula cuántos hacen falta para girar un ángulo, la resolución, el error de posicionamiento y el tiempo del movimiento.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="ppA">Ángulo de paso del motor α</label><select id="ppA"><option value="1.8" selected>1,8° (200 pasos/vuelta)</option><option value="0.9">0,9° (400 pasos/vuelta)</option><option value="7.5">7,5° (48 pasos/vuelta)</option><option value="15">15° (24 pasos/vuelta)</option></select></div>
+<div><label for="ppM">Micropasos por paso</label><select id="ppM"><option value="1">1 (paso completo)</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option></select></div></div>
+<div class="vrow"><div><label for="ppI">Reducción i: <b id="ppIV">5</b></label><input id="ppI" type="range" min="1" max="50" step="1" value="5"></div>
+<div><label for="ppD">Giro de la articulación Δθ: <b id="ppDV">90</b>°</label><input id="ppD" type="range" min="1" max="360" step="0.5" value="90"></div>
+<div><label for="ppF">Frecuencia de pasos f: <b id="ppFV">400</b> pasos/s</label><input id="ppF" type="range" min="50" max="2000" step="10" value="400"></div></div>
+</div>
+<div class="card"><div class="kgrid" id="ppKp"></div><p id="ppTxt"></p></div>
+</div>
+<h3>C · Robot móvil de tracción diferencial</h3>
+<p>Un robot con dos ruedas motrices independientes se dirige cambiando la velocidad de cada rueda: si giran igual avanza en línea recta, si no, describe una curva. Programa las velocidades y el tiempo y predice dónde acaba.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="dfR">Radio de las ruedas r: <b id="dfRV">3,3</b> cm</label><input id="dfR" type="range" min="2" max="8" step="0.1" value="3.3"></div>
+<div><label for="dfB">Distancia entre ruedas b: <b id="dfBV">14</b> cm</label><input id="dfB" type="range" min="8" max="30" step="0.5" value="14"></div></div>
+<div class="vrow"><div><label for="dfI">Rueda izquierda n<sub>I</sub>: <b id="dfIV">40</b> rpm</label><input id="dfI" type="range" min="-120" max="120" step="1" value="40"></div>
+<div><label for="dfD">Rueda derecha n<sub>D</sub>: <b id="dfDV">60</b> rpm</label><input id="dfD" type="range" min="-120" max="120" step="1" value="60"></div>
+<div><label for="dfT">Tiempo t: <b id="dfTV">5</b> s</label><input id="dfT" type="range" min="1" max="20" step="0.5" value="5"></div></div>
+<div class="playbar"><button class="btn" type="button" id="dfRes">↺ Valores del ejemplo</button></div>
+<p id="dfTxt"></p>
+</div>
+<div class="card"><h3>Trayectoria vista desde arriba</h3><div class="svgstage" id="dfFig"></div></div>
+</div>
+<div class="kgrid" id="dfKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo: respuesta de primer orden, ciclo de un depósito, OEE, recta de tendencia y predicción, cinemática directa de un brazo y pasos de un motor. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🌡️ Primer orden</h3><div class="vrow"><div><label for="c1a">T inicial (°C)</label><input id="c1a" type="text" value="10" inputmode="decimal"></div><div><label for="c1d">Salto final ΔT (°C)</label><input id="c1d" type="text" value="11" inputmode="decimal"></div><div><label for="c1u">τ (min)</label><input id="c1u" type="text" value="20" inputmode="decimal"></div><div><label for="c1t">t (min)</label><input id="c1t" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>💧 Ciclo de un depósito</h3><div class="vrow"><div><label for="c2a">A (m²)</label><input id="c2a" type="text" value="2" inputmode="decimal"></div><div><label for="c2h">Δh entre sondas (m)</label><input id="c2h" type="text" value="1" inputmode="decimal"></div><div><label for="c2b">Q bomba (L/min)</label><input id="c2b" type="text" value="120" inputmode="decimal"></div><div><label for="c2c">Q consumo (L/min)</label><input id="c2c" type="text" value="40" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🏭 OEE</h3><div class="vrow"><div><label for="c3t">T planificado (min)</label><input id="c3t" type="text" value="480" inputmode="decimal"></div><div><label for="c3p">Paradas (min)</label><input id="c3p" type="text" value="45" inputmode="decimal"></div><div><label for="c3c">Ciclo ideal (s)</label><input id="c3c" type="text" value="30" inputmode="decimal"></div><div><label for="c3n">Piezas</label><input id="c3n" type="text" value="700" inputmode="decimal"></div><div><label for="c3d">Defectuosas</label><input id="c3d" type="text" value="14" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📈 Tendencia y predicción</h3><label for="c4l">Medidas de los días 1, 2, 3… separadas por punto y coma</label><input id="c4l" type="text" value="2,1; 2,3; 2,2; 2,6; 2,7; 2,9; 3,0" inputmode="text"><label for="c4m">Límite</label><input id="c4m" type="text" value="7,1" inputmode="decimal"><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🦾 Cinemática directa 2R</h3><div class="vrow"><div><label for="c5a">L₁ (cm)</label><input id="c5a" type="text" value="20" inputmode="decimal"></div><div><label for="c5b">L₂ (cm)</label><input id="c5b" type="text" value="15" inputmode="decimal"></div><div><label for="c5c">θ₁ (°)</label><input id="c5c" type="text" value="30" inputmode="decimal"></div><div><label for="c5d">θ₂ (°)</label><input id="c5d" type="text" value="45" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>⚙️ Motor paso a paso</h3><div class="vrow"><div><label for="c6a">α (°)</label><input id="c6a" type="text" value="1,8" inputmode="decimal"></div><div><label for="c6m">Micropasos</label><input id="c6m" type="text" value="8" inputmode="decimal"></div><div><label for="c6i">Reducción i</label><input id="c6i" type="text" value="3" inputmode="decimal"></div><div><label for="c6d">Δθ (°)</label><input id="c6d" type="text" value="120" inputmode="decimal"></div><div><label for="c6f">f (pasos/s)</label><input id="c6f" type="text" value="800" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

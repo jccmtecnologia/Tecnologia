@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "tecnologia-sostenible",
+ "icon": "🌱",
+ "title": "Laboratorio de Tecnología Sostenible",
+ "short": "Tecnología sostenible",
+ "printHead": "Tecnología y Digitalización · Bloque E Tecnología sostenible",
+ "block": "E",
+ "card": "Inventa y mide con criterio: un horno solar con pruebas justas, reparar o cambiar, el circuito de los materiales, cómo ir al instituto, el efecto rebote, un consejo de ética para tecnologías emergentes, la brecha digital y un plan con metas para 2030.",
+ "saberes": "E. Desarrollo tecnológico: creatividad, innovación, investigación, obsolescencia e impacto social y ambiental. Ética y aplicaciones de las tecnologías emergentes. Tecnología sostenible y valoración crítica de la contribución a los Objetivos de Desarrollo Sostenible.",
+ "criterio": "7.1 y 7.2",
+ "docTitle": "Laboratorio de Tecnología Sostenible · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque E de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): historia de los inventos, investigación, difusión de innovaciones, obsolescencia, reparación, economía circular, impacto, transporte, efecto rebote, tecnologías emergentes, ética, brecha digital y ODS, con teoría, test y retos.",
+ "h1": "🌱 Laboratorio de Tecnología Sostenible",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque E. Inventar cosas que ayuden a las personas y que quepan en el planeta.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque E<br>Uso educativo. El pueblo, el instituto y los precios son inventados. Los consumos, las emisiones y los ahorros son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría E"},
+  {"id": "innovar", "label": "Innovar"},
+  {"id": "durar", "label": "Durar"},
+  {"id": "impacto", "label": "Impacto"},
+  {"id": "emergentes", "label": "Emergentes y ética"},
+  {"id": "ods", "label": "ODS"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Tecnología sostenible",
+  "p": "Historia de los inventos, creatividad, investigación, difusión, obsolescencia, reparación, economía circular, impactos, efecto rebote, tecnologías emergentes, ética, brecha digital y Objetivos de Desarrollo Sostenible, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["tso.js"],
+ "scripts": ["util.js", "tso.js", "figs.js", "sims_innovar.js", "sims_durar.js", "sims_impacto.js", "sims_emergentes.js", "sims_ods.js", "sims_calculos.js"]
+}

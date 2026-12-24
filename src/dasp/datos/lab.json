@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "datos",
+ "icon": "🔐",
+ "title": "Laboratorio de Datos y su Protección",
+ "short": "Datos y su protección",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA5 Datos y su protección",
+ "block": "5",
+ "card": "Del dato a la información y su ciclo de vida, características del big data, un proyecto de ciencia de datos para detectar una fuga de aire, almacenaje y copias en la nube, medidas de ciberseguridad con presupuesto y datos personales en la empresa.",
+ "saberes": "RA5 · Evalúa la importancia de los datos, así como su protección en una economía digital globalizada, definiendo sistemas de seguridad y ciberseguridad tanto a nivel de equipo/sistema, como globales.",
+ "criterio": "5.a a 5.i",
+ "docTitle": "Laboratorio de Datos y su Protección · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA5 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): dato e información, calidad y ciclo de vida del dato, big data, etapas de la ciencia de datos, almacenaje y copias en la nube, ciberseguridad y protección de datos personales, con teoría, test y retos.",
+ "h1": "🔐 Laboratorio de Datos y su Protección",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA5. Convierte lecturas sueltas en decisiones y aprende a guardarlas y protegerlas.",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA5<br>Uso educativo. Las empresas y los datos son ficticios; los precios, las probabilidades y las pérdidas son orientativos. No es asesoramiento jurídico.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA5"},
+  {"id": "informacion", "label": "Dato e información"},
+  {"id": "bigdata", "label": "Big data"},
+  {"id": "ciencia", "label": "Ciencia de datos"},
+  {"id": "guardar", "label": "Guardar en la nube"},
+  {"id": "seguridad", "label": "Seguridad"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Datos y su protección",
+  "p": "Dato e información, ciclo de vida y calidad, big data y su relación con el análisis y la inteligencia artificial, ciencia de datos, almacenaje en la nube, ciberseguridad de equipo, de sistema y global, y regulación, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["dat.js"],
+ "scripts": ["util.js", "dat.js", "figs.js", "sims_informacion.js", "sims_bigdata.js", "sims_ciencia.js", "sims_guardar.js", "sims_seguridad.js", "sims_calculos.js"]
+}

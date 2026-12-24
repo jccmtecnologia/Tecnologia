@@ -1,0 +1,494 @@
+{
+ "esquema": "f2.correspondencias.v1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "correspondencias": [
+  {
+   "id": "corr-0001",
+   "actividad": "lab:electronica",
+   "elemento": "clm-d82-2022.pror.4.cr.2.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Resistencia de un LED, divisor de tensión con sensores, transistor para un motor y puertas lógicas",
+    "Umbral y margen para que un sensor decida sin parpadeos",
+    "Seis averías de montaje y su causa"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Montar los circuitos con componentes reales",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Estructuras y mecanismos",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "El laboratorio aporta la parte eléctrica y electrónica de un sistema automático. Las estructuras y los mecanismos no se trabajan aquí.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0002",
+   "actividad": "lab:electronica",
+   "elemento": "clm-d82-2022.pror.4.cr.4.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Uso de cinco simuladores: señales, LED, sensores, motor y puertas lógicas",
+    "Para qué sirve simular antes de montar"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Investigar en fuentes de información sobre las herramientas de simulación",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se usan simuladores en cada actividad y se explica cuándo conviene hacerlo, pero no se pide buscar ni comparar programas de simulación.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0003",
+   "actividad": "lab:electronica",
+   "elemento": "clm-d82-2022.pror.4.cr.4.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir los valores de un circuito e interpretar el resultado de la simulación",
+    "Localizar una avería con las medidas del simulador",
+    "Relacionar la gráfica de una señal con lo que guarda la placa"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comparar la simulación con un montaje propio",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El alumnado ajusta los valores, interpreta los resultados y busca una solución que funcione. La comparación con un montaje real se hace en el taller.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0004",
+   "actividad": "lab:programacion",
+   "elemento": "clm-d82-2022.pror.4.cr.2.4",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Dividir una tarea en pasos y buscar patrones con bloques y diagramas de flujo",
+    "Mejorar un programa: repetir en lugar de copiar y no parar la placa con esperas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar la repercusión de la robótica en el entorno",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se aplica el pensamiento computacional a las tareas de un robot. Su repercusión en el entorno se aborda en el laboratorio de robótica sostenible.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0005",
+   "actividad": "lab:programacion",
+   "elemento": "clm-d82-2022.pror.4.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Programar con bloques y con código, y relacionar los dos",
+    "Estructura de un programa de Arduino, tipos de datos e instrucciones de la placa",
+    "Probar programas en una placa simulada con puerto serie"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Usar un entorno de programación real y cargar el programa en una placa",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practican el lenguaje y el funcionamiento de la placa en un entorno simulado. La carga en una placa física queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0006",
+   "actividad": "lab:programacion",
+   "elemento": "clm-d82-2022.pror.4.cr.3.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Resolver misiones con secuencias, condiciones y repeticiones",
+    "Diagramas de flujo, variables y operadores",
+    "Probar y depurar programas",
+    "Controlar un robot simulado desde una app"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Resolver un problema con un prototipo propio",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las cinco simulaciones piden resolver problemas de control con los elementos básicos de programación. El prototipo propio se hace en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0007",
+   "actividad": "lab:automatizacion",
+   "elemento": "clm-d82-2022.pror.4.cr.2.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Elegir sensores y actuadores para ocho necesidades",
+    "Medir distancias con ultrasonidos y vueltas con un codificador",
+    "Grados de libertad y alcance de un brazo de dos piezas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir la solución con materiales reales",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Cálculo de estructuras",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se combinan sensores, actuadores y articulaciones en soluciones simuladas. No se calculan estructuras ni se construye el sistema.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0008",
+   "actividad": "lab:automatizacion",
+   "elemento": "clm-d82-2022.pror.4.cr.2.3",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Automatismos en lazo abierto y en lazo cerrado",
+    "Control simulado de un robot de dos ruedas y de un brazo",
+    "Elección de los componentes de un sistema automático"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir el robot y ponerlo en marcha con normas de seguridad",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Normas de seguridad y salud en la construcción",
+     "motivo": "solo-conocimiento"
+    }
+   ],
+   "justificacion": "Se controlan y simulan sistemas autónomos y se eligen sus componentes. La seguridad se estudia en la teoría, sin práctica propia.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0009",
+   "actividad": "lab:automatizacion",
+   "elemento": "clm-d82-2022.pror.4.cr.2.4",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Decidir si una tarea pide una regla, aprendizaje o big data",
+    "Entrenar un clasificador con ejemplos y medir sus aciertos",
+    "Comparar formas de comunicación para una flota de robots"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar la repercusión de estas soluciones en el entorno",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se aplica el pensamiento computacional a la inteligencia artificial y a la comunicación entre robots. Su repercusión se aborda en robótica sostenible.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0010",
+   "actividad": "lab:diseno",
+   "elemento": "clm-d82-2022.pror.4.cr.2.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Modelar piezas en 3D con formas básicas y exportarlas a STL",
+    "Vistas, cotas y escalas",
+    "Orientación, soportes, relleno y fallos de la impresión 3D",
+    "Holguras, uniones con pestañas y elección de la técnica de fabricación"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Imprimir la pieza, comprobarla y montarla en el sistema final",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practica todo el proceso de diseño y preparación de una pieza. La impresión y el montaje se hacen con las máquinas del centro.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0011",
+   "actividad": "lab:sostenible",
+   "elemento": "clm-d82-2022.pror.4.cr.5.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Valorar ocho fuentes de información",
+    "Contrastar un dato entre varias fuentes",
+    "Completar una ficha de investigación con sus fuentes"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Buscar documentación real en internet",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practican la selección y el contraste de información con casos inventados. La búsqueda en fuentes reales se hace fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "F",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0012",
+   "actividad": "lab:sostenible",
+   "elemento": "clm-d82-2022.pror.4.cr.5.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Efecto de la automatización en materiales, energía y agua",
+    "Lo que ahorra y lo que gasta la inteligencia artificial",
+    "Relación con los Objetivos de Desarrollo Sostenible y detección del ecopostureo"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Investigar un caso real del entorno",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analizan alternativas y repercusiones con datos inventados u orientativos. El estudio de un caso real queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "F",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0013",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.pror.4.cr.1.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Generar y ordenar ideas para un proyecto",
+    "Repartir tareas y planificar un calendario con sorpresas",
+    "Responder a conflictos y dar opiniones que ayuden, en situaciones escritas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Colaborar, respetar y participar en un grupo real",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Mostrar motivación e interés durante el proyecto",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se trabajan la ideación, la planificación y las respuestas a situaciones de grupo. Las actitudes solo se pueden observar en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0014",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.pror.4.cr.1.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Plantear bien un problema del centro o del entorno",
+    "Diseñar un sistema que mide, decide y actúa",
+    "Ajustar y probar un sistema de ventilación simulado"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir y probar la solución en el centro",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El alumnado define un problema, idea un sistema de control y lo ajusta en una simulación. El prototipo real se hace en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  }
+ ],
+ "scorm": [
+  {
+   "actividad": "scorm:electronica",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.2.1",
+    "clm-d82-2022.pror.4.cr.4.1",
+    "clm-d82-2022.pror.4.cr.4.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:programacion",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.2.4",
+    "clm-d82-2022.pror.4.cr.3.1",
+    "clm-d82-2022.pror.4.cr.3.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:automatizacion",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.2.1",
+    "clm-d82-2022.pror.4.cr.2.4"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:diseno",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.2.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:sostenible",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.5.1",
+    "clm-d82-2022.pror.4.cr.5.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:proyecto",
+   "recomendada": [
+    "clm-d82-2022.pror.4.cr.1.1",
+    "clm-d82-2022.pror.4.cr.1.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  }
+ ]
+}

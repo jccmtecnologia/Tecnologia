@@ -1,0 +1,148 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p><b>Rocinante</b> ya tiene sensores y motores, pero no sabe qué hacer con ellos. Un robot no adivina: obedece. Programar es explicarle un plan <b>tan claro que no quepan dudas</b>. Aquí vas a darle órdenes con bloques, a dibujar sus decisiones, a escribir código de verdad y a manejarlo desde un móvil.</p>
+<div class="grid">
+<div class="card"><h3>🧩 Bloques</h3><p>Cuatro misiones en el almacén. La última hay que resolverla sin saber cómo es el mapa.</p><div class="formula">repetir · decidir · agrupar</div></div>
+<div class="card"><h3>🔷 Diagramas</h3><p>Sigue un algoritmo paso a paso y mira cómo cambian sus variables.</p><div class="formula">leer → ¿…? → actuar</div></div>
+<div class="card"><h3>📦 Datos y condiciones</h3><p>Descubre por qué 30 000 + 10 000 puede dar −25 536.</p><div class="formula">int: de −32 768 a 32 767</div></div>
+<div class="card"><h3>📟 Placa y móvil</h3><p>Escribe programas de Arduino, ejecútalos y manda órdenes desde una app.</p><div class="formula">setup( ) una vez · loop( ) siempre</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>El ordenador hace <b>lo que dices</b>, no lo que querías decir.</li>
+<li>Divide el problema: primero que avance, luego que gire, después que decida.</li>
+<li>Equivocarse es parte del trabajo. Lo importante es <b>encontrar la línea</b> y entender por qué.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría D</b>: recorrido por los cinco saberes del bloque.</li>
+<li>Los circuitos se estudian en el bloque C, y los robots completos, en el bloque E.</li></ul></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Para seguir practicando</h3>
+<p>El <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=arduino-parpadeo" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> une la misma placa con un circuito que puedes cablear. Necesita conexión a internet. La placa es <b>virtual</b>: no se ha comparado con una placa física.</p></div>
+</section>
+
+<section class="panel" id="bloques">
+<h2>Simulación 1 · Bloques</h2>
+<p>Construye el programa tocando los bloques. Se añaden <b>detrás del que esté señalado</b>. Si señalas «dentro», se meten dentro del bucle o de la condición.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="blM">Misión</label><select id="blM"><option value="0">1 · El pasillo</option><option value="1">2 · La ronda</option><option value="2">3 · La escalera</option><option value="3">4 · El almacén desconocido</option></select></div>
+<div><label for="blW">Mapa</label><select id="blW"><option value="0">mapa 1</option></select></div></div>
+<p id="blEn"></p>
+<div class="vrow"><div><label for="blN">Veces que se repite</label><select id="blN"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
+<div><label for="blC">Condición</label><select id="blC"><option value="pared">hay pared delante</option><option value="libre">el camino está libre</option><option value="nometa">no ha llegado a la meta</option><option value="derlibre">hay hueco a la derecha</option><option value="izlibre">hay hueco a la izquierda</option></select></div></div>
+<div class="pal" id="blPal"><button class="btn" type="button" data-b="av">⬆ Avanza</button><button class="btn" type="button" data-b="iz">↺ Izquierda</button><button class="btn" type="button" data-b="de">↻ Derecha</button><button class="btn" type="button" data-b="re">🔁 Repite</button><button class="btn" type="button" data-b="mi">⏳ Mientras</button><button class="btn" type="button" data-b="si">❓ Si… si no</button><button class="btn" type="button" data-b="fn">🧩 Función</button></div>
+<div class="playbar"><button class="btn" type="button" id="blUp">▲ Subir</button><button class="btn" type="button" id="blDn">▼ Bajar</button><button class="btn" type="button" id="blDel">🗑 Quitar</button><button class="btn" type="button" id="blCl">Vaciar</button></div>
+<div class="blq" id="blProg"></div></div>
+<div class="card"><h3>El almacén</h3><div class="svgstage" id="blFig"></div>
+<div class="playbar"><button class="btn primary" type="button" id="blRun">▶ Ejecutar</button><button class="btn" type="button" id="blStep">⏭ Un paso</button><button class="btn" type="button" id="blRes">⏮ Al principio</button></div>
+<div class="playbar"><button class="btn primary" type="button" id="blChk">✔ Comprobar la misión</button><button class="btn" type="button" id="blTip">💡 Pista</button></div>
+<p id="blTxt" role="status"></p><h3>El mismo programa, en código</h3><pre class="code" id="blCod" tabindex="0" aria-label="Programa en código"></pre></div></div>
+<div class="kgrid" id="blKp"></div>
+</section>
+
+<section class="panel" id="flujo">
+<h2>Simulación 2 · Diagramas de flujo</h2>
+<h3>A · ¿Qué símbolo toca?</h3>
+<p>Un diagrama de flujo dibuja un algoritmo. La <b>forma</b> de cada caja dice qué tipo de paso es.</p>
+<div class="card"><h3>Seis pasos</h3><div id="sfBox"></div><div class="playbar"><button class="btn primary" type="button" id="sfChk">✔ Comprobar</button><button class="btn" type="button" id="sfRes">↺ Empezar de nuevo</button></div><p id="sfOut" role="status"></p></div>
+<h3>B · Sigue el algoritmo</h3>
+<p>Elige un diagrama y sus datos. Antes de cada paso, di en voz alta a qué caja irá.</p>
+<div class="lab"><div class="card">
+<label for="flK">Diagrama</label><select id="flK"><option value="0">Ventilador de dos velocidades</option><option value="1">Seguir una línea negra</option><option value="2">Cargar cajas sin pasarse</option></select>
+<div id="flE0"><label for="flT">Temperatura: <b id="flTV">26</b> °C</label><input id="flT" type="range" min="15" max="40" step="0.5" value="26"></div>
+<div id="flE1" class="chkrow" hidden><label for="flI"><input type="checkbox" id="flI"> <span>Sensor izquierdo: ve negro (I = 1)</span></label><label for="flD"><input type="checkbox" id="flD"> <span>Sensor derecho: ve negro (D = 1)</span></label></div>
+<div id="flE2" hidden><label for="flP">Peso de cada caja: <b id="flPV">4</b> kg</label><input id="flP" type="range" min="1" max="12" step="1" value="4"><label for="flX">Carga máxima: <b id="flXV">15</b> kg</label><input id="flX" type="range" min="5" max="40" step="1" value="15"></div>
+<div class="playbar"><button class="btn primary" type="button" id="flStep">⏭ Paso</button><button class="btn" type="button" id="flEnd">⏩ Hasta el final</button><button class="btn" type="button" id="flRes">⏮ Al principio</button></div>
+<p id="flTxt" role="status"></p><h3>Traza</h3><div class="tblwrap tt" id="flTab"></div></div>
+<div class="card"><h3>Diagrama</h3><div class="svgstage" id="flFig"></div></div></div>
+<div class="kgrid" id="flKp"></div>
+</section>
+
+<section class="panel" id="datos">
+<h2>Simulación 3 · Datos y condiciones</h2>
+<h3>A · Cada dato en su cajón</h3>
+<p>Una variable es un cajón con nombre, y su <b>tipo</b> decide el tamaño. Si el resultado no cabe, la placa no avisa: guarda otra cosa.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="tiT">Tipo</label><select id="tiT"><option value="byte">byte</option><option value="int" selected>int</option><option value="uint">unsigned int</option><option value="long">long</option><option value="float">float</option></select></div>
+<div><label for="tiO">Operación</label><select id="tiO"><option value="+">+ suma</option><option value="-">− resta</option><option value="*">* producto</option><option value="/">/ división</option><option value="%">% resto</option></select></div></div>
+<div class="vrow"><div><label for="tiA">Valor de a</label><input id="tiA" type="text" inputmode="decimal" value="30000"></div><div><label for="tiB">Valor de b</label><input id="tiB" type="text" inputmode="decimal" value="10000"></div></div>
+<div class="playbar"><button class="btn" type="button" data-ti="int,30000,+,10000">30000 + 10000</button><button class="btn" type="button" data-ti="byte,250,+,10">250 + 10</button><button class="btn" type="button" data-ti="int,7,/,2">7 / 2</button><button class="btn" type="button" data-ti="float,7,/,2">7,0 / 2,0</button><button class="btn" type="button" data-ti="int,17,%,5">17 % 5</button></div>
+<p id="tiTxt" role="status"></p><h3>Programa que se ejecuta</h3><pre class="code" id="tiCod" tabindex="0" aria-label="Programa de la operación"></pre></div>
+<div class="card"><h3>Lo que guarda la placa</h3><div class="kgrid" id="tiKp"></div><div class="svgstage" id="tiFig"></div></div></div>
+<h3>B · El detector de situaciones</h3>
+<p>Une dos comparaciones con <b>Y</b> u <b>O</b> y mueve los sensores. La condición entera vale verdadero (1) o falso (0).</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="coD">Distancia: <b id="coDV">35</b> cm</label><input id="coD" type="range" min="0" max="100" step="1" value="35"></div><div><label for="coL">Luz: <b id="coLV">250</b></label><input id="coL" type="range" min="0" max="1023" step="1" value="250"></div></div>
+<div class="vrow"><div><label for="co1">Distancia…</label><select id="co1"><option value="&lt;">&lt; menor que</option><option value="&gt;">&gt; mayor que</option><option value="&lt;=">&lt;= menor o igual</option><option value="&gt;=">&gt;= mayor o igual</option><option value="==">== igual a</option><option value="!=">!= distinta de</option></select></div><div><label for="coU">Valor (cm)</label><input id="coU" type="text" inputmode="numeric" value="20"></div></div>
+<div class="vrow"><div><label for="co2">Luz…</label><select id="co2"><option value="&lt;">&lt; menor que</option><option value="&gt;">&gt; mayor que</option><option value="&lt;=">&lt;= menor o igual</option><option value="&gt;=">&gt;= mayor o igual</option><option value="==">== igual a</option><option value="!=">!= distinta de</option></select></div><div><label for="coW">Valor (0 a 1023)</label><input id="coW" type="text" inputmode="numeric" value="300"></div></div>
+<label for="coJ">Unión</label><select id="coJ"><option value="&amp;&amp;">Y (&amp;&amp;): se cumplen las dos</option><option value="||">O (||): se cumple alguna</option></select>
+<div class="ejes"><label for="coN1"><input type="checkbox" id="coN1"> <span>Negar la primera (!)</span></label><label for="coN2"><input type="checkbox" id="coN2"> <span>Negar la segunda (!)</span></label></div></div>
+<div class="card"><h3>La condición</h3><pre class="code" id="coCod" tabindex="0" aria-label="Condición en código"></pre><p id="coTxt" role="status"></p><div class="kgrid" id="coKp"></div></div></div>
+<h3>C · De la frase a la condición</h3>
+<p>Lee lo que debe hacer Rocinante y elige la condición que lo dice.</p>
+<div class="card"><h3>Seis frases</h3><div id="cnBox"></div><div class="playbar"><button class="btn primary" type="button" id="cnChk">✔ Comprobar</button><button class="btn" type="button" id="cnRes">↺ Empezar de nuevo</button></div><p id="cnOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="placa">
+<h2>Simulación 4 · La placa</h2>
+<h3>A · ¿Qué instrucción hace falta?</h3>
+<p>Antes de escribir, conviene saber qué ofrece la placa. Empareja cada tarea con su instrucción.</p>
+<div class="card"><h3>Ocho tareas</h3><div id="inBox"></div><div class="playbar"><button class="btn primary" type="button" id="inChk">✔ Comprobar</button><button class="btn" type="button" id="inRes">↺ Empezar de nuevo</button></div><p id="inOut" role="status"></p></div>
+<h3>B · Escribe y ejecuta</h3>
+<p>Esta placa virtual entiende Arduino. Tiene tres luces, un pulsador con <code>INPUT_PULLUP</code> (apretado = LOW) y un mando. Carga un ejemplo, <b>cámbialo</b> y ejecútalo.</p>
+<div class="lab"><div class="card">
+<label for="paP">Ejemplo</label><select id="paP"><option value="parp">Parpadeo</option><option value="sema">Semáforo con una función</option><option value="puls">Contador de cajas</option><option value="pot">Faro con mando</option><option value="roto">Programa con tres errores</option></select>
+<p id="paHint"></p><label for="paC">Programa</label><textarea id="paC" class="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="paRun">▶ Ejecutar</button><button class="btn" type="button" id="paStop">⏸ Pausa</button><button class="btn" type="button" id="paAdv">⏩ Avanzar 0,5 s</button><button class="btn" type="button" id="paRes">↺ Recuperar el ejemplo</button></div>
+<div id="paTxt" role="status"></div></div>
+<div class="card"><h3>Placa y componentes</h3><div class="svgstage" id="paFig"></div>
+<div class="chkrow"><label for="paB"><input type="checkbox" id="paB"> <span>Pulsador apretado (pin 2)</span></label></div>
+<label for="paV">Mando en A0: <b id="paVV">512</b></label><input id="paV" type="range" min="0" max="1023" step="1" value="512">
+<h3>Puerto serie</h3><div class="serie" id="paSer" tabindex="0" aria-label="Texto del puerto serie"></div><div class="kgrid" id="paKp"></div></div></div>
+<h3>C · Esperar sin quedarse ciego</h3>
+<p>Dos programas hacen parpadear un LED y cuentan las veces que se aprieta un botón. Uno espera con <code>delay</code>; el otro mira el reloj con <code>millis</code>. En 20 segundos se aprieta <b>10 veces</b>.</p>
+<div class="lab"><div class="card">
+<label for="deT">Tiempo encendido y apagado: <b id="deTV">500</b> ms</label><input id="deT" type="range" min="50" max="1500" step="50" value="500">
+<label for="deD">Duración de cada pulsación: <b id="deDV">150</b> ms</label><input id="deD" type="range" min="50" max="1000" step="50" value="150">
+<div class="playbar"><button class="btn" type="button" id="deNew">🎲 Otras pulsaciones</button><button class="btn" type="button" id="deRes">↺ Valores del ejemplo</button></div><p id="deTxt" role="status"></p><details><summary>Ver cuándo se aprieta (ms)</summary><p class="qclist" id="deLis"></p></details></div>
+<div class="card"><h3>Los seis primeros segundos</h3><div class="svgstage" id="deFig"></div><p class="muted">Cada raya es una mirada al botón; en verde, las que lo encuentran apretado. El segundo programa mira cada 10 ms: se dibuja una de cada seis.</p><div class="kgrid" id="deKp"></div></div></div>
+<div class="grid"><details class="card"><summary>Programa con delay</summary><pre class="code" id="deC1" tabindex="0" aria-label="Programa con delay"></pre></details><details class="card"><summary>Programa con millis</summary><pre class="code" id="deC2" tabindex="0" aria-label="Programa con millis"></pre></details></div>
+</section>
+
+<section class="panel" id="movil">
+<h2>Simulación 5 · App móvil</h2>
+<h3>A · Las piezas de una app</h3>
+<p>Una app no empieza y termina: <b>espera eventos</b>. Elige el componente que resuelve cada necesidad.</p>
+<div class="card"><h3>Siete necesidades</h3><div id="apBox"></div><div class="playbar"><button class="btn primary" type="button" id="apChk">✔ Comprobar</button><button class="btn" type="button" id="apRes">↺ Empezar de nuevo</button></div><p id="apOut" role="status"></p></div>
+<h3>B · El mando de Rocinante</h3>
+<p>Cada botón envía un mensaje corto: una letra, un número y un <b>punto y coma</b> que marca el final. El programa del robot lo lee carácter a carácter.</p>
+<div class="lab"><div class="card"><h3>La app</h3>
+<label for="moV">Velocidad: <b id="moVV">120</b></label><input id="moV" type="range" min="0" max="255" step="5" value="120">
+<div class="mando"><span></span><button class="btn primary" type="button" data-mo="A">⬆ Adelante</button><span></span><button class="btn" type="button" data-mo="I">↺ Izq.</button><button class="btn" type="button" data-mo="P">■ Parar</button><button class="btn" type="button" data-mo="D">↻ Der.</button></div>
+<div class="chkrow"><label for="moF"><input type="checkbox" id="moF" checked> <span>Terminar cada mensaje con «;»</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="moRes">↺ Reiniciar el robot</button></div><p id="moTxt" role="status"></p><h3>Respuesta del robot</h3><div class="serie" id="moSer" tabindex="0" aria-label="Respuestas del robot"></div></div>
+<div class="card"><h3>El robot</h3><div class="svgstage" id="moFig"></div><div class="kgrid" id="moKp"></div><details><summary>Programa del robot</summary><pre class="code" id="moCod" tabindex="0" aria-label="Programa del robot"></pre></details></div></div>
+<h3>C · ¿Cuántos mensajes caben?</h3>
+<p>Si la app manda la velocidad sin parar, los mensajes pueden llegar más deprisa de lo que el robot los atiende. Entonces obedece <b>tarde</b>.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="caB">Velocidad del canal</label><select id="caB"><option value="1200">1200 baudios</option><option value="2400">2400 baudios</option><option value="9600" selected>9600 baudios</option><option value="57600">57 600 baudios</option><option value="115200">115 200 baudios</option></select></div>
+<div><label for="caL">Caracteres por mensaje: <b id="caLV">5</b></label><input id="caL" type="range" min="2" max="40" step="1" value="5"></div></div>
+<label for="caT">La app envía un mensaje cada <b id="caTV">50</b> ms</label><input id="caT" type="range" min="10" max="500" step="10" value="50">
+<label for="caP">El robot tarda en atenderlo <b id="caPV">100</b> ms</label><input id="caP" type="range" min="0" max="300" step="5" value="100">
+<div class="playbar"><button class="btn" type="button" id="caRes">↺ Valores del ejemplo</button></div><p id="caTxt" role="status"></p></div>
+<div class="card"><h3>Diez segundos de mensajes</h3><div class="svgstage" id="caFig"></div></div></div>
+<div class="kgrid" id="caKp"></div>
+<p class="muted">Modelo simplificado: 10 bits por carácter y cola sin límite. En una placa real la cola es pequeña (64 caracteres en un Arduino Uno) y los que no caben se pierden.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📏 Cambiar de escala: map( )</h3><div class="vrow"><div><label for="c1x">Valor</label><input id="c1x" type="text" value="700" inputmode="numeric"></div><div><label for="c1a">Entrada mínima</label><input id="c1a" type="text" value="0" inputmode="numeric"></div><div><label for="c1b">Entrada máxima</label><input id="c1b" type="text" value="1023" inputmode="numeric"></div><div><label for="c1c">Salida mínima</label><input id="c1c" type="text" value="0" inputmode="numeric"></div><div><label for="c1d">Salida máxima</label><input id="c1d" type="text" value="255" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📦 Números que caben</h3><div class="vrow"><div><label for="c2n">Bits</label><input id="c2n" type="text" value="16" inputmode="numeric"></div><div><label for="c2s">Signo</label><select id="c2s"><option value="1">con signo</option><option value="0">sin signo</option></select></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>💡 Parpadeo</h3><div class="vrow"><div><label for="c3a">Encendido (ms)</label><input id="c3a" type="text" value="200" inputmode="decimal"></div><div><label for="c3b">Apagado (ms)</label><input id="c3b" type="text" value="300" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>➗ División entera y resto</h3><div class="vrow"><div><label for="c4a">Dividendo</label><input id="c4a" type="text" value="135" inputmode="numeric"></div><div><label for="c4b">Divisor</label><input id="c4b" type="text" value="60" inputmode="numeric"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>📡 Tiempo de un mensaje</h3><div class="vrow"><div><label for="c5l">Caracteres</label><input id="c5l" type="text" value="5" inputmode="numeric"></div><div><label for="c5b">Baudios</label><input id="c5b" type="text" value="9600" inputmode="numeric"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🔁 Vueltas de un for</h3><div class="vrow"><div><label for="c6i">Empieza en</label><input id="c6i" type="text" value="0" inputmode="numeric"></div><div><label for="c6c">Sigue mientras i…</label><select id="c6c"><option value="&lt;">&lt;</option><option value="&lt;=">&lt;=</option><option value="&gt;">&gt;</option><option value="&gt;=">&gt;=</option></select></div><div><label for="c6f">Límite</label><input id="c6f" type="text" value="10" inputmode="numeric"></div><div><label for="c6p">Suma cada vez</label><input id="c6p" type="text" value="2" inputmode="numeric"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

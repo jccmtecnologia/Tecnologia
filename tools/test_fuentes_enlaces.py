@@ -96,9 +96,22 @@ F2 = {f'{s}/profesorado/{pag}index.html' for s in SUBJ if os.path.exists(os.path
       for pag in ('', 'calculadora/', 'evaluaciones/')}
 F2 |= {f'{s}/profesorado/pau/index.html' for s, sj in SUBJ.items()
        if sj.get('pau') and os.path.exists(os.path.join(D, 'src', s, 'f2', 'correspondencias.json'))}
+# avisos para el profesorado: no dependen del resto de F2
+F2 |= {f'{s}/profesorado/avisos/index.html' for s in SUBJ if os.path.exists(os.path.join(D, 'src', s, 'f2', 'avisos.json'))}
 reales = {os.path.relpath(p, DIST).replace(os.sep, '/') for p in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True)}
-ok(len(esperadas) >= 13 and reales == set(esperadas) | F2,
-   f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas nuevas sin revisar) {sorted(reales ^ (set(esperadas) | F2))[:4]}')
+# La demo independiente no forma parte del inventario de páginas productivas de EducApp.
+reales_productivas = {p for p in reales if not p.startswith('poc/')}
+ok(len(esperadas) >= 13 and reales_productivas == set(esperadas) | F2,
+   f'páginas: dist/ tiene exactamente las {len(esperadas)} páginas esperadas más {len(F2)} de profesorado (sin páginas productivas nuevas sin revisar) {sorted(reales_productivas ^ (set(esperadas) | F2))[:4]}')
+# La publicación experimental se comprueba por separado y solo cuando su fuente está presente.
+demo_src = os.path.join(D, 'poc', 'tin1-electronics')
+demo_dst = os.path.join(DIST, 'poc', 'tin1-electronics')
+demo_files = ('index.html', 'electronics-model.js', 'electronics-ui.js')
+if os.path.isdir(demo_src):
+    ok(all(os.path.isfile(os.path.join(demo_dst, name)) for name in demo_files),
+       'PoC electrónica: los tres recursos de la demo independiente están publicados en dist/poc/tin1-electronics/')
+else:
+    ok(not os.path.exists(demo_dst), 'PoC electrónica: las compilaciones aisladas sin fuente no generan una demo incompleta')
 # páginas de un solo archivo (out/ y dist/descargas/) y el index.html de cada paquete SCORM
 singles = {}
 for p in sorted(glob.glob(os.path.join(OUT, '*_un_archivo.html')) + glob.glob(os.path.join(DIST, 'descargas', '*_un_archivo.html'))):
@@ -149,9 +162,15 @@ if REF_OF:
        and '<a href="https://ejemplo.es/fuente"' in html_prueba and '<a href="None"' not in html_prueba,
        'criterio 5 (regresión): una fuente sin URL se muestra como pendiente y las fuentes enlazadas conservan su enlace')
     ok('No acredita su vigencia ni su aplicabilidad' in REF_OF and not re.search(r'\bvigente\b|\baplicable\b', REF_OF, re.I), 'oficiales: aviso de que no acredita vigencia ni aplicabilidad, sin afirmarlas')
-vac = [k for k, h in paginas.items() if (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
-ok(not [p for p in glob.glob(os.path.join(D, 'src', '**', 'consulta.json'), recursive=True)] and not vac,
-   f'criterio 8: sin consulta.json todavía; todas las ventanas de consulta muestran el aviso de pendientes y no tienen tabla {vac[:2]}')
+# Páginas con fuentes aprobadas por el profesor: la de cada consulta.json del repositorio (DASP, 17-12-2026; PROR; TECD). Las demás siguen pendientes.
+CON = {'dist/' + os.path.relpath(os.path.dirname(p), os.path.join(D, 'src')).replace(os.sep, '/') + '/index.html': json.load(open(p, encoding='utf-8'))['referencias']
+       for p in glob.glob(os.path.join(D, 'src', '**', 'consulta.json'), recursive=True)}
+vac = [k for k, h in paginas.items() if k not in CON and (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
+ok(set(CON) == {'dist/dasp/index.html', 'dist/pror/index.html', 'dist/tecd/index.html'} and not vac,
+   f'criterio 8: solo los portales de DASP, PROR y TECD tienen consulta.json; las demás ventanas de consulta muestran el aviso de pendientes y no tienen tabla {sorted(CON)} {vac[:2]}')
+mal = [k for k, refs in CON.items() if not (d := dialogo(paginas.get(k, ''), 'fx-consulta')) or 'pendientes de incorporación' in d[0]
+       or [H.unescape(u) for u in re.findall(r'<a href="(https[^"]+)"', d[0])] != [r['url'] for r in refs] or not refs]
+ok(not mal, f'criterio 8: cada consulta.json aparece completo y en su orden en la ventana de su página {mal}')
 ok(all(not re.search(r'\sstyle="', REF_OF or 'x') for _ in [0]), 'seguridad: la ventana no usa estilos en línea')
 FXJS = rd(os.path.join(D, 'src', 'core', 'js', 'fuentes.js'))
 sin_com = re.sub(r'/\*.*?\*/', '', FXJS, flags=re.S)

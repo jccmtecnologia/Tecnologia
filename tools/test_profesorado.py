@@ -58,17 +58,18 @@ textos = [e['texto'] for e in EL if e.get('texto')] + [s['texto'] for s in SAB] 
          [t for x in CS for t in x['trabaja']] + [n['componente'] for x in CS for n in x['noTrabaja']]
 fuera = HTML.replace(m.group(0), '') if m else HTML
 MOTOR_DIR = os.path.join(D, 'src', 'f2', 'motor')   # motor de evaluación bidireccional (PR-M1): código, no datos
+AVISOS = ['avisos.css', 'avisos.js', 'avisos_comun.js', 'avisos_indice.js', 'avisos_lab.css', 'avisos_lab.js']   # avisos para el profesorado (página, índice y laboratorios): código; los avisos están en src/<asignatura>/f2/avisos.json
 codigo = (rd(os.path.join(D, 'src', 'f2', 'profesorado.js')) + rd(os.path.join(D, 'src', 'f2', 'profesorado.css')) + rd(os.path.join(D, 'build.py'))
-          + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css', 'evaluaciones.js', 'evaluaciones.css') if os.path.exists(os.path.join(D, 'src', 'f2', f)))
+          + ''.join(rd(os.path.join(D, 'src', 'f2', f)) for f in ('calculadora.js', 'calculadora.css', 'evaluaciones.js', 'evaluaciones.css', *AVISOS) if os.path.exists(os.path.join(D, 'src', 'f2', f)))
           + (''.join(rd(os.path.join(MOTOR_DIR, f)) for f in sorted(os.listdir(MOTOR_DIR))) if os.path.isdir(MOTOR_DIR) else ''))
 dup = [t for t in textos if len(t) >= 20 and (t in fuera or t in codigo)]
 ok(not dup, f'datos: ningún texto curricular ni de correspondencias está copiado fuera de los JSON ({len(textos)} textos comprobados) {dup[:2]}')
-ok(sorted(os.listdir(os.path.join(D, 'src', 'f2'))) in (['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], ['motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
+ok(set(AVISOS) <= set(os.listdir(os.path.join(D, 'src', 'f2'))) and sorted(set(os.listdir(os.path.join(D, 'src', 'f2'))) - set(AVISOS)) in (['profesorado-temas.css', 'profesorado.css', 'profesorado.js'], ['motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'evaluaciones.css', 'evaluaciones.js', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'],
                                                     ['calculadora.css', 'calculadora.js', 'evaluaciones.css', 'evaluaciones.js', 'inclusion.json', 'motor', 'profesorado-temas.css', 'profesorado.css', 'profesorado.js'])
    and (not os.path.isdir(MOTOR_DIR) or sorted(os.listdir(MOTOR_DIR)) in (['evaluacion.js'], ['almacen.js', 'caso.js', 'evaluacion.js'], ['almacen.js', 'caso.js', 'copia.js', 'evaluacion.js'], ['almacen.js', 'caso.js', 'copia.js', 'evaluacion.js', 'libro_xlsx.js', 'pesos.js'])),
-   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso, el almacén, la copia de seguridad, el núcleo de ponderación (EV-C1) y el generador del libro .xlsx (M6-A1), más el catálogo orientativo de inclusión del libro (M6-C2), que no copia datos curriculares (sin copias de datos)')
+   'datos: src/f2/ solo contiene el JS y el CSS de la página, el adaptador de temas, los de la calculadora y de Mis evaluaciones y, en motor/, el motor, el formato del caso, el almacén, la copia de seguridad, el núcleo de ponderación (EV-C1) y el generador del libro .xlsx (M6-A1), más el catálogo orientativo de inclusión del libro (M6-C2), que no copia datos curriculares, y el código de los avisos para el profesorado (sin copias de datos)')
 # A3 · análisis estático: sin red, sin runtime del alumnado, persistencia limitada al sistema visual común
 scripts = re.findall(r'<script\b([^>]*)>(.*?)</script>', HTML, re.S)
 ejec = [x for x in scripts if 'application/json' not in x[0]]
@@ -179,8 +180,17 @@ try:
             'dist/tei2/profesorado/calculadora/index.html', 'dist/tei2/profesorado/evaluaciones/index.html', 'dist/tei2/profesorado/pau/index.html',
             'dist/descargas/TEI2_plantilla_evaluacion_criterios.xlsx',
             'out/Plataforma_Laboratorios_PWA.zip', 'dist/Docencia/F2/index.html'}
+    PREV |= {'dist/tei2/profesorado/avisos/index.html', 'dist/tei2/profesorado/avisos/avisos.json'}   # avisos para el profesorado
+    # Los laboratorios de la PWA llevan un estilo y un bloque de avisos: quitados esos dos fragmentos exactos (una vez cada uno), deben ser idénticos byte a byte
+    css_av = rd(os.path.join(D, 'src', 'f2', 'avisos_lab.css')); sin_av = {}
+    for lab in (l['id'] for l in json.loads(rd(os.path.join(D, 'src', 'tei2', 'asignatura.json')))['labs']):
+        k = f'dist/tei2/{lab}/index.html'; h = rd(os.path.join(D, k))
+        js_av = '<script>\n' + ('window.F2_AVISOS_LAB=' + json.dumps({'lab': lab, 'url': '../profesorado/avisos/'}, ensure_ascii=False) + ';\n' + rd(os.path.join(D, 'src', 'f2', 'avisos_comun.js')) + rd(os.path.join(D, 'src', 'f2', 'avisos_lab.js'))).rstrip('\n') + '\n</script>\n'
+        sin_av[k] = h.count(css_av) == 1 and h.count(js_av) == 1 and h.replace(css_av, '').replace(js_av, '') == rd(os.path.join(t0, k))
+    ok(len(sin_av) == 11 and all(sin_av.values()), f'no regresión: los {len(sin_av)} laboratorios solo difieren de un build sin F2 en el estilo y el bloque de avisos {[k for k, v in sin_av.items() if not v][:4]}')
+    PREV |= set(sin_av)
     dif = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k not in PREV)
-    ok(not dif, f'no regresión: laboratorios, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
+    ok(not dif, f'no regresión: portal, simulacro PAU, archivos únicos y paquetes SCORM idénticos a un build sin F2 ({len(b)} salidas) {dif[:4]}')
     ok('dist/tei2/profesorado/index.html' not in a and 'dist/tei2/profesorado/index.html' in b
        and 'dist/tei2/profesorado/calculadora/index.html' not in a and 'dist/tei2/profesorado/calculadora/index.html' in b
        and 'dist/tei2/profesorado/evaluaciones/index.html' not in a and 'dist/tei2/profesorado/evaluaciones/index.html' in b

@@ -1,0 +1,21 @@
+/* Avisos para el profesorado dentro de un laboratorio (solo al entrar desde Docencia F2). */
+.f1-context{flex-wrap:wrap;justify-content:space-between}
+/* el margen deja sitio al botón ⚙ de la esquina */
+.av-btn{min-height:40px;margin-right:44px}
+.av-panel{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-height:min(70vh,640px);overflow:auto;text-align:left}
+.av-panel[hidden]{display:none}
+.av-panel h2{font-size:19px;margin:0 0 4px}
+.av-panel p{margin:4px 0;color:var(--ink);max-width:none;font-size:15px}
+.av-panel a{color:var(--blue)}
+.av-panel ul{list-style:none;margin:8px 0 0;padding:0}
+.av-panel li{padding:10px 0;border-top:1px solid var(--line)}
+.av-panel h3{font-size:16px;margin:6px 0 2px;color:var(--ink)}
+.av-cab{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px}
+.av-tipo{font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.av-tipo::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:1px solid currentColor}
+.av-tipo.t-clase::before{background:#e5484d}.av-tipo.t-criterio::before{background:#8e6cf0}.av-tipo.t-dato::before{background:#3b8fdc}.av-tipo.t-caduca::before{background:#f0952b}
+.av-pie{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px}
+.av-pie label{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;font-size:15px;font-weight:650;color:var(--ink);cursor:pointer}
+.av-pie input{width:20px;height:20px;margin:0;accent-color:var(--green)}
+.av-hecho h3{text-decoration:line-through;text-decoration-thickness:1px}
+@media print{.av-panel,.av-btn{display:none!important}}

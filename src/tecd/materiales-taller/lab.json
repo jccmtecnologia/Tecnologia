@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "materiales-taller",
+ "icon": "🔨",
+ "title": "Laboratorio de Materiales y Taller",
+ "short": "Materiales y taller",
+ "printHead": "Tecnología y Digitalización · Bloque A Proceso de resolución de problemas",
+ "block": "A.3",
+ "card": "Descubre de qué está hecha una muestra, elige el material de cada pieza, calcula su huella, aprovecha el tablero, lee un calibre y prepara el taladro, el láser y la impresora 3D sin riesgos.",
+ "saberes": "A. Materiales tecnológicos y su impacto ambiental. Herramientas y técnicas de manipulación y mecanizado. Introducción a la fabricación digital. Normas de seguridad e higiene.",
+ "criterio": "2.2 y 3.1",
+ "docTitle": "Laboratorio de Materiales y Taller · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque A de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): familias de materiales, propiedades, selección, impacto ambiental, medida, herramientas, seguridad y fabricación digital, con teoría, test y retos.",
+ "h1": "🔨 Laboratorio de Materiales y Taller",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque A. Con qué se hace la casa de maqueta y cómo se trabaja sin hacerse daño.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque A<br>Uso educativo. Densidades, precios, huellas de carbono y velocidades son orientativos. En el taller mandan las normas del centro y las instrucciones de cada máquina.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A.3"},
+  {"id": "familias", "label": "Familias y ensayos"},
+  {"id": "elegir", "label": "Elegir el material"},
+  {"id": "impacto", "label": "Residuos y huella"},
+  {"id": "medir", "label": "Medir y despiezar"},
+  {"id": "taller", "label": "Taller seguro"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Materiales y taller",
+  "p": "De la materia prima al producto, propiedades, maderas, metales, plásticos y otros materiales, ensayos, selección, residuos, huella de carbono, medida, herramientas, uniones, seguridad y fabricación digital, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["mtt.js"],
+ "scripts": ["util.js", "mtt.js", "figs.js", "sims_familias.js", "sims_elegir.js", "sims_impacto.js", "sims_medir.js", "sims_taller.js", "sims_calculos.js"]
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ejemplo de uso de EducAppMotor · Ventilador automático</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;color:#18242e;background:#f6f8f9}textarea,pre{width:100%;box-sizing:border-box;font:14px/1.5 ui-monospace,Consolas,monospace;padding:10px;border:1px solid #74858f;border-radius:8px;background:#fff}input[type=range],progress{width:100%}button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #1f5f6b;background:#1f5f6b;color:#fff}pre{min-height:6em;margin:0}#avisos{color:#8f1d1d;white-space:pre-wrap}</style></head><body><main>
+<h1>Ventilador automático</h1>
+<p>Ejemplo para quien programa laboratorios: usa solo el paquete <code>educapp-motor.js</code>, versión <span id="version"></span>. No es un laboratorio publicado.</p>
+<p><label for="temperatura">Temperatura: <b id="grados"></b></label><input type="range" id="temperatura" min="10" max="60" value="20"></p>
+<p>Ventilador: <b id="ventilador">0 %</b> · Aviso: <b id="aviso">apagado</b><progress id="barra" max="1" value="0" aria-label="Fuerza del ventilador"></progress></p>
+<p><label for="programa">Programa</label><textarea id="programa" rows="19" spellcheck="false"></textarea></p>
+<p><button type="button" id="cargar">Cargar en la placa</button></p><p id="avisos" role="status"></p>
+<h2>Puerto serie</h2><pre id="serie" aria-label="Últimas lecturas"></pre>
+</main><script src="../paquete/educapp-motor.js"></script><script src="ventilador.js"></script></body></html>

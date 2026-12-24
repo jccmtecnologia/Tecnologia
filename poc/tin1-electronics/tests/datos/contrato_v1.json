@@ -1,0 +1,1996 @@
+{
+ "funciones": {
+  "E1Catalog": [
+   "CATALOG",
+   "build",
+   "propertyError",
+   "typeOf"
+  ],
+  "E1Circuit": [
+   "SCHEMA_VERSION",
+   "addComponent",
+   "buildNetlist",
+   "composeCircuit",
+   "connectTerminals",
+   "createCircuit",
+   "deserializeCircuit",
+   "disconnectTerminals",
+   "getCircuitRevision",
+   "removeComponent",
+   "serializeCircuit",
+   "validateCircuit"
+  ],
+  "E1Solver": [
+   "VERSION",
+   "resistanceOf",
+   "solve"
+  ],
+  "A1Boards": [
+   "CAPABILITIES",
+   "SCHEMA_VERSION",
+   "getBoardProfile",
+   "getPinCapabilities",
+   "listBoardProfiles",
+   "validateBoardProfile"
+  ],
+  "A1Program": [
+   "VERSION",
+   "check",
+   "typeName"
+  ],
+  "A1Runtime": [
+   "VERSION",
+   "create"
+  ],
+  "BoardLink": [
+   "VERSION",
+   "create"
+  ]
+ },
+ "placa": [
+  "advance",
+  "micros",
+  "pinStates",
+  "reset",
+  "send",
+  "setInput",
+  "snapshot",
+  "step",
+  "takeOutput",
+  "fault",
+  "line",
+  "status"
+ ],
+ "union": [
+  "advance",
+  "pins",
+  "solve"
+ ],
+ "piezas": {
+  "source": {
+   "terminales": "+ | −",
+   "modelo": "source.ideal",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "voltage": "number V",
+    "waveform": "enum: dc, ac",
+    "frequency": "number Hz"
+   }
+  },
+  "resistor": {
+   "terminales": "A | B",
+   "modelo": "resistor.linear",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "resistance": "number Ω"
+   }
+  },
+  "capacitor": {
+   "terminales": "+ | −",
+   "modelo": "capacitor.ideal",
+   "modos": [
+    "ac"
+   ],
+   "propiedades": {
+    "capacitance": "number F"
+   }
+  },
+  "inductor": {
+   "terminales": "A | B",
+   "modelo": "inductor.ideal",
+   "modos": [
+    "ac"
+   ],
+   "propiedades": {
+    "inductance": "number H"
+   }
+  },
+  "switch": {
+   "terminales": "A | B",
+   "modelo": "switch.ideal",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "closed": "boolean"
+   }
+  },
+  "button": {
+   "terminales": "A | B",
+   "modelo": "switch.ideal",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "closed": "boolean"
+   }
+  },
+  "diode": {
+   "terminales": "Ánodo | Cátodo",
+   "modelo": "diode.drop",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "forwardVoltage": "number V"
+   }
+  },
+  "ldr": {
+   "terminales": "A | B",
+   "modelo": "ldr.power",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "illuminance": "number lx"
+   }
+  },
+  "ntc": {
+   "terminales": "A | B",
+   "modelo": "ntc.beta",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "temperature": "number °C"
+   }
+  },
+  "voltmeter": {
+   "terminales": "+ | −",
+   "modelo": "voltmeter.ideal",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {}
+  },
+  "ammeter": {
+   "terminales": "+ | −",
+   "modelo": "ammeter.ideal",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {}
+  },
+  "led": {
+   "terminales": "Ánodo | Cátodo",
+   "modelo": "led.drop",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "forwardVoltage": "number V"
+   }
+  },
+  "supply": {
+   "terminales": "+ | −",
+   "modelo": "source.ideal",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "voltage": "number V"
+   }
+  },
+  "potentiometer": {
+   "terminales": "A | B | Cursor",
+   "modelo": "potentiometer.linear",
+   "modos": [
+    "ac",
+    "dc"
+   ],
+   "propiedades": {
+    "resistance": "number Ω",
+    "position": "number"
+   }
+  },
+  "transistor": {
+   "terminales": "Colector | Emisor | Base",
+   "modelo": "npn.switch",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "gain": "number"
+   }
+  },
+  "servo": {
+   "terminales": "+ | − | Señal",
+   "modelo": "servo.basic",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {}
+  },
+  "pin": {
+   "terminales": "Pin",
+   "modelo": "board.pin",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "state": "enum: input, pullup, high, low"
+   }
+  },
+  "motor": {
+   "terminales": "+ | −",
+   "modelo": "motor.resistive",
+   "modos": [
+    "dc"
+   ],
+   "propiedades": {
+    "ratedVoltage": "number V",
+    "ratedCurrent": "number A"
+   }
+  }
+ },
+ "codigos": [
+  "AMMETER_BYPASSED",
+  "ARGUMENTS",
+  "ARRAY_EXTRA_PROPERTY",
+  "ARRAY_SIZE",
+  "ASSIGN_IN_CONDITION",
+  "BAD_CHAR",
+  "BAD_CHARACTER",
+  "BAD_DEFINE",
+  "BAD_ENTRY",
+  "BAD_ESCAPE",
+  "BAD_FOR",
+  "BAD_MODE",
+  "BAD_NAME",
+  "BAD_NUMBER",
+  "BAD_TYPE",
+  "BAUD",
+  "BOARD_NOT_FOUND",
+  "BOARD_OVERCURRENT",
+  "BOARD_SUPPLY",
+  "CASE",
+  "COMPONENT_NOT_FOUND",
+  "CONSTANT",
+  "CYCLIC_VALUE",
+  "DECIMAL_COMMA",
+  "DEFINE_SEMICOLON",
+  "DELAY_RANGE",
+  "DIODE_BELOW_DROP",
+  "DIODE_REVERSED",
+  "DIVISION_BY_ZERO",
+  "DUPLICATE",
+  "DUPLICATE_CAPABILITY",
+  "DUPLICATE_COMPONENT_ID",
+  "DUPLICATE_PIN_ID",
+  "DUPLICATE_PIN_NUMBER",
+  "DUPLICATE_REFERENCE",
+  "DUPLICATE_TERMINAL_ID",
+  "DUPLICATE_WIRE",
+  "DUPLICATE_WIRE_ID",
+  "EMPTY_BODY",
+  "FLOATING",
+  "INCOMPATIBLE_CAPABILITY",
+  "INVALID_ADC",
+  "INVALID_ARRAY",
+  "INVALID_CAPABILITY",
+  "INVALID_CIRCUIT",
+  "INVALID_CLOCK",
+  "INVALID_COMPONENT",
+  "INVALID_COMPONENT_TYPE",
+  "INVALID_CONSTRAINTS",
+  "INVALID_ID",
+  "INVALID_INPUT_RANGE",
+  "INVALID_INPUT_VOLTAGE",
+  "INVALID_JSON",
+  "INVALID_JSON_INPUT",
+  "INVALID_LOGIC_VOLTAGE",
+  "INVALID_MEMORY",
+  "INVALID_METADATA",
+  "INVALID_MODEL_ID",
+  "INVALID_NAME",
+  "INVALID_OPTIONS",
+  "INVALID_PIN",
+  "INVALID_PINS",
+  "INVALID_PIN_CURRENT",
+  "INVALID_PIN_FIELD",
+  "INVALID_PIN_NUMBER",
+  "INVALID_PIN_VOLTAGE",
+  "INVALID_PROFILE",
+  "INVALID_PROPERTIES",
+  "INVALID_PROPERTY_VALUE",
+  "INVALID_REFERENCE",
+  "INVALID_SOURCES",
+  "INVALID_STRING",
+  "INVALID_TERMINAL",
+  "INVALID_TERMINALS",
+  "INVALID_TERMINAL_ID",
+  "INVALID_TERMINAL_NAME",
+  "INVALID_TERMINAL_ROLE",
+  "INVALID_WIRE",
+  "INVALID_WIRE_ID",
+  "ISOLATED_COMPONENTS",
+  "LED_BURNT",
+  "LED_OVERCURRENT",
+  "MEMORY",
+  "MISPLACED",
+  "MISSING_ENTRY",
+  "MISSING_PARENTHESES",
+  "MISSING_SEMICOLON",
+  "MISSING_VOID",
+  "MODEL_MISMATCH",
+  "MOTOR_OVERVOLTAGE",
+  "MULTIPLE_SOURCES",
+  "NON_FINITE_NUMBER",
+  "NON_JSON_VALUE",
+  "NON_PLAIN_OBJECT",
+  "NOT_ANALOG",
+  "NOT_ASSIGNABLE",
+  "NOT_CONNECTED",
+  "NOT_CONVERGED",
+  "NOT_OUTPUT",
+  "NOT_PWM",
+  "NO_COMMON_GROUND",
+  "NO_CURRENT_LIMIT",
+  "NO_EFFECT",
+  "NO_LIBRARY",
+  "NO_MODEL",
+  "NO_PIN",
+  "NO_SERIAL",
+  "NO_SOURCE",
+  "OCTAL",
+  "OPEN_CIRCUIT",
+  "ORPHAN_ELSE",
+  "OUTSIDE",
+  "OUT_OF_RANGE",
+  "OVERFLOW",
+  "PARALLEL_RESONANCE",
+  "PIN_BURNT",
+  "PIN_NOT_FOUND",
+  "PIN_OVERCURRENT",
+  "PIN_SHORTED",
+  "PWM_RANGE",
+  "REQUIRED_FIELD",
+  "REQUIRED_PROPERTY",
+  "RESERVED_COLLECTION_NOT_EMPTY",
+  "RETURN",
+  "RX_FULL",
+  "SERIAL_PIN",
+  "SERVO_DETACHED",
+  "SERVO_POWER",
+  "SERVO_PWM",
+  "SERVO_RANGE",
+  "SMART_QUOTES",
+  "SOURCES_CONFLICT",
+  "SOURCE_SHORTED",
+  "SPARSE_ARRAY",
+  "STACK_OVERFLOW",
+  "SYNTAX",
+  "TERMINAL_COMPONENT_MISMATCH",
+  "TERMINAL_COUNT",
+  "TONE_RANGE",
+  "TOO_DEEP",
+  "TOO_LONG",
+  "TRANSISTOR_ACTIVE",
+  "TRANSISTOR_NO_LOAD",
+  "TYPE",
+  "UNBALANCED",
+  "UNCLOSED_BRACE",
+  "UNCLOSED_COMMENT",
+  "UNCLOSED_TEXT",
+  "UNDAMPED_RESONANCE",
+  "UNKNOWN_COMPONENT_TYPE",
+  "UNKNOWN_FIELD",
+  "UNKNOWN_NAME",
+  "UNKNOWN_TERMINAL",
+  "UNKNOWN_TYPE",
+  "UNSUPPORTED",
+  "UNSUPPORTED_SCHEMA_VERSION",
+  "VOID_VALUE",
+  "VOLTMETER_FLOATING",
+  "WIRE_LOOP",
+  "WIRE_NOT_FOUND"
+ ],
+ "formas": {
+  "calculo": {
+   "components": {
+    "A1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "B1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "D1": {
+     "conducting": "valor",
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "D2": {
+     "conducting": "valor",
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "LDR1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "M1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "NTC1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "P1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "P13": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "POT1": {
+     "control": {
+      "current": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      },
+      "voltage": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      }
+     },
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "Q1": {
+     "control": {
+      "current": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      },
+      "voltage": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      }
+     },
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "region": "valor",
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "R1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "R2": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "R3": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "S1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "SV1": {
+     "control": {
+      "current": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      },
+      "voltage": {
+       "phaseDeg": "valor",
+       "value": "valor"
+      }
+     },
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    },
+    "V1": {
+     "current": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     },
+     "power": {
+      "active": "valor",
+      "apparent": "valor",
+      "factor": "valor",
+      "reactive": "valor"
+     },
+     "voltage": {
+      "phaseDeg": "valor",
+      "value": "valor"
+     }
+    }
+   },
+   "diagnostics": "lista",
+   "frequency": "valor",
+   "mode": "valor",
+   "ok": "valor",
+   "revision": "valor",
+   "source": {
+    "current": {
+     "phaseDeg": "valor",
+     "value": "valor"
+    },
+    "impedance": {
+     "imaginary": "valor",
+     "magnitude": "valor",
+     "phaseDeg": "valor",
+     "real": "valor"
+    },
+    "power": {
+     "active": "valor",
+     "apparent": "valor",
+     "factor": "valor",
+     "reactive": "valor"
+    },
+    "voltage": {
+     "phaseDeg": "valor",
+     "value": "valor"
+    }
+   },
+   "status": "valor"
+  },
+  "comprobacion": {
+   "diagnostics": [
+    {
+     "code": "valor",
+     "column": "valor",
+     "line": "valor",
+     "message": "valor",
+     "severity": "valor"
+    }
+   ],
+   "ok": "valor",
+   "program": "valor"
+  },
+  "avance": {
+   "behind": "valor",
+   "micros": "valor",
+   "pinChange": "valor",
+   "status": "valor",
+   "steps": "valor"
+  },
+  "instantanea": {
+   "baud": "valor",
+   "diagnostics": "lista",
+   "fault": "valor",
+   "function": "valor",
+   "globals": "lista",
+   "line": "valor",
+   "locals": "lista",
+   "micros": "valor",
+   "pins": [
+    {
+     "analog": "valor",
+     "duty": "valor",
+     "level": "valor",
+     "mode": "valor",
+     "name": "valor",
+     "number": "valor",
+     "pulse": "valor",
+     "pwm": "valor",
+     "tone": "valor",
+     "used": "valor",
+     "volts": "valor"
+    }
+   ],
+   "reading": "valor",
+   "sending": "valor",
+   "status": "valor",
+   "waiting": "valor"
+  },
+  "paso": {
+   "line": "valor",
+   "micros": "valor",
+   "status": "valor"
+  },
+  "union": {
+   "behind": "valor",
+   "diagnostics": "lista",
+   "result": "valor",
+   "servos": {
+    "SV1": {
+     "angle": "valor",
+     "powered": "valor"
+    }
+   },
+   "status": "valor",
+   "volts": {
+    "D13": "valor"
+   }
+  }
+ },
+ "guardado": {
+  "esquema": "1.1.0",
+  "continua": {
+   "boards": [],
+   "components": [
+    {
+     "id": "F",
+     "metadata": {},
+     "modelId": "source.ideal",
+     "properties": {
+      "frequency": 50,
+      "voltage": 5,
+      "waveform": "dc"
+     },
+     "reference": "F",
+     "terminals": [
+      {
+       "componentId": "F",
+       "constraints": {},
+       "id": "F:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "F",
+       "constraints": {},
+       "id": "F:1",
+       "name": "−",
+       "role": "negative"
+      }
+     ],
+     "type": "source"
+    },
+    {
+     "id": "R1",
+     "metadata": {},
+     "modelId": "resistor.linear",
+     "properties": {
+      "resistance": 220
+     },
+     "reference": "R1",
+     "terminals": [
+      {
+       "componentId": "R1",
+       "constraints": {},
+       "id": "R1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "R1",
+       "constraints": {},
+       "id": "R1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "resistor"
+    },
+    {
+     "id": "D1",
+     "metadata": {},
+     "modelId": "led.drop",
+     "properties": {
+      "forwardVoltage": 1.8
+     },
+     "reference": "D1",
+     "terminals": [
+      {
+       "componentId": "D1",
+       "constraints": {},
+       "id": "D1:0",
+       "name": "Ánodo",
+       "role": "positive"
+      },
+      {
+       "componentId": "D1",
+       "constraints": {},
+       "id": "D1:1",
+       "name": "Cátodo",
+       "role": "negative"
+      }
+     ],
+     "type": "led"
+    },
+    {
+     "id": "D2",
+     "metadata": {},
+     "modelId": "diode.drop",
+     "properties": {
+      "forwardVoltage": 0.7
+     },
+     "reference": "D2",
+     "terminals": [
+      {
+       "componentId": "D2",
+       "constraints": {},
+       "id": "D2:0",
+       "name": "Ánodo",
+       "role": "positive"
+      },
+      {
+       "componentId": "D2",
+       "constraints": {},
+       "id": "D2:1",
+       "name": "Cátodo",
+       "role": "negative"
+      }
+     ],
+     "type": "diode"
+    },
+    {
+     "id": "R2",
+     "metadata": {},
+     "modelId": "resistor.linear",
+     "properties": {
+      "resistance": 1000
+     },
+     "reference": "R2",
+     "terminals": [
+      {
+       "componentId": "R2",
+       "constraints": {},
+       "id": "R2:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "R2",
+       "constraints": {},
+       "id": "R2:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "resistor"
+    },
+    {
+     "id": "S1",
+     "metadata": {},
+     "modelId": "switch.ideal",
+     "properties": {
+      "closed": true
+     },
+     "reference": "S1",
+     "terminals": [
+      {
+       "componentId": "S1",
+       "constraints": {},
+       "id": "S1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "S1",
+       "constraints": {},
+       "id": "S1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "switch"
+    },
+    {
+     "id": "P1",
+     "metadata": {},
+     "modelId": "switch.ideal",
+     "properties": {
+      "closed": false
+     },
+     "reference": "P1",
+     "terminals": [
+      {
+       "componentId": "P1",
+       "constraints": {},
+       "id": "P1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "P1",
+       "constraints": {},
+       "id": "P1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "button"
+    },
+    {
+     "id": "LDR1",
+     "metadata": {},
+     "modelId": "ldr.power",
+     "properties": {
+      "illuminance": 100
+     },
+     "reference": "LDR1",
+     "terminals": [
+      {
+       "componentId": "LDR1",
+       "constraints": {},
+       "id": "LDR1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "LDR1",
+       "constraints": {},
+       "id": "LDR1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "ldr"
+    },
+    {
+     "id": "NTC1",
+     "metadata": {},
+     "modelId": "ntc.beta",
+     "properties": {
+      "temperature": 30
+     },
+     "reference": "NTC1",
+     "terminals": [
+      {
+       "componentId": "NTC1",
+       "constraints": {},
+       "id": "NTC1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "NTC1",
+       "constraints": {},
+       "id": "NTC1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "ntc"
+    },
+    {
+     "id": "V1",
+     "metadata": {},
+     "modelId": "voltmeter.ideal",
+     "properties": {},
+     "reference": "V1",
+     "terminals": [
+      {
+       "componentId": "V1",
+       "constraints": {},
+       "id": "V1:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "V1",
+       "constraints": {},
+       "id": "V1:1",
+       "name": "−",
+       "role": "negative"
+      }
+     ],
+     "type": "voltmeter"
+    },
+    {
+     "id": "A1",
+     "metadata": {},
+     "modelId": "ammeter.ideal",
+     "properties": {},
+     "reference": "A1",
+     "terminals": [
+      {
+       "componentId": "A1",
+       "constraints": {},
+       "id": "A1:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "A1",
+       "constraints": {},
+       "id": "A1:1",
+       "name": "−",
+       "role": "negative"
+      }
+     ],
+     "type": "ammeter"
+    },
+    {
+     "id": "POT1",
+     "metadata": {},
+     "modelId": "potentiometer.linear",
+     "properties": {
+      "position": 0.25,
+      "resistance": 10000
+     },
+     "reference": "POT1",
+     "terminals": [
+      {
+       "componentId": "POT1",
+       "constraints": {},
+       "id": "POT1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "POT1",
+       "constraints": {},
+       "id": "POT1:1",
+       "name": "B",
+       "role": "passive"
+      },
+      {
+       "componentId": "POT1",
+       "constraints": {},
+       "id": "POT1:2",
+       "name": "Cursor",
+       "role": "control"
+      }
+     ],
+     "type": "potentiometer"
+    },
+    {
+     "id": "P13",
+     "metadata": {
+      "pin": "D13"
+     },
+     "modelId": "board.pin",
+     "properties": {
+      "state": "high"
+     },
+     "reference": "P13",
+     "terminals": [
+      {
+       "componentId": "P13",
+       "constraints": {},
+       "id": "P13:0",
+       "name": "Pin",
+       "role": "signal"
+      }
+     ],
+     "type": "pin"
+    },
+    {
+     "id": "R3",
+     "metadata": {},
+     "modelId": "resistor.linear",
+     "properties": {
+      "resistance": 470
+     },
+     "reference": "R3",
+     "terminals": [
+      {
+       "componentId": "R3",
+       "constraints": {},
+       "id": "R3:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "R3",
+       "constraints": {},
+       "id": "R3:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "resistor"
+    },
+    {
+     "id": "Q1",
+     "metadata": {},
+     "modelId": "npn.switch",
+     "properties": {
+      "gain": 100
+     },
+     "reference": "Q1",
+     "terminals": [
+      {
+       "componentId": "Q1",
+       "constraints": {},
+       "id": "Q1:0",
+       "name": "Colector",
+       "role": "passive"
+      },
+      {
+       "componentId": "Q1",
+       "constraints": {},
+       "id": "Q1:1",
+       "name": "Emisor",
+       "role": "passive"
+      },
+      {
+       "componentId": "Q1",
+       "constraints": {},
+       "id": "Q1:2",
+       "name": "Base",
+       "role": "control"
+      }
+     ],
+     "type": "transistor"
+    },
+    {
+     "id": "M1",
+     "metadata": {},
+     "modelId": "motor.resistive",
+     "properties": {
+      "ratedCurrent": 0.3,
+      "ratedVoltage": 6
+     },
+     "reference": "M1",
+     "terminals": [
+      {
+       "componentId": "M1",
+       "constraints": {},
+       "id": "M1:0",
+       "name": "+",
+       "role": "passive"
+      },
+      {
+       "componentId": "M1",
+       "constraints": {},
+       "id": "M1:1",
+       "name": "−",
+       "role": "passive"
+      }
+     ],
+     "type": "motor"
+    },
+    {
+     "id": "B1",
+     "metadata": {},
+     "modelId": "source.ideal",
+     "properties": {
+      "voltage": 6
+     },
+     "reference": "B1",
+     "terminals": [
+      {
+       "componentId": "B1",
+       "constraints": {},
+       "id": "B1:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "B1",
+       "constraints": {},
+       "id": "B1:1",
+       "name": "−",
+       "role": "negative"
+      }
+     ],
+     "type": "supply"
+    },
+    {
+     "id": "SV1",
+     "metadata": {},
+     "modelId": "servo.basic",
+     "properties": {},
+     "reference": "SV1",
+     "terminals": [
+      {
+       "componentId": "SV1",
+       "constraints": {},
+       "id": "SV1:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "SV1",
+       "constraints": {},
+       "id": "SV1:1",
+       "name": "−",
+       "role": "negative"
+      },
+      {
+       "componentId": "SV1",
+       "constraints": {},
+       "id": "SV1:2",
+       "name": "Señal",
+       "role": "control"
+      }
+     ],
+     "type": "servo"
+    }
+   ],
+   "id": "circuit-1",
+   "metadata": {},
+   "name": "Todas las piezas",
+   "nets": [],
+   "schemaVersion": "1.1.0",
+   "views": [],
+   "wires": [
+    {
+     "from": "F:0",
+     "id": "w1",
+     "to": "S1:0"
+    },
+    {
+     "from": "S1:1",
+     "id": "w2",
+     "to": "R1:0"
+    },
+    {
+     "from": "R1:1",
+     "id": "w3",
+     "to": "D1:0"
+    },
+    {
+     "from": "D1:1",
+     "id": "w4",
+     "to": "F:1"
+    },
+    {
+     "from": "F:0",
+     "id": "w5",
+     "to": "D2:0"
+    },
+    {
+     "from": "D2:1",
+     "id": "w6",
+     "to": "R2:0"
+    },
+    {
+     "from": "R2:1",
+     "id": "w7",
+     "to": "A1:0"
+    },
+    {
+     "from": "A1:1",
+     "id": "w8",
+     "to": "F:1"
+    },
+    {
+     "from": "F:0",
+     "id": "w9",
+     "to": "LDR1:0"
+    },
+    {
+     "from": "LDR1:1",
+     "id": "w10",
+     "to": "NTC1:0"
+    },
+    {
+     "from": "NTC1:1",
+     "id": "w11",
+     "to": "F:1"
+    },
+    {
+     "from": "V1:0",
+     "id": "w12",
+     "to": "LDR1:1"
+    },
+    {
+     "from": "V1:1",
+     "id": "w13",
+     "to": "F:1"
+    },
+    {
+     "from": "F:0",
+     "id": "w14",
+     "to": "POT1:0"
+    },
+    {
+     "from": "POT1:1",
+     "id": "w15",
+     "to": "F:1"
+    },
+    {
+     "from": "P13:0",
+     "id": "w16",
+     "to": "R3:0"
+    },
+    {
+     "from": "R3:1",
+     "id": "w17",
+     "to": "Q1:2"
+    },
+    {
+     "from": "B1:0",
+     "id": "w18",
+     "to": "M1:0"
+    },
+    {
+     "from": "M1:1",
+     "id": "w19",
+     "to": "Q1:0"
+    },
+    {
+     "from": "Q1:1",
+     "id": "w20",
+     "to": "F:1"
+    },
+    {
+     "from": "B1:1",
+     "id": "w21",
+     "to": "F:1"
+    },
+    {
+     "from": "SV1:0",
+     "id": "w22",
+     "to": "F:0"
+    },
+    {
+     "from": "SV1:1",
+     "id": "w23",
+     "to": "F:1"
+    },
+    {
+     "from": "SV1:2",
+     "id": "w24",
+     "to": "P13:0"
+    },
+    {
+     "from": "P1:0",
+     "id": "w25",
+     "to": "F:0"
+    },
+    {
+     "from": "P1:1",
+     "id": "w26",
+     "to": "R1:1"
+    }
+   ]
+  },
+  "alterna": {
+   "boards": [],
+   "components": [
+    {
+     "id": "F",
+     "metadata": {},
+     "modelId": "source.ideal",
+     "properties": {
+      "frequency": 50,
+      "voltage": 6,
+      "waveform": "ac"
+     },
+     "reference": "F",
+     "terminals": [
+      {
+       "componentId": "F",
+       "constraints": {},
+       "id": "F:0",
+       "name": "+",
+       "role": "positive"
+      },
+      {
+       "componentId": "F",
+       "constraints": {},
+       "id": "F:1",
+       "name": "−",
+       "role": "negative"
+      }
+     ],
+     "type": "source"
+    },
+    {
+     "id": "R1",
+     "metadata": {},
+     "modelId": "resistor.linear",
+     "properties": {
+      "resistance": 100
+     },
+     "reference": "R1",
+     "terminals": [
+      {
+       "componentId": "R1",
+       "constraints": {},
+       "id": "R1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "R1",
+       "constraints": {},
+       "id": "R1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "resistor"
+    },
+    {
+     "id": "L1",
+     "metadata": {},
+     "modelId": "inductor.ideal",
+     "properties": {
+      "inductance": 0.1
+     },
+     "reference": "L1",
+     "terminals": [
+      {
+       "componentId": "L1",
+       "constraints": {},
+       "id": "L1:0",
+       "name": "A",
+       "role": "passive"
+      },
+      {
+       "componentId": "L1",
+       "constraints": {},
+       "id": "L1:1",
+       "name": "B",
+       "role": "passive"
+      }
+     ],
+     "type": "inductor"
+    },
+    {
+     "id": "C1",
+     "metadata": {},
+     "modelId": "capacitor.ideal",
+     "properties": {
+      "capacitance": 0.000047
+     },
+     "reference": "C1",
+     "terminals": [
+      {
+       "componentId": "C1",
+       "constraints": {},
+       "id": "C1:0",
+       "name": "+",
+       "role": "passive"
+      },
+      {
+       "componentId": "C1",
+       "constraints": {},
+       "id": "C1:1",
+       "name": "−",
+       "role": "passive"
+      }
+     ],
+     "type": "capacitor"
+    }
+   ],
+   "id": "circuit-1",
+   "metadata": {},
+   "name": "RLC",
+   "nets": [],
+   "schemaVersion": "1.1.0",
+   "views": [],
+   "wires": [
+    {
+     "from": "F:0",
+     "id": "w1",
+     "to": "R1:0"
+    },
+    {
+     "from": "R1:1",
+     "id": "w2",
+     "to": "L1:0"
+    },
+    {
+     "from": "L1:1",
+     "id": "w3",
+     "to": "C1:0"
+    },
+    {
+     "from": "C1:1",
+     "id": "w4",
+     "to": "F:1"
+    }
+   ]
+  }
+ },
+ "lecturas": {
+  "continua": {
+   "R1": {
+    "voltage": {
+     "value": 3.19998545,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0145453884,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.0465450314,
+     "reactive": 0,
+     "apparent": 0.0465450314,
+     "factor": null
+    }
+   },
+   "D1": {
+    "voltage": {
+     "value": 1.80001455,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0145453884,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.0261819107,
+     "reactive": 0,
+     "apparent": 0.0261819107,
+     "factor": null
+    },
+    "conducting": true
+   },
+   "D2": {
+    "voltage": {
+     "value": 0.7000043,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0042999957,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.00301001548,
+     "reactive": 0,
+     "apparent": 0.00301001548,
+     "factor": null
+    },
+    "conducting": true
+   },
+   "R2": {
+    "voltage": {
+     "value": 4.2999957,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0042999957,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.018489963,
+     "reactive": 0,
+     "apparent": 0.018489963,
+     "factor": null
+    }
+   },
+   "S1": {
+    "voltage": {
+     "value": 0,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0145453884,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0,
+     "apparent": 0,
+     "factor": null
+    }
+   },
+   "P1": {
+    "voltage": {
+     "value": 3.19998545,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0,
+     "apparent": 0,
+     "factor": null
+    }
+   },
+   "LDR1": {
+    "voltage": {
+     "value": 0.994408974,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.000498385083,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.000495598599,
+     "reactive": 0,
+     "apparent": 0.000495598599,
+     "factor": null
+    }
+   },
+   "NTC1": {
+    "voltage": {
+     "value": 4.00559103,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.000498385083,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.00199632681,
+     "reactive": 0,
+     "apparent": 0.00199632681,
+     "factor": null
+    }
+   },
+   "V1": {
+    "voltage": {
+     "value": 4.00559103,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0,
+     "apparent": 0,
+     "factor": null
+    }
+   },
+   "A1": {
+    "voltage": {
+     "value": 0,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0042999957,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0,
+     "apparent": 0,
+     "factor": null
+    }
+   },
+   "POT1": {
+    "voltage": {
+     "value": 5,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0005,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.0025,
+     "reactive": 0,
+     "apparent": 0.0025,
+     "factor": null
+    },
+    "control": {
+     "voltage": {
+      "value": 3.75,
+      "phaseDeg": 0
+     },
+     "current": {
+      "value": -2.16840434e-19,
+      "phaseDeg": 0
+     }
+    }
+   },
+   "P13": {
+    "voltage": {
+     "value": 5,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0091989167,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0,
+     "apparent": 0,
+     "factor": null
+    }
+   },
+   "R3": {
+    "voltage": {
+     "value": 4.29999085,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.0091489167,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.0393402581,
+     "reactive": 0,
+     "apparent": 0.0393402581,
+     "factor": null
+    }
+   },
+   "Q1": {
+    "voltage": {
+     "value": 0.200289986,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.289985501,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.0644855171,
+     "reactive": 0,
+     "apparent": 0.0644855171,
+     "factor": null
+    },
+    "region": "saturated",
+    "control": {
+     "voltage": {
+      "value": 0.700009149,
+      "phaseDeg": 0
+     },
+     "current": {
+      "value": 0.0091489167,
+      "phaseDeg": 0
+     }
+    }
+   },
+   "M1": {
+    "voltage": {
+     "value": 5.79971001,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.289985501,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 1.68183181,
+     "reactive": 0,
+     "apparent": 1.68183181,
+     "factor": null
+    }
+   },
+   "B1": {
+    "voltage": {
+     "value": 6,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": -0.289985501,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": -1.739913,
+     "reactive": 0,
+     "apparent": 1.739913,
+     "factor": null
+    }
+   },
+   "SV1": {
+    "voltage": {
+     "value": 5,
+     "phaseDeg": 0
+    },
+    "current": {
+     "value": 0.01,
+     "phaseDeg": 0
+    },
+    "power": {
+     "active": 0.05025,
+     "reactive": 0,
+     "apparent": 0.05025,
+     "factor": null
+    },
+    "control": {
+     "voltage": {
+      "value": 5,
+      "phaseDeg": 0
+     },
+     "current": {
+      "value": 0.00005,
+      "phaseDeg": 0
+     }
+    }
+   }
+  },
+  "alterna": {
+   "R1": {
+    "voltage": {
+     "value": 5.639739,
+     "phaseDeg": 19.9557475
+    },
+    "current": {
+     "value": 0.05639739,
+     "phaseDeg": 19.9557475
+    },
+    "power": {
+     "active": 0.31806656,
+     "reactive": 0,
+     "apparent": 0.31806656,
+     "factor": 1
+    }
+   },
+   "L1": {
+    "voltage": {
+     "value": 1.77177626,
+     "phaseDeg": 109.955748
+    },
+    "current": {
+     "value": 0.05639739,
+     "phaseDeg": 19.9557475
+    },
+    "power": {
+     "active": 0,
+     "reactive": 0.0999235568,
+     "apparent": 0.0999235568,
+     "factor": 0
+    }
+   },
+   "C1": {
+    "voltage": {
+     "value": 3.81954187,
+     "phaseDeg": -70.0442525
+    },
+    "current": {
+     "value": 0.05639739,
+     "phaseDeg": 19.9557475
+    },
+    "power": {
+     "active": 0,
+     "reactive": -0.215412193,
+     "apparent": 0.215412193,
+     "factor": 0
+    }
+   }
+  }
+ },
+ "programa": {
+  "fuente": "#include <Servo.h>\n#define N 3\nServo s; const int T[] = {4, 5, 6}; static long total; float f = 1.5; String txt = \"a\"; unsigned long t0;\nint doble(int x) { return x * 2; }\nvoid setup() {\n  Serial.begin(115200); pinMode(13, OUTPUT); pinMode(2, INPUT_PULLUP); s.attach(9); s.write(45); s.writeMicroseconds(1000);\n  Serial.println(s.read()); Serial.println(s.readMicroseconds()); Serial.println(s.attached()); s.detach();\n  digitalWrite(13, HIGH); analogWrite(5, 64); tone(8, 440); noTone(8); tone(8, 440, 10); delay(2); delayMicroseconds(50); t0 = micros() - millis();\n  Serial.println(digitalRead(2)); Serial.println(analogRead(A0));\n  for (int i = 0; i < N; i++) { if (i == 1) continue; total += T[i]; } while (total < 20) total++; do { total--; } while (total > 15);\n  switch (total) { case 15: Serial.print('q'); break; default: Serial.print(\"no\"); }\n  Serial.println(map(5, 0, 10, 0, 100)); Serial.println(constrain(300, 0, 255)); Serial.println(min(2, 3) + max(2, 3)); Serial.println(abs(-4)); Serial.println(sq(5)); Serial.println(round(2.6));\n  randomSeed(7); Serial.println(random(100)); Serial.println(random(5, 9)); Serial.println(sqrt(2), 3); Serial.println(pow(2, 10)); Serial.println(sin(1) + cos(1) + tan(1) + atan(1) + atan2(1, 2) + exp(1) + log(2), 3);\n  Serial.println(floor(2.7) + ceil(2.1) + fabs(-1.5)); Serial.println(isDigit('7') + isAlpha('b') + isSpace(' ')); Serial.println(lowByte(0x1234) + highByte(0x1234)); Serial.println(bitRead(5, 2) + bit(3));\n  byte b = 0; bitSet(b, 1); bitWrite(b, 4, 1); bitClear(b, 1); Serial.println(b, BIN); Serial.println(F(\"flash\")); Serial.write(65); Serial.println(sizeof(T) / sizeof(T[0]));\n  txt += 12; txt = txt + 'z' + String(3.14159, 2); txt.toUpperCase(); Serial.println(txt); txt.toLowerCase(); txt.trim(); Serial.println(txt.length() + txt.indexOf(\"z\") + txt.substring(1, 3).toInt());\n  Serial.println(txt.startsWith(\"a\") + txt.endsWith(\"4\") + txt.equals(\"b\")); Serial.println(txt.charAt(0)); Serial.println(String(\"2.5\").toFloat()); Serial.println(doble(21)); Serial.println((byte)300 + (5 > 3 ? 1 : 0) + (7 & 3) + (1 << 4) + (~0) + !0);\n  Serial.setTimeout(50); Serial.flush();\n}\nvoid loop() {\n  if (Serial.available()) { Serial.println(Serial.peek()); Serial.println(Serial.read()); Serial.println(Serial.parseInt()); Serial.println(Serial.readStringUntil(';')); Serial.println(Serial.readString()); Serial.flush(); Serial.end(); Serial.begin(9600); Serial.println(\"fin\"); }\n}\n",
+  "salida": [
+   "44",
+   "1000",
+   "1",
+   "1",
+   "409",
+   "q50",
+   "255",
+   "5",
+   "4",
+   "25",
+   "3",
+   "49",
+   "8",
+   "1.414",
+   "1024.00",
+   "7.600",
+   "6.50",
+   "3",
+   "70",
+   "9",
+   "10000",
+   "flash",
+   "A3",
+   "A12Z3.14",
+   "23",
+   "2",
+   "a",
+   "2.50",
+   "42",
+   "64",
+   "57",
+   "57",
+   "-12",
+   "x",
+   "fin",
+   "fin",
+   ""
+  ]
+ }
+}

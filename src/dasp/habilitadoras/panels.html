@@ -1,0 +1,183 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Un sensor sin cables que avisa de una avería, un repuesto impreso en la propia fábrica, un robot que sujeta la pieza mientras tú atornillas o un compresor que no se vende, sino que se cobra por el aire que da. Detrás hay <b>tecnologías habilitadoras digitales</b> (THD): las que hacen posible que una empresa trabaje de otra manera. Aquí vas a calcular qué aportan, dónde fallan y cuándo <b>no</b> compensan.</p>
+<div class="grid">
+<div class="card"><h3>🗺️ Mapa e informe</h3><p>Diez tecnologías, el problema que resuelve cada una y el informe que las relaciona con sus aplicaciones.</p><div class="formula">captar → transmitir → analizar → actuar</div></div>
+<div class="card"><h3>🔋 Nodos IIoT</h3><p>Elige la comunicación de un sensor según la distancia, el mensaje y la batería.</p><div class="formula">autonomía = carga/corriente media</div></div>
+<div class="card"><h3>🧱 Aditiva y cobots</h3><p>Cuándo imprimir y cuándo usar un molde. Cuánto mejora una célula con un robot colaborativo y a qué distancia.</p><div class="formula">n = utillaje/(c<sub>a</sub> − c<sub>u</sub>)</div></div>
+<div class="card"><h3>🌱 Sostenible y mercados</h3><p>Menos energía con un variador y un negocio nuevo: cobrar por el uso en lugar de vender la máquina.</p><div class="formula">P₂ = P₁·(n₂/n₁)³</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Una tecnología habilitadora no es un producto, sino una <b>capacidad</b> que permite crear productos, servicios y procesos nuevos.</li>
+<li>Casi nunca trabajan solas: un sensor IIoT sin análisis solo acumula datos, y una IA sin datos no aprende.</li>
+<li>Cada una tiene un <b>límite</b>. Un buen técnico no pregunta «¿es moderna?», sino «¿qué problema resuelve aquí y cuánto cuesta?».</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría RA2</b>: recorrido por los siete criterios de evaluación.</li>
+<li>El entorno IT/OT, la disponibilidad y la selección de software de planta y de gestión se trabajan en el laboratorio del RA1.</li></ul></div>
+</section>
+
+<section class="panel" id="mapa">
+<h2>Simulación 1 · Mapa de tecnologías e informe</h2>
+<h3>A · ¿Qué tecnología resuelve cada problema?</h3>
+<p>Lee cada necesidad de una empresa industrial y elige la tecnología que <b>más directamente</b> la resuelve. Cada una se usa una sola vez.</p>
+<div class="card"><h3>Diez necesidades</h3><div id="maBox"></div><div class="playbar"><button class="btn primary" type="button" id="maChk">✔ Comprobar</button><button class="btn" type="button" id="maRes">↺ Empezar de nuevo</button></div><p id="maOut" role="status"></p></div>
+<h3>B · Elabora tu informe</h3>
+<p>Elige una empresa (real o inventada), un objetivo y las tecnologías que propones. El laboratorio prepara la tabla con sus características y áreas de aplicación; <b>la conclusión la escribes tú</b>. No se guarda ni se envía nada: copia el informe antes de salir.</p>
+<div class="lab">
+<div class="card">
+<label for="inEmp">Empresa</label><input id="inEmp" type="text" maxlength="60" autocomplete="off" placeholder="Talleres Guadiana (ficticia)">
+<label for="inObj">Objetivo principal</label><select id="inObj"></select>
+<div class="chkrow" id="inBox"></div>
+<label for="inCon">Conclusión: ¿qué mejora en la planta y qué mejora en el negocio?</label><textarea id="inCon" rows="5" maxlength="900"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="inCop">📋 Copiar el informe</button><button class="btn" type="button" id="inRes">↺ Vaciar</button></div><p id="inMsg" role="status"></p>
+</div>
+<div class="card"><h3>¿Qué hacen con el dato?</h3><div class="svgstage" id="inFig"></div><h3>Lista de comprobación</h3><ul class="segl" id="inLis"></ul></div>
+</div>
+<div class="kgrid" id="inKp"></div>
+<div class="card informe" id="inDoc"></div>
+</section>
+
+<section class="panel" id="iiot">
+<h2>Simulación 2 · Nodos IIoT</h2>
+<p>En <b>Envasados Tajo</b> quieren colocar sensores en motores difíciles de cablear. Cada sensor duerme casi todo el tiempo, se despierta, envía un mensaje y vuelve a dormir. Elige la comunicación: ninguna gana siempre.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="ioR">Distancia al receptor: <b id="ioRV">40</b> m</label><input id="ioR" type="range" min="5" max="5000" step="5" value="40"></div>
+<div><label for="ioD">Tamaño del mensaje: <b id="ioDV">20</b> B</label><input id="ioD" type="range" min="4" max="2000" step="4" value="20"></div>
+<div><label for="ioT">Un envío cada: <b id="ioTV">10</b> min</label><input id="ioT" type="range" min="1" max="240" step="1" value="10"></div></div>
+<div class="vrow"><div><label for="ioQ">Batería: <b id="ioQV">2400</b> mAh</label><input id="ioQ" type="range" min="200" max="19000" step="100" value="2400"></div>
+<div><label for="ioU">Carga aprovechable: <b id="ioUV">80</b> %</label><input id="ioU" type="range" min="50" max="100" step="5" value="80"></div>
+<div><label for="ioI">Corriente en reposo: <b id="ioIV">10</b> µA</label><input id="ioI" type="range" min="1" max="200" step="1" value="10"></div></div>
+<div class="chkrow"><label for="ioC"><input type="checkbox" id="ioC"> <span>Hay toma de corriente y se puede llevar un cable</span></label></div>
+<label for="ioS">Comunicación que quieres ver en detalle</label><select id="ioS"><option value="cab">Cable Ethernet</option><option value="wifi">Wifi</option><option value="ble" selected>Bluetooth de baja energía</option><option value="lora">LoRaWAN</option><option value="movil">Red móvil para IoT</option></select>
+<div class="playbar"><button class="btn" type="button" id="ioRes">↺ Valores del ejemplo</button></div>
+<p id="ioTxt"></p>
+</div>
+<div class="card"><h3>Autonomía con cada comunicación</h3><div class="svgstage" id="ioFig"></div><div class="tblwrap" id="ioTab"></div></div>
+</div>
+<div class="kgrid" id="ioKp"></div>
+<p class="muted">En la gráfica, en rojo, las que no cumplen las condiciones. Alcances, caudales y consumos orientativos: dependen del equipo, de la antena y de las paredes. En LoRaWAN se limita el mensaje a 200 bytes y la emisión al 1 % del tiempo.</p>
+</section>
+
+<section class="panel" id="aditiva">
+<h2>Simulación 3 · Fabricación aditiva</h2>
+<h3>A · ¿Imprimir o hacer un molde?</h3>
+<p><b>Mecanizados Júcar</b> necesita un soporte de sensor. La fabricación aditiva no necesita utillaje, pero cada pieza tarda lo mismo. Con un molde, la primera pieza es carísima y la número mil, muy barata.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="adV">Volumen de la pieza: <b id="adVV">40</b> cm³</label><input id="adV" type="range" min="1" max="300" step="1" value="40"></div>
+<div><label for="adM">Material</label><select id="adM"><option value="pla">PLA</option><option value="pa" selected>Nailon PA12</option><option value="al">Aluminio</option><option value="ac">Acero inoxidable</option></select></div>
+<div><label for="adP">Precio del material: <b id="adPV">60</b> €/kg</label><input id="adP" type="range" min="10" max="400" step="5" value="60"></div></div>
+<div class="vrow"><div><label for="adQ">Velocidad de deposición: <b id="adQV">20</b> cm³/h</label><input id="adQ" type="range" min="2" max="120" step="1" value="20"></div>
+<div><label for="adH">Coste de la máquina: <b id="adHV">6</b> €/h</label><input id="adH" type="range" min="1" max="60" step="1" value="6"></div></div>
+<div class="vrow"><div><label for="adU">Utillaje: <b id="adUV">4000</b> €</label><input id="adU" type="range" min="200" max="30000" step="100" value="4000"></div>
+<div><label for="adC">Coste unitario con utillaje: <b id="adCV">1,5</b> €</label><input id="adC" type="range" min="0.1" max="60" step="0.1" value="1.5"></div>
+<div><label for="adW">Material sobrante: <b id="adWV">60</b> %</label><input id="adW" type="range" min="0" max="400" step="5" value="60"></div></div>
+<div><label for="adN">Tamaño del lote: <b id="adNV">200</b> piezas</label><input id="adN" type="range" min="1" max="3000" step="1" value="200"></div>
+<div class="playbar"><button class="btn" type="button" id="adRes">↺ Valores del ejemplo</button></div>
+<p id="adTxt"></p>
+</div>
+<div class="card"><h3>Coste por pieza según el lote</h3><div class="svgstage" id="adFig"></div></div>
+</div>
+<div class="kgrid" id="adKp"></div>
+<h3>B · Repuestos en un archivo</h3>
+<p>Un almacén guarda repuestos que casi nunca se usan. ¿Y si se guardara el <b>archivo</b> y se fabricara la pieza cuando hiciera falta? Usa el coste por pieza de arriba.</p>
+<div class="card"><div class="vrow"><div><label for="reR">Referencias guardadas: <b id="reRV">120</b></label><input id="reR" type="range" min="10" max="1000" step="10" value="120"></div>
+<div><label for="reV">Valor medio: <b id="reVV">45</b> €</label><input id="reV" type="range" min="5" max="500" step="5" value="45"></div>
+<div><label for="reH">Coste anual de almacenar: <b id="reHV">20</b> %</label><input id="reH" type="range" min="5" max="40" step="1" value="20"></div>
+<div><label for="reD">Repuestos usados al año: <b id="reDV">30</b></label><input id="reD" type="range" min="0" max="500" step="5" value="30"></div></div>
+</div>
+<div class="kgrid" id="reKp"></div>
+<p class="muted">No todos los repuestos se pueden imprimir: hay que comprobar la resistencia, las tolerancias, la certificación y los derechos sobre el diseño.</p>
+</section>
+
+<section class="panel" id="cobots">
+<h2>Simulación 4 · Robótica colaborativa</h2>
+<h3>A · Repartir el trabajo</h3>
+<p>Una persona monta y atornilla. El montaje exige destreza y lo hace ella; el atornillado se puede dar a un <b>cobot</b>, que trabaja a la vez. El ciclo lo marca quien más tarda, más el tiempo de entregarse la pieza.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="coA">Tarea manual: <b id="coAV">25</b> s</label><input id="coA" type="range" min="5" max="90" step="1" value="25"></div>
+<div><label for="coB">Tarea compartible: <b id="coBV">30</b> s</label><input id="coB" type="range" min="5" max="90" step="1" value="30"></div></div>
+<div class="vrow"><div><label for="coK">El cobot tarda, respecto a la persona: <b id="coKV">1,2</b> veces</label><input id="coK" type="range" min="0.5" max="3" step="0.1" value="1.2"></div>
+<div><label for="coC">Entrega de la pieza: <b id="coCV">4</b> s</label><input id="coC" type="range" min="0" max="20" step="0.5" value="4"></div></div>
+<div class="vrow"><div><label for="coH">Turno: <b id="coHV">7,5</b> h</label><input id="coH" type="range" min="4" max="12" step="0.5" value="7.5"></div>
+<div><label for="coE">Tiempo aprovechado: <b id="coEV">90</b> %</label><input id="coE" type="range" min="50" max="100" step="1" value="90"></div>
+<div><label for="coD">Demanda por turno: <b id="coDV">550</b> piezas</label><input id="coD" type="range" min="50" max="2000" step="10" value="550"></div></div>
+<div class="playbar"><button class="btn" type="button" id="coRes">↺ Valores del ejemplo</button></div>
+<p id="coTxt"></p>
+</div>
+<div class="card"><h3>Quién trabaja en cada momento</h3><div class="svgstage" id="coFig"></div></div>
+</div>
+<div class="kgrid" id="coKp"></div>
+<h3>B · ¿A qué distancia?</h3>
+<p>Si el robot frena al detectar a alguien, mientras reacciona y frena los dos siguen avanzando. La <b>distancia de separación</b> suma esos recorridos y un margen.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="seH">Velocidad de la persona: <b id="seHV">1600</b> mm/s</label><input id="seH" type="range" min="500" max="2000" step="50" value="1600"></div>
+<div><label for="seR">Velocidad del robot: <b id="seRV">1000</b> mm/s</label><input id="seR" type="range" min="0" max="3000" step="50" value="1000"></div></div>
+<div class="vrow"><div><label for="seT">Tiempo de reacción: <b id="seTV">0,1</b> s</label><input id="seT" type="range" min="0" max="0.5" step="0.01" value="0.1"></div>
+<div><label for="seS">Tiempo de frenado: <b id="seSV">0,3</b> s</label><input id="seS" type="range" min="0" max="1" step="0.01" value="0.3"></div>
+<div><label for="seC">Margen C: <b id="seCV">200</b> mm</label><input id="seC" type="range" min="0" max="1000" step="10" value="200"></div></div>
+<div><label for="seD">Distancia disponible: <b id="seDV">1200</b> mm</label><input id="seD" type="range" min="200" max="4000" step="50" value="1200"></div>
+<div class="playbar"><button class="btn" type="button" id="seRes">↺ Valores del ejemplo</button></div>
+<p id="seTxt"></p>
+</div>
+<div class="card"><h3>Necesaria y disponible</h3><div class="svgstage" id="seFig"></div></div>
+</div>
+<div class="kgrid" id="seKp"></div>
+<p class="muted">⚠ Modelo didáctico. Una aplicación real exige una evaluación de riesgos y las normas de seguridad de robots aplicables, hecha por personal competente.</p>
+</section>
+
+<section class="panel" id="mercados">
+<h2>Simulación 5 · Economía sostenible y nuevos mercados</h2>
+<h3>A · Medir y ajustar para gastar menos</h3>
+<p>Un extractor trabaja siempre a la misma velocidad y una compuerta frena el aire que sobra. Con un sensor y un <b>variador</b>, el motor gira solo lo necesario.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="veP">Potencia nominal: <b id="vePV">15</b> kW</label><input id="veP" type="range" min="1" max="90" step="1" value="15"></div>
+<div><label for="ve1">Horas a pleno caudal: <b id="ve1V">10</b> h/día</label><input id="ve1" type="range" min="0" max="24" step="1" value="10"></div>
+<div><label for="ve2">Horas a caudal reducido: <b id="ve2V">14</b> h/día</label><input id="ve2" type="range" min="0" max="24" step="1" value="14"></div></div>
+<div class="vrow"><div><label for="veF">Caudal reducido: <b id="veFV">60</b> %</label><input id="veF" type="range" min="20" max="100" step="5" value="60"></div>
+<div><label for="veN">Días al año: <b id="veNV">300</b></label><input id="veN" type="range" min="100" max="365" step="5" value="300"></div></div>
+<div class="vrow"><div><label for="veE">Precio de la energía: <b id="veEV">0,15</b> €/kWh</label><input id="veE" type="range" min="0.05" max="0.4" step="0.01" value="0.15"></div>
+<div><label for="veC">Factor de emisión: <b id="veCV">0,15</b> kg CO₂/kWh</label><input id="veC" type="range" min="0" max="0.6" step="0.01" value="0.15"></div></div>
+<div class="playbar"><button class="btn" type="button" id="veRes">↺ Valores del ejemplo</button></div>
+<p id="veTxt"></p>
+</div>
+<div class="card"><h3>Potencia según el caudal</h3><div class="svgstage" id="veFig"></div></div>
+</div>
+<div class="kgrid" id="veKp"></div>
+<h3>B · Vender la máquina o vender el aire</h3>
+<p>La empresa ficticia <b>Aire Cabañeros</b> fabrica compresores. Con un contador conectado puede <b>cobrar por el aire consumido</b>: instala el equipo, lo mantiene a distancia y factura cada mes. ¿Le interesa? ¿Y a su cliente?</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="svC">Coste de fabricar el equipo: <b id="svCV">18000</b> €</label><input id="svC" type="range" min="2000" max="80000" step="500" value="18000"></div>
+<div><label for="svP">Precio de venta: <b id="svPV">26000</b> €</label><input id="svP" type="range" min="2000" max="120000" step="500" value="26000"></div></div>
+<div class="vrow"><div><label for="svQ">Aire consumido: <b id="svQV">40000</b> m³/mes</label><input id="svQ" type="range" min="1000" max="200000" step="1000" value="40000"></div>
+<div><label for="svF">Tarifa: <b id="svFV">0,025</b> €/m³</label><input id="svF" type="range" min="0.005" max="0.08" step="0.001" value="0.025"></div></div>
+<div class="vrow"><div><label for="svM">Mantenimiento: <b id="svMV">250</b> €/mes</label><input id="svM" type="range" min="0" max="2000" step="10" value="250"></div>
+<div><label for="svT">Duración del contrato: <b id="svTV">72</b> meses</label><input id="svT" type="range" min="12" max="120" step="6" value="72"></div></div>
+<div class="playbar"><button class="btn" type="button" id="svRes">↺ Valores del ejemplo</button></div>
+<p id="svTxt"></p>
+</div>
+<div class="card"><h3>Resultado acumulado del fabricante</h3><div class="svgstage" id="svFig"></div></div>
+</div>
+<div class="kgrid" id="svKp"></div>
+<p class="muted">La electricidad del compresor la paga el cliente en los dos casos, así que no se cuenta. Precios y tarifas orientativos.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🔋 Autonomía</h3><div class="vrow"><div><label for="c1q">Carga útil (mAh)</label><input id="c1q" type="text" value="1920" inputmode="decimal"></div><div><label for="c1r">Reposo (µA)</label><input id="c1r" type="text" value="10" inputmode="decimal"></div><div><label for="c1i">Encendido (mA)</label><input id="c1i" type="text" value="40" inputmode="decimal"></div><div><label for="c1t">Tiempo encendido (s)</label><input id="c1t" type="text" value="0,5" inputmode="decimal"></div><div><label for="c1p">Periodo (s)</label><input id="c1p" type="text" value="600" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📶 Tiempo en el aire</h3><div class="vrow"><div><label for="c2d">Mensaje (B)</label><input id="c2d" type="text" value="50" inputmode="decimal"></div><div><label for="c2v">Caudal (bit/s)</label><input id="c2v" type="text" value="5000" inputmode="decimal"></div><div><label for="c2n">Mensajes al día</label><input id="c2n" type="text" value="144" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⚖️ Lote de equilibrio</h3><div class="vrow"><div><label for="c3u">Utillaje (€)</label><input id="c3u" type="text" value="4000" inputmode="decimal"></div><div><label for="c3a">Coste aditiva (€/pieza)</label><input id="c3a" type="text" value="12" inputmode="decimal"></div><div><label for="c3c">Coste con utillaje (€/pieza)</label><input id="c3c" type="text" value="2" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🧱 Pieza impresa</h3><div class="vrow"><div><label for="c4v">Volumen (cm³)</label><input id="c4v" type="text" value="25" inputmode="decimal"></div><div><label for="c4d">Densidad (g/cm³)</label><input id="c4d" type="text" value="1,24" inputmode="decimal"></div><div><label for="c4q">Deposición (cm³/h)</label><input id="c4q" type="text" value="10" inputmode="decimal"></div><div><label for="c4p">Material (€/kg)</label><input id="c4p" type="text" value="25" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🌬️ Ley cúbica</h3><div class="vrow"><div><label for="c5p">Potencia nominal (kW)</label><input id="c5p" type="text" value="11" inputmode="decimal"></div><div><label for="c5f">Velocidad (%)</label><input id="c5f" type="text" value="70" inputmode="decimal"></div><div><label for="c5h">Horas</label><input id="c5h" type="text" value="2000" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🦾 Separación</h3><div class="vrow"><div><label for="c6h">Persona (mm/s)</label><input id="c6h" type="text" value="1600" inputmode="decimal"></div><div><label for="c6v">Robot (mm/s)</label><input id="c6v" type="text" value="500" inputmode="decimal"></div><div><label for="c6r">Reacción (s)</label><input id="c6r" type="text" value="0,1" inputmode="decimal"></div><div><label for="c6s">Frenado (s)</label><input id="c6s" type="text" value="0,2" inputmode="decimal"></div><div><label for="c6c">Margen C (mm)</label><input id="c6c" type="text" value="100" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

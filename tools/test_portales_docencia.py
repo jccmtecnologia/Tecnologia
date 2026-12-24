@@ -102,6 +102,7 @@ for _, (codigo, sid, asignatura, curso) in CATALOGOS.items():
     if os.path.isfile(os.path.join(DIST, sid, 'index.html')):
         expected.add(f'../../{sid}/?educapp_context=f2')
     for sub, route in (
+        (f'{sid}/profesorado/avisos/index.html', f'../../{sid}/profesorado/avisos/'),
         (f'{sid}/profesorado/index.html', f'../../{sid}/profesorado/'),
         (f'{sid}/profesorado/calculadora/index.html', f'../../{sid}/profesorado/calculadora/'),
         (f'{sid}/profesorado/evaluaciones/index.html', f'../../{sid}/profesorado/evaluaciones/'),
