@@ -13,6 +13,7 @@
   "D": "Programación creativa"
  },
  "labs": [
-  {"id": "aula-virtual", "block": "A"}
+  {"id": "aula-virtual", "block": "A"},
+  {"id": "buscar-internet", "block": "B"}
  ]
 }

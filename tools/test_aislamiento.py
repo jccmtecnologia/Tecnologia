@@ -16,7 +16,7 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      PROR y TECD se tratan como Desarrollo Digital: solo existen cuando se piden, son idénticas en el build completo y en el selectivo, y sus
      laboratorios no consumen su catálogo (pror.json, tecd.json): solo lo usan sus páginas F2 y su plantilla.
      DESD (Desarrollo Digital de 2.º ESO, hoy sin F2) solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
-     página de profesorado y su laboratorio no consume su catálogo (desd.json).
+     página de profesorado y sus laboratorios no consumen su catálogo (desd.json).
   D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
   E. Navegador: un error que solo aparece al ejecutar el laboratorio no lo detecta el build; lo detecta la carga en el navegador.
 Requiere node, Playwright y Google Chrome (como el resto de pruebas de navegador)."""
@@ -97,12 +97,13 @@ try:
            'src/tecd/tecnologia-sostenible/lab.json', 'src/tecd/tecnologia-sostenible/theory.js',
            'src/tecd/proyecto/lab.json', 'src/tecd/proyecto/theory.js',
            'src/desd/asignatura.json', 'src/desd/aula-virtual/lab.json', 'src/desd/aula-virtual/theory.js',
+           'src/desd/buscar-internet/lab.json', 'src/desd/buscar-internet/theory.js',
            'tools/test_all.sh', '.github/workflows/pages.yml', 'tools/search_index.js', 'tools/stats.js']
     falta = [r for r in req if not os.path.exists(os.path.join(D, r))]
     if not ok(not falta, f'existen todos los archivos que la prueba necesita {falta}'):
         raise SystemExit(1)
     ta = leer(os.path.join(D, 'tools/test_all.sh'))
-    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_tei1_auto', 'test_tei1_sos', 'test_tei1_proy', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2', 'test_eso_f2', 'test_dasp_dig', 'test_dasp_thd', 'test_dasp_nub', 'test_dasp_dat', 'test_dasp_ial', 'test_dasp_ptd', 'test_pror_ele', 'test_pror_prg', 'test_pror_aut', 'test_pror_d3d', 'test_pror_sos', 'test_pror_pry', 'test_tecd_ele', 'test_tecd_est', 'test_tecd_mat', 'test_tecd_com', 'test_tecd_prg', 'test_tecd_ent', 'test_tecd_sos', 'test_tecd_pry', 'test_desd_aul'):
+    for t in ('test_aislamiento', 'test_tei1_cc', 'test_tei1_mat', 'test_tei1_auto', 'test_tei1_sos', 'test_tei1_proy', 'test_dsdo_redes', 'test_dsdo_dispositivos', 'test_dsdo_programacion', 'test_dsdo_seguridad', 'test_dsdo_contenidos', 'test_dsdo_ciudadania', 'test_dsdo_f2', 'test_eso_f2', 'test_dasp_dig', 'test_dasp_thd', 'test_dasp_nub', 'test_dasp_dat', 'test_dasp_ial', 'test_dasp_ptd', 'test_pror_ele', 'test_pror_prg', 'test_pror_aut', 'test_pror_d3d', 'test_pror_sos', 'test_pror_pry', 'test_tecd_ele', 'test_tecd_est', 'test_tecd_mat', 'test_tecd_com', 'test_tecd_prg', 'test_tecd_ent', 'test_tecd_sos', 'test_tecd_pry', 'test_desd_aul', 'test_desd_bus'):
         ok(re.search(rf'for t in [^\n]*\b{t}\b', ta) is not None and '|| continue' not in ta,
            f'{t} es obligatoria en tools/test_all.sh: está en el bucle y el bucle no salta pruebas ausentes (comportamiento: test_build_seguro)')
 
@@ -131,7 +132,7 @@ try:
        f'PROR ({len(e5)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo; no aparece en solo TI II, en TI II + TI I, en solo Desarrollo Digital ni en solo DASP')
     ok(set(de(hf, 'tecd')) == e6 and len(e6) >= 4 and de(hf, 'tecd') == de(hy, 'tecd') and not any(de(h, 'tecd') for h in (hs, ha, hd, hp, hq)) and not de(hy, 'pror'),
        f'TECD ({len(e6)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo; no aparece en los demás builds selectivos ni arrastra PROR')
-    ok(set(de(hf, 'desd')) == e7 and len(e7) >= 4 and de(hf, 'desd') == de(hz, 'desd') and not any(de(h, 'desd') for h in (hs, ha, hd, hp, hq, hy)) and not de(hz, 'dsdo') and not de(hz, 'tecd'),
+    ok(set(de(hf, 'desd')) == e7 and len(e7) >= 8 and de(hf, 'desd') == de(hz, 'desd') and not any(de(h, 'desd') for h in (hs, ha, hd, hp, hq, hy)) and not de(hz, 'dsdo') and not de(hz, 'tecd'),
        f'DESD ({len(e7)} artefactos) solo existe cuando se pide y es idéntica en el build completo y en el selectivo; no se confunde con DSDO ni arrastra TECD')
     otros = {k for k in set(hf) | set(hs) if k not in de(hf, 'tei2') and k not in de(hf, 'tei1') and k not in de(hf, 'dsdo') and k not in de(hf, 'dasp') and k not in de(hf, 'pror') and k not in de(hf, 'tecd') and k not in de(hf, 'desd') and k not in de(hs, 'tei2')}
     dif = {k for k in otros if hf.get(k) != hs.get(k)}
@@ -227,7 +228,7 @@ try:
         json.dump(c, open(catz, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rcz = build(R, '--subjects', 'desd', *salida('catalogo_desd_alterado')); hcz = huellas(os.path.join(T, 'catalogo_desd_alterado'))
         ok(rcz.returncode == 0 and de(hcz, 'desd') == de(hf, 'desd'),
-           f'el laboratorio de DESD no consume su catálogo curricular: alterar desd.json no cambia ninguno de sus {len(de(hf, "desd"))} artefactos {rcz.stderr[-200:] if rcz.returncode else ""}')
+           f'los laboratorios de DESD no consumen su catálogo curricular: alterar desd.json no cambia ninguno de sus {len(de(hf, "desd"))} artefactos {rcz.stderr[-200:] if rcz.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d82-2022/desd.json'), catz)   # se restaura el archivo en la copia temporal
     ok(not any(os.path.exists(os.path.join(T, b, 'dist/desd/profesorado')) for b in ('completo', 'solo_desd')), 'DESD no genera páginas de profesorado: hoy no tiene F2 ni avisos')
     for sid in ('dasp',):

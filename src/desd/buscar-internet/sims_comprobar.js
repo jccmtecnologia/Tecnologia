@@ -1,0 +1,21 @@
+/* ===== Simulación 3 · Comprobar ===== */
+(function(){
+const lis=l=>`<ul class="segl">${l.join('')}</ul>`;
+opta('fuE',BUI.FUE.map((f,i)=>[i,f.n]));const F=[0,1,2,3,4,5].map(i=>'fu'+i);$('fuBox').innerHTML=F.map(k=>`<label for="${k}"><input type="checkbox" id="${k}"> <span id="${k}T"></span></label>`).join('');
+const tapa=()=>{$('fuTxt').textContent='Marca las que usarías y pulsa «Comprobar».';kcards('fuKp',[['Buenas','?','fiables y útiles'],['No son fiables','?','mejor fuera'],['No responden','?','fiables, pero de otra cosa']])};
+const carga=()=>{const f=BUI.FUE[rv('fuE')].f;F.forEach((k,i)=>{$(k).checked=false;$(k+'T').textContent=f[i][0]});tapa()};$('fuE').addEventListener('change',carga);$('fuRes').addEventListener('click',carga);F.forEach(k=>$(k).addEventListener('change',tapa));
+$('fuChk').addEventListener('click',()=>{const e=rv('fuE'),f=BUI.FUE[e].f,o=BUI.fuentes({e,on:F.map(k=>$(k).checked)}),g=l=>lis(l.map(i=>`<li>${f[i][0]}. <b>${f[i][2]}</b></li>`));
+ kcards('fuKp',[['Buenas',o.s.length+' de 2','fiables y útiles'],['No son fiables',o.d.length,'mejor fuera'],['No responden',o.i.length,'fiables, pero de otra cosa']]);
+ $('fuTxt').innerHTML={mal:'<span class="pill ko">Te fías demasiado</span>',inutil:'<span class="pill ko">Hay fuentes que no responden</span>',falta:'<span class="pill ko">Falta alguna</span> Hay dos que sirven.',bien:'<span class="pill ok">Buena selección</span> Dos fuentes fiables que responden a la pregunta.'}[o.e]+(o.d.length?'<br><b>No son fiables:</b>'+g(o.d):'')+(o.i.length?'<br><b>No responden:</b>'+g(o.i):'')+(o.fal.length?'<br><b>Te falta:</b>'+g(o.fal):'')+(o.e==='bien'?g(o.s):'')});carga();
+opta('ruC',BUI.RUM.map((r,i)=>[i,(i+1)+' · '+r[0]]));opta('ruD',[['','Elige cuando lo tengas claro…'],...BUI.VER.map((v,i)=>[i,v])]);let h=[];
+$('ruP').innerHTML=BUI.PIS.map((p,i)=>`<button class="btn" type="button" data-p="${i}"><span>${p[0]}</span><span>${p[1]} min</span><small></small></button>`).join('');
+function ru(){const c=rv('ruC'),d=$('ruD').value,o=BUI.rumor({c,h,d:d===''?null:+d});$('ruT').innerHTML=`<b>${BUI.RUM[c][0]}</b>`;document.querySelectorAll('#ruP [data-p]').forEach((b,i)=>{b.disabled=h[i];b.querySelector('small').textContent=h[i]?'→ '+BUI.RUM[c][2][i][0]:''});
+ $('ruL').innerHTML=BUI.VER.map((v,i)=>`<li>${o.pos.includes(i)?`<b>${v}</b>`:`<s>${v}</s>`}</li>`).join('');kcards('ruKp',[['Aún es posible',o.pos.length+' de 4','conclusiones'],['Pistas',o.n+' de 6','comprobadas'],['Tiempo',o.min+' min','de investigación']]);
+ $('ruTxt').innerHTML=o.e==null?(o.pos.length===1?'Solo queda una conclusión. ¿Cuál es?':'Sigue investigando. Empieza por lo rápido.'):{seguro:'<span class="pill ok">Comprobado</span> '+BUI.RUM[c][3],quiza:'<span class="pill ko">Puede ser, pero falta comprobarlo</span> Aún hay otras conclusiones posibles.',prisa:'<span class="pill ko">Te has precipitado</span> Es posible con estas pistas, pero no es eso. Busca más.',no:'<span class="pill ko">Las pistas lo descartan</span> Vuelve a leerlas.'}[o.e]}
+const cero=()=>{h=BUI.PIS.map(()=>false);$('ruD').value='';ru()};$('ruP').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled){h[+b.dataset.p]=true;ru()}});$('ruC').addEventListener('change',cero);$('ruRes').addEventListener('click',cero);$('ruD').addEventListener('change',ru);cero();
+const G={plX:310,plW:150};
+function pl(){const q={x:rv('plX'),w:rv('plW')},o=BUI.encuadre(q);$('plXV').textContent=o.a;$('plWV').textContent=q.w;$('plFig').innerHTML=FIG.plazaF(q);
+ kcards('plKp',[['En la foto',o.n+' de 20','personas'],['Parece que hay',nf(o.den,1),'personas por cada 100 unidades'],['Hay en realidad',nf(o.real,1),'personas por cada 100 unidades']]);
+ $('plTxt').innerHTML={toda:'<span class="pill ok">Sin recortar</span> Se ve la plaza entera.',llena:'<span class="pill ko">Parece llena</span> Titular tramposo: «La plaza, a rebosar».',vacia:'<span class="pill ko">Parece vacía</span> Titular tramposo: «No fue nadie».',parecida:'<span class="pill ok">Da una idea parecida</span> El recorte no cambia mucho lo que pasó.'}[o.e]}
+Object.keys(G).forEach(k=>$(k).addEventListener('input',pl));$('plLl').addEventListener('click',()=>{pon(G);pl()});$('plVa').addEventListener('click',()=>{pon({plX:100,plW:150});pl()});pon(G);pl();
+})();
