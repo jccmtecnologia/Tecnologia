@@ -1,0 +1,734 @@
+{
+ "esquema": "f2.correspondencias.v1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "correspondencias": [
+  {
+   "id": "corr-0001",
+   "actividad": "lab:electricidad",
+   "elemento": "clm-d82-2022.tecd.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Montar circuitos simulados que funcionen sin cortocircuitos",
+    "Seguridad: carga de una regleta y corriente máxima de un LED"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Manipular materiales y usar herramientas para fabricar un objeto",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Estructuras y mecanismos",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "El laboratorio aporta los fundamentos eléctricos de la fabricación. La manipulación de materiales es del taller, y las estructuras y los mecanismos tienen su laboratorio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0002",
+   "actividad": "lab:electricidad",
+   "elemento": "clm-d82-2022.tecd.cr.3.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Símbolos y función de los componentes",
+    "Circuitos en serie, en paralelo y mixtos con la ley de Ohm",
+    "Interruptores, conmutadores e inversor de giro",
+    "Luz nocturna con LDR y transistor"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Estructuras y mecanismos",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Montar los circuitos con componentes reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analiza y se usa cada componente eléctrico en el diseño de circuitos. Los operadores mecánicos se trabajan en su laboratorio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0003",
+   "actividad": "lab:estructuras-mecanismos",
+   "elemento": "clm-d82-2022.tecd.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Tipos de esfuerzo y perfiles que aguantan más",
+    "Estabilidad y triangulación de una torre"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir el modelo con materiales y herramientas",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Electricidad y electrónica",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "El laboratorio aporta los fundamentos de estructuras y mecanismos de la fabricación. El modelo se construye en el taller.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0004",
+   "actividad": "lab:estructuras-mecanismos",
+   "elemento": "clm-d82-2022.tecd.cr.3.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Palancas, poleas y polipastos",
+    "Transmisión del giro y trenes de engranajes",
+    "Mecanismos que cambian el tipo de movimiento",
+    "Diseño del ascensor de una maqueta"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Electricidad y electrónica",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Construir los operadores con materiales reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analiza cada operador mecánico y se elige el adecuado para una solución. Los componentes eléctricos se trabajan en su laboratorio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0005",
+   "actividad": "lab:materiales-taller",
+   "elemento": "clm-d82-2022.tecd.cr.2.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Elegir un material según sus propiedades, su precio y su huella",
+    "Despiezar un tablero para aprovecharlo",
+    "Elegir la herramienta adecuada para cada tarea"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Organizar el trabajo de un grupo real",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Planificar las tareas de la construcción",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se seleccionan materiales y herramientas. La planificación de las tareas se practica en el laboratorio Proyecto.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0006",
+   "actividad": "lab:materiales-taller",
+   "elemento": "clm-d82-2022.tecd.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Pasos previos y protección para usar el taladro",
+    "Medir con el calibre",
+    "Elegir entre láser e impresora 3D"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Fabricar el objeto con herramientas y máquinas reales",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Fundamentos de estructuras, mecanismos, electricidad y electrónica",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se practican las decisiones previas y las normas de seguridad de la fabricación. El trabajo con materiales se hace en el taller.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0007",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.tecd.cr.1.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Buscar la causa de un problema y elegir cuál va primero",
+    "Valorar la fiabilidad y la pertinencia de ocho fuentes",
+    "Buscar en un buscador simulado y contrastar un dato"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Buscar información real en internet",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se definen problemas y se selecciona y contrasta información con casos inventados. La búsqueda real se hace fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0008",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.tecd.cr.1.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Analizar una linterna desde seis enfoques",
+    "Desmontar una linterna simulada pieza a pieza",
+    "Estudiar un producto por bloques y calcular su rendimiento"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Desmontar y analizar un objeto real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se examina un producto de uso habitual con simulaciones y con un método ordenado. El análisis de un objeto físico queda para el taller.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0009",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.tecd.cr.2.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Diseñar una casa que cumpla seis condiciones",
+    "Mejorar un paracaídas versión a versión",
+    "Ajustar el precio de un puesto a partir de una encuesta"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Desarrollar una idea propia hasta el final",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se buscan soluciones a problemas definidos, con condiciones de coste, tiempo y sostenibilidad. El proyecto propio se hace en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0010",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-d82-2022.tecd.cr.2.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ordenar las tareas de un plan de taller",
+    "Repartir el trabajo de una fabricación en cadena",
+    "Calcular un presupuesto con imprevistos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir en grupo de manera cooperativa",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se planifican tareas, materiales y presupuesto en casos simulados. La cooperación real se observa en el taller.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A.4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0011",
+   "actividad": "lab:comunicacion",
+   "elemento": "clm-d82-2022.tecd.cr.4.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Vocabulario técnico preciso",
+    "Vistas, escalas y cotas",
+    "Dibujo con CAD en dos y en tres dimensiones",
+    "Un documento compartido entre dos personas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Presentar un producto propio, en persona o a distancia",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practican la documentación gráfica y el vocabulario técnico de un producto. La presentación ante otras personas se hace en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0012",
+   "actividad": "lab:comunicacion",
+   "elemento": "clm-d82-2022.tecd.cr.6.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Elegir el formato adecuado para cada encargo",
+    "Licencias y derechos de las imágenes",
+    "Etiqueta digital en los mensajes",
+    "Resolución de una foto para un cartel"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Crear y publicar contenidos en una plataforma real",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Configurar las herramientas del entorno de aprendizaje",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se trabajan los formatos, los derechos de autor y la etiqueta digital. La configuración de las herramientas se practica en Entorno digital personal.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0013",
+   "actividad": "lab:programacion-robotica",
+   "elemento": "clm-d82-2022.tecd.cr.5.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ordenar los pasos de un algoritmo",
+    "Completar diagramas de flujo",
+    "Dibujar con bloques, bucles y variables",
+    "Buscar y corregir errores en un programa"
+   ],
+   "noTrabaja": [],
+   "justificacion": "El alumnado describe, interpreta y diseña algoritmos y diagramas, y los prueba en las simulaciones.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0014",
+   "actividad": "lab:programacion-robotica",
+   "elemento": "clm-d82-2022.tecd.cr.5.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Eventos y componentes de una app",
+    "Montar el mando de una luz con una app simulada",
+    "Entrenar una inteligencia artificial que reconoce dibujos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Crear una aplicación e instalarla en un dispositivo",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se programan los eventos de una app sencilla y se trabaja un módulo de inteligencia artificial. La app real se crea fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0015",
+   "actividad": "lab:programacion-robotica",
+   "elemento": "clm-d82-2022.tecd.cr.5.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reglas para automatizar la luz de un porche",
+    "Programar una placa simulada",
+    "Mensajes y cortes de conexión en el internet de las cosas",
+    "Ajustar un robot que sigue una línea"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Construir y programar un robot real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analizan y programan sistemas de control y un robot simulado, con y sin conexión. La construcción se hace con el material del centro.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0016",
+   "actividad": "lab:entorno-digital",
+   "elemento": "clm-d82-2022.tecd.cr.1.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer ocho amenazas digitales",
+    "Decidir qué hacer y a quién acudir en cinco situaciones",
+    "Efecto de repetir una contraseña",
+    "Tiempo de pantalla y avisos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Aplicar las medidas en dispositivos y cuentas propios",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se identifican riesgos para los datos, los dispositivos y la salud, y se eligen medidas con casos inventados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0017",
+   "actividad": "lab:entorno-digital",
+   "elemento": "clm-d82-2022.tecd.cr.6.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Componentes de un equipo y diagnóstico de averías",
+    "Conexiones con cable y sin cable",
+    "Colocar el router y enviar un archivo en trozos",
+    "Permisos de las aplicaciones"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Resolver averías en un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analizan componentes, comunicaciones y problemas sencillos con equipos simulados. La reparación real queda fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0018",
+   "actividad": "lab:entorno-digital",
+   "elemento": "clm-d82-2022.tecd.cr.6.2",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Configurar los avisos de un aula virtual simulada",
+    "Elegir un programa según su licencia y su uso"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Configurar el aula virtual del centro",
+     "motivo": "fuera-de-plataforma"
+    },
+    {
+     "componente": "Crear contenidos y difundirlos",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "Se practica la configuración de las herramientas del entorno de aprendizaje. Los contenidos y su difusión se trabajan en Comunicación.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0019",
+   "actividad": "lab:entorno-digital",
+   "elemento": "clm-d82-2022.tecd.cr.6.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ordenar archivos en carpetas",
+    "Regla 3-2-1 de las copias de seguridad",
+    "Copia completa, diferencial e incremental"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Hacer copias de los archivos propios",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se organiza la información y se planifican copias seguras en simulaciones. La copia de archivos propios se hace fuera de la plataforma.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0020",
+   "actividad": "lab:tecnologia-sostenible",
+   "elemento": "clm-d82-2022.tecd.cr.7.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Situar ocho inventos en su época",
+    "Reparar o cambiar, economía circular y residuos",
+    "Ventajas e inconvenientes de un avance, transporte y efecto rebote",
+    "Objetivos de Desarrollo Sostenible"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Estudiar un caso real del entorno",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analiza la influencia de la tecnología en la sociedad y en el medio ambiente, con datos orientativos y casos inventados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0021",
+   "actividad": "lab:tecnologia-sostenible",
+   "elemento": "clm-d82-2022.tecd.cr.7.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer ocho tecnologías emergentes",
+    "Decidir condiciones éticas para seis usos",
+    "Medidas contra la brecha digital"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Usar tecnologías emergentes reales de forma responsable",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se identifican las aportaciones y los riesgos de las tecnologías emergentes y se debaten sus condiciones de uso. El uso real se observa en el aula.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "E",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  }
+ ],
+ "scorm": [
+  {
+   "actividad": "scorm:electricidad",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.3.1",
+    "clm-d82-2022.tecd.cr.3.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:estructuras-mecanismos",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.3.1",
+    "clm-d82-2022.tecd.cr.3.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:materiales-taller",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.2.2",
+    "clm-d82-2022.tecd.cr.3.1"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:proyecto",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.1.1",
+    "clm-d82-2022.tecd.cr.1.2",
+    "clm-d82-2022.tecd.cr.2.1",
+    "clm-d82-2022.tecd.cr.2.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:comunicacion",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.4.1",
+    "clm-d82-2022.tecd.cr.6.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:programacion-robotica",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.5.1",
+    "clm-d82-2022.tecd.cr.5.2",
+    "clm-d82-2022.tecd.cr.5.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:entorno-digital",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.1.3",
+    "clm-d82-2022.tecd.cr.6.1",
+    "clm-d82-2022.tecd.cr.6.2",
+    "clm-d82-2022.tecd.cr.6.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:tecnologia-sostenible",
+   "recomendada": [
+    "clm-d82-2022.tecd.cr.7.1",
+    "clm-d82-2022.tecd.cr.7.2"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 """Pruebas del laboratorio de mecanismos de Tecnología e Ingeniería I (src/tei1/mecanismos):
 motor frente a modelos independientes en Python, cuatro simulaciones, calculadora, teoría, banco de problemas, ayudas, tests, retos,
 portal, versión de un solo archivo y vista móvil. Requiere dist/ generado con `python3 build.py`."""
-import subprocess, time, re, os, sys, random, math
+import subprocess, time, re, os, sys, random, math, json
 from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8790
@@ -314,8 +314,8 @@ with sync_playwright() as p:
     ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
     # ---- portal: dos tarjetas disponibles y una próxima
     pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
-    tarj = pg.locator('.pt-card:not(.off)').all_inner_texts()
-    ok(len(tarj) == 3 and pg.locator('.pt-card.off').count() == 0 and any('Mecanismos' in t and 'problemas resueltos' in t for t in tarj), 'portal de TI I: 3 laboratorios disponibles y ninguno próximo')
+    tarj = pg.locator('.pt-card:not(.off)').all_inner_texts(); _labs = json.load(open(os.path.join(D, 'src/tei1/asignatura.json'), encoding='utf-8'))['labs']; _disp = sum(os.path.exists(os.path.join(D, 'src/tei1', l['id'], 'lab.json')) for l in _labs)
+    ok(len(tarj) == _disp and pg.locator('.pt-card.off').count() == len(_labs) - _disp and any('Mecanismos' in t and 'problemas resueltos' in t for t in tarj), f'portal de TI I: {_disp} laboratorios disponibles y {len(_labs) - _disp} próximos')
     ok(pg.locator('a[href="mecanismos/"]').count() >= 1, 'portal de TI I: enlace al laboratorio de mecanismos')
     pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500)
     ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')

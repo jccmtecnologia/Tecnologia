@@ -1,0 +1,91 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>A <b>Rocinante</b> se le ha roto el soporte del sensor. No hay recambio en ninguna tienda, pero en el taller hay una impresora 3D y una cortadora láser. Aquí vas a <b>diseñar piezas</b>, a leerlas en un plano y a fabricarlas sin gastar material: si la pieza sale mal en la pantalla, no pasa nada.</p>
+<div class="grid">
+<div class="card"><h3>🧊 Modelar</h3><p>Suma, resta e interseca formas sencillas hasta conseguir la pieza.</p><div class="formula">caja − cilindro = agujero</div></div>
+<div class="card"><h3>📐 Vistas y cotas</h3><p>Una pieza, tres vistas. ¿Sabrías reconocerla?</p><div class="formula">alzado · planta · perfil</div></div>
+<div class="card"><h3>🖨️ Imprimir</h3><p>Capa a capa: orienta, rellena y calcula el tiempo.</p><div class="formula">capas = altura/grosor de capa</div></div>
+<div class="card"><h3>✂️ Cortar y encajar</h3><p>Cajas con pestañas y piezas que entran a la primera.</p><div class="formula">holgura = agujero − eje</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Mide <b>antes</b> de dibujar. Un calibre vale más que una corazonada.</li>
+<li>Diseña pensando en la máquina: lo que es fácil en pantalla puede ser imposible de fabricar.</li>
+<li>Fabrica primero un <b>prototipo pequeño</b> de la parte que tiene que encajar.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido por los dos saberes del bloque.</li>
+<li>Las piezas que modeles se pueden <b>descargar en STL</b> y abrir en cualquier programa laminador.</li></ul></div>
+</section>
+
+<section class="panel" id="modelar">
+<h2>Simulación 1 · Modelar</h2>
+<p>Una pieza es una lista de formas que se aplican <b>en orden</b>. Cada una suma material, lo quita o deja solo lo común. Las medidas van en milímetros.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="mdE">Encargo</label><select id="mdE"><option value="-1">Libre: lo que quieras</option><option value="0">1 · Una rueda</option><option value="1">2 · Una escuadra</option><option value="2">3 · Una caja abierta</option></select></div><div><label for="mdP">Cargar una pieza</label><select id="mdP"><option value="">Elige…</option><option value="rueda">Rueda</option><option value="soporte">Soporte del sensor</option><option value="gancho">Gancho en L</option><option value="puente">Puente</option><option value="tuerca">Tuerca grande</option><option value="caja">Caja sin tapa</option><option value="torre">Torre con punta</option><option value="escalon">Escalera</option></select></div></div>
+<p id="mdEn"></p><h3>Formas de la pieza</h3><div class="lpz" id="mdL"></div>
+<div class="playbar"><button class="btn primary" type="button" id="mdAdd">＋ Añadir forma</button><button class="btn" type="button" id="mdDel">🗑 Quitar</button><button class="btn" type="button" id="mdUp">▲ Subir</button><button class="btn" type="button" id="mdCl">Vaciar</button></div>
+<div id="mdC"><div class="vrow"><div><label for="mdF">Forma</label><select id="mdF"><option value="caja">Caja</option><option value="cil">Cilindro</option><option value="cono">Cono</option><option value="cuna">Cuña</option><option value="hex">Prisma hexagonal</option><option value="esf">Esfera</option></select></div><div><label for="mdO">Operación</label><select id="mdO"><option value="+">Sumar</option><option value="-">Restar</option><option value="*">Intersecar</option></select></div></div>
+<div class="vrow"><div><label for="mdA"><span id="mdAl">Ancho</span>: <b id="mdAV"></b> mm</label><input id="mdA" type="range" min="1" max="80" step="0.5" value="40"></div><div id="mdBw"><label for="mdB"><span id="mdBl">Fondo</span>: <b id="mdBV"></b> mm</label><input id="mdB" type="range" min="0" max="80" step="0.5" value="30"></div><div id="mdHw"><label for="mdH">Alto: <b id="mdHV"></b> mm</label><input id="mdH" type="range" min="1" max="80" step="0.5" value="10"></div></div>
+<div class="vrow"><div><label for="mdX">x: <b id="mdXV"></b> mm</label><input id="mdX" type="range" min="-40" max="40" step="0.5" value="0"></div><div><label for="mdY">y: <b id="mdYV"></b> mm</label><input id="mdY" type="range" min="-40" max="40" step="0.5" value="0"></div><div><label for="mdZ">z: <b id="mdZV"></b> mm</label><input id="mdZ" type="range" min="-10" max="60" step="0.5" value="0"></div></div>
+<label for="mdJ">Eje</label><select id="mdJ"><option value="z">z: de pie</option><option value="x">x: tumbada, de lado a lado</option><option value="y">y: tumbada, de delante atrás</option></select></div></div>
+<div class="card"><h3>La pieza</h3><div class="svgstage visor" id="mdV"></div><p class="muted">Arrastra de lado a lado para girarla o usa los botones.</p><div class="playbar"><button class="btn" type="button" id="gmL">⟲ Girar</button><button class="btn" type="button" id="gmR">⟳ Girar</button><button class="btn" type="button" id="gmU">▲ Desde arriba</button><button class="btn" type="button" id="gmD">▼ Desde abajo</button></div><div class="kgrid" id="mdK"></div><div class="playbar"><button class="btn primary" type="button" id="mdChk">✔ Comprobar el encargo</button><button class="btn" type="button" id="mdTip">💡 Pista</button><button class="btn" type="button" id="mdSTL">⬇ Descargar STL</button></div><div id="mdT" role="status"></div></div></div>
+</section>
+
+<section class="panel" id="vistas">
+<h2>Simulación 2 · Vistas y cotas</h2>
+<h3>A · De la pieza al plano</h3>
+<p>El <b>alzado</b> se ve desde delante; la <b>planta</b>, desde arriba, y el <b>perfil izquierdo</b>, desde la izquierda. Lo que queda oculto se dibuja a trazos.</p>
+<div class="lab"><div class="card"><label for="viP">Pieza</label><select id="viP"><option value="rueda">Rueda</option><option value="soporte" selected>Soporte del sensor</option><option value="gancho">Gancho en L</option><option value="puente">Puente</option><option value="tuerca">Tuerca grande</option><option value="caja">Caja sin tapa</option><option value="torre">Torre con punta</option><option value="escalon">Escalera</option><option value="mia">La que has modelado</option></select><div class="svgstage visor" id="viV" style="margin-top:10px"></div><div class="playbar"><button class="btn" type="button" id="gvL">⟲ Girar</button><button class="btn" type="button" id="gvR">⟳ Girar</button><button class="btn" type="button" id="gvU">▲ Desde arriba</button><button class="btn" type="button" id="gvD">▼ Desde abajo</button></div><label for="viE">Escala del plano</label><select id="viE"><option value="0.1">1:10</option><option value="0.2">1:5</option><option value="0.5">1:2</option><option value="1" selected>1:1</option><option value="2">2:1</option><option value="5">5:1</option></select><p id="viT" role="status"></p></div><div class="card"><h3>Plano</h3><div class="svgstage" id="viF"></div><div class="kgrid" id="viK"></div></div></div>
+<h3>B · ¿Qué pieza es?</h3>
+<p>Mira el plano y busca la única pieza que encaja con las <b>tres</b> vistas.</p>
+<div class="lab"><div class="card"><h3>Plano misterioso</h3><div class="svgstage" id="adF"></div></div><div class="card"><h3>Cuatro candidatas</h3><div class="svgstage" id="adO"></div><label for="adS">La pieza del plano es la…</label><select id="adS"><option value="">Elige…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><div class="playbar"><button class="btn primary" type="button" id="adChk">✔ Comprobar</button><button class="btn" type="button" id="adNew">🎲 Otro plano</button></div><p id="adT" role="status"></p></div></div>
+</section>
+
+<section class="panel" id="imprimir">
+<h2>Simulación 3 · Imprimir en 3D</h2>
+<p>La impresora deposita plástico capa a capa, <b>de abajo arriba</b>. No puede dibujar en el aire: lo que vuela necesita soportes. Muchas veces basta con darle la vuelta a la pieza.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="imP">Pieza</label><select id="imP"><option value="rueda">Rueda</option><option value="soporte">Soporte del sensor</option><option value="gancho">Gancho en L</option><option value="puente" selected>Puente</option><option value="tuerca">Tuerca grande</option><option value="caja">Caja sin tapa</option><option value="torre">Torre con punta</option><option value="escalon">Escalera</option><option value="mia">La que has modelado</option></select></div><div><label for="imO">Posición en la cama</label><select id="imO"><option value="0">tal como está</option><option value="1">boca abajo</option><option value="2">sobre su lado derecho</option><option value="3">sobre su lado izquierdo</option><option value="4">sobre su parte de atrás</option><option value="5">sobre su parte delantera</option></select></div></div>
+<div class="vrow"><div><label for="imH">Grosor de capa</label><select id="imH"><option value="0.1">0,1 mm (fino)</option><option value="0.2" selected>0,2 mm (normal)</option><option value="0.3">0,3 mm (rápido)</option></select></div><div><label for="imM">Material</label><select id="imM"><option value="pla">PLA</option><option value="petg">PETG</option><option value="tpu">TPU (flexible)</option><option value="abs">ABS</option></select></div></div>
+<label for="imR">Relleno: <b id="imRV"></b> %</label><input id="imR" type="range" min="0" max="100" step="5" value="20"><div class="vrow"><div><label for="imW">Paredes: <b id="imWV"></b> vueltas</label><input id="imW" type="range" min="1" max="6" step="1" value="2"></div><div><label for="imS">Velocidad: <b id="imSV"></b> mm/s</label><input id="imS" type="range" min="20" max="150" step="5" value="50"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="imBest">🎯 Mejor posición</button><button class="btn" type="button" id="imRes">↺ Valores del ejemplo</button></div><p id="imT" role="status"></p></div>
+<div class="card"><h3>En la cama</h3><div class="svgstage visor" id="imV"></div><div class="playbar"><button class="btn" type="button" id="giL">⟲ Girar</button><button class="btn" type="button" id="giR">⟳ Girar</button><button class="btn" type="button" id="giU">▲ Desde arriba</button><button class="btn" type="button" id="giD">▼ Desde abajo</button></div><p class="muted">En rojo, las zonas que quedarían en el aire.</p></div></div>
+<div class="kgrid" id="imK"></div>
+<div class="card" style="margin-top:14px"><h3>Capa a capa</h3><label for="imL">Capa <b id="imLV"></b></label><input id="imL" type="range" min="1" max="10" step="1" value="1"><div class="svgstage" id="imC"></div><p id="imCT"></p></div>
+<p class="muted">Estimación con boquilla de 0,4 mm, 0,8 mm macizos arriba y abajo, 2 s por cambio de capa y soportes al 15 %. Precios orientativos del material. El programa laminador da valores más exactos.</p>
+</section>
+
+<section class="panel" id="cortar">
+<h2>Simulación 4 · Cortar</h2>
+<p>La cortadora láser trabaja sobre planchas planas. Para hacer una caja se cortan seis caras con <b>pestañas</b> que encajan entre sí. El rayo tiene grosor: se come un poco de material a cada paso.</p>
+<div class="lab"><div class="card"><div class="vrow"><div><label for="coW">Ancho: <b id="coWV"></b> mm</label><input id="coW" type="range" min="40" max="200" step="1" value="80"></div><div><label for="coD">Fondo: <b id="coDV"></b> mm</label><input id="coD" type="range" min="40" max="200" step="1" value="60"></div><div><label for="coH">Alto: <b id="coHV"></b> mm</label><input id="coH" type="range" min="30" max="150" step="1" value="40"></div></div><div class="vrow"><div><label for="coE">Grosor de la plancha: <b id="coEV"></b> mm</label><input id="coE" type="range" min="2" max="8" step="0.5" value="3"></div><div><label for="coP">Pestaña deseada: <b id="coPV"></b> mm</label><input id="coP" type="range" min="6" max="30" step="1" value="10"></div></div><div class="vrow"><div><label for="coK">Ancho de corte (kerf): <b id="coKV"></b> mm</label><input id="coK" type="range" min="0" max="0.5" step="0.05" value="0.2"></div><div><label for="coV">Velocidad de corte: <b id="coVV"></b> mm/s</label><input id="coV" type="range" min="5" max="40" step="1" value="15"></div></div><div class="chkrow"><label for="coC"><input type="checkbox" id="coC"> <span>Compensar el corte en el dibujo</span></label></div><div class="playbar"><button class="btn" type="button" id="coRes">↺ Valores del ejemplo</button><button class="btn" type="button" id="coSVG">⬇ Descargar SVG</button></div><p id="coT" role="status"></p><h3>Una pestaña en su hueco</h3><div class="svgstage" id="coF2"></div></div><div class="card"><h3>Patrón de corte</h3><div class="svgstage" id="coF"></div></div></div>
+<div class="kgrid" id="coKp"></div>
+<p class="muted">El dibujo no distingue el ancho de corte. La velocidad depende de la máquina, del material y de su grosor. <b>Nunca cortes PVC ni vinilo con láser:</b> desprende cloro, que es tóxico y estropea la máquina.</p>
+</section>
+
+<section class="panel" id="encajar">
+<h2>Simulación 5 · Ajustes y fallos</h2>
+<h3>A · ¿Entra o no entra?</h3>
+<p>Un eje de 8 mm no entra en un agujero dibujado de 8 mm: los agujeros impresos salen algo más pequeños. Decide la medida del dibujo.</p>
+<div class="lab"><div class="card"><label for="ajD">Eje (medido con calibre): <b id="ajDV"></b> mm</label><input id="ajD" type="range" min="3" max="20" step="0.1" value="8"><label for="ajA">Agujero en el dibujo: <b id="ajAV"></b> mm</label><input id="ajA" type="range" min="3" max="21" step="0.05" value="8"><label for="ajE">Lo que encoge el agujero: <b id="ajEV"></b> mm</label><input id="ajE" type="range" min="0" max="0.6" step="0.05" value="0.2"><label for="ajU">El eje tiene que…</label><select id="ajU"><option value="gira">girar con libertad</option><option value="fijo">entrar a mano y quedarse</option><option value="prensa">entrar a presión</option></select><div class="playbar"><button class="btn primary" type="button" id="ajBest">🎯 Medida recomendada</button><button class="btn" type="button" id="ajRes">↺ Valores del ejemplo</button></div><p id="ajT" role="status"></p></div><div class="card"><h3>El ajuste</h3><div class="svgstage" id="ajF"></div><div class="kgrid" id="ajK"></div></div></div>
+<h3>B · El hospital de impresiones</h3>
+<p>Ocho piezas han salido mal. Elige la causa más probable de cada una.</p>
+<div class="card"><h3>Ocho fallos</h3><div id="faBox"></div><div class="playbar"><button class="btn primary" type="button" id="faChk">✔ Comprobar</button><button class="btn" type="button" id="faRes">↺ Empezar de nuevo</button></div><p id="faOut" role="status"></p></div>
+<h3>C · ¿Con qué lo fabrico?</h3>
+<p>Imprimir no siempre es lo mejor. Elige la técnica más sensata.</p>
+<div class="card"><h3>Seis encargos</h3><div id="teBox"></div><div class="playbar"><button class="btn primary" type="button" id="teChk">✔ Comprobar</button><button class="btn" type="button" id="teRes">↺ Empezar de nuevo</button></div><p id="teOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>⚖️ Masa de una pieza</h3><div class="vrow"><div><label for="c1v">Volumen (cm³)</label><input id="c1v" type="text" value="12" inputmode="decimal"></div><div><label for="c1d">Densidad (g/cm³)</label><input id="c1d" type="text" value="1,24" inputmode="decimal"></div><div><label for="c1r">Material usado (%)</label><input id="c1r" type="text" value="45" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>📏 Escala</h3><div class="vrow"><div><label for="c2r">Medida real (mm)</label><input id="c2r" type="text" value="60" inputmode="decimal"></div><div><label for="c2a">Dibujo</label><input id="c2a" type="text" value="1" inputmode="decimal"></div><div><label for="c2b">Realidad</label><input id="c2b" type="text" value="2" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🧱 Capas</h3><div class="vrow"><div><label for="c3h">Altura (mm)</label><input id="c3h" type="text" value="24" inputmode="decimal"></div><div><label for="c3c">Grosor de capa (mm)</label><input id="c3c" type="text" value="0,2" inputmode="decimal"></div><div><label for="c3t">Segundos por capa</label><input id="c3t" type="text" value="18" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🧵 Filamento</h3><div class="vrow"><div><label for="c4g">Masa (g)</label><input id="c4g" type="text" value="15" inputmode="decimal"></div><div><label for="c4d">Densidad (g/cm³)</label><input id="c4d" type="text" value="1,24" inputmode="decimal"></div><div><label for="c4e">Precio (€/kg)</label><input id="c4e" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🔍 Ampliar una pieza</h3><div class="vrow"><div><label for="c5f">Factor</label><input id="c5f" type="text" value="2" inputmode="decimal"></div><div><label for="c5v">Volumen (cm³)</label><input id="c5v" type="text" value="5" inputmode="decimal"></div><div><label for="c5s">Superficie (cm²)</label><input id="c5s" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>✂️ Tiempo de corte</h3><div class="vrow"><div><label for="c6l">Longitud (mm)</label><input id="c6l" type="text" value="1656" inputmode="decimal"></div><div><label for="c6v">Velocidad (mm/s)</label><input id="c6v" type="text" value="15" inputmode="decimal"></div><div><label for="c6n">Pasadas</label><input id="c6n" type="text" value="1" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

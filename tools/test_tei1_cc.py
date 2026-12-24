@@ -1,7 +1,7 @@
 """Pruebas del laboratorio de corriente continua de Tecnología e Ingeniería I (src/tei1/corriente-continua):
 motor frente a modelos independientes en Python, simulaciones, calculadora, teoría, banco de problemas, ayudas, tests, retos,
 versión de un solo archivo y vista móvil. Requiere dist/ generado con `python3 build.py`."""
-import subprocess, time, re, os, sys, random, math
+import subprocess, time, re, os, sys, random, math, json
 from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8795
@@ -183,9 +183,9 @@ with sync_playwright() as p:
             for i in range(n): pg.click(f'#retosApp [data-new="{i}"]')
     ok(not bad and nn == 13, f'retos: {nn} generadores × 8 rondas correctos {bad[:3]}')
     ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
-    # ---- portal: tarjeta disponible y las dos próximas
-    pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500)
-    ok(pg.locator('.pt-card:not(.off)').count() == 3 and pg.locator('.pt-card.off').count() == 0 and 'problemas resueltos' in pg.locator('.pt-card').first.inner_text(), 'portal de TI I: 3 laboratorios disponibles y ninguno próximo')
+    # ---- portal: los laboratorios con lab.json están disponibles y el resto aparece como «próximamente»
+    pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500); _labs = json.load(open(os.path.join(D, 'src/tei1/asignatura.json'), encoding='utf-8'))['labs']; _disp = sum(os.path.exists(os.path.join(D, 'src/tei1', l['id'], 'lab.json')) for l in _labs)
+    ok(pg.locator('.pt-card:not(.off)').count() == _disp and pg.locator('.pt-card.off').count() == len(_labs) - _disp and 'problemas resueltos' in pg.locator('.pt-card:not(.off)').first.inner_text(), f'portal de TI I: {_disp} laboratorios disponibles y {len(_labs) - _disp} próximos')
     pg.goto(f'http://localhost:{PORT}/'); pg.wait_for_timeout(500)
     ok('Tecnología e Ingeniería I' in pg.inner_text('body') and 'Tecnología e Ingeniería II' in pg.inner_text('body'), 'portal raíz con TI I y TI II')
     # ---- móvil y un solo archivo

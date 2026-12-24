@@ -1,0 +1,149 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p><b>Transmisiones Júcar</b> es una empresa ficticia de 48 personas que fabrica reductores de velocidad. Tarda 30 días en entregar, rechaza el 4 % de las piezas, apunta las averías en una libreta y escribe el mismo pedido en cuatro sitios. La dirección te encarga su <b>transformación digital</b>. No empieces por comprar nada: empieza por saber <b>para qué</b>.</p>
+<div class="grid">
+<div class="card"><h3>🎯 Objetivos y áreas</h3><p>Qué quiere conseguir la empresa y qué área frena más ese objetivo.</p><div class="formula">prioridad = importancia · distancia</div></div>
+<div class="card"><h3>🧩 Encaje e integración</h3><p>Once documentos viajan entre siete áreas. ¿Cuántas veces se escriben?</p><div class="formula">escribir una vez, usar muchas</div></div>
+<div class="card"><h3>📅 Plan y cuentas</h3><p>Nueve tareas, un camino crítico y el momento en que el proyecto se paga.</p><div class="formula">margen 0 = tarea crítica</div></div>
+<div class="card"><h3>👥 Riesgos, equipo y memoria</h3><p>Brechas de cada área, qué hacer con los datos, quién lo lleva y el documento final.</p><div class="formula">riesgo = probabilidad · impacto</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Antes de empezar: tres ideas</h3>
+<ol><li>Digitalizar un proceso malo da un proceso malo <b>más rápido</b>. Primero se simplifica.</li>
+<li>Un área digital que no se comunica con las demás es una <b>isla</b>.</li>
+<li>Los proyectos fracasan más por las <b>personas</b> y la organización que por la tecnología.</li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li>Recorre las cinco simulaciones <b>en orden</b>. Tus decisiones pasan solas a la <b>memoria</b> de la última.</li>
+<li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li>Aquí se <b>aplica</b> lo que explican los laboratorios del RA1 al RA5, pero no hace falta haberlos abierto.</li></ul></div>
+</section>
+
+<section class="panel" id="objetivos">
+<h2>Simulación 1 · Objetivos y áreas</h2>
+<h3>A · ¿Es un objetivo?</h3>
+<p>En la primera reunión salen ocho frases. Un objetivo útil dice <b>qué</b> se mejora, <b>cuánto</b> y <b>cuándo</b>.</p>
+<div class="card"><h3>Ocho frases de la dirección</h3><div id="obBox"></div><div class="playbar"><button class="btn primary" type="button" id="obChk">✔ Comprobar</button><button class="btn" type="button" id="obRes">↺ Empezar de nuevo</button></div><p id="obOut" role="status"></p></div>
+<h3>B · ¿Por qué área empezamos?</h3>
+<p>Reparte la importancia de cada objetivo. La tabla dice cuánto influye cada área (0 nada, 3 mucho) y su <b>nivel digital</b>: 0 papel, 1 archivos sueltos, 2 programa propio, 3 conectada, 4 conectada y con análisis.</p>
+<div class="lab">
+<div class="card">
+<div class="vrow"><div><label for="pr0">Peso del plazo de entrega: <b id="pr0V">8</b></label><input id="pr0" type="range" min="0" max="10" step="1" value="8"></div>
+<div><label for="pr1">Peso de la calidad: <b id="pr1V">6</b></label><input id="pr1" type="range" min="0" max="10" step="1" value="6"></div></div>
+<div class="vrow"><div><label for="pr2">Peso del coste: <b id="pr2V">5</b></label><input id="pr2" type="range" min="0" max="10" step="1" value="5"></div>
+<div><label for="pr3">Peso de la sostenibilidad: <b id="pr3V">3</b></label><input id="pr3" type="range" min="0" max="10" step="1" value="3"></div></div>
+<div><label for="prM">Nivel digital al que se quiere llegar: <b id="prMV">3</b></label><input id="prM" type="range" min="1" max="4" step="1" value="3"></div>
+<div class="playbar"><button class="btn" type="button" id="prRes">↺ Valores del ejemplo</button></div>
+<p id="prTxt" role="status"></p>
+</div>
+<div class="card"><h3>Prioridad de cada área</h3><div class="svgstage" id="prFig"></div></div>
+</div>
+<div class="kgrid" id="prKp"></div>
+<div class="tblwrap" id="prTab"></div>
+</section>
+
+<section class="panel" id="encaje">
+<h2>Simulación 2 · Encaje e integración</h2>
+<p>Marca las áreas que tendrán un programa propio y decide cómo se conectan. Un documento entre un área digital y otra en papel hay que <b>volver a escribirlo</b>.</p>
+<div class="lab">
+<div class="card">
+<h3>Áreas digitalizadas</h3><div class="chkrow" id="enBox"></div>
+<label for="enT">Cómo se conectan los programas</label><select id="enT"><option value="no">Sin conectar</option><option value="pun">Conexiones una a una</option><option value="pla">Plataforma común</option></select>
+<div class="vrow"><div><label for="enM">Minutos por documento copiado: <b id="enMV">4</b></label><input id="enM" type="range" min="1" max="15" step="1" value="4"></div>
+<div><label for="enE">Se copian con error: <b id="enEV">2</b> %</label><input id="enE" type="range" min="0" max="10" step="0.5" value="2"></div>
+<div><label for="enC">Coste de cada error: <b id="enCV">15</b> €</label><input id="enC" type="range" min="0" max="100" step="5" value="15"></div></div>
+<div class="vrow"><div><label for="enX">Precio de cada conexión: <b id="enXV">2500</b> €</label><input id="enX" type="range" min="500" max="8000" step="500" value="2500"></div>
+<div><label for="enG">Crecimiento anual: <b id="enGV">10</b> %</label><input id="enG" type="range" min="0" max="40" step="5" value="10"></div>
+<div><label for="enY">Años: <b id="enYV">3</b></label><input id="enY" type="range" min="1" max="8" step="1" value="3"></div></div>
+<div class="playbar"><button class="btn" type="button" id="enRes">↺ Valores del ejemplo</button></div>
+<p id="enTxt" role="status"></p>
+</div>
+<div class="card"><h3>Documentos entre áreas</h3><div class="svgstage" id="enFig"></div><details><summary>Ver los once documentos</summary><ul class="segl" id="enLis"></ul></details></div>
+</div>
+<div class="kgrid" id="enKp"></div>
+<p class="muted">Copiar entre dos programas sin conectar cuesta la mitad que pasar de papel a programa. Hora de trabajo: 22 €. Plataforma común: 9000 € más 900 € por área conectada. No se incluye el precio de los programas de cada área (simulación 3).</p>
+</section>
+
+<section class="panel" id="plan">
+<h2>Simulación 3 · Plan y cuentas</h2>
+<p>Nueve tareas. Algunas pueden ir a la vez; otras esperan a que acabe la anterior. Las que no tienen margen forman el <b>camino crítico</b>: si una se retrasa, se retrasa todo.</p>
+<div class="lab">
+<div class="card">
+<label for="plR">Tarea que se retrasa</label><select id="plR"></select>
+<div class="vrow"><div><label for="plS">Retraso: <b id="plSV">0</b> semanas</label><input id="plS" type="range" min="0" max="15" step="1" value="0"></div>
+<div><label for="plU">Se aprovecha de verdad: <b id="plUV">100</b> %</label><input id="plU" type="range" min="0" max="130" step="5" value="100"></div>
+<div><label for="plM">Mantenimiento anual: <b id="plMV">12</b> % del coste</label><input id="plM" type="range" min="0" max="30" step="1" value="12"></div></div>
+<div class="chkrow"><label for="plE"><input type="checkbox" id="plE"> <span>Hacer las tareas una detrás de otra</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="plRes">↺ Valores del ejemplo</button></div>
+<p id="plTxt" role="status"></p>
+</div>
+<div class="card"><h3>Calendario</h3><div class="svgstage" id="plFig"></div><h3>Dinero acumulado</h3><div class="svgstage" id="plFig2"></div></div>
+</div>
+<div class="kgrid" id="plKp"></div>
+<div class="tblwrap" id="plTab"></div>
+<p class="muted">Cada tarea se paga al empezar. Su ahorro y su mantenimiento cuentan desde que acaba. «Se aprovecha de verdad» mide cuánto usa la plantilla lo implantado: 100 % es lo previsto.</p>
+</section>
+
+<section class="panel" id="riesgos">
+<h2>Simulación 4 · Datos y brechas</h2>
+<h3>A · ¿Qué hacemos con cada dato?</h3>
+<p>Antes de instalar sensores hay que decidir qué se hará con lo que midan.</p>
+<div class="card"><h3>Siete datos de la empresa</h3><div id="daBox"></div><div class="playbar"><button class="btn primary" type="button" id="daChk">✔ Comprobar</button><button class="btn" type="button" id="daRes">↺ Empezar de nuevo</button></div><p id="daOut" role="status"></p></div>
+<h3>B · Una brecha en cada área</h3>
+<p>La <b>probabilidad</b> y el <b>impacto</b> van de 1 a 5; el riesgo es su producto. Elige medidas hasta que todas las áreas queden por debajo del límite que acepta la dirección.</p>
+<div class="lab">
+<div class="card">
+<div><label for="brT">Riesgo máximo aceptable: <b id="brTV">6</b></label><input id="brT" type="range" min="4" max="15" step="1" value="6"></div>
+<div class="chkrow" id="brBox"></div>
+<div class="playbar"><button class="btn primary" type="button" id="brBest">🔎 Cumplir al menor coste</button><button class="btn" type="button" id="brRes">↺ Quitar las medidas</button></div>
+<p id="brTxt" role="status"></p>
+</div>
+<div class="card"><h3>Matriz de riesgos</h3><div class="svgstage" id="brFig"></div><p class="muted">Verde: aceptable. Naranja: hasta el doble del límite. Rojo: más.</p></div>
+</div>
+<div class="kgrid" id="brKp"></div>
+<div class="tblwrap" id="brTab"></div>
+<p class="muted">Valoraciones inventadas para el ejercicio. La ley obliga a algunas medidas, sea cual sea el resultado de la matriz (RA5).</p>
+</section>
+
+<section class="panel" id="memoria">
+<h2>Simulación 5 · Equipo y memoria</h2>
+<h3>A · ¿Quién lo va a hacer?</h3>
+<p>La tabla muestra lo que sabe cada persona (0 nada, 4 experta). Asigna las cinco funciones sin sobrecargar a nadie y calcula la formación que falta.</p>
+<div class="tblwrap" id="eqTab"></div>
+<div class="lab">
+<div class="card">
+<div id="eqBox"></div>
+<div class="vrow"><div><label for="eqN">Nivel que se pide: <b id="eqNV">3</b></label><input id="eqN" type="range" min="1" max="4" step="1" value="3"></div>
+<div><label for="eqH">Formación para subir un nivel: <b id="eqHV">40</b> h</label><input id="eqH" type="range" min="10" max="80" step="5" value="40"></div></div>
+<div class="vrow"><div><label for="eqE">Coste de la hora: <b id="eqEV">22</b> €</label><input id="eqE" type="range" min="10" max="60" step="1" value="22"></div>
+<div><label for="eqM">Horas que cabe dedicar: <b id="eqMV">10</b> h/semana</label><input id="eqM" type="range" min="4" max="20" step="1" value="10"></div></div>
+<div class="playbar"><button class="btn primary" type="button" id="eqBest">🔎 Mínima formación</button><button class="btn" type="button" id="eqRes">↺ Valores del ejemplo</button></div>
+<p id="eqTxt" role="status"></p>
+</div>
+<div class="card"><h3>Carga semanal</h3><div class="svgstage" id="eqFig"></div></div>
+</div>
+<div class="kgrid" id="eqKp"></div>
+<h3>B · La memoria del proyecto</h3>
+<p>Escribe lo que solo tú puedes justificar. El resto se rellena con tus decisiones de las simulaciones anteriores.</p>
+<div class="card memo">
+<label for="meO">Objetivos: qué, cuánto y cuándo</label><textarea id="meO" rows="3" placeholder="Reducir el plazo de entrega de … a … días antes de …"></textarea>
+<label for="meD">Datos: cuáles se recogen, dónde se guardan, cuánto tiempo y quién los analiza</label><textarea id="meD" rows="3" placeholder="Los rechazos por turno se guardan en … durante …"></textarea>
+<label for="meC">Cambios en la forma de trabajar y por qué ayudan a los objetivos</label><textarea id="meC" rows="3" placeholder="Antes, las averías se apuntaban en una libreta; ahora … porque …"></textarea>
+<div class="playbar"><button class="btn primary" type="button" id="meGen">📄 Generar la memoria</button><button class="btn" type="button" id="meCop">📋 Copiar</button></div>
+<p id="meMsg" role="status"></p>
+<div class="informe" id="meSal" hidden></div>
+</div>
+<p class="muted">Lo que escribes no sale de esta página ni se guarda al cerrarla: cópialo a un documento.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🎯 Prioridad de un área</h3><label for="c1w">Peso de cada objetivo, separados por punto y coma</label><input id="c1w" type="text" value="8; 6; 5; 3" inputmode="text"><label for="c1i">Influencia del área en cada uno (0 a 3)</label><input id="c1i" type="text" value="2; 2; 2; 3" inputmode="text"><div class="vrow"><div><label for="c1n">Nivel actual (0 a 4)</label><input id="c1n" type="text" value="0" inputmode="decimal"></div><div><label for="c1m">Nivel deseado (0 a 4)</label><input id="c1m" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⌨️ Copiar datos a mano</h3><div class="vrow"><div><label for="c2d">Documentos al mes</label><input id="c2d" type="text" value="500" inputmode="decimal"></div><div><label for="c2m">Minutos por documento</label><input id="c2m" type="text" value="4" inputmode="decimal"></div><div><label for="c2h">Coste de la hora (€)</label><input id="c2h" type="text" value="22" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🧩 ¿Una a una o plataforma?</h3><div class="vrow"><div><label for="c3n">Conexiones</label><input id="c3n" type="text" value="8" inputmode="decimal"></div><div><label for="c3c">Precio de cada conexión (€)</label><input id="c3c" type="text" value="2500" inputmode="decimal"></div><div><label for="c3a">Áreas conectadas</label><input id="c3a" type="text" value="6" inputmode="decimal"></div><div><label for="c3f">Plataforma: coste fijo (€)</label><input id="c3f" type="text" value="9000" inputmode="decimal"></div><div><label for="c3p">Plataforma: por área (€)</label><input id="c3p" type="text" value="900" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>📅 Duración esperada (PERT)</h3><div class="vrow"><div><label for="c4o1">Optimista (semanas)</label><input id="c4o1" type="text" value="8" inputmode="decimal"></div><div><label for="c4m">Más probable (semanas)</label><input id="c4m" type="text" value="11" inputmode="decimal"></div><div><label for="c4p">Pesimista (semanas)</label><input id="c4p" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🛡️ Matriz de riesgos</h3><div class="vrow"><div><label for="c5p">Probabilidad (1 a 5)</label><input id="c5p" type="text" value="4" inputmode="decimal"></div><div><label for="c5i">Impacto (1 a 5)</label><input id="c5i" type="text" value="5" inputmode="decimal"></div><div><label for="c5a">La medida baja la probabilidad</label><input id="c5a" type="text" value="3" inputmode="decimal"></div><div><label for="c5b">La medida baja el impacto</label><input id="c5b" type="text" value="0" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>💶 Cuentas del proyecto</h3><div class="vrow"><div><label for="c6i">Inversión (€)</label><input id="c6i" type="text" value="108000" inputmode="decimal"></div><div><label for="c6a">Ahorro previsto (€/año)</label><input id="c6a" type="text" value="56400" inputmode="decimal"></div><div><label for="c6u">Se aprovecha (%)</label><input id="c6u" type="text" value="80" inputmode="decimal"></div><div><label for="c6m">Mantenimiento anual (%)</label><input id="c6m" type="text" value="12" inputmode="decimal"></div><div><label for="c6y">Años</label><input id="c6y" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

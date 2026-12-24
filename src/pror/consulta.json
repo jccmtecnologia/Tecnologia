@@ -1,0 +1,12 @@
+{
+ "schema": "educapp.consulta.v1",
+ "referencias": [
+  {"nombre": "Código Escuela 4.0 · Consejería de Educación de Castilla-La Mancha", "url": "https://educacion.castillalamancha.es/centros-educativos/innovacion-educativa/innovacion-educativa/codigo-escuela-40", "descripcion": "Programa regional de programación y robótica en los centros: recursos y formación (bloques A, D y E)."},
+  {"nombre": "Guías técnicas y formación sobre autoconsumo · IDAE", "url": "https://www.idae.es/tecnologias/energias-renovables/oficina-de-autoconsumo/guias-tecnicas-sobre-autoconsumo", "descripcion": "Guías sobre energía renovable y autoconsumo para valorar el consumo de un prototipo (bloque F)."},
+  {"nombre": "Start teaching with the micro:bit · Micro:bit Educational Foundation", "url": "https://www.microbit.org/get-started/getting-started/start-teaching/", "descripcion": "Consulta ampliada, en inglés: proyectos guiados con sensores y programación (bloques A, D y E)."},
+  {"nombre": "Arduino Tutorials · Arduino", "url": "https://docs.arduino.cc/tutorials/", "descripcion": "Consulta ampliada, en inglés, del fabricante: circuitos, entradas y salidas, sensores y motores (bloques C, D y E)."},
+  {"nombre": "Alvik User Manual · Arduino", "url": "https://docs.arduino.cc/tutorials/alvik/user-manual", "descripcion": "Consulta ampliada, en inglés, del fabricante: manual de un robot educativo con sensores y motores (bloques C, D y E)."},
+  {"nombre": "Tinkercad Learning Center · Autodesk", "url": "https://www.tinkercad.com/learn/", "descripcion": "Consulta ampliada, en inglés, del fabricante: diseño 3D, circuitos y bloques de código (bloques B, C y D)."},
+  {"nombre": "MIT App Inventor, documentación y tutoriales · Massachusetts Institute of Technology", "url": "https://appinventor.mit.edu/explore/library.html", "descripcion": "Consulta ampliada, en inglés: aplicaciones para dispositivos móviles (bloques D y E)."}
+ ]
+}

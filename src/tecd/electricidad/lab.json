@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "electricidad",
+ "icon": "⚡",
+ "title": "Laboratorio de Electricidad y Electrónica Básica",
+ "short": "Electricidad y electrónica básica",
+ "printHead": "Tecnología y Digitalización · Bloque A Proceso de resolución de problemas",
+ "block": "A.1",
+ "card": "Enciende la luz de una casa de maqueta: conductores y aislantes, ley de Ohm, serie y paralelo, interruptores y conmutadores, consumo de los aparatos, LED y una luz nocturna automática.",
+ "saberes": "A. Electricidad y electrónica básica: montaje de esquemas y circuitos físicos o simulados. Interpretación, cálculo, diseño y aplicación en proyectos.",
+ "criterio": "3.1 y 3.2",
+ "docTitle": "Laboratorio de Electricidad y Electrónica Básica · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque A de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): circuitos, símbolos, ley de Ohm, serie y paralelo, control, potencia y energía, LED y transistor, con teoría, test y retos.",
+ "h1": "⚡ Laboratorio de Electricidad y Electrónica Básica",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque A. Pon luz, timbre y motor a la casa de maqueta de tu clase.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque A<br>Uso educativo. Los modelos son simplificados y los consumos y componentes, orientativos. No experimentes nunca con los enchufes de casa.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A.1"},
+  {"id": "circuito", "label": "El circuito"},
+  {"id": "ohm", "label": "Ohm y consumo"},
+  {"id": "montajes", "label": "Serie y paralelo"},
+  {"id": "control", "label": "Interruptores"},
+  {"id": "electronica", "label": "LED y luz nocturna"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Electricidad y electrónica básica",
+  "p": "Corriente y circuito, símbolos, conductores y aislantes, ley de Ohm, medidas, serie y paralelo, circuitos mixtos, potencia y energía, seguridad, elementos de control, conmutadores, LED, transistor y montaje, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["eld.js"],
+ "scripts": ["util.js", "educapp-motor.js", "eld.js", "figs.js", "sims_circuito.js", "sims_ohm.js", "sims_montajes.js", "sims_control.js", "sims_electronica.js", "sims_calculos.js"]
+}

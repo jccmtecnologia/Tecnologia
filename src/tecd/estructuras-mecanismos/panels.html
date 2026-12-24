@@ -1,0 +1,133 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La <b>casa de maqueta</b> de la clase ya tiene luz. Ahora hay que conseguir dos cosas: que <b>no se caiga</b> y que <b>se mueva</b>. Necesita un porche que no se doble, una torre que no vuelque, una puerta corredera y un ascensor. Aquí puedes equivocarte sin gastar cartón.</p>
+<div class="grid">
+<div class="card"><h3>📦 Esfuerzos y perfiles</h3><p>Una hoja plana no sostiene nada. Doblada, aguanta un libro. ¿Por qué?</p><div class="formula">la forma da la rigidez</div></div>
+<div class="card"><h3>🔺 Torres y triángulos</h3><p>Evita que vuelque y encuentra las barras que faltan.</p><div class="formula">barras = 2 · nudos − 3</div></div>
+<div class="card"><h3>⚖️ Palancas y poleas</h3><p>Levanta mucho con poca fuerza. Eso sí, nada es gratis.</p><div class="formula">F · b<sub>F</sub> = R · b<sub>R</sub></div></div>
+<div class="card"><h3>⚙️ Giro y movimiento</h3><p>Frena un motor, cambia su sentido y convierte el giro en subida.</p><div class="formula">i = n₂/n₁ = D₁/D₂</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Esfuerzos y perfiles</td><td class="t">Los cinco esfuerzos</td><td class="t">Rigidez de los perfiles</td></tr>
+<tr><td>2 · Torres y triángulos</td><td class="t">Estabilidad y triangulación</td><td class="t">—</td></tr>
+<tr><td>3 · Palancas y poleas</td><td class="t">Palancas, polea fija y móvil</td><td class="t">Polipastos</td></tr>
+<tr><td>4 · Transmitir el giro</td><td class="t">Poleas, engranajes y cadena</td><td class="t">Trenes de engranajes</td></tr>
+<tr><td>5 · Cambiar el movimiento</td><td class="t">Cremallera y tornillo</td><td class="t">Biela, leva y ascensor</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>⚠️ En el taller</h3>
+<p>Con mecanismos en marcha, recoge el <b>pelo largo</b>, las mangas y los cordones, y no acerques los dedos a los engranajes. Prueba las estructuras a ras de mesa y con poco peso: nunca te subas a ellas.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A.2</b>: recorrido por los dos saberes, estructuras y sistemas mecánicos.</li>
+<li>El circuito del motor se trabaja en el laboratorio de electricidad.</li></ul></div>
+</section>
+
+<section class="panel" id="esfuerzos">
+<h2>Simulación 1 · Esfuerzos y perfiles</h2>
+<h3>A · ¿Qué le pasa a esta pieza? <span class="niv n1">Base · 1.º</span></h3>
+<p>Una carga puede <b>estirar</b>, <b>aplastar</b>, <b>doblar</b>, <b>retorcer</b> o <b>cortar</b>. Pon nombre al esfuerzo principal de cada caso.</p>
+<div class="card"><h3>Ocho situaciones</h3><div id="esBox"></div><div class="playbar"><button class="btn primary" type="button" id="esChk">✔ Comprobar</button><button class="btn" type="button" id="esRes">↺ Empezar de nuevo</button></div><p id="esOut" role="status"></p></div>
+<h3>B · El porche de cartón <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Tienes siempre la <b>misma tira</b> de cartón, de 80 mm de ancho. Solo cambia cómo la doblas.</p>
+<div class="lab"><div class="card">
+<div><label for="viK">Forma de la tira</label><select id="viK"><option value="plana">Tira plana</option><option value="ele">Ángulo en L (40 + 40)</option><option value="u">Canal en U (20 + 40 + 20)</option><option value="tubo">Tubo cuadrado (20 de lado)</option></select></div><div class="vrow"><div><label for="viT">Grosor del cartón: <b id="viTV">1</b> mm</label><input id="viT" type="range" min="0.5" max="3" step="0.5" value="1"></div><div><label for="viL">Distancia entre apoyos: <b id="viLV">200</b> mm</label><input id="viL" type="range" min="100" max="500" step="10" value="200"></div><div><label for="viF">Carga en el centro: <b id="viFV">1</b> N</label><input id="viF" type="range" min="0.5" max="20" step="0.5" value="1"></div></div>
+<div class="playbar"><button class="btn" type="button" id="viRes">↺ Valores del ejemplo</button></div><p id="viTxt" role="status"></p></div>
+<div class="card"><h3>La viga y su sección</h3><div class="svgstage" id="viFig"></div></div></div>
+<div class="kgrid" id="viKp"></div>
+<p class="muted">Modelo simplificado: cartón con módulo elástico de 2000 MPa y uniones perfectas. Los perfiles abiertos, como la L y la U, también se retuercen, y las paredes finas se abollan: el modelo no lo tiene en cuenta. Por eso en la realidad el tubo suele ganar. 1 N es el peso de unos 100 g.</p>
+</section>
+
+<section class="panel" id="estabilidad">
+<h2>Simulación 2 · Torres y triángulos</h2>
+<h3>A · Que no vuelque <span class="niv n1">Base · 1.º</span></h3>
+<p>Un cuerpo no vuelca mientras la vertical de su <b>centro de gravedad</b> (G) caiga dentro de la base.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="toB">Ancho de la base: <b id="toBV">20</b> cm</label><input id="toB" type="range" min="5" max="40" step="1" value="20"></div><div><label for="toH">Altura del centro de gravedad: <b id="toHV">30</b> cm</label><input id="toH" type="range" min="5" max="55" step="1" value="30"></div></div><div class="vrow"><div><label for="toA">Inclinación: <b id="toAV">12</b> °</label><input id="toA" type="range" min="0" max="45" step="1" value="12"></div><div><label for="toM">Lastre en la base: <b id="toMV">0</b> g</label><input id="toM" type="range" min="0" max="1000" step="50" value="0"></div></div>
+<div class="playbar"><button class="btn" type="button" id="toRes">↺ Valores del ejemplo</button></div><p id="toTxt" role="status"></p></div>
+<div class="card"><h3>La torre</h3><div class="svgstage" id="toFig"></div></div></div>
+<div class="kgrid" id="toKp"></div>
+<p class="muted">Torre de 500 g. El lastre se coloca a 2 cm del suelo. Altura del centro de gravedad: la de la torre sola.</p>
+<h3>B · Que no se deforme <span class="niv n1">Base · 1.º</span></h3>
+<p>Un cuadrado de listones unidos con un solo tornillo en cada esquina se cae hacia un lado. Un triángulo, no. Añade las diagonales que hagan falta, <b>ni una más</b>.</p>
+<div class="lab"><div class="card">
+<div><label for="maK">Estructura</label><select id="maK"></select></div><div class="chkrow"><label for="ma0" id="maL0"><input type="checkbox" id="ma0"> <span id="maN0">Diagonal</span></label><label for="ma1" id="maL1"><input type="checkbox" id="ma1"> <span id="maN1">Diagonal</span></label><label for="ma2" id="maL2"><input type="checkbox" id="ma2"> <span id="maN2">Diagonal</span></label><label for="ma3" id="maL3"><input type="checkbox" id="ma3"> <span id="maN3">Diagonal</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="maRes">↺ Valores del ejemplo</button></div><p id="maTxt" role="status"></p></div>
+<div class="card"><h3>Después de empujarla</h3><div class="svgstage" id="maFig"></div></div></div>
+<div class="kgrid" id="maKp"></div>
+<p class="muted">Barras rígidas y uniones que giran sin rozamiento. Dos diagonales que se cruzan no están unidas en el centro. Con línea de puntos, la forma original.</p>
+</section>
+
+<section class="panel" id="palancas">
+<h2>Simulación 3 · Palancas y poleas</h2>
+<h3>A · La palanca <span class="niv n1">Base · 1.º</span></h3>
+<p>Mueve la carga y tu mano. Cuanto más lejos del apoyo empujes, menos fuerza necesitas.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="paM">Masa de la carga: <b id="paMV">10</b> kg</label><input id="paM" type="range" min="1" max="100" step="1" value="10"></div><div><label for="paS">Fuerza y resistencia están</label><select id="paS"><option value="op">a lados opuestos del apoyo</option><option value="mi">al mismo lado del apoyo</option></select></div></div><div class="vrow"><div><label for="paR">Del apoyo a la carga: <b id="paRV">20</b> cm</label><input id="paR" type="range" min="5" max="150" step="5" value="20"></div><div><label for="paF">Del apoyo a tu mano: <b id="paFV">80</b> cm</label><input id="paF" type="range" min="5" max="150" step="5" value="80"></div></div>
+<div class="playbar"><button class="btn" type="button" id="paRes">↺ Valores del ejemplo</button></div><p id="paTxt" role="status"></p></div>
+<div class="card"><h3>La palanca</h3><div class="svgstage" id="paFig"></div></div></div>
+<div class="kgrid" id="paKp"></div>
+<h3>B · Poleas <span class="niv n1">Base · 1.º</span></h3>
+<p>Una polea fija solo cambia la dirección. Una <b>móvil</b> reparte el peso entre dos tramos de cuerda. <span class="niv n3">Ampliación · 3.º</span> Los <b>polipastos</b> combinan varias.</p>
+<div class="lab"><div class="card">
+<div><label for="poK">Montaje</label><select id="poK"></select></div>
+<div class="vrow"><div><label for="poM">Masa de la carga: <b id="poMV">20</b> kg</label><input id="poM" type="range" min="1" max="100" step="1" value="20"></div><div><label for="poH">Altura que sube: <b id="poHV">1</b> m</label><input id="poH" type="range" min="0.5" max="5" step="0.5" value="1"></div></div>
+<div class="playbar"><button class="btn" type="button" id="poRes">↺ Valores del ejemplo</button></div><p id="poTxt" role="status"></p></div>
+<div class="card"><h3>El montaje</h3><div class="svgstage" id="poFig"></div></div></div>
+<div class="kgrid" id="poKp"></div>
+<p class="muted">Sin rozamiento y sin contar el peso de la barra, de las poleas ni de la cuerda. Gravedad: 9,8 N/kg.</p>
+</section>
+
+<section class="panel" id="giro">
+<h2>Simulación 4 · Transmitir el giro</h2>
+<h3>A · De una rueda a otra <span class="niv n1">Base · 1.º</span></h3>
+<p>La rueda <b>motriz</b> es la que mueve; la <b>conducida</b>, la que recibe el giro. La pequeña siempre da más vueltas.</p>
+<div class="lab"><div class="card">
+<div><label for="giK">Mecanismo</label><select id="giK"></select></div>
+<div class="vrow"><div><label for="gi1">Rueda motriz: <b id="gi1V">20</b><span class="giU"> mm</span></label><input id="gi1" type="range" min="8" max="100" step="1" value="20"></div><div><label for="gi2">Rueda conducida: <b id="gi2V">40</b><span class="giU"> mm</span></label><input id="gi2" type="range" min="8" max="100" step="1" value="40"></div></div><div class="vrow"><div><label for="giN">Velocidad de entrada: <b id="giNV">100</b> rpm</label><input id="giN" type="range" min="10" max="3000" step="10" value="100"></div><div><label for="giA">Gira la motriz: <b id="giAV">0</b> °</label><input id="giA" type="range" min="0" max="720" step="5" value="0"></div></div>
+<div class="playbar"><button class="btn" type="button" id="giRes">↺ Valores del ejemplo</button></div><p id="giTxt" role="status"></p></div>
+<div class="card"><h3>Las dos ruedas</h3><div class="svgstage" id="giFig"></div></div></div>
+<div class="kgrid" id="giKp"></div>
+<h3>B · Tren de engranajes <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Para frenar mucho un motor no hace falta una rueda enorme: se encadenan dos parejas. Z₂ y Z₃ van en el mismo eje.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="tn1">Dientes de Z₁: <b id="tn1V">10</b></label><input id="tn1" type="range" min="8" max="60" step="1" value="10"></div><div><label for="tn2">Dientes de Z₂: <b id="tn2V">40</b></label><input id="tn2" type="range" min="8" max="60" step="1" value="40"></div></div><div class="vrow"><div><label for="tn3">Dientes de Z₃: <b id="tn3V">12</b></label><input id="tn3" type="range" min="8" max="60" step="1" value="12"></div><div><label for="tn4">Dientes de Z₄: <b id="tn4V">36</b></label><input id="tn4" type="range" min="8" max="60" step="1" value="36"></div></div><div><label for="tnN">Velocidad de entrada: <b id="tnNV">1200</b> rpm</label><input id="tnN" type="range" min="10" max="3000" step="10" value="1200"></div>
+<div class="playbar"><button class="btn" type="button" id="tnRes">↺ Valores del ejemplo</button></div><p id="tnTxt" role="status"></p></div>
+<div class="card"><h3>El tren</h3><div class="svgstage" id="tnFig"></div></div></div>
+<div class="kgrid" id="tnKp"></div>
+<p class="muted">Sin rozamiento ni deslizamiento de la correa. En los dibujos los tamaños guardan proporción, salvo en las ruedas muy pequeñas.</p>
+</section>
+
+<section class="panel" id="movimiento">
+<h2>Simulación 5 · Cambiar el movimiento</h2>
+<h3>A · Del giro a la línea recta y al vaivén</h3>
+<p id="mvEn"></p>
+<div class="lab"><div class="card">
+<div><label for="mvK">Mecanismo</label><select id="mvK"></select></div>
+<div class="vrow"><div><label for="mvS"><span id="mvSN">Medida</span>: <b id="mvSV">10</b> mm</label><input id="mvS" type="range" min="1" max="30" step="1" value="10"></div><div><label for="mvA">Ángulo girado: <b id="mvAV">90</b> °</label><input id="mvA" type="range" min="0" max="1080" step="5" value="90"></div></div>
+<div class="playbar"><button class="btn" type="button" id="mvRes">↺ Valores del ejemplo</button></div></div>
+<div class="card"><h3>El mecanismo</h3><div class="svgstage" id="mvFig"></div></div></div>
+<div class="kgrid" id="mvKp"></div>
+<h3>B · El ascensor de la maqueta <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El motor gira a <b>5000 rpm</b> y tiene muy poca fuerza. Elige la reductora y el tambor para que la cabina suba <b>entre 2 y 6 cm/s</b> sin que el motor se pare.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="asZ">Reductora, vueltas: <b id="asZV">20</b></label><input id="asZ" type="range" min="10" max="100" step="2" value="20"></div><div><label for="asD">Diámetro del tambor: <b id="asDV">20</b> mm</label><input id="asD" type="range" min="4" max="30" step="1" value="20"></div><div><label for="asM">Masa de la cabina: <b id="asMV">200</b> g</label><input id="asM" type="range" min="50" max="500" step="10" value="200"></div></div>
+<div class="playbar"><button class="btn" type="button" id="asRes">↺ Valores del ejemplo</button></div><p id="asTxt" role="status"></p></div>
+<div class="card"><h3>El ascensor</h3><div class="svgstage" id="asFig"></div></div></div>
+<div class="kgrid" id="asKp"></div>
+<p class="muted">Motor orientativo: 5000 rpm y 1 mN·m como máximo. Se supone que se aprovecha el 40 % en la reductora y que el motor no pierde velocidad con la carga. La biela mide tres veces la manivela.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>⚖️ Palanca</h3><div class="vrow"><div><label for="c1r">Resistencia (N)</label><input id="c1r" type="text" value="100" inputmode="decimal"></div><div><label for="c1a">Brazo de la resistencia (cm)</label><input id="c1a" type="text" value="20" inputmode="decimal"></div><div><label for="c1b">Brazo de la fuerza (cm)</label><input id="c1b" type="text" value="80" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🪝 Polipasto</h3><div class="vrow"><div><label for="c2m">Masa (kg)</label><input id="c2m" type="text" value="20" inputmode="decimal"></div><div><label for="c2n">Poleas móviles</label><input id="c2n" type="text" value="2" inputmode="decimal"></div><div><label for="c2h">Altura (m)</label><input id="c2h" type="text" value="1" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>⚙️ Transmisión simple</h3><div class="vrow"><div><label for="c3a">Motriz (mm o dientes)</label><input id="c3a" type="text" value="20" inputmode="decimal"></div><div><label for="c3b">Conducida (mm o dientes)</label><input id="c3b" type="text" value="60" inputmode="decimal"></div><div><label for="c3n">Entrada (rpm)</label><input id="c3n" type="text" value="300" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔗 Tren de engranajes</h3><div class="vrow"><div><label for="c4a">Z₁</label><input id="c4a" type="text" value="10" inputmode="decimal"></div><div><label for="c4b">Z₂</label><input id="c4b" type="text" value="40" inputmode="decimal"></div><div><label for="c4c">Z₃</label><input id="c4c" type="text" value="12" inputmode="decimal"></div><div><label for="c4d">Z₄</label><input id="c4d" type="text" value="36" inputmode="decimal"></div><div><label for="c4n">Entrada (rpm)</label><input id="c4n" type="text" value="1200" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>➡️ Tornillo y cremallera</h3><div class="vrow"><div><label for="c5k">Mecanismo</label><select id="c5k"><option value="t">tornillo y tuerca</option><option value="c">piñón y cremallera</option></select></div><div><label for="c5s" id="c5L">Paso (mm)</label><input id="c5s" type="text" value="2" inputmode="decimal"></div><div><label for="c5n">Vueltas</label><input id="c5n" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🗼 Ángulo de vuelco</h3><div class="vrow"><div><label for="c6b">Ancho de la base (cm)</label><input id="c6b" type="text" value="20" inputmode="decimal"></div><div><label for="c6h">Altura de G (cm)</label><input id="c6h" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

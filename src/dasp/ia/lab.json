@@ -1,0 +1,40 @@
+{
+ "subject": "dasp",
+ "id": "ia",
+ "icon": "🧠",
+ "title": "Laboratorio de Inteligencia Artificial en el Sector",
+ "short": "Inteligencia artificial en el sector",
+ "printHead": "Digitalización aplicada a los sectores productivos · RA4 Inteligencia artificial en el sector",
+ "block": "4",
+ "card": "Una neurona que aprende de ejemplos, inspección de piezas por cámara con el coste de cada error, optimización de la velocidad de corte, rentabilidad según la cantidad y la calidad de los datos, lenguajes de programación y un pequeño modelo de lenguaje.",
+ "saberes": "RA4 · Identifica aplicaciones de la IA (inteligencia artificial) en entornos del sector donde está enmarcado el título describiendo las mejoras implícitas en su implementación.",
+ "criterio": "4.a a 4.f",
+ "docTitle": "Laboratorio de Inteligencia Artificial en el Sector · Digitalización aplicada a los sectores productivos",
+ "description": "Laboratorio interactivo del RA4 de Digitalización aplicada a los sectores productivos (módulo 1665, Mecatrónica Industrial): automatización y optimización con inteligencia artificial, relación con el big data y la rentabilidad, sectores de implantación, lenguajes de programación e influencia en la mecatrónica, con teoría, test y retos.",
+ "h1": "🧠 Laboratorio de Inteligencia Artificial en el Sector",
+ "lead": "Digitalización aplicada a los sectores productivos · 1.º CFGS Mecatrónica Industrial · RA4. Entrena, prueba y pon precio a la inteligencia artificial de un taller.",
+ "footer": "Laboratorio didáctico original · Digitalización aplicada a los sectores productivos · RA4<br>Uso educativo. Las empresas, los datos y los textos son ficticios; los precios y los rendimientos son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría RA4"},
+  {"id": "aprender", "label": "Aprender"},
+  {"id": "inspeccion", "label": "Inspección"},
+  {"id": "optimizar", "label": "Optimizar"},
+  {"id": "rentable", "label": "Datos y rentabilidad"},
+  {"id": "lenguaje", "label": "Lenguajes"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Inteligencia artificial en el sector",
+  "p": "Qué es la inteligencia artificial y cómo aprende, automatización y optimización, big data y rentabilidad, sectores, aplicaciones en mecatrónica, lenguajes de programación, IA generativa, futuro, límites y normativa, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["ial.js"],
+ "scripts": ["util.js", "ial.js", "figs.js", "sims_aprender.js", "sims_inspeccion.js", "sims_optimizar.js", "sims_rentable.js", "sims_lenguaje.js", "sims_calculos.js"]
+}

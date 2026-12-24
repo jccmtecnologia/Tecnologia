@@ -1,0 +1,40 @@
+{
+ "subject": "pror",
+ "id": "proyecto",
+ "icon": "🧭",
+ "title": "Laboratorio de Proyecto de Robótica",
+ "short": "Proyecto de robótica",
+ "printHead": "Proyectos de Robótica · Bloque A Proceso de resolución de problemas",
+ "block": "A",
+ "card": "Encuentra un problema real de tu centro, inventa soluciones con la máquina de ideas, reparte el trabajo, planifica con imprevistos, simula un aula que ventila sola, caza fallos en cinco programas y prepara la memoria.",
+ "saberes": "A. Proceso de resolución de problemas.",
+ "criterio": "1.1 y 1.2",
+ "docTitle": "Laboratorio de Proyecto de Robótica · Proyectos de Robótica",
+ "description": "Laboratorio integrador del bloque A de Proyectos de Robótica (4.º ESO, Castilla-La Mancha): plantear problemas, generar ideas, trabajar en equipo, planificar, simular y probar un sistema automático, y presentarlo, con teoría, test y retos.",
+ "h1": "🧭 Laboratorio de Proyecto de Robótica",
+ "lead": "Proyectos de Robótica · 4.º ESO · Bloque A. De un problema de tu centro a un sistema que funciona, en equipo.",
+ "footer": "Laboratorio didáctico original · Proyectos de Robótica · Bloque A<br>Uso educativo. Personas, tareas y datos inventados.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría A"},
+  {"id": "ideas", "label": "Ideas"},
+  {"id": "equipo", "label": "Equipo"},
+  {"id": "plan", "label": "Plan"},
+  {"id": "prototipo", "label": "Prototipo"},
+  {"id": "presentar", "label": "Presentar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Proceso de resolución de problemas",
+  "p": "Plantear bien un problema, generar y elegir ideas, convertirlas en un sistema automático, trabajar en equipo, resolver conflictos, planificar, servir al centro y al entorno, mantener la motivación, salir de un atasco, herramientas digitales, simulación, pruebas y memoria, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["pyr.js"],
+ "scripts": ["util.js", "pyr.js", "figs.js", "sims_ideas.js", "sims_equipo.js", "sims_plan.js", "sims_prototipo.js", "sims_presentar.js", "sims_calculos.js"]
+}

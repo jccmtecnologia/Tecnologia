@@ -1,0 +1,128 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>Tu clase construye una <b>casa de maqueta</b>. Ya tiene paredes; ahora le falta la vida: luz en las habitaciones, un timbre en la puerta, un ventilador en el salón y una luz que se encienda sola por la noche. Aquí vas a diseñar esos circuitos y a probarlos <b>antes</b> de gastar pilas y bombillas.</p>
+<div class="grid">
+<div class="card"><h3>💡 El circuito</h3><p>¿Qué hace falta para que se encienda una lámpara? Prueba qué materiales dejan pasar la corriente.</p><div class="formula">camino cerrado = corriente</div></div>
+<div class="card"><h3>📏 Ohm y consumo</h3><p>Relaciona tensión, resistencia e intensidad, y calcula cuánto gasta tu habitación.</p><div class="formula">I = V/R</div></div>
+<div class="card"><h3>🔀 Serie y paralelo</h3><p>Si se funde una lámpara, ¿se apagan todas? Depende de cómo las conectes.</p><div class="formula">P = V · I</div></div>
+<div class="card"><h3>🌙 Control y electrónica</h3><p>Timbres, luces de escalera, un motor que cambia de sentido y una luz que nota la oscuridad.</p><div class="formula">R = (V − V<sub>LED</sub>)/I</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla, y nada te impide curiosear.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · El circuito</td><td class="t">Circuito, conductores y símbolos</td><td class="t">—</td></tr>
+<tr><td>2 · Ohm y consumo</td><td class="t">Ley de Ohm</td><td class="t">Potencia, energía y coste</td></tr>
+<tr><td>3 · Serie y paralelo</td><td class="t">Serie y paralelo</td><td class="t">Circuitos mixtos</td></tr>
+<tr><td>4 · Interruptores</td><td class="t">Interruptores y pulsadores</td><td class="t">Conmutadores, cruzamiento e inversor</td></tr>
+<tr><td>5 · LED y luz nocturna</td><td class="t">—</td><td class="t">LED, resistencias, LDR y transistor</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>⚠️ Regla número uno</h3>
+<p>En clase se trabaja con <b>pilas</b> (hasta 9 o 12 V). La corriente de los enchufes de casa, de <b>230 V</b>, puede <b>matar</b>. Nunca metas nada en un enchufe, no abras aparatos enchufados y no los toques con las manos mojadas.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A.1</b>: recorrido por todo lo que necesitas.</li>
+<li>Las estructuras, los mecanismos y los materiales de la casa se trabajan en otros laboratorios del bloque A.</li></ul></div>
+<div class="card poc" style="margin-top:14px"><h3>🧪 Banco electrónico virtual</h3>
+<p>Si quieres cablear los circuitos tú, el <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/" target="_blank" rel="noopener noreferrer">banco electrónico virtual</a> es una <b>demostración independiente</b> que necesita conexión a internet. Sus piezas son ideales y no se han comparado con un montaje real.</p></div>
+</section>
+
+<section class="panel" id="circuito">
+<h2>Simulación 1 · El circuito</h2>
+<h3>A · Enciende la luz <span class="niv n1">Base · 1.º</span></h3>
+<p>Las pilas <b>empujan</b>, los cables <b>llevan</b>, el interruptor <b>manda</b> y la lámpara <b>luce</b>. Entre las dos pinzas puedes poner distintos objetos.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="ciN">Pilas de 1,5 V en fila: <b id="ciNV">2</b></label><input id="ciN" type="range" min="1" max="4" step="1" value="2"></div>
+<div><label for="ciM">Objeto entre las pinzas</label><select id="ciM"><option value="cobre">cable de cobre</option><option value="clavo">clavo de hierro</option><option value="papel">papel de aluminio</option><option value="grafito">mina de lápiz (grafito)</option><option value="madera">palillo de madera seca</option><option value="goma">goma de borrar</option><option value="vidrio">varilla de vidrio</option><option value="plastico">regla de plástico</option></select></div></div>
+<div class="chkrow"><label for="ciS"><input type="checkbox" id="ciS" checked> <span>Interruptor cerrado</span></label><label for="ciR"><input type="checkbox" id="ciR"> <span>Poner una pila al revés</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="ciRes">↺ Valores del ejemplo</button></div><p id="ciTxt" role="status"></p></div>
+<div class="card"><h3>Tu circuito</h3><div class="svgstage" id="ciFig"></div></div></div>
+<div class="kgrid" id="ciKp"></div>
+<p class="muted">Modelo simplificado: lámpara de 3 V y 0,2 A tratada como una resistencia de 15 Ω, pilas sin resistencia interna y grafito de unos 15 Ω.</p>
+<h3>B · ¿Conductor o aislante? <span class="niv n1">Base · 1.º</span></h3>
+<p>Clasifica los ocho objetos. Si dudas, pruébalos arriba.</p>
+<div class="card"><h3>Ocho objetos del estuche</h3><div id="maBox"></div><div class="playbar"><button class="btn primary" type="button" id="maChk">✔ Comprobar</button><button class="btn" type="button" id="maRes">↺ Empezar de nuevo</button></div><p id="maOut" role="status"></p></div>
+<h3>C · Lee los símbolos <span class="niv n1">Base · 1.º</span></h3>
+<p>En un esquema no se dibujan las piezas como son, sino con <b>símbolos</b> que entiende todo el mundo.</p>
+<div class="card"><h3>Ocho símbolos</h3><div id="syBox"></div><div class="playbar"><button class="btn primary" type="button" id="syChk">✔ Comprobar</button><button class="btn" type="button" id="syRes">↺ Empezar de nuevo</button></div><p id="syOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="ohm">
+<h2>Simulación 2 · Ley de Ohm y consumo</h2>
+<h3>A · Tensión, resistencia e intensidad <span class="niv n1">Base · 1.º</span></h3>
+<p>Cambia una sola cosa cada vez y mira qué le pasa a la intensidad.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="ohV">Tensión: <b id="ohVV">6</b> V</label><input id="ohV" type="range" min="0.5" max="12" step="0.5" value="6"></div><div><label for="ohR">Resistencia: <b id="ohRV">30</b> Ω</label><input id="ohR" type="range" min="5" max="500" step="5" value="30"></div></div>
+<div class="playbar"><button class="btn" type="button" id="ohRes">↺ Valores del ejemplo</button></div><p id="ohTxt" role="status"></p></div>
+<div class="card"><h3>Gráfica de esa resistencia</h3><div class="svgstage" id="ohFig"></div></div></div>
+<div class="kgrid" id="ohKp"></div>
+<h3>B · La regleta de tu habitación <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Todos los aparatos de una regleta están en paralelo, a 230 V. Sus intensidades se suman, y el cable tiene un límite. <b>Esto se calcula, no se prueba.</b></p>
+<div class="lab"><div class="card"><h3>¿Qué hay enchufado?</h3><div class="chkrow" id="reBox"></div>
+<div class="vrow"><div><label for="reH">Horas al día: <b id="reHV">4</b></label><input id="reH" type="range" min="0" max="12" step="0.5" value="4"></div><div><label for="reP">Precio de la energía: <b id="rePV">0,2</b> €/kWh</label><input id="reP" type="range" min="0.05" max="0.4" step="0.01" value="0.2"></div></div>
+<div class="playbar"><button class="btn" type="button" id="reRes">↺ Valores del ejemplo</button></div><p id="reTxt" role="status"></p></div>
+<div class="card"><h3>Carga de la regleta</h3><div class="svgstage" id="reFig"></div></div></div>
+<div class="kgrid" id="reKp"></div>
+<p class="muted">Potencias y precio orientativos: mira la etiqueta de cada aparato y tu factura. El máximo de 3500 W es habitual, pero manda el que lleve grabado la regleta. Se supone que todo está encendido las mismas horas.</p>
+</section>
+
+<section class="panel" id="montajes">
+<h2>Simulación 3 · Serie, paralelo y mixto</h2>
+<p>Serie y paralelo son de <span class="niv n1">Base · 1.º</span> Los dos circuitos mixtos, de <span class="niv n3">Ampliación · 3.º</span></p>
+<p>Tres habitaciones, tres lámparas. Elige cómo las unes, funde alguna y observa a las demás.</p>
+<div class="lab"><div class="card">
+<div><label for="moK">Montaje</label><select id="moK"><option value="s">En serie</option><option value="p">En paralelo</option><option value="a">Mixto: L1 en serie con (L2 y L3 en paralelo)</option><option value="b">Mixto: (L1 y L2 en serie) en paralelo con L3</option></select></div>
+<div class="vrow"><div><label for="moV">Tensión de la pila: <b id="moVV">6</b> V</label><input id="moV" type="range" min="1.5" max="12" step="0.5" value="6"></div></div>
+<div class="vrow"><div><label for="mo1">Lámpara L1: <b id="mo1V">30</b> Ω</label><input id="mo1" type="range" min="10" max="100" step="5" value="30"></div><div><label for="mo2">Lámpara L2: <b id="mo2V">30</b> Ω</label><input id="mo2" type="range" min="10" max="100" step="5" value="30"></div><div><label for="mo3">Lámpara L3: <b id="mo3V">30</b> Ω</label><input id="mo3" type="range" min="10" max="100" step="5" value="30"></div></div>
+<div class="ejes"><label for="mf1"><input type="checkbox" id="mf1"> <span>L1 fundida</span></label><label for="mf2"><input type="checkbox" id="mf2"> <span>L2 fundida</span></label><label for="mf3"><input type="checkbox" id="mf3"> <span>L3 fundida</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="moRes">↺ Valores del ejemplo</button></div><p id="moTxt" role="status"></p></div>
+<div class="card"><h3>El circuito</h3><div class="svgstage" id="moFig"></div><div class="tblwrap" id="moTab"></div></div></div>
+<div class="kgrid" id="moKp"></div>
+<p class="muted">Las lámparas se tratan como resistencias fijas. En una bombilla real, la resistencia sube al calentarse. El brillo del dibujo compara unas con otras.</p>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=tin1-series" target="_blank" rel="noopener noreferrer">resistencias en serie</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=tin1-parallel" target="_blank" rel="noopener noreferrer">en paralelo</a>. <span class="niv n3">Ampliación · 3.º</span> <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=tin1-mixed-a" target="_blank" rel="noopener noreferrer">circuito mixto</a>.</p>
+</section>
+
+<section class="panel" id="control">
+<h2>Simulación 4 · Interruptores, conmutadores e inversor</h2>
+<p>Seis maneras de mandar la corriente. Mueve los contactos y, después, <b>predice</b> qué pasa en cada caso.</p>
+<div class="lab"><div class="card">
+<div><label for="cnK">Montaje</label><select id="cnK"></select></div><p id="cnEn"></p>
+<div class="ejes"><label for="cnA" id="cnLA"><input type="checkbox" id="cnA"> <span>A = 1</span></label><label for="cnB" id="cnLB"><input type="checkbox" id="cnB"> <span>B = 1</span></label><label for="cnC" id="cnLC"><input type="checkbox" id="cnC"> <span>C = 1</span></label></div>
+<p id="cnSal" role="status"></p><div class="svgstage" id="cnFig"></div></div>
+<div class="card"><h3>Tu predicción</h3><div class="tblwrap tt" id="cnTab"></div><div class="playbar"><button class="btn primary" type="button" id="cnChk">✔ Comprobar</button><button class="btn" type="button" id="cnRes">↺ Empezar de nuevo</button></div><p id="cnOut" role="status"></p></div></div>
+</section>
+
+<section class="panel" id="electronica">
+<h2>Simulación 5 · LED y luz nocturna</h2>
+<h3>A · Un LED sin quemarlo <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El LED gasta poco y dura mucho, pero tiene dos manías: solo funciona <b>en un sentido</b> y necesita una <b>resistencia</b> que limite la corriente.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="ldV">Tensión de la pila: <b id="ldVV">9</b> V</label><input id="ldV" type="range" min="1.5" max="12" step="0.5" value="9"></div><div><label for="ldC">Color del LED</label><select id="ldC"><option value="r">rojo (1,8 V)</option><option value="am">amarillo (2 V)</option><option value="ve">verde (2,1 V)</option><option value="az">azul (3 V)</option><option value="bl">blanco (3 V)</option></select></div>
+<div><label for="ldR">Resistencia montada</label><select id="ldR"><option value="47">47 Ω</option><option value="56">56 Ω</option><option value="68">68 Ω</option><option value="82">82 Ω</option><option value="100">100 Ω</option><option value="120">120 Ω</option><option value="150">150 Ω</option><option value="180">180 Ω</option><option value="220">220 Ω</option><option value="270">270 Ω</option><option value="330">330 Ω</option><option value="390">390 Ω</option><option value="470">470 Ω</option><option value="560">560 Ω</option><option value="680">680 Ω</option><option value="820" selected>820 Ω</option><option value="1000">1 kΩ</option><option value="1200">1,2 kΩ</option><option value="1500">1,5 kΩ</option><option value="1800">1,8 kΩ</option><option value="2200">2,2 kΩ</option><option value="2700">2,7 kΩ</option><option value="3300">3,3 kΩ</option><option value="3900">3,9 kΩ</option><option value="4700">4,7 kΩ</option><option value="5600">5,6 kΩ</option><option value="6800">6,8 kΩ</option><option value="8200">8,2 kΩ</option><option value="10000">10 kΩ</option></select></div></div>
+<div class="chkrow"><label for="ldI"><input type="checkbox" id="ldI"> <span>LED conectado al revés</span></label></div>
+<div class="playbar"><button class="btn primary" type="button" id="ldBest">🎯 Poner la recomendada</button><button class="btn" type="button" id="ldRes">↺ Valores del ejemplo</button></div><p id="ldTxt" role="status"></p></div>
+<div class="card"><h3>Circuito</h3><div class="svgstage" id="ldFig"></div><h3>La resistencia, por sus colores</h3><div class="svgstage" id="ldFig2"></div></div></div>
+<div class="kgrid" id="ldKp"></div>
+<h3>B · Una luz que se enciende sola <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>La <b>LDR</b> nota la luz. El <b>transistor</b> es un interruptor que se cierra con una corriente pequeña en su base. Juntos encienden el pasillo de la maqueta al anochecer.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="noE">Luz del ambiente: <b id="noEV">1</b> lux</label><input id="noE" type="range" min="0" max="3" step="0.02" value="0"></div>
+<div><label for="noR">Resistencia R</label><select id="noR"><option value="10000">10 kΩ</option><option value="12000">12 kΩ</option><option value="15000">15 kΩ</option><option value="18000">18 kΩ</option><option value="22000" selected>22 kΩ</option><option value="27000">27 kΩ</option><option value="33000">33 kΩ</option><option value="39000">39 kΩ</option><option value="47000">47 kΩ</option><option value="56000">56 kΩ</option><option value="68000">68 kΩ</option><option value="82000">82 kΩ</option><option value="100000">100 kΩ</option></select></div></div>
+<div class="playbar"><button class="btn" type="button" id="noRes">↺ Valores del ejemplo</button></div><p id="noTxt" role="status"></p></div>
+<div class="card"><h3>Circuito</h3><div class="svgstage" id="noFig"></div></div></div>
+<div class="kgrid" id="noKp"></div>
+<p class="muted">Modelo simplificado: LDR típica de 10 kΩ a 10 lux, transistor con ganancia 100 y 0,7 V en la base, LED rojo de 1,8 V. Una luz tenue de noche son unos 5 lux; un aula, unos 300 o 500.</p>
+<p class="poc">🧪 <b>Móntalo en el banco virtual</b> (necesita internet): <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led" target="_blank" rel="noopener noreferrer">LED con su resistencia</a>, <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-led-inverso" target="_blank" rel="noopener noreferrer">LED al revés</a> y <a href="https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/?montaje=pror-ldr" target="_blank" rel="noopener noreferrer">LDR en un divisor</a>.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📏 Ley de Ohm</h3><div class="vrow"><div><label for="c1q">Quiero calcular</label><select id="c1q"><option value="I">la intensidad</option><option value="V">la tensión</option><option value="R">la resistencia</option></select></div><div><label for="c1a" id="c1La">Tensión (V)</label><input id="c1a" type="text" value="6" inputmode="decimal"></div><div><label for="c1b" id="c1Lb">Resistencia (Ω)</label><input id="c1b" type="text" value="30" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⚡ Potencia</h3><div class="vrow"><div><label for="c2v">Tensión (V)</label><input id="c2v" type="text" value="230" inputmode="decimal"></div><div><label for="c2i">Intensidad (A)</label><input id="c2i" type="text" value="5" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🧾 Energía y coste</h3><div class="vrow"><div><label for="c3p">Potencia (W)</label><input id="c3p" type="text" value="100" inputmode="decimal"></div><div><label for="c3h">Horas al día</label><input id="c3h" type="text" value="3" inputmode="decimal"></div><div><label for="c3d">Días</label><input id="c3d" type="text" value="30" inputmode="decimal"></div><div><label for="c3e">Precio (€/kWh)</label><input id="c3e" type="text" value="0,20" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🔀 Tres resistencias</h3><div class="vrow"><div><label for="c4a">R1 (Ω)</label><input id="c4a" type="text" value="20" inputmode="decimal"></div><div><label for="c4b">R2 (Ω)</label><input id="c4b" type="text" value="30" inputmode="decimal"></div><div><label for="c4c">R3 (Ω)</label><input id="c4c" type="text" value="60" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🔴 Resistencia de un LED</h3><div class="vrow"><div><label for="c5v">Tensión de la pila (V)</label><input id="c5v" type="text" value="9" inputmode="decimal"></div><div><label for="c5f">Tensión del LED (V)</label><input id="c5f" type="text" value="1,8" inputmode="decimal"></div><div><label for="c5i">Intensidad (mA)</label><input id="c5i" type="text" value="10" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🎨 Código de colores</h3><div class="vrow"><div><label for="c6a">1.ª banda</label><select id="c6a"><option value="1">marrón</option><option value="2">rojo</option><option value="3">naranja</option><option value="4" selected>amarillo</option><option value="5">verde</option><option value="6">azul</option><option value="7">violeta</option><option value="8">gris</option><option value="9">blanco</option></select></div><div><label for="c6b">2.ª banda</label><select id="c6b"><option value="0">negro</option><option value="1">marrón</option><option value="2">rojo</option><option value="3">naranja</option><option value="4">amarillo</option><option value="5">verde</option><option value="6">azul</option><option value="7" selected>violeta</option><option value="8">gris</option><option value="9">blanco</option></select></div><div><label for="c6m">Multiplicador</label><select id="c6m"><option value="0">negro</option><option value="1" selected>marrón</option><option value="2">rojo</option><option value="3">naranja</option><option value="4">amarillo</option><option value="5">verde</option><option value="6">azul</option></select></div><div><label for="c6t">Tolerancia</label><select id="c6t"><option value="5">dorado (5 %)</option><option value="10">plateado (10 %)</option><option value="1">marrón (1 %)</option></select></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

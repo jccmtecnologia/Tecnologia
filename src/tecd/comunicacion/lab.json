@@ -1,0 +1,40 @@
+{
+ "subject": "tecd",
+ "id": "comunicacion",
+ "icon": "📐",
+ "title": "Laboratorio de Comunicación y Difusión de Ideas",
+ "short": "Comunicación y difusión de ideas",
+ "printHead": "Tecnología y Digitalización · Bloque B Comunicación y difusión de ideas",
+ "block": "B",
+ "card": "Cuenta tu proyecto para que te entiendan: mensajes claros, vistas de piezas hechas con cubos, escalas, cotas, dibujo por coordenadas, piezas en 3D, formatos, licencias y fotos con buena resolución.",
+ "saberes": "B. Habilidades básicas de comunicación interpersonal y etiqueta digital. Expresión gráfica: boceto, croquis, acotación y escalas. Aplicaciones CAD en 2D y 3D. Herramientas digitales para elaborar, publicar y difundir documentación.",
+ "criterio": "4.1 y 6.2",
+ "docTitle": "Laboratorio de Comunicación y Difusión de Ideas · Tecnología y Digitalización",
+ "description": "Laboratorio interactivo del bloque B de Tecnología y Digitalización (1.º y 3.º ESO, Castilla-La Mancha): vocabulario técnico, etiqueta digital, boceto y croquis, vistas, escalas, acotación, CAD en 2D y 3D, documentación, formatos, licencias y publicación, con teoría, test y retos.",
+ "h1": "📐 Laboratorio de Comunicación y Difusión de Ideas",
+ "lead": "Tecnología y Digitalización · 1.º y 3.º ESO · Bloque B. Cómo contar la casa de maqueta para que otra persona pueda entenderla y construirla.",
+ "footer": "Laboratorio didáctico original · Tecnología y Digitalización · Bloque B<br>Uso educativo. Las personas y los mensajes son inventados. Los límites de resolución y los tamaños de archivo son orientativos.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría B"},
+  {"id": "mensajes", "label": "Mensajes claros"},
+  {"id": "vistas", "label": "Vistas"},
+  {"id": "escalas", "label": "Escala y cotas"},
+  {"id": "cad", "label": "Dibujar con CAD"},
+  {"id": "publicar", "label": "Publicar"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Comunicación y difusión de ideas",
+  "p": "Vocabulario técnico, etiqueta digital, trabajo a distancia, boceto, croquis y plano, vistas, perspectivas, escalas, acotación, CAD en 2D y 3D, esquemas, documentación, formatos y licencias, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["cdi.js"],
+ "scripts": ["util.js", "cdi.js", "figs.js", "sims_mensajes.js", "sims_vistas.js", "sims_escalas.js", "sims_cad.js", "sims_publicar.js", "sims_calculos.js"]
+}

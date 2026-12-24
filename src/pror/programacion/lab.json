@@ -1,0 +1,40 @@
+{
+ "subject": "pror",
+ "id": "programacion",
+ "icon": "🧠",
+ "title": "Laboratorio de Programación de Robots",
+ "short": "Programación de robots",
+ "printHead": "Proyectos de Robótica · Bloque D Pensamiento computacional: programación de sistemas técnicos",
+ "block": "D",
+ "card": "Misiones con bloques y con código, diagramas de flujo paso a paso, tipos de datos y condiciones, una placa Arduino virtual que ejecuta tus programas y una app móvil que manda órdenes al robot.",
+ "saberes": "D. Pensamiento computacional: programación de sistemas técnicos.",
+ "criterio": "2.4, 3.1 y 3.2",
+ "docTitle": "Laboratorio de Programación de Robots · Proyectos de Robótica",
+ "description": "Laboratorio interactivo del bloque D de Proyectos de Robótica (4.º ESO, Castilla-La Mancha): programación por bloques y con código, algoritmos y diagramas de flujo, variables, operadores, bucles, condicionales y funciones, placa de control virtual y aplicaciones móviles, con teoría, test y retos.",
+ "h1": "🧠 Laboratorio de Programación de Robots",
+ "lead": "Proyectos de Robótica · 4.º ESO · Bloque D. Piensa el plan, escríbelo y deja que Rocinante lo cumpla.",
+ "footer": "Laboratorio didáctico original · Proyectos de Robótica · Bloque D<br>Uso educativo. Los programas se ejecutan en una placa virtual: no se ha comparado con una placa física.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría D"},
+  {"id": "bloques", "label": "Bloques"},
+  {"id": "flujo", "label": "Diagramas"},
+  {"id": "datos", "label": "Datos y condiciones"},
+  {"id": "placa", "label": "La placa"},
+  {"id": "movil", "label": "App móvil"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Programación de robots",
+  "p": "Pensamiento computacional, bloques y código, algoritmos y diagramas de flujo, variables y tipos, operadores, condicionales, bucles, funciones, la placa de control, el tiempo, la depuración y las aplicaciones móviles, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["prr.js"],
+ "scripts": ["util.js", "educapp-motor.js", "prr.js", "figs.js", "sims_bloques.js", "sims_flujo.js", "sims_datos.js", "sims_placa.js", "sims_movil.js", "sims_calculos.js"]
+}

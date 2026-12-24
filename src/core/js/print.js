@@ -44,11 +44,13 @@ function build(mode){
  return uniq(h,'-pr');
 }
 
-let root=null;
+let root=null,cab=null;
+/* La hoja común dice «Castilla-La Mancha»: «· PAU» se añade solo si la asignatura tiene PAU */
+function cabecera(){if(!PLAT.cfg.pau)return;cab=document.createElement('style');cab.textContent='@page{@top-right{content:"Castilla-La Mancha · PAU"}}@page :first{@top-right{content:none}}';document.head.appendChild(cab)}
 /* El PDF tiene su propio diseño: mientras se imprime se usa el tema base (Cristal, paleta actual) y luego se recupera el elegido. */
 let skin=null;const K=window.PLATSKIN;
-function prepare(mode){clean();if(K){skin=[K.style,K.palette];K.apply('glass','actual')}root=document.createElement('div');root.id='prRoot';root.innerHTML=build(mode);document.body.appendChild(root);document.body.classList.add('pr-printing')}
-function clean(){if(root){root.remove();root=null}document.body.classList.remove('pr-printing');if(K&&skin){K.apply(skin[0],skin[1]);skin=null}}
+function prepare(mode){clean();if(K){skin=[K.style,K.palette];K.apply('glass','actual')}root=document.createElement('div');root.id='prRoot';root.innerHTML=build(mode);cabecera();document.body.appendChild(root);document.body.classList.add('pr-printing')}
+function clean(){if(root){root.remove();root=null}if(cab){cab.remove();cab=null}document.body.classList.remove('pr-printing');if(K&&skin){K.apply(skin[0],skin[1]);skin=null}}
 window.__printTheory=function(mode){prepare(mode||'ext');return new Promise(r=>setTimeout(()=>{window.print();r()},200))};
 window.__printBuild=build;window.__printPrepare=prepare;window.__printClean=clean;
 window.addEventListener('afterprint',clean);

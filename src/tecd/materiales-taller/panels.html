@@ -1,0 +1,130 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La <b>casa de maqueta</b> ya está diseñada. Ahora hay que hacerla de verdad: elegir con qué, gastar poco, no estropear material y acabar con todos los dedos. Practica aquí antes de entrar en el taller.</p>
+<div class="grid">
+<div class="card"><h3>🔎 Familias y ensayos</h3><p>Tienes una muestra sin etiqueta. Pésala, mójala y acércale un imán.</p><div class="formula">densidad = masa / volumen</div></div>
+<div class="card"><h3>♻️ Elegir y cuidar</h3><p>El mejor material depende de lo que le pidas y de lo que pase después.</p><div class="formula">huella por uso = huella / usos</div></div>
+<div class="card"><h3>📏 Medir y despiezar</h3><p>Saca más piezas del mismo tablero y lee décimas de milímetro.</p><div class="formula">lectura = mm + décimas del nonio</div></div>
+<div class="card"><h3>🛠️ Taller seguro</h3><p>Qué herramienta usar, cómo preparar el taladro y cuándo conviene el láser.</p><div class="formula">n = 1000 · v / (π · D)</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>¿En qué curso estás?</h3>
+<p><span class="niv n1">Base · 1.º</span> marca lo que se trabaja primero. <span class="niv n3">Ampliación · 3.º</span> marca lo que se añade después. Es una propuesta: tu profesor o profesora puede cambiarla.</p>
+<div class="tblwrap"><table><thead><tr><th>Simulación</th><th>Base · 1.º</th><th>Ampliación · 3.º</th></tr></thead><tbody>
+<tr><td>1 · Familias y ensayos</td><td class="t">Las cinco familias</td><td class="t">La muestra misteriosa</td></tr>
+<tr><td>2 · Elegir el material</td><td class="t">Seis encargos con condiciones</td><td class="t">Decidir con una tabla de pesos</td></tr>
+<tr><td>3 · Residuos y huella</td><td class="t">A qué contenedor va</td><td class="t">Huella de carbono</td></tr>
+<tr><td>4 · Medir y despiezar</td><td class="t">Aprovechar el tablero</td><td class="t">El calibre</td></tr>
+<tr><td>5 · Taller seguro</td><td class="t">Herramientas y taladro seguro</td><td class="t">Velocidad de giro; láser e impresora 3D</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>⚠️ En el taller</h3>
+<p>Este laboratorio <b>no sustituye</b> a la explicación de tu profesor o profesora. No uses ninguna máquina sin su permiso. Gafas puestas, pelo recogido, pieza sujeta y, con máquinas que giran, <b>sin guantes</b>. Si alguien se hace daño, para la máquina y avisa enseguida.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría A.3</b>: recorrido por los dos saberes, materiales y técnicas de taller.</li>
+<li>La resistencia de las estructuras se trabaja en el laboratorio de estructuras y mecanismos.</li></ul></div>
+</section>
+
+<section class="panel" id="familias">
+<h2>Simulación 1 · Familias y ensayos</h2>
+<h3>A · ¿De qué familia es? <span class="niv n1">Base · 1.º</span></h3>
+<p>Fíjate en el <b>material</b> y no en el objeto: una misma cosa puede estar hecha de varios.</p>
+<div class="card"><h3>Ocho objetos</h3><div id="faBox"></div><div class="playbar"><button class="btn primary" type="button" id="faChk">✔ Comprobar</button><button class="btn" type="button" id="faRes">↺ Empezar de nuevo</button></div><p id="faOut" role="status"></p></div>
+<h3>B · La muestra misteriosa <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Elige qué ensayos haces y averigua el material. Un buen técnico lo consigue con <b>pocos</b>.</p>
+<div class="lab"><div class="card">
+<div><label for="muK">Muestra</label><select id="muK"></select></div><div class="chkrow"><label for="mu1"><input type="checkbox" id="mu1"> <span>Balanza y probeta: masa y volumen</span></label><label for="mu2"><input type="checkbox" id="mu2"> <span>Cubo de agua: ¿flota?</span></label><label for="mu3"><input type="checkbox" id="mu3"> <span>Imán: ¿lo atrae?</span></label><label for="mu4"><input type="checkbox" id="mu4"> <span>Pila y bombilla: ¿conduce?</span></label></div><div><label for="muG">Tu respuesta</label><select id="muG"></select></div><div class="playbar"><button class="btn primary" type="button" id="muChk">✔ Comprobar</button><button class="btn" type="button" id="muRes">↺ Empezar de nuevo</button></div>
+<p id="muTxt" role="status"></p></div>
+<div class="card"><h3>La mesa de ensayos</h3><div class="svgstage" id="muFig"></div></div></div>
+<div class="kgrid" id="muKp"></div>
+<p class="muted">Ocho muestras macizas de ocho materiales distintos. Tabla de densidades en la teoría, apartado «Ensayos y densidad».</p>
+</section>
+
+<section class="panel" id="elegir">
+<h2>Simulación 2 · Elegir el material</h2>
+<h3>A · Seis encargos para la casa <span class="niv n1">Base · 1.º</span></h3>
+<p>Cada pieza pone sus condiciones. Busca un material que las cumpla <b>todas</b>. A veces hay más de uno.</p>
+<div class="lab"><div class="card">
+<div><label for="enK">Pieza</label><select id="enK"></select></div><div><label for="enM">Material</label><select id="enM"></select></div><ul class="segl" id="enLs"></ul>
+<p id="enTxt" role="status"></p></div>
+<div class="card"><h3>Dónde va la pieza</h3><div class="svgstage" id="enFig"></div></div></div>
+<div class="kgrid" id="enKp"></div>
+<h3>B · Decidir con una tabla de pesos <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Un cartel de <b>30 × 20 cm</b>. Di cuánto te importa cada cosa, de 0 a 10, y mira qué material gana.</p>
+<div class="lab"><div class="card">
+<div><label for="pdT">Grosor: <b id="pdTV">3</b> mm</label><input id="pdT" type="range" min="1" max="10" step="1" value="3"></div><div class="vrow"><div><label for="pdL">Que pese poco: <b id="pdLV">5</b></label><input id="pdL" type="range" min="0" max="10" step="1" value="5"></div><div><label for="pdP">Que sea barato: <b id="pdPV">5</b></label><input id="pdP" type="range" min="0" max="10" step="1" value="5"></div></div><div class="vrow"><div><label for="pdH">Que contamine poco: <b id="pdHV">5</b></label><input id="pdH" type="range" min="0" max="10" step="1" value="5"></div><div><label for="pdA">Que aguante la lluvia: <b id="pdAV">5</b></label><input id="pdA" type="range" min="0" max="10" step="1" value="5"></div></div><div class="playbar"><button class="btn" type="button" id="pdRes">↺ Valores del ejemplo</button></div>
+<p id="pdTxt" role="status"></p></div>
+<div class="card"><h3>Nota de cada material</h3><div class="svgstage" id="pdFig"></div></div></div>
+<div class="kgrid" id="pdKp"></div>
+<div class="tblwrap" id="pdTb"></div>
+<p class="muted">Nota de cada criterio: 10 para el mejor y, para los demás, en proporción. En la lluvia, 10 o 0. Todos los paneles tienen el mismo grosor, aunque no son igual de rígidos. Precios y huellas orientativos.</p>
+</section>
+
+<section class="panel" id="impacto">
+<h2>Simulación 3 · Residuos y huella</h2>
+<h3>A · ¿A qué contenedor va? <span class="niv n1">Base · 1.º</span></h3>
+<p>Los contenedores amarillo y verde son para <b>envases</b>, no para cualquier cosa de plástico o de cristal.</p>
+<div class="card"><h3>Ocho residuos</h3><div id="reBox"></div><div class="playbar"><button class="btn primary" type="button" id="reChk">✔ Comprobar</button><button class="btn" type="button" id="reRes">↺ Empezar de nuevo</button></div><p id="reOut" role="status"></p></div>
+<h3>B · La huella de una pieza <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Fabricar un material emite gases de efecto invernadero. Prueba a usar material reciclado, a traerlo de cerca y, sobre todo, a <b>usar la pieza más veces</b>.</p>
+<div class="lab"><div class="card">
+<div><label for="huK">Material</label><select id="huK"></select></div><div class="vrow"><div><label for="huM">Masa de la pieza: <b id="huMV">200</b> g</label><input id="huM" type="range" min="10" max="1000" step="10" value="200"></div><div><label for="huR">Material reciclado: <b id="huRV">0</b> %</label><input id="huR" type="range" min="0" max="100" step="5" value="0"></div></div><div class="vrow"><div><label for="huU">Cursos que se usa: <b id="huUV">1</b></label><input id="huU" type="range" min="1" max="10" step="1" value="1"></div><div><label for="huD">Viaje en camión: <b id="huDV">500</b> km</label><input id="huD" type="range" min="0" max="3000" step="50" value="500"></div></div><div class="playbar"><button class="btn" type="button" id="huRes">↺ Valores del ejemplo</button></div>
+<p id="huTxt" role="status"></p></div>
+<div class="card"><h3>La misma pieza en siete materiales</h3><div class="svgstage" id="huFig"></div></div></div>
+<div class="kgrid" id="huKp"></div>
+<p class="muted">Gramos de CO₂ equivalente. Incluye fabricar el material y el viaje en camión (0,1 kg por tonelada y kilómetro). No incluye el taller ni el final de la vida. Valores orientativos: cambian con el fabricante, el país y el año. Con la misma masa, las piezas no son del mismo tamaño.</p>
+</section>
+
+<section class="panel" id="medir">
+<h2>Simulación 4 · Medir y despiezar</h2>
+<h3>A · Aprovechar el tablero <span class="niv n1">Base · 1.º</span></h3>
+<p>Antes de cortar se dibuja el <b>despiece</b>. No olvides el ancho que se come la sierra.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="deW">Largo del tablero: <b id="deWV">600</b> mm</label><input id="deW" type="range" min="200" max="1000" step="10" value="600"></div><div><label for="deH">Ancho del tablero: <b id="deHV">400</b> mm</label><input id="deH" type="range" min="200" max="600" step="10" value="400"></div></div><div class="vrow"><div><label for="deA">Largo de la pieza: <b id="deAV">150</b> mm</label><input id="deA" type="range" min="40" max="300" step="5" value="150"></div><div><label for="deB">Ancho de la pieza: <b id="deBV">90</b> mm</label><input id="deB" type="range" min="40" max="300" step="5" value="90"></div></div><div><label for="deS">Ancho del corte: <b id="deSV">2</b> mm</label><input id="deS" type="range" min="0" max="5" step="1" value="2"></div><div class="playbar"><button class="btn" type="button" id="deRes">↺ Valores del ejemplo</button></div>
+<p id="deTxt" role="status"></p></div>
+<div class="card"><h3>El despiece</h3><div class="svgstage" id="deFig"></div></div></div>
+<div class="kgrid" id="deKp"></div>
+<p class="muted">Todas las piezas se colocan en la misma dirección, en filas y columnas. Mezclando direcciones a veces cabe alguna más.</p>
+<h3>B · El calibre <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>El <b>0</b> del nonio marca los milímetros. La raya del nonio que <b>coincide</b> con una de arriba marca las décimas.</p>
+<div class="lab"><div class="card">
+<div><label for="caX">Abre el calibre<span id="caXV"></span></label><input id="caX" type="range" min="0" max="60" step="0.1" value="23.4"></div><div><label for="caR">Tu lectura (mm)</label><input id="caR" type="text" value="" inputmode="decimal"></div><div class="playbar"><button class="btn primary" type="button" id="caChk">✔ Comprobar</button><button class="btn" type="button" id="caNew">🎲 Otra medida</button></div><div class="chkrow"><label for="caS"><input type="checkbox" id="caS"> <span>Ver la solución</span></label></div>
+<p id="caTxt" role="status"></p></div>
+<div class="card"><h3>La escala, ampliada</h3><div class="svgstage" id="caFig"></div></div></div>
+<div class="kgrid" id="caKp"></div>
+</section>
+
+<section class="panel" id="taller">
+<h2>Simulación 5 · Taller seguro</h2>
+<h3>A · La herramienta adecuada <span class="niv n1">Base · 1.º</span></h3>
+<p>Con la herramienta equivocada se trabaja más, sale peor y es más fácil hacerse daño.</p>
+<div class="card"><h3>Ocho tareas</h3><div id="heBox"></div><div class="playbar"><button class="btn primary" type="button" id="heChk">✔ Comprobar</button><button class="btn" type="button" id="heRes">↺ Empezar de nuevo</button></div><p id="heOut" role="status"></p></div>
+<h3>B · Antes de encender el taladro <span class="niv n1">Base · 1.º</span></h3>
+<p>Marca cómo estás tú y cómo está la pieza. <span class="niv n3">Ampliación · 3.º</span> Después ajusta la <b>velocidad de giro</b> al material y a la broca.</p>
+<div class="lab"><div class="card">
+<div class="chkrow"><label for="ta1"><input type="checkbox" id="ta1"> <span>Llevo las gafas puestas</span></label><label for="ta2"><input type="checkbox" id="ta2"> <span>Pelo recogido y sin colgantes</span></label><label for="ta3"><input type="checkbox" id="ta3"> <span>La pieza está sujeta con una mordaza</span></label><label for="ta4"><input type="checkbox" id="ta4" checked> <span>Llevo guantes</span></label></div><div><label for="taK">Material</label><select id="taK"></select></div><div class="vrow"><div><label for="taD">Diámetro de la broca: <b id="taDV">5</b> mm</label><input id="taD" type="range" min="2" max="12" step="0.5" value="5"></div><div><label for="taN">Velocidad de giro: <b id="taNV">2000</b> rpm</label><input id="taN" type="range" min="200" max="3000" step="50" value="2000"></div></div><div class="playbar"><button class="btn" type="button" id="taRes">↺ Valores del ejemplo</button></div>
+<p id="taTxt" role="status"></p></div>
+<div class="card"><h3>El taladro de columna</h3><div class="svgstage" id="taFig"></div></div></div>
+<div class="kgrid" id="taKp"></div>
+<p class="muted">Broca de acero rápido. Velocidades de corte orientativas: madera y aluminio, 60 m/min; acero, 25; metacrilato, 20. El taladro llega a 3000 rpm.</p>
+<h3>C · ¿Láser o impresora 3D? <span class="niv n3">Ampliación · 3.º</span></h3>
+<p>Una pieza rectangular, por ejemplo una pared de la casa. El láser <b>corta</b> planchas; la impresora <b>añade</b> plástico capa a capa.</p>
+<div class="lab"><div class="card">
+<div class="vrow"><div><label for="diA">Largo: <b id="diAV">100</b> mm</label><input id="diA" type="range" min="20" max="200" step="5" value="100"></div><div><label for="diB">Ancho: <b id="diBV">60</b> mm</label><input id="diB" type="range" min="20" max="200" step="5" value="60"></div></div><div class="vrow"><div><label for="diE">Grosor: <b id="diEV">3</b> mm</label><input id="diE" type="range" min="1" max="10" step="0.5" value="3"></div><div><label for="diN">Número de piezas: <b id="diNV">1</b></label><input id="diN" type="range" min="1" max="10" step="1" value="1"></div></div><div><label for="diR">Relleno de la impresión: <b id="diRV">20</b> %</label><input id="diR" type="range" min="10" max="100" step="10" value="20"></div><div class="chkrow"><label for="diZ"><input type="checkbox" id="diZ"> <span>La pieza tiene partes en relieve</span></label></div><div class="playbar"><button class="btn" type="button" id="diRes">↺ Valores del ejemplo</button></div>
+<p id="diTxt" role="status"></p></div>
+<div class="card"><h3>Las dos máquinas</h3><div class="svgstage" id="diFig"></div></div></div>
+<div class="kgrid" id="diKp"></div>
+<p class="muted">Láser de aula con contrachapado: 30 mm/s dividido entre el grosor en mm, hasta 6 mm. Impresora con PLA: 8 mm³/s. No se cuentan la preparación, los movimientos en vacío ni el calentamiento. Orientativo.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo. Se admiten decimales con coma o con punto.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>⚖️ Densidad</h3><div class="vrow"><div><label for="c1m">Masa (g)</label><input id="c1m" type="text" value="54" inputmode="decimal"></div><div><label for="c1v">Volumen (cm³)</label><input id="c1v" type="text" value="20" inputmode="decimal"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>🪵 Masa y precio de un tablero</h3><div class="vrow"><div><label for="c2l">Largo (cm)</label><input id="c2l" type="text" value="60" inputmode="decimal"></div><div><label for="c2a">Ancho (cm)</label><input id="c2a" type="text" value="40" inputmode="decimal"></div><div><label for="c2e">Grosor (mm)</label><input id="c2e" type="text" value="5" inputmode="decimal"></div><div><label for="c2d">Densidad (g/cm³)</label><input id="c2d" type="text" value="0,6" inputmode="decimal"></div><div><label for="c2p">Precio (€/kg)</label><input id="c2p" type="text" value="3" inputmode="decimal"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📐 Aprovechamiento</h3><div class="vrow"><div><label for="c3w">Tablero, largo (mm)</label><input id="c3w" type="text" value="600" inputmode="decimal"></div><div><label for="c3h">Tablero, ancho (mm)</label><input id="c3h" type="text" value="400" inputmode="decimal"></div><div><label for="c3a">Pieza, largo (mm)</label><input id="c3a" type="text" value="150" inputmode="decimal"></div><div><label for="c3b">Pieza, ancho (mm)</label><input id="c3b" type="text" value="90" inputmode="decimal"></div><div><label for="c3n">Número de piezas</label><input id="c3n" type="text" value="12" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🌍 Huella por uso</h3><div class="vrow"><div><label for="c4m">Masa (g)</label><input id="c4m" type="text" value="200" inputmode="decimal"></div><div><label for="c4f">Huella (kg CO₂e/kg)</label><input id="c4f" type="text" value="5,5" inputmode="decimal"></div><div><label for="c4u">Usos</label><input id="c4u" type="text" value="4" inputmode="decimal"></div></div><div class="calcout" id="c4o"></div></div>
+<div class="card"><h3>🌀 Velocidad del taladro</h3><div class="vrow"><div><label for="c5v">Velocidad de corte (m/min)</label><input id="c5v" type="text" value="25" inputmode="decimal"></div><div><label for="c5d">Diámetro (mm)</label><input id="c5d" type="text" value="6" inputmode="decimal"></div></div><div class="calcout" id="c5o"></div></div>
+<div class="card"><h3>🖨️ Impresión 3D</h3><div class="vrow"><div><label for="c6v">Plástico depositado (cm³)</label><input id="c6v" type="text" value="10" inputmode="decimal"></div><div><label for="c6d">Densidad (g/cm³)</label><input id="c6d" type="text" value="1,24" inputmode="decimal"></div><div><label for="c6q">Caudal (mm³/s)</label><input id="c6q" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c6o"></div></div>
+</div>
+</section>

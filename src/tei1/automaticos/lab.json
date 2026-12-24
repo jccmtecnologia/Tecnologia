@@ -1,0 +1,39 @@
+{
+ "subject": "tei1",
+ "id": "automaticos",
+ "icon": "🤖",
+ "title": "Laboratorio de Sistemas Automáticos",
+ "short": "Sistemas automáticos",
+ "block": "F",
+ "card": "Sistemas de control y su modelización (todo o nada, P y PI), automatización programada con lógica y GRAFCET, supervisión SCADA con alarmas y OEE, mantenimiento predictivo y un clasificador que aprende, y movimientos de robots: brazo de dos articulaciones, motores paso a paso y robot móvil.",
+ "saberes": "F · Sistemas automáticos (F.01–F.05): sistemas de control y modelización de sistemas sencillos, automatización programada de procesos, sistemas de supervisión (SCADA), telemetría y monitorización, aplicación de las tecnologías emergentes a los sistemas de control, y robótica: modelización de movimientos y acciones mecánicas.",
+ "criterio": "5.1 y 5.2",
+ "docTitle": "Laboratorio de Sistemas Automáticos · Tecnología e Ingeniería I",
+ "description": "Laboratorio interactivo de sistemas automáticos para Tecnología e Ingeniería I: control en lazo abierto y cerrado de un sistema de primer orden, control todo o nada, P y PI, funciones lógicas y un depósito automático con GRAFCET, supervisión SCADA con alarmas y OEE, mantenimiento predictivo, un clasificador de averías, brazo robótico de dos articulaciones, motores paso a paso y robot móvil, con teoría, test y retos.",
+ "h1": "🤖 Laboratorio de Sistemas Automáticos",
+ "lead": "Tecnología e Ingeniería I · 1.º Bachillerato. Modeliza y controla un sistema, programa un automatismo, supervisa un proceso con alarmas e indicadores, aplica el análisis de datos y la inteligencia artificial al mantenimiento, y programa y evalúa los movimientos de un robot.",
+ "footer": "Laboratorio didáctico original · Tecnología e Ingeniería I · Sistemas automáticos<br>Uso educativo. Los modelos son simplificados y los parámetros, los límites de alarma y los datos de los sensores son valores orientativos o generados para la simulación.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría F"},
+  {"id": "control", "label": "Control"},
+  {"id": "automatizacion", "label": "Automatización"},
+  {"id": "scada", "label": "SCADA"},
+  {"id": "emergentes", "label": "Emergentes"},
+  {"id": "robotica", "label": "Robótica"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Sistemas automáticos",
+  "p": "Sistemas de control y sus elementos, modelización de primer orden, controladores todo o nada, P y PI, automatización programada y GRAFCET, supervisión SCADA, telemetría y monitorización, tecnologías emergentes y robótica, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de al menos 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["auto.js"],
+ "scripts": ["util.js", "auto.js", "figs.js", "sims_control.js", "sims_auto.js", "sims_scada.js", "sims_emerg.js", "sims_robot.js", "sims_calculos.js"]
+}

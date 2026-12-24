@@ -1,0 +1,25 @@
+{
+ "id": "pror",
+ "name": "Proyectos de Robótica",
+ "course": "4.º ESO",
+ "region": "Castilla-La Mancha",
+ "icon": "🤖",
+ "accesosDirectos": false,
+ "intro": "Laboratorios interactivos de Proyectos de Robótica, materia optativa de 4.º de ESO, organizados por los bloques de saberes básicos del currículo de Castilla-La Mancha (Decreto 82/2022). Cada laboratorio es independiente: su generación y su modificación no afectan a los demás ni a otras asignaturas.",
+ "blocks": {
+  "A": "Proceso de resolución de problemas",
+  "B": "Diseño 3D y fabricación digital",
+  "C": "Electrónica analógica y digital aplicadas a la robótica",
+  "D": "Pensamiento computacional: programación de sistemas técnicos",
+  "E": "Automatización y robótica",
+  "F": "Desarrollo sostenible en la robótica"
+ },
+ "labs": [
+  {"id": "electronica", "block": "C"},
+  {"id": "programacion", "block": "D"},
+  {"id": "automatizacion", "block": "E"},
+  {"id": "diseno", "block": "B"},
+  {"id": "sostenible", "block": "F"},
+  {"id": "proyecto", "block": "A"}
+ ]
+}

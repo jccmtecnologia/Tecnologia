@@ -60,7 +60,7 @@ Cuatro niveles:
 - **Ejecutar también la suite global periódicamente**, en los hitos de validación establecidos para el proyecto.
 - **Una prueba omitida nunca es un PASS.**
 
-Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta `tools/test_all.sh` completo en **cada push a cualquier rama** (también en ramas solo documentales) y publica en GitHub Pages solo desde `main` y solo si todo pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. CI-OPT-01 fase 1 ya detecta y clasifica cambios y calcula una selección propuesta en modo sombra, comparándola con la suite global real. No hay ejecución selectiva efectiva ni paralelización; ambas siguen sujetas a fases y autorizaciones independientes.
+Situación actual [Observado]: `.github/workflows/pages.yml` ejecuta la suite global en **cada push a cualquier rama** (también en ramas solo documentales), repartida en los grupos de `grupos_ci` (`tools/ci/mapa_pruebas.json`), cada uno en su runner. Un trabajo `puerta` exige que pasen todos (CI-OPT-01, fase 3). La unión de los grupos es exactamente la lista de `tools/test_all.sh`, que sigue siendo la entrada de la suite global en local. Se publica en GitHub Pages solo desde `main` y solo si la puerta pasa. La duración varía entre ejecuciones. La referencia de medidas, con SHA, alcance y pruebas ejecutadas, se mantiene en `INVENTARIO_PRUEBAS.md`; no se usa una duración histórica como garantía ni como objetivo de rendimiento. CI-OPT-01 fase 1 detecta y clasifica cambios y calcula una selección propuesta en modo sombra. La fase 3 (paralelización) está activa desde el 13-12-2026, tras un periodo de equivalencia de 5 ejecuciones con el mismo PASS/FAIL prueba a prueba que la suite secuencial. La ejecución selectiva (fase 2) está aplazada.
 
 ## 4. Disciplina de trabajo [Aprobado]
 
@@ -130,7 +130,7 @@ La suite global (N4) es obligatoria solo en estos casos:
 3. Cambios de arquitectura, build o infraestructura global: el build, el núcleo, `asignatura.json`, la infraestructura de pruebas o el workflow.
 4. Cuando el análisis de impacto del cambio lo requiera.
 
-**Límite actual de CI-OPT-01:** la fase 1 calcula una selección propuesta en modo sombra y la compara con la suite global realmente ejecutada. Hasta que la fase 2 se autorice e integre expresamente, esa propuesta no sustituye el análisis de impacto ni puede justificar omitir pruebas; `pages.yml` sigue ejecutando la suite global completa.
+**Límite actual de CI-OPT-01:** la fase 1 calcula una selección propuesta en modo sombra. Hasta que la fase 2 se autorice e integre expresamente, esa propuesta no sustituye el análisis de impacto ni puede justificar omitir pruebas. `pages.yml` ejecuta siempre la suite global completa, repartida en grupos paralelos (fase 3).
 
 ### 7.4 Cambios solo documentales
 
