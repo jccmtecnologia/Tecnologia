@@ -43,7 +43,7 @@ Todos los criterios se cotejan con el texto del anexo II, p. DOCM 24524. Curso: 
 | `clm-d82-2022.desd.2.cr.1.1` | 1.1 | Coincide literalmente. |
 | `clm-d82-2022.desd.2.cr.1.2` | 1.2 | Coincide literalmente. |
 | `clm-d82-2022.desd.2.cr.1.3` | 1.3 | Coincide literalmente. |
-| `clm-d82-2022.desd.2.cr.ce2.01` | 1.1 | Coincide literalmente. El DOCM imprime expresamente «1.1» bajo la competencia específica 2; se conserva el código normativo y el identificador técnico diferenciado. |
+| `clm-d82-2022.desd.2.cr.2.1` | 2.1 | El texto coincide. **Código corregido el 24-12-2026:** el catálogo decía «1.1» (ver «Revisión del 24-12-2026»). |
 | `clm-d82-2022.desd.2.cr.2.2` | 2.2 | Coincide literalmente. |
 | `clm-d82-2022.desd.2.cr.2.3` | 2.3 | Coincide literalmente. |
 | `clm-d82-2022.desd.2.cr.3.1` | 3.1 | Coincide literalmente. |
@@ -107,15 +107,23 @@ Los dieciséis saberes siguientes se cotejan literalmente con el anexo II, p. DO
 
 ## Dudas para el profesor
 
-1. El código oficial «1.1» aparece duplicado bajo las competencias específicas 1 y 2. Se recomienda conservar el identificador técnico diferenciado ya existente (`cr.ce2.01`) y mantener `codigo: "1.1"`, porque reproduce literalmente el DOCM. ¿Conforme con este criterio?
-   - A. Sí, conservarlo como está.
-   - B. Otra decisión docente (indicarla antes de modificar el identificador).
+1. Resuelta el 24-12-2026: el código es «2.1», no un «1.1» repetido (ver la revisión siguiente).
 
 2. El Decreto 31/2024 actualiza los párrafos explicativos de las competencias 3 y 4, que no forman parte del campo `texto` del catálogo. ¿Conforme con mantener el JSON limitado a los enunciados numerados?
    - A. Sí, mantener el alcance actual.
    - B. Solicitar en otra tarea una ampliación documental del esquema para recoger las explicaciones normativas.
 
+## Revisión del 24-12-2026 (Claude, con autorización del profesor)
+
+- **Código 2.1.** La primera versión de este informe afirmaba que el DOCM repite «1.1» bajo la competencia específica 2. Es un error: tres lecturas del texto del PDF oficial dan «2.1» en la p. 24524, y un solo «1.1» en la materia. La corrección de errores de 2024 no menciona Desarrollo Digital.
+- **Cambio:** `codigo` pasa a «2.1» y el identificador `cr.ce2.01` a `cr.2.1`, según el patrón del catálogo. Ninguna correspondencia usaba el anterior. Se retiran la nota y la observación normativa.
+- **Páginas y bloque C:** la misma lectura confirma las pp. 24521–24525, el reparto por páginas de este informe y el encabezado del bloque C sin punto final.
+- **Límite:** lectura del texto extraído del PDF con una herramienta asistida. No se ha visto la página impresa, no se ha repetido el cotejo de todos los textos ni se ha revisado de nuevo el anexo IV.
+- **Párrafos explicativos del Decreto 31/2024 (duda 2):** se mantiene el JSON limitado a los enunciados numerados.
+
 ## Validación
+
+La tabla recoge el estado del 13-12-2026. La validación posterior consta en la PR #96.
 
 Las comprobaciones siguientes no se han ejecutado en un checkout local: el entorno disponible permite consultar y editar archivos mediante la conexión GitHub, pero no dispone de un árbol de trabajo local del repositorio ni de ejecución de sus scripts.
 

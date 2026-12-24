@@ -53,9 +53,9 @@ def run():
            loaded["DASP"]["duracion"]["asignacionCicloCLMHoras"] == 50 and
            loaded["DASP"]["duracion"]["fuenteAsignacionCiclo"] == "d80-2024",
            "DASP: deben distinguirse las horas de currículo básico y la asignación del ciclo")
-    expect(any(item.get("codigo") == "1.1" and item.get("id", "").endswith(".cr.ce2.01")
-               for item in loaded["DESD"]["elementos"]),
-           "DESD: conservar el código literal duplicado del DOCM con ID técnico diferenciado")
+    expect([(item["id"].split(".cr.")[1], item["codigo"], item["padre"][-1]) for item in loaded["DESD"]["elementos"] if item["tipo"] == "criterio"]
+           == [(f"{ce}.{n}", f"{ce}.{n}", str(ce)) for ce in range(1, 5) for n in range(1, 4)],
+           "DESD: doce criterios, 1.1 a 4.3, cada uno en su competencia y sin códigos repetidos (el «1.1» repetido era un error del borrador)")
     expect(len(loaded["DASP"]["elementos"]) == 51 and
            all(item.get("tipo") != "bloque" for item in loaded["DASP"]["elementos"]),
            "DASP: seis RA y sus criterios, sin inventar bloques de saberes")

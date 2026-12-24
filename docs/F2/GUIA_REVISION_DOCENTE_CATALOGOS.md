@@ -56,7 +56,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 - **Normas asociadas:** Decreto 82/2022; corrección de errores; Decreto 31/2024.
 - **Referencias:** [Decreto 82/2022](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf), [corrección de errores](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/Correcci%C3%B3n%20Errores%20Decreto%2082-2022.pdf), [Decreto 31/2024](https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf).
 
-**Punto específico de revisión:** el DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. El catálogo conserva ese código normativo y usa el ID técnico `clm-d82-2022.desd.2.cr.ce2.01` para evitar colisión con el criterio 1.1 de la Competencia específica 1. Comprobar que la transcripción respeta la fuente; no cambiar el código a «2.1» por deducción.
+**Punto específico de revisión:** el primer criterio de la Competencia específica 2 lleva el código «2.1» (DOCM p. 24524). Hasta el 24-12-2026 el catálogo recogía por error «1.1», con el ID técnico `cr.ce2.01`. Se corrigió con autorización del profesor, tras releer el texto del PDF oficial. Conviene confirmarlo en la página impresa durante el cotejo docente.
 
 **Situación normativa:** el impacto de las correcciones de errores del Decreto 82/2022 y del Decreto 83/2022 quedó revisado y documentado en PR #19, fusionada en `main` mediante el commit `600ad161473aea2bfdbe7e2a0bd6b6694122d195`. La revisión no modifica el contenido curricular ni sustituye la conformidad docente.
 
