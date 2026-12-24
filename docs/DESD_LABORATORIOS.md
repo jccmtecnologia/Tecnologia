@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | A · Uso de entornos virtuales en el aula | `src/desd/aula-virtual/` | disponible (PR DESD-1) |
 | 2 | B · Buscar en Internet | `src/desd/buscar-internet/` | disponible (PR DESD-2) |
-| 3 | C.1 · Textos y presentaciones | — | pendiente |
+| 3 | C.1 · Textos y presentaciones | `src/desd/textos-presentaciones/` | disponible (PR DESD-3) |
 | 4 | C.2 · Imagen, sonido y vídeo | — | pendiente |
 | 5 | D · Programación creativa | — | pendiente |
 
@@ -86,3 +86,35 @@ Comparte temas con TECD (fuentes, buscador e imágenes con licencia) y DSDO (bul
 - **Citas:** un estilo sencillo, parecido al APA. Usar el que pida el centro.
 - **Detector de copia:** marca tramos de 4 o más palabras iguales. Los límites del 15 % y del 40 % son del laboratorio. No juzga las ideas ni si son ciertas.
 - **Inteligencia artificial:** los consejos sobre asistentes son generales; mandan las normas del centro y la edad mínima de cada servicio.
+
+## Laboratorio C.1 · Textos y presentaciones
+
+Motor puro `txp.js` (objeto global `TXP`). Prueba `tools/test_desd_tex.py`, puerto 8906, regla A71, grupo `DESD`. Hilo conductor: la clase de Vega prepara la guía del huerto escolar y la presenta a sexto de Primaria.
+
+Trabaja los saberes **C.01** (procesadores de textos) y **C.02** (presentaciones) y, sobre todo, el criterio **3.1**. El saber C.03 (imagen, sonido y vídeo) queda para el laboratorio C.2.
+
+| Simulación | Partes |
+|---|---|
+| 1 · Estilos e índice | A herramienta adecuada; B índice automático según los estilos, con sus páginas; C tiempo a mano y con estilos |
+| 2 · Maquetar y corregir | A una página que quepa y se lea; B faltas que el corrector no ve |
+| 3 · Presentar | A diapositiva con texto propio; B legibilidad desde la última fila; C duración de la charla |
+| 4 · Guardar y compartir | A formato para cada archivo; B qué se pierde con cada formato; C lo que diría un lector de pantalla |
+
+Contenido: 9 apartados de teoría (13 con ficha, cuestiones, banco y resumen), cuatro simulaciones, cuatro cálculos, 8 problemas, 50 preguntas y 12 generadores de retos.
+
+Comparte temas con TECD (Comunicación: formatos) y DSDO (Contenidos), con casos distintos. El tamaño en píxeles y el peso de los archivos se dejan para C.2.
+
+### Límites conocidos
+
+- **Privacidad:** la casilla de la diapositiva no se envía, no se guarda y nunca se interpreta como HTML. No hay conexiones externas.
+- **Programas:** no se imita ninguno. Los nombres de los menús cambian de uno a otro.
+- **Páginas:** la letra media se toma como la mitad de su tamaño (0,52 en las diapositivas) y un 30 % más en mayúsculas. Cada tipo de letra real es distinto, así que el recuento es aproximado.
+- **Índice:** el Título 1 ocupa tres líneas y el Título 2, dos. Un título no se queda solo al final de la página.
+- **Tiempos:** 10 segundos por título y 15 por cambio de estilo son orientativos.
+- **Maquetación:** 11 o 12 puntos, interlineado de 1,1 a 1,5 y márgenes de 2 a 3 cm son recomendaciones habituales, no normas. Mandan las del centro.
+- **Corrector:** el simulado solo mira si la palabra existe. Los actuales tienen en cuenta parte del contexto.
+- **Diapositivas:** 40 palabras, 24 puntos y contraste de 4,5 son límites del laboratorio. Las pautas WCAG admiten 3 para texto grande.
+- **Última fila:** se usa distancia/200 como mínimo y distancia/120 como tamaño cómodo. Son reglas orientativas: influyen la luz, el proyector y la vista.
+- **Charla:** 5 segundos por diapositiva, 150 palabras por minuto como máximo y 20 segundos por diapositiva como mínimo son orientativos.
+- **Formatos:** se consideran los usos más comunes. Un PDF puede llevar formularios o vídeo, pero no siempre funcionan.
+- **Lector de pantalla:** las frases son un resumen escrito; no hay voz, y cada lector lo dice a su manera.

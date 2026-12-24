@@ -14,6 +14,7 @@
  },
  "labs": [
   {"id": "aula-virtual", "block": "A"},
-  {"id": "buscar-internet", "block": "B"}
+  {"id": "buscar-internet", "block": "B"},
+  {"id": "textos-presentaciones", "block": "C"}
  ]
 }
