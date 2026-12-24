@@ -37,7 +37,7 @@ Un identificador no se reutiliza con otro significado. Una modificación normati
 
 ### Anomalías y alcance
 
-- DESD: el DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código de la fuente y se usa un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1.
+- DESD: el primer criterio de la Competencia específica 2 es «2.1» (DOCM p. 24524). El borrador recogió «1.1» por error hasta el 24-12-2026; ninguna correspondencia usaba su identificador anterior (`cr.ce2.01`).
 - TECD: el currículo publicado es de materia para la etapa. La oferta en 1.º y 3.º ESO no crea dos catálogos ni dos conjuntos de criterios.
 - DASP: el Anexo VII del RD 659/2023 fija 30 horas de currículo básico estatal. El Anexo IA-3.18 del Decreto 80/2024 asigna 50 horas al módulo 1665 en Mecatrónica Industrial. Ambos datos corresponden a ámbitos normativos distintos y se registran por separado.
 

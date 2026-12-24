@@ -11,8 +11,8 @@
       "numero": 134,
       "fecha": "2022-07-14",
       "paginas": [
-        24462,
-        24700
+        24521,
+        24525
       ],
       "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
       "estado": "cotejada"
@@ -85,19 +85,19 @@
         "fuente": "d82-2022",
         "paginas": [
           24522,
-          24523
+          24522
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
             24522,
-            24523
+            24522
           ]
         }
       }
@@ -141,19 +141,19 @@
         "fuente": "d82-2022",
         "paginas": [
           24523,
-          24524
+          24523
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
             24523,
-            24524
+            24523
           ]
         }
       }
@@ -243,9 +243,9 @@
       }
     },
     {
-      "id": "clm-d82-2022.desd.2.cr.ce2.01",
+      "id": "clm-d82-2022.desd.2.cr.2.1",
       "tipo": "criterio",
-      "codigo": "1.1",
+      "codigo": "2.1",
       "padre": "clm-d82-2022.desd.ce.2",
       "curso": "clm-d82-2022.desd.2",
       "texto": "Conocer las herramientas que permiten realizar búsquedas en Internet y sus parámetros de configuración, identificando las más adecuadas para obtener diferentes tipos de información y comparando los resultados obtenidos.",
@@ -258,8 +258,8 @@
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
-        "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
+        "fecha": "2026-12-24",
+        "persona": "ChatGPT (texto) y Claude (código): cotejo documental asistido; pendiente de conformidad docente",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
@@ -268,8 +268,7 @@
             24524
           ]
         }
-      },
-      "nota": "El DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código normativo y se utiliza un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1."
+      }
     },
     {
       "id": "clm-d82-2022.desd.2.cr.2.2",
@@ -506,19 +505,19 @@
       "ref": {
         "fuente": "d82-2022",
         "paginas": [
-          24524,
+          24525,
           24525
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
-            24524,
+            24525,
             24525
           ]
         }
@@ -531,19 +530,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -556,19 +555,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -581,19 +580,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -606,19 +605,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -637,19 +636,19 @@
       "ref": {
         "fuente": "d82-2022",
         "paginas": [
-          24524,
+          24525,
           24525
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
-            24524,
+            24525,
             24525
           ]
         }
@@ -662,19 +661,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -687,19 +686,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -712,19 +711,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -737,19 +736,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -768,19 +767,19 @@
       "ref": {
         "fuente": "d82-2022",
         "paginas": [
-          24524,
+          24525,
           24525
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
-            24524,
+            24525,
             24525
           ]
         }
@@ -793,19 +792,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -818,19 +817,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -843,19 +842,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -874,19 +873,19 @@
       "ref": {
         "fuente": "d82-2022",
         "paginas": [
-          24524,
+          24525,
           24525
         ]
       },
       "verificacion": {
         "estado": "cotejado",
-        "fecha": "2026-12-05",
+        "fecha": "2026-12-13",
         "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
         "fuente": {
           "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
           "documento": "DOCM n.º 134, 14-07-2022",
           "paginasDOCM": [
-            24524,
+            24525,
             24525
           ]
         }
@@ -899,19 +898,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -924,19 +923,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -949,19 +948,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -974,19 +973,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -999,19 +998,19 @@
           "ref": {
             "fuente": "d82-2022",
             "paginas": [
-              24524,
+              24525,
               24525
             ]
           },
           "verificacion": {
             "estado": "cotejado",
-            "fecha": "2026-12-05",
+            "fecha": "2026-12-13",
             "persona": "ChatGPT (cotejo documental asistido; pendiente de conformidad docente)",
             "fuente": {
               "url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2082-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Secundaria%20Obligatoria.pdf",
               "documento": "DOCM n.º 134, 14-07-2022",
               "paginasDOCM": [
-                24524,
+                24525,
                 24525
               ]
             }
@@ -1021,12 +1020,7 @@
     }
   ],
   "pendientes": [],
-  "observacionesNormativas": [
-    {
-      "elemento": "clm-d82-2022.desd.2.cr.ce2.01",
-      "texto": "El DOCM imprime literalmente el código «1.1» bajo la Competencia específica 2. Se conserva el código normativo y se utiliza un identificador técnico diferenciado para evitar colisión con el criterio 1.1 de la Competencia específica 1."
-    }
-  ],
+  "observacionesNormativas": [],
   "pendientesFuentes": [],
   "pendientesDocentes": [
     "Conformidad docente final del catálogo."
