@@ -1,0 +1,114 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La clase de Vega ha escrito <b>la guía del huerto escolar</b> y va a presentársela a sexto de Primaria. El contenido es bueno, pero cuesta leerlo. Tu misión: ordenarlo, darle forma y ayudarles a contarlo.</p>
+<div class="grid">
+<div class="card"><h3>🧱 Estilos e índice</h3><p>Di qué es cada línea y mira cómo el índice se hace solo.</p><div class="formula">título 1 → título 2 → texto</div></div>
+<div class="card"><h3>📐 Maquetar y corregir</h3><p>Mete la guía en una página sin que duela leerla y encuentra las faltas que el corrector no ve.</p><div class="formula">letra · líneas · márgenes</div></div>
+<div class="card"><h3>🎤 Presentar</h3><p>Arregla diapositivas, comprueba si se leen desde la última fila y ajusta la charla al tiempo.</p><div class="formula">pocas palabras, letra grande</div></div>
+<div class="card"><h3>📤 Guardar y compartir</h3><p>Elige el formato según para qué sea y escucha cómo suena tu documento en un lector de pantalla.</p><div class="formula">¿editar o entregar?</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🔒 Lo que escribes se queda aquí</h3>
+<p>La guía, las personas y los archivos son <b>inventados</b>. En una simulación puedes escribir tu propia diapositiva: el texto <b>no se envía ni se guarda</b>, y se borra al salir. Si quieres conservarlo, cópialo. No escribas datos personales.</p></div>
+<div class="card" style="margin-top:14px"><h3>🧰 Vale para cualquier programa</h3>
+<p>Aquí no se practica con un programa concreto. Los estilos, el salto de página o la tabla están en todos los procesadores de textos, aunque cambien el nombre o el sitio del menú. Prueba cada idea después en el que uséis en clase.</p></div>
+<div class="card" style="margin-top:14px"><h3>🗺️ Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría C.1</b>: textos y presentaciones. La imagen, el sonido y el vídeo se trabajan en el laboratorio C.2.</li></ul></div>
+</section>
+
+<section class="panel" id="estilos">
+<h2>Simulación 1 · Estilos e índice</h2>
+<h3>A · ¿Qué herramienta uso?</h3>
+<p>Un procesador de textos hace mucho más que escribir. Elige la herramienta que resuelve cada caso.</p>
+<div class="card"><h3>Ocho necesidades</h3><div id="heBox"></div><div class="playbar"><button class="btn primary" type="button" id="heChk">✔ Comprobar</button><button class="btn" type="button" id="heRes">↺ Empezar de nuevo</button></div><p id="heOut" role="status"></p></div>
+<h3>B · El índice que se hace solo</h3>
+<p>Elige el estilo de cada línea destacada de la guía. Los párrafos largos ya son texto normal. Después, cambia el tamaño de la letra y fíjate en los números del índice.</p>
+<div class="lab"><div class="card"><div id="esBox"></div>
+<div><label for="esP">Tamaño del texto: <b id="esPV">12</b> pt</label><input id="esP" type="range" min="10" max="16" step="1" value="12"></div>
+<div class="chkrow"><label for="esN"><input type="checkbox" id="esN"> <span>Cada Título 1 empieza en una página nueva</span></label></div>
+<p id="esTxt" role="status"></p><div class="playbar"><button class="btn" type="button" id="esRes">↺ Empezar de nuevo</button></div></div>
+<div class="card"><h3>Índice</h3><ol class="indi" id="esInd"></ol><h3>La guía, página a página</h3><div class="svgstage" id="esFig"></div></div></div>
+<div class="kgrid" id="esKp"></div>
+<h3>C · A mano o con estilos</h3>
+<p>El grupo no se decide con el color de los títulos. ¿Cuánto cuesta cada cambio?</p>
+<div class="lab"><div class="card">
+<div><label for="tiN">Títulos del documento: <b id="tiNV">12</b></label><input id="tiN" type="range" min="1" max="40" step="1" value="12"></div><div><label for="tiM">Veces que cambiáis el aspecto: <b id="tiMV">4</b></label><input id="tiM" type="range" min="1" max="10" step="1" value="4"></div>
+<div class="playbar"><button class="btn" type="button" id="tiRes">↺ Valores del ejemplo</button></div><p id="tiTxt" role="status"></p></div>
+<div class="card"><h3>Minutos dando formato</h3><div class="svgstage" id="tiFig"></div></div></div>
+<div class="kgrid" id="tiKp"></div>
+<p class="muted">Se suponen 10 segundos para dar formato a un título y 15 para modificar un estilo. Son tiempos orientativos.</p>
+</section>
+
+<section class="panel" id="maquetar">
+<h2>Simulación 2 · Maquetar y corregir</h2>
+<h3>A · Una página que se lea</h3>
+<p>El resumen de la guía tiene que caber en <b>una sola página</b> impresa. Vega lo ha conseguido… de mala manera. Consíguelo tú sin que cueste leerlo.</p>
+<div class="lab"><div class="card">
+<div><label for="hoP">Tamaño de letra: <b id="hoPV">9</b> pt</label><input id="hoP" type="range" min="8" max="18" step="1" value="9"></div><div><label for="hoI">Interlineado: <b id="hoIV">1</b></label><input id="hoI" type="range" min="1" max="2" step="0.1" value="1"></div><div><label for="hoM">Márgenes: <b id="hoMV">1</b> cm</label><input id="hoM" type="range" min="0.5" max="4" step="0.5" value="1"></div>
+<div class="vrow ancha"><div><label for="hoF">Tipos de letra</label><select id="hoF"></select></div><div><label for="hoA">Alineación</label><select id="hoA"></select></div></div><div><label for="hoR">Para destacar</label><select id="hoR"></select></div>
+<div class="playbar"><button class="btn" type="button" id="hoRes">↺ La página de Vega</button></div><div id="hoTxt" role="status"></div></div>
+<div class="card"><h3>La hoja</h3><div class="svgstage" id="hoFig"></div><h3>De cerca</h3><div class="papel" id="hoZoom"></div></div></div>
+<div class="kgrid" id="hoKp"></div>
+<h3>B · Lo que el corrector no ve</h3>
+<p>Pulsa las palabras que estén <b>mal escritas</b>. Luego pasa el corrector y compara: ¿quién acierta más?</p>
+<div class="card"><h3>Diez palabras dudosas</h3><p class="corre" id="coTex"></p><div class="chkrow"><label for="coC"><input type="checkbox" id="coC"> <span>Pasar el corrector del programa</span></label></div><div class="playbar"><button class="btn primary" type="button" id="coChk">✔ Comprobar</button><button class="btn" type="button" id="coRes">↺ Empezar de nuevo</button></div><div id="coTxt" role="status"></div></div>
+<div class="kgrid" id="coKp"></div>
+</section>
+
+<section class="panel" id="presentar">
+<h2>Simulación 3 · Presentar</h2>
+<h3>A · Arregla la diapositiva</h3>
+<p>Elige un texto o escribe el tuyo, con <b>una idea en cada línea</b>. La diapositiva acompaña a quien habla: no es su chuleta.</p>
+<div class="lab"><div class="card">
+<div><label for="diB">Texto de partida</label><select id="diB"></select></div><div><label for="diT">Texto de la diapositiva</label><textarea id="diT" rows="6" maxlength="700" spellcheck="true"></textarea></div>
+<div><label for="diP">Tamaño del texto: <b id="diPV">24</b> pt</label><input id="diP" type="range" min="14" max="48" step="2" value="24"></div>
+<div class="vrow ancha"><div><label for="diC">Colores</label><select id="diC"></select></div><div><label for="diI">Imagen</label><select id="diI"></select></div></div>
+<div class="playbar"><button class="btn" type="button" id="diRes">↺ Volver al principio</button></div><p id="diTxt" role="status"></p></div>
+<div class="card"><h3>Así queda</h3><div class="svgstage" id="diFig"></div></div></div>
+<div class="kgrid" id="diKp"></div>
+<h3>B · ¿Se lee desde la última fila?</h3>
+<p>Lo que ves bien en tu ordenador puede ser diminuto al fondo de la clase.</p>
+<div class="lab"><div class="card">
+<div><label for="laP">Tamaño de letra: <b id="laPV">18</b> pt</label><input id="laP" type="range" min="10" max="60" step="1" value="18"></div><div><label for="laH">Alto de la pantalla: <b id="laHV">1,5</b> m</label><input id="laH" type="range" min="0.5" max="3" step="0.1" value="1.5"></div><div><label for="laD">Última fila: <b id="laDV">8</b> m</label><input id="laD" type="range" min="3" max="16" step="0.5" value="8"></div>
+<div class="playbar"><button class="btn" type="button" id="laRes">↺ Valores del ejemplo</button></div><p id="laTxt" role="status"></p></div>
+<div class="card"><h3>La clase, de lado</h3><div class="svgstage" id="laFig"></div></div></div>
+<div class="kgrid" id="laKp"></div>
+<h3>C · Que dé tiempo</h3>
+<p>Con sexto de Primaria tenéis los minutos contados. Ajusta el guion.</p>
+<div class="lab"><div class="card">
+<div><label for="chW">Palabras del guion: <b id="chWV">900</b></label><input id="chW" type="range" min="50" max="1500" step="10" value="900"></div><div><label for="chV">Palabras por minuto: <b id="chVV">130</b></label><input id="chV" type="range" min="90" max="200" step="10" value="130"></div><div><label for="chS">Diapositivas: <b id="chSV">12</b></label><input id="chS" type="range" min="1" max="30" step="1" value="12"></div><div><label for="chT">Tiempo que tenéis: <b id="chTV">5</b> min</label><input id="chT" type="range" min="2" max="10" step="1" value="5"></div>
+<div class="playbar"><button class="btn" type="button" id="chRes">↺ Valores del ejemplo</button></div><p id="chTxt" role="status"></p></div>
+<div class="card"><h3>Línea de tiempo</h3><div class="svgstage" id="chFig"></div></div></div>
+<div class="kgrid" id="chKp"></div>
+<p class="muted">Se añaden 5 segundos por cada diapositiva, para cambiarla y tomar aire. La mejor medida es ensayar en voz alta con un reloj.</p>
+</section>
+
+<section class="panel" id="compartir">
+<h2>Simulación 4 · Guardar y compartir</h2>
+<h3>A · ¿Con qué formato?</h3>
+<p>El mismo trabajo se guarda de una manera para seguir con él y de otra para entregarlo.</p>
+<div class="card"><h3>Ocho archivos</h3><div id="foBox"></div><div class="playbar"><button class="btn primary" type="button" id="foChk">✔ Comprobar</button><button class="btn" type="button" id="foRes">↺ Empezar de nuevo</button></div><p id="foOut" role="status"></p></div>
+<h3>B · Qué ganas y qué pierdes</h3>
+<p>Marca lo que necesita quien lo va a recibir. A veces ningún formato lo tiene todo.</p>
+<div class="lab"><div class="card"><div><label for="neO">Vas a enviar</label><select id="neO"></select></div><div class="chkrow" id="neBox"></div><div class="playbar"><button class="btn" type="button" id="neRes">↺ Quitar todo</button></div><p id="neTxt" role="status"></p></div>
+<div class="card"><h3>Formatos</h3><div class="tblwrap" id="neTab"></div></div></div>
+<div class="kgrid" id="neKp"></div>
+<p class="muted">Son las ventajas más habituales. Un PDF se puede modificar con programas especiales, pero no es cómodo. Si es una foto de un papel, tampoco deja buscar palabras.</p>
+<h3>C · Escucha tu documento</h3>
+<p>Un <b>lector de pantalla</b> lee en voz alta lo que hay escrito. Lo usan personas ciegas o con poca vista. Elige cómo hacer cada parte y lee lo que oirían.</p>
+<div class="lab"><div class="card"><div id="acBox"></div><div class="playbar"><button class="btn" type="button" id="acRes">↺ Volver al principio</button></div></div>
+<div class="card"><h3>Lo que se oye</h3><div class="carta"><ol class="lector" id="acVis"></ol></div><p id="acTxt" role="status"></p><p class="muted">Cada lector tiene su voz y sus palabras. Aquí se resume lo que diría.</p></div></div>
+<div class="kgrid" id="acKp"></div>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>📄 Páginas de un trabajo</h3><div class="vrow"><div><label for="c1w">Palabras</label><input id="c1w" type="text" value="1300" inputmode="numeric"></div><div><label for="c1p">Palabras por página</label><input id="c1p" type="text" value="400" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>⏱️ Lo que ahorran los estilos</h3><div class="vrow"><div><label for="c2n">Títulos</label><input id="c2n" type="text" value="15" inputmode="numeric"></div><div><label for="c2m">Cambios de aspecto</label><input id="c2m" type="text" value="3" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>🔭 Letra para la última fila</h3><div class="vrow"><div><label for="c3h">Alto de la pantalla (m)</label><input id="c3h" type="text" value="1,5" inputmode="decimal"></div><div><label for="c3d">Distancia (m)</label><input id="c3d" type="text" value="8" inputmode="decimal"></div></div><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>🎤 Duración de una charla</h3><div class="vrow"><div><label for="c4w">Palabras del guion</label><input id="c4w" type="text" value="450" inputmode="numeric"></div><div><label for="c4v">Palabras por minuto</label><input id="c4v" type="text" value="120" inputmode="numeric"></div><div><label for="c4s">Diapositivas</label><input id="c4s" type="text" value="6" inputmode="numeric"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>

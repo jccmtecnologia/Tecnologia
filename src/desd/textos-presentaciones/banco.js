@@ -1,0 +1,28 @@
+/* ===== Banco de problemas · textos y presentaciones (2 por simulación; resultados comprobados con un modelo independiente en tools/test_desd_tex.py) ===== */
+(function(){
+const P=(id,t,enun,aps,sol,res)=>({id,t,res,html:`<details data-bp="${id}"><summary>Problema ${id} · ${t} <span class="pts">2,5 p</span></summary><p><b>Enunciado.</b> ${enun}</p><ol type="a">${aps.map(a=>`<li>${a}</li>`).join('')}</ol><h4>Solución</h4><div class="eqb">${sol}</div></details>`});
+LAB.banco={
+ intro:'<p>Dos problemas por simulación, con apartados puntuados (2,5 puntos en total) y solución razonada. Intenta resolver cada problema en tu cuaderno antes de abrir la solución.</p>',
+ groups:[
+ {k:'estilos',n:'Simulación 1 · Estilos e índice',d:'El índice de Hugo y el cambio de última hora.',p:[
+  P('1.1','El índice de Hugo','Hugo escribe un trabajo sobre abejas con estos títulos: «La colmena», «Quién vive en ella», «La miel», «Cómo se hace» y «Cómo se recoge». Los pone todos en negrita y a 16 puntos.',['(1 p) ¿Qué saldrá en el índice automático? ¿Por qué?','(1 p) ¿Qué estilo pondrías a cada título?','(0,5 p) Añade una página al principio. ¿Qué tiene que hacer con el índice?'],
+   'a) <b>Nada</b>: la negrita no indica que sea un título<br>b) <b>Título 1</b>: «La colmena» y «La miel». <b>Título 2</b>: «Quién vive en ella», «Cómo se hace» y «Cómo se recoge»<br>c) <b>Actualizarlo</b>','nada; dos Título 1 y tres Título 2; actualizarlo'),
+  P('1.2','El cambio de última hora','Un documento tiene 24 títulos. El grupo cambia su aspecto 5 veces. Dar formato a un título cuesta 10 segundos, y modificar un estilo, 15.',['(1 p) ¿Cuántos minutos se tarda a mano?','(1 p) ¿Y con estilos, contando con aplicarlos una vez?','(0,5 p) ¿Cuánto tiempo se ahorra?'],
+   'a) 24 · 5 · 10 = 1200 s = <b>20 min</b><br>b) 24 · 10 + 5 · 15 = 315 s = <b>5,25 min</b><br>c) 20 − 5,25 = <b>14,75 min</b>','20 min; 5,25 min; 14,75 min')]},
+ {k:'maquetar',n:'Simulación 2 · Maquetar y corregir',d:'El folio aprovechado y el correo con prisa.',p:[
+  P('2.1','El folio aprovechado','Eva tiene que entregar 1800 palabras. Con márgenes de 2,5 cm y letra de 12 puntos caben 450 por página.',['(0,75 p) ¿Cuántas páginas ocupa?','(0,75 p) ¿Cuánto mide el ancho para el texto en un A4?','(1 p) Le piden tres páginas como mucho. ¿Cuántas palabras sobran? Propón una solución que no sea encoger la letra.'],
+   'a) 1800/450 = <b>4 páginas</b><br>b) 21 − 2 · 2,5 = <b>16 cm</b><br>c) 1800 − 3 · 450 = <b>450 palabras</b>. Puede resumir, cambiar explicaciones por una tabla o quitar lo que se repite','4; 16 cm; 450 palabras'),
+  P('2.2','El correo con prisa','Leo escribe: «Profe, e echo el trabajo pero no se si esta bien. Valla lío con el indice». El corrector solo subraya «indice».',['(1,5 p) Escríbelo bien.','(1 p) ¿Por qué el corrector no ve las demás faltas?'],
+   'a) «Profe, <b>he hecho</b> el trabajo, pero no <b>sé</b> si <b>está</b> bien. <b>Vaya</b> lío con el <b>índice</b>»<br>b) Porque «e», «echo», «se», «esta» y «valla» <b>existen</b>. Solo están mal en esa frase','he hecho, sé, está, vaya, índice; son palabras que existen')]},
+ {k:'presentar',n:'Simulación 3 · Presentar',d:'La sala grande y los cinco minutos.',p:[
+  P('3.1','La sala grande','El grupo presenta en el salón de actos. La última fila está a 14 metros y la pantalla mide 2 metros de alto.',['(1 p) ¿Qué altura mínima debe tener una mayúscula? Usa distancia/200.','(1 p) En una diapositiva de 540 puntos de alto, una mayúscula mide 0,7 veces el tamaño de la letra. ¿Bastan 24 puntos?','(0,5 p) ¿Qué harías?'],
+   'a) 1400/200 = <b>7 cm</b><br>b) 24 · 0,7/540 · 200 cm = <b>6,2 cm</b>: no llega, <b>no bastan</b><br>c) Subir la letra a <b>27 puntos</b> o más, y quitar texto para que quepa','7 cm; 6,2 cm, no; 27 puntos o más'),
+  P('3.2','Los cinco minutos','Nora tiene un guion de 700 palabras y 8 diapositivas. Habla a 125 palabras por minuto y tarda 5 segundos en cada cambio. Solo tiene 5 minutos.',['(1 p) ¿Cuánto dura su exposición?','(0,75 p) ¿Cuánto se pasa?','(0,75 p) ¿Cuántas palabras le caben?'],
+   'a) 700/125 · 60 + 8 · 5 = <b>376 s</b>, 6 min y 16 s<br>b) 376 − 300 = <b>76 s</b><br>c) (300 − 40) · 125/60 = <b>541 palabras</b>','376 s; 76 s; 541 palabras')]},
+ {k:'compartir',n:'Simulación 4 · Guardar y compartir',d:'La entrega y el cartel que no se oye.',p:[
+  P('4.1','La entrega','El grupo ha terminado una presentación con una animación y una grabación de voz. Tiene que enviarla a tres personas: Rocío, que va a cambiar dos diapositivas; la directora, que quiere imprimirla; y sexto de Primaria, que la verá en una pantalla sin el programa.',['(1,5 p) ¿Qué formato envías a cada una?','(1 p) ¿Qué pierde la directora? ¿Le importa?'],
+   'a) Rocío, <b>ODP o PPTX</b>; la directora, <b>PDF</b>; Primaria, <b>MP4</b><br>b) La <b>animación y el sonido</b>. No le importa: en papel no los necesita','ODP o PPTX, PDF y MP4; animación y sonido'),
+  P('4.2','El cartel que no se oye','Un documento digital tiene 8 imágenes, y 3 llevan texto alternativo. Una de las otras es una foto de un cartel que pone «Prohibido regar a mediodía», y su descripción es «cartel.png».',['(0,75 p) ¿Qué porcentaje de las imágenes lleva texto alternativo?','(1 p) ¿Qué oye una persona ciega al llegar al cartel? Escribe una descripción mejor.','(0,75 p) El documento dice: «Lo prohibido está en rojo». ¿Qué problema tiene?'],
+   'a) 3/8 · 100 = <b>37,5 %</b><br>b) Oye <b>el nombre del archivo</b>. Mejor: <b>«Cartel: prohibido regar a mediodía»</b><br>c) Quien no ve el rojo <b>no sabe qué está prohibido</b>. Hay que decirlo también con palabras','37,5 %; el nombre del archivo; no depender solo del color')]}
+ ]};
+})();

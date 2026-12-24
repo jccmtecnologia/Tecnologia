@@ -78,6 +78,7 @@
     "test_tecd_pry",
     "test_desd_aul",
     "test_desd_bus",
+    "test_desd_tex",
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model"
@@ -605,6 +606,13 @@
       "id": "test_desd_bus",
       "path": "tools/test_desd_bus.py",
       "scope": "DESD · laboratorio de buscar en internet (bloque B)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_desd_tex",
+      "path": "tools/test_desd_tex.py",
+      "scope": "DESD · laboratorio de textos y presentaciones (bloque C, primera parte)",
       "required": true,
       "dependencies": []
     },
@@ -1549,6 +1557,18 @@
       ]
     },
     {
+      "id": "A71",
+      "description": "Laboratorio de textos y presentaciones de DESD (rutas desconocidas bajo src/desd/ caen en A20)",
+      "patterns": [
+        "src/desd/textos-presentaciones/"
+      ],
+      "tests": [
+        "test_desd_tex",
+        "test_aislamiento",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1686,7 +1706,8 @@
     ],
     "DESD": [
       "test_desd_aul",
-      "test_desd_bus"
+      "test_desd_bus",
+      "test_desd_tex"
     ]
   }
 }

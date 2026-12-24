@@ -1,0 +1,50 @@
+{
+ "subject": "desd",
+ "id": "textos-presentaciones",
+ "icon": "✏️",
+ "title": "Laboratorio de Textos y Presentaciones",
+ "short": "Textos y presentaciones",
+ "printHead": "Desarrollo Digital · Bloque C Diseño y producción digital",
+ "block": "C.1",
+ "card": "Usa estilos para que el índice se haga solo, arregla una página mal maquetada, descubre lo que no ve el corrector, mejora diapositivas, mide si se leen desde la última fila, ensaya el tiempo y elige el formato para entregar.",
+ "saberes": "C. Procesadores de textos. Presentaciones digitales.",
+ "criterio": "3.1",
+ "docTitle": "Laboratorio de Textos y Presentaciones · Desarrollo Digital",
+ "description": "Laboratorio interactivo del bloque C de Desarrollo Digital (2.º ESO, Castilla-La Mancha): procesador de textos, estilos e índice, maquetación, corrección, diapositivas, legibilidad, tiempo de una exposición, formatos de archivo y documentos accesibles, con teoría, test y retos.",
+ "h1": "✏️ Laboratorio de Textos y Presentaciones",
+ "lead": "Desarrollo Digital · 2.º ESO · Bloque C. Ordena, haz que se lea bien y cuéntalo sin leerlo.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Bloque C<br>Uso educativo. La guía, las personas y los archivos son inventados. Lo que escribes no se envía ni se guarda.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría C.1"},
+  {"id": "estilos", "label": "Estilos e índice"},
+  {"id": "maquetar", "label": "Maquetar y corregir"},
+  {"id": "presentar", "label": "Presentar"},
+  {"id": "compartir", "label": "Guardar y compartir"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Textos y presentaciones",
+  "p": "El procesador de textos, estilos, página, corrección, diapositivas, legibilidad, exposición, formatos y accesibilidad, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": [
+  "txp.js"
+ ],
+ "scripts": [
+  "util.js",
+  "txp.js",
+  "figs.js",
+  "sims_estilos.js",
+  "sims_maquetar.js",
+  "sims_presentar.js",
+  "sims_compartir.js",
+  "sims_calculos.js"
+ ]
+}
