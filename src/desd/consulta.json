@@ -1,0 +1,11 @@
+{
+ "schema": "educapp.consulta.v1",
+ "referencias": [
+  {"nombre": "Plan Digital de Centro · Consejería de Educación de Castilla-La Mancha", "url": "https://educacion.castillalamancha.es/centros-educativos/innovacion-educativa/plan-digital-de-centro", "descripcion": "Uso responsable y pedagógico de dispositivos, plataformas y recursos digitales en los centros (bloques A, B, C y D)."},
+  {"nombre": "Recursos · Code INTEF, Ministerio de Educación, Formación Profesional y Deportes", "url": "https://code.intef.es/recursos/", "descripcion": "Propuestas didácticas sobre pensamiento computacional, programación e inteligencia artificial (bloques B, C y D)."},
+  {"nombre": "Código Escuela 4.0 · Consejería de Educación de Castilla-La Mancha", "url": "https://educacion.castillalamancha.es/centros-educativos/innovacion-educativa/innovacion-educativa/codigo-escuela-40", "descripcion": "Programa regional de programación y robótica en los centros: dotación, formación y asesoramiento (bloque D)."},
+  {"nombre": "DigComp, ediciones y publicaciones · Joint Research Centre, Comisión Europea", "url": "https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/all-editions-digcomp-and-related-jrc-publications_en", "descripcion": "Consulta ampliada, en inglés: marco europeo de competencia digital (bloques A, B y C)."},
+  {"nombre": "Protección de datos en el ámbito educativo · Agencia Española de Protección de Datos", "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf", "descripcion": "Guía sobre datos del alumnado, imágenes y plataformas en los centros (bloques A y B)."},
+  {"nombre": "Guía sobre el uso de la inteligencia artificial en el ámbito educativo, versión 2.0 · INTEF", "url": "https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/", "descripcion": "Uso crítico de herramientas generativas: ética, sesgos, privacidad e impacto ambiental (bloques B, C y D)."}
+ ]
+}
