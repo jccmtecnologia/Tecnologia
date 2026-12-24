@@ -5,7 +5,7 @@
 | Orden | Bloque | Laboratorio | Estado |
 |---|---|---|---|
 | 1 | A · Uso de entornos virtuales en el aula | `src/desd/aula-virtual/` | disponible (PR DESD-1) |
-| 2 | B · Buscar en Internet | — | pendiente |
+| 2 | B · Buscar en Internet | `src/desd/buscar-internet/` | disponible (PR DESD-2) |
 | 3 | C.1 · Textos y presentaciones | — | pendiente |
 | 4 | C.2 · Imagen, sonido y vídeo | — | pendiente |
 | 5 | D · Programación creativa | — | pendiente |
@@ -57,3 +57,32 @@ No repite las amenazas, los permisos ni las copias de seguridad de TECD (Entorno
 - **Comunicación:** el canal aconsejado depende de las normas del centro. La temperatura del foro es un modelo para comparar respuestas, no una medida.
 - **Teléfonos de ayuda** (017, 116 111, 900 20 20 10): los mismos que en TECD, cotejados el 22-12-2026. Revisarlos cada curso.
 - El aula, las personas y los mensajes son inventados. Las contraseñas de muestra se sortean en el navegador y no se guardan.
+
+## Laboratorio B · Buscar en Internet
+
+Motor puro `bui.js` (objeto global `BUI`). Prueba `tools/test_desd_bus.py`, puerto 8905, regla A70, grupo `DESD`. Hilo conductor: la clase de Vega prepara «La Lupa», un programa de radio.
+
+Trabaja los saberes **B.01 a B.04** y, sobre todo, los criterios **2.1**, **2.2** y **2.3**.
+
+| Simulación | Partes |
+|---|---|
+| 1 · Buscar | A herramienta adecuada; B buscador de 18 páginas con texto libre, operadores y fecha; C cómo se ordenan los resultados |
+| 2 · Ajustar y comparar | A ajustes avanzados; B dos buscadores inventados, con coincidencias y ganancia |
+| 3 · Comprobar | A dos fuentes fiables y útiles para cada pregunta; B rumores por pistas; C el encuadre de una foto |
+| 4 · Usar con permiso | A licencias según el uso; B montar una cita; C detector de copia en un resumen |
+
+Contenido: 9 apartados de teoría (13 con ficha, cuestiones, banco y resumen), cuatro simulaciones, cuatro cálculos, 8 problemas, 50 preguntas y 12 generadores de retos.
+
+Comparte temas con TECD (fuentes, buscador e imágenes con licencia) y DSDO (bulos y licencias), con casos y actividades distintos.
+
+### Límites conocidos
+
+- **Privacidad:** no se conecta a internet. Las dos casillas de texto (búsqueda y resumen) no se envían, no se guardan y nunca se interpretan como HTML.
+- **Buscador:** exige todas las palabras y no conoce sinónimos. Quita tildes y la «s» final, así que no une plurales en «-es». El título pesa 3 y el texto, 1. Los operadores son los más comunes; cada buscador real admite los suyos y pueden cambiar.
+- **Orden de los resultados:** tres señales inventadas. No representa a ningún buscador real.
+- **Fuentes y rumores:** las clasificaciones son propuestas para debatir. Los minutos de cada pista son orientativos.
+- **Encuadre:** «parece llena» desde 1,8 veces la densidad real y «parece vacía» hasta la mitad: límites del laboratorio.
+- **Licencias:** resumen divulgativo de las Creative Commons, sin valor jurídico. El derecho de cita solo se menciona.
+- **Citas:** un estilo sencillo, parecido al APA. Usar el que pida el centro.
+- **Detector de copia:** marca tramos de 4 o más palabras iguales. Los límites del 15 % y del 40 % son del laboratorio. No juzga las ideas ni si son ciertas.
+- **Inteligencia artificial:** los consejos sobre asistentes son generales; mandan las normas del centro y la edad mínima de cada servicio.

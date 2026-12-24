@@ -1,0 +1,39 @@
+{
+ "subject": "desd",
+ "id": "buscar-internet",
+ "icon": "🔎",
+ "title": "Laboratorio de Buscar en Internet",
+ "short": "Buscar en Internet",
+ "printHead": "Desarrollo Digital · Bloque B Buscar en Internet",
+ "block": "B",
+ "card": "Busca con operadores en un buscador simulado, compara buscadores, elige fuentes, investiga rumores, descubre recortes tramposos, respeta las licencias, cita bien y resume con tus palabras. Todo con páginas inventadas.",
+ "saberes": "B. Motores de búsqueda. Configuraciones avanzadas. Credibilidad y contraste de la información. Propiedad intelectual en el ámbito digital.",
+ "criterio": "2.1, 2.2 y 2.3",
+ "docTitle": "Laboratorio de Buscar en Internet · Desarrollo Digital",
+ "description": "Laboratorio interactivo del bloque B de Desarrollo Digital (2.º ESO, Castilla-La Mancha): motores de búsqueda, operadores y filtros, comparación de buscadores, fuentes fiables, comprobación de noticias e imágenes, licencias, citas y resumen propio, con teoría, test y retos.",
+ "h1": "🔎 Laboratorio de Buscar en Internet",
+ "lead": "Desarrollo Digital · 2.º ESO · Bloque B. Pregunta bien, no te quedes con lo primero, comprueba y cita.",
+ "footer": "Laboratorio didáctico original · Desarrollo Digital · Bloque B<br>Uso educativo. Las páginas, los buscadores, las noticias y las personas son inventados. Lo que escribes no se envía ni se guarda.",
+ "tabs": [
+  {"id": "inicio", "label": "Inicio"},
+  {"id": "teoria", "label": "📖 Teoría B"},
+  {"id": "buscar", "label": "Buscar"},
+  {"id": "ajustar", "label": "Ajustar y comparar"},
+  {"id": "comprobar", "label": "Comprobar"},
+  {"id": "citar", "label": "Usar con permiso"},
+  {"id": "calculos", "label": "Calculadora"},
+  {"id": "retos", "label": "Retos y test"}
+ ],
+ "teoriaPanel": {
+  "h2": "Recorrido teórico · Buscar en Internet",
+  "p": "Motores de búsqueda, herramientas, operadores, ajustes y comparación, fuentes, comprobación de noticias e imágenes, permisos y citas, con cuestiones resueltas, banco de problemas y resumen."
+ },
+ "retosPanel": {
+  "h2": "Retos y test de autoevaluación",
+  "p": "Elige un apartado: encontrarás un <b>test de 10 preguntas</b> y <b>retos</b> con datos aleatorios, y una <b>prueba general</b>."
+ },
+ "legacy": {},
+ "status": "disponible",
+ "libs": ["bui.js"],
+ "scripts": ["util.js", "bui.js", "figs.js", "sims_buscar.js", "sims_ajustar.js", "sims_comprobar.js", "sims_citar.js", "sims_calculos.js"]
+}

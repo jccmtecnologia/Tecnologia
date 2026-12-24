@@ -1,0 +1,116 @@
+<section class="panel active" id="inicio">
+<h2>Bienvenido/a al laboratorio</h2>
+<p>La clase de Vega prepara <b>La Lupa</b>, un programa de radio sobre el pueblo: cigüeñas, molinos y algún rumor. Tu misión: encontrar buena información, <b>comprobarla</b> antes de contarla y decir de dónde sale.</p>
+<div class="grid">
+<div class="card"><h3>🔎 Buscar</h3><p>Elige la herramienta, escribe tu búsqueda con operadores y descubre por qué unos resultados salen antes que otros.</p><div class="formula">"frase exacta" −sobra site:</div></div>
+<div class="card"><h3>⚙️ Ajustar y comparar</h3><p>Encuentra el ajuste que arregla cada búsqueda y mira qué añade un segundo buscador.</p><div class="formula">dos buscadores ven más que uno</div></div>
+<div class="card"><h3>🕵️ Comprobar</h3><p>Elige fuentes, investiga cuatro rumores y haz que una plaza parezca llena o vacía.</p><div class="formula">quién · pruebas · cuándo · otros</div></div>
+<div class="card"><h3>©️ Usar con permiso</h3><p>Averigua qué puedes usar, monta una cita completa y comprueba si tu resumen es tuyo.</p><div class="formula">usar bien = citar bien</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🔒 Aquí no se busca de verdad</h3>
+<p>Los buscadores, las páginas, las noticias y las personas son <b>inventados</b>. El laboratorio <b>no se conecta a internet</b>, y lo que escribes en las casillas <b>no se envía ni se guarda</b>. No escribas datos personales.</p></div>
+<div class="card" style="margin-top:14px"><h3>🤝 Si buscando te encuentras algo que te hace sentir mal</h3>
+<p>No has hecho nada malo. Cierra la página y cuéntaselo a una <b>persona adulta de confianza</b>. También puedes llamar gratis:</p>
+<ul><li><b>116 111</b> o <b>900 20 20 10</b>, teléfono ANAR para menores, a cualquier hora.</li>
+<li><b>017</b>, ayuda en ciberseguridad del INCIBE, todos los días de 8:00 a 23:00.</li>
+<li><b>112</b>, si hay peligro inmediato.</li></ul></div>
+<div class="card" style="margin-top:14px"><h3>🗺️ Cómo sacarle partido a la app</h3>
+<ul><li><b>?</b> junto al título de cada simulación: introducción, variables y desarrollo técnico.</li>
+<li><span class="vi" style="margin:0">i</span> junto a cada control: ficha rápida con su significado.</li>
+<li><b>Teoría B</b>: recorrido por los cuatro saberes del bloque.</li></ul></div>
+</section>
+
+<section class="panel" id="buscar">
+<h2>Simulación 1 · Buscar</h2>
+<h3>A · ¿Dónde lo busco?</h3>
+<p>El buscador general no es siempre la mejor herramienta. Elige la más adecuada para cada caso.</p>
+<div class="card"><h3>Ocho preguntas</h3><div id="htBox"></div><div class="playbar"><button class="btn primary" type="button" id="htChk">✔ Comprobar</button><button class="btn" type="button" id="htRes">↺ Empezar de nuevo</button></div><p id="htOut" role="status"></p></div>
+<h3>B · Un internet de 18 páginas</h3>
+<p>Escribe tu búsqueda y mejórala hasta que salga <b>todo lo que sirve y nada más</b>. Los botones añaden operadores.</p>
+<div class="lab"><div class="card">
+<div><label for="buE">Encargo</label><select id="buE"></select></div><p id="buPre"></p>
+<div><label for="buQ">Tu búsqueda</label><input type="text" id="buQ" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"></div>
+<div class="atajos"><button class="btn" type="button" data-op="com">"entre comillas"</button><button class="btn" type="button" data-op="-">− quitar</button><button class="btn" type="button" data-op="site:">site:</button><button class="btn" type="button" data-op="filetype:pdf">filetype:pdf</button><button class="btn" type="button" data-op="OR">OR</button></div>
+<div><label for="buD">Fecha</label><select id="buD"></select></div>
+<p id="buTxt" role="status"></p><div class="playbar"><button class="btn" type="button" id="buRes">↺ Búsqueda del principio</button></div></div>
+<div class="card"><h3>Qué has encontrado</h3><div class="svgstage" id="buFig"></div><div class="resul" id="buLis"></div></div></div>
+<div class="kgrid" id="buKp"></div>
+<p class="muted">Este buscador no distingue mayúsculas, tildes ni la «s» del plural, y pasa por alto palabras como «el» o «de». Los de verdad hacen mucho más: también buscan sinónimos.</p>
+<h3>C · ¿Quién decide el orden?</h3>
+<p>Seis páginas hablan de la cigüeña blanca. Tú eres el buscador: decide cuánto cuenta cada cosa y mira en qué puesto queda el <b>estudio de la universidad</b>, que es la más completa.</p>
+<div class="lab"><div class="card">
+<div><label for="rkC">Que use las palabras buscadas: <b id="rkCV">1</b></label><input id="rkC" type="range" min="0" max="10" step="1" value="1"></div><div><label for="rkL">Que tenga muchos enlaces: <b id="rkLV">8</b></label><input id="rkL" type="range" min="0" max="10" step="1" value="8"></div><div><label for="rkA">Que sea reciente: <b id="rkAV">3</b></label><input id="rkA" type="range" min="0" max="10" step="1" value="3"></div>
+<div class="chkrow"><label for="rkP"><input type="checkbox" id="rkP"> <span>Con anuncios</span></label></div>
+<div class="playbar"><button class="btn" type="button" id="rkRes">↺ Valores del ejemplo</button></div><p id="rkTxt" role="status"></p></div>
+<div class="card"><h3>Página de resultados</h3><div class="svgstage" id="rkFig"></div></div></div>
+<div class="kgrid" id="rkKp"></div>
+<p class="muted">Modelo sencillo con tres señales. Un buscador real usa muchas más y no las publica todas.</p>
+</section>
+
+<section class="panel" id="ajustar">
+<h2>Simulación 2 · Ajustar y comparar</h2>
+<h3>A · ¿Qué ajuste lo arregla?</h3>
+<p>Casi todos los buscadores tienen una <b>búsqueda avanzada</b> o un menú de herramientas.</p>
+<div class="card"><h3>Ocho búsquedas con problemas</h3><div id="ajBox"></div><div class="playbar"><button class="btn primary" type="button" id="ajChk">✔ Comprobar</button><button class="btn" type="button" id="ajRes">↺ Empezar de nuevo</button></div><p id="ajOut" role="status"></p></div>
+<h3>B · Dos buscadores, dos listas</h3>
+<p>Lupa, Faro y Brújula son buscadores inventados. Compara sus primeros resultados: ¿merece la pena mirar en los dos?</p>
+<div class="lab"><div class="card">
+<div><label for="cmQ">Búsqueda</label><select id="cmQ"></select></div><div class="vrow"><div><label for="cmX">Primer buscador</label><select id="cmX"></select></div><div><label for="cmY">Segundo buscador</label><select id="cmY"></select></div></div>
+<div><label for="cmK">Resultados que miras: <b id="cmKV">3</b></label><input id="cmK" type="range" min="1" max="8" step="1" value="3"></div>
+<div class="playbar"><button class="btn" type="button" id="cmRes">↺ Valores del ejemplo</button></div><p id="cmTxt" role="status"></p></div>
+<div class="card"><h3>Las dos listas</h3><div class="svgstage" id="cmFig"></div></div></div>
+<div class="kgrid" id="cmKp"></div>
+</section>
+
+<section class="panel" id="comprobar">
+<h2>Simulación 3 · Comprobar</h2>
+<h3>A · Dos fuentes para cada pregunta</h3>
+<p>Una fuente puede ser fiable y no servirte, o servirte y no ser fiable. Busca las <b>dos</b> que cumplen las dos cosas.</p>
+<div class="lab"><div class="card"><div><label for="fuE">Pregunta</label><select id="fuE"></select></div><div class="chkrow" id="fuBox"></div><div class="playbar"><button class="btn primary" type="button" id="fuChk">✔ Comprobar</button><button class="btn" type="button" id="fuRes">↺ Quitar todo</button></div></div>
+<div class="card"><h3>Tu selección</h3><div id="fuTxt" role="status"></div></div></div>
+<div class="kgrid" id="fuKp"></div>
+<h3>B · El detective de rumores</h3>
+<p>Ha llegado un mensaje. Cada pista <b>descarta</b> conclusiones. Cuando solo quede una, decide. ¿En cuántos minutos lo resuelves?</p>
+<div class="lab"><div class="card"><div><label for="ruC">Rumor</label><select id="ruC"></select></div><p id="ruT"></p><div class="pist" id="ruP"></div><div class="playbar"><button class="btn" type="button" id="ruRes">↺ Empezar de nuevo</button></div></div>
+<div class="card"><h3>Conclusiones posibles</h3><ol class="segl" id="ruL"></ol><div><label for="ruD">Tu conclusión</label><select id="ruD"></select></div><p id="ruTxt" role="status"></p><p class="muted">Que algo se comparta mucho no lo hace más cierto.</p></div></div>
+<div class="kgrid" id="ruKp"></div>
+<h3>C · El recorte que engaña</h3>
+<p>La foto es auténtica, nadie la ha retocado… y aun así puede engañar. Mueve el encuadre por la plaza.</p>
+<div class="lab"><div class="card">
+<div><label for="plX">El encuadre empieza en: <b id="plXV">310</b></label><input id="plX" type="range" min="0" max="500" step="10" value="310"></div><div><label for="plW">Ancho del encuadre: <b id="plWV">150</b></label><input id="plW" type="range" min="100" max="600" step="10" value="150"></div>
+<div class="playbar"><button class="btn" type="button" id="plLl">Que parezca llena</button><button class="btn" type="button" id="plVa">Que parezca vacía</button></div><p id="plTxt" role="status"></p></div>
+<div class="card"><h3>La plaza y la foto</h3><div class="svgstage" id="plFig"></div></div></div>
+<div class="kgrid" id="plKp"></div>
+</section>
+
+<section class="panel" id="citar">
+<h2>Simulación 4 · Usar con permiso</h2>
+<h3>A · ¿Puedo usarla?</h3>
+<p>Marca lo que vas a hacer con la obra y mira cuáles te lo permiten.</p>
+<div class="lab"><div class="card"><div class="chkrow"><label for="peC"><input type="checkbox" id="peC"> <span>Nombro a quien la ha hecho</span></label><label for="peM"><input type="checkbox" id="peM"> <span>La cambio: recorto, traduzco o mezclo</span></label><label for="peS"><input type="checkbox" id="peS"> <span>Publico el resultado con la misma licencia</span></label><label for="peD"><input type="checkbox" id="peD"> <span>Gano dinero con ello</span></label></div><div class="playbar"><button class="btn" type="button" id="peRes">↺ Quitar todo</button></div><p id="peTxt" role="status"></p></div>
+<div class="card"><h3>Seis obras</h3><div class="tblwrap" id="peTab"></div></div></div>
+<div class="kgrid" id="peKp"></div>
+<p class="muted">Resumen de las licencias Creative Commons. Antes de usar una obra, lee las condiciones en su página.</p>
+<h3>B · Monta la cita</h3>
+<p>Lee la página y elige cada parte de la cita.</p>
+<div class="lab"><div class="card"><div><label for="ciP">Página</label><select id="ciP"></select></div><div class="carta" id="ciPag" style="margin-top:10px"></div><div id="ciBox"></div><div class="playbar"><button class="btn" type="button" id="ciRes">↺ Volver al principio</button></div></div>
+<div class="card"><h3>Tu cita</h3><div class="carta" id="ciVis"></div><p id="ciTxt" role="status"></p><p class="muted">Hay varios estilos de cita. Usa el que te pidan, siempre el mismo en todo el trabajo.</p></div></div>
+<div class="kgrid" id="ciKp"></div>
+<h3>C · ¿Es tuyo el resumen?</h3>
+<p>Compara un resumen con el texto original. Se marca en rojo lo que coincide en <b>cuatro palabras seguidas o más</b> sin comillas, y en verde lo que está entre comillas.</p>
+<div class="lab"><div class="card"><h3>Texto original de Ana Robles</h3><p class="carta" id="reO"></p><div><label for="reP">Resumen</label><select id="reP"></select></div><div><label for="reT">Texto del resumen</label><textarea id="reT" rows="6" maxlength="1200" spellcheck="true"></textarea></div><div class="playbar"><button class="btn" type="button" id="reRes">↺ Volver al principio</button></div></div>
+<div class="card"><h3>Lo que coincide</h3><div class="carta" id="reVis"></div><p id="reTxt" role="status"></p></div></div>
+<div class="kgrid" id="reKp"></div>
+<p class="muted">Solo compara palabras: no sabe si lo que dices es cierto ni si las ideas son tuyas.</p>
+</section>
+
+<section class="panel" id="calculos">
+<h2>Calculadora</h2>
+<p>Cálculos rápidos con su desarrollo.</p>
+<div class="grid calcgrid">
+<div class="card"><h3>🎯 Calidad de una búsqueda</h3><div class="vrow"><div><label for="c1r">Resultados</label><input id="c1r" type="text" value="8" inputmode="numeric"></div><div><label for="c1u">De ellos, sirven</label><input id="c1u" type="text" value="6" inputmode="numeric"></div><div><label for="c1t">Útiles que existen</label><input id="c1t" type="text" value="10" inputmode="numeric"></div></div><div class="calcout" id="c1o"></div></div>
+<div class="card"><h3>➕ Dos buscadores</h3><div class="vrow"><div><label for="c2a">Resultados del primero</label><input id="c2a" type="text" value="10" inputmode="numeric"></div><div><label for="c2b">Resultados del segundo</label><input id="c2b" type="text" value="10" inputmode="numeric"></div><div><label for="c2c">Coinciden</label><input id="c2c" type="text" value="4" inputmode="numeric"></div></div><div class="calcout" id="c2o"></div></div>
+<div class="card"><h3>📣 Un mensaje en cadena</h3><div class="vrow"><div><label for="c3p">Cada persona lo reenvía a</label><input id="c3p" type="text" value="5" inputmode="numeric"></div><div><label for="c3r">Rondas</label><input id="c3r" type="text" value="4" inputmode="numeric"></div></div><p class="muted">Se supone que todo el mundo lo reenvía.</p><div class="calcout" id="c3o"></div></div>
+<div class="card"><h3>✍️ Cuánto es copia</h3><div class="vrow"><div><label for="c4c">Palabras copiadas</label><input id="c4c" type="text" value="30" inputmode="numeric"></div><div><label for="c4t">Palabras del texto</label><input id="c4t" type="text" value="120" inputmode="numeric"></div></div><div class="calcout" id="c4o"></div></div>
+</div>
+</section>
