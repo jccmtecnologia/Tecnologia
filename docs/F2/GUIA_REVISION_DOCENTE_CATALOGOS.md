@@ -50,7 +50,7 @@ No usar “conforme” si solo se han comprobado algunos elementos. Una revisió
 ### 4.1 DESD — Desarrollo Digital, 2.º ESO
 
 - **Archivo:** `src/curriculo/clm-d82-2022/desd.json`
-- **Versión/estado en main:** `0.1.0` / `borrador`.
+- **Versión/estado en main:** `0.2.0` / `publicado` desde el cierre de los laboratorios, con la conformidad general del profesor (decisión del 24-12-2026) y sin cotejo elemento a elemento.
 - **Contenido registrado:** 4 competencias, 12 criterios, 4 bloques y 16 saberes.
 - **Localizador curricular principal:** Decreto 82/2022, DOCM, Anexo II, pp. 24522–24525.
 - **Normas asociadas:** Decreto 82/2022; corrección de errores; Decreto 31/2024.
@@ -223,7 +223,7 @@ La aprobación docente de un catálogo no valida automáticamente correspondenci
 
 ## 8. Estado técnico al preparar esta guía
 
-- Los seis catálogos DESD, DSDO, PROR, TECD, DASP y TIN1 permanecen en `borrador`, con conformidad docente pendiente. TIN2 conserva su estado técnico `publicado`; esto no sustituye la conformidad docente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
+- Los seis catálogos DESD, DSDO, PROR, TECD, DASP y TIN1 están en `publicado` (v0.2.0) con conformidad docente general; el cotejo elemento a elemento sigue pendiente. TIN2 conserva su estado técnico `publicado`; esto no sustituye la conformidad docente. El impacto de las correcciones de errores quedó cerrado documentalmente mediante PR #19, fusionada en `main` (`600ad161473aea2bfdbe7e2a0bd6b6694122d195`).
 - TIN2 permanece en `publicado`; la revisión docente debe registrarse separadamente. El criterio sin actividad asociada no debe confundirse con un criterio curricular ausente.
 - PR #19 (`F2.1: cerrar revisión de impacto de correcciones curriculares`) está fusionada en `main`. Su integración no equivale a conformidad docente de los catálogos.
 - Esta guía no modifica catálogos, no crea relaciones F1, no define el método C2 y no autoriza publicación.

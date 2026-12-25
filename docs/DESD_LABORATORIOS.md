@@ -17,7 +17,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24521–24525): 4 competencias, 12 criterios, 4 bloques y 16 saberes.
 - Curso: 2.º de ESO, según el Decreto 31/2024 (DOCM n.º 126, 02-07-2024). Ver `docs/investigacion/cotejo-desd.md`.
 - El primer criterio de la competencia 2 es **2.1** (DOCM p. 24524), confirmado por el profesor el 24-12-2026.
-- Catálogo `src/curriculo/clm-d82-2022/desd.json`: `borrador` v0.1.0. Los laboratorios no lo consumen y DESD no tiene F2.
+- Catálogo `src/curriculo/clm-d82-2022/desd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 24-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y DESD sigue sin F2.
 
 ## Decisiones del profesor (24-12-2026)
 
