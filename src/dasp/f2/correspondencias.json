@@ -1,7 +1,7 @@
 {
  "esquema": "f2.correspondencias.v1",
- "version": "0.1.0",
- "estado": "borrador",
+ "version": "1.0.0",
+ "estado": "publicado",
  "correspondencias": [
   {
    "id": "corr-0001",
@@ -26,8 +26,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0002",
@@ -52,8 +55,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0003",
@@ -79,8 +85,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0004",
@@ -105,8 +114,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0005",
@@ -131,8 +143,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0006",
@@ -157,8 +172,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0007",
@@ -183,8 +201,11 @@
    "autoevaluacion": true,
    "codigoPAU": "1",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0008",
@@ -209,8 +230,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0009",
@@ -235,8 +259,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0010",
@@ -261,8 +288,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0011",
@@ -287,8 +317,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0012",
@@ -313,8 +346,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0013",
@@ -340,8 +376,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0014",
@@ -370,8 +409,11 @@
    "autoevaluacion": true,
    "codigoPAU": "2",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0015",
@@ -397,8 +439,11 @@
    "autoevaluacion": true,
    "codigoPAU": "3",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0016",
@@ -424,8 +469,11 @@
    "autoevaluacion": true,
    "codigoPAU": "3",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0017",
@@ -451,8 +499,11 @@
    "autoevaluacion": true,
    "codigoPAU": "3",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0018",
@@ -477,8 +528,11 @@
    "autoevaluacion": true,
    "codigoPAU": "3",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0019",
@@ -504,8 +558,11 @@
    "autoevaluacion": true,
    "codigoPAU": "3",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0020",
@@ -531,8 +588,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0021",
@@ -557,8 +617,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0022",
@@ -583,8 +646,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0023",
@@ -609,8 +675,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0024",
@@ -635,8 +704,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0025",
@@ -661,8 +733,11 @@
    "autoevaluacion": true,
    "codigoPAU": "4",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0026",
@@ -687,8 +762,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0027",
@@ -712,8 +790,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0028",
@@ -737,8 +818,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0029",
@@ -763,8 +847,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0030",
@@ -789,8 +876,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0031",
@@ -815,8 +905,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0032",
@@ -841,8 +934,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0033",
@@ -867,8 +963,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0034",
@@ -894,8 +993,11 @@
    "autoevaluacion": true,
    "codigoPAU": "5",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0035",
@@ -920,8 +1022,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0036",
@@ -946,8 +1051,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0037",
@@ -972,8 +1080,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0038",
@@ -998,8 +1109,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0039",
@@ -1024,8 +1138,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0040",
@@ -1050,8 +1167,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0041",
@@ -1076,8 +1196,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0042",
@@ -1102,8 +1225,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0043",
@@ -1128,8 +1254,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0044",
@@ -1158,8 +1287,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   },
   {
    "id": "corr-0045",
@@ -1184,8 +1316,11 @@
    "autoevaluacion": true,
    "codigoPAU": "6",
    "lecturaProvisional": true,
-   "estado": "propuesta",
-   "validacion": null
+   "estado": "validada",
+   "validacion": {
+    "fecha": "2026-12-25",
+    "persona": "docente"
+   }
   }
  ],
  "scorm": [
