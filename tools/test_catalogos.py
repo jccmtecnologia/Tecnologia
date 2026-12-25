@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas específicas de los catálogos curriculares de F2.1 (uno en borrador, DESD; TI I, Desarrollo Digital, DASP, PROR y TECD publicados)."""
+"""Pruebas específicas de los catálogos curriculares de F2.1 (todos publicados)."""
 import copy
 import json
 import os
@@ -41,8 +41,7 @@ def run():
                   for kind in ("competencia", "criterio", "bloque", "resultado-aprendizaje")}
         actual["saberes"] = sum(len(item.get("saberes", [])) for item in data["elementos"] if item.get("tipo") == "bloque")
         expect(actual == expected, f"{name}: recuentos {actual}; esperados {expected}")
-        esperado = "publicado" if name in ("TIN1", "DSDO", "DASP", "PROR", "TECD") else "borrador"
-        expect(data["estado"] == esperado, f"{name}: estado {data['estado']}; esperado {esperado} (TIN1 pasó a publicado el 8-12-2026, DSDO el 12-12-2026, DASP con la decisión del 17-12-2026, PROR con la del 18-12-2026 y TECD con la del 22-12-2026; el resto sigue en borrador hasta la conformidad docente)")
+        expect(data["estado"] == "publicado", f"{name}: estado {data['estado']}; esperado publicado (TIN1 pasó a publicado el 8-12-2026, DSDO el 12-12-2026, DASP con la decisión del 17-12-2026, PROR con la del 18-12-2026, TECD con la del 22-12-2026 y DESD con la del 24-12-2026)")
         expect(all(item.get("verificacion", {}).get("estado") == "cotejado" for item in data["elementos"]),
                f"{name}: hay elementos sin cotejo documental")
     expect(loaded["TECD"].get("alcance", {}).get("cursosDeOferta") == ["1º ESO", "3º ESO"],
@@ -120,6 +119,15 @@ def run():
            and sorted(i["codigo"] for i in tecd["elementos"] if i["tipo"] == "criterio") == ["1.1", "1.2", "1.3", "2.1", "2.2", "3.1", "3.2", "4.1", "5.1", "5.2", "5.3", "6.1", "6.2", "6.3", "7.1", "7.2"],
            "TECD: criterios 1.1-7.2 y bloques A-E con 9, 4, 5, 6 y 2 saberes")
 
+    # DESD: publicado (v0.2.0, decisión del profesor del 24-12-2026: conformidad general al cerrar los laboratorios, sin revisión elemento a elemento)
+    desd = loaded["DESD"]
+    expect(desd["version"] == "0.2.0" and not desd["pendientes"] and not desd["pendientesFuentes"] and not desd["observacionesNormativas"],
+           "DESD: versión 0.2.0 sin pendientes de elementos ni de fuentes")
+    expect(not any("Conformidad docente final" in t for t in desd["pendientesDocentes"]) and any("24-12-2026" in t and "sin revisión elemento a elemento" in t for t in desd["pendientesDocentes"]),
+           "DESD: consta que la conformidad fue general, sin cotejo elemento a elemento")
+    expect([(i["codigo"], len(i["saberes"])) for i in desd["elementos"] if i["tipo"] == "bloque"] == [("A", 4), ("B", 4), ("C", 3), ("D", 5)],
+           "DESD: bloques A-D con 4, 4, 3 y 5 saberes")
+
     # ARQ-01 (vigilancia): las competencias de TI I y TI II están duplicadas a propósito (decisión del 8-12-2026: «duplicar y vigilar»).
     # Cinco son idénticas; la 4 difiere solo por el artículo «la» (TI I conserva el literal oficial «de la ingeniería»).
     # Si divergen, la prueba falla: hay que decidir (ver docs/F2/ARQ-01_COMPETENCIAS_TIN1_TIN2.md) y no resolverlo en silencio.
@@ -167,7 +175,7 @@ def run():
     expect(any("fuentes normativas pendientes" in error for error in validate(broken)[0]),
            "N-07: no publicar con fuentes normativas pendientes")
 
-    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos (TI I, DSDO, DASP, PROR y TECD publicados), vigilancia ARQ-01 y 7 pruebas negativas OK.")
+    print(f"F2.1 catálogos: {len(CATALOGS)} catálogos publicados, vigilancia ARQ-01 y 7 pruebas negativas OK.")
 
 
 if __name__ == "__main__":

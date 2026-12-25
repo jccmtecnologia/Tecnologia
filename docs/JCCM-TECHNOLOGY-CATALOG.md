@@ -16,7 +16,7 @@
 
 | Código local | Materia / módulo | Etapa, curso y naturaleza | Referencia curricular principal | Catálogo en el repositorio | Contenido registrado | Estado técnico | PWA |
 |---|---|---|---|---|---:|---|---|
-| DESD | Desarrollo Digital | 2.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/desd.json` | 4 competencias, 12 criterios, 4 bloques, 16 saberes | `borrador` v0.1.0 | Sí (cinco laboratorios en `src/desd/`; sin F2) |
+| DESD | Desarrollo Digital | 2.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/desd.json` | 4 competencias, 12 criterios, 4 bloques, 16 saberes | `publicado` v0.2.0 | Sí (cinco laboratorios en `src/desd/`; sin F2) |
 | PROR | Proyectos de Robótica | 4.º ESO; optativa autonómica | Decreto 82/2022, anexo II; Decreto 31/2024; Orden 179/2025 | `src/curriculo/clm-d82-2022/pror.json` | 5 competencias, 12 criterios, 6 bloques, 22 saberes | `publicado` v0.2.0 | Sí (seis laboratorios en `src/pror/` y F2: mapa curricular, calculadora, Mis evaluaciones y plantilla) |
 | TECD | Tecnología y Digitalización | ESO; materia de etapa ofertada en 1.º y 3.º | Decreto 82/2022, anexo II; corrección de errores; Decreto 31/2024 | `src/curriculo/clm-d82-2022/tecd.json` | 7 competencias, 16 criterios, 5 bloques, 26 saberes | `publicado` v0.2.0 | Sí (ocho laboratorios en `src/tecd/` y F2: mapa curricular, calculadora, Mis evaluaciones y plantilla) |
 | DSDO | Desarrollo Digital | 1.º Bachillerato; optativa autonómica | Decreto 83/2022, anexo II; corrección de errores; Decreto 19/2024 | `src/curriculo/clm-d83-2022/dsdo.json` | 6 competencias, 15 criterios, 6 bloques, 25 saberes | `publicado` v0.2.0 | | Sí (seis laboratorios en `src/dsdo/` y F2: mapa curricular, calculadora, Mis evaluaciones y plantilla) |
@@ -24,7 +24,7 @@
 | TIN2 | Tecnología e Ingeniería II | 2.º Bachillerato; materia específica de modalidad | Decreto 83/2022, anexo II; Decreto 19/2024; marco estatal RD 243/2022 | `src/curriculo/clm-d83-2022/ti.json` | 6 competencias, 14 criterios, 7 bloques, 16 saberes | `publicado` v0.2.0 | Sí |
 | DASP | Digitalización aplicada a los sectores productivos (GS), módulo 1665 | 1.º CFGS Mecatrónica Industrial; módulo profesional | RD 659/2023, anexo VII; RD 658/2024; Decreto 80/2024 y corrección | `src/curriculo/clm-rd659-2023/dasp.json` | 6 resultados de aprendizaje, 45 criterios | `publicado` v0.2.0 | Sí (seis laboratorios en `src/dasp/`; sin F2) |
 
-**Lectura del estado:** TIN2, TIN1, DSDO, DASP, PROR y TECD están en estado técnico `publicado`; los cinco últimos, con conformidad docente general y sin cotejo elemento a elemento. DESD permanece en `borrador`; no se promociona por el mero hecho de estar incorporado o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
+**Lectura del estado:** los siete catálogos están en estado técnico `publicado`. Todos salvo TIN2, con conformidad docente general y sin cotejo elemento a elemento. Un catálogo no se promociona por el mero hecho de estar incorporado o de superar validaciones estructurales. La conformidad docente y el cotejo completo de fuentes deben registrarse expresamente.
 
 ## 3. Materias identificadas aún sin catálogo propio en este alcance
 
@@ -65,7 +65,7 @@ En el corte de esta matriz, `src/platform.json` declara `tei2`, `tei1`, `dsdo`, 
 
 - TIN1, TIN2, DSDO, DASP, PROR, TECD y DESD son las únicas materias de esta matriz declaradas en la PWA. DSDO se declara con sus laboratorios (Redes y sistemas interconectados, bloque B; Dispositivos y sistemas operativos, bloque A; Programación de dispositivos, bloque D; Seguridad digital, bloque E; Producción digital de contenidos, bloque C; y Ciudadanía digital, bloque F; ver [DSDO_LABORATORIOS.md](DSDO_LABORATORIOS.md)); su catálogo curricular sigue en `borrador` y los laboratorios no lo consumen.
 - La declaración de TIN1/TIN2 no implica que ambas dispongan de las mismas funcionalidades F2: la generación de profesorado/calculadora depende de que exista el contrato de correspondencias de la materia.
-- DESD lo está con cinco laboratorios (aula virtual; buscar en internet; textos y presentaciones; imagen, sonido y vídeo; programación creativa; ver [DESD_LABORATORIOS.md](DESD_LABORATORIOS.md)), catálogo en `borrador` v0.1.0 y sin F2. TECD lo está con ocho laboratorios (electricidad y electrónica básica; estructuras y mecanismos; materiales y taller; comunicación y difusión de ideas; programación y robótica; entorno digital personal; tecnología sostenible; proyecto; ver [TECD_LABORATORIOS.md](TECD_LABORATORIOS.md)), catálogo `publicado` v0.2.0 y F2 desde el 24-12-2026. DASP sí lo está, con un laboratorio por resultado de aprendizaje y sin F2. PROR lo está desde PROR-1, con laboratorios por bloque (ver [PROR_LABORATORIOS.md](PROR_LABORATORIOS.md)), catálogo `publicado` v0.2.0 y F2 desde el 24-12-2026.
+- DESD lo está con cinco laboratorios (aula virtual; buscar en internet; textos y presentaciones; imagen, sonido y vídeo; programación creativa; ver [DESD_LABORATORIOS.md](DESD_LABORATORIOS.md)), catálogo `publicado` v0.2.0 y sin F2. TECD lo está con ocho laboratorios (electricidad y electrónica básica; estructuras y mecanismos; materiales y taller; comunicación y difusión de ideas; programación y robótica; entorno digital personal; tecnología sostenible; proyecto; ver [TECD_LABORATORIOS.md](TECD_LABORATORIOS.md)), catálogo `publicado` v0.2.0 y F2 desde el 24-12-2026. DASP sí lo está, con un laboratorio por resultado de aprendizaje y sin F2. PROR lo está desde PROR-1, con laboratorios por bloque (ver [PROR_LABORATORIOS.md](PROR_LABORATORIOS.md)), catálogo `publicado` v0.2.0 y F2 desde el 24-12-2026.
 - DSDO dispone de F2 desde DSDO-7 (12-12-2026): catálogo publicado (v0.2.0, con conformidad docente general y sin cotejo elemento a elemento), correspondencias de sus seis laboratorios con los 15 criterios (`src/dsdo/f2/correspondencias.json`, en borrador) y las páginas de mapa curricular, calculadora, Mis evaluaciones y plantilla; sin vista PAU. TIN1 sigue sin F2.
 - Los laboratorios son unidades didácticas o de aprendizaje; no son materias ni catálogos curriculares independientes.
 
@@ -76,7 +76,7 @@ El registro común está en `src/curriculo/fuentes.json`; el inventario de fuent
 Validaciones técnicas relacionadas:
 
 - `python3 tools/validar_fuentes.py`: coherencia del registro común y equivalencia de aliases con los siete catálogos.
-- `python3 tools/validar_catalogos.py`: estructura de los seis catálogos en borrador incorporados mediante el esquema de catálogos.
+- `python3 tools/validar_catalogos.py`: estructura de los seis catálogos incorporados mediante el esquema de catálogos.
 - `python3 tools/validar_curriculo.py`: validación específica del catálogo TIN2; no es un validador genérico.
 - `python3 tools/test_catalogos.py`, `tools/test_fuentes.py` y `tools/test_fuentes_enlaces.py`: pruebas de estructura, trazabilidad y presentación de fuentes.
 

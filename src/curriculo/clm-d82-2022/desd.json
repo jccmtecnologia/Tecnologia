@@ -1,8 +1,8 @@
 {
   "esquema": "f2.curriculo.v1",
   "id": "clm-d82-2022.desd",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.2.0",
+  "estado": "publicado",
   "fuentes": [
     {
       "id": "d82-2022",
@@ -1023,6 +1023,6 @@
   "observacionesNormativas": [],
   "pendientesFuentes": [],
   "pendientesDocentes": [
-    "Conformidad docente final del catálogo."
+    "Cotejo docente detallado del texto literal de las 4 competencias, 12 criterios y 16 saberes: el profesor decidió el 24-12-2026 publicar el catálogo con conformidad general al cerrar los laboratorios, sin revisión elemento a elemento; la transcripción procede de un cotejo documental asistido, que no sustituye al cotejo humano."
   ]
 }
