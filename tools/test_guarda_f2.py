@@ -43,8 +43,9 @@ caso(['src/dsdo/f2/correspondencias.json', 'src/dsdo/redes/lab.json'], 'FAIL', '
 caso(['src/curriculo/clm-d83-2022/ti1.json', 'src/tei1/f2/correspondencias.json', 'tools/test_tei1_f2.py'], 'PASS', 'TIN1: catálogo y correspondencias F2 de la asignatura')
 caso(['src/tei1/f2/correspondencias.json', 'src/tei1/automaticos/lab.json'], 'FAIL', 'TIN1: datos F2 + laboratorio F1', contiene=['src/tei1/automaticos/lab.json'])
 caso(['src/f2/profesorado.js', 'src/tei1/f2/correspondencias.json'], 'FAIL', 'TIN1: página F2 y datos curriculares en la misma rama', contiene=['src/f2/profesorado.js', 'src/tei1/f2/correspondencias.json'])
-for sid, S, lab in (('pror', 'PROR', 'electronica'), ('tecd', 'TECD', 'electricidad'), ('desd', 'DESD', 'aula-virtual')):
-    caso([f'src/curriculo/clm-d82-2022/{sid}.json', f'src/{sid}/f2/correspondencias.json', f'tools/test_{sid}_f2.py'], 'PASS', f'{S}: catálogo, correspondencias F2 y su prueba')
+for sid, S, lab, norma in (('pror', 'PROR', 'electronica', 'clm-d82-2022'), ('tecd', 'TECD', 'electricidad', 'clm-d82-2022'), ('desd', 'DESD', 'aula-virtual', 'clm-d82-2022'),
+                           ('dasp', 'DASP', 'digitalizacion', 'clm-rd659-2023')):
+    caso([f'src/curriculo/{norma}/{sid}.json', f'src/{sid}/f2/correspondencias.json', f'tools/test_{sid}_f2.py'], 'PASS', f'{S}: catálogo, correspondencias F2 y su prueba')
     caso([f'src/{sid}/f2/correspondencias.json', f'src/{sid}/{lab}/lab.json'], 'FAIL', f'{S}: datos F2 + laboratorio F1', contiene=[f'src/{sid}/{lab}/lab.json'])
     caso(['src/f2/profesorado.js', f'src/{sid}/f2/correspondencias.json'], 'FAIL', f'{S}: página F2 y datos curriculares en la misma rama', contiene=['src/f2/profesorado.js', f'src/{sid}/f2/correspondencias.json'])
 caso(None, 'OMITIDA', 'sin cambios conocidos: OMITIDA, no PASS')
