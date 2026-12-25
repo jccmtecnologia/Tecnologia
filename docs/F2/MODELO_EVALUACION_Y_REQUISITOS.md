@@ -297,6 +297,16 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 - Incorporar régimen de prueba completa por pérdida de evaluación continua.
 - Pruebas específicas FP y contratos con escenarios/importaciones/exportaciones.
 
+**EV-D2 (FP, decisiones del profesor del 25-12-2026):** reabierta y dividida en núcleo e interfaz.
+- **Núcleo (`src/f2/motor/fp.js`, `F2_FP`):** la nota de cada RA es la media ponderada de sus criterios y la del módulo, la de sus RA. Los pendientes no cuentan como 0. Por defecto, todos los RA pesan lo mismo y también los criterios dentro de cada RA; ambos pesos son editables.
+- **RA superado:** lo marca el docente; llegar a 5 solo lo sugiere. Desde entonces conserva su nota y no se vuelve a evaluar.
+- **Módulo:** se supera con todos los RA superados, también los de peso 0. Si falta alguno, la nota no pasa de 4 (Orden 201/2024, art. 25.5) y la media se da aparte.
+- **Nota entera:** va de 1 a 10 sin decimales (art. 25.4). La norma consultada no fija el redondeo: el docente elige entre el entero más próximo (opción inicial) y truncar, y se le avisa cuando la elección cambia la nota.
+- **Pérdida de la evaluación continua (Orden 55/2026):** prueba completa de todos los RA, sin notas ni RA superados anteriores. No se guarda que se aplicó. La norma consultada no aclara qué pasa con un RA ya superado: que entre también es una decisión del profesor.
+- **RA para la empresa:** el docente indica cuáles se exigen y se informa de los que faltan.
+- **Formato:** `educapp.caso-fp.v1`, propio de FP y sin datos del alumnado. `educapp.caso.v1` no cambia y no hay migración.
+- Las órdenes se leyeron en la versión HTML del DOCM con una herramienta que resume; no es un cotejo literal.
+
 ### Fase E — Integración y cierre
 - Validar interacciones entre calculadora y Mis evaluaciones.
 - Validar compatibilidad de escenarios previos.
@@ -316,7 +326,7 @@ No ejecutar Fases B–E por el hecho de documentar o aprobar la Fase A. Cada fas
 | EV-C2 · ponderación directa o jerárquica (vista derivada) | #69 | `4008177` | [48804697157](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48804697157) SUCCESS |
 | EV-D1 · nota parcial sobre lo evaluado | #71 | `1782d1f` | [48814840536](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48814840536) SUCCESS |
 | EV-B2 · cambio explícito de modelo en el escenario (`caso.v2`) | — | Aplazada | Cuando exista un segundo modelo aplicable al mismo catálogo |
-| EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | Aplazada | Pendiente de decidir la privacidad y de cotejar el catálogo de DASP |
+| EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | En curso | Reabierta el 25-12-2026: núcleo de cálculo (`fp.js`, `test_fp`); falta la interfaz, así que la calculadora de FP sigue bloqueada |
 
 Estado de los criterios de aceptación globales (§11):
 
@@ -383,5 +393,5 @@ Las fuentes normativas y enlaces de apoyo están documentados en [EVALUACION_NOR
 ---
 
 **Decisión funcional:** flexibilidad de ponderación jerárquica/directa y selección automática del modelo por asignatura–curso, aprobadas como dirección de producto.  
-**Estado técnico:** EV-A, EV-B1, EV-C1, EV-C2 y EV-D1 implementadas y fusionadas (§10.1); EV-B2 y EV-D2 aplazadas.  
+**Estado técnico:** EV-A, EV-B1, EV-C1, EV-C2 y EV-D1 implementadas y fusionadas (§10.1); EV-B2 aplazada; EV-D2 en curso (núcleo de FP, sin interfaz).  
 **Autorización de fusión/publicación:** no concedida.
