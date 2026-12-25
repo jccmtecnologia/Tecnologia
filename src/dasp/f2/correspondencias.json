@@ -1,0 +1,1312 @@
+{
+ "esquema": "f2.correspondencias.v1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "correspondencias": [
+  {
+   "id": "corr-0001",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Distinguir digitización, digitalización y transformación digital",
+    "Clasificar seis situaciones de una empresa en esos tres niveles"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Describirlo con palabras propias a partir de una empresa conocida",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La teoría define el concepto y el clasificador pide aplicarlo a casos con solución. La frontera entre los tres términos no es única: conviene comentarla en clase.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0002",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar los partes de mantenimiento en papel y en una aplicación: horas, errores y ahorro",
+    "Relacionar el cambio con la forma de organizar el trabajo"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Estudiar la organización de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El efecto en la organización se ve en un solo proceso, el de mantenimiento, con costes orientativos. La teoría lo amplía al resto de la empresa.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0003",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.c",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Clasificar diez equipos y departamentos en IT, OT o frontera",
+    "Comparar prioridades de la oficina y de la planta",
+    "Calcular la disponibilidad de equipos en serie"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Reconocer equipos IT y OT en una instalación real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las diferencias y las similitudes se trabajan en la teoría, el clasificador y el cálculo de disponibilidad, que supone fallos independientes.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0004",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Identificar departamentos que forman entornos IT dentro del clasificador",
+    "Relacionar cada departamento con sus sistemas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Elaborar el organigrama IT de una empresa concreta",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Los departamentos aparecen en la teoría y entre los elementos del clasificador. Es un criterio de identificación que las preguntas comprueban bien.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0005",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.e",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir entre once tecnologías de planta, de negocio o de unión",
+    "Respetar los requisitos de cada una y un presupuesto"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Seleccionar tecnologías con catálogos y ofertas reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La cartera obliga a escoger y a justificar con coste, beneficio y dependencias. Los importes son orientativos.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0006",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.f",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Seguir un dato del sensor al ERP: caudal, retraso y decisión que permite",
+    "Decidir qué zonas de la red pueden comunicarse"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Conectar equipos reales y configurar su red",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se analiza por qué interesa conectar IT y OT y qué riesgo se añade. El esquema de red es didáctico y no sirve como configuración real.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0007",
+   "actividad": "lab:digitalizacion",
+   "elemento": "clm-rd659-2023.dasp.ra.1.cr.g",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Digitalizar etapa a etapa una cadena de seis y observar plazo y errores",
+    "Comparar digitalizar etapas sueltas o la cadena completa"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Medir los plazos de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La simulación muestra la ventaja de unir las etapas y no solo de mejorarlas por separado. Reduce esperas y errores, no el tiempo de trabajo.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0008",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer diez tecnologías habilitadoras",
+    "Asociar diez necesidades de una empresa con la tecnología que las resuelve"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Actualizar la lista con tecnologías posteriores",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La lista es una selección didáctica, porque no hay una oficial cerrada. El mapa y el ejercicio cubren la identificación.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0009",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Calcular el lote en el que conviene imprimir o fabricar con molde",
+    "Decidir qué repuestos guardar como archivo digital"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Desarrollar un producto o un servicio real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La relación con productos y servicios se concreta en la fabricación aditiva y los repuestos digitales; la teoría la extiende a las demás tecnologías.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0010",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.c",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar la energía de un ventilador con compuerta y con variador",
+    "Relacionar medir, ajustar y gastar menos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Medir el consumo de una instalación real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La economía eficiente se trabaja con un caso numérico y la sostenible, en la teoría. El precio de la energía y el factor de emisión son orientativos.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0011",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar vender una máquina con cobrar por su uso",
+    "Identificar otros negocios que abren estas tecnologías"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Investigar mercados actuales con fuentes propias",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El pago por uso da un ejemplo calculado de mercado nuevo y la teoría presenta otros. Los mercados cambian y piden una búsqueda en clase.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0012",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.e",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Explicar qué aporta cada tecnología en planta y en negocio",
+    "Leerlo en la tabla que prepara el generador del informe"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar la explicación escrita del alumnado",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "La teoría y la tabla del informe separan los dos efectos de cada tecnología. El laboratorio no corrige la explicación que escribe el alumnado.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0013",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.f",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir la comunicación de un nodo IIoT según alcance, datos y batería",
+    "Repartir el trabajo entre una persona y un robot colaborativo",
+    "Leer los indicadores antes y después"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comprobar las mejoras en una planta real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las mejoras se cuantifican en dos simulaciones de planta y se relacionan con los sistemas de oficina en la teoría. La distancia del robot no sustituye a una evaluación de riesgos.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0014",
+   "actividad": "lab:habilitadoras",
+   "elemento": "clm-rd659-2023.dasp.ra.2.cr.g",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Elegir empresa, objetivo y tecnologías, y escribir la conclusión del informe",
+    "Revisar su forma con una lista de comprobación"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar el contenido y la conclusión del informe",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Guardar y entregar el informe",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio prepara la tabla de características y aplicaciones, y solo revisa la forma del texto. El informe no se guarda ni se envía: lo valora el docente con su rúbrica.",
+   "evidenciaPotencial": [
+    "ninguna"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0015",
+   "actividad": "lab:nube",
+   "elemento": "clm-rd659-2023.dasp.ra.3.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Clasificar nueve servicios en IaaS, PaaS y SaaS",
+    "Repartir siete capas de responsabilidad entre cliente y proveedor",
+    "Distinguir nube pública, privada, híbrida y multinube"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Consultar el contrato de un proveedor real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se trabajan los niveles de servicio y los de despliegue. El reparto en siete capas es una simplificación.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0016",
+   "actividad": "lab:nube",
+   "elemento": "clm-rd659-2023.dasp.ra.3.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ajustar servidores a la demanda de un día y comparar costes",
+    "Conectar sistemas para intercambiar información",
+    "Reconocer procesamiento, intercambio y ejecución de aplicaciones"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Usar un servicio de nube real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las tres funciones que cita el criterio están en la teoría; el procesamiento y el intercambio tienen además simulación. Los precios no son de ningún proveedor.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0017",
+   "actividad": "lab:nube",
+   "elemento": "clm-rd659-2023.dasp.ra.3.cr.c",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar el tiempo de respuesta en el borde y en la nube",
+    "Filtrar datos junto a la máquina y ver qué se envía",
+    "Observar los datos en cola durante un corte"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Programar un equipo de borde real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El concepto se describe en la teoría y su relación con la nube se mide con dos simulaciones de tiempos y volúmenes.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0018",
+   "actividad": "lab:nube",
+   "elemento": "clm-rd659-2023.dasp.ra.3.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Situar mist, edge, fog y nube entre el sensor y el centro de datos",
+    "Elegir el nivel adecuado para cada aplicación"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Identificar esos niveles en una instalación real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio fija una frontera entre los niveles según dónde está el equipo, y advierte de que no hay una única definición.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0019",
+   "actividad": "lab:nube",
+   "elemento": "clm-rd659-2023.dasp.ra.3.cr.e",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar conexiones directas con un intermediario",
+    "Calcular la disponibilidad con una o dos líneas",
+    "Valorar ventajas e inconvenientes de conectar sistemas por la nube"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comprobar esas ventajas en sistemas reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las ventajas se ven en el número de conexiones y en la disponibilidad, que supone fallos independientes. La teoría añade los inconvenientes.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "3",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0020",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Entrenar una neurona con ejemplos",
+    "Elegir el umbral de una cámara de inspección según el coste de cada error",
+    "Buscar la velocidad de corte más barata"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Entrenar o instalar un sistema de IA real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La automatización se trabaja con la inspección y la optimización, con el mecanizado. La velocidad obtenida no debe llevarse a una máquina.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0021",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Relacionar la cantidad y la calidad de los datos con los aciertos",
+    "Calcular cuándo compensa el proyecto"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Hacer las cuentas con datos de una empresa",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Une recogida de datos, análisis y rentabilidad en una misma simulación. La curva de aprendizaje es una fórmula didáctica.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0022",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.c",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Conocer la adopción actual, la IA generativa y sus límites",
+    "Probar un modelo de lenguaje diminuto y ver por qué puede equivocarse"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Expresar y defender una valoración propia",
+     "motivo": "no-trabajado"
+    }
+   ],
+   "justificacion": "El laboratorio da información para valorar la importancia de la IA, pero no recoge la valoración del alumnado. Se completa con un debate o un texto breve.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0023",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Leer los datos del INE por sectores",
+    "Indicar la tarea principal de la IA en ocho usos de distintos sectores"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Actualizar los porcentajes de cada curso",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Usa datos oficiales del primer trimestre de 2026 y un ejercicio con solución. Las cifras caducan y hay que revisarlas cada curso.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0024",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.e",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Asociar seis tareas de un proyecto con un lenguaje de programación",
+    "Conocer para qué se usa cada lenguaje"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Programar con esos lenguajes",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El criterio pide identificar los lenguajes, no programar. En alguna de las tareas también puede servir otro lenguaje.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0025",
+   "actividad": "lab:ia",
+   "elemento": "clm-rd659-2023.dasp.ra.4.cr.f",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Conocer usos de la IA en mecatrónica",
+    "Analizar los casos de la inspección por cámara y del mecanizado"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Describir su influencia en una empresa del sector",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La teoría describe la influencia en mecatrónica y dos simulaciones la concretan con casos del ciclo, con datos simulados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "4",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0026",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Limpiar las lecturas de un horno y obtener su temperatura",
+    "Distinguir el dato suelto de la información que permite decidir"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Trabajar con lecturas de un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La diferencia se explica en la teoría y se practica al convertir lecturas con errores en una conclusión útil.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0027",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Situar siete casos en su etapa del ciclo de vida del dato"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Describir el ciclo de un dato de la empresa o del centro",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La teoría recorre las etapas y el ejercicio pide reconocerlas. La descripción completa con un dato propio queda para clase.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0028",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.c",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Conocer cómo encajan big data, análisis, aprendizaje automático y profundo e IA"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Aplicar la relación a un caso propio",
+     "motivo": "solo-conocimiento"
+    }
+   ],
+   "justificacion": "Solo se trabaja en la teoría y en las preguntas: no hay una simulación que recorra toda la relación.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0029",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Medir volumen, velocidad y variedad de los datos de una planta",
+    "Decidir si un caso es big data"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Analizar los datos de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Las características se describen y se miden. Los límites que usa el laboratorio son propios, porque no hay una cifra oficial.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0030",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.e",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ordenar las siete etapas de un proyecto de ciencia de datos",
+    "Recorrerlas para encontrar una fuga de aire"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Llevar un proyecto propio con datos reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se ven las etapas y su relación, también la vuelta atrás al preparar los datos. El modelo es una recta y no distingue causas.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0031",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.f",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir el nivel de almacenamiento de cada dato",
+    "Planificar copias y calcular qué se pierde y cuánto se tarda en recuperar"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Configurar un almacenamiento o una copia real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El procedimiento está en la teoría y las decisiones, en la simulación. El tiempo de recuperación solo cuenta la descarga.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0032",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.g",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Conocer lo que aporta la nube: almacenar, procesar y compartir",
+    "Ver cómo crece el coste con los datos"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Describir su importancia en un caso propio",
+     "motivo": "solo-conocimiento"
+    }
+   ],
+   "justificacion": "La importancia de la nube se explica en la teoría y la simulación solo muestra el almacenamiento. El RA3 la trata con más detalle.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0033",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.h",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer para qué usan las empresas la ciencia de datos",
+    "Seguir el objetivo de ahorro en el caso de la fuga de aire"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comparar los objetivos de empresas reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La teoría presenta los objetivos habituales y una simulación desarrolla uno de ellos con cifras.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0034",
+   "actividad": "lab:datos",
+   "elemento": "clm-rd659-2023.dasp.ra.5.cr.i",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer datos personales en una empresa",
+    "Elegir medidas de protección con un presupuesto",
+    "Conocer amenazas, ámbitos de seguridad y normativa"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Aplicar la normativa a un tratamiento real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Trata la seguridad de equipo, de sistema y global, y su regulación. El resumen de normativa es de diciembre de 2026, hay que revisarlo y no es asesoramiento jurídico.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "5",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0035",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.a",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Distinguir objetivos bien escritos entre ocho frases de la dirección",
+    "Dar peso a los objetivos de la empresa"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Identificar los objetivos de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La empresa es ficticia. El ejercicio tiene solución, aunque alguna frase puede admitir debate.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0036",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.b",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ver qué documentos circulan entre áreas y cuáles se copian a mano",
+    "Relacionar los objetivos de producción, negocio y comunicaciones"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Acordar esos objetivos con las áreas de una empresa",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La identificación y el alineamiento se explican en la teoría y se apoyan en el mapa de documentos de la empresa ficticia.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0037",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.c",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Ordenar siete áreas según su nivel digital y su influencia",
+    "Decidir por cuál empezar"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Diagnosticar las áreas de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La prioridad se calcula con los pesos que elige el alumnado. El nivel y la influencia de cada área están inventados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0038",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.d",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Observar una red de once documentos entre áreas digitalizadas y no digitalizadas",
+    "Detectar dónde se corta la cadena"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Analizar el encaje en una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La simulación muestra qué pasa cuando un área digitalizada depende de otra que no lo está, que es lo que pide analizar el criterio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0039",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.e",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Calcular el trabajo que habrá si la empresa crece",
+    "Repartir la implantación en el tiempo con un plan y sus cuentas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Recoger las necesidades de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El crecimiento se calcula en la simulación de integración y el plan ordena lo que hace falta ahora. Son dos cálculos separados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0040",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.f",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Relacionar cada área con las tecnologías que necesita",
+    "Ordenar nueve tareas de implantación según sus dependencias"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Elegir productos concretos con proveedores",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La relación entre área y tecnología está en la teoría, y el plan la convierte en tareas, plazos y costes. No limita cuántas tareas se llevan a la vez.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0041",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.g",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Valorar una brecha en cada área con una matriz de riesgos",
+    "Elegir medidas para reducirlas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Hacer un análisis de riesgos real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Hay una brecha por área, con probabilidad y daño inventados para el ejercicio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0042",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.h",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Decidir qué hacer con siete datos de la empresa",
+    "Distinguir respuesta inmediata, análisis periódico, archivo y borrado"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Definir el tratamiento de los datos de una empresa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se decide el tratamiento de cada dato con solución comentada. El análisis se explica en la teoría.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0043",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.i",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Comparar conexiones una a una con una plataforma común",
+    "Ver el efecto de la integración en coste y copias a mano"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Integrar aplicaciones reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La integración de datos, aplicaciones y plataformas se analiza por número de conexiones y coste, sin programarla.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0044",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.j",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Reunir en una memoria las decisiones de las cinco simulaciones",
+    "Escribir las justificaciones que faltan"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar el contenido de la memoria",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Guardar y entregar la memoria",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La memoria se compone con las decisiones tomadas, pero el laboratorio no la corrige, no la guarda y no la envía. La valora el docente.",
+   "evidenciaPotencial": [
+    "ninguna"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0045",
+   "actividad": "lab:proyecto",
+   "elemento": "clm-rd659-2023.dasp.ra.6.cr.k",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Repartir las funciones del proyecto según las competencias de cada persona",
+    "Detectar necesidades de formación"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar a personas de un equipo real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "La idoneidad se trabaja con un reparto de funciones entre personas ficticias. No debe usarse para valorar al alumnado ni a trabajadores reales.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "6",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  }
+ ],
+ "scorm": [
+  {
+   "actividad": "scorm:digitalizacion",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.1.cr.a",
+    "clm-rd659-2023.dasp.ra.1.cr.b",
+    "clm-rd659-2023.dasp.ra.1.cr.c",
+    "clm-rd659-2023.dasp.ra.1.cr.d",
+    "clm-rd659-2023.dasp.ra.1.cr.e",
+    "clm-rd659-2023.dasp.ra.1.cr.f",
+    "clm-rd659-2023.dasp.ra.1.cr.g"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:habilitadoras",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.2.cr.a",
+    "clm-rd659-2023.dasp.ra.2.cr.b",
+    "clm-rd659-2023.dasp.ra.2.cr.c",
+    "clm-rd659-2023.dasp.ra.2.cr.d",
+    "clm-rd659-2023.dasp.ra.2.cr.e",
+    "clm-rd659-2023.dasp.ra.2.cr.f"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:nube",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.3.cr.a",
+    "clm-rd659-2023.dasp.ra.3.cr.b",
+    "clm-rd659-2023.dasp.ra.3.cr.c",
+    "clm-rd659-2023.dasp.ra.3.cr.d",
+    "clm-rd659-2023.dasp.ra.3.cr.e"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:ia",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.4.cr.a",
+    "clm-rd659-2023.dasp.ra.4.cr.b",
+    "clm-rd659-2023.dasp.ra.4.cr.c",
+    "clm-rd659-2023.dasp.ra.4.cr.d",
+    "clm-rd659-2023.dasp.ra.4.cr.e",
+    "clm-rd659-2023.dasp.ra.4.cr.f"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:datos",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.5.cr.a",
+    "clm-rd659-2023.dasp.ra.5.cr.b",
+    "clm-rd659-2023.dasp.ra.5.cr.d",
+    "clm-rd659-2023.dasp.ra.5.cr.e",
+    "clm-rd659-2023.dasp.ra.5.cr.f",
+    "clm-rd659-2023.dasp.ra.5.cr.h",
+    "clm-rd659-2023.dasp.ra.5.cr.i"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:proyecto",
+   "recomendada": [
+    "clm-rd659-2023.dasp.ra.6.cr.a",
+    "clm-rd659-2023.dasp.ra.6.cr.b",
+    "clm-rd659-2023.dasp.ra.6.cr.c",
+    "clm-rd659-2023.dasp.ra.6.cr.d",
+    "clm-rd659-2023.dasp.ra.6.cr.e",
+    "clm-rd659-2023.dasp.ra.6.cr.f",
+    "clm-rd659-2023.dasp.ra.6.cr.g",
+    "clm-rd659-2023.dasp.ra.6.cr.h",
+    "clm-rd659-2023.dasp.ra.6.cr.i",
+    "clm-rd659-2023.dasp.ra.6.cr.k"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  }
+ ]
+}

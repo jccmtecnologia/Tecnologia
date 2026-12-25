@@ -17,7 +17,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 
 - Resultados de aprendizaje y criterios: Real Decreto 659/2023, anexo VII (BOE n.º 174, pp. 106430–106431).
 - Duración: **50 h** en este ciclo en Castilla-La Mancha (Decreto 80/2024, anexo IA-3.18) y **30 h** de referencia estatal. Son magnitudes de ámbitos distintos: no se reparte la diferencia como contenido.
-- Catálogo `src/curriculo/clm-rd659-2023/dasp.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 17-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y DASP sigue sin F2, salvo los avisos para el profesorado.
+- Catálogo `src/curriculo/clm-rd659-2023/dasp.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 17-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen; sí lo leen las páginas F2.
 
 ## Decisiones del profesor (17-12-2026)
 
@@ -25,7 +25,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 2. Orden: RA1 → RA2 → RA3 → RA5 → RA4 → RA6. Primera PR: asignatura + RA1; después, una PR por laboratorio.
 3. Profundidad completa, como en TI I. Sin PAU.
 4. Motor propio en cada laboratorio, con copias deliberadas e independientes de piezas puntuales. El motor A1 de la PoC de electrónica no se usa por ahora.
-5. El catálogo se publica al cerrar los laboratorios. F2 queda aplazado hasta que se reabra la fase EV-D2 (FP).
+5. El catálogo se publica al cerrar los laboratorios. F2 queda aplazado hasta que se reabra la fase EV-D2 (FP). **Reabierta el 25-12-2026** (ver «F2»).
 6. Archivos compartidos: `src/platform.json` (asignatura y descripción) y `build.py`, solo para la etiqueta de la unidad.
 7. Fuentes de consulta: las seis de `docs/investigacion/consulta-dasp.md`, en `src/dasp/consulta.json`.
 
@@ -185,6 +185,16 @@ Contenido: 17 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 ## Piezas copiadas
 
 `util.js`, `lab.css` y las primitivas de dibujo y la gráfica de `figs.js` son copias deliberadas e independientes de `src/tei1/automaticos/`. Cada laboratorio de DASP lleva la suya. Un cambio en TI I no afecta a DASP, ni al revés.
+
+## F2 · Mapa curricular por resultados de aprendizaje
+
+Decisiones del profesor del 25-12-2026: dos fases, primero el mapa y después el cálculo de FP (EV-D2).
+
+- `src/dasp/f2/correspondencias.json`: 45 correspondencias, una por criterio, en estado «propuesta». Falta la validación docente.
+- El informe (2.g) y la memoria (6.j) no se presentan como evidencia objetiva: el laboratorio no los corrige ni los guarda. Los criterios 5.c y 5.g solo se trabajan como conocimiento. Ninguno de los cuatro se recomienda para SCORM.
+- Los criterios se citan con su RA («1.a»), porque la letra se repite en cada uno. Los textos propios de FP están en `src/f2/profesorado_fp.json`; las demás asignaturas no cambian.
+- La calculadora sigue bloqueada y no hay plantilla `.xlsx` hasta EV-D2.
+- Prueba: `tools/test_dasp_f2.py` (puerto 8909, reglas A74 y A75, grupo `F2`).
 
 ## Avisos para el profesorado
 

@@ -44,7 +44,8 @@ if os.path.isdir(dist):
             if f.endswith('.html') and 'F2_PESOS' in open(os.path.join(base, f), encoding='utf-8', errors='ignore').read():
                 incluido.append(os.path.relpath(os.path.join(base, f), D))
 ok(sorted(incluido) == sorted(f'dist/{sid}/profesorado/{p}/index.html' for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects']
-       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones')), f'EV-C2: el núcleo solo se incluye en la calculadora y en Mis evaluaciones de las asignaturas con F2 ({incluido})')   # DSDO-7: genérico por asignatura
+       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones') if (sid, p) != ('dasp', 'calculadora')),   # DASP (FP): calculadora bloqueada, sin motor, hasta EV-D2
+   f'EV-C2: el núcleo solo se incluye en la calculadora y en Mis evaluaciones de las asignaturas con F2 ({incluido})')   # DSDO-7: genérico por asignatura
 
 # ---------------------------------------------------------------- casos (Python, semilla fija) y referencia exacta
 rnd = random.Random(20261211)

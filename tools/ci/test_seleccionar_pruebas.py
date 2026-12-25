@@ -99,8 +99,10 @@ class SelectorRulesTests(unittest.TestCase):
             "A71": "src/desd/textos-presentaciones/theory.js",
             "A72": "src/desd/imagen-sonido-video/theory.js",
             "A73": "src/desd/programacion-creativa/theory.js",
+            "A74": "src/dasp/f2/correspondencias.json",
+            "A75": "src/curriculo/clm-rd659-2023/dasp.json",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 74)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 76)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -221,7 +223,7 @@ class SelectorRulesTests(unittest.TestCase):
 
     def test_mixed_docs_and_f2_is_union_not_docs_noop(self):
         p = self.plan(["docs/nota.md", "src/f2/profesorado.js"])
-        self.assertEqual(set(p["selected_tests"]), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_modelo_evaluacion"})
+        self.assertEqual(set(p["selected_tests"]), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2", "test_modelo_evaluacion"})
         self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
 
     def test_unknown_route_forces_global_and_indeterminate(self):
@@ -413,6 +415,17 @@ class SelectorRulesTests(unittest.TestCase):
                 self.assertEqual(cat["path_decisions"][0]["rule"], "A67")
                 self.assertIn("test_eso_f2", cat["selected_tests"])
         self.assertNotIn("test_eso_f2", self.plan(["src/curriculo/clm-d83-2022/dsdo.json"])["selected_tests"])
+
+    def test_dasp_f2_change_selects_f2_and_portal_contracts(self):
+        p = self.plan(["src/dasp/f2/correspondencias.json"])
+        self.assertEqual(set(p["selected_tests"]), {"test_dasp_f2", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+        self.assertEqual(p["path_decisions"][0]["rule"], "A74")
+        self.assertFalse(p["global_required"])
+        self.assertEqual(self.plan(["src/dasp/f2/avisos.json"])["path_decisions"][0]["rule"], "A65")
+        cat = self.plan(["src/curriculo/clm-rd659-2023/dasp.json"])
+        self.assertEqual(cat["path_decisions"][0]["rule"], "A75")
+        self.assertIn("test_dasp_f2", cat["selected_tests"])
+        self.assertNotIn("test_dasp_f2", self.plan(["src/desd/f2/correspondencias.json"])["selected_tests"])
 
     def test_ti1_f2_change_selects_f2_and_portal_contracts(self):
         p = self.plan(["src/tei1/f2/correspondencias.json"])
@@ -907,7 +920,7 @@ FALLAN: test_pau_v2_validator
 class MotorEvaluacionF2Tests(unittest.TestCase):
     """PR-M3 y PR-M4a: el motor de evaluación de F2 (motor, caso, almacén, calculadora, Mis evaluaciones y plantilla .xlsx) tiene su regla A24, antes de A16."""
     def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
-        esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2"}   # DSDO-7: DSDO también usa el motor
+        esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2"}   # DSDO-7: DSDO también usa el motor
         for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
                      "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/gen_libro_xlsx.js"):
             with self.subTest(ruta=ruta):
@@ -918,7 +931,7 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
     def test_profesorado_sigue_en_a16(self):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
-        self.assertEqual(set(tests), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_modelo_evaluacion"})   # DSDO-7: el mapa curricular de DSDO usa profesorado.js; el de FP, profesorado_fp.json
+        self.assertEqual(set(tests), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2", "test_modelo_evaluacion"})   # DSDO-7: el mapa curricular de DSDO usa profesorado.js; el de FP, profesorado_fp.json
     def test_catalogo_de_inclusion_en_a24(self):
         """M6-C2: src/f2/inclusion.json alimenta la hoja Inclusión del libro: lo cubren las pruebas del motor F2 (A24), no solo profesorado."""
         rule, tests, unknown = match_rule("src/f2/inclusion.json", DATA)
