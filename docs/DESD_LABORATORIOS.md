@@ -17,7 +17,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 - Decreto 82/2022, anexo II (DOCM n.º 134, 14-07-2022, pp. 24521–24525): 4 competencias, 12 criterios, 4 bloques y 16 saberes.
 - Curso: 2.º de ESO, según el Decreto 31/2024 (DOCM n.º 126, 02-07-2024). Ver `docs/investigacion/cotejo-desd.md`.
 - El primer criterio de la competencia 2 es **2.1** (DOCM p. 24524), confirmado por el profesor el 24-12-2026.
-- Catálogo `src/curriculo/clm-d82-2022/desd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 24-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen y DESD sigue sin F2.
+- Catálogo `src/curriculo/clm-d82-2022/desd.json`: publicado (v0.2.0) con la conformidad general del profesor (decisión del 24-12-2026), sin cotejo docente elemento a elemento. Los laboratorios no lo consumen; sí las páginas de F2 (ver «Evaluación docente»).
 
 ## Decisiones del profesor (24-12-2026)
 
@@ -26,7 +26,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 3. Motor propio en cada laboratorio, con copias puntuales e independientes.
 4. Programación creativa con bloques propios y el programa equivalente en texto.
 5. Sin cuentas ni contraseñas reales. Donde haga falta, se podrá abrir una imagen propia, que se procesa en el navegador y no se envía ni se guarda. Solo la usa el laboratorio C.2.
-6. Catálogo publicado al cerrar F1; F2 y avisos, después.
+6. Catálogo publicado al cerrar F1. F2 se añadió el 25-12-2026; los avisos, después, con su validación.
 7. Seis fuentes de consulta en `src/desd/consulta.json`. La del Joint Research Centre está en inglés y figura como consulta ampliada.
 
 ## Laboratorio A · Aula virtual
@@ -189,3 +189,12 @@ Comparte temas con TECD (Programación y robótica: tortuga, app y robot), PROR 
 - **Comparar soluciones:** contar bloques y cambios es una medida sencilla. En la teoría se pone antes que funcione y se entienda.
 - **Reparto:** las duraciones y el máximo de 4 sesiones por persona son un ejemplo.
 - **Inteligencia artificial y proyectos públicos:** consejos generales; mandan las normas del centro.
+
+## Evaluación docente (F2)
+
+- `src/desd/f2/correspondencias.json` (en borrador, 13 correspondencias **propuestas**, pendientes de la validación del profesor): 11 amplias y 2 parciales. Cada una dice qué trabaja el laboratorio, qué no y por qué.
+- El criterio **3.1** aparece en los dos laboratorios del bloque C, porque cada uno trabaja una parte: textos y presentaciones en C.1, imagen y sonido en C.2. En la calculadora cuenta una sola vez.
+- Ningún criterio nombra las licencias ni las citas (saber B.04). El laboratorio B las trabaja, pero no tienen correspondencia propia.
+- Con esos datos, `build.py` genera el mapa curricular, la calculadora, «Mis evaluaciones» y la plantilla .xlsx.
+- Las simulaciones y los tests no ponen notas por criterio: la evidencia es autoadministrada.
+- Prueba: `tools/test_eso_f2.py` (puerto 8903, reglas A66 y A67, grupo `F2`).

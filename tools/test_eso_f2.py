@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F2 de las asignaturas de ESO: mapa curricular, calculadora, Mis evaluaciones y plantilla (PROR y TECD).
+"""F2 de las asignaturas de ESO: mapa curricular, calculadora, Mis evaluaciones y plantilla (PROR, TECD y DESD).
 
 A. Sin navegador: catálogo publicado; correspondencias válidas con el validador común y con las parejas laboratorio-criterio
    esperadas (un criterio puede estar en varios laboratorios); el validador rechaza 6 alteraciones; las páginas embeben los datos sin
@@ -24,6 +24,9 @@ ESPERADO = {
              'labs': {'electricidad': ['3.1', '3.2'], 'estructuras-mecanismos': ['3.1', '3.2'], 'materiales-taller': ['2.2', '3.1'], 'proyecto': ['1.1', '1.2', '2.1', '2.2'],
                       'comunicacion': ['4.1', '6.2'], 'programacion-robotica': ['5.1', '5.2', '5.3'], 'entorno-digital': ['1.3', '6.1', '6.2', '6.3'], 'tecnologia-sostenible': ['7.1', '7.2']},
              'compartidos': {'2.2': 2, '3.1': 3, '3.2': 2, '6.2': 2}},
+    'desd': {'nombre': 'Desarrollo Digital', 'comp': 4, 'crit': 12, 'bloques': 4, 'saberes': 16, 'busca': ('rumores', 1), 'bloque': {'A': 3, 'B': 3, 'C': 4, 'D': 3},
+             'labs': {'aula-virtual': ['1.1', '1.2', '1.3'], 'buscar-internet': ['2.1', '2.2', '2.3'], 'textos-presentaciones': ['3.1'], 'imagen-sonido-video': ['3.1', '3.2', '3.3'], 'programacion-creativa': ['4.1', '4.2', '4.3']},
+             'compartidos': {'3.1': 2}},
 }
 fails = []
 def ok(c, m):
@@ -80,7 +83,8 @@ def sin_navegador(sid, E):
         ok(z.testzip() is None and E['nombre'] in ins and f'{cat["id"]} · versión 0.2.0 (publicado)' in ins and all(c['codigo'] in cfg for c in crit), f'{S}: plantilla .xlsx válida, con su catálogo y sus {len(crit)} criterios')
     except Exception as e: ok(False, f'{S}: plantilla ilegible: {e}')
     fila = re.search(rf'<tr data-code="{S}".*?</tr>', open(os.path.join(DIST, 'Docencia', 'F2', 'index.html'), encoding='utf-8').read(), re.S); fila = fila.group(0) if fila else ''
-    ok(all(f'href="../../{sid}/{r}' in fila for r in ('?educapp_context=f2', 'profesorado/avisos/"', 'profesorado/"', 'profesorado/calculadora/"', 'profesorado/evaluaciones/"')) and 'pau' not in fila.lower(), f'{S}: la tabla de herramientas docentes enlaza sus cinco destinos y ninguno de PAU')
+    avisos = os.path.exists(os.path.join(D, 'src', sid, 'f2', 'avisos.json')); destinos = ('?educapp_context=f2', 'profesorado/"', 'profesorado/calculadora/"', 'profesorado/evaluaciones/"') + (('profesorado/avisos/"',) if avisos else ())
+    ok(all(f'href="../../{sid}/{r}' in fila for r in destinos) and (avisos or 'profesorado/avisos/' not in fila) and 'pau' not in fila.lower(), f'{S}: la tabla de herramientas docentes enlaza sus {len(destinos)} destinos{"" if avisos else " (sin avisos)"} y ninguno de PAU')
 
 def con_navegador(b, sid, E):
     S = sid.upper(); cat, corr, subj, labs = datos(sid); C = corr['correspondencias']; N = len(C); U = f'http://localhost:{PORT}/{sid}/profesorado/'

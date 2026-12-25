@@ -453,7 +453,7 @@
     {
       "id": "test_eso_f2",
       "path": "tools/test_eso_f2.py",
-      "scope": "ESO · F2 de PROR y TECD (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
+      "scope": "ESO · F2 de PROR, TECD y DESD (mapa curricular, calculadora, Mis evaluaciones y plantilla)",
       "required": true,
       "dependencies": []
     },
@@ -959,7 +959,8 @@
       "description": "Catálogos curriculares de ESO con F2: los leen sus páginas docentes (antes que A15)",
       "exact": [
         "src/curriculo/clm-d82-2022/pror.json",
-        "src/curriculo/clm-d82-2022/tecd.json"
+        "src/curriculo/clm-d82-2022/tecd.json",
+        "src/curriculo/clm-d82-2022/desd.json"
       ],
       "tests": [
         "test_curriculo",
@@ -1252,7 +1253,8 @@
       "description": "F2 de las asignaturas de ESO: correspondencias de los laboratorios con el catálogo publicado y herramientas docentes (los avisos van antes, en A65)",
       "patterns": [
         "src/pror/f2/",
-        "src/tecd/f2/"
+        "src/tecd/f2/",
+        "src/desd/f2/"
       ],
       "tests": [
         "test_eso_f2",
