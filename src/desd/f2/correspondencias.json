@@ -1,0 +1,445 @@
+{
+ "esquema": "f2.correspondencias.v1",
+ "version": "0.1.0",
+ "estado": "borrador",
+ "correspondencias": [
+  {
+   "id": "corr-0001",
+   "actividad": "lab:aula-virtual",
+   "elemento": "clm-d82-2022.desd.2.cr.1.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer ocho formas de identificarse en un aula virtual",
+    "Comparar maneras de inventar una contraseña y lo que aguantaría cada una",
+    "Recuperar una cuenta en cinco decisiones"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Entrar en la plataforma del centro y recuperar una cuenta real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se trabajan los métodos de acceso, las contraseñas seguras y la recuperación con un aula inventada. No se pide ninguna clave: el acceso real se practica en clase.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0002",
+   "actividad": "lab:aula-virtual",
+   "elemento": "clm-d82-2022.desd.2.cr.1.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Encontrar contenidos y tareas en un aula simulada, con seis misiones",
+    "Entregar el archivo adecuado, en su sitio y a tiempo",
+    "Ajustar la visibilidad del perfil y la lectura en pantalla",
+    "Elegir la antelación de los avisos y organizar una agenda de dos semanas"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Configurar el aula virtual del centro",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se usan opciones básicas y avanzadas para llegar a los contenidos y a las tareas. Los nombres y los permisos del aula real dependen del centro.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0003",
+   "actividad": "lab:aula-virtual",
+   "elemento": "clm-d82-2022.desd.2.cr.1.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir el canal para ocho mensajes",
+    "Escribir un mensaje claro y respetuoso, parte por parte",
+    "Responder en un foro que se calienta"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comunicarse con otras personas en el aula virtual real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practican la eficacia y el respeto con mensajes y personas inventados. La participación activa solo se puede observar en el aula virtual del grupo.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "A",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0004",
+   "actividad": "lab:buscar-internet",
+   "elemento": "clm-d82-2022.desd.2.cr.2.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir la herramienta de búsqueda para ocho preguntas",
+    "Buscar con operadores y filtros en un buscador simulado de 18 páginas",
+    "Elegir el ajuste avanzado que arregla cada búsqueda",
+    "Comparar los resultados de dos buscadores"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Buscar en buscadores reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se trabajan las herramientas, sus parámetros y la comparación de resultados. Los buscadores y las páginas son inventados.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0005",
+   "actividad": "lab:buscar-internet",
+   "elemento": "clm-d82-2022.desd.2.cr.2.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Elegir las dos fuentes fiables y útiles para cada pregunta",
+    "Entender por qué un resultado sale antes que otro, también con anuncios"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Valorar páginas reales de internet",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se distingue entre una fuente fiable y una fuente útil, que es lo que pide el criterio. Las licencias y las citas del laboratorio completan el saber B.04, que ningún criterio nombra.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0006",
+   "actividad": "lab:buscar-internet",
+   "elemento": "clm-d82-2022.desd.2.cr.2.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Investigar cuatro rumores con pistas hasta que solo quede una conclusión",
+    "Descubrir cómo engaña el encuadre de una foto auténtica"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Comprobar una noticia o una imagen real con herramientas de verificación",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se contrasta la información antes de darla por buena. Los rumores y la foto son inventados, así que falta aplicarlo a un caso real.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "B",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0007",
+   "actividad": "lab:textos-presentaciones",
+   "elemento": "clm-d82-2022.desd.2.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Usar estilos para que el índice se haga solo",
+    "Maquetar una página que se lea bien y corregir sus faltas",
+    "Mejorar diapositivas y ajustar la duración de la charla",
+    "Elegir el formato de archivo para editar y para entregar"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Contenidos con imagen y sonido",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Crear un documento y una presentación con programas reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio cubre los textos y las presentaciones. La imagen y el sonido, que el criterio también nombra, se trabajan en el laboratorio C.2.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C.1",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0008",
+   "actividad": "lab:imagen-sonido-video",
+   "elemento": "clm-d82-2022.desd.2.cr.3.1",
+   "origen": "lab.json",
+   "alcance": "parcial",
+   "trabaja": [
+    "Elegir la herramienta para ocho arreglos",
+    "Limpiar una grabación y mezclar voz y música",
+    "Formatos de imagen, sonido y vídeo, y cuándo conviene cada uno"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Textos y presentaciones",
+     "motivo": "no-trabajado"
+    },
+    {
+     "componente": "Crear los contenidos con programas reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El laboratorio cubre la imagen y el sonido. Los textos y las presentaciones, que el criterio también nombra, se trabajan en el laboratorio C.1.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C.2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0009",
+   "actividad": "lab:imagen-sonido-video",
+   "elemento": "clm-d82-2022.desd.2.cr.3.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Corregir el brillo, el contraste y el color de una foto con su histograma",
+    "Recortar y cambiar el tamaño sin deformar",
+    "Comprimir en JPG o PNG y ver qué se pierde"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Retocar imágenes con un editor real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se retocan el tamaño, la calidad y los defectos de fotos de ejemplo o de una propia, que no se envía ni se guarda. El resultado no se puede descargar.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C.2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0010",
+   "actividad": "lab:imagen-sonido-video",
+   "elemento": "clm-d82-2022.desd.2.cr.3.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Montar seis planos en una línea de tiempo",
+    "Cámara lenta y fotogramas por segundo",
+    "Escribir subtítulos que dé tiempo a leer",
+    "Exportar con la calidad adecuada para cada destino"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Grabar un vídeo y montarlo con un editor real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se practica la edición básica con planos inventados, y la teoría compara los formatos MP4 y WEBM. Falta producir un vídeo propio.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "C.2",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0011",
+   "actividad": "lab:programacion-creativa",
+   "elemento": "clm-d82-2022.desd.2.cr.4.1",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Reconocer las familias de bloques",
+    "Programar a dos personajes en un escenario con movimiento, texto y sonido",
+    "Ejecutar un programa entero o paso a paso, y compararlo con su equivalente en texto"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Usar un entorno de programación creativa real",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "El editor propio tiene lo necesario para crear un programa y ejecutarlo. Los nombres y los colores de los bloques cambian en otros entornos, y los programas no se guardan.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0012",
+   "actividad": "lab:programacion-creativa",
+   "elemento": "clm-d82-2022.desd.2.cr.4.2",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Seguir un programa y predecir dónde acaba el personaje",
+    "Montar una condición doble y comprobar sus cuatro casos",
+    "Elegir la condición que termina una repetición",
+    "Encontrar el patrón de una melodía y repetirlo"
+   ],
+   "noTrabaja": [],
+   "justificacion": "Se trabajan el orden de ejecución, las condiciones y las repeticiones, con comprobación paso a paso.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  },
+  {
+   "id": "corr-0013",
+   "actividad": "lab:programacion-creativa",
+   "elemento": "clm-d82-2022.desd.2.cr.4.3",
+   "origen": "lab.json",
+   "alcance": "amplia",
+   "trabaja": [
+    "Resolver seis misiones con programas sencillos",
+    "Comparar tres soluciones para la misma tarea",
+    "Repartir seis tareas y organizar las sesiones de un equipo",
+    "Decidir qué hacer en ocho situaciones de grupo"
+   ],
+   "noTrabaja": [
+    {
+     "componente": "Desarrollar un programa en equipo con compañeros reales",
+     "motivo": "fuera-de-plataforma"
+    }
+   ],
+   "justificacion": "Se diseñan programas y se comparan soluciones. Las estrategias de colaboración se practican con casos escritos: el trabajo en equipo se observa en clase.",
+   "evidenciaPotencial": [
+    "objetiva-autoadministrada"
+   ],
+   "autoevaluacion": true,
+   "codigoPAU": "D",
+   "lecturaProvisional": true,
+   "estado": "propuesta",
+   "validacion": null
+  }
+ ],
+ "scorm": [
+  {
+   "actividad": "scorm:aula-virtual",
+   "recomendada": [
+    "clm-d82-2022.desd.2.cr.1.1",
+    "clm-d82-2022.desd.2.cr.1.2",
+    "clm-d82-2022.desd.2.cr.1.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:buscar-internet",
+   "recomendada": [
+    "clm-d82-2022.desd.2.cr.2.1",
+    "clm-d82-2022.desd.2.cr.2.2",
+    "clm-d82-2022.desd.2.cr.2.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:textos-presentaciones",
+   "recomendada": [
+    "clm-d82-2022.desd.2.cr.3.1"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:imagen-sonido-video",
+   "recomendada": [
+    "clm-d82-2022.desd.2.cr.3.1",
+    "clm-d82-2022.desd.2.cr.3.2",
+    "clm-d82-2022.desd.2.cr.3.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  },
+  {
+   "actividad": "scorm:programacion-creativa",
+   "recomendada": [
+    "clm-d82-2022.desd.2.cr.4.1",
+    "clm-d82-2022.desd.2.cr.4.2",
+    "clm-d82-2022.desd.2.cr.4.3"
+   ],
+   "tecnica": {
+    "envia": [
+     "lesson_status: completed al abrir",
+     "score.raw 0-100: mejor nota de la prueba general"
+    ],
+    "notasPorCriterio": false
+   },
+   "comprobada": null
+  }
+ ]
+}

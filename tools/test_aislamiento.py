@@ -13,10 +13,8 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      que no tienen vista PAU; la asignatura solo existe cuando se pide. DASP (hoy sin F2, salvo la página de avisos) se trata igual: solo existe cuando se pide,
      es idéntica en el build completo y en el selectivo, no genera página de profesorado y sus laboratorios no consumen
      su catálogo (dasp.json): alterar sus textos no cambia ningún artefacto de dist/dasp.
-     PROR y TECD se tratan como Desarrollo Digital: solo existen cuando se piden, son idénticas en el build completo y en el selectivo, y sus
-     laboratorios no consumen su catálogo (pror.json, tecd.json): solo lo usan sus páginas F2 y su plantilla.
-     DESD (Desarrollo Digital de 2.º ESO, hoy sin F2) solo existe cuando se pide, es idéntica en el build completo y en el selectivo, no genera
-     página de profesorado y sus laboratorios no consumen su catálogo (desd.json).
+     PROR, TECD y DESD (Desarrollo Digital de 2.º ESO) se tratan como Desarrollo Digital: solo existen cuando se piden, son idénticas en el build completo y en el selectivo, y sus
+     laboratorios no consumen su catálogo (pror.json, tecd.json, desd.json): solo lo usan sus páginas F2 y su plantilla.
   D. Nada se omite en silencio: si falta un archivo que la prueba necesita, es un fallo.
   E. Navegador: un error que solo aparece al ejecutar el laboratorio no lo detecta el build; lo detecta la carga en el navegador.
 Requiere node, Playwright y Google Chrome (como el resto de pruebas de navegador)."""
@@ -230,15 +228,19 @@ try:
             if el['tipo'] in ('competencia', 'criterio'): el['texto'] = 'TEXTO ALTERADO POR LA PRUEBA ' + el['texto']
         json.dump(c, open(catz, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         rcz = build(R, '--subjects', 'desd', *salida('catalogo_desd_alterado')); hcz = huellas(os.path.join(T, 'catalogo_desd_alterado'))
-        ok(rcz.returncode == 0 and de(hcz, 'desd') == de(hf, 'desd'),
-           f'los laboratorios de DESD no consumen su catálogo curricular: alterar desd.json no cambia ninguno de sus {len(de(hf, "desd"))} artefactos {rcz.stderr[-200:] if rcz.returncode else ""}')
+        f2z = lambda h: {k: v for k, v in de(h, 'desd').items() if (k.startswith('dist/desd/profesorado/') and '/avisos/' not in k) or k == 'dist/descargas/DESD_plantilla_evaluacion_criterios.xlsx'}
+        labz = lambda h: {k: v for k, v in de(h, 'desd').items() if k not in f2z(h)}
+        cambian = {k for k in f2z(hf) if f2z(hcz).get(k) != f2z(hf)[k]}
+        ok(len(f2z(hf)) == 4 and cambian == set(f2z(hf)), f'solo cambian las 4 páginas y descargas F2 de DESD, que sí leen el catálogo ({sorted(cambian)})')
+        ok(rcz.returncode == 0 and len(labz(hf)) >= 5 * 4 + 1 and labz(hcz) == labz(hf),
+           f'los laboratorios de DESD no consumen su catálogo curricular: alterar desd.json no cambia ninguno de sus {len(labz(hf))} artefactos {rcz.stderr[-200:] if rcz.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d82-2022/desd.json'), catz)   # se restaura el archivo en la copia temporal
-    ok(not any(os.path.exists(os.path.join(T, b, 'dist/desd/profesorado')) for b in ('completo', 'solo_desd')), 'DESD no genera páginas de profesorado: hoy no tiene F2 ni avisos')
     for sid in ('dasp',):
         ok(all(os.listdir(os.path.join(T, b, f'dist/{sid}/profesorado')) == ['avisos'] for b in ('completo', f'solo_{sid}')),
            f'en dist/{sid}/profesorado solo están los avisos: {sid.upper()} no tiene el resto de F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
     for sid in ('pror', 'tecd'):
         ok(sorted(os.listdir(os.path.join(T, f'completo/dist/{sid}/profesorado'))) == ['avisos', 'calculadora', 'evaluaciones', 'index.html'], f'{sid.upper()} genera su F2 (mapa curricular, calculadora, Mis evaluaciones y avisos) sin vista PAU')
+    ok(sorted(x for x in os.listdir(os.path.join(T, 'completo/dist/desd/profesorado')) if x != 'avisos') == ['calculadora', 'evaluaciones', 'index.html'], 'DESD genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     ok(os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/index.html')) and not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/pau')),
        'Desarrollo Digital genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     # marca de validación
