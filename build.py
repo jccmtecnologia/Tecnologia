@@ -472,15 +472,19 @@ def es_catalogo_fp(cat):
     """Un catálogo es de FP si sus criterios dependen de resultados de aprendizaje (RA) en lugar de competencias específicas."""
     return any(e.get('tipo') == 'resultado-aprendizaje' for e in cat['elementos'])
 
-def codigo_profesorado_fp(code, sid):
-    """Código de la página del profesorado para FP: profesorado.js con las sustituciones de src/f2/profesorado_fp.json. Cada texto
-    de origen debe aparecer exactamente una vez; si no, el build se detiene. Las demás asignaturas no pasan por aquí."""
-    fp = json.loads(rd(SRC, 'f2', 'profesorado_fp.json'))
-    if fp.get('esquema') != 'educapp.f2.profesorado-fp.v1' or not fp.get('sustituciones'): sys.exit('F2.3: src/f2/profesorado_fp.json no es válido')
+def codigo_fp(code, archivo, sid):
+    """Código de una página F2 para FP: el común con las sustituciones de src/f2/<archivo>. Cada texto de origen debe aparecer exactamente
+    una vez; si no, el build se detiene. «desde»/«hasta» delimitan un tramo (sin incluir «hasta»). Las demás asignaturas no pasan por aquí."""
+    fp = json.loads(rd(SRC, 'f2', archivo))
+    if fp.get('esquema') not in ('educapp.f2.profesorado-fp.v1', 'educapp.f2.sustituciones-fp.v1') or not fp.get('sustituciones'): sys.exit(f'F2.3: src/f2/{archivo} no es válido')
     for x in fp['sustituciones']:
-        n = code.count(x['de'])
-        if n != 1: sys.exit(f'F2.3: src/f2/profesorado_fp.json: «{x["motivo"]}»: el texto de origen aparece {n} veces en profesorado.js (debe ser 1)')
-        code = code.replace(x['de'], x['a'].replace('{SID}', sid.upper()))
+        for k in ('de', 'desde', 'hasta'):
+            n = code.count(x[k]) if k in x else 1
+            if n != 1: sys.exit(f'F2.3: src/f2/{archivo}: «{x["motivo"]}»: el texto de origen aparece {n} veces en el código común (debe ser 1)')
+        ini = code.index(x['de'] if 'de' in x else x['desde'])
+        fin = ini + len(x['de']) if 'de' in x else code.index(x['hasta'])
+        if fin < ini: sys.exit(f'F2.3: src/f2/{archivo}: «{x["motivo"]}»: «hasta» va antes que «desde»')
+        code = code[:ini] + x['a'].replace('{SID}', sid.upper()) + code[fin:]
     return code
 
 def build_profesorado(subj, sdir):
@@ -518,8 +522,9 @@ def build_profesorado(subj, sdir):
     if not subj.get('pau'): datos['meta']['sinPAU'] = True
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
     fp = es_catalogo_fp(cat)   # FP (DASP): RA en lugar de competencias y bloques; el resto de asignaturas no cambia
-    if fp: code = codigo_profesorado_fp(code, subj['id'])
+    if fp: code = codigo_fp(code, 'profesorado_fp.json', subj['id'])
     calc_disponible = modelo_motor(cat_id, 'F2.3')['disponible'] if fp else True
+    validadas = all(c['estado'] == 'validada' for c in corr['correspondencias'])
     # Fuentes oficiales (PR-B): la misma ventana y el mismo componente común (src/core/css/fuentes.css, ya dentro de CSS_PORTAL, y
     # src/core/js/fuentes.js: solo abre y cierra el <dialog>, sin almacenamiento ni red). Sin «Fuentes de consulta»: esta página no
     # es una asignatura ni un laboratorio.
@@ -534,16 +539,17 @@ def build_profesorado(subj, sdir):
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
     f = lambda i, t, opts: f'<label for="{i}">{t}<select id="{i}"><option value="">{opts}</option></select></label>'
     return (head(f'{title} · {PLATFORM["name"]}', f'Mapa curricular de los laboratorios de {subj["name"]} para el profesorado: '
-                 'currículo y correspondencias propuestas entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
+                 f'currículo y correspondencias {"" if validadas else "propuestas "}entre criterios y laboratorios. No es un cuaderno de evaluación.', 'pwa', '../../', 'Profesorado')
             + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
             '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
             f'<header>\n{theme_widget}<p class="crumb"><a href="../?educapp_context=f2">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
-            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias {"" if validadas else "propuestas "}entre sus criterios '
             'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. No guarda datos funcionales ni envía información; solo conserva en este dispositivo tus preferencias de apariencia.</p>\n'
             + ('<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
-               'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n' if calc_disponible else
-               '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación</a> · todavía no disponible para FP: el cálculo por resultados '
-               'de aprendizaje está en preparación.</p>\n</header>\n') +
+               'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n' if not fp else
+               '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por resultados de aprendizaje</a> · nota de cada RA y del módulo '
+               '(propuestas para el docente, sin guardar datos).</p>\n</header>\n' if calc_disponible else
+               '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación</a> · no disponible: el modelo de evaluación está bloqueado.</p>\n</header>\n') +
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
             '<section class="tools no-print" aria-label="Filtros, impresión y exportación">\n<div class="filters">\n'
             + f('f-criterio', 'Criterio', 'Todos los criterios') + (f('f-bloque', 'Resultado de aprendizaje', 'Todos los RA') if fp else f('f-bloque', 'Bloque', 'Todos los bloques')) + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
@@ -564,8 +570,9 @@ def build_profesorado(subj, sdir):
 
 # EV-B1: modelo de evaluación de las páginas del motor, resuelto desde el inventario docente (tools/inventario_docencia.py) por el
 # catálogo de la página. Cada página está ligada a un único catálogo, así que el modelo no se guarda en los casos: se deduce del
-# catálogo que ya llevan. Solo el modelo competencial tiene hoy cálculo; «pendiente» y FP (Fase D) bloquean la calculadora.
-MODELOS_MOTOR_DISPONIBLES = ('competencial',)
+# catálogo que ya llevan. «pendiente» bloquea la calculadora. EV-D2: el modelo de FP tiene su propio cálculo (src/f2/motor/fp.js) y solo se
+# aplica a catálogos con resultados de aprendizaje; en cualquier otro, bloquea.
+MODELOS_MOTOR_DISPONIBLES = ('competencial', 'fp_resultados_aprendizaje')
 ETIQUETAS_MODELO = {
     'competencial': 'Competencial (competencias específicas → criterios de evaluación)',
     'fp_resultados_aprendizaje': 'FP (resultados de aprendizaje → criterios de evaluación)',
@@ -574,9 +581,8 @@ ETIQUETAS_MODELO = {
 MOTIVOS_BLOQUEO = {
     'pendiente': 'El modelo de evaluación de esta asignatura está pendiente de asignar en el inventario docente. '
                  'La calculadora queda bloqueada hasta que se asigne; no se elige un modelo por defecto.',
-    'fp_resultados_aprendizaje': 'Modelo no disponible todavía: el cálculo por resultados de aprendizaje de FP (superación de todos los RA, '
-                                 'RA no reevaluables) se incorporará en una fase posterior. La calculadora queda bloqueada para no aplicar '
-                                 'reglas de otro modelo.',
+    'fp_resultados_aprendizaje': 'Modelo no aplicable: el cálculo de FP necesita un catálogo con resultados de aprendizaje y el de esta página no los '
+                                 'tiene. La calculadora queda bloqueada para no aplicar reglas de otro modelo.',
 }
 
 def modelo_motor(cat_id, etq):
@@ -586,6 +592,8 @@ def modelo_motor(cat_id, etq):
     modelo = fila['modelo_evaluacion']
     if modelo not in ETIQUETAS_MODELO: sys.exit(f'{etq}: modelo de evaluación sin etiqueta: {modelo}')
     disponible = modelo in MODELOS_MOTOR_DISPONIBLES
+    if modelo == 'fp_resultados_aprendizaje':
+        norma, materia = cat_id.split('.'); disponible = disponible and es_catalogo_fp(json.loads(rd(SRC, 'curriculo', norma, materia + '.json')))
     return {'id': modelo, 'etiqueta': ETIQUETAS_MODELO[modelo], 'disponible': disponible,
             'motivo': '' if disponible else MOTIVOS_BLOQUEO[modelo],
             'asignatura': fila['asignatura'], 'curso': inv_docencia.etiqueta_curso(fila)}
@@ -654,6 +662,50 @@ def generar_libro_xlsx(datos):
         if r.returncode != 0: sys.exit(f'Plantilla .xlsx: node falló: {r.stderr.strip()[:500]}')
         with open(out, 'rb') as fh: return fh.read()
 
+def build_calculadora_fp(subj, datos):
+    """EV-D2: calculadora por resultados de aprendizaje (src/f2/calculadora_fp.js, src/f2/motor/fp.js), solo para catálogos de FP. Misma
+    política que build_calculadora: sin red, sin guardar datos y con el sistema visual común. Devuelve el html."""
+    if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
+    codigo = [rd(SRC, 'f2', 'motor', 'caso.js'), rd(SRC, 'f2', 'motor', 'fp.js'), rd(SRC, 'f2', 'motor', 'caso_fp.js'), rd(SRC, 'f2', 'calculadora_fp.js')]
+    fx_js = rd(CORE, 'js', 'fuentes.js')
+    theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(rd(SRC, 'f2', 'calculadora.css') + rd(SRC, 'f2', 'calculadora_fp.css'), '../../../')
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in [*body_scripts, *codigo, fx_js, settings_code])}; "
+           f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
+    estado = datos['catalogo']['estado']
+    pagina = {k: datos[k] for k in ('catalogo', 'competencias', 'criterios', 'meta', 'modelo')}   # sin el catálogo de inclusión: es del libro .xlsx
+    return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: nota de cada '
+                 'resultado de aprendizaje y del módulo. No es un cuaderno de evaluación.', 'pwa', '../../../', 'Calculadora')
+            + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
+            '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
+            f'<header>\n{theme_widget}<p class="crumb"><a href="../">← Profesorado · {esc(subj["name"])}</a></p>\n<h1>Calculadora por resultados de aprendizaje</h1>\n'
+            f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Calcula la nota de cada RA a partir de sus criterios y la del módulo a partir de '
+            'sus RA. Es una propuesta, no una calificación oficial: decides tú. No guarda ni envía nada; al cerrarla se pierde lo escrito.</p>\n'
+            '<p class="calc-link"><a href="../evaluaciones/">📁 Mis evaluaciones</a> · configuraciones y escenarios guardados en este navegador.</p>\n</header>\n'
+            '<main id="contenido" tabindex="-1">\n'
+            + ('' if estado == 'publicado' else f'<div class="warn"><p><strong>Catálogo en estado «{esc(estado)}».</strong> Sus elementos pueden cambiar hasta su publicación.</p></div>\n')
+            + bloque_modelo(datos['modelo']) +
+            '<div id="caso-aviso" role="status" hidden></div>\n'
+            '<section class="panel active" aria-labelledby="h-res"><h2 id="h-res">Resultado del módulo</h2>\n<p class="estado" id="r-estado"></p>\n'
+            '<p class="sr-only" id="estado-sr" role="status" aria-live="polite"></p>\n<div class="cifras" id="r-cifras"></div>\n'
+            '<div id="r-avisos-w" hidden><h3>Avisos</h3><ul class="avisos" id="r-avisos"></ul></div>\n'
+            '<div class="actions no-print"><a class="btn" id="b-guardar" href="../evaluaciones/">💾 Guardar en Mis evaluaciones</a></div>\n'
+            '<p class="muted">Al guardar podrás ponerle un nombre. No escribas nombres de personas: usa, por ejemplo, «1.ª evaluación, caso tipo».</p>\n</section>\n'
+            '<section class="panel active" aria-labelledby="h-config"><h2 id="h-config">Redondeo y evaluación continua</h2><div id="config"></div></section>\n'
+            '<section class="panel active" aria-labelledby="h-ra"><h2 id="h-ra">Resultados de aprendizaje</h2>\n'
+            '<p class="muted">Al principio todos los RA pesan lo mismo, y también los criterios dentro de cada RA. Cambia los pesos según tu programación.</p>\n'
+            '<p id="accion-aviso" role="alert" hidden></p>\n<div id="lista-ra"></div>\n'
+            '<details class="como"><summary>Cómo se calcula</summary>'
+            '<p>La nota de un RA es la media de sus criterios según sus pesos. Un criterio sin nota está pendiente y no cuenta como 0. La media del módulo se calcula igual con los RA.</p>'
+            '<p>Un RA está superado cuando tú lo marcas; llegar a 5 solo lo sugiere. Desde entonces conserva su nota y no se vuelve a evaluar. Puedes escribir la nota de un RA que ya estaba superado.</p>'
+            '<p>El módulo se supera con todos los RA superados, también los que tengan peso 0. Si falta alguno, la nota no pasa de 4.</p>'
+            '<p>Reglas tomadas de la Orden 201/2024 y la Orden 55/2026, consultadas en el DOCM. Que en la prueba completa entren también los RA ya superados es una decisión docente: el texto consultado no lo aclara.</p>'
+            '</details>\n</section>\n</main>\n'
+            f'<footer>{esc(PLATFORM["name"])} · F2, calculadora de FP (piloto). Criterios: <code>{esc(datos["meta"]["catalogoRuta"])}</code>, '
+            f'versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
+            '<script type="application/json" id="f2-calc">' + js(pagina).replace('<', '\\u003c') + '</script>\n'
+            + ''.join(f'<script>{x}</script>\n' for x in [*codigo, fx_js, settings_code]) + '</body></html>\n')
+
 def build_calculadora(subj, sdir):
     """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
     (src/f2/motor/evaluacion.js) con los criterios del catálogo de la asignatura, el mismo que usa F2.3 (deducido de sus
@@ -665,6 +717,7 @@ def build_calculadora(subj, sdir):
     datos = datos_motor(subj, sdir, 'Calculadora F2')
     if datos is None: return None
     modelo = datos['modelo']
+    if modelo['id'] == 'fp_resultados_aprendizaje' and modelo['disponible']: return build_calculadora_fp(subj, datos), None, None   # EV-D2: sin plantilla .xlsx todavía
     # EV-B1: con el modelo pendiente o sin cálculo disponible, la página solo informa (sin motor, sin plantilla): devuelve (html, None, None).
     xlsx_nombre = xlsx = None
     if modelo['disponible']:
@@ -754,10 +807,14 @@ def build_evaluaciones(subj, sdir):
     if datos is None: return None
     css, code = rd(SRC, 'f2', 'evaluaciones.css'), rd(SRC, 'f2', 'evaluaciones.js')
     motor, caso, almacen, copia, pesos, libro = (rd(SRC, 'f2', 'motor', f) for f in ('evaluacion.js', 'caso.js', 'almacen.js', 'copia.js', 'pesos.js', 'libro_xlsx.js'))
+    comunes = [motor, caso, almacen, copia, pesos, libro]
+    if datos['modelo']['id'] == 'fp_resultados_aprendizaje' and datos['modelo']['disponible']:   # EV-D2: cálculo y escenario de FP; sin libro .xlsx todavía
+        code = codigo_fp(code, 'evaluaciones_fp.json', subj['id']); datos.pop('inclusion')
+        comunes = [caso, rd(SRC, 'f2', 'motor', 'fp.js'), rd(SRC, 'f2', 'motor', 'caso_fp.js'), almacen, copia]
     if not FX_OFICIALES: sys.exit('Mis evaluaciones F2: falta la ventana de fuentes oficiales (fx_preparar)')
     fx_js = rd(CORE, 'js', 'fuentes.js')
     theme_css, theme_body, theme_widget, settings_code, body_scripts, sha = tema_f2(css, '../../../')
-    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {sha(motor)} {sha(caso)} {sha(almacen)} {sha(copia)} {sha(pesos)} {sha(libro)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
+    csp = (f"default-src 'none'; script-src {' '.join(sha(x) for x in body_scripts)} {' '.join(sha(x) for x in comunes)} {sha(code)} {sha(fx_js)} {sha(settings_code)}; "
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; "
            "connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
@@ -781,7 +838,8 @@ def build_evaluaciones(subj, sdir):
             f'versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n'
             + FX_OFICIALES +
             '<script type="application/json" id="f2-eval">' + js(datos).replace('<', '\\u003c') + '</script>\n'
-            f'<script>{motor}</script>\n<script>{caso}</script>\n<script>{almacen}</script>\n<script>{copia}</script>\n<script>{pesos}</script>\n<script>{libro}</script>\n<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
+            + ''.join(f'<script>{x}</script>\n' for x in comunes) +
+            f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
 # ------------------------------------------------------------------ opciones, comprobación previa y distribución
 DIST_PUBLICABLE, OUT_PUBLICABLE = DIST, OUT
@@ -1100,7 +1158,7 @@ def construir(sids, opts):
                     with open(os.path.join(DIST, 'descargas', xlsx_nombre), 'wb') as fx: fx.write(xlsx)
                     print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · descargas/{xlsx_nombre}: {len(xlsx)//1024} KB')
                 else:
-                    print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · cálculo bloqueado por el modelo de evaluación (sin plantilla)')
+                    print(f'  {sid}/profesorado/calculadora: {len(calc_html)//1024} KB · sin plantilla .xlsx')
                 # PR-M4a: «Mis evaluaciones» (configuraciones y escenarios en el navegador), enlazada desde la calculadora
                 ev = build_evaluaciones(subj, sdir)
                 wr(os.path.join(DIST, sid, 'profesorado', 'evaluaciones', 'index.html'), ev)

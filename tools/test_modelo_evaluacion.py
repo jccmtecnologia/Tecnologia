@@ -3,7 +3,8 @@
 
 - El modelo de cada página se resuelve desde el inventario docente por el catálogo de la página (sin elección silenciosa).
 - Ambas páginas muestran el modelo activo y su origen.
-- Con el modelo «pendiente» o sin cálculo disponible (FP, hasta la Fase D) la calculadora queda bloqueada:
+- FP tiene su propia calculadora (EV-D2), solo con un catálogo de resultados de aprendizaje.
+- Con el modelo «pendiente», o con el de FP sobre un catálogo sin resultados de aprendizaje, la calculadora queda bloqueada:
   sin motor, sin caso, sin plantilla .xlsx; Mis evaluaciones avisa y conserva sus datos.
 - El mapa curricular usa RA en lugar de competencias solo en los catálogos de FP (src/f2/profesorado_fp.json).
 - Los casos (educapp.caso.v1) no cambian de formato: el modelo se deduce del catálogo que ya llevan.
@@ -85,7 +86,7 @@ try:
     ok('Asignado por el inventario docente' in calc_html, 'se explica por qué se ha seleccionado el modelo')
 
     # 3. Bloqueo: pendiente y FP
-    for modelo, texto in (('pendiente', 'pendiente de asignar'), ('fp_resultados_aprendizaje', 'Modelo no disponible todavía')):
+    for modelo, texto in (('pendiente', 'pendiente de asignar'), ('fp_resultados_aprendizaje', 'Modelo no aplicable')):
         extra = {'etapa': 'CFGS', 'ciclo': 'Ciclo de prueba'} if modelo.startswith('fp') else {}
         con_modelo(modelo, **extra)
         html_b, nombre_b, xlsx_b = B.build_calculadora(SUBJ, SDIR)
@@ -118,15 +119,23 @@ try:
         ('dasp', ('clm-rd659-2023', 'dasp.json')), ('tei1', ('clm-d83-2022', 'ti1.json')), ('tei2', ('clm-d83-2022', 'ti.json')), ('dsdo', ('clm-d83-2022', 'dsdo.json')),
         ('pror', ('clm-d82-2022', 'pror.json')), ('tecd', ('clm-d82-2022', 'tecd.json')), ('desd', ('clm-d82-2022', 'desd.json')))}
     ok([sid for sid, c in cats.items() if B.es_catalogo_fp(c)] == ['dasp'], 'solo el catálogo de DASP se trata como FP')
-    fp_js, sust = B.codigo_profesorado_fp(PROF, 'dasp'), json.loads(B.rd(B.SRC, 'f2', 'profesorado_fp.json'))['sustituciones']
+    fp_js, sust = B.codigo_fp(PROF, 'profesorado_fp.json', 'dasp'), json.loads(B.rd(B.SRC, 'f2', 'profesorado_fp.json'))['sustituciones']
     ok(all(PROF.count(x['de']) == 1 for x in sust) and 'F2_DASP_' in fp_js and 'F2_TEI2_' not in fp_js
        and not any(t in fp_js for t in ('competencias específicas', 'Competencia específica', "'Bloque de saberes: '")),
        f'mapa de FP: las {len(sust)} sustituciones se aplican una vez y no quedan textos del modelo competencial')
     try:
-        B.codigo_profesorado_fp(PROF.replace(sust[1]['de'], ''), 'dasp')
+        B.codigo_fp(PROF.replace(sust[1]['de'], ''), 'profesorado_fp.json', 'dasp')
         ok(False, 'mapa de FP: si profesorado.js cambia y una sustitución no encaja, el build se detiene')
     except SystemExit as e:
         ok('aparece 0 veces' in str(e), 'mapa de FP: si profesorado.js cambia y una sustitución no encaja, el build se detiene')
+    EVAL, sust_e = B.rd(B.SRC, 'f2', 'evaluaciones.js'), json.loads(B.rd(B.SRC, 'f2', 'evaluaciones_fp.json'))['sustituciones']
+    ev_js = B.codigo_fp(EVAL, 'evaluaciones_fp.json', 'dasp')
+    ok(all(EVAL.count(x[k]) == 1 for x in sust_e for k in ('de', 'desde', 'hasta') if k in x) and not any(t in re.sub(r'/\*.*?\*/', '', ev_js, flags=re.S) for t in ('F2_MOTOR', 'F2_PESOS', 'porCompetencia', 'CODG')),
+       f'Mis evaluaciones de FP: las {len(sust_e)} sustituciones encajan y no queda cálculo del modelo competencial')
+    try:
+        B.codigo_fp(EVAL.replace('const abrirHref=', 'const abrir='), 'evaluaciones_fp.json', 'dasp'); ok(False, 'Mis evaluaciones de FP: un tramo que no encaja detiene el build')
+    except SystemExit as e: ok('aparece 0 veces' in str(e), 'Mis evaluaciones de FP: un tramo que no encaja detiene el build')
+    ok(B.modelo_motor('clm-rd659-2023.dasp', 'prueba')['disponible'] is True, 'DASP: modelo de FP disponible')
     pagina = B.build_profesorado(SUBJ, SDIR)
     ok(f'<script>{PROF}</script>' in pagina and 'Todos los bloques' in pagina and 'todavía no disponible' not in pagina,
        'TI II: el mapa embebe profesorado.js sin cambios')

@@ -10,7 +10,7 @@ Qué demuestra, con builds reales en copias del proyecto (nunca toca dist/ ni ou
      Un build selectivo o tolerante es de validación: no puede escribir en dist/ ni out/ y queda marcado como no publicable.
   C. F1/F2: TI I compila sin el catálogo curricular de F2 y no genera página de profesorado. Los laboratorios de Desarrollo Digital
      no consumen su catálogo (dsdo.json): solo lo usan sus páginas F2 (profesorado, calculadora, Mis evaluaciones y plantilla, DSDO-7),
-     que no tienen vista PAU; la asignatura solo existe cuando se pide. DASP (F2 de FP, con la calculadora bloqueada) se trata igual: solo existe cuando se pide,
+     que no tienen vista PAU; la asignatura solo existe cuando se pide. DASP (F2 de FP, sin plantilla .xlsx) se trata igual: solo existe cuando se pide,
      es idéntica en el build completo y en el selectivo, no genera página de profesorado y sus laboratorios no consumen
      su catálogo (dasp.json): alterar sus textos no cambia ningún artefacto de dist/dasp.
      PROR, TECD y DESD (Desarrollo Digital de 2.º ESO) se tratan como Desarrollo Digital: solo existen cuando se piden, son idénticas en el build completo y en el selectivo, y sus
@@ -63,7 +63,7 @@ def esperados(sid, root=D):
         e |= {f'dist/descargas/{S}_{n}_un_archivo.html', f'dist/descargas/{S}_{n}_SCORM.zip', f'out/{S}_{n}_un_archivo.html', f'out/{S}_{n}_SCORM.zip'}
     if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'correspondencias.json')):   # F2: profesorado, calculadora (PR-M2), plantilla (PR-M3) y Mis evaluaciones (PR-M4a)
         e |= {f'dist/{sid}/profesorado/index.html', f'dist/{sid}/profesorado/calculadora/index.html', f'dist/{sid}/profesorado/evaluaciones/index.html'}
-        if sid != 'dasp': e.add(f'dist/descargas/{S}_plantilla_evaluacion_criterios.xlsx')   # DASP (FP): sin plantilla mientras el cálculo esté bloqueado (EV-D2)
+        if sid != 'dasp': e.add(f'dist/descargas/{S}_plantilla_evaluacion_criterios.xlsx')   # DASP (FP): sin plantilla .xlsx todavía (EV-D2)
         if subj.get('pau'): e.add(f'dist/{sid}/profesorado/pau/index.html')   # PR-M3: plantilla .xlsx de la calculadora
     if os.path.exists(os.path.join(root, 'src', sid, 'f2', 'avisos.json')): e |= {f'dist/{sid}/profesorado/avisos/index.html', f'dist/{sid}/profesorado/avisos/avisos.json'}   # avisos para el profesorado
     return e
@@ -190,8 +190,8 @@ try:
         f2p = lambda h: {k: v for k, v in de(h, 'dasp').items() if k.startswith('dist/dasp/profesorado/') and '/avisos/' not in k}
         labp = lambda h: {k: v for k, v in de(h, 'dasp').items() if k not in f2p(h)}
         cambian = {k for k in f2p(hf) if f2p(hcp).get(k) != f2p(hf)[k]}
-        ok(len(f2p(hf)) == 3 and cambian == {'dist/dasp/profesorado/index.html', 'dist/dasp/profesorado/evaluaciones/index.html'},
-           f'de las 3 páginas F2 de DASP cambian el mapa y Mis evaluaciones, que leen los textos del catálogo; la calculadora bloqueada no los lleva ({sorted(cambian)})')
+        ok(len(f2p(hf)) == 3 and cambian == set(f2p(hf)),
+           f'solo cambian las 3 páginas F2 de DASP, que sí leen el catálogo ({sorted(cambian)})')
         ok(rcp.returncode == 0 and len(labp(hf)) >= 6 * 4 + 1 and labp(hcp) == labp(hf),
            f'los laboratorios de DASP no consumen su catálogo curricular: alterar dasp.json no cambia ninguno de sus {len(labp(hf))} artefactos {rcp.stderr[-200:] if rcp.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-rd659-2023/dasp.json'), catp)   # se restaura el archivo en la copia temporal
@@ -240,7 +240,7 @@ try:
         ok(rcz.returncode == 0 and len(labz(hf)) >= 5 * 4 + 1 and labz(hcz) == labz(hf),
            f'los laboratorios de DESD no consumen su catálogo curricular: alterar desd.json no cambia ninguno de sus {len(labz(hf))} artefactos {rcz.stderr[-200:] if rcz.returncode else ""}')
         shutil.copy(os.path.join(D, 'src/curriculo/clm-d82-2022/desd.json'), catz)   # se restaura el archivo en la copia temporal
-    ok(not os.path.exists(os.path.join(T, 'completo/dist/descargas/DASP_plantilla_evaluacion_criterios.xlsx')), 'DASP no publica plantilla .xlsx: el cálculo de FP sigue bloqueado (EV-D2)')
+    ok(not os.path.exists(os.path.join(T, 'completo/dist/descargas/DASP_plantilla_evaluacion_criterios.xlsx')), 'DASP no publica plantilla .xlsx: la de FP está pendiente (EV-D2)')
     for sid in ('pror', 'tecd', 'desd', 'dasp'):
         ok(sorted(os.listdir(os.path.join(T, f'completo/dist/{sid}/profesorado'))) == ['avisos', 'calculadora', 'evaluaciones', 'index.html'], f'{sid.upper()} genera su F2 (mapa curricular, calculadora, Mis evaluaciones y avisos) sin vista PAU')
     ok(os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/index.html')) and not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/pau')),

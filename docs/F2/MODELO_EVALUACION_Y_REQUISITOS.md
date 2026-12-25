@@ -304,6 +304,7 @@ No ejecutar todo como un único cambio transversal. Dividir en entregas pequeña
 - **Nota entera:** va de 1 a 10 sin decimales (art. 25.4). La norma consultada no fija el redondeo: el docente elige entre el entero más próximo (opción inicial) y truncar, y se le avisa cuando la elección cambia la nota.
 - **Pérdida de la evaluación continua (Orden 55/2026):** prueba completa de todos los RA, sin notas ni RA superados anteriores. No se guarda que se aplicó. La norma consultada no aclara qué pasa con un RA ya superado: que entre también es una decisión del profesor.
 - **RA para la empresa:** el docente indica cuáles se exigen y se informa de los que faltan.
+- **Interfaz (`src/f2/calculadora_fp.js`, `caso_fp.js`, `evaluaciones_fp.json`):** calculadora por RA y Mis evaluaciones con resumen, CSV y copia de FP. Solo se generan para catálogos con RA; el modelo de FP sobre otro catálogo sigue bloqueado. No hay plantilla `.xlsx` ni libro Excel de FP todavía.
 - **Formato:** `educapp.caso-fp.v1`, propio de FP y sin datos del alumnado. `educapp.caso.v1` no cambia y no hay migración.
 - Las órdenes se leyeron en la versión HTML del DOCM con una herramienta que resume; no es un cotejo literal.
 
@@ -326,7 +327,7 @@ No ejecutar Fases B–E por el hecho de documentar o aprobar la Fase A. Cada fas
 | EV-C2 · ponderación directa o jerárquica (vista derivada) | #69 | `4008177` | [48804697157](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48804697157) SUCCESS |
 | EV-D1 · nota parcial sobre lo evaluado | #71 | `1782d1f` | [48814840536](https://github.com/jccmtecnologia/Tecnologia/actions/runs/48814840536) SUCCESS |
 | EV-B2 · cambio explícito de modelo en el escenario (`caso.v2`) | — | Aplazada | Cuando exista un segundo modelo aplicable al mismo catálogo |
-| EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | En curso | Reabierta el 25-12-2026: núcleo de cálculo (`fp.js`, `test_fp`); falta la interfaz, así que la calculadora de FP sigue bloqueada |
+| EV-D2 · FP (estados de RA, no reevaluar, pérdida de evaluación continua) | — | En curso | Reabierta el 25-12-2026: núcleo (`test_fp`), calculadora y Mis evaluaciones (`test_fp_web`). Falta la plantilla `.xlsx` de FP |
 
 Estado de los criterios de aceptación globales (§11):
 
@@ -340,7 +341,7 @@ Estado de los criterios de aceptación globales (§11):
 | 6 | Mismo resultado en ambos modos | Cumplido (EV-C1: resultado idéntico del motor en 120 casos; EV-C2: navegador) |
 | 7 | Pendientes ≠ 0 | Cumplido (motor y EV-D1) |
 | 8 | Parciales con incluidos y excluidos | Cumplido (EV-D1) |
-| 9–11 | Reglas FP (todos los RA, no reevaluar, pérdida de evaluación continua) | Aplazado (EV-D2). Mientras tanto, la calculadora queda bloqueada para el modelo FP (EV-B1) |
+| 9–11 | Reglas FP (todos los RA, no reevaluar, pérdida de evaluación continua) | Cumplido (EV-D2, 25-12-2026): `test_fp` y `test_fp_web`. Los RA superados tampoco se conservan en la prueba completa, por decisión del profesor |
 | 12 | Trazabilidad de actividades y evidencias | No incluido en EV-A … EV-D1: requiere un modelo de actividades y una decisión propia |
 | 13 | Sin regresiones en F1 ni en F2 | Cumplido: suite global en verde en cada PR antes de fusionar |
 | 14 | Prueba obligatoria ausente → FAIL | Cumplido: `test_all.sh` y mapa del selector (`test_seleccionar_pruebas`) |
@@ -393,5 +394,5 @@ Las fuentes normativas y enlaces de apoyo están documentados en [EVALUACION_NOR
 ---
 
 **Decisión funcional:** flexibilidad de ponderación jerárquica/directa y selección automática del modelo por asignatura–curso, aprobadas como dirección de producto.  
-**Estado técnico:** EV-A, EV-B1, EV-C1, EV-C2 y EV-D1 implementadas y fusionadas (§10.1); EV-B2 aplazada; EV-D2 en curso (núcleo de FP, sin interfaz).  
+**Estado técnico:** EV-A, EV-B1, EV-C1, EV-C2 y EV-D1 implementadas y fusionadas (§10.1); EV-B2 aplazada; EV-D2 implementada, salvo la plantilla `.xlsx` de FP.  
 **Autorización de fusión/publicación:** no concedida.

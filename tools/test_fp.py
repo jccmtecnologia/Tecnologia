@@ -3,7 +3,7 @@
 
 Especificación: docs/F2/MODELO_EVALUACION_Y_REQUISITOS.md §6.3, §10 (EV-D2) y §11 (criterios 9-11). Sin navegador ni build: node y Python.
 
-1. Estático: sin DOM, almacenamiento, red, reloj ni azar; ninguna página lo incluye todavía (la interfaz llega en otra PR).
+1. Estático: sin DOM, almacenamiento, red, reloj ni azar; solo lo llevan la calculadora y Mis evaluaciones de DASP.
 2. Casos escritos a mano con el catálogo real de DASP: tope de 4, redondeo elegido por el docente con su aviso, RA superado que
    conserva su nota, prueba completa por pérdida de la evaluación continua, RA para la empresa, pendientes que no son 0.
 3. Formato educapp.caso-fp.v1: alteraciones rechazadas; caso.v1 no se confunde con él.
@@ -27,7 +27,7 @@ prohibidos = ['window', 'document', 'localStorage', 'sessionStorage', 'indexedDB
 ok(not [p for p in prohibidos if p in codigo], 'fp.js: sin DOM, almacenamiento, red, reloj, azar ni importaciones')
 dist = os.path.join(D, 'dist')
 usan = [os.path.relpath(os.path.join(b, f), D) for b, _, fs in os.walk(dist) for f in fs if f.endswith('.html') and 'F2_FP=' in open(os.path.join(b, f), encoding='utf-8', errors='ignore').read()]
-ok(not usan, f'ninguna página publicada incluye todavía el núcleo de FP {usan[:2]}')
+ok(not os.path.isdir(dist) or sorted(usan) == ['dist/dasp/profesorado/calculadora/index.html', 'dist/dasp/profesorado/evaluaciones/index.html'], f'solo la calculadora y Mis evaluaciones de DASP llevan el núcleo de FP {usan[:4]}')
 
 CAT = json.load(open(os.path.join(D, 'src', 'curriculo', 'clm-rd659-2023', 'dasp.json'), encoding='utf-8'))
 CRIT = [{'id': e['id'], 'grupo': e['padre']} for e in CAT['elementos'] if e['tipo'] == 'criterio']
