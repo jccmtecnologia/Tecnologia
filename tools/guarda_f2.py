@@ -3,7 +3,7 @@
 
 Regla original (PR-03, F2.3): una PR de F2 no modifica el núcleo ni el simulacro PAU (src/core, asignatura.json,
 src/tei2/pau, fixtures, lab.json), y la página del profesorado no cambia a la vez que sus datos de origen
-(src/curriculo, src/<asignatura>/f2 de TI II, TI I, DSDO, PROR y TECD).
+(src/curriculo, src/<asignatura>/f2 de TI II, TI I, DSDO, PROR, TECD y DESD).
 
 La versión anterior comparaba el árbol con origin/main (diff de dos puntos) en cualquier rama, de modo que una PR
 de F1 que cambia legítimamente src/core/js/pau.js o pau_store.js fallaba en test_profesorado. Ahora:
@@ -22,7 +22,7 @@ import os, subprocess
 
 # rutas de F2 (cualquier cambio aquí convierte la rama en una rama de F2 para la guarda)
 F2_PAGINA = ('src/f2/',)
-F2_DATOS = ('src/curriculo/', 'src/tei2/f2/', 'src/dsdo/f2/', 'src/tei1/f2/', 'src/pror/f2/', 'src/tecd/f2/')   # DSDO-7, TIN1, PROR y TECD: correspondencias curriculares y avisos
+F2_DATOS = ('src/curriculo/', 'src/tei2/f2/', 'src/dsdo/f2/', 'src/tei1/f2/', 'src/pror/f2/', 'src/tecd/f2/', 'src/desd/f2/')   # DSDO-7, TIN1, PROR, TECD y DESD: correspondencias curriculares y avisos
 F2_OTRAS = ('tools/test_profesorado.py', 'tools/validar_curriculo.py', 'tools/validar_correspondencias.py', 'tools/test_curriculo.py',
             'tools/guarda_f2.py', 'tools/test_guarda_f2.py', 'docs/F2/', 'docs/F2_')
 # rutas protegidas del núcleo y de PAU (F1): una rama de F2 no puede tocarlas.
