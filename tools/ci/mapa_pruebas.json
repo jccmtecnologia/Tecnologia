@@ -1026,6 +1026,7 @@
       ],
       "tests": [
         "test_profesorado",
+        "test_modelo_evaluacion",
         "test_dsdo_f2",
         "test_eso_f2"
       ]

@@ -221,7 +221,7 @@ class SelectorRulesTests(unittest.TestCase):
 
     def test_mixed_docs_and_f2_is_union_not_docs_noop(self):
         p = self.plan(["docs/nota.md", "src/f2/profesorado.js"])
-        self.assertEqual(set(p["selected_tests"]), {"test_profesorado", "test_dsdo_f2", "test_eso_f2"})
+        self.assertEqual(set(p["selected_tests"]), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_modelo_evaluacion"})
         self.assertEqual(p["status"], "SELECCION_SELECTIVA_PROPUESTA")
 
     def test_unknown_route_forces_global_and_indeterminate(self):
@@ -918,7 +918,7 @@ class MotorEvaluacionF2Tests(unittest.TestCase):
     def test_profesorado_sigue_en_a16(self):
         rule, tests, unknown = match_rule("src/f2/profesorado.js", DATA)
         self.assertEqual(rule["id"], "A16")
-        self.assertEqual(set(tests), {"test_profesorado", "test_dsdo_f2", "test_eso_f2"})   # DSDO-7: el mapa curricular de DSDO usa profesorado.js
+        self.assertEqual(set(tests), {"test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_modelo_evaluacion"})   # DSDO-7: el mapa curricular de DSDO usa profesorado.js; el de FP, profesorado_fp.json
     def test_catalogo_de_inclusion_en_a24(self):
         """M6-C2: src/f2/inclusion.json alimenta la hoja Inclusión del libro: lo cubren las pruebas del motor F2 (A24), no solo profesorado."""
         rule, tests, unknown = match_rule("src/f2/inclusion.json", DATA)

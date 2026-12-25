@@ -5,6 +5,7 @@
 - Ambas páginas muestran el modelo activo y su origen.
 - Con el modelo «pendiente» o sin cálculo disponible (FP, hasta la Fase D) la calculadora queda bloqueada:
   sin motor, sin caso, sin plantilla .xlsx; Mis evaluaciones avisa y conserva sus datos.
+- El mapa curricular usa RA en lugar de competencias solo en los catálogos de FP (src/f2/profesorado_fp.json).
 - Los casos (educapp.caso.v1) no cambian de formato: el modelo se deduce del catálogo que ya llevan.
 
 Pruebas puras sobre las funciones de build.py (sin navegador), más el contraste con dist/ ya generado por build.py.
@@ -110,6 +111,25 @@ try:
     # 4. Formato de caso sin cambios (EV-B2 aplazada)
     ok("const ESQUEMA='educapp.caso.v1'" in CASO and "'modelo'" not in CASO,
        'el caso sigue en educapp.caso.v1, sin campo de modelo')
+
+    # 4 bis. Mapa curricular para FP: RA en lugar de competencias, solo en catálogos con resultados de aprendizaje
+    PROF = B.rd(B.SRC, 'f2', 'profesorado.js')
+    cats = {sid: json.loads(B.rd(B.SRC, 'curriculo', *r)) for sid, r in (
+        ('dasp', ('clm-rd659-2023', 'dasp.json')), ('tei1', ('clm-d83-2022', 'ti1.json')), ('tei2', ('clm-d83-2022', 'ti.json')), ('dsdo', ('clm-d83-2022', 'dsdo.json')),
+        ('pror', ('clm-d82-2022', 'pror.json')), ('tecd', ('clm-d82-2022', 'tecd.json')), ('desd', ('clm-d82-2022', 'desd.json')))}
+    ok([sid for sid, c in cats.items() if B.es_catalogo_fp(c)] == ['dasp'], 'solo el catálogo de DASP se trata como FP')
+    fp_js, sust = B.codigo_profesorado_fp(PROF, 'dasp'), json.loads(B.rd(B.SRC, 'f2', 'profesorado_fp.json'))['sustituciones']
+    ok(all(PROF.count(x['de']) == 1 for x in sust) and 'F2_DASP_' in fp_js and 'F2_TEI2_' not in fp_js
+       and not any(t in fp_js for t in ('competencias específicas', 'Competencia específica', "'Bloque de saberes: '")),
+       f'mapa de FP: las {len(sust)} sustituciones se aplican una vez y no quedan textos del modelo competencial')
+    try:
+        B.codigo_profesorado_fp(PROF.replace(sust[1]['de'], ''), 'dasp')
+        ok(False, 'mapa de FP: si profesorado.js cambia y una sustitución no encaja, el build se detiene')
+    except SystemExit as e:
+        ok('aparece 0 veces' in str(e), 'mapa de FP: si profesorado.js cambia y una sustitución no encaja, el build se detiene')
+    pagina = B.build_profesorado(SUBJ, SDIR)
+    ok(f'<script>{PROF}</script>' in pagina and 'Todos los bloques' in pagina and 'todavía no disponible' not in pagina,
+       'TI II: el mapa embebe profesorado.js sin cambios')
 
     # 5. dist/ generado por build.py
     dist_calc = os.path.join(D, 'dist', SID, 'profesorado', 'calculadora', 'index.html')

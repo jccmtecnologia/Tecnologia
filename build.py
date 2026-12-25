@@ -468,6 +468,21 @@ def build_avisos(subj, sdir, d):
             '<script type="application/json" id="f2-avisos">' + js({'sid': d['sid'], 'avisos': [{k: a[k] for k in ('id', 'lab', 'tipo', 'h')} for a in d['avisos']]}).replace('<', '\\u003c') + '</script>\n'
             f'<script>{code}</script>\n<script>{fx_js}</script>\n<script>{settings_code}</script>\n</body></html>\n')
 
+def es_catalogo_fp(cat):
+    """Un catálogo es de FP si sus criterios dependen de resultados de aprendizaje (RA) en lugar de competencias específicas."""
+    return any(e.get('tipo') == 'resultado-aprendizaje' for e in cat['elementos'])
+
+def codigo_profesorado_fp(code, sid):
+    """Código de la página del profesorado para FP: profesorado.js con las sustituciones de src/f2/profesorado_fp.json. Cada texto
+    de origen debe aparecer exactamente una vez; si no, el build se detiene. Las demás asignaturas no pasan por aquí."""
+    fp = json.loads(rd(SRC, 'f2', 'profesorado_fp.json'))
+    if fp.get('esquema') != 'educapp.f2.profesorado-fp.v1' or not fp.get('sustituciones'): sys.exit('F2.3: src/f2/profesorado_fp.json no es válido')
+    for x in fp['sustituciones']:
+        n = code.count(x['de'])
+        if n != 1: sys.exit(f'F2.3: src/f2/profesorado_fp.json: «{x["motivo"]}»: el texto de origen aparece {n} veces en profesorado.js (debe ser 1)')
+        code = code.replace(x['de'], x['a'].replace('{SID}', sid.upper()))
+    return code
+
 def build_profesorado(subj, sdir):
     """Página estática tei2/profesorado/ (F2.3). Solo existe si la asignatura tiene src/<asignatura>/f2/correspondencias.json.
     Embebe sin transformar el catálogo curricular (src/curriculo/<norma>/<materia>.json, deducido del id de los elementos)
@@ -502,6 +517,9 @@ def build_profesorado(subj, sdir):
     # DSDO-7: en las asignaturas sin PAU, el código del bloque se presenta como «Bloque de saberes» (TI II no cambia: no lleva la marca)
     if not subj.get('pau'): datos['meta']['sinPAU'] = True
     css, code = rd(SRC, 'f2', 'profesorado.css'), rd(SRC, 'f2', 'profesorado.js')
+    fp = es_catalogo_fp(cat)   # FP (DASP): RA en lugar de competencias y bloques; el resto de asignaturas no cambia
+    if fp: code = codigo_profesorado_fp(code, subj['id'])
+    calc_disponible = modelo_motor(cat_id, 'F2.3')['disponible'] if fp else True
     # Fuentes oficiales (PR-B): la misma ventana y el mismo componente común (src/core/css/fuentes.css, ya dentro de CSS_PORTAL, y
     # src/core/js/fuentes.js: solo abre y cierra el <dialog>, sin almacenamiento ni red). Sin «Fuentes de consulta»: esta página no
     # es una asignatura ni un laboratorio.
@@ -522,11 +540,13 @@ def build_profesorado(subj, sdir):
             f'<header>\n{theme_widget}<p class="crumb"><a href="../?educapp_context=f2">← {esc(subj["name"])}</a></p>\n<h1>Profesorado · Mapa curricular de los laboratorios</h1>\n'
             f'<p>{esc(subj["name"])} · {esc(subj["course"])} · {esc(subj["region"])}. Consulta el currículo y las correspondencias propuestas entre sus criterios '
             'y las actividades de los laboratorios, con sus límites. No es un cuaderno de evaluación ni sustituye a EducamosCLM. No guarda datos funcionales ni envía información; solo conserva en este dispositivo tus preferencias de apariencia.</p>\n'
-            '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
-            'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n'
+            + ('<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación por criterios</a> · nota a partir de los criterios y horquillas '
+               'por criterio para una nota objetivo (propuestas para el docente, sin guardar datos).</p>\n</header>\n' if calc_disponible else
+               '<p class="calc-link"><a href="calculadora/">🧮 Calculadora de evaluación</a> · todavía no disponible para FP: el cálculo por resultados '
+               'de aprendizaje está en preparación.</p>\n</header>\n') +
             '<main id="contenido" tabindex="-1">\n<div class="print-only"><p id="impreso"></p></div>\n'
             '<section class="tools no-print" aria-label="Filtros, impresión y exportación">\n<div class="filters">\n'
-            + f('f-criterio', 'Criterio', 'Todos los criterios') + f('f-bloque', 'Bloque', 'Todos los bloques') + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
+            + f('f-criterio', 'Criterio', 'Todos los criterios') + (f('f-bloque', 'Resultado de aprendizaje', 'Todos los RA') if fp else f('f-bloque', 'Bloque', 'Todos los bloques')) + f('f-lab', 'Laboratorio', 'Todos los laboratorios')
             + f('f-estado', 'Estado de la correspondencia', 'Todos los estados') +
             '<label for="f-q">Buscar<input id="f-q" type="search" autocomplete="off" placeholder="Texto, código o identificador"></label>\n</div>\n'
             '<div class="actions"><button class="btn" type="button" id="f-limpiar">Quitar filtros</button>'
@@ -595,7 +615,7 @@ def datos_motor(subj, sdir, etq):
     if errs: sys.exit(f'{etq}: catálogo no válido:\n  ' + '\n  '.join(errs))
     campos = lambda e: {k: e.get(k) for k in ('id', 'codigo', 'padre', 'texto')}
     datos = {'catalogo': {'id': cat['id'], 'version': cat['version'], 'estado': cat['estado']},
-             'competencias': [campos(e) for e in cat['elementos'] if e['tipo'] == 'competencia'],
+             'competencias': [campos(e) for e in cat['elementos'] if e['tipo'] in ('competencia', 'resultado-aprendizaje')],   # en FP, los RA
              'criterios': [campos(e) for e in cat['elementos'] if e['tipo'] == 'criterio'],
              'meta': {'catalogoRuta': os.path.relpath(kp, ROOT).replace(os.sep, '/'), 'huella': hashlib.sha256(cat_b).hexdigest()[:12]}}
     if not datos['criterios']: sys.exit(f'{etq}: el catálogo {cat_id} no tiene criterios')
