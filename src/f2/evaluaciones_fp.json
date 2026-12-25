@@ -1,0 +1,44 @@
+{
+ "esquema": "educapp.f2.sustituciones-fp.v1",
+ "nota": "Partes de src/f2/evaluaciones.js que cambian en las páginas de FP. build.py las aplica solo en esas páginas y se detiene si un texto de origen no aparece exactamente una vez. «desde»/«hasta» sustituyen el tramo que empieza en el primero y termina justo antes del segundo. Las demás asignaturas embeben evaluaciones.js sin cambios.",
+ "sustituciones": [
+  {
+   "motivo": "el escenario de FP (F2_CASO_FP) ocupa el lugar de F2_CASO y del motor competencial; sin libro Excel todavía",
+   "de": "const M=window.F2_MOTOR, C=window.F2_CASO, A=window.F2_ALMACEN, K=window.F2_COPIA, P=window.F2_PESOS, L=window.F2_LIBRO;",
+   "a": "const C=window.F2_CASO_FP.crear(D,window.F2_FP,window.F2_CASO), A=window.F2_ALMACEN, K=window.F2_COPIA, L=null;"
+  },
+  {
+   "motivo": "sin códigos ni pesos por competencia",
+   "desde": "const COD=new Map(",
+   "hasta": "const $=id=>document.getElementById(id);",
+   "a": ""
+  },
+  {
+   "motivo": "resumen con las reglas de FP",
+   "desde": "function resumen(caso){",
+   "hasta": "const abrirHref=",
+   "a": "const resumen=C.resumen;\n"
+  },
+  {
+   "motivo": "CSV de FP",
+   "de": "  const ctx={escs:st.escs,D,M,C,ids:IDS};\n",
+   "a": ""
+  },
+  {
+   "motivo": "CSV de FP",
+   "de": "tipo==='resumen'?K.csvResumen(ctx):K.csvDetalle(ctx)",
+   "a": "tipo==='resumen'?C.csvResumen(st.escs,K):C.csvDetalle(st.escs,K)"
+  },
+  {
+   "motivo": "detalle por RA en lugar de por competencia",
+   "desde": "  if(res.ok&&tipo==='esc'){\n    const fij=",
+   "hasta": "  const clave=tipo+':'+r.id;\n  const nombre=",
+   "a": "  if(res.ok)C.detalle(caso,tipo).forEach(t=>detalle.push(h('p',{class:'muted',text:t})));\n"
+  },
+  {
+   "motivo": "qué contiene una configuración de FP",
+   "de": "'Configuración guardada (solo pesos e interpretación).'",
+   "a": "'Configuración guardada (solo pesos, redondeo y RA para la empresa).'"
+  }
+ ]
+}

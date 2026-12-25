@@ -33,6 +33,7 @@
     "test_motor_evaluacion",
     "test_pesos",
     "test_fp",
+    "test_fp_web",
     "test_calculadora",
     "test_plantilla",
     "test_evaluaciones",
@@ -295,6 +296,13 @@
       "id": "test_fp",
       "path": "tools/test_fp.py",
       "scope": "F2 · núcleo de evaluación por resultados de aprendizaje para FP (EV-D2)",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_fp_web",
+      "path": "tools/test_fp_web.py",
+      "scope": "F2 · calculadora y Mis evaluaciones de FP en el navegador (EV-D2, datos de DASP)",
       "required": true,
       "dependencies": []
     },
@@ -999,7 +1007,8 @@
         "test_fuentes",
         "test_profesorado",
         "test_fuentes_enlaces",
-        "test_dasp_f2"
+        "test_dasp_f2",
+        "test_fp_web"
       ]
     },
     {
@@ -1029,7 +1038,9 @@
       "patterns": [
         "src/f2/motor/",
         "src/f2/calculadora.",
-        "src/f2/evaluaciones."
+        "src/f2/evaluaciones.",
+        "src/f2/calculadora_fp.",
+        "src/f2/evaluaciones_fp."
       ],
       "exact": [
         "tools/gen_libro_xlsx.js",
@@ -1040,6 +1051,7 @@
         "test_motor_evaluacion",
         "test_pesos",
         "test_fp",
+        "test_fp_web",
         "test_calculadora",
         "test_plantilla",
         "test_evaluaciones",
@@ -1307,6 +1319,7 @@
       ],
       "tests": [
         "test_dasp_f2",
+        "test_fp_web",
         "test_profesorado",
         "test_portales_docencia",
         "test_aislamiento",
@@ -1728,6 +1741,7 @@
       "test_motor_evaluacion",
       "test_pesos",
       "test_fp",
+      "test_fp_web",
       "test_calculadora",
       "test_plantilla",
       "test_evaluaciones",

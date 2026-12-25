@@ -46,7 +46,7 @@ if os.path.isdir(DIST):
                  for dd, _, fs in os.walk(raiz) for f in fs if f.endswith('.html') and 'G.F2_MOTOR=' in open(os.path.join(dd, f), encoding='utf-8', errors='ignore').read())
     # DSDO-7: cualquier asignatura con src/<asignatura>/f2/correspondencias.json tiene calculadora y Mis evaluaciones
     ok(con == sorted(f'dist/{sid}/profesorado/{p}/index.html' for sid in json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['subjects']
-       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones') if (sid, p) != ('dasp', 'calculadora')),   # DASP (FP): calculadora bloqueada, sin motor, hasta EV-D2
+       if os.path.exists(os.path.join(D, 'src', sid, 'f2', 'correspondencias.json')) for p in ('calculadora', 'evaluaciones') if sid != 'dasp'),   # DASP (FP) usa su propio núcleo (fp.js, EV-D2)
        f'build: el motor solo está en la calculadora y en Mis evaluaciones de las asignaturas con F2 {con[:4]}')
 else:
     print('· build: no hay dist/ (se genera con build.py); se omite la comprobación de páginas')

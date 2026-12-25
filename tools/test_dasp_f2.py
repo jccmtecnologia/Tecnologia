@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""F2 de DASP (Formación Profesional): mapa curricular por resultados de aprendizaje (RA), con la calculadora todavía bloqueada.
+"""F2 de DASP (Formación Profesional): mapa curricular por resultados de aprendizaje (RA), con la calculadora de FP (su uso se prueba en test_fp_web).
 
 A. Sin navegador: catálogo publicado; las 45 correspondencias, una por criterio, en el laboratorio de su RA y en estado «propuesta»; el
    validador rechaza 7 alteraciones, entre ellas confundir el criterio «a» de un RA con el de otro; las páginas embeben los datos sin
-   transformar; sin motor, sin plantilla; sustituciones de src/f2/profesorado_fp.json ausentes en las demás asignaturas; tabla docente.
+   transformar; sin motor competencial ni plantilla; sustituciones de src/f2/profesorado_fp.json ausentes en las demás asignaturas; tabla docente.
 B. Con navegador: resumen, filtros por RA, laboratorio y criterio, códigos «1.a» en pantalla y en los CSV, sin textos de competencias,
-   bloques, saberes ni PAU; calculadora bloqueada; Mis evaluaciones avisa; sin errores, peticiones externas ni desbordamiento a 360 px.
+   bloques, saberes ni PAU; calculadora y Mis evaluaciones cargan; sin errores, peticiones externas ni desbordamiento a 360 px.
 Usa dist/ generado por build.py. SHOTS=1 guarda capturas en shots/dasp_f2_*."""
 import copy, csv, io, json, os, re, subprocess, sys, time
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,9 +56,9 @@ def sin_navegador():
     malos = [a for a, d, k in neg if not any(k in e for e in validar_corr(d, CAT, SUBJ, LABS))]; ok(not malos, f'el validador rechaza {len(neg)} alteraciones {malos}')
     HP, DP = emb('dasp/profesorado/index.html', 'f2-datos'); HC, DC = emb('dasp/profesorado/calculadora/index.html', 'f2-calc'); HE, DE = emb('dasp/profesorado/evaluaciones/index.html', 'f2-eval')
     ok(DP.get('correspondencias') == CORR and [campos(e) for e in DP.get('catalogo', {}).get('elementos', [])] == [campos(e) for e in CAT['elementos']] and set(DP.get('laboratorios', {})) == set(LABS), 'el mapa embebe sin transformar catálogo, correspondencias y 6 laboratorios')
-    ok('id="modelo-bloqueo"' in HC and 'data-modelo="fp_resultados_aprendizaje" data-disponible="no"' in HC and not DC and 'F2_MOTOR=' not in HC and not os.path.exists(os.path.join(DIST, 'descargas', 'DASP_plantilla_evaluacion_criterios.xlsx')), 'calculadora bloqueada: sin motor, sin datos y sin plantilla')
-    ok('id="modelo-bloqueo"' in HE and [e['id'] for e in DE.get('competencias', [])] == [e['id'] for e in RA] and DE.get('modelo', {}).get('disponible') is False, 'Mis evaluaciones avisa del bloqueo y agrupa los criterios por RA')
-    ok('todavía no disponible para FP' in HP, 'el mapa avisa de que la calculadora aún no está disponible')
+    ok('id="modelo-bloqueo"' not in HC and 'data-modelo="fp_resultados_aprendizaje" data-disponible="si"' in HC and len(DC.get('criterios', [])) == N and 'F2_MOTOR=' not in HC + HE and 'F2_FP=' in HC and 'F2_FP=' in HE and not os.path.exists(os.path.join(DIST, 'descargas', 'DASP_plantilla_evaluacion_criterios.xlsx')), 'calculadora y Mis evaluaciones con el núcleo de FP, sin el motor competencial y sin plantilla .xlsx')
+    ok('id="modelo-bloqueo"' not in HE and [e['id'] for e in DE.get('competencias', [])] == [e['id'] for e in RA] and DE.get('modelo', {}).get('disponible') is True, 'Mis evaluaciones: modelo disponible y criterios agrupados por RA')
+    ok('Calculadora de evaluación por resultados de aprendizaje' in HP and 'no disponible' not in HP, 'el mapa enlaza la calculadora de FP')
     base = rd('src', 'f2', 'profesorado.js'); otras = [s for s in ('tei1', 'tei2', 'dsdo', 'pror', 'tecd', 'desd') if f'<script>{base}</script>' not in open(os.path.join(DIST, s, 'profesorado', 'index.html'), encoding='utf-8').read()]
     ok(not otras and f'<script>{base}</script>' not in HP, f'las otras seis asignaturas embeben profesorado.js sin cambios; solo DASP lleva la versión de FP {otras}')
     f = re.search(r'<tr data-code="DASP".*?</tr>', open(os.path.join(DIST, 'Docencia', 'F2', 'index.html'), encoding='utf-8').read(), re.S); f = f.group(0) if f else ''
@@ -94,10 +94,10 @@ def con_navegador(b):
     f = leer(pg.evaluate("F2PROF.csvCurriculo('x')")); ok(len(f) == 52 and {x[7] for x in f[1:] if x[6] == 'criterio'} == CODIGOS, 'CSV del currículo: 6 RA y 45 criterios')
     with pg.expect_download() as d: pg.click('[data-csv=scorm]')
     ok(d.value.suggested_filename.startswith('F2_DASP_scorm_'), f'nombre del CSV: {d.value.suggested_filename[:22]}')
-    pg.goto(U + 'calculadora/'); t = pg.locator('main').inner_text(); ok('Cálculo bloqueado' in t and pg.locator('main input').count() == 0, 'calculadora: explica el bloqueo y no ofrece campos')
+    pg.goto(U + 'calculadora/'); t = pg.locator('main').inner_text(); ok('Cálculo bloqueado' not in t and pg.locator('[id^=vc-]').count() == N, 'calculadora: un campo de nota por criterio')
     if SHOTS: pg.screenshot(path=os.path.join(D, 'shots', 'dasp_f2_calculadora.png'))
     pg.goto(U + 'evaluaciones/'); pg.wait_for_timeout(500); ks = pg.evaluate('Object.keys(localStorage)')
-    ok('Cálculo bloqueado' in pg.locator('main').inner_text() and all(k.startswith(('educapp.f2.motor.', 'plat.')) for k in ks), f'Mis evaluaciones avisa y solo usa sus claves {ks[:3]}')
+    ok('Cálculo bloqueado' not in pg.locator('main').inner_text() and all(k.startswith(('educapp.f2.motor.', 'plat.')) for k in ks), f'Mis evaluaciones carga y solo usa sus claves {ks[:3]}')
     if SHOTS: pg.screenshot(path=os.path.join(D, 'shots', 'dasp_f2_evaluaciones.png'))
     ok(not errs and not [r for r in reqs if not r.startswith((f'http://localhost:{PORT}/', 'data:', 'blob:'))], f'sin errores de consola ni peticiones externas {errs[:2]}')
     mv = b.new_page(viewport={'width': 360, 'height': 740}); des = {}
