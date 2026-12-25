@@ -108,7 +108,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 
 | Prueba | Scope / módulo | Nivel | Qué valida (resumen) | Requisitos | Puerto | s (CI) | ✔ |
 |---|---|---|---|---|---|---|---|
-| `test_curriculo` | Catálogo TIN2 F2.1 y correspondencias F2.2 | N1/N2 | Reglas específicas del catálogo TEI II y las correspondencias propuestas: recuentos, cotejo, criterio 3.1 sin correspondencia y coherencia de los validadores. | — | — | — | — |
+| `test_curriculo` | Catálogo TIN2 F2.1 y correspondencias F2.2 | N1/N2 | Reglas específicas del catálogo TEI II y las correspondencias propuestas: recuentos, cotejo, criterio 3.1 sin correspondencia y coherencia de los validadores. Para FP (DASP), códigos con letra («1.a a 1.g») que se repiten en cada RA: 14 comprobaciones. | — | — | — | — |
 | `test_catalogos` | Cinco catálogos nuevos F2.1 (DESD, DSDO, PROR, TECD, DASP) | N1/N2 | Estructura, recuentos, IDs, fuentes, jerarquía, literalidad, estados y siete casos negativos; distingue 30 h estatales / 50 h autonómicas en DASP y conserva la anomalía de código de DESD. | — | — | — | 5 catálogos / 7 negativas |
 | `test_avisos_web` | Página de avisos, columna «Avisos» de `/Docencia/F2/` y botón en los laboratorios | N1/N3 | Contenido y etiqueta de tipo de cada aviso, filtros, marcas de «revisado» y su caducidad, teclado, almacenamiento, CSP, enlaces, sin JS y móvil; en cada laboratorio, solo sus avisos y solo con el contexto docente. | D B | 8902 | — | — |
 | `test_avisos` | Avisos para el profesorado (`src/<sid>/f2/avisos.json`) | N1 | Validador `tools/validar_avisos.py`: esquema, tipos, textos e identificadores; cada aviso apunta a un laboratorio, una pestaña y una parte o apartado que existen; todos los laboratorios tienen avisos; 14 casos negativos. | D | — | — | — |
@@ -116,7 +116,7 @@ Requisitos: **D** = `dist/` · **O** = `out/` · **B** = navegador (Playwright +
 | `test_modelo_evaluacion` | Modelo de evaluación en Calculadora y Mis evaluaciones (EV-B1) | N1/N3 | Resolución del modelo desde el inventario por el catálogo de la página; aviso visible del modelo y su origen; bloqueo de la calculadora con modelo `pendiente` o FP (sin motor, caso, datos ni plantilla; CSP coherente); Mis evaluaciones avisa y conserva sus datos; `educapp.caso.v1` sin cambios. | — | — | — | 2 modelos bloqueados + dist |
 | `test_pesos` | Núcleo de ponderación directa y jerárquica (EV-C1, `src/f2/motor/pesos.js`) | N1 | Pureza (vm sin DOM; azar prohibido), ejemplos normativos (20 % y 12 %), 15 casos de error, normalización solo explícita con aviso, grupo con peso 0, conversión en ambos sentidos sin cambio de efectivos (120 casos con semilla, contraste con fracciones exactas) y resultado idéntico del motor en ambos modos; catálogo real de TI II. EV-D1: corte parcial (nota sobre lo evaluado, pesos del corte, cobertura, exclusiones con motivo, 5 errores, contraste exacto y misma nota que el motor con todo evaluado). | — | — | — | 120 aleatorios + 20 negativas |
 | `test_fuentes` | Registro común F2 de fuentes | N1/N2/N3 | Valida 13 fuentes normalizadas, 22 aliases de los seis catálogos, estados separados, URLs HTTPS, equivalencia exacta y proyección legacy sin alterar el contrato `f2.curriculo.v1`. | — | — | — | 12 grupos |
-| `test_guarda_f2` | Guarda F2/F1 | N3 | Clasificación pura y repositorios git temporales: F1, F2, mixtos, sin referencia de main, sin ancestro común, modo estricto. | T + git | — | 0 | 31 |
+| `test_guarda_f2` | Guarda F2/F1 | N3 | Clasificación pura y repositorios git temporales: F1, F2, mixtos, sin referencia de main, sin ancestro común, modo estricto. | T + git | — | 0 | 49 |
 | `test_profesorado` | Página del profesorado F2.3 | N1/N2/N3 | Guarda F2/F1 sobre la rama, build sin `src/tei2/f2` (copia), CSP, sin almacenamiento (trampas), filtros, CSV, impresión, axe-core, móvil, service worker. | D B G T R | 8811 | 11 | 79 |
 | `test_tei1_f2` | F2 de Tecnología e Ingeniería I | N1/N2/N3 | Catálogo publicado, 17 correspondencias exactas, paridad con los siete `lab.json`, SCORM, mapa curricular, calculadora, Mis evaluaciones, plantilla y ausencia de vista PAU. | D | — | — | 17 criterios / 7 laboratorios |
 | `test_eso_f2` | F2 de las asignaturas de ESO (PROR, TECD y DESD) | N1/N2/N3 | Catálogo publicado, correspondencias por laboratorio con criterios compartidos, SCORM, mapa curricular con sus filtros, calculadora frente a Python, Mis evaluaciones, plantilla, móvil y ausencia de PAU. | D | **8903** | — | PROR: 14 parejas / 12 criterios; TECD: 21 / 16; DESD: 13 / 12 |
@@ -252,8 +252,8 @@ Ejecución de `sh tools/test_all.sh` en un árbol de trabajo limpio de `aae5b6a`
 | `test_convocatorias` | 45 | 130 | 0 |
 | `test_pau_v1` | 30 | 24 | 0 |
 | `test_makeexam` | 9 | 89 | 0 |
-| `test_curriculo` | 0 | (25 grupos OK) | 0 |
-| `test_guarda_f2` | 0 | 31 | 0 |
+| `test_curriculo` | 0 | (25 grupos y 14 comprobaciones de FP OK) | 0 |
+| `test_guarda_f2` | 0 | 49 | 0 |
 | `test_profesorado` | 12 | 79 | 0 |
 | `test_backup` | 12 | 47 | 0 |
 | **Total** | **1970** | **1104** | **0** |

@@ -10,6 +10,25 @@ OBJECTIVE={"objetiva-autoadministrada","objetiva-controlada"}
 EVIDENCE={"ninguna","objetiva-autoadministrada","objetiva-controlada"}
 MOTIVES={"fuera-de-plataforma","no-trabajado","solo-conocimiento"}
 CRITERION_RE=re.compile(r"(?<![\d.])(\d+)\.(\d+)(?:\s+a\s+(\d+)\.(\d+))?(?![\d.])",re.I)
+# FP: los criterios de un resultado de aprendizaje se designan con letra y se repiten en cada RA («1.a» = RA 1, criterio a)
+FP_CRITERION_RE=re.compile(r"(?<![\w.])(\d+)\.([a-z])(?:\s+a\s+(\d+)\.([a-z]))?(?!\w)")
+def parse_fp_codes(value):
+    """Como parse_criterion_codes, para catálogos con resultados de aprendizaje: «1.a a 1.g» → 1.a … 1.g."""
+    codes,errors=set(),[]
+    for match in FP_CRITERION_RE.finditer(str(value or "")):
+        ra,first,end_ra,end=match.groups()
+        if end is None: codes.add(f"{ra}.{first}")
+        elif end_ra!=ra: errors.append(f"intervalo entre resultados de aprendizaje distintos: {match.group(0)}")
+        elif end<first: errors.append(f"intervalo descendente: {match.group(0)}")
+        else: codes.update(f"{ra}.{chr(n)}" for n in range(ord(first),ord(end)+1))
+    return codes,errors
+def is_fp(elements):
+    """Un catálogo es de FP si tiene resultados de aprendizaje."""
+    return any(x.get("tipo")=="resultado-aprendizaje" for x in elements.values())
+def criterion_code(item,elements):
+    """Código único del criterio en su catálogo: el suyo y, si depende de un RA, precedido por el del RA."""
+    parent=elements.get(item.get("padre")) or {}
+    return f"{parent.get('codigo')}.{item.get('codigo')}" if parent.get("tipo")=="resultado-aprendizaje" else item.get("codigo")
 def parse_criterion_codes(value):
     """Expande códigos explícitos e intervalos inclusivos del campo criterio de lab.json."""
     text=str(value or "")
@@ -46,15 +65,17 @@ def validate(data,curriculum,assignment,labs):
     errors=[]
     if not isinstance(data,dict) or data.get("esquema")!="f2.correspondencias.v1": return ["esquema de correspondencias debe ser f2.correspondencias.v1."]
     elements={x.get("id"):x for x in curriculum.get("elementos",[]) if isinstance(x,dict)}
-    by_code={x.get("codigo"):x.get("id") for x in elements.values() if x.get("tipo")=="criterio"}
+    fp=is_fp(elements)
+    by_code={criterion_code(x,elements):x.get("id") for x in elements.values() if x.get("tipo")=="criterio"}
     ass_labs={x.get("id"):x for x in assignment.get("labs",[])}
     corr=data.get("correspondencias")
     if not isinstance(corr,list): return ["correspondencias debe ser una lista."]
     declared_by_lab={}
     for lab,meta in labs.items():
-        declared,parse_errors=parse_criterion_codes(meta.get("criterio",""))
+        declared,parse_errors=(parse_fp_codes if fp else parse_criterion_codes)(meta.get("criterio",""))
         declared_by_lab[lab]=declared
         errors.extend(f"{lab}: {message}" for message in parse_errors)
+        if fp: errors.extend(f"{lab}: el criterio {code} no existe en el catálogo." for code in sorted(declared-set(by_code)))
     seen_ids,seen_pairs,actual=set(),set(),{}
     for x in corr:
         if not isinstance(x,dict): errors.append("Cada correspondencia debe ser un objeto."); continue
@@ -95,7 +116,7 @@ def validate(data,curriculum,assignment,labs):
         if not isinstance(x.get("justificacion"),str) or not x["justificacion"].strip(): errors.append("Falta justificacion: "+str(ident))
         if x.get("codigoPAU")!=labs[lab].get("block"): errors.append("codigoPAU no coincide con block de lab.json: "+str(ident))
         declared=declared_by_lab.get(lab,set())
-        code=elements.get(element,{}).get("codigo")
+        code=criterion_code(elements.get(element,{}),elements)
         if code not in declared: errors.append(f"{lab}: criterio {code} no declarado en lab.json.")
         if "objetiva-controlada" in ev and ass_labs[lab].get("simulacro",True) is False: errors.append("objetiva-controlada solo se admite en laboratorios con simulacro: true: "+lab)
     for lab,meta in labs.items():
