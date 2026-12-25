@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F2 de DASP (Formación Profesional): mapa curricular por resultados de aprendizaje (RA), con la calculadora de FP (su uso se prueba en test_fp_web).
 
-A. Sin navegador: catálogo publicado; las 45 correspondencias, una por criterio, en el laboratorio de su RA y en estado «propuesta»; el
+A. Sin navegador: catálogo publicado; las 45 correspondencias, una por criterio, en el laboratorio de su RA y validadas por el docente; el
    validador rechaza 7 alteraciones, entre ellas confundir el criterio «a» de un RA con el de otro; las páginas embeben los datos sin
    transformar; sin motor competencial ni plantilla; sustituciones de src/f2/profesorado_fp.json ausentes en las demás asignaturas; tabla docente.
 B. Con navegador: resumen, filtros por RA, laboratorio y criterio, códigos «1.a» en pantalla y en los CSV, sin textos de competencias,
@@ -40,7 +40,7 @@ def sin_navegador():
     errs, _ = validar_cat(CAT); ok(not errs and CAT['estado'] == 'publicado' and len(RA) == 6 and set(IDS) == CODIGOS and len(CRIT) == N, f'catálogo publicado: 6 RA y 45 criterios {errs[:2]}')
     errs = validar_corr(CORR, CAT, SUBJ, LABS); ok(not errs, f'correspondencias válidas con el validador común {errs[:2]}')
     ok(sorted(cod(c['elemento']) for c in C) == sorted(CODIGOS) and all(c['actividad'] == 'lab:' + RAS[cod(c['elemento'])[0]][0] for c in C), 'una correspondencia por criterio, en el laboratorio de su RA')
-    ok(all(c['alcance'] == expected_coverage(c) and c['estado'] == 'propuesta' and c['validacion'] is None for c in C) and CORR['estado'] == 'borrador', 'alcance deducido y todas en estado «propuesta», sin validación docente atribuida')
+    ok(all(c['alcance'] == expected_coverage(c) and c['estado'] == 'validada' and c['validacion'] == {'fecha': '2026-12-25', 'persona': 'docente'} for c in C) and CORR['estado'] == 'publicado', 'alcance deducido y las 45 validadas por el docente el 25-12-2026, sin nombres')
     ok({cod(c['elemento']) for c in C if c['evidenciaPotencial'] == ['ninguna']} == SIN_OBJETIVA, 'el informe (2.g) y la memoria (6.j) no se presentan como evidencia objetiva: los valora el docente')
     rec = {cod(i) for s in CORR['scorm'] for i in s['recomendada']}; ok(rec == CODIGOS - SIN_OBJETIVA - SOLO_TEORIA, f'SCORM: {len(rec)} criterios recomendados, sin 2.g, 6.j, 5.c ni 5.g')
     ok(len({json.dumps(c['trabaja']) for c in C}) == len({c['justificacion'] for c in C}) == N, 'cada correspondencia explica lo suyo, sin textos repetidos')
@@ -87,6 +87,7 @@ def con_navegador(b):
         pg.locator('#tabs [role=tab]').nth(i).click(); pg.wait_for_timeout(60); todo += pg.evaluate("document.querySelector('main').textContent")
         if SHOTS: pg.screenshot(path=os.path.join(D, 'shots', f'dasp_f2_mapa_{i}.png'))
     mal = [p for p in ('ompetencia específica', 'ompetencias específicas', 'loque', 'aberes', 'PAU', 'undefined', 'null') if p in todo]
+    ok(todo.count('Validada el 2026-12-25 por docente') == 2 * N and 'propuestas que el docente aún no ha validado' not in todo, 'cada correspondencia muestra su validación y no queda el aviso de propuestas')
     ok(not mal and all(c['justificacion'] in todo for c in C) and todo.count('Resultado de aprendizaje: ') == 2 * N + 6, f'cinco vistas con las 45 justificaciones, sin términos de otro modelo {mal}')
     leer = lambda t: list(csv.reader(io.StringIO(t.lstrip('\ufeff')), delimiter=';'))
     f = leer(pg.evaluate("F2PROF.csvCorrespondencias(true,'x')")); i = f[0].index('criterio_codigo'); j = f[0].index('resultado_aprendizaje')
