@@ -26,7 +26,7 @@ La política común está en [ARQUITECTURA_MODULAR.md](ARQUITECTURA_MODULAR.md).
 3. Motor propio en cada laboratorio, con copias puntuales e independientes.
 4. Programación creativa con bloques propios y el programa equivalente en texto.
 5. Sin cuentas ni contraseñas reales. Donde haga falta, se podrá abrir una imagen propia, que se procesa en el navegador y no se envía ni se guarda. Solo la usa el laboratorio C.2.
-6. Catálogo publicado al cerrar F1. F2 se añadió el 25-12-2026; los avisos, después, con su validación.
+6. Catálogo publicado al cerrar F1. F2 y los avisos se añadieron el 25-12-2026.
 7. Seis fuentes de consulta en `src/desd/consulta.json`. La del Joint Research Centre está en inglés y figura como consulta ampliada.
 
 ## Laboratorio A · Aula virtual
@@ -198,3 +198,7 @@ Comparte temas con TECD (Programación y robótica: tortuga, app y robot), PROR 
 - Con esos datos, `build.py` genera el mapa curricular, la calculadora, «Mis evaluaciones» y la plantilla .xlsx.
 - Las simulaciones y los tests no ponen notas por criterio: la evidencia es autoadministrada.
 - Prueba: `tools/test_eso_f2.py` (puerto 8903, reglas A66 y A67, grupo `F2`).
+
+## Avisos para el profesorado
+
+`src/desd/f2/avisos.json` reúne lo que necesita revisión docente en los laboratorios: 47 avisos. Estado: **validado** por el profesor el 25-12-2026 (v1.0.0). Validar la lista no cierra los avisos. Funcionamiento común: [PORTALES_F1_F2.md](PORTALES_F1_F2.md).

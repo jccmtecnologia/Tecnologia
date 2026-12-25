@@ -238,9 +238,8 @@ try:
     for sid in ('dasp',):
         ok(all(os.listdir(os.path.join(T, b, f'dist/{sid}/profesorado')) == ['avisos'] for b in ('completo', f'solo_{sid}')),
            f'en dist/{sid}/profesorado solo están los avisos: {sid.upper()} no tiene el resto de F2 (ni mapa curricular, ni calculadora, ni Mis evaluaciones, ni plantilla)')
-    for sid in ('pror', 'tecd'):
+    for sid in ('pror', 'tecd', 'desd'):
         ok(sorted(os.listdir(os.path.join(T, f'completo/dist/{sid}/profesorado'))) == ['avisos', 'calculadora', 'evaluaciones', 'index.html'], f'{sid.upper()} genera su F2 (mapa curricular, calculadora, Mis evaluaciones y avisos) sin vista PAU')
-    ok(sorted(x for x in os.listdir(os.path.join(T, 'completo/dist/desd/profesorado')) if x != 'avisos') == ['calculadora', 'evaluaciones', 'index.html'], 'DESD genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     ok(os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/index.html')) and not os.path.exists(os.path.join(T, 'completo/dist/dsdo/profesorado/pau')),
        'Desarrollo Digital genera su F2 (mapa curricular, calculadora y Mis evaluaciones) sin vista PAU')
     # marca de validación
