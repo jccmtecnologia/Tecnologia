@@ -920,7 +920,7 @@ FALLAN: test_pau_v2_validator
 class MotorEvaluacionF2Tests(unittest.TestCase):
     """PR-M3 y PR-M4a: el motor de evaluación de F2 (motor, caso, almacén, calculadora, Mis evaluaciones y plantilla .xlsx) tiene su regla A24, antes de A16."""
     def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
-        esperadas = {"test_motor_evaluacion", "test_pesos", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2"}   # DSDO-7: DSDO también usa el motor
+        esperadas = {"test_motor_evaluacion", "test_pesos", "test_fp", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2"}   # DSDO-7: DSDO también usa el motor
         for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
                      "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/gen_libro_xlsx.js"):
             with self.subTest(ruta=ruta):
