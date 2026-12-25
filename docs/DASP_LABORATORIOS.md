@@ -190,7 +190,7 @@ Contenido: 17 apartados de teoría, cinco simulaciones, seis cálculos, 10 probl
 
 Decisiones del profesor del 25-12-2026: dos fases, primero el mapa y después el cálculo de FP (EV-D2).
 
-- `src/dasp/f2/correspondencias.json`: 45 correspondencias, una por criterio, en estado «propuesta». Falta la validación docente.
+- `src/dasp/f2/correspondencias.json`: 45 correspondencias, una por criterio, validadas por el docente el 25-12-2026.
 - El informe (2.g) y la memoria (6.j) no se presentan como evidencia objetiva: el laboratorio no los corrige ni los guarda. Los criterios 5.c y 5.g solo se trabajan como conocimiento. Ninguno de los cuatro se recomienda para SCORM.
 - Los criterios se citan con su RA («1.a»), porque la letra se repite en cada uno. Los textos propios de FP están en `src/f2/profesorado_fp.json`; las demás asignaturas no cambian.
 - La calculadora sigue bloqueada y no hay plantilla `.xlsx` hasta EV-D2.

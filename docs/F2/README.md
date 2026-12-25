@@ -8,7 +8,7 @@ F2 agrupa capacidades de apoyo al trabajo docente. C2 identifica la línea de he
 - F2.1 dispone de siete catálogos curriculares, todos en v0.2.0 y `publicado`: TIN2, TIN1, DSDO, DASP, PROR, TECD y DESD. Salvo TIN2, se publicaron con conformidad docente general y sin cotejo elemento a elemento; TIN2 mantiene pendiente la conformidad docente final de su cotejo documental asistido.
 - F2.3 ya está implementado como página estática e independiente de consulta docente. Su alcance y límites están descritos en `docs/F2_PR03_ALCANCE.md`, `docs/F2_PR03_ESPECIFICACION.md` y `docs/F2_PR03_USO.md`.
 - F2.3 es consulta y orientación; no es cuaderno de evaluación, motor de cálculo, libro de calificaciones ni sistema de gestión docente.
-- Las correspondencias actuales entre laboratorios y criterios son propuestas, no relaciones validadas.
+- Las correspondencias actuales entre laboratorios y criterios son propuestas, no relaciones validadas, salvo las 45 de DASP, que el docente validó el 25-12-2026.
 - El validador específico de TIN2 (`tools/validar_curriculo.py`) se mantiene separado del validador estructural de los otros seis catálogos (`tools/validar_catalogos.py`); sus pruebas específicas se ejecutan desde `tools/test_all.sh`.
 
 ## Líneas funcionales
