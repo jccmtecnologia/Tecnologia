@@ -39,3 +39,5 @@ body.glass .panel input[type=text]{background:rgba(var(--sink),.45);border-color
 input[type=range]:disabled{opacity:.4}
 .panel h2 .badge,.card h3 .badge{font-size:11px;vertical-align:middle;margin-left:6px}
 .k3row{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}.k3row>span{font-size:13px;color:var(--muted)}.k3h>span{font-weight:700}
+.poc{border-left:4px solid #ffc27a;padding-left:12px}
+.panel .poc a{color:inherit;font-weight:700;text-decoration:underline}

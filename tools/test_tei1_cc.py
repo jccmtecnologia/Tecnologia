@@ -183,6 +183,10 @@ with sync_playwright() as p:
             for i in range(n): pg.click(f'#retosApp [data-new="{i}"]')
     ok(not bad and nn == 13, f'retos: {nn} generadores × 8 rondas correctos {bad[:3]}')
     ok(not errs, f'sin errores de consola durante toda la sesión {errs[:2]}')
+    # ---- enlaces al banco electrónico virtual: cada simulación lleva a sus montajes, y todos existen
+    _B = 'https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/'; _M = set(re.findall(r'id:"([a-z0-9-]+)"', open(os.path.join(D, 'poc/tin1-electronics/montajes/montajes.js'), encoding='utf-8').read()))
+    _en = {k: sorted(h[len(_B + '?montaje='):] for h in pg.evaluate("s=>[...document.querySelectorAll(s+' .poc a')].map(a=>a.href)", '#' + k)) for k in ('ohm', 'asoc')}
+    ok(_en == {'ohm': ['tin1-ohm'], 'asoc': ['tin1-mixed-a', 'tin1-mixed-b', 'tin1-parallel', 'tin1-series']} and all(m in _M for v in _en.values() for m in v) and pg.locator(f'#inicio .poc a[href="{_B}"][target="_blank"][rel="noopener noreferrer"]').count() == 1, f'banco virtual: enlaces de inicio y de cada simulación a montajes que existen {_en}')
     # ---- portal: los laboratorios con lab.json están disponibles y el resto aparece como «próximamente»
     pg.goto(f'http://localhost:{PORT}/tei1/'); pg.wait_for_timeout(500); _labs = json.load(open(os.path.join(D, 'src/tei1/asignatura.json'), encoding='utf-8'))['labs']; _disp = sum(os.path.exists(os.path.join(D, 'src/tei1', l['id'], 'lab.json')) for l in _labs)
     ok(pg.locator('.pt-card:not(.off)').count() == _disp and pg.locator('.pt-card.off').count() == len(_labs) - _disp and 'problemas resueltos' in pg.locator('.pt-card:not(.off)').first.inner_text(), f'portal de TI I: {_disp} laboratorios disponibles y {len(_labs) - _disp} próximos')

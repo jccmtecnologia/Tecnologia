@@ -14,3 +14,5 @@ body.lt .panel :is(input[type=text],textarea){background:#fff}
 .vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .vrow label{margin-top:6px}
 .kfig{max-width:520px;margin:0 auto}
+.poc{border-left:4px solid #ffc27a;padding-left:12px}
+.panel .poc a{color:inherit;font-weight:700;text-decoration:underline}

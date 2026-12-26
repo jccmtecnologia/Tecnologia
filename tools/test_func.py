@@ -14,7 +14,11 @@ try:
   pg.goto('http://localhost:8782/');pg.wait_for_timeout(500);pg.screenshot(path=f'{D}/shots/portal_raiz.png',full_page=True)
   import json as _j;_subj=_j.load(open(f'{D}/src/platform.json',encoding='utf-8'))['subjects']   # una tarjeta por asignatura de platform.json, en su orden
   _nom=[_j.load(open(f'{D}/src/{s}/asignatura.json',encoding='utf-8'))['name'] for s in _subj]
-  ok(pg.locator('.pt-card').count()==len(_subj) and [pg.locator('.pt-card h3').nth(i).inner_text().strip().endswith(n) for i,n in enumerate(_nom)]==[True]*len(_nom),f'portal raíz: {len(_subj)} asignaturas ({", ".join(_nom)})')
+  ok(pg.locator('.pt-card:not(.pt-tool)').count()==len(_subj) and [pg.locator('.pt-card:not(.pt-tool) h3').nth(i).inner_text().strip().endswith(n) for i,n in enumerate(_nom)]==[True]*len(_nom),f'portal raíz: {len(_subj)} asignaturas ({", ".join(_nom)})')
+  # herramientas comunes: el banco electrónico se abre desde la portada y vuelve a ella
+  ok(pg.locator('#herramientas .pt-tool').count()==1 and pg.locator('a[href="#herramientas"]').is_visible(),'portal raíz: sección Herramientas con una tarjeta y su enlace al principio')
+  pg.click('#herramientas .pt-tool .btn');pg.wait_for_timeout(600);_h1=pg.inner_text('h1');pg.click('#backLink');pg.wait_for_timeout(500)
+  ok(_h1=='Banco electrónico virtual' and pg.locator('#herramientas').count()==1,'el banco electrónico se abre desde la portada y su enlace vuelve a ella')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card:not(.pt-pau)').count()==11,'portal TEI2: 11 tarjetas de laboratorio')
   ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count()==11,'11 laboratorios disponibles')

@@ -197,6 +197,10 @@ try:
             if w_ > 392: wide.append((t, w_))
             mb.screenshot(path=f'{SH}/am_{t}.png', full_page=True)
         ok(not wide and not me, f'móvil: ninguna pestaña desborda en horizontal {wide} {me[:2]}')
+        # ---- enlaces al banco electrónico virtual: cada simulación lleva a sus montajes, y todos existen
+        _B = 'https://jccmtecnologia.github.io/Tecnologia/poc/tin1-electronics/'; _M = set(re.findall(r'id:"([a-z0-9-]+)"', open(os.path.join(D, 'poc/tin1-electronics/montajes/montajes.js'), encoding='utf-8').read()))
+        _en = {k: sorted(h[len(_B + '?montaje='):] for h in pg.evaluate("s=>[...document.querySelectorAll(s+' .poc a')].map(a=>a.href)", '#' + k)) for k in ('onda', 'serie', 'paralelo')}
+        ok(_en == {'onda': ['tin2-wave'], 'serie': ['tin2-rlc-capacitive', 'tin2-rlc-inductive', 'tin2-rlc-resonance'], 'paralelo': ['tin2-rlc-parallel']} and all(m in _M for v in _en.values() for m in v) and pg.locator(f'#inicio .poc a[href="{_B}"][target="_blank"][rel="noopener noreferrer"]').count() == 1, f'banco virtual: enlaces de inicio y de cada simulación a montajes que existen {_en}')
         pg.goto('http://localhost:8796/tei2/'); pg.wait_for_timeout(500)
         ok(pg.locator('.pt-card:not(.off):not(.pt-pau)').count() == 11 and pg.locator('a[href="alterna/"]').count() >= 1, 'portal: 11 laboratorios disponibles, entre ellos Corriente alterna')
         ok(not errs, 'sin errores de JavaScript ' + str(errs[:3]))

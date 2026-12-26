@@ -3,6 +3,7 @@
 Motor independiente de EducApp, reutilizable entre asignaturas, y su primer consumidor: un banco electrónico virtual para TIN1, TIN2 y Proyectos de Robótica de 4.º ESO. Se desarrolla en paralelo a los laboratorios y no forma parte de ellos.
 
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
+- **Cómo se llega:** desde «Herramientas» en la portada de la plataforma y desde los laboratorios de electricidad, electrónica y robótica. La página tiene un enlace de vuelta a la portada.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
 - **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.0.0. [Cambios](CAMBIOS.md).

@@ -51,6 +51,8 @@ try:
         def volts(v):
             pg.fill('#sourceVoltage', str(v)); pg.press('#sourceVoltage', 'Tab')
 
+        ok(pg.get_attribute('#backLink', 'href') == '../../' and pg.is_visible('#backLink') and pg.evaluate("document.querySelector('#backLink').href").endswith(f':{PORT}/'), 'cabecera: enlace de vuelta a la portada de la plataforma')
+
         # 2. Los montajes: lecturas, símbolos y textos
         ids = pg.eval_on_selector_all('#montageSelect option', 'o=>o.map(x=>x.value).filter(Boolean)')
         malos = []
