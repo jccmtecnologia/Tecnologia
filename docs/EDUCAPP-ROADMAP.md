@@ -194,3 +194,43 @@ Se podrá estudiar una fase independiente para importar desde el Excel las calif
 
 Auditar primero el estado real de F2, el exportador CSV/JSON, el esquema de escenarios, el motor de ponderaciones y el motor bidireccional. Presentar propuesta de archivos afectados, dependencias, diseño de generación `.xlsx`, compatibilidad ofimática, pruebas y riesgos antes de implementar. Mantener el cambio en rama propia y no fusionar ni publicar sin autorización expresa.
 
+
+## Banco electrónico virtual — acceso y posibles ampliaciones
+
+**Decisión del 26-12-2026:** hacer el banco accesible desde la aplicación sin cambiar su dirección pública ni integrarlo en los laboratorios. Alcance autorizado:
+
+- **A.** Sección «Herramientas» en la portada, con la tarjeta del banco, y enlace de vuelta desde el banco.
+- **B.** Enlaces a sus montajes desde Corriente continua (TI I) y Corriente alterna (TI II).
+
+**Para estudio y posible desarrollo, sin fecha ni compromiso.** Aparecer aquí no autoriza su implementación:
+
+| Posibilidad | Qué aporta | Qué hay que resolver antes |
+|---|---|---|
+| **C.** Página propia con los montajes por asignatura y curso | Un catálogo claro cuando haya más montajes | Mantenimiento de la lista y pruebas de la página nueva |
+| **D.** Banco dentro de los laboratorios | Uso en los paquetes SCORM y en los archivos únicos | Tamaño, copias por asignatura y su actualización |
+
+## Asignaturas y módulos pendientes — para estudio y posible desarrollo
+
+**Estado:** inventario del 26-12-2026, sin fecha ni compromiso. No autoriza la implementación. Cada asignatura necesitará su catálogo cotejado con la norma, sus decisiones y su plan.
+
+Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 220/2023 de Castilla-La Mancha). En FP se añaden módulos por afinidad temática.
+
+| Grupo | Pendiente | Especialidad de Tecnología |
+|---|---|---|
+| ESO | Tecnología, 4.º | Asignada solo a esta especialidad |
+| ESO | Digitalización, 4.º | Compartida; tiene preferencia Informática |
+| Bachillerato | Ninguna: TI I, TI II y Desarrollo Digital ya están | — |
+| FP de grado medio | 1664 Digitalización aplicada a los sectores productivos (GM) | No aparece en los ciclos consultados |
+| FP de grado medio | 1708 Sostenibilidad aplicada al sistema productivo | No aparece en los ciclos consultados |
+| FP de grado superior | 1708 Sostenibilidad aplicada al sistema productivo | Sin comprobar |
+| FP de grado superior | Módulos técnicos de Mecatrónica Industrial | Sin comprobar |
+| Otras | Ámbito de Ciencias Aplicadas (grado básico) | Compartida con otras tres especialidades |
+| Otras | Ámbito científico-tecnológico o práctico (diversificación) | Posible, si incluye Tecnología y Digitalización |
+| Otras | Optativas propias de centro | Según el departamento que elabore el currículo |
+| Otras | Optativos de FP de Castilla-La Mancha con encaje en el banco: CLM1019 y CLM1111 (cultura maker), CLM1101 (sistemas robóticos), CLM1105 (electrónica digital y microprogramable) y CLM1112 (IoT) | Sin comprobar, igual que su grado y sus horas |
+
+**Orden propuesto para estudiarlas:** Tecnología de 4.º, Digitalización de 4.º, 1708, 1664 (GM) y Ciencias Aplicadas.
+
+**Pendiente de decidir:** cuál es la siguiente y si en FP se incluyen módulos por afinidad o solo los que puede impartir la especialidad.
+
+**Pendiente de comprobar:** el anexo III de los ciclos de grado superior (Real Decreto 500/2024) y del resto de ciclos de grado medio (Real Decreto 499/2024), y las fichas del catálogo de optativos de FP.
