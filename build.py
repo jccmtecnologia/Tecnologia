@@ -664,7 +664,7 @@ def generar_libro_xlsx(datos):
 
 def build_calculadora_fp(subj, datos):
     """EV-D2: calculadora por resultados de aprendizaje (src/f2/calculadora_fp.js, src/f2/motor/fp.js), solo para catálogos de FP. Misma
-    política que build_calculadora: sin red, sin guardar datos y con el sistema visual común. Devuelve el html."""
+    política que build_calculadora: sin red, sin guardar datos y con el sistema visual común. Genera también la plantilla .xlsx de FP (src/f2/motor/libro_fp.js). Devuelve (html, nombre_xlsx, bytes_xlsx)."""
     if not FX_OFICIALES: sys.exit('Calculadora F2: falta la ventana de fuentes oficiales (fx_preparar)')
     codigo = [rd(SRC, 'f2', 'motor', 'caso.js'), rd(SRC, 'f2', 'motor', 'fp.js'), rd(SRC, 'f2', 'motor', 'caso_fp.js'), rd(SRC, 'f2', 'calculadora_fp.js')]
     fx_js = rd(CORE, 'js', 'fuentes.js')
@@ -673,7 +673,8 @@ def build_calculadora_fp(subj, datos):
            f"style-src {sha(theme_css)}; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
     lic = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license">{LIC["name"]}</a>' if LIC else '')
     estado = datos['catalogo']['estado']
-    pagina = {k: datos[k] for k in ('catalogo', 'competencias', 'criterios', 'meta', 'modelo')}   # sin el catálogo de inclusión: es del libro .xlsx
+    pagina = {k: datos[k] for k in ('catalogo', 'competencias', 'criterios', 'meta', 'modelo')}   # sin el catálogo de inclusión, que FP no usa
+    xlsx_nombre = NOMBRE_PLANTILLA.format(SID=subj['id'].upper()); xlsx = generar_libro_xlsx(pagina)
     return (head(f'Calculadora de evaluación · {subj["name"]} · {PLATFORM["name"]}', f'Calculadora para el profesorado de {subj["name"]}: nota de cada '
                  'resultado de aprendizaje y del módulo. No es un cuaderno de evaluación.', 'pwa', '../../../', 'Calculadora')
             + f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<style>{theme_css}</style>\n</head>\n' + theme_body +
@@ -700,11 +701,16 @@ def build_calculadora_fp(subj, datos):
             '<p>Un RA está superado cuando tú lo marcas; llegar a 5 solo lo sugiere. Desde entonces conserva su nota y no se vuelve a evaluar. Puedes escribir la nota de un RA que ya estaba superado.</p>'
             '<p>El módulo se supera con todos los RA superados, también los que tengan peso 0. Si falta alguno, la nota no pasa de 4.</p>'
             '<p>Reglas tomadas de la Orden 201/2024 y la Orden 55/2026, consultadas en el DOCM. Que en la prueba completa entren también los RA ya superados es una decisión docente: el texto consultado no lo aclara.</p>'
-            '</details>\n</section>\n</main>\n'
+            '</details>\n</section>\n'
+            '<section class="panel active" aria-labelledby="h-xlsx"><h2 id="h-xlsx">Plantilla de hoja de cálculo</h2>\n'
+            '<p>Las mismas reglas en un archivo .xlsx para todo el grupo (Excel, LibreOffice Calc o Google Sheets): hojas <strong>Configuración</strong> '
+            '(redondeo, pesos y RA para la empresa), <strong>Grupo</strong> (notas, RA superados y resultado de cada alumno o alumna) y '
+            '<strong>Alumno</strong> (detalle por RA). Lo que escribas se queda en tu archivo. Usa etiquetas, no nombres.</p>\n'
+            f'<p><a href="../../../descargas/{xlsx_nombre}" download id="plantilla-xlsx">⬇ Descargar la plantilla (.xlsx, {max(1, len(xlsx) // 1024)} KB)</a></p>\n</section>\n</main>\n'
             f'<footer>{esc(PLATFORM["name"])} · F2, calculadora de FP (piloto). Criterios: <code>{esc(datos["meta"]["catalogoRuta"])}</code>, '
             f'versión {esc(datos["catalogo"]["version"])} ({esc(estado)}).<br>{lic}{FX_PIE}</footer>\n' + FX_OFICIALES +
             '<script type="application/json" id="f2-calc">' + js(pagina).replace('<', '\\u003c') + '</script>\n'
-            + ''.join(f'<script>{x}</script>\n' for x in [*codigo, fx_js, settings_code]) + '</body></html>\n')
+            + ''.join(f'<script>{x}</script>\n' for x in [*codigo, fx_js, settings_code]) + '</body></html>\n', xlsx_nombre, xlsx)
 
 def build_calculadora(subj, sdir):
     """Página estática tei2/profesorado/calculadora/ (PR-M2): calculadora del motor de evaluación bidireccional
@@ -717,7 +723,7 @@ def build_calculadora(subj, sdir):
     datos = datos_motor(subj, sdir, 'Calculadora F2')
     if datos is None: return None
     modelo = datos['modelo']
-    if modelo['id'] == 'fp_resultados_aprendizaje' and modelo['disponible']: return build_calculadora_fp(subj, datos), None, None   # EV-D2: sin plantilla .xlsx todavía
+    if modelo['id'] == 'fp_resultados_aprendizaje' and modelo['disponible']: return build_calculadora_fp(subj, datos)
     # EV-B1: con el modelo pendiente o sin cálculo disponible, la página solo informa (sin motor, sin plantilla): devuelve (html, None, None).
     xlsx_nombre = xlsx = None
     if modelo['disponible']:

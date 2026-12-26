@@ -420,7 +420,8 @@ class SelectorRulesTests(unittest.TestCase):
         p = self.plan(["src/dasp/f2/correspondencias.json"])
         self.assertEqual(self.plan(["src/f2/calculadora_fp.js"])["path_decisions"][0]["rule"], "A24")
         self.assertEqual(self.plan(["src/f2/evaluaciones_fp.json"])["path_decisions"][0]["rule"], "A24")
-        self.assertEqual(set(p["selected_tests"]), {"test_dasp_f2", "test_fp_web", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
+        self.assertIn("test_plantilla_fp", self.plan(["src/f2/motor/libro_fp.js"])["selected_tests"])
+        self.assertEqual(set(p["selected_tests"]), {"test_dasp_f2", "test_fp_web", "test_plantilla_fp", "test_profesorado", "test_portales_docencia", "test_aislamiento", "test_build_seguro"})
         self.assertEqual(p["path_decisions"][0]["rule"], "A74")
         self.assertFalse(p["global_required"])
         self.assertEqual(self.plan(["src/dasp/f2/avisos.json"])["path_decisions"][0]["rule"], "A65")
@@ -922,7 +923,7 @@ FALLAN: test_pau_v2_validator
 class MotorEvaluacionF2Tests(unittest.TestCase):
     """PR-M3 y PR-M4a: el motor de evaluación de F2 (motor, caso, almacén, calculadora, Mis evaluaciones y plantilla .xlsx) tiene su regla A24, antes de A16."""
     def test_rutas_del_motor_van_a_a24_con_sus_cinco_pruebas(self):
-        esperadas = {"test_motor_evaluacion", "test_pesos", "test_fp", "test_fp_web", "test_calculadora", "test_plantilla", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2"}   # DSDO-7: DSDO también usa el motor
+        esperadas = {"test_motor_evaluacion", "test_pesos", "test_fp", "test_fp_web", "test_calculadora", "test_plantilla", "test_plantilla_fp", "test_evaluaciones", "test_modelo_evaluacion", "test_copia", "test_profesorado", "test_dsdo_f2", "test_eso_f2", "test_dasp_f2"}   # DSDO-7: DSDO también usa el motor
         for ruta in ("src/f2/motor/evaluacion.js", "src/f2/motor/caso.js", "src/f2/motor/almacen.js", "src/f2/calculadora.js", "src/f2/calculadora.css",
                      "src/f2/evaluaciones.js", "src/f2/evaluaciones.css", "tools/gen_libro_xlsx.js"):
             with self.subTest(ruta=ruta):
