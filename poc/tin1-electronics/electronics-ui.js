@@ -562,6 +562,8 @@ $("sketchDownload").addEventListener("click",()=>{
 
 /* ---------- Arranque: ?montaje=<nombre> abre un montaje */
 buildMontageBar();draw();renderGuided();
+// Quien llega desde Docencia vuelve a la portada con el mismo contexto de navegación.
+if(new URLSearchParams(location.search).get("educapp_context")==="f2")document.querySelector("#backLink").search="?educapp_context=f2";
 const asked=new URLSearchParams(location.search).get("montaje");
 if(asked!==null){
  if(model.listPresets().some(p=>p.id===asked)){loadMontage(asked);history.past=[];$("undo").disabled=true}
