@@ -36,6 +36,7 @@
     "test_fp_web",
     "test_calculadora",
     "test_plantilla",
+    "test_plantilla_fp",
     "test_evaluaciones",
     "test_modelo_evaluacion",
     "test_copia",
@@ -317,6 +318,13 @@
       "id": "test_plantilla",
       "path": "tools/test_plantilla.py",
       "scope": "F2 · plantilla .xlsx del motor de evaluación",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_plantilla_fp",
+      "path": "tools/test_plantilla_fp.py",
+      "scope": "F2 · plantilla .xlsx de FP recalculada con LibreOffice y comparada con F2_FP (EV-D2)",
       "required": true,
       "dependencies": []
     },
@@ -1008,7 +1016,8 @@
         "test_profesorado",
         "test_fuentes_enlaces",
         "test_dasp_f2",
-        "test_fp_web"
+        "test_fp_web",
+        "test_plantilla_fp"
       ]
     },
     {
@@ -1054,6 +1063,7 @@
         "test_fp_web",
         "test_calculadora",
         "test_plantilla",
+        "test_plantilla_fp",
         "test_evaluaciones",
         "test_copia",
         "test_profesorado",
@@ -1320,6 +1330,7 @@
       "tests": [
         "test_dasp_f2",
         "test_fp_web",
+        "test_plantilla_fp",
         "test_profesorado",
         "test_portales_docencia",
         "test_aislamiento",
@@ -1744,6 +1755,7 @@
       "test_fp_web",
       "test_calculadora",
       "test_plantilla",
+      "test_plantilla_fp",
       "test_evaluaciones",
       "test_modelo_evaluacion",
       "test_copia"

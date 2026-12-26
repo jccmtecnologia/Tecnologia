@@ -27,7 +27,7 @@ Cada grupo es un trabajo con su propio checkout (`fetch-depth: 0`), sus dependen
 | L2 | `test_digital`, `test_estructuras`, `test_secuencial` | Playwright | ≈ 476 s (histórico) |
 | L3 | `test_ligeros`, `test_func` | Playwright | ≈ 304 s + `test_func` (histórico) |
 | PAU | `test_nucleo`, `test_validar_pau`, `test_convocatorias`, `test_pau_v1`, `test_makeexam`, `test_pau_multiconv`, `test_backup`, `test_pau_store`, `test_pau_v2`, `test_pau_v2_validator` | Playwright, axe-core, poppler | sin medir |
-| F2 | `test_curriculo`, `test_catalogos`, `test_inventario_docencia`, `test_fuentes`, `test_fuentes_enlaces`, `test_guarda_f2`, `test_profesorado`, `test_portales_docencia`, `test_contexto_navegacion`, `test_motor_evaluacion`, `test_pesos`, `test_calculadora`, `test_plantilla`, `test_evaluaciones`, `test_modelo_evaluacion`, `test_copia` | Playwright, axe-core, **LibreOffice** (solo aquí) | ≈ 90 s en local (11-12-2026) |
+| F2 | `test_curriculo`, `test_catalogos`, `test_inventario_docencia`, `test_fuentes`, `test_fuentes_enlaces`, `test_guarda_f2`, `test_profesorado`, `test_portales_docencia`, `test_contexto_navegacion`, `test_motor_evaluacion`, `test_pesos`, `test_calculadora`, `test_plantilla`, `test_plantilla_fp`, `test_evaluaciones`, `test_modelo_evaluacion`, `test_copia` | Playwright, axe-core, **LibreOffice** (solo aquí) | ≈ 90 s en local (11-12-2026) |
 | TI1 | `test_tei1_cc`, `test_tei1_mec`, `test_tei1_prog`, `test_aislamiento`, `test_build_seguro` | Playwright | `test_aislamiento` 27 s y `test_build_seguro` 9 s en local |
 
 Los grupos se declaran **una sola vez** en `tools/ci/mapa_pruebas.json` (clave nueva `grupos_ci`), no en el workflow.
