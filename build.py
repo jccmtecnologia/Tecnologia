@@ -1067,7 +1067,8 @@ def construir(sids, opts):
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
     shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
     # La PoC es opcional en copias temporales/aisladas del repositorio, pero si está presente
-    # debe estar completa. Se publica fuera de la navegación y de los módulos productivos.
+    # debe estar completa. Sigue fuera de los módulos productivos; el portal raíz la enlaza en
+    # «Herramientas» solo si se ha publicado.
     demo_src = os.path.join(ROOT, 'poc', 'tin1-electronics')
     demo_required = ('index.html', 'electronics-model.js', 'electronics-ui.js')
     if os.path.isdir(demo_src):
@@ -1221,9 +1222,19 @@ def construir(sids, opts):
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
                     f'<div class="pt-chips"><span class="pt-chip">{esc(s["course"])}</span><span class="pt-chip ok">{n} {"laboratorio" if n==1 else "laboratorios"}</span></div>'
                     f'<p>{esc(s["intro"])}</p><div class="pt-act"><a class="btn primary" href="{s["id"]}/">Entrar</a></div></article>' for s, n in subjects)
+    # Herramientas comunes a varias asignaturas: hoy, el banco electrónico virtual, si esta copia lo publica.
+    ir_a_herramientas = herramientas = ''
+    if os.path.isfile(os.path.join(DIST, 'poc', 'tin1-electronics', 'index.html')):
+        ir_a_herramientas = '<p><a class="portal-link" href="#herramientas">🧰 Ir a Herramientas</a></p>'
+        herramientas = ('<div class="pt-sec" id="herramientas"><h2>Herramientas</h2><div class="pt-grid">'
+                        '<article class="pt-card pt-tool"><h3><span class="pt-ic">🔌</span>Banco electrónico virtual</h3>'
+                        '<div class="pt-chips"><span class="pt-chip">ESO y Bachillerato</span><span class="pt-chip">Experimental</span></div>'
+                        '<p>Monta circuitos cable a cable, mide tensión y corriente y prueba programas en una placa Arduino virtual. '
+                        'Incluye montajes preparados de electricidad, corriente alterna y robótica.</p>'
+                        '<div class="pt-act"><a class="btn primary" href="poc/tin1-electronics/">Abrir el banco</a></div></article></div></div>')
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
-                   f'<section class="panel active"><h2>Asignaturas</h2><div class="pt-grid">{cards}</div></section>\n', contexto_f1=True))
+                   f'<section class="panel active"><h2>Asignaturas</h2>{ir_a_herramientas}<div class="pt-grid">{cards}</div>{herramientas}</section>\n', contexto_f1=True))
 
     # Portales de entrada: F1 conserva la raíz; Docencia ofrece acceso a F1 y al índice de F2.
     docencia_body = ('<section class="panel active"><h2>Espacios de EducApp</h2><div class="pt-grid">'
