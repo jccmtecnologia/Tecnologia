@@ -131,6 +131,9 @@ SKIP = '<a class="skip" href="#contenido">Saltar al contenido</a>\n'
 # tabla Link | Descripción, escrita aquí y escapada; src/core/js/fuentes.js solo las abre y las cierra.
 FX_OFICIALES = ''   # HTML de la ventana de fuentes oficiales: lo calcula main() una vez, tras validar el registro
 FX_PIE = '<br><button type="button" class="fx-foot" data-fx="fx-oficiales" aria-haspopup="dialog">Fuentes oficiales</button>'
+# Contacto para sugerencias (platform.json → contact): en el mismo pie, tras las fuentes oficiales. No sale al imprimir.
+if PLATFORM.get('contact'):
+    FX_PIE += f'<br><span class="pie-contacto">Sugerencias: <a href="mailto:{esc(PLATFORM["contact"])}">{esc(PLATFORM["contact"])}</a></span>'
 FX_CTX = ('<p class="fx-ctx"><button type="button" class="btn fx-btn" data-fx="fx-consulta" aria-haspopup="dialog">'
           '<span aria-hidden="true">📚</span> Fuentes de consulta</button></p>\n')
 def fx_dialogo(ident, titulo, filas, vacio, nota=''):
@@ -1226,15 +1229,15 @@ def construir(sids, opts):
     ir_a_herramientas = herramientas = ''
     if os.path.isfile(os.path.join(DIST, 'poc', 'tin1-electronics', 'index.html')):
         ir_a_herramientas = '<p><a class="portal-link" href="#herramientas">🧰 Ir a Herramientas</a></p>'
-        herramientas = ('<div class="pt-sec" id="herramientas"><h2>Herramientas</h2><div class="pt-grid">'
+        herramientas = ('<section class="panel active" id="herramientas"><h2>Herramientas</h2><p>Bancos de trabajo virtuales, comunes a varias asignaturas.</p><div class="pt-grid">'
                         '<article class="pt-card pt-tool"><h3><span class="pt-ic">🔌</span>Banco electrónico virtual</h3>'
                         '<div class="pt-chips"><span class="pt-chip">ESO y Bachillerato</span><span class="pt-chip">Experimental</span></div>'
                         '<p>Monta circuitos cable a cable, mide tensión y corriente y prueba programas en una placa Arduino virtual. '
                         'Incluye montajes preparados de electricidad, corriente alterna y robótica.</p>'
-                        '<div class="pt-act"><a class="btn primary" href="poc/tin1-electronics/">Abrir el banco</a></div></article></div></div>')
+                        '<div class="pt-act"><a class="btn primary" href="poc/tin1-electronics/">Abrir el banco</a></div></article></div></section>\n')
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
-                   f'<section class="panel active"><h2>Asignaturas</h2>{ir_a_herramientas}<div class="pt-grid">{cards}</div>{herramientas}</section>\n', contexto_f1=True))
+                   f'<section class="panel active"><h2>Asignaturas</h2>{ir_a_herramientas}<div class="pt-grid">{cards}</div></section>\n{herramientas}', contexto_f1=True))
 
     # Portales de entrada: F1 conserva la raíz; Docencia ofrece acceso a F1 y al índice de F2.
     docencia_body = ('<section class="panel active"><h2>Espacios de EducApp</h2><div class="pt-grid">'

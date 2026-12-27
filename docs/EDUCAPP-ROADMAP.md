@@ -234,3 +234,27 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 **Pendiente de decidir:** cuál es la siguiente y si en FP se incluyen módulos por afinidad o solo los que puede impartir la especialidad.
 
 **Pendiente de comprobar:** el anexo III de los ciclos de grado superior (Real Decreto 500/2024) y del resto de ciclos de grado medio (Real Decreto 499/2024), y las fichas del catálogo de optativos de FP.
+
+## Banco de programación virtual — estudio del 27-12-2026
+
+**Estado:** propuesta. No autoriza la implementación.
+
+**Idea:** una herramienta común, junto al banco electrónico, que muestre el mismo programa en los lenguajes que usa la plataforma, con un escenario que se mueve al ejecutarlo paso a paso.
+
+**Punto de partida:** bloques (Desarrollo Digital de 2.º, Tecnología y Digitalización, Proyectos de Robótica), un subconjunto de Python (TI I y Desarrollo Digital de Bachillerato) y Arduino/C++ (Tecnología y Digitalización, Proyectos de Robótica y banco electrónico). El laboratorio de IA de DASP nombra además JavaScript, C++, SQL, R y texto estructurado (ST), sin ejecutarlos.
+
+| Opción | Qué es | Valoración |
+|---|---|---|
+| 1. Galería | Programas escritos a mano en cada lenguaje | Rápida, pero las versiones pueden dejar de coincidir y no se puede cambiar el programa |
+| 2. Modelo común | Un solo programa interno del que se generan todas las versiones y la animación | **Recomendada:** las versiones salen del mismo sitio y se pueden probar con los lenguajes reales |
+| 3. Traductor libre | Escribir en cualquier lenguaje y traducir a los demás | Un analizador por lenguaje y muchos casos sin equivalencia: no compensa ahora |
+
+**Viabilidad comprobada:** un prototipo desechable generó 300 programas al azar (variables, operaciones con enteros, condiciones y repeticiones) en Python, JavaScript y C++. Ejecutados en los tres lenguajes, dieron la misma salida (1379 líneas). No cubre decimales, textos, listas, funciones, tiempo ni placas.
+
+**Fases propuestas para la opción 2:**
+
+1. Seis programas con valores ajustables; bloques, Python, Arduino/C++ y JavaScript; tres escenarios (semáforo, robot en cuadrícula y termostato); paso a paso con la línea marcada en todos.
+2. Editar el programa con bloques, con retos y enlaces directos desde los laboratorios.
+3. Texto estructurado (ST) para FP, y paso del programa de Arduino al banco electrónico.
+
+**Límites que habría que explicar en la página:** un programa de Arduino se repite en `loop()`, los enteros de un Arduino Uno llegan solo a 32 767 y cada lenguaje divide y redondea a su manera. SQL y R quedan fuera: no sirven para dar órdenes a un escenario.
