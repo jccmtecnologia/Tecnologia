@@ -297,3 +297,11 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 **Estado de ejecución:** auditoría documental realizada. Esta actualización del roadmap no fusiona, cierra, reabre, etiqueta ni modifica las seis PR; tampoco cambia catálogos, código o pruebas. La ejecución de las acciones de saneamiento queda sujeta a decisiones específicas.
 
 **Trazabilidad:** `main` auditada en `19c064476f1339764d81cfddb1434beff3b066cd`; nueva documentación en rama independiente `docs/auditoria-prs-roadmap-2026-12-27`.  
+
+
+## Actualización del saneamiento — 27-12-2026
+
+- La PR #200, «Auditoría de PR abiertas y actualización del roadmap», se ha fusionado en `main` mediante el commit `10b4ff60170849c2c2c0fb8f3971b7e1ce2d2f92`. Su CI fue PASS en los jobs ejecutados; `deploy` quedó SKIPPED por ser una PR.
+- Se ha revisado el contenido de las seis PR históricas y se ha preparado una única propuesta de consolidación. Los seis informes se preservan como documentación histórica con cautelas de vigencia; solo se recuperan metadatos verificados de Orden 187/2022 en el registro común.
+- No se copian ramas ni archivos JSON antiguos completos. No se modifican laboratorios ni catálogos curriculares.
+- Las seis PR antiguas permanecen abiertas hasta que la propuesta de consolidación esté integrada y verificada. Su cierre queda para después de ese hito.
