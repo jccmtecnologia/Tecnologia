@@ -139,6 +139,9 @@ for k, h in paginas.items():
            or f'<h2 id="fx-consulta-t">Fuentes de consulta · {H.escape(nombre)}</h2>' not in d[0]: mal_ctx.append(k)
     elif d or 'data-fx="fx-consulta"' in h: mal_ctx.append(k)
 ok(REF_OF is not None and not mal_pie, f'criterio 1: «Fuentes oficiales» en el pie de las {len(paginas)} páginas, una sola vez {mal_pie[:3]}')
+CONTACTO = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf-8'))['contact']; _pie = f'<a href="mailto:{CONTACTO}">{CONTACTO}</a>'
+mal_con = [k for k, h in {**paginas, **{p: rd(os.path.join(DIST, p)) for p in F2}}.items() if h.count(_pie) != 1 or _pie not in ''.join(re.findall(r'<footer>.*?</footer>', h, re.S))]
+ok(not mal_con, f'contacto para sugerencias ({CONTACTO}) en el pie de todas las páginas, una sola vez {mal_con[:3]}')
 ok(REF_OF is not None and not mal_of, f'criterio 6: la ventana de fuentes oficiales es idéntica en todas las páginas (un único conjunto) {mal_of[:3]}')
 ok(not mal_ctx, f'criterio 2: «Fuentes de consulta» en la cabecera del portal de la asignatura y de cada laboratorio, con su nombre, y en ninguna otra página {mal_ctx[:3]}')
 ok(bool(F2) and all(dialogo(h, 'fx-oficiales') == [REF_OF] and h.count('data-fx="fx-oficiales"') == 1 and 'fx-consulta' not in h
