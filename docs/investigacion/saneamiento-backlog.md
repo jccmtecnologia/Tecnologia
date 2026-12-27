@@ -75,3 +75,17 @@ Excluye expresamente:
 - Commit de fusión de #200: `10b4ff60170849c2c2c0fb8f3971b7e1ce2d2f92`
 - PR antiguas preservadas: #97, #102, #104, #105, #109 y #111.
 - Nueva PR de consolidación: [#201](https://github.com/jccmtecnologia/Tecnologia/pull/201), abierta en borrador y pendiente de CI/revisión.
+
+
+## Revisión del historial de commits
+
+| PR | Commits revisados | Lectura del historial |
+|---|---:|---|
+| #97 | 23 | Secuencia con varias rectificaciones y reversiones explícitas para preservar catálogos publicados, además de una sincronización con `main`. El historial confirma que no debe trasladarse como una secuencia de commits; solo se reconstruyen datos verificados y vigentes. |
+| #102 | 2 | Propuesta inicial de fuentes DSDO y normalización/verificación documental de enlaces. |
+| #104 | 2 | Propuesta inicial de fuentes TI2 y normalización/verificación documental de enlaces. |
+| #105 | 7 | Refinamiento del análisis de dispositivos y huella digital: contraste de streaming, ciclo de vida móvil, retirada de una fuente no necesaria y precisión de REE/MITECO. No hubo cambios de laboratorio. |
+| #109 | 3 | Informe DSDO, incorporación de referencias de D19/2024 y separación entre horario original y actualización posterior. |
+| #111 | 3 | Informe TI2, incorporación de referencias de D19/2024 y separación entre horario original y actualización posterior. |
+
+Los historiales de las seis PR se han examinado junto con sus diffs finales, archivos y comentarios de parada. La consolidación conserva el resultado documental útil, no los commits ni las reversiones de las ramas históricas.
