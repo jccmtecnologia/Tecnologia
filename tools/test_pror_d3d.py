@@ -146,7 +146,8 @@ with sync_playwright() as p:
         try: pg.wait_for_function("a=>document.querySelector('#mdV svg').innerHTML!==a", arg=antes, timeout=10000)
         except Exception: pass
         return pg.locator('#mdV svg').inner_html()
-    pon(pg, mdP='puente'); a0 = pg.locator('#mdV svg').inner_html(); pg.click('#gmR'); a1 = redibuja(a0); bx = pg.locator('#mdV').bounding_box(); pg.mouse.move(bx['x'] + 200, bx['y'] + 100); pg.mouse.down(); pg.mouse.move(bx['x'] + 260, bx['y'] + 130, steps=4); pg.mouse.up(); a2 = redibuja(a1); ok(len({a0, a1, a2}) == 3, 'visor: gira con los botones y arrastrando')
+    # se arrastra con coordenadas de pantalla: el visor se centra antes para que no quede debajo de la barra de pestañas
+    pon(pg, mdP='puente'); a0 = pg.locator('#mdV svg').inner_html(); pg.click('#gmR'); a1 = redibuja(a0); pg.evaluate("document.querySelector('#mdV').scrollIntoView({block:'center'})"); bx = pg.locator('#mdV').bounding_box(); pg.mouse.move(bx['x'] + 200, bx['y'] + 100); pg.mouse.down(); pg.mouse.move(bx['x'] + 260, bx['y'] + 130, steps=4); pg.mouse.up(); a2 = redibuja(a1); ok(len({a0, a1, a2}) == 3, 'visor: gira con los botones y arrastrando')
     # ---- simulación 2: visibilidad de las aristas por trazado de rayos sobre el modelo independiente
     tab(pg, 'vistas'); bad = []; nseg = [0, 0]; DIRE = {'al': (0, -1, 0), 'pl': (0, 0, 1), 'pe': (-1, 0, 0)}
     for k in range(24):
