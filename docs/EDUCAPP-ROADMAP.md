@@ -1,6 +1,6 @@
-# EducApp — Hoja de ruta propuesta
+# EducApp — Hoja de ruta y registro de decisiones
 
-**Estado:** propuesta pendiente de aprobación.
+**Estado:** documento vivo. Cada apartado identifica si se trata de una decisión aprobada, una implementación verificada o una propuesta pendiente; la presencia en este documento no autoriza por sí sola cambios técnicos, fusiones ni publicaciones.
 
 ## R0 — Alineación
 Definir propósito, límites, independencia F1/F2, integración opcional, privacidad, interoperabilidad y criterios de aceptación.
@@ -258,3 +258,42 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 3. Texto estructurado (ST) para FP, y paso del programa de Arduino al banco electrónico.
 
 **Límites que habría que explicar en la página:** un programa de Arduino se repite en `loop()`, los enteros de un Arduino Uno llegan solo a 32 767 y cada lenguaje divide y redondea a su manera. SQL y R quedan fuera: no sirven para dar órdenes a un escenario.
+
+
+## Auditoría de PR abiertas y saneamiento del backlog — 27-12-2026
+
+**Referencia de auditoría:** rama `main`, commit `19c064476f1339764d81cfddb1434beff3b066cd`.  
+**Alcance:** PR #97, #102, #104, #105, #109 y #111.  
+**Resultado global:** las seis PR continúan abiertas y en borrador. Ninguna se fusiona como parte de esta auditoría. Sus ramas se basan en commits del 13-12-2026 y están entre 353 y 356 commits por detrás de `main`; no deben reactivarse ni fusionarse directamente.
+
+| PR | Contenido | Estado observado | Tratamiento recomendado |
+|---|---|---|---|
+| [#97](https://github.com/jccmtecnologia/Tecnologia/pull/97) | Registro y auditoría de fuentes normativas | Abierta, borrador; 23 commits propios, 2 archivos. CI del head `a3398f2`: PASS (run #49161296302). Un run anterior falló en PAU (#49139062338), sin relación con el diff declarado. | **Reconciliar en rama nueva.** No fusionar la rama antigua: su `fuentes.json` conserva localizadores D82 anteriores a los que ya están en `main`. El dato bibliográfico de Orden 187/2022 (DOCM 189, 30-09-2022) no está aún en el registro actual y puede recuperarse como cambio aislado, conservando el resto de `main`. Revisar y actualizar el informe, que contiene referencias a PR y estados del 13-12. |
+| [#102](https://github.com/jccmtecnologia/Tecnologia/pull/102) | Fuentes de consulta DSDO | Abierta, borrador; 2 commits, 1 informe. CI run #49116676560: CANCELLED. | **Mantener como propuesta documental.** No crear `consulta.json` ni incorporar fuentes hasta selección/conformidad docente. Actualizar fecha y enlaces si se retoma. |
+| [#104](https://github.com/jccmtecnologia/Tecnologia/pull/104) | Fuentes de consulta TEI2 | Abierta, borrador; 2 commits, 1 informe. CI run #49116681298: CANCELLED. | **Mantener como propuesta documental.** Requiere selección docente; el informe identifica correctamente que el SID de catálogo técnico es `ti`. No crear `consulta.json` sin decisión. |
+| [#105](https://github.com/jccmtecnologia/Tecnologia/pull/105) | Auditoría de datos orientativos DSDO | Abierta, borrador; 7 commits, 1 informe. CI run #49116692460: CANCELLED. | **Conservar como investigación, no aplicar cambios automáticamente.** Revalidar fuentes dinámicas y la edición vigente de MITECO antes de cualquier cambio en datos o laboratorio. |
+| [#109](https://github.com/jccmtecnologia/Tecnologia/pull/109) | Cotejo documental DSDO | Abierta, borrador; 3 commits, 1 informe. CI run #49119208584: CANCELLED. | **Pendiente de revisión docente.** El informe declara coincidencia literal de 6 competencias, 15 criterios, 6 bloques y 25 saberes; los ajustes de páginas y la actualización horaria se mantienen sin aplicar. |
+| [#111](https://github.com/jccmtecnologia/Tecnologia/pull/111) | Cotejo documental TI2 | Abierta, borrador; 3 commits, 1 informe. CI run #49119217819: CANCELLED. | **Pendiente de revisión docente.** El informe declara coincidencia literal de 6 competencias, 14 criterios, 7 bloques y 16 saberes; los metadatos de fuentes y los ajustes de páginas siguen sin aplicar. |
+
+### Hallazgos transversales
+
+- Las seis PR tienen base histórica antigua. El cálculo contra el head actual de `main` indica 353 commits por detrás para #97 y 356 para las otras cinco; los historiales están divergidos. El hecho de que GitHub informe `mergeable=true` en parte de ellas no sustituye la reconciliación ni acredita compatibilidad funcional.
+- Los informes de #102, #104, #105, #109 y #111 no existen todavía en `main`; sus contenidos permanecen únicamente en las ramas de las PR. Son artefactos documentales, no funcionalidades desplegadas.
+- #97 es la única PR de las seis que modifica un archivo de datos además de documentación. El `src/curriculo/fuentes.json` actual de `main` conserva 21 fuentes, 8 entradas `origen=registro` y 25 aliases. La rama de #97 contiene valores anteriores para localizadores D82 en DESD y PROR, por lo que no se debe integrar su archivo completo.
+- En #97, el commit de head tiene CI satisfactorio (10 jobs, run #49161296302); el run anterior #49139062338 falló en `test_pau_multiconv`, y el run inicial #49137148191 fue satisfactorio. El PASS del head no compensa la antigüedad de la rama ni resuelve la divergencia con `main`.
+- Los runs asociados a #102, #104, #105, #109 y #111 fueron cancelados el 13-12-2026. CANCELLED no equivale a PASS. No se ha acreditado una ejecución satisfactoria de CI sobre sus heads actuales.
+- Los cinco informes documentales contienen validaciones locales OMITIDAS por ausencia de checkout. No deben describirse como pruebas superadas.
+- La rama `main` aparece con `protected=false` en el objeto de GitHub consultado. La consulta específica de reglas de protección no fue autorizada por la integración (403); por tanto, la configuración completa de rulesets queda pendiente de verificación administrativa.
+
+### Plan de saneamiento
+
+1. **No fusionar ni cerrar automáticamente** ninguna de las seis PR.
+2. #97: reconstruir únicamente los cambios aún válidos sobre `main` actual, especialmente los metadatos confirmados de Orden 187/2022; revisar el informe para eliminar referencias obsoletas a PR, commits y estados anteriores. Validar el contrato de `fuentes.json` y las pruebas específicas antes de solicitar revisión.
+3. #102 y #104: solicitar decisión docente sobre qué referencias se seleccionan. Si no se selecciona ninguna, cerrar como propuesta no adoptada solo tras confirmación expresa.
+4. #105: conservar el informe como investigación; actualizar comprobaciones temporales antes de proponer cualquier cambio funcional.
+5. #109 y #111: facilitar los informes para revisión docente. No modificar catálogos publicados ni sus metadatos sin conformidad expresa.
+6. Tras decidir el destino de cada PR, cerrar las ramas antiguas o sustituirlas por PR nuevas basadas en `main`; documentar explícitamente el vínculo entre la PR antigua y su sustituta.
+
+**Estado de ejecución:** auditoría documental realizada. Esta actualización del roadmap no fusiona, cierra, reabre, etiqueta ni modifica las seis PR; tampoco cambia catálogos, código o pruebas. La ejecución de las acciones de saneamiento queda sujeta a decisiones específicas.
+
+**Trazabilidad:** `main` auditada en `19c064476f1339764d81cfddb1434beff3b066cd`; nueva documentación en rama independiente `docs/auditoria-prs-roadmap-2026-12-27`.  
