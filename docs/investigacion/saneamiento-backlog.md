@@ -74,4 +74,4 @@ Excluye expresamente:
 - PR #200 fusionada: https://github.com/jccmtecnologia/Tecnologia/pull/200
 - Commit de fusión de #200: `10b4ff60170849c2c2c0fb8f3971b7e1ce2d2f92`
 - PR antiguas preservadas: #97, #102, #104, #105, #109 y #111.
-- Nueva PR: pendiente de creación desde rama basada en el commit anterior.
+- Nueva PR de consolidación: [#201](https://github.com/jccmtecnologia/Tecnologia/pull/201), abierta en borrador y pendiente de CI/revisión.
