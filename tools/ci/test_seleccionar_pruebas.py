@@ -101,8 +101,9 @@ class SelectorRulesTests(unittest.TestCase):
             "A73": "src/desd/programacion-creativa/theory.js",
             "A74": "src/dasp/f2/correspondencias.json",
             "A75": "src/curriculo/clm-rd659-2023/dasp.json",
+            "A76": "herramientas/programacion/modelo.js",
         }
-        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 76)})
+        self.assertEqual(set(fixtures), {f"A{i}" for i in range(1, 77)})
         for expected, path in fixtures.items():
             with self.subTest(rule=expected):
                 rule, tests, unknown = match_rule(path, DATA)
@@ -805,7 +806,7 @@ class SelectorRulesTests(unittest.TestCase):
     def test_coverage_check_detects_a_test_missing_from_the_map(self):
         # control negativo de check_suite_coverage con un mapa sin las pruebas de TI I
         d = json.loads(json.dumps(DATA))
-        faltantes_esperados = {*self.TI1_TESTS, "test_contexto_navegacion", "test_electronics_model"}
+        faltantes_esperados = {*self.TI1_TESTS, "test_contexto_navegacion", "test_electronics_model", "test_banco_prog"}
         d["suite_tests"] = [x for x in d["suite_tests"] if x["id"] not in faltantes_esperados]
         d["global_test_set"] = [x["id"] for x in d["suite_tests"]]
         ok, missing, stale, missing_files = check_suite_coverage(DEFAULT_MAP.parents[2] / "tools" / "test_all.sh", d)

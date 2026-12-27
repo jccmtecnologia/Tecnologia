@@ -1,0 +1,10 @@
+{
+ "icon": "💻",
+ "title": "Banco de programación virtual",
+ "card": "Mira el mismo programa en bloques, Python, Arduino y JavaScript, y ejecútalo paso a paso para ver qué hace cada línea en un semáforo, un robot o un termostato.",
+ "lead": "El mismo programa en cuatro lenguajes, paso a paso.",
+ "chips": ["ESO, Bachillerato y FP", "Experimental"],
+ "action": "Abrir el banco",
+ "scripts": ["modelo.js", "programas.js", "escenas.js", "pantalla.js"],
+ "styles": ["programacion.css"]
+}

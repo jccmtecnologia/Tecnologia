@@ -1,0 +1,17 @@
+/* Dibujos del banco: cada función recibe el estado y devuelve el SVG. Lo que indica un color se dice también con palabras. */
+const BP_ESCENAS={
+semaforo(s,pasos,k,A){const L=[['rojo',34,'#ef4444'],['ambar',84,'#f59e0b'],['verde',134,'#22c55e']],n=s.luz?BP.LUZ[s.luz]:'apagado',ped='pulsa' in A,on=ped&&s.seg>=A.pulsa;
+ return {t:`Semáforo: ${s.luz?'luz '+n:'apagado'}, segundo ${s.seg}${ped?', botón '+(on?'pulsado':'sin pulsar'):''}`,
+ g:`<svg viewBox="0 0 260 190"><rect x="30" y="4" width="72" height="162" rx="14" fill="#30363d"/><rect x="60" y="166" width="12" height="22" fill="#30363d"/>${L.map(([c,y,f])=>`<circle cx="66" cy="${y}" r="21" fill="${s.luz===c?f:'#12161b'}" stroke="${s.luz===c?'#fff':'#59636e'}" stroke-width="${s.luz===c?3:1}"/>`).join('')}
+ <text x="124" y="46" class="g">${n[0].toUpperCase()+n.slice(1)}</text><text x="124" y="76">Segundo ${s.seg}</text>${ped?`<rect x="124" y="98" width="30" height="42" rx="6" fill="#30363d"/><circle cx="139" cy="119" r="9" fill="${on?'#ef4444':'#8b949e'}"/><text x="162" y="116">Botón</text><text x="162" y="134">${on?'pulsado':'sin pulsar'}</text>`:''}</svg>`}},
+robot(s,pasos,k){const C=36,X=x=>12+x*C,Y=y=>6+y*C,c=(x,y)=>[X(x)+C/2,Y(y)+C/2];let r='',[a,b]=c(0,0),ruta=`M${a} ${b}`,ax=0,ay=0;
+ for(let i=0;i<=k;i++){const q=pasos[i].s;if(q.x!==ax||q.y!==ay){ruta+=`L${c(q.x,q.y).join(' ')}`;ax=q.x;ay=q.y}}
+ for(let y=0;y<BP.FIL;y++)for(let x=0;x<BP.COL;x++)r+=`<rect x="${X(x)}" y="${Y(y)}" width="${C}" height="${C}" class="cel"/>`;
+ const [u,v]=c(s.x,s.y);return {t:`Robot en la columna ${s.x+1}, fila ${s.y+1}, mirando al ${BP.RUMBO[s.r]}${s.choca?', parado por una pared':''}`,
+ g:`<svg viewBox="0 0 240 206">${r}<path d="${ruta}" class="ruta"/><rect x="${X(0)}" y="${Y(0)}" width="${BP.COL*C}" height="${BP.FIL*C}" class="muro"/><g transform="translate(${u} ${v}) rotate(${s.r*90})"><rect x="-12" y="-11" width="24" height="22" rx="5" fill="#2563eb" stroke="#fff"/><path d="M3 -7L12 0L3 7z" fill="#fff"/></g><text x="12" y="202" class="p">Columna ${s.x+1}, fila ${s.y+1}. Mira al ${BP.RUMBO[s.r]}</text></svg>`}},
+termostato(s,pasos,k,A){const H=[[0,A.inicio]];for(let i=0;i<=k;i++){const q=pasos[i].s;if(q.seg!==H[H.length-1][0])H.push([q.seg,q.temp])}
+ const lo=Math.min(...pasos.map(p=>p.s.temp),A.consigna-(A.margen||0))-1,hi=Math.max(...pasos.map(p=>p.s.temp),A.consigna+(A.margen||0))+1,X=t=>34+t/A.tiempo*214,Y=v=>116-(v-lo)/(hi-lo)*104,m=A.margen||0;
+ return {t:`Temperatura ${s.temp} °C, deseada ${A.consigna} °C, calefactor ${s.cal?'encendido':'apagado'}, segundo ${s.seg}`,
+ g:`<svg viewBox="0 0 260 190">${m?`<rect x="34" y="${Y(A.consigna+m)}" width="214" height="${Y(A.consigna-m)-Y(A.consigna+m)}" class="banda"/>`:''}<path d="M34 8V116H248" class="eje"/><path d="M34 ${Y(A.consigna)}H248" class="cons"/><text x="30" y="${Y(A.consigna)+4}" text-anchor="end" class="p">${A.consigna}</text><path d="M${H.map(([t,v])=>`${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}" class="curva"/><circle cx="${X(s.seg)}" cy="${Y(s.temp)}" r="5" class="pto"/><text x="248" y="131" text-anchor="end" class="p">${A.tiempo} s</text><text x="34" y="131" class="p">0</text>
+ <text x="12" y="162" class="g">${s.temp} °C</text><text x="12" y="182" class="p">Segundo ${s.seg}</text><rect x="120" y="144" width="130" height="38" rx="8" fill="${s.cal?'#b91c1c':'#30363d'}"/><text x="185" y="160" text-anchor="middle" class="p bl">Calefactor</text><text x="185" y="176" text-anchor="middle" class="p bl">${s.cal?'encendido':'apagado'}</text></svg>`}}
+};

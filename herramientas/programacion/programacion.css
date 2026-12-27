@@ -1,0 +1,23 @@
+/* Banco de programación: solo estructura. Colores y letras, los de los estilos y paletas de EducApp. */
+.bp-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.bp-top select{max-width:100%;min-width:0;flex:1 1 260px}
+.bp-aj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;margin:12px 0}.bp-aj input{width:100%;min-height:28px}.bp-aj output{font-weight:700}
+.bp-esc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+#bpScene svg{display:block;width:100%;height:auto;color:var(--ink)}#bpScene text{fill:var(--ink);font-size:14px}#bpScene .g{font-size:21px;font-weight:700}#bpScene .p{font-size:12px}#bpScene .bl{fill:#fff}
+.cel{fill:none;stroke:var(--muted);stroke-opacity:.45}.muro{fill:none;stroke:var(--ink);stroke-width:3}.ruta{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.eje{fill:none;stroke:var(--muted)}.cons{stroke:var(--orange);stroke-width:2;stroke-dasharray:6 4}.banda{fill:var(--orange);opacity:.18}.curva{fill:none;stroke:var(--blue);stroke-width:3}.pto{fill:var(--blue);stroke:var(--ink)}
+.bp-n{color:var(--muted);margin:0}.bp-say{font-size:18px;font-weight:700;min-height:3em;margin:4px 0 8px}.bp-vars{display:flex;flex-wrap:wrap;gap:6px;min-height:32px}
+.bp-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px;margin:8px 0}.bp-btn .btn{min-height:44px;margin:0}.bp-btn .btn:disabled{opacity:.5}
+.bp-leng{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.bp-leng .btn{min-height:44px;margin:0}.bp-leng [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px}.bp-leng [aria-pressed=true]::before{content:"✓ "}
+.bp-cods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.bp-l{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px}.bp-l h3{margin-top:0}
+.bp-cod,.bp-l pre{font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;margin:0;overflow-x:auto}
+.bp-cod{list-style:none;padding:0}.bp-cod li{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0 6px 0 24px;position:relative;border-left:4px solid transparent}
+.bp-l .on{background:color-mix(in srgb,var(--blue) 24%,transparent);border-left-color:var(--blue)}.bp-cod .on::before{content:"▶";position:absolute;left:4px;font-size:11px}
+.bp-l details{margin:12px 0}.bp-l summary{cursor:pointer;padding:6px 0}.bp-l pre{padding:8px;border:1px solid var(--line);border-radius:8px;max-height:320px}
+.bp-b{--c:#2f7de1;border-left:7px solid var(--c);background:color-mix(in srgb,var(--c) 17%,transparent);border-radius:6px;margin:4px 0;padding:3px 0 3px 0}.bp-b.ctl{--c:#d97706}.bp-b.dec{--c:#a855f7}.bp-b.dat{--c:#0d9488}
+.bp-h{padding:5px 10px;border-radius:4px;font-weight:600}.bp-h.on{outline:2px solid var(--blue);outline-offset:-2px}.bp-h.on::before{content:"▶ "}.bp-in{padding-left:12px}
+.bp-tabla{overflow-x:auto}.bp-tabla table{border-collapse:collapse;min-width:760px;width:100%}.bp-tabla th,.bp-tabla td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}.bp-tabla code{white-space:pre-wrap}
+.bp-tabla{margin-bottom:20px}.bp-vel select{max-width:200px}.bp-val summary{cursor:pointer;padding:8px 0;font-weight:600}.bp-barra{display:none}
+.bp-dif li{margin:8px 0}.bp-copia{min-height:1.5em}
+@media(max-width:900px){.bp-barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;position:sticky;top:8px;z-index:3;margin:0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;font-size:14px}.bp-barra .btn{min-height:44px;margin:0}.bp-barra .btn:disabled{opacity:.5}}
+@media(max-width:700px){.bp-esc{grid-template-columns:minmax(0,1fr);gap:8px}#bpScene{max-width:270px;margin:0 auto;width:100%}.bp-say{min-height:2.8em;font-size:16px}}
+@media print{.bp-barra,.bp-btn,.bp-leng,.bp-vel,.bp-l .btn,.bp-l details{display:none}}
