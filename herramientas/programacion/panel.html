@@ -1,0 +1,37 @@
+<section class="panel active" id="banco">
+<h2>Programa</h2>
+<div class="bp-top"><label for="bpProg">Elige un programa</label><select id="bpProg"></select></div>
+<p id="bpDesc"></p>
+<details class="bp-val" id="bpVal"><summary>Cambiar los valores</summary><div id="bpAj" class="bp-aj"></div></details>
+<div class="bp-esc">
+<div id="bpScene"></div>
+<div class="bp-info"><p class="bp-n" id="bpN"></p><p class="bp-say" id="bpSay" aria-live="polite" aria-atomic="true"></p><div id="bpVars" class="bp-vars"></div>
+<div class="bp-btn"><button type="button" class="btn primary" id="bpNext">Paso siguiente</button><button type="button" class="btn" id="bpRun">▶ Ejecutar</button><button type="button" class="btn" id="bpPrev">Paso anterior</button><button type="button" class="btn" id="bpReset">Reiniciar</button></div>
+<label class="bp-vel" for="bpVel">Velocidad <select id="bpVel"><option value="1500">Lenta</option><option value="800" selected>Normal</option><option value="300">Rápida</option></select></label></div>
+</div>
+</section>
+<section class="panel active" id="codigo">
+<h2>El mismo programa en cada lenguaje</h2>
+<p>La línea marcada con ▶ es la que acaba de ejecutarse. Elige qué lenguajes quieres comparar.</p>
+<div class="bp-leng" id="bpLeng" role="group" aria-label="Lenguajes que se muestran"></div>
+<div class="bp-barra"><span id="bpMini" aria-hidden="true"></span><button type="button" class="btn primary" id="bpNext2">Paso siguiente</button></div>
+<div class="bp-cods" id="bpCods"></div>
+<p id="bpCopia" class="bp-copia" aria-live="polite"></p>
+</section>
+<section class="panel active" id="comparar">
+<h2>Cómo se dice en cada uno</h2>
+<div class="bp-tabla" tabindex="0" role="region" aria-label="Tabla de equivalencias entre lenguajes"><table id="bpTabla"></table></div>
+<h3>En qué se diferencian</h3>
+<ul class="bp-dif">
+<li><b>Qué se repite:</b> en los bloques, lo que queda dentro del hueco; en Python, las líneas con sangría; en Arduino y JavaScript, lo que va entre llaves.</li>
+<li><b>Guardar un dato:</b> Arduino pide el tipo (<code>int</code>) y JavaScript, <code>let</code>. Python no pide nada.</li>
+<li><b>Arduino:</b> <code>setup()</code> se hace una vez y <code>loop()</code> se repite sin fin. Aquí el programa va en <code>setup()</code> para que acabe, como en los demás lenguajes. En un Arduino Uno, un <code>int</code> llega como mucho a 32 767.</li>
+<li><b>JavaScript:</b> hay que escribir <code>await</code> para que el programa espere antes de seguir.</li>
+</ul>
+<h3>Qué es real y qué está simplificado</h3>
+<ul class="bp-dif">
+<li>Órdenes como <code>encender</code> o <code>avanzar</code> no vienen con el lenguaje: están en las «órdenes de apoyo». El programa que se copia las lleva y escribe en pantalla lo que hace.</li>
+<li>El botón, el robot y la temperatura están simulados también en el programa copiado. En una placa Arduino solo se encienden de verdad las salidas: 11, 12 y 13 en los semáforos y 13 en los termostatos.</li>
+<li>En el termostato, la temperatura sube o baja 1 °C cada segundo. Una habitación real tarda mucho más y no cambia siempre igual.</li>
+</ul>
+</section>

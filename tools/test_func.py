@@ -17,8 +17,8 @@ try:
   ok(pg.locator('.pt-card:not(.pt-tool)').count()==len(_subj) and [pg.locator('.pt-card:not(.pt-tool) h3').nth(i).inner_text().strip().endswith(n) for i,n in enumerate(_nom)]==[True]*len(_nom),f'portal raíz: {len(_subj)} asignaturas ({", ".join(_nom)})')
   # herramientas comunes: el banco electrónico se abre desde la portada y vuelve a ella
   ok(pg.locator('main > section.panel').count()==2 and pg.locator('main > section.panel').last.get_attribute('id')=='herramientas' and pg.locator('#herramientas').is_visible(),'portal raíz: Herramientas es una división propia, debajo de Asignaturas')
-  ok(pg.locator('#herramientas .pt-tool').count()==1 and pg.locator('a[href="#herramientas"]').is_visible(),'portal raíz: sección Herramientas con una tarjeta y su enlace al principio')
-  pg.click('#herramientas .pt-tool .btn');pg.wait_for_timeout(600);_h1=pg.inner_text('h1');pg.click('#backLink');pg.wait_for_timeout(500)
+  ok(pg.locator('#herramientas .pt-tool h3').all_inner_texts()==['🔌Banco electrónico virtual','💻Banco de programación virtual'] and pg.locator('a[href="#herramientas"]').is_visible(),'portal raíz: sección Herramientas con sus dos tarjetas y su enlace al principio')
+  pg.click('#herramientas a[href="poc/tin1-electronics/"]');pg.wait_for_timeout(600);_h1=pg.inner_text('h1');pg.click('#backLink');pg.wait_for_timeout(500)
   ok(_h1=='Banco electrónico virtual' and pg.locator('#herramientas').count()==1,'el banco electrónico se abre desde la portada y su enlace vuelve a ella')
   pg.click('text=Entrar');pg.wait_for_timeout(600)
   ok(pg.locator('.pt-card:not(.pt-pau)').count()==11,'portal TEI2: 11 tarjetas de laboratorio')

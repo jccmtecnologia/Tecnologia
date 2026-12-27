@@ -237,7 +237,7 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 
 ## Banco de programación virtual — estudio del 27-12-2026
 
-**Estado:** propuesta. No autoriza la implementación.
+**Estado (27-12-2026):** opción 2 y fase 1 autorizadas por el profesor. La fase 1 está en `herramientas/programacion/`. Las fases 2 y 3 siguen como propuesta y no están autorizadas.
 
 **Idea:** una herramienta común, junto al banco electrónico, que muestre el mismo programa en los lenguajes que usa la plataforma, con un escenario que se mueve al ejecutarlo paso a paso.
 

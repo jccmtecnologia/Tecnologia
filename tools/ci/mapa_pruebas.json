@@ -87,7 +87,8 @@
     "test_desd_prg",
     "test_aislamiento",
     "test_build_seguro",
-    "test_electronics_model"
+    "test_electronics_model",
+    "test_banco_prog"
   ],
   "suite_tests": [
     {
@@ -682,6 +683,13 @@
       "id": "test_electronics_model",
       "path": "tools/test_electronics_model.py",
       "scope": "Motor de electrónica y Arduino (PoC independiente): todas las pruebas de poc/tin1-electronics/tests/, también la de navegador",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_banco_prog",
+      "path": "tools/test_banco_prog.py",
+      "scope": "Banco de programación virtual: programas ejecutados en Python, JavaScript, C++ y la placa virtual, y página",
       "required": true,
       "dependencies": []
     }
@@ -1684,6 +1692,21 @@
       ]
     },
     {
+      "id": "A76",
+      "description": "Herramientas comunes de la portada (banco de programación virtual)",
+      "patterns": [
+        "herramientas/"
+      ],
+      "tests": [
+        "test_banco_prog",
+        "test_func",
+        "test_backup",
+        "test_fuentes_enlaces",
+        "test_contexto_navegacion",
+        "test_build_seguro"
+      ]
+    },
+    {
       "id": "A20",
       "description": "Ruta no clasificada; regla conservadora global",
       "fallback": true,
@@ -1774,7 +1797,8 @@
       "test_build_seguro"
     ],
     "MOTOR": [
-      "test_electronics_model"
+      "test_electronics_model",
+      "test_banco_prog"
     ],
     "DSDO": [
       "test_dsdo_redes",

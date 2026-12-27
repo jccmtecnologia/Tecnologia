@@ -1225,16 +1225,31 @@ def construir(sids, opts):
     cards = ''.join(f'<article class="pt-card"><h3><span class="pt-ic">{s["icon"]}</span>{esc(s["name"])}</h3>'
                     f'<div class="pt-chips"><span class="pt-chip">{esc(s["course"])}</span><span class="pt-chip ok">{n} {"laboratorio" if n==1 else "laboratorios"}</span></div>'
                     f'<p>{esc(s["intro"])}</p><div class="pt-act"><a class="btn primary" href="{s["id"]}/">Entrar</a></div></article>' for s, n in subjects)
-    # Herramientas comunes a varias asignaturas: hoy, el banco electrónico virtual, si esta copia lo publica.
-    ir_a_herramientas = herramientas = ''
+    # Herramientas comunes a varias asignaturas. El banco electrónico viene de poc/; las demás, de herramientas/<id>/ (herramienta.json, panel.html,
+    # estilos y scripts) y se publican en dist/herramientas/<id>/ con el marco de los portales. Son opcionales en copias temporales del repositorio.
+    fichas = []
     if os.path.isfile(os.path.join(DIST, 'poc', 'tin1-electronics', 'index.html')):
+        fichas.append(('🔌', 'Banco electrónico virtual', ['ESO y Bachillerato', 'Experimental'],
+                       'Monta circuitos cable a cable, mide tensión y corriente y prueba programas en una placa Arduino virtual. '
+                       'Incluye montajes preparados de electricidad, corriente alterna y robótica.', 'poc/tin1-electronics/', 'Abrir el banco'))
+    hdir = os.path.join(ROOT, 'herramientas')
+    for hid in sorted(os.listdir(hdir)) if os.path.isdir(hdir) else []:
+        if not os.path.isfile(os.path.join(hdir, hid, 'herramienta.json')): continue
+        h = json.loads(rd(hdir, hid, 'herramienta.json')); up = '../../'
+        extra = '<script>' + '\n'.join(rd(hdir, hid, f) for f in h['scripts']) + '</script>\n'
+        pag = portal_page(h['title'], h['card'], up, h['icon'] + ' ' + esc(h['title']), esc(h['lead']), rd(hdir, hid, 'panel.html'),
+                          crumb=f'<a class="portal-link" id="volver" href="{up}">← {esc(PLATFORM["name"])}</a>\n', extra=extra, contexto_f1=True)
+        wr(os.path.join(DIST, 'herramientas', hid, 'index.html'), pag.replace('</head>', '<style>\n' + ''.join(rd(hdir, hid, f) for f in h['styles']) + '</style>\n</head>', 1))
+        fichas.append((h['icon'], h['title'], h['chips'], h['card'], f'herramientas/{hid}/', h['action']))
+        print(f'  herramienta {hid}: {len(pag)//1024} KB')
+    ir_a_herramientas = herramientas = ''
+    if fichas:
         ir_a_herramientas = '<p><a class="portal-link" href="#herramientas">🧰 Ir a Herramientas</a></p>'
         herramientas = ('<section class="panel active" id="herramientas"><h2>Herramientas</h2><p>Bancos de trabajo virtuales, comunes a varias asignaturas.</p><div class="pt-grid">'
-                        '<article class="pt-card pt-tool"><h3><span class="pt-ic">🔌</span>Banco electrónico virtual</h3>'
-                        '<div class="pt-chips"><span class="pt-chip">ESO y Bachillerato</span><span class="pt-chip">Experimental</span></div>'
-                        '<p>Monta circuitos cable a cable, mide tensión y corriente y prueba programas en una placa Arduino virtual. '
-                        'Incluye montajes preparados de electricidad, corriente alterna y robótica.</p>'
-                        '<div class="pt-act"><a class="btn primary" href="poc/tin1-electronics/">Abrir el banco</a></div></article></div></section>\n')
+                        + ''.join(f'<article class="pt-card pt-tool"><h3><span class="pt-ic">{ic}</span>{esc(t)}</h3><div class="pt-chips">'
+                                  + ''.join(f'<span class="pt-chip">{esc(c)}</span>' for c in ch)
+                                  + f'</div><p>{esc(d)}</p><div class="pt-act"><a class="btn primary" href="{u}">{esc(a)}</a></div></article>' for ic, t, ch, d, u, a in fichas)
+                        + '</div></section>\n')
     wr(os.path.join(DIST, 'index.html'),
        portal_page(PLATFORM['name'], PLATFORM['description'], './', '🧪 ' + esc(PLATFORM['name']), esc(PLATFORM['description']),
                    f'<section class="panel active"><h2>Asignaturas</h2>{ir_a_herramientas}<div class="pt-grid">{cards}</div></section>\n{herramientas}', contexto_f1=True))
