@@ -19,7 +19,6 @@ return [
  b:[{k:'rep',n:p('tiempo'),b:[{k:'if',c:{o:'<',a:T,b:p('consigna')},b:[c('calentar')],z:[c('enfriar')]},c('esperar',1)]}]},
 {id:'termostato-margen',e:'termostato',t:'Termostato con margen',d:'Deja un margen por encima y por debajo para no encender y apagar a cada momento.',i:'Dos decisiones y un dato leído',
  p:[['consigna','Temperatura deseada',17,24,20,' °C'],['margen','Margen',1,3,2,' °C'],['inicio','Temperatura inicial',14,26,17,' °C'],['tiempo','Duración',6,24,16,' s']],
- ed:A=>[{k:'rep',n:A.tiempo,b:[{k:'if',c:{o:'<',a:T,b:A.consigna-A.margen},b:[c('calentar')],z:[]},{k:'if',c:{o:'>',a:T,b:A.consigna+A.margen},b:[c('enfriar')],z:[]},c('esperar',1)]}],   // versión para el editor: misma salida, sin variables
  b:[{k:'set',v:'deseada',e:p('consigna')},{k:'rep',n:p('tiempo'),b:[{k:'set',v:'t',e:T},{k:'if',c:{o:'<',a:'t',b:{o:'-',a:'deseada',b:p('margen')}},b:[c('calentar')]},{k:'if',c:{o:'>',a:'t',b:{o:'+',a:'deseada',b:p('margen')}},b:[c('enfriar')]},c('esperar',1)]}]}
 ]})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BP_PROGRAMAS;

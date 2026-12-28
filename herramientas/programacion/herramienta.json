@@ -1,7 +1,7 @@
 {
  "icon": "💻",
  "title": "Banco de programación virtual",
- "card": "Mira el mismo programa en bloques, Python, Arduino, JavaScript y ST y ejecútalo paso a paso en un semáforo, un robot o un termostato. También puedes crear tus programas con bloques y resolver retos.",
+ "card": "Mira el mismo programa en bloques, Python, Arduino, JavaScript y ST y ejecútalo paso a paso en un semáforo, un robot o un termostato. También puedes crear tus programas con bloques o escribiendo código y resolver retos.",
  "lead": "El mismo programa en cinco lenguajes, paso a paso. Míralo, cámbialo o crea el tuyo.",
  "chips": [
   "ESO, Bachillerato y FP",
@@ -12,6 +12,7 @@
   "modelo.js",
   "programas.js",
   "editable.js",
+  "lector.js",
   "retos.js",
   "escenas.js",
   "editor.js",

@@ -2,8 +2,8 @@
    m: condiciones [texto, función(resultados, programa)]. Un resultado es lo que devuelve BP.ejecuta, con sus ajustes. */
 const BP_RETOS=(()=>{
 const U=r=>r.pasos.length?r.pasos[r.pasos.length-1].s:null,acaba=['El programa termina',R=>R.every(r=>!r.corte&&r.pasos.length>0)],igual=(r,t)=>r.salida.join('|')===t.join('|');
-const max=n=>[`Usa ${n} bloques como mucho`,(R,b)=>BPE.cuenta(b)<=n],choca=['No choca con ninguna pared',R=>R.every(r=>!r.salida.includes('choca'))];
-const usa=(k,t)=>['Usa '+t,(R,b)=>{const v=l=>l.some(s=>s.k===k||(s.b&&v(s.b))||(s.z&&v(s.z)));return v(b)}];
+const max=n=>[`Usa ${n} bloques como mucho`,(R,b,F)=>BPE.total(b,F)<=n],choca=['No choca con ninguna pared',R=>R.every(r=>!r.salida.includes('choca'))];
+const usa=(k,t)=>['Usa '+t,(R,b,F)=>{const v=l=>l.some(s=>s.k===k||(s.b&&v(s.b))||(s.z&&v(s.z)));return v(b)||F.some(q=>v(q.b))}];
 const tras=(r,s)=>r.pasos.filter(p=>p.s.seg>=s).map(p=>p.s.temp),seg=n=>[`Dura ${n} segundos o más`,R=>R.every(r=>U(r)&&U(r).seg>=n)];
 const ciclo=['encender verde','esperar 4','encender ambar','esperar 1','encender rojo','esperar 3'];
 const casillas=r=>new Set(['0,0',...r.pasos.map(p=>p.s.x+','+p.s.y)]);
@@ -24,5 +24,5 @@ return [
  m:[acaba,seg(20),['Desde el segundo 8 está entre 20 y 22 °C',R=>R.every(r=>{const t=tras(r,8);return t.length>0&&t.every(x=>x>=20&&x<=22)})]]},
 {id:'ahorro',e:'termostato',t:'Pocos encendidos',d:'Durante al menos 20 segundos, la temperatura se mantiene entre 17 y 23 °C, pero el calefactor cambia de estado tres veces como mucho.',pista:'Usa dos condiciones separadas: una para encender cuando hace frío y otra para apagar cuando hace calor.',ini:[['r',20,[['s',['t','<',20],[['h']],[['f']]],['w',1]]]],casos:[{inicio:19},{inicio:21}],
  m:[acaba,seg(20),['Siempre está entre 17 y 23 °C',R=>R.every(r=>r.pasos.every(p=>p.s.temp>=17&&p.s.temp<=23))],['El calefactor cambia tres veces como mucho',R=>R.every(r=>{let n=0,a=false;r.pasos.forEach(p=>{if(p.s.cal!==a){n++;a=p.s.cal}});return n<=3})]]}
-].map(r=>({...r,comprueba(b){const R=(r.casos||[{}]).map(A=>BP.ejecuta(BPE.programa(r.e,b),A));return r.m.map(([t,f])=>{let ok=false;try{ok=Boolean(f(R,b))}catch{}return {t,ok}})}}))})();
+].map(r=>({...r,comprueba(b,F=[]){const R=(r.casos||[{}]).map(A=>BP.ejecuta(BPE.programa(r.e,b,F),A));return r.m.map(([t,f])=>{let ok=false;try{ok=Boolean(f(R,b,F))}catch{}return {t,ok}})}}))})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BP_RETOS;
