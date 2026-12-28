@@ -237,7 +237,7 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 
 ## Banco de programación virtual — estudio del 27-12-2026
 
-**Estado (28-12-2026):** opción 2 elegida por el profesor. Fase 1 publicada (#199). Fases 2 (#202) y 3 (#203) publicadas el 28-12-2026. El código ST está comprobado con el compilador MATIEC; falta probarlo en un autómata.
+**Estado (28-12-2026):** opción 2 elegida por el profesor. Fase 1 publicada (#199). Fases 2 (#202) y 3 (#203) publicadas el 28-12-2026. El código ST está comprobado con el compilador MATIEC; falta probarlo en un autómata. Fase 4, pedida por el profesor el 28-12-2026: escribir el código en Python, Arduino o JavaScript, funciones propias, variables con cualquier nombre y bloques predefinidos como los del Laboratorio de Programación de Robots. Para estudiar después: un modo «Python libre» con textos y decimales, y un acceso visible al Arduino libre del banco electrónico.
 
 **Idea:** una herramienta común, junto al banco electrónico, que muestre el mismo programa en los lenguajes que usa la plataforma, con un escenario que se mueve al ejecutarlo paso a paso.
 
