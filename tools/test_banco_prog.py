@@ -239,6 +239,17 @@ with sync_playwright() as p:
             n.wait_for_function("document.getElementById('vSerial').textContent.includes('esperar 1')"); r.append(a not in n.inner_text('#vSerial')); n.locator('#partsList .part', has_text='POT1').locator('button').click(); n.wait_for_timeout(200); n.locator('#properties input[type=range]').first.press('Home')
         n.wait_for_function(f"document.getElementById('vSerial').textContent.includes({json.dumps(a)})", timeout=20000); r.append(True); n.close()
     ok(all(r), f'banco electrónico: se abre con el circuito y el programa, y el botón y el calefactor responden {r}')
+    # las esperas duran sus segundos
+    NOTA = """(async()=>{const o=[],t0=performance.now(),s=document.getElementById('bpScene'),v=()=>{const x=s.firstElementChild.getAttribute('aria-label');if(!o.length||o[o.length-1][1]!==x)o.push([Math.round(performance.now()-t0),x])};v();new MutationObserver(v).observe(s,{childList:true});document.getElementById('bpRun').click();await new Promise(r=>{const i=setInterval(()=>{if(document.getElementById('bpNext').disabled&&/Repetir/.test(document.getElementById('bpRun').textContent)){clearInterval(i);r()}},20)});return [o,Math.round(performance.now()-t0)]})()"""
+    def mio(e, y, a): pg.goto('about:blank'); pg.goto(U + '#mio=' + node(CAB + f"console.log(BPE.codifica('{e}',BPE.lee({json.dumps(y)},'{e}'),{json.dumps(a)}))").strip())
+    mio('semaforo', [['e', 0], ['w', 3], ['e', 2], ['w', 1]], {'pulsa': 2}); o, t = pg.evaluate(NOTA); S = {x: a for a, x in reversed(o)}; seg = lambda n: next(a for a, x in o if f'segundo {n},' in x)
+    r = [900 <= seg(1) - 0 - 800 <= 1300, 900 <= seg(2) - seg(1) <= 1200, any('segundo 2, botón pulsado' in x for a, x in o), any('segundo 1, botón sin pulsar' in x for a, x in o), 5500 <= t <= 6600, 'Fin del programa' in pg.inner_text('#bpSay')]
+    pg.select_option('#bpVel', '300'); o, t2 = pg.evaluate(NOTA); r += [1300 <= t2 <= 2300]
+    pg.select_option('#bpVel', '800'); pg.click('#bpRun'); pg.wait_for_function("document.getElementById('bpSay').textContent.includes('quedan 2 s')", timeout=6000); pg.click('#bpRun'); a = pg.inner_text('#bpSay'); pg.wait_for_timeout(1300); r += ['quedan 2 s' in a and pg.inner_text('#bpSay') == a and 'Ejecutar' in pg.inner_text('#bpRun')]
+    pg.click('#bpRun'); pg.wait_for_function("document.getElementById('bpSay').textContent.includes('queda 1 s')", timeout=2500); pg.click('#bpNext'); r += ['roja' in pg.inner_text('#bpSay'), 'segundo 3' in pg.locator('#bpScene svg').get_attribute('aria-label')]
+    pg.click('#bpNext'); r += ['segundo 4' in pg.locator('#bpScene svg').get_attribute('aria-label')]
+    mio('termostato', [['h'], ['w', 3]], {'inicio': 17}); pg.select_option('#bpVel', '300'); o, t = pg.evaluate(NOTA); r += [[x for a, x in o if 'encendido' in x] == [f'Temperatura {17 + i} °C, calefactor encendido, segundo {i}' for i in range(4)]]
+    ok(all(r), f'ejecutar: «esperar» dura sus segundos, con el segundero de uno en uno, y se puede pausar, seguir y saltar {r}')
     # editor, retos y enlaces
     N_ = lambda: pg.inner_text('#bpN')
     pg.goto(U + '?programa=robot-cuadrado&lenguajes=bloques,python'); ok(pg.locator('.bp-l').count() == 2, 'enlace con lenguajes: solo se muestran los pedidos')
