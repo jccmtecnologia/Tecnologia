@@ -57,3 +57,5 @@ body.glass .serie{background:rgba(var(--sink),.45)}body.lt .serie{background:#f3
 .mando{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:330px;margin:10px auto}.mando .btn{min-height:52px;padding:8px 4px}
 .tblwrap td code{white-space:nowrap}.panel code{overflow-wrap:anywhere}
 .lab+.grid{margin-top:14px}#paTxt{margin-top:10px}
+.bprog{border-left:4px solid #5bb5ff;padding-left:12px}
+.panel .bprog a{color:inherit;font-weight:700;text-decoration:underline}

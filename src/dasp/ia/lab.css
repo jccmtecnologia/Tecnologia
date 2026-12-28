@@ -34,3 +34,5 @@ pre.code{font-family:ui-monospace,monospace;font-size:13px;line-height:1.5;white
 @media(max-width:520px){.clrow{grid-template-columns:minmax(0,1fr)}}
 .panel>.card+h3,.panel>.kgrid+h3{margin-top:22px}.chkrow h4{margin:6px 0 0}
 .informe{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}.informe h4{margin:8px 0 4px}.tblwrap td.t{text-align:left;white-space:normal;min-width:160px}
+.bprog{border-left:4px solid #5bb5ff;padding-left:12px}
+.panel .bprog a{color:inherit;font-weight:700;text-decoration:underline}

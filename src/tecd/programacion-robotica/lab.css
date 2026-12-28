@@ -66,3 +66,5 @@ body.glass .serie{background:rgba(var(--sink),.45)}body.lt .serie{background:#f3
 .clrow.ancho{grid-template-columns:minmax(0,1fr)}.clrow.ancho select{white-space:normal}
 .ords .btn:disabled{opacity:.35}
 .lab .card>select+h3,.lab .card>.playbar+h3,.lab .card>.pix+p+label{margin-top:18px}
+.bprog{border-left:4px solid #5bb5ff;padding-left:12px}
+.panel .bprog a{color:inherit;font-weight:700;text-decoration:underline}

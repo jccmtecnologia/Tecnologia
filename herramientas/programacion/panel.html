@@ -2,6 +2,8 @@
 <h2>Programa</h2>
 <div class="bp-top"><label for="bpProg">Elige un programa</label><select id="bpProg"></select></div>
 <p id="bpDesc"></p>
+<div id="bpReto" class="bp-reto" hidden></div>
+<div class="bp-herr"><button type="button" class="btn" id="bpEdita">✏️ Editar con bloques</button></div>
 <details class="bp-val" id="bpVal"><summary>Cambiar los valores</summary><div id="bpAj" class="bp-aj"></div></details>
 <div class="bp-esc">
 <div id="bpScene"></div>
@@ -14,6 +16,7 @@
 <h2>El mismo programa en cada lenguaje</h2>
 <p>La línea marcada con ▶ es la que acaba de ejecutarse. Elige qué lenguajes quieres comparar.</p>
 <div class="bp-leng" id="bpLeng" role="group" aria-label="Lenguajes que se muestran"></div>
+<div class="bp-herr" id="bpPropio" hidden><button type="button" class="btn primary" id="bpComp2">Comprobar el reto</button><button type="button" class="btn" id="bpDes">Deshacer</button><button type="button" class="btn" id="bpVacia">Vaciar</button><button type="button" class="btn" id="bpEnlace">Copiar enlace a mi programa</button></div>
 <div class="bp-barra"><span id="bpMini" aria-hidden="true"></span><button type="button" class="btn primary" id="bpNext2">Paso siguiente</button></div>
 <div class="bp-cods" id="bpCods"></div>
 <p id="bpCopia" class="bp-copia" aria-live="polite"></p>
@@ -32,6 +35,7 @@
 <ul class="bp-dif">
 <li>Órdenes como <code>encender</code> o <code>avanzar</code> no vienen con el lenguaje: están en las «órdenes de apoyo». El programa que se copia las lleva y escribe en pantalla lo que hace.</li>
 <li>El botón, el robot y la temperatura están simulados también en el programa copiado. En una placa Arduino solo se encienden de verdad las salidas: 11, 12 y 13 en los semáforos y 13 en los termostatos.</li>
+<li><b>Tu programa:</b> no se guarda en ningún sitio. Va dentro de la dirección de la página: copia el enlace para conservarlo o compartirlo.</li>
 <li>En el termostato, la temperatura sube o baja 1 °C cada segundo. Una habitación real tarda mucho más y no cambia siempre igual.</li>
 </ul>
 </section>
