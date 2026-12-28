@@ -69,7 +69,7 @@ function lineasST(P,A){const N=new Map(),o=[],usa=new Set(),bucles=new Set();let
   if(s.b)pon(s.b,dentro,h+(s.k==='rep'));if(s.z)pon(s.z,dentro,h)});pon(prog(P),n,0);
  const T=JSON.stringify(P.b),ent=P.e==='termostato'?['  temperatura : INT;']:T.includes('pulsado')?['  pulsado : BOOL;']:[],int=[...bucles,...usa];
  return [`PROGRAM ${P.e}`,...(ent.length?['VAR_INPUT',...ent,'END_VAR']:[]),'VAR_OUTPUT',...(P.e==='termostato'?['  calefactor : BOOL;']:['  verde, ambar, rojo : BOOL;']),...(T.includes('"say"')?['  visor : INT;']:[]),'END_VAR',
-  'VAR','  paso : INT := 0;',...(T.includes('"esperar"')?['  reloj : TON;']:[]),...(int.length?[`  ${int.join(', ')} : INT;`]:[]),'END_VAR','','CASE paso OF'].map(l).concat(o,[`  ${n}: ; (* fin *)`,'END_CASE;','END_PROGRAM'].map(l))}
+  'VAR','  paso : INT := 0;',...(T.includes('"esperar"')?['  reloj : TON;']:[]),...(int.length?[`  ${int.join(', ')} : INT;`]:[]),'END_VAR','','CASE paso OF'].map(l).concat(o,[`  ${n}: paso := ${n}; (* fin *)`,'END_CASE;','END_PROGRAM'].map(l))}
 /** Las líneas que se ven: el programa con el marco que pide cada lenguaje. */
 function lineas(P,L,AA){const A=ajustes(P,AA);if(L==='st')return conST(P)?lineasST(P,A):[];const c=n=>cuerpo(prog(P),L,A,n,new Set(),0),l=t=>({t});
  if(L==='arduino')return [l('void setup() {'),l('  prepara();'),...c(1),l('}'),l(''),l('void loop() {'),l('  // vacío: el programa se hace una sola vez'),l('}')];
