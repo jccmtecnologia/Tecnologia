@@ -6,7 +6,7 @@
      {k:'while', c, b}               repetir mientras                   {k:'if', c, b, z} decidir (z, «si no», puede faltar)
    Expresiones: 5 · 'variable' · {p:'ajuste'} · {o:'+', a, b} (+ − < >) · {f:'libre'} (consulta) · {no: expresión} */
 const BP=(()=>{
-const LENG=[['bloques','Bloques'],['python','Python'],['arduino','Arduino (C++)'],['javascript','JavaScript']];
+const LENG=[['bloques','Bloques'],['python','Python'],['arduino','Arduino (C++)'],['javascript','JavaScript'],['st','Texto estructurado (ST)']];
 const MAX=5000,COL=6,FIL=5,RUMBO=['este','sur','oeste','norte'];
 const COLOR={verde:'VERDE',ambar:'AMBAR',rojo:'ROJO'};
 /* nombre de cada orden en [bloques, python, arduino y javascript] */
@@ -49,14 +49,36 @@ function cuerpo(b,L,A,n,vistas,hondo){const t='  '.repeat(L==='python'?2*n:n),o=
   if(s.z&&s.z.length){o.push({t:t+(L==='python'?'else:':L==='bloques'?'si no':'} else {')});o.push(...cuerpo(s.z,L,A,n+1,vistas,hondo))}
   if(llave)o.push({t:t+'}'})}
  return o}
+/* ---------- texto estructurado (ST, IEC 61131-3) para autómatas ----------
+   Un autómata ejecuta el programa entero en cada ciclo, así que no puede quedarse esperando. Cada instrucción pasa a ser un paso de un CASE
+   y el tiempo lo cuenta un temporizador TON. El robot no tiene versión: sus órdenes no son entradas ni salidas de un autómata. */
+const conST=P=>P.e!=='robot',datoST=v=>v==='t'?'lectura':v;   // «t» se confunde con el prefijo T# de los tiempos
+function exprST(e,A){if(typeof e==='number')return String(e);if(typeof e==='string')return datoST(e);if('p' in e)return String(A[e.p]);if('f' in e)return e.f;if('no' in e)return 'NOT '+exprST(e.no,A);return `${exprST(e.a,A)} ${e.o} ${exprST(e.b,A)}`}
+/** Líneas de un paso. va: paso siguiente; si: primer paso de dentro; no: primer paso de «si no». */
+function pasoST(s,A,i,va,si,no){const E=x=>exprST(x,A),sigue=`paso := ${va};`,rama=(c,a,b)=>[`IF ${c} THEN`,...a.map(x=>'  '+x),'ELSE',...b.map(x=>'  '+x),'END_IF;'];
+ if(s.k==='set')return [`${datoST(s.v)} := ${E(s.e)};`,sigue];if(s.k==='say')return [`visor := ${E(s.e)};`,sigue];
+ if(s.k==='rep')return rama(`${i} < ${E(s.n)}`,[`${i} := ${i} + 1;`,`paso := ${si};`],[`${i} := 0;`,sigue]);
+ if(s.k==='while'||s.k==='if')return rama(E(s.c),[`paso := ${si};`],[`paso := ${no??va};`]);
+ if(s.f==='encender')return [...Object.keys(COLOR).map(c=>`${c} := ${c===s.a[0]?'TRUE':'FALSE'};`),sigue];
+ if(s.f==='esperar')return [`reloj(IN := TRUE, PT := T#${E(s.a[0])}s);`,'IF reloj.Q THEN','  reloj(IN := FALSE);','  '+sigue,'END_IF;'];
+ return [`calefactor := ${s.f==='calentar'?'TRUE':'FALSE'};`,sigue]}
+function lineasST(P,A){const N=new Map(),o=[],usa=new Set(),bucles=new Set();let n=0;const l=t=>({t}),num=b=>b.forEach(s=>{N.set(s.id,n++);if(s.b)num(s.b);if(s.z)num(s.z)});num(prog(P));
+ const pon=(b,fin,h)=>b.forEach((s,j)=>{const va=j<b.length-1?N.get(b[j+1].id):fin,yo=N.get(s.id),dentro=s.k==='if'?va:yo,i='ijk'[h],pri=(x,y)=>x&&x.length?N.get(x[0].id):y;
+  if(s.k==='rep')bucles.add(i);if(s.k==='set')usa.add(datoST(s.v));
+  o.push({t:`  ${yo}: (* ${cabeza(s,'bloques',A)} *)`,id:s.id},...pasoST(s,A,i,va,pri(s.b,dentro),s.z?pri(s.z,va):undefined).map(t=>({t:'    '+t,id:s.id})));
+  if(s.b)pon(s.b,dentro,h+(s.k==='rep'));if(s.z)pon(s.z,dentro,h)});pon(prog(P),n,0);
+ const T=JSON.stringify(P.b),ent=P.e==='termostato'?['  temperatura : INT;']:T.includes('pulsado')?['  pulsado : BOOL;']:[],int=[...bucles,...usa];
+ return [`PROGRAM ${P.e}`,...(ent.length?['VAR_INPUT',...ent,'END_VAR']:[]),'VAR_OUTPUT',...(P.e==='termostato'?['  calefactor : BOOL;']:['  verde, ambar, rojo : BOOL;']),...(T.includes('"say"')?['  visor : INT;']:[]),'END_VAR',
+  'VAR','  paso : INT := 0;',...(T.includes('"esperar"')?['  reloj : TON;']:[]),...(int.length?[`  ${int.join(', ')} : INT;`]:[]),'END_VAR','','CASE paso OF'].map(l).concat(o,[`  ${n}: ; (* fin *)`,'END_CASE;','END_PROGRAM'].map(l))}
 /** Las líneas que se ven: el programa con el marco que pide cada lenguaje. */
-function lineas(P,L,AA){const A=ajustes(P,AA),c=n=>cuerpo(prog(P),L,A,n,new Set(),0),l=t=>({t});
+function lineas(P,L,AA){const A=ajustes(P,AA);if(L==='st')return conST(P)?lineasST(P,A):[];const c=n=>cuerpo(prog(P),L,A,n,new Set(),0),l=t=>({t});
  if(L==='arduino')return [l('void setup() {'),l('  prepara();'),...c(1),l('}'),l(''),l('void loop() {'),l('  // vacío: el programa se hace una sola vez'),l('}')];
  if(L==='javascript')return [l('async function programa() {'),...c(1),l('}'),l(''),l('programa();')];
  return c(0)}
 
 /* ---------- órdenes de apoyo: con ellas el programa funciona fuera del banco y escribe lo que hace ---------- */
-function apoyo(P,L,AA){const A=ajustes(P,AA),e=P.e,F=COL-1,G=FIL-1,boton=JSON.stringify(P.b).includes('pulsado');
+/** placa: para el banco electrónico, con el pulsador en el pin 2 y un potenciómetro en A0 como sensor de temperatura. */
+function apoyo(P,L,AA,placa){if(L==='arduino'&&placa)return apoyoPlaca(P);const A=ajustes(P,AA),e=P.e,F=COL-1,G=FIL-1,boton=JSON.stringify(P.b).includes('pulsado');
  if(L==='python')return ['from time import sleep','',
   ...(e==='semaforo'?['segundo = 0','','def encender(color):','    print("encender", color)']:
    e==='robot'?['x = 0','y = 0','rumbo = 0  # 0 este, 1 sur, 2 oeste, 3 norte','','def casilla_libre():','    if rumbo == 0:',`        return x < ${F}`,'    if rumbo == 1:',`        return y < ${G}`,'    if rumbo == 2:','        return x > 0','    return y > 0','',
@@ -79,9 +101,17 @@ function apoyo(P,L,AA){const A=ajustes(P,AA),e=P.e,F=COL-1,G=FIL-1,boton=JSON.st
   ...(e==='robot'?[]:['','async function esperar(s) {','  console.log("esperar", s);','  await new Promise(listo => setTimeout(listo, s * 1000));',e==='semaforo'?'  segundo = segundo + s;':'  grados = encendido ? grados + s : grados - s;','}']),
   ...(boton?['','function pulsado() {',`  return segundo >= ${A.pulsa};`,'}']:[])];
  return []}
+const SALIDAS=apoyo({e:'semaforo',b:[],p:[]},'arduino');
+function apoyoPlaca(P){const espera=['','void esperar(int s) {','  Serial.print("esperar ");','  Serial.println(s);','  delay(s * 1000L);','}'];
+ if(P.e==='semaforo'){const i=SALIDAS.indexOf('void encender(int luz) {'),f=SALIDAS.indexOf('void esperar(int s) {');
+  return [...SALIDAS.slice(0,3),'const int BOTON = 2;','',...SALIDAS.slice(5,i-2),'  pinMode(BOTON, INPUT_PULLUP);','}','',...SALIDAS.slice(i,f-1),...espera,'','bool pulsado() {','  return digitalRead(BOTON) == LOW;','}']}
+ if(P.e==='termostato')return ['const int CALEFACTOR = 13;','const int SENSOR = A0;','','void prepara() {','  Serial.begin(9600);','  pinMode(CALEFACTOR, OUTPUT);','}','','// El potenciómetro hace de sensor: de 10 a 30 grados','int temperatura() {','  return map(analogRead(SENSOR), 0, 1023, 10, 30);','}','',
+  'void encenderCalefactor() {','  digitalWrite(CALEFACTOR, HIGH);','  Serial.println("calefactor encendido");','}','','void apagarCalefactor() {','  digitalWrite(CALEFACTOR, LOW);','  Serial.println("calefactor apagado");','}',...espera];
+ return []}
 /** Programa entero, para copiarlo y ejecutarlo fuera. */
-function completo(P,L,A){const t=lineas(P,L,A).map(x=>x.t);if(L==='bloques')return t.join('\n')+'\n';const c=L==='python'?'# ':'// ';
- return [c+P.t,c+'Órdenes de apoyo',...apoyo(P,L,A),'',c+'Programa',...t].join('\n')+'\n'}
+function completo(P,L,A,placa){const t=lineas(P,L,A).map(x=>x.t);
+ if(L==='st')return [`(* ${P.t} *)`,'(* Enlaza las variables de entrada y de salida con las de tu autómata *)',...t].join('\n')+'\n';if(L==='bloques')return t.join('\n')+'\n';const c=L==='python'?'# ':'// ';
+ return [c+P.t,c+'Órdenes de apoyo',...apoyo(P,L,A,placa),'',c+'Programa',...t].join('\n')+'\n'}
 
 /* ---------- ejecución: devuelve todos los pasos ---------- */
 const PREGUNTA={pulsado:'¿Está pulsado el botón?',libre:'¿Hay sitio delante?'},LUZ={verde:'verde',ambar:'ámbar',rojo:'rojo'};
@@ -113,6 +143,6 @@ function ejecuta(P,AA){const A=ajustes(P,AA),s={luz:null,seg:0,x:0,y:0,r:0,choca
 const CLASES=[['rep','Repetir un número de veces'],['while','Repetir mientras se cumpla algo'],['if','Decidir'],['set','Guardar un dato'],['suma','Cambiar un dato'],['say','Mostrar un dato'],['esperar','Esperar'],['cmd','Dar una orden']];
 function compara(P,AA){const A=ajustes(P,AA),T=[],ve=b=>b.forEach(s=>{T.push(s);if(s.b)ve(s.b);if(s.z)ve(s.z)});ve(prog(P));
  const clase=s=>s.k==='set'&&s.e&&s.e.o==='+'?'suma':s.k==='cmd'&&s.f==='esperar'?'esperar':s.k;
- return CLASES.map(([k,t])=>{const s=T.find(x=>clase(x)===k);return s&&{t,c:LENG.map(([L])=>cabeza(s,L,A,k==='set','i'))}}).filter(Boolean)}
-return {LENG,COL,FIL,RUMBO,LUZ,ajustes,prog,lineas,apoyo,completo,ejecuta,compara}})();
+ return CLASES.map(([k,t])=>{const s=T.find(x=>clase(x)===k);return s&&{t,c:LENG.map(([L])=>L!=='st'?cabeza(s,L,A,k==='set','i'):conST(P)?pasoST(s,A,'i','…','…').filter(x=>!/^paso := …;$/.test(x)).map(x=>x.trim()).join(' '):'—')}}).filter(Boolean)}
+return {conST,LENG,COL,FIL,RUMBO,LUZ,ajustes,prog,lineas,apoyo,completo,ejecuta,compara}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BP;

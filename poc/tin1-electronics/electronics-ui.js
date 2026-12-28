@@ -359,7 +359,7 @@ function buildMontageBar(){
  const host=$("montageBar"),row=node("div","montage-row"),label=node("label",null,"Montajes"),presetSelect=node("select","guided-select");presetSelect.id="montageSelect";label.htmlFor=presetSelect.id;
  const placeholder=node("option",null,"Elige asignatura y montaje…");placeholder.value="";presetSelect.append(placeholder);
  for(const subject of new Set(model.listPresets().map(p=>p.subject))){
-  const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica"}[subject]||subject;
+  const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica",PROG:"Banco de programación virtual"}[subject]||subject;
   model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=node("option",null,p.lab+" · "+p.label);option.value=p.id;group.append(option)});
   presetSelect.append(group);
  }

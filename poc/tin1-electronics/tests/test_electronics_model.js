@@ -104,7 +104,7 @@ console.log("PASS: cálculo E1 en continua y alterna, diagnósticos y "+2*N+" re
 // --- Montajes: valores de antes de separar el motor (MOT-2). Los nombres son públicos (?montaje=…)
 const expected={"tin1-ohm":0.06,"tin1-series":0.01875,"tin1-parallel":0.08727272727272727,"tin1-mixed-a":0.02586206896551724,"tin1-mixed-b":0.015047021943573664,"tin2-wave":0.06,"tin2-rlc-resonance":0.06,"tin2-rlc-inductive":0.05431889932850168,"tin2-rlc-capacitive":0.05410108536786789,"tin2-rlc-parallel":0.06};
 assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,19),[...Object.keys(expected),"pror-led","pror-led-inverso","pror-led-paralelo","pror-pulsador","pror-ldr","pror-ntc","pror-potenciometro","pror-transistor","pror-sin-masa"]);
-assert.deepEqual(M.listPresets().map(p=>p.id).slice(19),["arduino-parpadeo","arduino-semaforo","arduino-pulsador","arduino-potenciometro","arduino-millis","arduino-ordenes","arduino-luz-nocturna","arduino-servo"]);
+assert.deepEqual(M.listPresets().map(p=>p.id).slice(19),["arduino-parpadeo","arduino-semaforo","arduino-pulsador","arduino-potenciometro","arduino-millis","arduino-ordenes","arduino-luz-nocturna","arduino-servo","prog-semaforo","prog-termostato"]);
 const uno=require("../motor/a1/placas.js").listBoardProfiles()[0],solveBench=s=>s.components.some(c=>c.type==="pin")?M.link(s,uno).solve(null).result:M.solve(s); // con pines, la placa está parada
 for(const p of M.listPresets()){
  const state=M.buildPreset(p.id),y=solveBench(state);assert.equal(y.ok,true,p.id);assert.deepEqual(y.diagnostics.map(d=>d.code),{"pror-led-inverso":["DIODE_REVERSED"],"pror-pulsador":["OPEN_CIRCUIT"],"pror-sin-masa":["OPEN_CIRCUIT","NO_COMMON_GROUND"]}[p.id]||[],p.id);

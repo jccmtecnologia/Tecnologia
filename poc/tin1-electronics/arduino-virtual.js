@@ -247,5 +247,13 @@ bench.onChange=()=>{mountButton();refresh();}; // al cambiar el circuito cambian
 
 const params=new URLSearchParams(location.search),asked=params.get("programa"),first=ArduinoPrograms.get(params.get("montaje"))||ArduinoPrograms.get(asked)||ArduinoPrograms.get("arduino-parpadeo");
 open(first.source,first);
-if(asked){$("virtualPanel").scrollIntoView();if(!ArduinoPrograms.get(asked))say("No existe el programa «"+asked+"». Se ha abierto uno de ejemplo.");}
+/** Programa que llega en el enlace, detrás de #codigo= (texto UTF-8 en base64url). Es solo texto: pasa por la misma comprobación que lo escrito a mano. */
+function received(){
+ const h=/^#codigo=([\w-]{1,40000})$/.exec(location.hash);if(!h)return null;
+ try{const t=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(h[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));return t.trim()?t.replace(/\r\n?/g,"\n"):null;}catch(_){return null;}
+}
+const sent=received();
+if(sent!==null){open(sent,null,false);$("bProgram").textContent="el programa del enlace";if(program)say("Programa recibido del enlace. Pulsa Iniciar.");}
+else if(location.hash.startsWith("#codigo="))say("El programa del enlace está dañado. Se ha abierto uno de ejemplo.");
+else if(asked){$("virtualPanel").scrollIntoView();if(!ArduinoPrograms.get(asked))say("No existe el programa «"+asked+"». Se ha abierto uno de ejemplo.");}
 })();

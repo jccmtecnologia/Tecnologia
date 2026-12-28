@@ -83,6 +83,14 @@ try:
         lee = lambda i: pg.inner_text(f'[data-reading="{i}"]')
         luce = lambda n: f"document.querySelectorAll('#parts [data-led]')[{n}].dataset.led"
         abre = lambda i: (pg.goto(URL + '?montaje=' + i), pg.wait_for_timeout(150))
+        # Programa que llega en el enlace: se abre como texto, sin iniciarse, y con las mismas comprobaciones
+        import base64
+        cod = lambda t: base64.urlsafe_b64encode(t.encode() if isinstance(t, str) else t).decode().rstrip('='); PRO = '// ñ <b>texto</b>\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println("hola");\n}\n\nvoid loop() {\n}\n'; r = []
+        for m_, c_ in (('prog-semaforo', PRO), ('prog-termostato', 'void setup() {')):
+            pg.goto('about:blank'); pg.goto(URL + '?montaje=' + m_ + '#codigo=' + cod(c_)); pg.wait_for_timeout(200); r.append((pg.input_value('#vCode') == c_, pg.input_value('#montageSelect') == m_, txt('#vRun') == 'Iniciar', ('recibido' in txt('#vStatus')) == (c_ == PRO), pg.is_disabled('#vRun') == (c_ != PRO)))
+        for c_ in ('%%%', cod(b'\xff\xfe'), 'A' * 50000):
+            pg.goto('about:blank'); pg.goto(URL + '#codigo=' + c_); pg.wait_for_timeout(150); r.append(('dañado' in txt('#vStatus'), 'LED' in pg.input_value('#vCode')))
+        ok(all(all(x) for x in r), f'programa en el enlace: se abre con su circuito, no arranca solo y uno dañado se descarta {r}')
         abre('arduino-semaforo'); ok(pg.input_value('#vProgram') == 'arduino-semaforo' and pg.is_visible('#boardBar') and 'Montaje cargado' in txt('#message') and 'Inicia el programa' in txt('#message') and pg.is_disabled('#sourceVoltage') and pg.is_disabled('#modeAC'), 'montaje con placa: abre también su programa y fija los 5 V'); ok(txt('#message').count('Inicia el programa') == 1 and pg.is_disabled('#undo') and pg.is_hidden('#zoom'), 'el aviso sale una sola vez')
         pg.select_option('#vSpeed', '5'); pg.click('#bRun')
         for n, i in enumerate(('D1', 'D2', 'D3')): espera(luce(n) + "==='on'&&" + "&&".join(luce(k) + "==='off'" for k in range(3) if k != n), 8000)

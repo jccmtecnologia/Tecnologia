@@ -4,6 +4,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
 - **Cómo se llega:** desde «Herramientas» en la portada de la plataforma y desde los laboratorios de electricidad, electrónica y robótica. La página tiene un enlace de vuelta a la portada.
+- **Programa en el enlace:** `?montaje=<nombre>#codigo=<texto en base64url>` abre el circuito y pone el programa en el editor de la placa virtual, sin iniciarlo. Lo usa el banco de programación virtual con `prog-semaforo` y `prog-termostato`. Lo que va detrás de `#` no llega al servidor.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
 - **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.0.0. [Cambios](CAMBIOS.md).
@@ -27,7 +28,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
 | Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: editor, placa, entradas, monitor serie y variables |
-| Montajes | `montajes/montajes.js` | Los veintisiete montajes de TIN1, TIN2 y PROR. Son datos; el motor no los conoce |
+| Montajes | `montajes/montajes.js` | Los veintinueve montajes de TIN1, TIN2, PROR y el banco de programación. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
