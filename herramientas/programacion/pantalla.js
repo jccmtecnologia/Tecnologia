@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},PR=BP_PROGRAMAS;
 const Q=new URLSearchParams(location.search),pedidos=(Q.get('lenguajes')||'').split(',').filter(x=>BP.LENG.some(y=>y[0]===x));
 let P=PR[0],A={},R=null,k=-1,reloj=0,ED=null,ed=null;const caja=$('bpPropio'),bDes=$('bpDes'),bVac=$('bpVacia'),bCom=$('bpComp2');   // ED: programa que se edita {e, b, hist, reto}
-const vis=new Set(pedidos.length?pedidos:matchMedia('(min-width:900px)').matches?BP.LENG.map(x=>x[0]):['bloques','python']);
+const vis=new Set(pedidos.length?pedidos:matchMedia('(min-width:900px)').matches?BP.LENG.map(x=>x[0]).filter(x=>x!=='st'):['bloques','python']);
 const GR={semaforo:'Semáforo',robot:'Robot',termostato:'Termostato'};
 for(const [e,n] of Object.entries(GR)){const g=el('optgroup');g.label=n;PR.filter(p=>p.e===e).forEach(p=>{const o=el('option','',p.t);o.value=p.id;g.append(o)});$('bpProg').append(g)}
 {const g=el('optgroup');g.label='Retos';BP_RETOS.forEach((r,i)=>{const o=el('option','',`Reto ${i+1} · ${r.t}`);o.value='reto:'+r.id;g.append(o)});const m=el('option','','Mi programa');m.value='propio';m.hidden=true;$('bpProg').append(g,m)}
@@ -16,12 +16,15 @@ function bloques(){const T=new Map(BP.lineas(P,'bloques',A).filter(l=>l.id).map(
  pon(BP.prog(P),caja);return caja}
 function texto(L){const c=el('ol','bp-cod');BP.lineas(P,L,A).forEach(l=>{const i=el('li','',l.t||' ');if(l.id)i.dataset.id=l.id;c.append(i)});return c}
 function escribe(){if(!ED){$('codigo').append(caja);caja.hidden=true}$('bpCods').replaceChildren(...BP.LENG.filter(([L])=>vis.has(L)).map(([L,n])=>{const a=el('article','bp-l');a.dataset.l=L;a.append(el('h3','',n));if(L==='bloques'&&ED){a.classList.add('bp-edi');a.append(caja);const h=el('div');a.append(h);editor(h);return a}a.append(L==='bloques'?bloques():texto(L));
-  if(L!=='bloques'){const d=el('details'),pre=el('pre','',BP.apoyo(P,L,A).join('\n'));pre.tabIndex=0;d.append(el('summary','','Ver las órdenes de apoyo'),pre);const b=el('button','btn','Copiar el programa completo');b.type='button';b.addEventListener('click',()=>copia(L,n));a.append(d,b)}return a}));marca()}
-const copia=(L,n)=>portapapeles(BP.completo(P,L,A),`Programa en ${n} copiado, con sus órdenes de apoyo.`);
+  if(L==='st'){a.append(el('p','bp-nota',BP.conST(P)?'Un autómata repite el programa entero en cada ciclo, muchas veces por segundo. Por eso no se para a esperar: cada bloque es un paso del CASE y el tiempo lo cuenta un temporizador TON.':'El robot no tiene versión en ST: aquí solo hay programas para entradas y salidas de un autómata. Elige un semáforo o un termostato.'));if(!BP.conST(P))return a}
+  if(L!=='bloques'){const d=el('details'),pre=el('pre','',BP.apoyo(P,L,A).join('\n'));pre.tabIndex=0;d.append(el('summary','','Ver las órdenes de apoyo'),pre);const b=el('button','btn','Copiar el programa completo');b.type='button';b.addEventListener('click',()=>copia(L,n));if(L!=='st')a.append(d);a.append(b);if(L==='arduino'&&P.e!=='robot'){const x=el('a','btn','Abrir en el banco electrónico');x.href=banco();x.target='_blank';x.rel='noopener';x.id='bpBanco';a.append(' ',x,el('p','bp-nota',P.e==='semaforo'?'Allí el semáforo son tres LED y el botón lo pulsas tú mientras funciona.':'Allí el calefactor es un LED y la temperatura se cambia con un potenciómetro.'))}}return a}));marca()}
+const copia=(L,n)=>portapapeles(BP.completo(P,L,A),`Programa en ${n} copiado${L==='st'?'':', con sus órdenes de apoyo'}.`);
+/** Dirección del banco electrónico con el circuito y el programa, que va detrás de # y no llega al servidor. */
+const banco=()=>`../../poc/tin1-electronics/?montaje=prog-${P.e}#codigo=`+btoa(String.fromCharCode(...new TextEncoder().encode(BP.completo(P,'arduino',A,true)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function portapapeles(t,bien){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=el('textarea');x.value=t;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
  $('bpCopia').textContent=ok?bien:'No se ha podido copiar en este navegador.'}
-function tabla(){const t=$('bpTabla'),h=el('thead'),r=el('tr'),b=el('tbody');['Para…',...BP.LENG.map(x=>x[1])].forEach(x=>{const c=el('th','',x);c.scope='col';r.append(c)});h.append(r);
- BP.compara(P,A).forEach(f=>{const r=el('tr'),c=el('th','',f.t);c.scope='row';r.append(c,...f.c.map(x=>{const d=el('td');d.append(el('code','',x));return d}));b.append(r)});t.replaceChildren(h,b)}
+function tabla(){const t=$('bpTabla'),h=el('thead'),r=el('tr'),b=el('tbody');const col=BP.LENG.map(x=>x[0]!=='st'||vis.has('st'));['Para…',...BP.LENG.filter((x,i)=>col[i]).map(x=>x[1])].forEach(x=>{const c=el('th','',x);c.scope='col';r.append(c)});h.append(r);
+ BP.compara(P,A).forEach(f=>{const r=el('tr'),c=el('th','',f.t);c.scope='row';r.append(c,...f.c.filter((x,i)=>col[i]).map(x=>{const d=el('td');d.append(el('code','',x));return d}));b.append(r)});t.replaceChildren(h,b)}
 
 /* ---- editar ---- */
 const avisa=t=>{$('bpCopia').textContent='';setTimeout(()=>{$('bpCopia').textContent=t},30)};
@@ -61,7 +64,7 @@ function elige(id){ED=null;ponReto(null);$('bpEdita').hidden=false;P=PR.find(p=>
 const reta=(id,m)=>{const r=BP_RETOS.find(x=>x.id===id);if(!r)return false;const p=m&&m.e===r.e?m:null;edita(r.e,BPE.lee(r.ini,r.e),p?p.A:{},r);if(p){ED.hist.push(ED.b);ED.b=p.b;propio()}return true};
 let mio=null;   // el programa propio sigue disponible mientras la página está abierta
 $('bpProg').addEventListener('change',()=>{const v=$('bpProg').value;if(ED&&!ED.reto)mio={e:ED.e,b:ED.b,A};if(v==='propio'&&mio)edita(mio.e,mio.b,mio.A);else if(!v.startsWith('reto:')||!reta(v.slice(5)))elige(v);direccion()});
-const botones=()=>$('bpLeng').replaceChildren(...BP.LENG.map(([L,n])=>{const b=el('button','btn',n);b.type='button';b.setAttribute('aria-pressed',vis.has(L));b.addEventListener('click',()=>{if(vis.has(L)){if(vis.size===1||(ED&&L==='bloques'))return;vis.delete(L)}else vis.add(L);b.setAttribute('aria-pressed',vis.has(L));escribe()});return b}));botones();
+const botones=()=>$('bpLeng').replaceChildren(...BP.LENG.map(([L,n])=>{const b=el('button','btn',n);b.type='button';b.setAttribute('aria-pressed',vis.has(L));b.addEventListener('click',()=>{if(vis.has(L)){if(vis.size===1||(ED&&L==='bloques'))return;vis.delete(L)}else vis.add(L);b.setAttribute('aria-pressed',vis.has(L));escribe();tabla()});return b}));botones();
 function abre(){const h=/^#mio=([\w-]+)$/.exec(location.hash),m=h&&BPE.descodifica(h[1]),q=new URLSearchParams(location.search);if(reta(q.get('reto'),m))return;if(m)edita(m.e,m.b,m.A);else elige(q.get('programa'))}
 addEventListener('hashchange',abre);abre();
 })();

@@ -1,6 +1,6 @@
-# Banco de programación virtual · fases 1 y 2
+# Banco de programación virtual · fases 1, 2 y 3
 
-Muestra el mismo programa en bloques, Python, Arduino (C++) y JavaScript y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques y resolver ocho retos. Se publica en `/herramientas/programacion/`.
+Muestra el mismo programa en bloques, Python, Arduino (C++), JavaScript y texto estructurado (ST) y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques y resolver ocho retos. Se publica en `/herramientas/programacion/`.
 
 | Archivo | Contenido |
 |---|---|
@@ -13,9 +13,17 @@ Muestra el mismo programa en bloques, Python, Arduino (C++) y JavaScript y lo ej
 
 ## Enlaces
 
-`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,python,arduino,javascript`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
+`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,python,arduino,javascript,st`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
 
 Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al abrirlo se reconstruye pieza a pieza: lo desconocido se descarta y hay un máximo de 60 bloques, tres niveles y 2000 pasos.
+
+## Texto estructurado (ST)
+
+Un autómata repite el programa entero en cada ciclo y no puede quedarse esperando. Por eso cada instrucción pasa a ser un paso de un `CASE` y los tiempos los cuenta un `TON`. Solo hay versión para el semáforo y el termostato. Se comprueba con `tools/st_mini.py`, un intérprete propio escrito aparte del generador. **No se ha probado con un compilador ni en un autómata.**
+
+## Paso al banco electrónico
+
+«Abrir en el banco electrónico» lleva el programa de Arduino a `poc/tin1-electronics/` con el montaje `prog-semaforo` o `prog-termostato`. En esa versión el botón se lee en el pin 2 y la temperatura, en un potenciómetro en A0 (de 10 a 30 °C).
 
 ## Límites
 

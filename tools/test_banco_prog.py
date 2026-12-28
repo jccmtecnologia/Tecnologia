@@ -7,6 +7,7 @@ import itertools, json, os, random, re, subprocess, sys, tempfile, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
+from st_mini import ST, ErrorST
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8912; H = os.path.join(D, 'herramientas', 'programacion')
 fallos = []
 def ok(c, m):
@@ -73,7 +74,7 @@ CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=req
 ED = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0];
 console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([e,y])=>{const b=BPE.lee(y,e),q=BPE.programa(e,b),r=BP.ejecuta(q),d=BPE.descodifica(BPE.codifica(e,b,r.ajustes)),t={};for(const L of['python','javascript','arduino'])t[L]=BP.completo(q,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok&&!r.corte){const z=R.create({program:c.program,board:T});z.advance({micros:4e9,maxSteps:1e8});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
- return{e,ida:eq(BPE.listas(b),y)||BPE.cuenta(b)>=BPE.BLOQUES,vuelta:Boolean(d)&&eq(d.b,b)&&d.e===e,corte:r.corte,n:r.pasos.length,sal:r.salida,t,ard,ok:c.ok,diag:c.diagnostics}})))""", f))
+ return{e,y,ida:eq(BPE.listas(b),y)||BPE.cuenta(b)>=BPE.BLOQUES,vuelta:Boolean(d)&&eq(d.b,b)&&d.e===e,corte:r.corte,n:r.pasos.length,sal:r.salida,t,ard,ok:c.ok,diag:c.diagnostics}})))""", f))
 acaban = [x for x in ED if not x['corte']]; mal = []
 for x in acaban:
     if x['ard'] is None or x['ard'].replace('\r', '').splitlines() != x['sal']: mal.append(('arduino', x['t']['arduino'][-600:], x['diag'], (x['ard'] or '')[-200:]))
@@ -95,6 +96,44 @@ PUR = json.loads(node(CAB + """const r=[];for(const p of P){for(const A of[{},Ob
 ok(PUR[0], 'editor: los seis ejemplos convertidos en editables dan la misma salida, con valores iniciales, mínimos y máximos')
 ok(PUR[1] > 40 and PUR[2], f'editor: {PUR[1]} movimientos arriba y abajo conservan los bloques y se deshacen con el contrario')
 ok(PUR[3] and PUR[4] == '[{"pulsa":4},[["e",0],["w",20],["d",0,0],["r",1,[]]]]' and PUR[5] == '[["r",2,[["r",2,[["r",2,[]]]]]]]' and PUR[6] == 60, f'enlace manipulado: se descarta lo desconocido y se limitan números, profundidad y tamaño {PUR[3:]}')
+
+# ---------- ST: se ejecuta por ciclos en un intérprete escrito aparte (tools/st_mini.py), con las entradas simuladas aquí
+def corre_st(texto, a, dt=.05, tope=400000):
+    s = ST(texto); o = []; seg, temp = 0, a.get('inicio', 0); fin = max(int(x) for x in re.findall(r'^  (\d+): ', texto, re.M)); luz = {}
+    for _ in range(tope):
+        if 'pulsado' in s.entradas: s.v['pulsado'] = seg >= a['pulsa']
+        if 'temperatura' in s.entradas: s.v['temperatura'] = temp
+        if s.v['paso'] == fin: return o if not s.ciclo(dt) and s.v['paso'] == fin else ['no se queda en el final']
+        for h in s.ciclo(dt):
+            if h[0] in ('verde', 'ambar', 'rojo'):
+                luz[h[0]] = h[1]
+                if len(luz) == 3: o.append('encender ' + '+'.join(k for k, v in luz.items() if v)); luz = {}
+            elif h[0] == 'calefactor': o.append('calefactor ' + ('encendido' if h[1] else 'apagado'))
+            elif h[0] == 'visor': o.append(str(h[1]))
+            elif h[0] == 'fin':
+                if not h[1] - 1e-6 <= h[2] <= h[1] + 2 * dt: return [f'espera de {h[2]} s en vez de {h[1]}']
+                o.append(f'esperar {h[1]}'); seg += h[1]; temp += h[1] if s.v.get('calefactor') else -h[1]
+    return ['no termina']
+json.dump([[pid, a] for pid, a in casos if not pid.startswith('robot')], open(f, 'w')); f2 = os.path.join(tmp.name, 'azar.json'); json.dump([[x['e'], x['y']] for x in ED if not x['corte'] and x['e'] != 'robot'], open(f2, 'w'))
+STS = json.loads(node(CAB + "const L=n=>JSON.parse(require('fs').readFileSync(process.argv[n]));console.log(JSON.stringify([...L(1).map(([i,a])=>{const p=P.find(x=>x.id===i);return[BP.completo(p,'st',a),BP.ejecuta(p,a).ajustes,BP.ejecuta(p,a).salida]}),...L(2).map(([e,y])=>{const p=BPE.programa(e,BPE.lee(y,e)),r=BP.ejecuta(p);return[BP.completo(p,'st'),r.ajustes,r.salida]})]))", f, f2)); mal = []
+for t, a, s in STS:
+    try: r = corre_st(t, a)
+    except ErrorST as x: r = [f'ErrorST: {x}']
+    if r != s: mal.append((r[:12], s[:12], t[-900:]))
+ok(len(STS) >= 120 and not mal, f'ST: {len(STS)} programas, {sum(len(s) for *_, s in STS)} líneas, dan la misma salida por ciclos en un intérprete independiente {mal[:1]}')
+malos = 0; bueno = STS[0][0]
+for x, y in ((':=', '='), ('END_IF;', ''), ('verde := TRUE', 'azul := TRUE'), ('verde := TRUE', 'verde := 1'), ('T#5s', '5'), ('  1: ', '  0: '), ('reloj : TON', 'reloj : TOF')):
+    try: assert x in bueno; ST(bueno.replace(x, y, 1))
+    except ErrorST: malos += 1
+ok(malos == 7 and node(CAB + "console.log(BP.lineas(P[2],'st').length)").strip() == '0', 'ST: el intérprete rechaza siete errores puestos a propósito, y el robot no tiene versión')
+
+# ---------- paso al banco electrónico: el mismo programa, con el pulsador en D2 y la temperatura en A0
+PLA = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0],o=[];
+const corre=(t,entra,s)=>{const c=X.check(t);if(!c.ok)return JSON.stringify(c.diagnostics);const z=R.create({program:c.program,board:T});for(let i=0;i<s*20;i++){entra(z,z.micros()/1e6);z.advance({micros:5e4,maxSteps:1e7})}return z.status==='error'?JSON.stringify(z.fault):z.takeOutput().replace(/\\r/g,'').trim().split('\\n')};
+for(const pulsa of[0,3,8]){const r=corre(BP.completo(P[1],'arduino',{},true),(z,t)=>z.setInput('D2',t>=pulsa?0:null),25);o.push(eq(r,BP.ejecuta(P[1],{pulsa}).salida))}
+for(const g of[12,19,25]){const r=corre(BP.completo(P[4],'arduino',{tiempo:4},true),z=>z.setInput('A0',(g-10+.5)/20*5),6),w=g<20?'calefactor encendido':'calefactor apagado';o.push(eq(r,[w,'esperar 1',w,'esperar 1',w,'esperar 1',w,'esperar 1']))}
+for(const p of[P[0],P[5]])o.push(X.check(BP.completo(p,'arduino',{},true)).ok);console.log(JSON.stringify(o))"""))
+ok(len(PLA) == 8 and all(PLA), f'banco electrónico: el programa que se envía lee el pulsador y el potenciómetro de la placa virtual {PLA}')
 
 # ---------- C++ de verdad: un solo archivo con dos ajustes de cada programa
 STUB = '#include <cstdio>\nconst int LOW = 0, HIGH = 1, OUTPUT = 1;\nvoid pinMode(int, int) {}\nvoid digitalWrite(int, int) {}\nvoid delay(unsigned long) {}\nstruct { void begin(long) {} void print(const char* t) { printf("%s", t); } void print(int n) { printf("%d", n); } void println(const char* t) { puts(t); } void println(int n) { printf("%d\\n", n); } } Serial;\n'
@@ -143,6 +182,25 @@ with sync_playwright() as p:
     ok(pg.locator('.bp-l').count() == 1 and pg.locator('.bp-l').get_attribute('data-l') == 'javascript', 'elegir lenguajes: siempre queda uno visible')
     ok(pg.locator('#bpTabla tbody tr').count() >= 2 and all(x.count('') and x.strip() for x in pg.locator('#bpTabla td').all_inner_texts()), 'tabla de equivalencias completa')
     ok(pg.evaluate('JSON.stringify(localStorage)') == base and not fuera, f'no guarda datos ni sale a la red {fuera[:2]}')
+    # ST y paso al banco electrónico
+    pg.goto(U + '?programa=termostato-simple&lenguajes=st,arduino'); r = [pg.locator('.bp-l').count() == 2, pg.locator('#bpTabla thead th').count() == 6]
+    for _ in range(4): pg.click('#bpNext')
+    r += [pg.evaluate("[...document.querySelectorAll('.bp-l')].map(a=>[...new Set([...a.querySelectorAll('.on')].map(x=>x.dataset.id))])") == [['0.1']] * 2, 'reloj(IN := TRUE' in ' '.join(pg.locator('[data-l=st] .on').all_inner_texts())]
+    pg.click('[data-l=st] .btn'); pg.wait_for_function("document.getElementById('bpCopia').textContent.includes('copiado')"); r.append(pg.evaluate('navigator.clipboard.readText()') == pg.evaluate("BP.completo(BP_PROGRAMAS[4],'st')"))
+    pg.select_option('#bpProg', 'robot-cuadrado'); r += ['no tiene versión en ST' in pg.inner_text('[data-l=st]'), pg.locator('#bpBanco').count() == 0]; pg.goto(U); r.append(pg.locator('.bp-l').count() == 4 and pg.locator('#bpTabla thead th').count() == 5)
+    ok(all(r), f'ST en la página: paso marcado, copia, tabla y aviso con el robot; aparece solo si se pide {r}')
+    r = []
+    for q, a in (('semaforo-peaton', 'encender ambar'), ('termostato-margen', 'calefactor')):
+        pg.goto(U + f'?programa={q}&lenguajes=arduino'); w = pg.evaluate(f"BP.completo(BP_PROGRAMAS.find(p=>p.id==='{q}'),'arduino',{{}},true)")
+        with cx.expect_page() as np: pg.click('#bpBanco')
+        n = np.value; n.on('pageerror', lambda e: err.append(str(e))); n.wait_for_load_state(); n.wait_for_function("document.getElementById('vStatus')?.textContent.includes('Programa recibido')"); r += [n.input_value('#vCode').strip() == w.strip(), n.input_value('#montageSelect') == 'prog-' + q.split('-')[0], n.locator('#vProblems button').count() == 0]
+        n.select_option('#vSpeed', index=n.locator('#vSpeed option').count() - 1); n.click('#bRun')
+        if a == 'encender ambar':
+            n.wait_for_function("document.getElementById('vSerial').textContent.includes('esperar 1')"); r.append(a not in n.inner_text('#vSerial')); n.locator('#partsList .part', has_text='P1').locator('button').click(); n.wait_for_timeout(200); n.locator('#properties button', has_text='Pulsar').click()
+        else:   # a 20 grados está dentro del margen: el calefactor solo cambia al mover el potenciómetro
+            n.wait_for_function("document.getElementById('vSerial').textContent.includes('esperar 1')"); r.append(a not in n.inner_text('#vSerial')); n.locator('#partsList .part', has_text='POT1').locator('button').click(); n.wait_for_timeout(200); n.locator('#properties input[type=range]').first.press('Home')
+        n.wait_for_function(f"document.getElementById('vSerial').textContent.includes({json.dumps(a)})", timeout=20000); r.append(True); n.close()
+    ok(all(r), f'banco electrónico: se abre con el circuito y el programa, y el botón y el calefactor responden {r}')
     # editor, retos y enlaces
     N_ = lambda: pg.inner_text('#bpN')
     pg.goto(U + '?programa=robot-cuadrado&lenguajes=bloques,python'); ok(pg.locator('.bp-l').count() == 2, 'enlace con lenguajes: solo se muestran los pedidos')
