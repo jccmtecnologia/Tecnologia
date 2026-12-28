@@ -28,21 +28,25 @@ function expr(e,L,A){
  if(typeof e==='string')return COLOR[e]?(L==='bloques'?{verde:'verde',ambar:'ámbar',rojo:'roja'}[e]:L==='arduino'?COLOR[e]:`"${e}"`):e;
  if('p' in e)return String(A[e.p]);
  if('f' in e)return L==='bloques'?nombre(e.f,L):nombre(e.f,L)+'()';
- if('no' in e)return L==='bloques'?'el botón no esté pulsado':(L==='python'?'not ':'!')+expr(e.no,L,A);
+ if('no' in e)return (L==='python'?'not ':'!')+expr(e.no,L,A);
  return `${expr(e.a,L,A)} ${L==='bloques'&&e.o==='-'?'−':e.o} ${expr(e.b,L,A)}`}
+/* condición en los bloques: «repetir mientras…» pide otro tiempo verbal que «si…» */
+const FRASE={pulsado:['el botón esté pulsado','el botón no esté pulsado','el botón está pulsado','el botón no está pulsado'],libre:['haya sitio delante','no haya sitio delante','hay sitio delante','no hay sitio delante']};
+const condicion=(c,k,A)=>c.o?expr(c,'bloques',A):FRASE[(c.no||c).f][(k==='if'?2:0)+(c.no?1:0)];
 function cabeza(s,L,A,nueva,i){const E=x=>expr(x,L,A),py=L==='python',bl=L==='bloques',fin=py||bl?'':';',int=L==='arduino'?'int':'let';
  if(s.k==='cmd'){const a=(s.a||[]).map(E).join(', ');if(bl)return nombre(s.f,L)+(a?' '+a:'')+(s.f==='esperar'?' s':'');
   return (L==='javascript'&&s.f==='esperar'?'await ':'')+`${nombre(s.f,L)}(${a})${fin}`}
  if(s.k==='set')return bl?`${s.v} = ${E(s.e)}`:(nueva&&!py?int+' ':'')+`${s.v} = ${E(s.e)}${fin}`;
  if(s.k==='say')return bl?'mostrar '+E(s.e):py?`print(${E(s.e)})`:L==='arduino'?`Serial.println(${E(s.e)});`:`console.log(${E(s.e)});`;
  if(s.k==='rep')return bl?`repetir ${E(s.n)} ${E(s.n)==='1'?'vez':'veces'}`:py?`for ${i} in range(${E(s.n)}):`:`for (${int} ${i} = 0; ${i} < ${E(s.n)}; ${i}++) {`;
- const c=E(s.c);if(s.k==='while')return bl?'repetir mientras '+c:py?`while ${c}:`:`while (${c}) {`;
+ const c=bl?condicion(s.c,s.k,A):E(s.c);if(s.k==='while')return bl?'repetir mientras '+c:py?`while ${c}:`:`while (${c}) {`;
  return bl?'si '+c:py?`if ${c}:`:`if (${c}) {`}
 function cuerpo(b,L,A,n,vistas,hondo){const t='  '.repeat(L==='python'?2*n:n),o=[],llave=L==='arduino'||L==='javascript';
  for(const s of b){const nueva=s.k==='set'&&!vistas.has(s.v);if(nueva)vistas.add(s.v);
   o.push({t:t+cabeza(s,L,A,nueva,'ijk'[hondo]),id:s.id});if(!s.b)continue;
+  if(!s.b.length&&(L==='python'||L==='bloques'))o.push({t:t+(L==='python'?'    pass':'  (vacío)')});
   o.push(...cuerpo(s.b,L,A,n+1,vistas,hondo+(s.k==='rep')));
-  if(s.z){o.push({t:t+(L==='python'?'else:':L==='bloques'?'si no':'} else {')});o.push(...cuerpo(s.z,L,A,n+1,vistas,hondo))}
+  if(s.z&&s.z.length){o.push({t:t+(L==='python'?'else:':L==='bloques'?'si no':'} else {')});o.push(...cuerpo(s.z,L,A,n+1,vistas,hondo))}
   if(llave)o.push({t:t+'}'})}
  return o}
 /** Las líneas que se ven: el programa con el marco que pide cada lenguaje. */
@@ -81,11 +85,11 @@ function completo(P,L,A){const t=lineas(P,L,A).map(x=>x.t);if(L==='bloques')retu
 
 /* ---------- ejecución: devuelve todos los pasos ---------- */
 const PREGUNTA={pulsado:'¿Está pulsado el botón?',libre:'¿Hay sitio delante?'},LUZ={verde:'verde',ambar:'ámbar',rojo:'rojo'};
-function ejecuta(P,AA){const A=ajustes(P,AA),s={luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},V={},pasos=[],sal=[];
+function ejecuta(P,AA){const A=ajustes(P,AA),s={luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},V={},pasos=[],sal=[],tope=P.tope||MAX,LARGO={};let corte=false;
  const v=e=>{if(typeof e==='number')return e;if(typeof e==='string')return COLOR[e]?e:V[e];if('p' in e)return A[e.p];
   if('f' in e)return e.f==='pulsado'?s.seg>=A.pulsa:e.f==='temperatura'?s.temp:[s.x<COL-1,s.y<FIL-1,s.x>0,s.y>0][s.r];
   if('no' in e)return !v(e.no);const a=v(e.a),b=v(e.b);return e.o==='+'?a+b:e.o==='-'?a-b:e.o==='<'?a<b:a>b};
- const paso=(id,di)=>{if(pasos.length>=MAX)throw new Error('programa demasiado largo');pasos.push({id,di,s:{...s},v:{...V},n:sal.length})};
+ const paso=(id,di)=>{if(pasos.length>=tope)throw LARGO;pasos.push({id,di,s:{...s},v:{...V},n:sal.length})};
  const duda=c=>{const val=x=>typeof x==='number'||(typeof x==='object'&&'p' in x);if(c.o){const lee=x=>val(x)?String(v(x)):`${expr(x,'bloques',A)} (${v(x)})`;return `¿${lee(c.a)} ${c.o==='<'?'es menor que':'es mayor que'} ${lee(c.b)}?`}
   return PREGUNTA[(c.no||c).f]};
  const contesta=c=>c.no?!v(c):Boolean(v(c));   // la respuesta a la pregunta que se lee, no a la condición negada
@@ -102,7 +106,8 @@ function ejecuta(P,AA){const A=ajustes(P,AA),s={luz:null,seg:0,x:0,y:0,r:0,choca
   else if(i.k==='rep'){const n=v(i.n);for(let k=1;k<=n;k++){paso(i.id,`Vuelta ${k} de ${n}`);corre(i.b)}}
   else if(i.k==='while')for(;;){const d=duda(i.c),c=v(i.c);paso(i.id,d+(contesta(i.c)?' Sí':' No')+(c?': repite':': deja de repetir'));if(!c)break;corre(i.b)}
   else{const d=duda(i.c),c=v(i.c);paso(i.id,d+(c?' Sí':' No'));if(c)corre(i.b);else if(i.z)corre(i.z)}}};
- corre(prog(P));return {pasos,salida:sal,ajustes:A}}
+ try{corre(prog(P))}catch(x){if(x!==LARGO)throw x;corte=true}   // un programa del editor puede no acabar nunca
+ return {pasos,salida:sal,ajustes:A,corte}}
 
 /* ---------- comparar: la primera instrucción de cada clase, en todos los lenguajes ---------- */
 const CLASES=[['rep','Repetir un número de veces'],['while','Repetir mientras se cumpla algo'],['if','Decidir'],['set','Guardar un dato'],['suma','Cambiar un dato'],['say','Mostrar un dato'],['esperar','Esperar'],['cmd','Dar una orden']];

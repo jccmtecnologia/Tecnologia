@@ -25,3 +25,5 @@ body.glass .code{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2
 .panel textarea.code{min-height:180px;resize:vertical;white-space:pre}
 .bars{display:flex;align-items:flex-end;gap:4px;height:140px;margin:8px 0}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bprog{border-left:4px solid #5bb5ff;padding-left:12px}
+.panel .bprog a{color:inherit;font-weight:700;text-decoration:underline}

@@ -21,3 +21,5 @@ body.glass .code{background:rgba(var(--sink),.45);border-color:rgba(var(--hi),.2
 .tblwrap td.ok{color:var(--green)}.tblwrap td.ko{color:var(--red)}
 
 #dpTab table{min-width:0}#dpTab td,#dpTab th{overflow-wrap:anywhere;word-break:break-word}@media(max-width:480px){#dpTab table{font-size:12.5px}#dpTab td,#dpTab th{padding:4px 5px}}
+.bprog{border-left:4px solid #5bb5ff;padding-left:12px}
+.panel .bprog a{color:inherit;font-weight:700;text-decoration:underline}
