@@ -64,6 +64,7 @@ class ST:
                 n = int(self.saca()); self.pide(':')
                 if n in r: raise ErrorST(f'caso repetido: {n}')
                 r[n] = self.lista({'CASO'})
+                if all(s[0] == 'nada' for s in r[n]): raise ErrorST(f'caso sin instrucciones: {n}')   # MATIEC lo rechaza
             self.saca(); self.pide(';'); return ('caso', c, r)
         n = self.ident()
         if n not in self.tipo: raise ErrorST(f'variable sin declarar: {n}')

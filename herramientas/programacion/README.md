@@ -19,7 +19,7 @@ Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al 
 
 ## Texto estructurado (ST)
 
-Un autómata repite el programa entero en cada ciclo y no puede quedarse esperando. Por eso cada instrucción pasa a ser un paso de un `CASE` y los tiempos los cuenta un `TON`. Solo hay versión para el semáforo y el termostato. Se comprueba con `tools/st_mini.py`, un intérprete propio escrito aparte del generador. **No se ha probado con un compilador ni en un autómata.**
+Un autómata repite el programa entero en cada ciclo y no puede quedarse esperando. Por eso cada instrucción pasa a ser un paso de un `CASE` y los tiempos los cuenta un `TON`. Solo hay versión para el semáforo y el termostato. Se comprueba con `tools/st_mini.py`, un intérprete propio escrito aparte del generador. El 28-12-2026 se compilaron además con MATIEC (`beremiz/matiec`, `dd35fae`) los 166 programas de la prueba y se ejecutó por ciclos el C resultante: misma salida, 1326 líneas. Es una comprobación manual: MATIEC no está en el repositorio ni en la CI, y hay que repetirla si cambia el generador de ST. **No se ha probado en un autómata.**
 
 ## Paso al banco electrónico
 

@@ -103,7 +103,7 @@ def corre_st(texto, a, dt=.05, tope=400000):
     for _ in range(tope):
         if 'pulsado' in s.entradas: s.v['pulsado'] = seg >= a['pulsa']
         if 'temperatura' in s.entradas: s.v['temperatura'] = temp
-        if s.v['paso'] == fin: return o if not s.ciclo(dt) and s.v['paso'] == fin else ['no se queda en el final']
+        if s.v['paso'] == fin: return o if s.ciclo(dt) == [('paso', fin)] and s.v['paso'] == fin else ['no se queda en el final']
         for h in s.ciclo(dt):
             if h[0] in ('verde', 'ambar', 'rojo'):
                 luz[h[0]] = h[1]
@@ -121,11 +121,11 @@ for t, a, s in STS:
     except ErrorST as x: r = [f'ErrorST: {x}']
     if r != s: mal.append((r[:12], s[:12], t[-900:]))
 ok(len(STS) >= 120 and not mal, f'ST: {len(STS)} programas, {sum(len(s) for *_, s in STS)} líneas, dan la misma salida por ciclos en un intérprete independiente {mal[:1]}')
-malos = 0; bueno = STS[0][0]
-for x, y in ((':=', '='), ('END_IF;', ''), ('verde := TRUE', 'azul := TRUE'), ('verde := TRUE', 'verde := 1'), ('T#5s', '5'), ('  1: ', '  0: '), ('reloj : TON', 'reloj : TOF')):
+malos = 0; bueno = STS[0][0]; FIN = re.search(r'(\d+): paso := \1; \(\* fin', bueno).group(1)
+for x, y in ((':=', '='), ('END_IF;', ''), ('verde := TRUE', 'azul := TRUE'), ('verde := TRUE', 'verde := 1'), ('T#5s', '5'), ('  1: ', '  0: '), ('reloj : TON', 'reloj : TOF'), (f"paso := {FIN}; (* fin *)", '; (* fin *)')):
     try: assert x in bueno; ST(bueno.replace(x, y, 1))
     except ErrorST: malos += 1
-ok(malos == 7 and node(CAB + "console.log(BP.lineas(P[2],'st').length)").strip() == '0', 'ST: el intérprete rechaza siete errores puestos a propósito, y el robot no tiene versión')
+ok(malos == 8 and node(CAB + "console.log(BP.lineas(P[2],'st').length)").strip() == '0', 'ST: el intérprete rechaza ocho errores puestos a propósito, y el robot no tiene versión')
 
 # ---------- paso al banco electrónico: el mismo programa, con el pulsador en D2 y la temperatura en A0
 PLA = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0],o=[];

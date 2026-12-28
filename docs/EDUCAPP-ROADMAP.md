@@ -237,7 +237,7 @@ Criterio: especialidad docente de Tecnología (Real Decreto 286/2023 y Decreto 2
 
 ## Banco de programación virtual — estudio del 27-12-2026
 
-**Estado (28-12-2026):** opción 2 elegida por el profesor. Fase 1 publicada (#199). Fases 2 y 3 autorizadas el 28-12-2026, cada una en su PR; se fusionan solo cuando él lo diga. Pendiente en la fase 3: contrastar el código ST con un compilador real y en un autómata.
+**Estado (28-12-2026):** opción 2 elegida por el profesor. Fase 1 publicada (#199). Fases 2 (#202) y 3 (#203) publicadas el 28-12-2026. El código ST está comprobado con el compilador MATIEC; falta probarlo en un autómata.
 
 **Idea:** una herramienta común, junto al banco electrónico, que muestre el mismo programa en los lenguajes que usa la plataforma, con un escenario que se mueve al ejecutarlo paso a paso.
 
