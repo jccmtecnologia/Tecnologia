@@ -8,6 +8,7 @@ Muestra el mismo programa en bloques, Python, Arduino (C++), JavaScript y texto 
 | `programas.js` | Los seis ejemplos y sus ajustes |
 | `editable.js` | Programas propios, sin página: piezas, límites, enlace, mover y borrar |
 | `lector.js` | Lee el código escrito a mano en Python, Arduino o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
+| `cuadro.js` | Cuadro donde se escribe el código, con CodeMirror (`src/core/vendor/codemirror.js`). Se descarga al pulsar «Escribir»; si no se puede, queda un cuadro de texto normal que hace lo mismo |
 | `retos.js` | Los ocho retos y sus condiciones, que se comprueban ejecutando el programa |
 | `editor.js`, `escenas.js`, `pantalla.js`, `panel.html`, `programacion.css` | Editor, dibujos y página |
 | `herramienta.json` | Tarjeta de «Herramientas» en la portada. `build.py` publica cualquier carpeta de `herramientas/` que lo tenga |

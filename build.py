@@ -1073,7 +1073,7 @@ def construir(sids, opts):
     os.makedirs(OUT)
     shutil.copytree(os.path.join(CORE, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(CORE, 'fonts'), os.path.join(DIST, 'fonts'))
-    shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'))
+    shutil.copytree(os.path.join(CORE, 'vendor'), os.path.join(DIST, 'vendor'), ignore=shutil.ignore_patterns('prism.js'))   # Prism va dentro de cada página que lo usa
     # La PoC es opcional en copias temporales/aisladas del repositorio, pero si está presente
     # debe estar completa. Sigue fuera de los módulos productivos; el portal raíz la enlaza en
     # «Herramientas» solo si se ha publicado.

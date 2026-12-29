@@ -23,7 +23,7 @@ function articulo(L,n){const a=el('article','bp-l'),cab=el('div','bp-cab');a.dat
  if(L==='st'){a.append(el('p','bp-nota',BP.conST(P)?'Un autómata repite el programa entero en cada ciclo, muchas veces por segundo. Por eso no se para a esperar: cada bloque es un paso del CASE y el tiempo lo cuenta un temporizador TON.':'El robot no tiene versión en ST: aquí solo hay programas para entradas y salidas de un autómata. Elige un semáforo o un termostato.'));if(!BP.conST(P))return a}
  if(L!=='bloques'){const d=el('details'),pre=el('pre','',BP.apoyo(P,L,A).join('\n'));pre.tabIndex=0;d.append(el('summary','','Ver las órdenes de apoyo'),pre);const b=el('button','btn bp-copiar','Copiar el programa completo');b.type='button';b.addEventListener('click',()=>copia(L,n));if(L!=='st')a.append(d);a.append(b);if(L==='arduino'&&P.e!=='robot'){const x=el('a','btn','Abrir en el banco electrónico');x.href=banco();x.target='_blank';x.rel='noopener';x.id='bpBanco';a.append(' ',x,el('p','bp-nota',P.e==='semaforo'?'Allí el semáforo son tres LED y el botón lo pulsas tú mientras funciona.':'Allí el calefactor es un LED y la temperatura se cambia con un potenciómetro.'))}}return a}
 /** Dibuja los lenguajes. Mientras se escribe, el cuadro de texto se queda donde está. */
-function escribe(){caja.hidden=!ED;const v=BP.LENG.filter(([L])=>vis.has(L)),c=$('bpCods'),W=ED&&ED.w&&c.querySelector(`.bp-l[data-l=${ED.w.L}] textarea`)?ED.w.L:null;
+function escribe(){caja.hidden=!ED;const v=BP.LENG.filter(([L])=>vis.has(L)),c=$('bpCods'),W=ED&&ED.w&&c.querySelector(`.bp-l[data-l=${ED.w.L}] .bp-ta`)?ED.w.L:null;
  if(W&&[...c.children].map(x=>x.dataset.l).join()===v.map(x=>x[0]).join()){v.forEach(([L,n],i)=>{if(L!==W)c.children[i].replaceWith(articulo(L,n))});c.querySelectorAll(`.bp-l[data-l=${W}] pre:not(.bp-num)`).forEach(p=>{p.textContent=BP.apoyo(P,W,A).join('\n')});const x=$('bpBanco'),p=c.querySelector('.bp-tx');if(x)x.href=banco();if(p.dataset.f!==ED.f.map(q=>q.n).join())p.replaceWith(piezasTexto());numeros()}else c.replaceChildren(...v.map(([L,n])=>articulo(L,n)));marca()}
 const copia=(L,n)=>portapapeles(BP.completo(P,L,A),`Programa en ${n} copiado${L==='st'?'':', con sus órdenes de apoyo'}.`);
 /** Dirección del banco electrónico con el circuito y el programa, que va detrás de # y no llega al servidor. */
@@ -39,11 +39,15 @@ const lineasDe=()=>{const m=new Map(),w=b=>b.forEach(s=>{if(s.ln)m.set(s.id,s.ln
 const generado=L=>BP.lineas(P,L,A).map(x=>x.t).join('\n');
 function empieza(L){if(!ED)edita(P.e,BPE.deEjemplo(P,A),[],A);vis.add(L);ED.w={L,t:generado(L),error:null};relee();botones();$('bpCods').replaceChildren();escribe();const t=area();t.closest('.bp-l').scrollIntoView({block:'start'});t.focus({preventScroll:true});const i=finPrograma(t.value,L);t.setSelectionRange(i,i)}
 function termina(){const w=ED.w;ED.w=null;escribe();if(w.error)avisa('El texto tenía un error: se ha quedado la última versión correcta.');$('bpCods').querySelector(`.bp-l[data-l=${w.L}] .bp-escr`)?.focus()}
-const area=()=>$('bpCods').querySelector('textarea');
+/** Cuadro donde se escribe: CodeMirror o, si no se ha podido cargar, un cuadro de texto. Los dos se usan igual. */
+const area=()=>{const g=$('bpCods').querySelector('.bp-ta');return g&&(g.cuadro||g.querySelector('textarea'))};
 /** Pone en cada instrucción la línea del texto en la que está, sin cambiar el programa. */
 function relee(){const r=BPL.lee(ED.w.t,ED.w.L,ED.e);if(!r.error){ED.b=r.b;ED.f=r.f;P=BPE.programa(ED.e,ED.b,ED.f)}return r}
-function numeros(){const n=$('bpCods').querySelector('.bp-num'),t=area();if(!n||!t)return;const N=t.value.split('\n').length;t.rows=Math.max(8,N+1);n.replaceChildren(...Array.from({length:N},(_,i)=>{const x=el('span','',String(i+1));if(ED.w.error&&ED.w.error.n===i+1)x.className='mal';return x}));
- const e=$('bpErr'),m=ED.w.error;t.setAttribute('aria-invalid',Boolean(m));e.className='bp-err'+(m?' mal':'');const y=m?`Línea ${m.n}: ${m.m}`:'✓ El código se entiende.';if(e.firstChild.textContent!==y)e.firstChild.textContent=y;e.lastChild.textContent=m?'Mientras tanto, los bloques y los demás lenguajes guardan la última versión correcta.':''}
+function numeros(){const n=$('bpCods').querySelector('.bp-num'),t=area();if(!t)return;if(!n)t.error(ED.w.error?ED.w.error.n:0);else{const N=t.value.split('\n').length;t.rows=Math.max(8,N+1);n.replaceChildren(...Array.from({length:N},(_,i)=>{const x=el('span','',String(i+1));if(ED.w.error&&ED.w.error.n===i+1)x.className='mal';return x}));t.setAttribute('aria-invalid',Boolean(ED.w.error))}
+ const e=$('bpErr'),m=ED.w.error;e.className='bp-err'+(m?' mal':'');const y=m?`Línea ${m.n}: ${m.m}`:'✓ El código se entiende.';if(e.firstChild.textContent!==y)e.firstChild.textContent=y;e.lastChild.textContent=m?'Mientras tanto, los bloques y los demás lenguajes guardan la última versión correcta.':''}
+const programa=()=>{const w=ED.w;clearTimeout(espera);espera=setTimeout(()=>{if(ED&&ED.w===w)cambiado()},350)};
+/** Al pulsar Intro: la misma sangría que la línea de antes, y un paso más si abre un bloque. */
+const sangria=(antes,L)=>{const l=antes.slice(antes.lastIndexOf('\n')+1);return l.match(/^ */)[0]+(/[:{]\s*$/.test(l)?uni(L):'')};
 function cambiado(){const w=ED.w,t=area().value,antes=w.bien;w.t=t;const r=BPL.lee(t,w.L,ED.e);w.error=r.error||null;if(r.error){numeros();marca();return}
  if(JSON.stringify([BPE.listas(r.b),r.f.map(q=>[q.n,BPE.listas(q.b)])])!==JSON.stringify([BPE.listas(ED.b),ED.f.map(q=>[q.n,BPE.listas(q.b)])]))apunta(antes);w.bien=t;ED.b=r.b;ED.f=r.f;propio()}
 let espera=0;
@@ -51,9 +55,10 @@ let espera=0;
 function piezasTexto(){const f=ED.f.map(q=>q.n),p=BP_EDITOR.paleta(ED.e,f,mete,{c:'bp-fija bp-tx',rot:'Bloques predefinidos: escriben su código',k:'tx',grupos:true,lleno:f.length>=BPE.FUNCIONES});p.dataset.f=f.join();return p}
 function escritor(){const w=ED.w,c=el('div'),g=el('div','bp-ta'),n=el('pre','bp-num'),t=el('textarea'),e=el('div','bp-err');n.setAttribute('aria-hidden','true');w.bien=w.bien??w.t;t.value=w.t;t.wrap='off';t.spellcheck=false;for(const [k,v] of [['autocapitalize','off'],['autocomplete','off'],['autocorrect','off'],['aria-label',`Programa en ${NOM[w.L]}`],['aria-describedby','bpErr']])t.setAttribute(k,v);
  e.id='bpErr';e.setAttribute('role','status');e.append(el('p','',' '),el('p','bp-nota',''));
- t.addEventListener('input',()=>{w.t=t.value;clearTimeout(espera);espera=setTimeout(()=>{if(ED&&ED.w===w)cambiado()},350);const N=t.value.split('\n').length;if(n.children.length!==N)numeros()});t.addEventListener('scroll',()=>{n.scrollTop=t.scrollTop});
- t.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing||ev.ctrlKey||ev.metaKey||ev.altKey||t.selectionStart!==t.selectionEnd)return;const a=t.value.slice(0,t.selectionStart),l=a.slice(a.lastIndexOf('\n')+1),s=l.match(/^ */)[0]+(/[:{]\s*$/.test(l)?uni(w.L):'');if(!s)return;ev.preventDefault();t.setRangeText('\n'+s,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))});
- g.append(n,t);c.append(el('h4','','Bloques predefinidos'),piezasTexto(),el('p','bp-aqui','Al tocar uno, su código se escribe debajo de la línea del cursor.'),g,e);queueMicrotask(()=>{numeros();marca()});return c}
+ t.addEventListener('input',()=>{w.t=t.value;programa();const N=t.value.split('\n').length;if(n.children.length!==N)numeros()});t.addEventListener('scroll',()=>{n.scrollTop=t.scrollTop});
+ t.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing||ev.ctrlKey||ev.metaKey||ev.altKey||t.selectionStart!==t.selectionEnd)return;const s=sangria(t.value.slice(0,t.selectionStart),w.L);if(!s)return;ev.preventDefault();t.setRangeText('\n'+s,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))});
+ g.append(n,t);c.append(el('h4','','Bloques predefinidos'),piezasTexto(),el('p','bp-aqui','Al tocar uno, su código se escribe debajo de la línea del cursor.'),g,e);queueMicrotask(()=>{numeros();marca()});
+ BP_CUADRO.carga().then(si=>{if(!si||!g.isConnected||!ED||ED.w!==w)return;const foco=document.activeElement===t,a=t.selectionStart,b=t.selectionEnd;g.replaceChildren();g.cuadro=BP_CUADRO.crea(g,{texto:t.value,L:w.L,paso:uni(w.L),rotulo:`Programa en ${NOM[w.L]}`,error:'bpErr',intro:x=>sangria(x,w.L),cambia:x=>{w.t=x;programa()}});if(foco)g.cuadro.focus({preventScroll:true});g.cuadro.setSelectionRange(a,b);numeros();marca()});return c}
 const uni=L=>L==='python'?'    ':'  ';
 /** Sitio donde sigue el programa: al final en Python; antes de la llave que cierra setup() o programa() en los otros. */
 function finPrograma(t,L){if(L==='python')return t.length;const i=t.search(L==='arduino'?/^void\s+setup\b/m:/^async\s+function\s+programa\b/m),j=i<0?-1:t.indexOf('\n}',i);return j<0?t.length:j}
@@ -94,7 +99,7 @@ bCom.addEventListener('click',()=>{$('bpComp').click();$('bpResul').scrollIntoVi
 /* ---- ejecutar ---- */
 const ini=()=>({id:null,s:{luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},v:{}});
 function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
- const n=$('bpCods').querySelector('.bp-num');if(n){const l=id===null||!ED||!ED.w||ED.w.error?0:lineasDe().get(id);[...n.children].forEach((x,i)=>x.classList.toggle('aho',i+1===l))}}
+ if(!ED||!ED.w)return;const n=$('bpCods').querySelector('.bp-num'),l=id===null||ED.w.error?0:lineasDe().get(id)||0;if(n)[...n.children].forEach((x,i)=>x.classList.toggle('aho',i+1===l));else area()?.ahora(l)}
 /* esperas: al ejecutar, un paso que dura segundos se ve segundo a segundo. van: segundos que lleva esa espera, o -1 */
 let van=-1;
 const antes=()=>k>0?R.pasos[k-1].s:ini().s,dura=()=>k<0?0:R.pasos[k].s.seg-antes().seg;

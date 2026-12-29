@@ -272,31 +272,32 @@ with sync_playwright() as p:
     ok(all(r), f'retos en la página: los {len(RET)} se abren con su enlace, avisan de lo que falta y se superan')
     ok(pg.evaluate('JSON.stringify(localStorage)') == base and not fuera, f'el editor no guarda datos ni sale a la red {fuera[:2]}')
     # escribir código
-    TA, ER = '#bpCods textarea', lambda: pg.locator('#bpErr').inner_text(); lee = lambda: pg.input_value(TA)
-    def pon(t): pg.fill(TA, t); pg.wait_for_timeout(450)
+    TA, ER, VAL = '.cm-content', lambda: pg.locator('#bpErr').inner_text(), "document.querySelector('.bp-ta').cuadro.value"; lee = lambda: pg.evaluate(VAL)
+    def abre(q): pg.click(q); pg.wait_for_selector(TA)
+    def pon(t): pg.evaluate("t=>document.querySelector('.bp-ta').cuadro.escribe(t)", t); pg.wait_for_timeout(450)
     r = []
     for q in PRG:
         for L in ('python', 'arduino', 'javascript'):
-            pg.goto('about:blank'); pg.goto(U + f"?programa={q['id']}&lenguajes={L}"); a = pg.evaluate(f"BP.ejecuta(BP_PROGRAMAS.find(p=>p.id==='{q['id']}')).salida.join()"); pg.click('.bp-escr'); r.append('se entiende' in ER() and pg.locator('.bp-l').count() == 2 and pg.evaluate(f"(()=>{{const r=BPL.lee(document.querySelector('{TA}').value,'{L}','{q['e']}');return BP.ejecuta(BPE.programa('{q['e']}',r.b,r.f)).salida.join()}})()") == a)
+            pg.goto('about:blank'); pg.goto(U + f"?programa={q['id']}&lenguajes={L}"); a = pg.evaluate(f"BP.ejecuta(BP_PROGRAMAS.find(p=>p.id==='{q['id']}')).salida.join()"); abre('.bp-escr'); r.append('se entiende' in ER() and pg.locator('.bp-l').count() == 2 and pg.evaluate(f"(()=>{{const r=BPL.lee({VAL},'{L}','{q['e']}');return BP.ejecuta(BPE.programa('{q['e']}',r.b,r.f)).salida.join()}})()") == a)
     ok(all(r) and len(r) == 18, 'escribir: los seis ejemplos se abren como texto en los tres lenguajes y siguen haciendo lo mismo')
-    pg.goto('about:blank'); pg.goto(U + '?programa=robot-paredes&lenguajes=bloques,python,arduino'); pg.click('#bpEscribe'); pon('vueltas = 2\nfor lado in range(vueltas):\n    avanzar()\n    girar_izquierda()  # nota\nprint(vueltas)')
+    pg.goto('about:blank'); pg.goto(U + '?programa=robot-paredes&lenguajes=bloques,python,arduino'); abre('#bpEscribe'); pon('vueltas = 2\nfor lado in range(vueltas):\n    avanzar()\n    girar_izquierda()  # nota\nprint(vueltas)')
     r = ['vueltas' in pg.locator('.bp-edi .bp-raiz select').first.input_value(), 'girarIzquierda();' in pg.inner_text('[data-l=arduino]'), 'nota' in lee()]
     for _ in range(3): pg.click('#bpNext')
-    r += [pg.locator('.bp-num .aho').inner_text() == '3', pg.locator('[data-l=arduino] .on').inner_text().strip() == 'avanzar();']; bueno = pg.inner_text('[data-l=arduino]'); u = pg.url
-    pg.locator(TA).press('Control+End'); pg.keyboard.type('\navansar()'); pg.wait_for_timeout(450); r += ['Línea 6' in ER() and '«avanzar»' in ER(), pg.locator('.bp-num .mal').inner_text() == '6', pg.get_attribute(TA, 'aria-invalid') == 'true', pg.inner_text('[data-l=arduino]') == bueno, pg.url == u, pg.evaluate("document.activeElement.tagName") == 'TEXTAREA']
+    r += [pg.locator('.cm-lineNumbers .aho').inner_text() == '3', pg.locator('[data-l=arduino] .on').inner_text().strip() == 'avanzar();']; bueno = pg.inner_text('[data-l=arduino]'); u = pg.url
+    pg.locator(TA).press('Control+End'); pg.keyboard.type('\navansar()'); pg.wait_for_timeout(450); r += ['Línea 6' in ER() and '«avanzar»' in ER(), pg.locator('.cm-lineNumbers .mal').inner_text() == '6', pg.get_attribute(TA, 'aria-invalid') == 'true', pg.inner_text('[data-l=arduino]') == bueno, pg.url == u, pg.evaluate("document.activeElement.className").startswith('cm-content')]
     pg.click('#bpEnlace'); pg.wait_for_function("document.getElementById('bpCopia').textContent.includes('Corrige antes')"); pon(lee().replace('avansar', 'avanzar')); r += ['se entiende' in ER(), pg.url != u]
     pg.click('#bpDes'); r += ['nota' in lee() and 'avanzar()\n' in lee() and not lee().endswith('avanzar()'), pg.url == u]; pg.locator('.bp-raiz input').first.fill('4'); pg.locator('.bp-raiz input').first.press('Enter'); r += ['vueltas = 4' in lee(), 'int vueltas = 4;' in pg.inner_text('[data-l=arduino]')]
     pg.locator(TA).press('Control+End'); pg.keyboard.type('\nif casilla_libre():\navanzar()'); pg.wait_for_timeout(450); r += [lee().endswith('():\n    avanzar()'), 'se entiende' in ER()]
-    u = pg.url; pg.reload(); r += [pg.url == u and pg.locator(TA).count() == 0 and pg.locator('.bp-ed').count() == 7]; pg.click('[data-l=arduino] .bp-escr'); r += ['void setup()' in lee()]; pg.click('[data-l=arduino] .bp-escr'); r += [pg.locator(TA).count() == 0]
+    u = pg.url; pg.reload(); r += [pg.url == u and pg.locator(TA).count() == 0 and pg.locator('.bp-ed').count() == 7]; abre('[data-l=arduino] .bp-escr'); r += ['void setup()' in lee()]; pg.click('[data-l=arduino] .bp-escr'); r += [pg.locator(TA).count() == 0]
     ok(all(r), f'escribir: el texto cambia los bloques y al revés, el error se señala sin perder lo anterior, y deshacer, enlace, sangría y paso a paso funcionan {r}')
     r = []
     for e, q in (('semaforo', 'semaforo-ciclo'), ('robot', 'robot-cuadrado'), ('termostato', 'termostato-simple')):
         for L in ('python', 'arduino', 'javascript'):
-            pg.goto('about:blank'); pg.goto(U + f'?programa={q}&lenguajes={L}'); pg.click('.bp-escr'); n = pg.locator(f'[data-l={L}] .bp-fija button').count()
+            pg.goto('about:blank'); pg.goto(U + f'?programa={q}&lenguajes={L}'); abre('.bp-escr'); n = pg.locator(f'[data-l={L}] .bp-fija button').count()
             for vacio in (0, 1):
                 for i in range(n):
                     if vacio: pg.click('#bpVacia') if pg.is_enabled('#bpVacia') else None
-                    a = pg.evaluate('BPE.total(BPL.lee(document.querySelector("#bpCods textarea").value,"%s","%s").b||[])' % (L, e)); pg.locator(f'[data-l={L}] .bp-fija button').nth(i).click(); b = pg.evaluate('BPE.total(BPL.lee(document.querySelector("#bpCods textarea").value,"%s","%s").b||[])' % (L, e)); r.append('se entiende' in ER() and b > a or [q, L, vacio, i, lee(), ER()])
+                    a = pg.evaluate('BPE.total(BPL.lee(document.querySelector(".bp-ta").cuadro.value,"%s","%s").b||[])' % (L, e)); pg.locator(f'[data-l={L}] .bp-fija button').nth(i).click(); b = pg.evaluate('BPE.total(BPL.lee(document.querySelector(".bp-ta").cuadro.value,"%s","%s").b||[])' % (L, e)); r.append('se entiende' in ER() and b > a or [q, L, vacio, i, lee(), ER()])
                     if not vacio: pg.click('#bpDes')
     ok(len(r) > 150 and all(x is True for x in r), f'bloques predefinidos: {len(r)} toques escriben código correcto en los tres lenguajes {[x for x in r if x is not True][:1]}')
     pg.goto('about:blank'); pg.goto(U + '?programa=robot-cuadrado&lenguajes=python'); pg.click('#bpEdita'); pg.click('#bpVacia'); Z = lambda t: pg.locator('.bp-edi .bp-fija button', has_text=t).first.click(); r = []
@@ -306,7 +307,17 @@ with sync_playwright() as p:
     pg.click('#bpReset'); [pg.click('#bpNext') for _ in range(3)]; r += [pg.evaluate("[...document.querySelectorAll('.bp-l')].map(a=>[...a.querySelectorAll('.on')].map(x=>x.dataset.id))") == [['f0.0']] * 2]
     Z('Guardar un dato'); s = pg.locator('.bp-b.dat select').last; s.select_option(''); pg.locator('.bp-b.dat .bp-nom').fill('mi_dato'); pg.locator('.bp-b.dat .bp-nom').press('Enter'); r += ['mi_dato = 0' in pg.inner_text('[data-l=python] .bp-cod')]; pg.locator('[aria-label^="Borrar la función"]').click(); t = pg.inner_text('[data-l=python] .bp-cod'); r += ['esquina' not in t and 'range(2)' in t]
     ok(all(r), f'bloques: función propia con nombre, giro a la izquierda y variable con nombre libre {r}')
-    pg.goto('about:blank'); pg.goto(U + '?reto=cuadrado&lenguajes=python'); pg.click('[data-l=python] .bp-escr'); pon('def lado():\n    avanzar()\n    avanzar()\n    girar_derecha()\nfor i in range(4):\n    lado()'); pg.click('#bpComp'); ok(pg.locator('.bp-res .fin').count() == 1, 'reto resuelto escribiendo en Python, con una función')
+    pg.goto('about:blank'); pg.goto(U + '?reto=cuadrado&lenguajes=python'); abre('[data-l=python] .bp-escr'); pon('def lado():\n    avanzar()\n    avanzar()\n    girar_derecha()\nfor i in range(4):\n    lado()'); pg.click('#bpComp'); ok(pg.locator('.bp-res .fin').count() == 1, 'reto resuelto escribiendo en Python, con una función')
+    # escribir a mano en el cuadro: varias líneas pegadas, deshacer con el teclado, colores y tabulador
+    pg.goto('about:blank'); pg.goto(U + '?programa=robot-cuadrado&lenguajes=python'); abre('.bp-escr'); a = lee(); pg.keyboard.press('Control+a'); pg.keyboard.type('x = 2\nwhile x < 5:\nx = x + 1\n'); pg.keyboard.press('Backspace'); pg.keyboard.type('print(x)'); pg.wait_for_timeout(450)
+    r = [lee() == 'x = 2\nwhile x < 5:\n    x = x + 1\nprint(x)', 'se entiende' in ER(), pg.locator('.cm-line .tk.k').all_inner_texts() == ['while', 'print'], pg.evaluate("BP_CUADRO.carga().then(x=>x)") is True]
+    for _ in range(12): pg.keyboard.press('Control+z')
+    pg.wait_for_timeout(450); r += [lee() == a]; pg.keyboard.press('Tab'); r += [not pg.evaluate("document.activeElement.className").startswith('cm-')]
+    ok(all(r), f'cuadro de CodeMirror: sangría, colores, deshacer con el teclado, y el tabulador sale del cuadro {r}')
+    cx2 = br.new_context(viewport={'width': 1200, 'height': 900}, service_workers='block'); cx2.route('**/vendor/codemirror.js', lambda x: x.abort()); q = cx2.new_page(); q.goto(U + '?programa=robot-paredes&lenguajes=bloques,python,arduino'); q.click('#bpEscribe'); q.wait_for_timeout(300); T = '#bpCods textarea'
+    r = [q.locator('.cm-content').count() == 0, 'avanzar()' in q.input_value(T)]; q.locator(T).press('Control+End'); q.keyboard.type('\nif casilla_libre():\navansar()'); q.wait_for_timeout(450); r += ['«avanzar»' in q.inner_text('#bpErr'), q.locator('.bp-num .mal').count() == 1, q.get_attribute(T, 'aria-invalid') == 'true']
+    q.fill(T, 'for i in range(2):\n    avanzar()'); q.wait_for_timeout(450); q.locator('.bp-tx button', has_text='Girar a la izquierda').click(); r += [q.input_value(T).endswith('    girar_izquierda()'), 'girarIzquierda();' in q.inner_text('[data-l=arduino]')]; q.click('#bpNext'); r += [q.locator('.bp-num .aho').inner_text() == '1']; cx2.close()
+    ok(all(r), f'sin CodeMirror (sin conexión la primera vez), el cuadro de texto hace lo mismo {r}')
     ok(pg.evaluate('JSON.stringify(localStorage)') == base and not fuera, f'escribir no guarda datos ni sale a la red {fuera[:2]}')
     # enlaces desde los laboratorios
     LAB = {x: re.findall(r'href="https://jccmtecnologia\.github\.io/Tecnologia/herramientas/programacion/([^"]*)" target="_blank" rel="noopener noreferrer"', open(os.path.join(D, 'dist', x, 'index.html'), encoding='utf-8').read()) for x in ('desd/programacion-creativa', 'tecd/programacion-robotica', 'pror/programacion', 'dsdo/programacion', 'tei1/programacion', 'tei1/automaticos', 'dasp/ia')}
@@ -323,7 +334,7 @@ with sync_playwright() as p:
             pg.goto(U + '?programa=termostato-margen'); pg.evaluate("s=>localStorage.setItem('plat.style',s)", st); pg.reload(); pg.wait_for_timeout(400)
             for _ in range(5): pg.click('#bpNext')
             for x in pg.locator('.bp-l summary').all(): x.click()
-            pg.click('#bpEscribe'); pg.fill('#bpCods textarea', 'x = 1\nesperar(y)'); pg.wait_for_timeout(450); pg.locator('.bp-raiz > .bp-mas').click()
+            abre('#bpEscribe'); pon('x = 1\nesperar(y)'); pg.locator('.bp-raiz > .bp-mas').click()
             pg.add_script_tag(path=axe); r += [f'{st}:{v}' for v in pg.evaluate("axe.run(document.getElementById('contenido')).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes[0].target+' '+(v.nodes[0].any[0]||{}).message))")]
         ok(not r, f'accesibilidad: axe-core sin fallos graves en los seis estilos {r[:4]}')
     else: print('OMITIDA accesibilidad: axe-core no está instalado')
