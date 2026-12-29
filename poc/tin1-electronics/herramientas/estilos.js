@@ -1,5 +1,5 @@
 "use strict";
-/* Copia en la página los estilos y paletas de EducApp (src/core), sin cambiarlos: estilos/educapp.js, estilos/codigo.js y estilos/ajustes.js.
+/* Copia en la página los estilos y paletas de EducApp (src/core), sin cambiarlos: estilos/educapp.js, estilos/codigo.js, estilos/editor.js y estilos/ajustes.js.
  *   node herramientas/estilos.js            los genera
  *   node herramientas/estilos.js --check    dice si están al día
  * Es una copia porque build.py publica esta carpeta tal cual. La fuente es siempre src/core: no se editan aquí. */
@@ -17,10 +17,12 @@ function build(){
    `(()=>{const s=document.createElement("style");s.id="educapp";s.textContent=${JSON.stringify(css)};document.head.prepend(s)})();\nwindow.PLAT_ROUGH_SRC="../../vendor/rough.js";\n${read("js","skin.js")}\n`),
   "codigo.js":pack("Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar.",
    `(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(read("css","codigo.css"))};document.head.append(s)})();\n${read("vendor","prism.js")}\n${read("js","codigo.js")}\nCODIGO.vigila("#sketchSource");\n`),
+  "editor.js":pack("Cuadro donde se escribe el programa. CodeMirror se descarga de ../../vendor al verlo; si no se puede, queda el cuadro de texto.",
+   `(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(read("css","editor.css"))};document.head.prepend(s)})();\n${read("js","editor.js")}\nEDITOR.mejora("#vCode");\n`),
   "ajustes.js":pack("Panel de configuración y trazo del estilo Rough: va al final.",read("js","settings.js")+"\n"+read("js","sketchy.js")+"\n")};
 }
 /** Archivos de la copia cambiados a mano: su contenido no responde a su huella. */
-function edited(){return["educapp.js","codigo.js","ajustes.js"].filter(f=>{const t=fs.readFileSync(path.join(base,"estilos",f),"utf8"),i=t.indexOf("\n")+1;return !t.slice(0,i).includes("Huella: "+mark(t.slice(i))+" ")})}
+function edited(){return["educapp.js","codigo.js","editor.js","ajustes.js"].filter(f=>{const t=fs.readFileSync(path.join(base,"estilos",f),"utf8"),i=t.indexOf("\n")+1;return !t.slice(0,i).includes("Huella: "+mark(t.slice(i))+" ")})}
 /** Archivos que no coinciden con src/core. */
 function stale(){return Object.entries(build()).filter(([f,t])=>{try{return fs.readFileSync(path.join(base,"estilos",f),"utf8")!==t}catch{return true}}).map(([f])=>f)}
 if(require.main===module){

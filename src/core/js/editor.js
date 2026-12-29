@@ -10,9 +10,9 @@ const carga=()=>pide||(pide=new Promise(r=>{if(window.CM6)return r(true);const s
 function crea(caja,o){const {EditorState,EditorView,StateField,StateEffect,Decoration,RangeSet,GutterMarker,gutterLineClass,keymap,lineNumbers,history,defaultKeymap,historyKeymap,bracketMatching,indentUnit}=CM6,PRE=o.clase||'ec-';
  const colores=d=>Decoration.set(CODIGO.deTexto(d.toString(),o.L).map(([a,b,c])=>Decoration.mark({class:'tk '+c}).range(a,b)));
  const pinta=StateField.define({create:s=>colores(s.doc),update:(v,t)=>t.docChanged?colores(t.state.doc):v,provide:f=>EditorView.decorations.from(f)});
- /* líneas señaladas: la que se ejecuta (aho) y las que tienen un error (mal) */
- const pon=StateEffect.define(),marca=c=>new (class extends GutterMarker{elementClass=c}),M={aho:marca('aho'),mal:marca('mal')};
- const sen=StateField.define({create:()=>({aho:[],mal:[]}),update:(v,t)=>t.effects.reduce((x,e)=>e.is(pon)?{...x,...e.value}:x,v)});
+ /* líneas señaladas: la que se ejecuta (aho), las que tienen un aviso (avi) y las que tienen un error (mal) */
+ const pon=StateEffect.define(),marca=c=>new (class extends GutterMarker{elementClass=c}),M={aho:marca('aho'),avi:marca('avi'),mal:marca('mal')};
+ const sen=StateField.define({create:()=>({aho:[],avi:[],mal:[]}),update:(v,t)=>t.effects.reduce((x,e)=>e.is(pon)?{...x,...e.value}:x,v)});
  const lineas=s=>Object.entries(s.field(sen)).flatMap(([c,l])=>l.filter(n=>n>0&&n<=s.doc.lines).map(n=>[c,s.doc.line(n).from])).sort((a,b)=>a[1]-b[1]);
  let mudo=false;
  const v=new EditorView({parent:caja,state:EditorState.create({doc:o.texto,extensions:[pinta,sen,
@@ -25,24 +25,29 @@ function crea(caja,o){const {EditorState,EditorView,StateField,StateEffect,Decor
  const senala=(c,n)=>{const l=lista(n);if(String(v.state.field(sen)[c])!==String(l))v.dispatch({effects:pon.of({[c]:l})})};
  return {get value(){return v.state.doc.toString()},set value(t){if(t===v.state.doc.toString())return;mudo=true;try{cambia(t)}finally{mudo=false}},
   get selectionStart(){return v.state.selection.main.from},get selectionEnd(){return v.state.selection.main.to},setSelectionRange(a,b){v.dispatch({selection:{anchor:tope(a),head:tope(b)}})},
-  focus(x){if(x&&x.preventScroll)v.contentDOM.focus(x);else v.focus()},closest:s=>v.dom.closest(s),error:n=>senala('mal',n),ahora:n=>senala('aho',n),escribe:cambia}}
+  focus(x){if(x&&x.preventScroll)v.contentDOM.focus(x);else v.focus()},closest:s=>v.dom.closest(s),error:n=>senala('mal',n),ahora:n=>senala('aho',n),avisa:n=>senala('avi',n),escribe:cambia,
+  get scrollTop(){return v.scrollDOM.scrollTop},set scrollTop(y){v.scrollDOM.scrollTop=y},get clientHeight(){return v.scrollDOM.clientHeight}}}
 
 /* ---------- laboratorios: el cuadro ocupa el sitio de un <textarea> que ya existe ----------
    El <textarea> sigue en la página, oculto y con el mismo texto: la simulación lo lee, lo cambia y escucha su «input» como siempre.
    Lenguaje: data-lenguaje (arduino, si no lo lleva). data-avisos: id del texto donde se explican los errores.
-   Para señalar errores: textarea.dispatchEvent(new CustomEvent('editor:mal',{detail:[números de línea]})). */
+   Para señalar errores: textarea.dispatchEvent(new CustomEvent('editor:mal',{detail:[números de línea]})). Para señalar también avisos y la línea
+   que se ejecuta: 'editor:lineas' con {mal, avi, aho}. Al poner el cuadro, el <textarea> recibe 'editor:listo'; desde entonces su cursor, su foco y su
+   desplazamiento son los del cuadro. */
 const V=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
 /** Sangría de Arduino: la de la línea anterior y, detrás de una llave abierta, un paso más. */
 const llaves=t=>{const m=t.split('\n').pop();return m.match(/^ */)[0]+(/\{\s*$/.test(m)?'  ':'')};
 /** Sangría de Python: la de la línea anterior, cuatro espacios más detrás de dos puntos y cuatro menos detrás de return. */
 const puntos=t=>{const m=t.split('\n').pop(),s=m.match(/^ */)[0],c=m.replace(/#[^"']*$/,'').trim();return /:$/.test(c)?s+'    ':/^return\b/.test(c)?s.slice(4):s};
 const LENGUA={arduino:['Arduino','  ',llaves],python:['Python','    ',puntos]};
-function monta(t){const L=t.dataset.lenguaje||'arduino',[NL,paso,intro]=LENGUA[L],foco=document.activeElement===t,a=t.selectionStart,b=t.selectionEnd,caja=document.createElement('div'),r=document.querySelector(`label[for="${t.id}"]`);caja.className='ec';caja.dataset.l=L;t.after(caja);
- const nombre=r?[...r.childNodes].filter(x=>x.nodeType===3).map(x=>x.data).join(' ').trim():'Programa';
- const c=t.cuadro=crea(caja,{texto:V.get.call(t),L,paso,rotulo:`${nombre||'Programa'} en ${NL}`,error:t.dataset.avisos,intro,cambia:x=>{V.set.call(t,x);c.error(0);t.dispatchEvent(new Event('input',{bubbles:true}))}});
- Object.defineProperty(t,'value',{configurable:true,get(){return V.get.call(t)},set(x){V.set.call(t,x);c.value=V.get.call(t);c.error(0)}});
- t.addEventListener('input',()=>{c.value=V.get.call(t)});t.addEventListener('editor:mal',e=>c.error(e.detail));if(r)r.addEventListener('click',e=>{if(!e.target.closest('button'))c.focus()});
- c.error(t.malas);t.style.display='none';c.setSelectionRange(a,b);if(foco)c.focus({preventScroll:true})}
+function monta(t){const L=t.dataset.lenguaje||'arduino',[NL,paso,intro]=LENGUA[L],foco=document.activeElement===t,a=t.selectionStart,b=t.selectionEnd,caja=document.createElement('div'),r=t.id&&document.querySelector(`label[for="${t.id}"]`);caja.className='ec';caja.dataset.l=L;t.after(caja);
+ const nombre=r?[...r.childNodes].filter(x=>x.nodeType===3).map(x=>x.data).join(' ').trim():'Programa',pon=d=>{if('mal' in d)c.error(d.mal);if('avi' in d)c.avisa(d.avi);if('aho' in d)c.ahora(d.aho)},nada={mal:0,avi:0,aho:0};
+ const c=t.cuadro=crea(caja,{texto:V.get.call(t),L,paso,rotulo:`${nombre||'Programa'} en ${NL}`,error:t.dataset.avisos,intro,cambia:x=>{V.set.call(t,x);pon(nada);t.dispatchEvent(new Event('input',{bubbles:true}))}});
+ Object.defineProperty(t,'value',{configurable:true,get(){return V.get.call(t)},set(x){V.set.call(t,x);c.value=V.get.call(t);pon(nada)}});
+ t.addEventListener('input',()=>{c.value=V.get.call(t)});t.addEventListener('editor:mal',e=>c.error(e.detail));t.addEventListener('editor:lineas',e=>pon(e.detail));if(r)r.addEventListener('click',e=>{if(!e.target.closest('button'))c.focus()});
+ for(const k of ['selectionStart','selectionEnd','clientHeight'])Object.defineProperty(t,k,{configurable:true,get:()=>c[k]});
+ Object.defineProperty(t,'scrollTop',{configurable:true,get:()=>c.scrollTop,set(y){c.scrollTop=y}});t.focus=x=>c.focus(x);t.setSelectionRange=(x,y)=>c.setSelectionRange(x,y);
+ c.error(t.malas);t.style.display='none';c.setSelectionRange(a,b);if(foco)c.focus({preventScroll:true});t.dispatchEvent(new CustomEvent('editor:listo'))}
 /** Cambia los <textarea> de «sel» por el cuadro la primera vez que se ven. */
 function mejora(sel){document.querySelectorAll(sel).forEach(t=>{t.addEventListener('editor:mal',e=>{t.malas=e.detail});t.addEventListener('input',()=>{t.malas=0});
  const o=new IntersectionObserver(l=>{if(!l.some(x=>x.isIntersecting))return;o.disconnect();carga().then(si=>{if(si)monta(t)})});o.observe(t)})}

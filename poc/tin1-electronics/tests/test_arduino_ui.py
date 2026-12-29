@@ -28,7 +28,10 @@ try:
         foto = lambda n, q=pg: os.environ.get('SHOTS') and q.locator('#virtualPanel').screenshot(path=os.path.join(ROOT, 'shots', f'motor_arduino_{n}.png'))
 
         def cambia(codigo):
-            pg.fill('#vCode', codigo); pg.wait_for_timeout(420)
+            pg.evaluate("t=>{const e=document.getElementById('vCode');e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))}", codigo); pg.wait_for_timeout(420)
+        def cuadro(q):   # se ve el cuadro de CodeMirror
+            q.evaluate("document.querySelector('.v-editor').scrollIntoView({block:'center'})"); q.wait_for_selector('.v-editor.cm .cm-content')
+        senal = lambda k: pg.locator('.v-editor .cm-gutterElement.' + k).all_inner_texts()
 
         # 1. Cada programa de ejemplo se abre por su enlace, sin avisos, y arranca
         pg.goto(URL); pg.wait_for_timeout(200); ids = [x for x in pg.eval_on_selector_all('#vProgram option', 'n=>n.map(o=>o.value)') if x]; malos = []
@@ -65,14 +68,16 @@ try:
         ok('Esperando órdenes' in txt('#vSerial') and 'PWM al 47 %' in txt('[data-state=D5]') and pg.input_value('#vSend') == '', 'monitor serie: la orden A120; mueve el motor y las tildes se leen bien'); foto('ordenes')
 
         # 5. Editor: errores con su línea, avisos, programa sin fin y parada por error
-        pg.goto(URL); pg.wait_for_timeout(150); cambia('void setup() {\n  pinMode(13, OUTPUT)\n  digitalwrite(13, HIGH);\n}\nvoid loop() {}\n')
-        ok(pg.is_disabled('#vRun') and 'línea 2' in txt('.problem') and 'punto y coma' in txt('.problem') and pg.locator('#vMarks .error').count() == 1, f'error: se dice la línea y no se puede iniciar · {txt(".problem")!r}'); foto('error')
-        pg.click('.problem'); ok(pg.evaluate("document.activeElement.id==='vCode'&&document.getElementById('vCode').value.slice(0,document.getElementById('vCode').selectionStart).split('\\n').length===2"), 'error: al pulsarlo, el cursor va a su línea')
+        pg.goto(URL); pg.wait_for_timeout(150); cuadro(pg); cambia('void setup() {\n  pinMode(13, OUTPUT)\n  digitalwrite(13, HIGH);\n}\nvoid loop() {}\n')
+        ok(pg.is_disabled('#vRun') and 'línea 2' in txt('.problem') and 'punto y coma' in txt('.problem') and pg.locator('#vMarks .error').count() == 1 and senal('mal') == ['2'], f'error: se dice la línea y no se puede iniciar · {txt(".problem")!r}'); foto('error')
+        pg.click('.problem'); ok(pg.evaluate("document.activeElement.className.startsWith('cm-content')&&document.getElementById('vCode').value.slice(0,document.getElementById('vCode').selectionStart).split('\\n').length===2"), 'error: al pulsarlo, el cursor va a su línea')
         cambia('void setup() {\n  while (true) { }\n}\nvoid loop() {}\n'); pg.click('#vRun'); pg.wait_for_timeout(300); t0 = time.time(); pg.click('#vRun'); ok(time.time() - t0 < 1 and 'pausa' in st().lower(), 'programa sin fin: la página sigue respondiendo y se puede parar')
         cambia('int v[3];\nvoid setup() {\n  for (int i = 0; i <= 3; i++) {\n    v[i] = i;\n  }\n}\nvoid loop() {}\n'); pg.click('#vRun'); pg.wait_for_timeout(250)
         ok('línea 4' in st() and 'fuera de la tabla' in st() and txt('#vRun') == 'Iniciar', f'error al ejecutar: se para y se explica · {st()}')
-        cambia('void setup() {\n  digitalWrite(7, HIGH);\n}\nvoid loop() {}\n'); pg.click('#vRun'); pg.wait_for_timeout(200); ok('pinMode(7, OUTPUT)' in txt('#vProblems'), 'aviso al ejecutar: falta pinMode')
-        pg.focus('#vCode'); pg.keyboard.press('Control+Home'); pg.keyboard.press('End'); pg.keyboard.press('Enter'); ok(pg.input_value('#vCode').startswith('void setup() {\n  \n'), 'editor: Intro conserva la sangría')
+        cambia('void setup() {\n  digitalWrite(7, HIGH);\n}\nvoid loop() {}\n'); pg.click('#vRun'); pg.wait_for_timeout(200); ok('pinMode(7, OUTPUT)' in txt('#vProblems') and senal('avi') == ['2'], 'aviso al ejecutar: falta pinMode, y se señala su línea')
+        pg.focus('.v-editor .cm-content'); pg.keyboard.press('Control+Home'); pg.keyboard.press('End'); pg.keyboard.press('Enter'); ok(pg.input_value('#vCode').startswith('void setup() {\n  \n'), 'editor: Intro conserva la sangría')
+        pg.keyboard.type('delay(5);'); pg.wait_for_timeout(420); a = pg.input_value('#vCode'); pg.keyboard.press('Control+z'); b = pg.input_value('#vCode'); pg.keyboard.press('Control+y'); pg.wait_for_timeout(420)
+        ok('  delay(5);' in a and b != a and pg.input_value('#vCode') == a and 'correcto' in st(), 'editor: lo que se escribe llega al programa, y se puede deshacer y rehacer')
         mio = pg.input_value('#vCode'); pg.select_option('#vProgram', 'arduino-semaforo'); pg.wait_for_timeout(100); pg.click('#vBack'); ok(pg.input_value('#vCode') == mio and pg.is_disabled('#vLink'), 'al abrir un ejemplo, se puede volver al programa propio')
         with pg.expect_download() as d: pg.click('#vSave')
         f = d.value.path(); ok(d.value.suggested_filename == 'mi_programa.ino' and open(f, encoding='utf-8').read() == mio, 'guardar .ino: lo mismo que el editor')
@@ -136,8 +141,24 @@ try:
         q.goto(URL + '?programa=arduino-millis'); q.wait_for_timeout(150); q.click('#vRun'); q.wait_for_timeout(400)
         ok(not malos and q.inner_text('#vTime') not in ('—', '0 s'), f'arranque: un primer fotograma con hora anterior no para el programa {malos[:1]}'); q.close()
 
+        # Cuadro de CodeMirror: líneas señaladas, desplazamiento, estilos y respaldo
+        pg.goto(URL + '?programa=arduino-semaforo'); cuadro(pg); r = [pg.locator('.v-editor .tk').count() > 20, not pg.is_visible('#vCode'), not pg.is_visible('.v-gutter')]
+        for _ in range(4):
+            pg.click('#vStep'); n = re.search(r'línea (\d+)', st()); r.append(bool(n) and senal('aho') == [n.group(1)])
+        cambia('void setup() {}\n' + '\n' * 60 + 'void loop() {\n  x = 1;\n}\n'); pg.click('.problem'); r += [senal('mal') == ['63'], pg.evaluate("(()=>{const c=document.querySelector('.v-editor').getBoundingClientRect(),l=document.querySelector('.ec-mal').getBoundingClientRect();return l.top>=c.top&&l.bottom<=c.bottom})()")]
+        pg.select_option('#vProgram', 'arduino-parpadeo'); pg.wait_for_timeout(100); r += [pg.evaluate("document.getElementById('vCode').cuadro.value===document.getElementById('vCode').value&&document.getElementById('vCode').scrollTop===0"), senal('mal') == []]; pg.click('#bCode'); r.append(pg.evaluate("document.activeElement.className.startsWith('cm-content')"))
+        ok(all(r), f'cuadro de CodeMirror: colores, línea en ejecución, error lejano a la vista y programas de ejemplo {r}')
+        r = []; axe = os.path.join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'); axe = axe if os.path.exists(axe) else print('OMITIDA accesibilidad del cuadro: axe-core no está instalado')
+        for e_ in ('glass', 'classic', 'paper', 'doodle', 'sketch', 'rough'):
+            pg.evaluate("s=>localStorage.setItem('plat.style',s)", e_); pg.goto(URL + '?programa=arduino-semaforo'); cuadro(pg); cambia(pg.input_value('#vCode') + 'int x = "a" // nota 3\n'); alto = pg.evaluate("[...new Set([...document.querySelectorAll('.cm-line')].map(x=>x.getBoundingClientRect().height))].join()")
+            if alto != '20': r.append((e_, alto))
+            if axe: pg.add_script_tag(path=axe); r += [(e_, x) for x in pg.evaluate("axe.run(document.querySelector('.v-editor')).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes[0].target))")]
+        pg.evaluate("localStorage.removeItem('plat.style')"); ok(not r, f'cuadro de CodeMirror: líneas de 20 px, contraste y axe-core en los seis estilos {r[:3]}')
+        q = br.new_context(service_workers='block'); q.route('**/vendor/codemirror.js', lambda x: x.abort()); g = q.new_page(); g.goto(URL); g.locator('.v-editor').scroll_into_view_if_needed(); g.wait_for_timeout(400); g.fill('#vCode', 'void setup() {\n  x = 1;\n}\nvoid loop() {}'); g.wait_for_timeout(420)
+        ok(g.locator('.ec').count() == 0 and g.is_visible('.v-gutter') and g.locator('#vMarks .error').count() == 1 and 'línea 2' in g.inner_text('.problem'), 'sin CodeMirror queda el cuadro de texto, con sus números y sus líneas señaladas'); q.close()
+
         # 6. Teclado y móvil
-        pg.goto(URL + '?programa=arduino-parpadeo'); pg.wait_for_timeout(150); pg.focus('#vCode'); pg.keyboard.press('Tab'); ok(pg.evaluate("document.activeElement.id!=='vCode'"), 'teclado: el tabulador sale del editor')
+        pg.goto(URL + '?programa=arduino-parpadeo'); pg.wait_for_timeout(150); cuadro(pg); pg.focus('.v-editor .cm-content'); pg.keyboard.press('Tab'); ok(pg.evaluate("!document.activeElement.className.startsWith('cm-')"), 'teclado: el tabulador sale del editor')
         pg.focus('#vRun'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100); ok(st().startswith('En marcha'), 'teclado: Intro inicia el programa')
         m = br.new_page(viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e))); m.goto(URL + '?programa=arduino-potenciometro'); m.wait_for_timeout(250); m.tap('#vRun'); m.wait_for_timeout(300)
         ancho = m.evaluate('document.documentElement.scrollWidth'); bajos = m.eval_on_selector_all('#virtualPanel button, #virtualPanel select, #virtualPanel input', 'n=>n.filter(x=>x.offsetParent&&x.type!=="range"&&x.getBoundingClientRect().height<24).length')

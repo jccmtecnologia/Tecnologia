@@ -21,6 +21,7 @@ function gutter(){
 function scroll(){$("vLines").style.transform=$("vMarks").style.transform="translateY("+-editor.scrollTop+"px)";}
 function marks(diagnostics){
  const list=diagnostics.map(d=>[d.line,d.severity]);if(runtime&&!changed&&runtime.line)list.push([runtime.line,"current"]);
+ const en=k=>list.filter(x=>x[1]===k).map(x=>x[0]);editor.dispatchEvent(new CustomEvent("editor:lineas",{detail:{mal:en("error"),avi:en("warning"),aho:en("current")}})); // las mismas, en el cuadro de CodeMirror
  $("vMarks").replaceChildren(...list.map(([line,kind])=>{const m=make("i",kind);m.style.top=(line-1)*ROW+"px";return m;}));
 }
 function reveal(line){
@@ -226,6 +227,7 @@ $("vLink").addEventListener("click",async()=>{
  const url=location.origin+location.pathname+"?programa="+current.id;
  try{await navigator.clipboard.writeText(url);say("Enlace copiado: "+url);}catch(_){say("Enlace: "+url);}
 });
+editor.addEventListener("editor:listo",()=>{editor.closest(".v-editor").classList.add("cm");marks(found);}); // desde aquí, el cuadro es el de estilos/editor.js
 editor.addEventListener("input",edited);editor.addEventListener("scroll",scroll,{passive:true});
 editor.addEventListener("keydown",e=>{ // Intro conserva la sangría. El tabulador no se captura: sirve para salir del editor
  if(e.key!=="Enter"||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
