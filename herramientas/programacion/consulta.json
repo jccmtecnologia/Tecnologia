@@ -1,0 +1,15 @@
+{
+  "schema": "educapp.consulta.v1",
+  "referencias": [
+    {
+      "nombre": "Prism 1.30.0",
+      "url": "https://prismjs.com/",
+      "descripcion": "Software libre que colorea el código de esta herramienta. © 2012 Lea Verou."
+    },
+    {
+      "nombre": "Licencia de Prism (MIT)",
+      "url": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/LICENSE",
+      "descripcion": "Permite usar, copiar y modificar Prism si se conserva su aviso de autoría, que va incluido en esta página."
+    }
+  ]
+}

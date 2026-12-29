@@ -36,5 +36,6 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["prr.js"],
+ "codigo": "pre.code",
  "scripts": ["util.js", "educapp-motor.js", "prr.js", "figs.js", "sims_bloques.js", "sims_flujo.js", "sims_datos.js", "sims_placa.js", "sims_movil.js", "sims_calculos.js"]
 }

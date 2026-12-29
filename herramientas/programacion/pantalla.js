@@ -31,7 +31,7 @@ const banco=()=>`../../poc/tin1-electronics/?montaje=prog-${P.e}#codigo=`+btoa(S
 async function portapapeles(t,bien){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=el('textarea');x.value=t;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
  $('bpCopia').textContent=ok?bien:'No se ha podido copiar en este navegador.'}
 function tabla(){const t=$('bpTabla'),h=el('thead'),r=el('tr'),b=el('tbody');const col=BP.LENG.map(x=>x[0]!=='st'||vis.has('st'));['Para…',...BP.LENG.filter((x,i)=>col[i]).map(x=>x[1])].forEach(x=>{const c=el('th','',x);c.scope='col';r.append(c)});h.append(r);
- BP.compara(P,A).forEach(f=>{const r=el('tr'),c=el('th','',f.t);c.scope='row';r.append(c,...f.c.filter((x,i)=>col[i]).map(x=>{const d=el('td');d.append(el('code','',x));return d}));b.append(r)});t.replaceChildren(h,b)}
+ BP.compara(P,A).forEach(f=>{const r=el('tr'),c=el('th','',f.t);c.scope='row';r.append(c,...f.c.map((x,i)=>{const d=el('td'),y=el('code','',x);y.dataset.l=BP.LENG[i][0];d.append(y);return d}).filter((x,i)=>col[i]));b.append(r)});t.replaceChildren(h,b)}
 
 /* ---- editar ---- */
 /* escribir: el texto se lee a cada cambio; con un error, lo demás guarda la última versión correcta */

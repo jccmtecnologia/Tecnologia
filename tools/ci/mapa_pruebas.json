@@ -88,7 +88,8 @@
     "test_aislamiento",
     "test_build_seguro",
     "test_electronics_model",
-    "test_banco_prog"
+    "test_banco_prog",
+    "test_codigo"
   ],
   "suite_tests": [
     {
@@ -692,6 +693,13 @@
       "scope": "Banco de programación virtual: programas ejecutados en Python, JavaScript, C++ y la placa virtual, y página",
       "required": true,
       "dependencies": []
+    },
+    {
+      "id": "test_codigo",
+      "path": "tools/test_codigo.py",
+      "scope": "Colores del código (Prism): licencia, fuentes, texto intacto, lenguaje y contraste en los laboratorios y herramientas que lo usan",
+      "required": true,
+      "dependencies": []
     }
   ],
   "optional_tests": [
@@ -1123,7 +1131,8 @@
         "README.md",
         "PROTOCOLO_TRABAJO_EDUCAPP.md",
         "CLAUDE.md",
-        "LICENSE"
+        "LICENSE",
+        "LICENCIAS_TERCEROS.md"
       ],
       "no_tests": true
     },
@@ -1699,6 +1708,7 @@
       ],
       "tests": [
         "test_banco_prog",
+        "test_codigo",
         "test_func",
         "test_backup",
         "test_fuentes_enlaces",
@@ -1845,7 +1855,8 @@
       "test_tecd_sos"
     ],
     "TECDD": [
-      "test_tecd_pry"
+      "test_tecd_pry",
+      "test_codigo"
     ],
     "DESD": [
       "test_desd_aul",

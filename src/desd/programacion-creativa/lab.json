@@ -37,6 +37,7 @@
  "libs": [
   "pcr.js"
  ],
+ "codigo": "pre.code",
  "scripts": [
   "util.js",
   "pcr.js",

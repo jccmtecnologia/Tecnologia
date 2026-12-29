@@ -13,6 +13,7 @@ Compartir el sistema visual no implica compartir datos, estado funcional, permis
 - Estilos del selector: `src/core/css/settings.css`.
 - Paletas: `src/core/css/palettes.css`.
 - Capas de presentación: `src/core/css/light.css` y `src/core/css/st-*.css`.
+- Colores del código: `src/core/css/codigo.css` (variables `--tk-*`) y `src/core/js/codigo.js`, con `src/core/vendor/prism.js`. Una página los pide con «codigo» (selector CSS) en su `lab.json` o `herramienta.json`.
 - Runtime Rough: `src/core/js/sketchy.js` y `src/core/vendor/rough.js`.
 
 Opciones vigentes: seis estilos (`glass`, `classic`, `paper`, `doodle`, `sketch`, `rough`) y siete paletas (`actual`, `dark`, `violet`, `ocean`, `mint`, `sunset`, `peach`). El selector y las opciones deben reutilizarse; no se crean variantes paralelas por módulo.

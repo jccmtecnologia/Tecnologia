@@ -32,3 +32,4 @@ label.chk{display:block;margin:6px 0;font-weight:400}
 .tblwrap td.tl,.tblwrap th.tl{text-align:left}
 .mmcol{display:grid;gap:14px}
 .mmcol .svgstage{max-width:620px}
+body.lt #dbSql{background:#f3f6fa}

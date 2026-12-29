@@ -34,5 +34,6 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["cont.js"],
+ "codigo": "#dbSql",
  "scripts": ["util.js", "cont.js", "figs.js", "sims_hoja.js", "sims_datos.js", "sims_multimedia.js", "sims_modelado.js", "sims_calculos.js"]
 }
