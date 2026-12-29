@@ -62,6 +62,10 @@ core = lambda f: rd(CORE, 'js', f)
 def colores_codigo(sel):
     """Colores del código (Prism + src/core/js/codigo.js), solo en las páginas que lo piden con «codigo» (selector CSS) en su lab.json o herramienta.json."""
     return (rd(CORE, 'css', 'codigo.css'), rd(CORE, 'vendor', 'prism.js') + core('codigo.js') + 'CODIGO.vigila(' + json.dumps(sel) + ');') if sel else ('', '')
+def editor_codigo(sel, mode):
+    """Cuadro para escribir código (src/core/js/editor.js), solo en los laboratorios que lo piden con «editor» (selector de sus <textarea>) en su lab.json.
+    CodeMirror se descarga la primera vez que se ve el cuadro; en el HTML de un solo archivo va dentro, con su licencia."""
+    return (rd(CORE, 'css', 'editor.css'), ([] if mode == 'pwa' else [rd(CORE, 'vendor', 'codemirror.js')]) + [core('editor.js') + 'EDITOR.mejora(' + json.dumps(sel) + ');']) if sel else ('', [])
 LIC = PLATFORM.get('license', {})
 LICENSE_HTML = (f'© 2026 {esc(LIC["holder"])} · Licencia <a href="{LIC["url"]}" rel="license" style="color:inherit">{LIC["name"]}</a>: '
                 'puedes copiar y adaptar el material citando la autoría, sin uso comercial y compartiendo con la misma licencia.') if LIC else ''
@@ -176,9 +180,9 @@ def build_lab(subj, lab_dir, mode):
     up = '../../'
     # avisos para el profesorado: solo en la PWA y solo si la asignatura los tiene (src/f2/avisos_lab.js no actúa sin el contexto docente)
     con_avisos = mode == 'pwa' and os.path.exists(os.path.join(SRC, subj['id'], 'f2', 'avisos.json'))
-    cod_css, cod_js = colores_codigo(m.get('codigo'))
+    cod_css, cod_js = colores_codigo(m.get('codigo')); edi_css, edi_js = editor_codigo(m.get('editor'), mode)
     page = head(m['docTitle'], m['description'], mode, up, m['short'])
-    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + cod_css + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + (rd(SRC, 'f2', 'avisos_lab.css') if con_avisos else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
+    page += '<style>\n' + fonts_css(mode, up) + CSS_LAB.replace('@@PRINTHEAD@@', m.get('printHead') or f"{subj['name']} · {m['block']} {m['short'][0]}{m['short'][1:].lower()}") + (rd(lab_dir, 'lab.css') if os.path.exists(os.path.join(lab_dir, 'lab.css')) else '') + cod_css + edi_css + (rd(CORE, 'css', 'contexto_f1.css') if mode == 'pwa' else '') + (rd(SRC, 'f2', 'avisos_lab.css') if con_avisos else '') + '</style>\n</head>\n' + body_open('', mode, up) + SKIP + '<header>\n'
     if mode == 'pwa':
         page += f'<a class="portal-link" href="../">← {esc(subj["name"])} · todos los laboratorios</a>\n'
     page += f'<h1>{m["h1"]}</h1>\n<p>{m["lead"]}</p>\n' + FX_CTX + (INSTALL if mode == 'pwa' else '') + theme(subj['id']) + '</header>\n<main id="contenido" tabindex="-1">\n<nav id="tabs">\n'
@@ -208,6 +212,7 @@ def build_lab(subj, lab_dir, mode):
         core('pwa.js'),
     ]
     if cod_js: blocks.append(cod_js)
+    blocks += edi_js
     if mode == 'pwa': blocks.append(core('contexto_f1.js'))
     if con_avisos: blocks.append('window.F2_AVISOS_LAB=' + js({'lab': m['id'], 'url': '../profesorado/avisos/'}) + ';\n' + rd(SRC, 'f2', 'avisos_comun.js') + rd(SRC, 'f2', 'avisos_lab.js'))
     for b in blocks:
@@ -1242,7 +1247,7 @@ def construir(sids, opts):
         if not os.path.isfile(os.path.join(hdir, hid, 'herramienta.json')): continue
         h = json.loads(rd(hdir, hid, 'herramienta.json')); up = '../../'
         cod_css, cod_js = colores_codigo(h.get('codigo'))
-        extra = '<script>' + '\n'.join(rd(hdir, hid, f) for f in h['scripts']) + '</script>\n' + (f'<script>\n{cod_js}\n</script>\n' if cod_js else '')
+        extra = '<script>' + (core('editor.js') if h.get('editor') else '') + '\n'.join(rd(hdir, hid, f) for f in h['scripts']) + '</script>\n' + (f'<script>\n{cod_js}\n</script>\n' if cod_js else '')
         fuentes = os.path.join(hdir, hid, 'consulta.json')   # las herramientas solo llevan «Fuentes de consulta» si tienen su consulta.json
         pag = portal_page(h['title'], h['card'], up, h['icon'] + ' ' + esc(h['title']), esc(h['lead']), rd(hdir, hid, 'panel.html'),
                           crumb=f'<a class="portal-link" id="volver" href="{up}">← {esc(PLATFORM["name"])}</a>\n', extra=extra, contexto_f1=True, consulta=fx_consulta(h['title'], fuentes) if os.path.exists(fuentes) else '')

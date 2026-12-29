@@ -5,7 +5,7 @@ El material de esta plataforma tiene la licencia de `LICENSE`. Estos componentes
 | Componente | Versión | Autoría | Licencia | Dónde está | Para qué |
 |---|---|---|---|---|---|
 | [Prism](https://prismjs.com/) | 1.30.0 | © 2012 Lea Verou | MIT | `src/core/vendor/prism.js` | Colorear el código que se muestra |
-| [CodeMirror](https://codemirror.net/) y las piezas que necesita | 6 (cada una, en la cabecera del archivo) | © 2016-2024 Marijn Haverbeke y otros | MIT | `src/core/vendor/codemirror.js` | Escribir código en el banco de programación |
+| [CodeMirror](https://codemirror.net/) y las piezas que necesita | 6 (cada una, en la cabecera del archivo) | © 2016-2024 Marijn Haverbeke y otros | MIT | `src/core/vendor/codemirror.js` | Escribir código en el banco de programación y en los laboratorios que piden «editor» |
 | [scratchblocks](https://scratchblocks.github.io/) | 3.7.2 | © 2013-2026 Tim Radvan | MIT | `src/core/vendor/scratchblocks.js` | Dibujar los bloques de Scratch en el banco de programación |
 | [Rough.js](https://roughjs.com/) | 4.6.6 | © 2019 Preet Shihn | MIT | `src/core/vendor/rough.js` | Estilo visual Rough |
 

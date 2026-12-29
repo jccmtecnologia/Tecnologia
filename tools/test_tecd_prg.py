@@ -276,14 +276,15 @@ with sync_playwright() as p:
         if not cmp(kv(pg, 'luKp'), [h, mal, cam], [.0051, .51, 0]) or pill('luTxt') != e: bad.append((U, H, op, kt(pg, 'luKp'), h, mal, cam, e))
     ok(not bad and len(est) == 6, f'simulación 4A: 35 reglas para un día de 288 lecturas y seis diagnósticos {sorted(est)} {bad[:1]}')
     ARR = {'timbre': ('== HIGH', '== LOW'), 'porche': ('UMBRAL = 700', 'UMBRAL = 300'), 'margen': ('} else {', '} else if (lectura > 400) {'), 'errores': None}; bad = []
+    escr = lambda t: pg.evaluate("t=>{const e=document.getElementById('paC');e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))}", t)   # el <textarea> queda debajo del cuadro de CodeMirror
     for k, c in ARR.items():
         sel(pg, 'paP', k); o = pg.locator('#paC').input_value(); pg.click('#paChk'); a = pill('paTxt'); n = o.replace(*c) if c else o.replace('pinMode(LUZ, OUTPUT)', 'pinMode(LUZ, OUTPUT);').replace('digitalwrite', 'digitalWrite').replace('delay(espera)', 'delay(500)')
         if n == o: bad.append((k, 'sin cambio'))
-        pg.fill('#paC', n); pg.click('#paChk'); b = pill('paTxt'); m = re.match(r'(\d) de (\d)', b)
+        escr(n); pg.click('#paChk'); b = pill('paTxt'); m = re.match(r'(\d) de (\d)', b)
         if not m or m.group(1) != m.group(2) or (re.match(r'(\d) de \1', a) if c else a != 'Hay errores de escritura'): bad.append((k, a, b, txt_('paTxt')))
         pg.click('#paRes'); bad += [] if pg.locator('#paC').input_value() == o else [(k, 'no recupera')]
     f = pg.evaluate("(()=>{const t=PRB.ARD.errores[1],q=s=>PRB.carga(s).avisos.map(a=>a.linea),a=t.replace('OUTPUT)','OUTPUT);'),b=a.replace('digitalwrite','digitalWrite');return [q(t),q(a),q(b),PRB.carga(b.replace('espera','500')).ok]})()"); ok(not bad and all(f[:3]) and f[3], f'simulación 4B: los cuatro programas fallan como están y funcionan al corregirlos {bad[:1]} {f}')
-    sel(pg, 'paP', 'porche'); pg.fill('#paC', pg.locator('#paC').input_value().replace('700', '300')); bad = []
+    sel(pg, 'paP', 'porche'); escr(pg.locator('#paC').input_value().replace('700', '300')); bad = []
     pon('paV', 120); pg.click('#paRun'); pg.wait_for_timeout(700); a = pg.locator('#paFig').text_content(); pon('paV', 800); pg.wait_for_timeout(800); b = pg.locator('#paFig').text_content(); serie = txt_('paSer'); pg.click('#paStop')
     ok('100 %' in a and '0 %' in b and '100 %' not in b and '120' in serie and '800' in serie, f'simulación 4B: la placa en marcha enciende con 120, apaga con 800 y lo envía por el puerto serie {serie[-20:]!r}')
     bad = []

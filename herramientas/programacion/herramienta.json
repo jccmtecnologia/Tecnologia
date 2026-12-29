@@ -9,6 +9,7 @@
  ],
  "action": "Abrir el banco",
  "codigo": ".bp-cod, .bp-l pre:not(.bp-num), #bpTabla code",
+ "editor": true,
  "scripts": [
   "modelo.js",
   "scratch.js",
@@ -19,7 +20,6 @@
   "retos.js",
   "escenas.js",
   "editor.js",
-  "cuadro.js",
   "pantalla.js"
  ],
  "styles": [

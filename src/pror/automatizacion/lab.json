@@ -36,6 +36,7 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["aur.js"],
+ "editor": "#coC",
  "codigo": "pre.code",
  "scripts": ["util.js", "educapp-motor.js", "aur.js", "figs.js", "sims_sentidos.js", "sims_control.js", "sims_movimiento.js", "sims_brazo.js", "sims_red.js", "sims_calculos.js"]
 }

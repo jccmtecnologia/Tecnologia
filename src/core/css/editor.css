@@ -1,0 +1,6 @@
+/* Cuadro de CodeMirror en los laboratorios (src/core/js/editor.js). Colores y letras, los de los estilos y paletas de EducApp. */
+.ec{border:2px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 10px;text-align:left}.ec:focus-within{border-color:var(--blue)}
+.ec .cm-editor{outline:0;background:var(--bg);color:var(--ink);max-height:max(330px,65vh)}.ec .cm-scroller{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;min-height:326px;overflow:auto}
+.ec .cm-content{padding:8px 0;caret-color:var(--ink)!important}.ec .cm-line{padding:0 8px}.ec .cm-gutters{background:var(--bg)!important;color:var(--muted)!important;border-right:1px solid var(--line)!important}.ec .cm-lineNumbers .cm-gutterElement{min-width:3ch;padding:0 6px}
+.ec .cm-matchingBracket{background:none!important;outline:1px solid var(--cyan)}.ec .ec-mal{text-decoration:underline wavy #ef4444;text-underline-offset:4px}.ec .cm-gutterElement.mal{background:#b91c1c;color:#fff;font-weight:700}
+@media(pointer:coarse){.ec .cm-scroller{font-size:16px}}

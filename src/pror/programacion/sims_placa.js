@@ -11,7 +11,7 @@ function dibuja(){const s=placa?placa.snapshot():null,p=s?s.pins:[],v=n=>s?brill
  kcards('paKp',[['Tiempo de la placa',s?nf(s.micros/1e6,2)+' s':'—','desde que arrancó'],['Línea',s?s.line:'—',s&&s.waiting?'esperando en delay':'la que se ejecuta'],['Variables',s&&s.globals.length?s.globals.slice(0,3).map(g=>esc(g.name)+' = '+esc(g.value)).join('<br>'):'—','globales']]);
  const l=avisos.concat(s?s.diagnostics.filter(d=>!avisos.some(a=>a.linea===d.line&&a.texto===d.message)).map(d=>({linea:d.line,texto:d.message,grave:d.severity==='error'})):[]);if(f&&!l.some(a=>a.texto===f.message))l.push({linea:f.line,texto:f.message,grave:true});
  const mal=l.some(a=>a.grave),h=(mal?'<span class="pill ko">Hay que corregir</span>':!placa?'Pulsa «Ejecutar» o «Avanzar».':'<span class="pill ok">'+(anima()?'En marcha':'En pausa')+'</span>')+(l.length?`<ul class="avisos">${l.slice(0,6).map(a=>`<li><b>${a.linea?'Línea '+a.linea+'. ':''}</b>${esc(a.texto)}</li>`).join('')}</ul>`:'');
- if($('paTxt').innerHTML!==h)$('paTxt').innerHTML=h}
+ if($('paTxt').innerHTML!==h){$('paTxt').innerHTML=h;$('paC').dispatchEvent(new CustomEvent('editor:mal',{detail:l.filter(a=>a.grave).map(a=>a.linea)}))}}
 function para(){if(raf)cancelAnimationFrame(raf);raf=0;antes=null}
 function prepara(){const c=PRR.carga($('paC').value);avisos=c.avisos;placa=c.placa;serie='';entra();return c.ok}
 function fotograma(t){if(!placa)return;const m=antes===null?0:Math.max(0,Math.min(100,t-antes));antes=t;const a=placa.advance({micros:m*1000});if(a.status==='error'||!$('placa').classList.contains('active')){para();dibuja();return}raf=requestAnimationFrame(fotograma);dibuja()}
