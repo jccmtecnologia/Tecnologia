@@ -12,6 +12,7 @@
  "scripts": [
   "modelo.js",
   "scratch.js",
+  "sb3.js",
   "programas.js",
   "editable.js",
   "lector.js",
