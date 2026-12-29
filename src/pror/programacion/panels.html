@@ -93,7 +93,7 @@
 <p>Esta placa virtual entiende Arduino. Tiene tres luces, un pulsador con <code>INPUT_PULLUP</code> (apretado = LOW) y un mando. Carga un ejemplo, <b>cámbialo</b> y ejecútalo.</p>
 <div class="lab"><div class="card">
 <label for="paP">Ejemplo</label><select id="paP"><option value="parp">Parpadeo</option><option value="sema">Semáforo con una función</option><option value="puls">Contador de cajas</option><option value="pot">Faro con mando</option><option value="roto">Programa con tres errores</option></select>
-<p id="paHint"></p><label for="paC">Programa</label><textarea id="paC" class="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+<p id="paHint"></p><label for="paC">Programa</label><textarea id="paC" data-avisos="paTxt" class="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
 <div class="playbar"><button class="btn primary" type="button" id="paRun">▶ Ejecutar</button><button class="btn" type="button" id="paStop">⏸ Pausa</button><button class="btn" type="button" id="paAdv">⏩ Avanzar 0,5 s</button><button class="btn" type="button" id="paRes">↺ Recuperar el ejemplo</button></div>
 <div id="paTxt" role="status"></div></div>
 <div class="card"><h3>Placa y componentes</h3><div class="svgstage" id="paFig"></div>

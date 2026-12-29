@@ -10,6 +10,16 @@
       "nombre": "Licencia de Prism (MIT)",
       "url": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/LICENSE",
       "descripcion": "Permite usar, copiar y modificar Prism si se conserva su aviso de autoría, que va incluido en esta página."
+    },
+    {
+      "nombre": "CodeMirror 6",
+      "url": "https://codemirror.net/",
+      "descripcion": "Software libre del cuadro donde se escribe el código. © Marijn Haverbeke y otros."
+    },
+    {
+      "nombre": "Licencia de CodeMirror (MIT)",
+      "url": "https://code.haverbeke.berlin/codemirror/dev/src/branch/main/LICENSE",
+      "descripcion": "Permite usar, copiar y modificar CodeMirror si se conserva su aviso de autoría, que va incluido en su archivo."
     }
   ]
 }

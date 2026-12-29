@@ -348,7 +348,7 @@ with sync_playwright() as p:
     pg.goto('about:blank'); pg.goto(U + '?reto=cuadrado&lenguajes=python'); abre('[data-l=python] .bp-escr'); pon('def lado():\n    avanzar()\n    avanzar()\n    girar_derecha()\nfor i in range(4):\n    lado()'); pg.click('#bpComp'); ok(pg.locator('.bp-res .fin').count() == 1, 'reto resuelto escribiendo en Python, con una función')
     # escribir a mano en el cuadro: varias líneas pegadas, deshacer con el teclado, colores y tabulador
     pg.goto('about:blank'); pg.goto(U + '?programa=robot-cuadrado&lenguajes=python'); abre('.bp-escr'); a = lee(); pg.keyboard.press('Control+a'); pg.keyboard.type('x = 2\nwhile x < 5:\nx = x + 1\n'); pg.keyboard.press('Backspace'); pg.keyboard.type('print(x)'); pg.wait_for_timeout(450)
-    r = [lee() == 'x = 2\nwhile x < 5:\n    x = x + 1\nprint(x)', 'se entiende' in ER(), pg.locator('.cm-line .tk.k').all_inner_texts() == ['while', 'print'], pg.evaluate("BP_CUADRO.carga().then(x=>x)") is True]
+    r = [lee() == 'x = 2\nwhile x < 5:\n    x = x + 1\nprint(x)', 'se entiende' in ER(), pg.locator('.cm-line .tk.k').all_inner_texts() == ['while', 'print'], pg.evaluate("EDITOR.carga().then(x=>x)") is True]
     for _ in range(12): pg.keyboard.press('Control+z')
     pg.wait_for_timeout(450); r += [lee() == a]; pg.keyboard.press('Tab'); r += [not pg.evaluate("document.activeElement.className").startswith('cm-')]
     ok(all(r), f'cuadro de CodeMirror: sangría, colores, deshacer con el teclado, y el tabulador sale del cuadro {r}')

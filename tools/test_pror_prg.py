@@ -208,7 +208,7 @@ with sync_playwright() as p:
     for mal_, bien_, l in [('pinMode(AVISO, OUTPUT)\n', 'pinMode(AVISO, OUTPUT);\n', 5), ('digitalwrite', 'digitalWrite', 9), ('delay(tiempo)', 'delay(300)', 12)]: medio_s(1); pasos.append(l in lin() and pill('paTxt') == 'Hay que corregir'); src = src.replace(mal_, bien_); fija(src)
     medio_s(1); pasos.append(pill('paTxt') == 'En pausa' and not lin()); ok(all(pasos), f'simulación 4B: los tres errores se señalan en su línea y, corregidos, el programa funciona {pasos}')
     fija('void setup() { pinMode(9, OUTPUT); }\nvoid loop() { while (true) { digitalWrite(9, HIGH); } }'); t0 = time.time(); pg.click('#paRun'); pg.wait_for_timeout(600); viva = luces()[2] == 100 and pill('paTxt') == 'En marcha'; pg.click('#paStop'); ok(viva and time.time() - t0 < 6 and pill('paTxt') == 'En pausa', 'simulación 4B: un programa sin fin no bloquea la página y se puede pausar')
-    fija('int x = 0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() { Serial.println(10 / x); }'); pg.click('#paRun'); pg.wait_for_timeout(300); ok(3 in lin() and 'cero' in pg.locator('#paTxt').inner_text(), 'simulación 4B: una división entre cero para la placa y señala la línea')
+    fija('int x = 0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() { Serial.println(10 / x); }'); pg.click('#paRun'); pg.wait_for_function("/cero/.test(document.getElementById('paTxt').innerText)", timeout=8000); ok(3 in lin() and 'cero' in pg.locator('#paTxt').inner_text(), 'simulación 4B: una división entre cero para la placa y señala la línea')
     bad = []; per = set()
     for k in range(40):
         T, d = 50 * R_(1, 30), 50 * R_(1, 20); pon(pg, deT=T, deD=d)

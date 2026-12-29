@@ -18,7 +18,7 @@ function dibuja(){const s=sis(),a=$('coA').value,x=amb(),C=r.result.ok?r.result.
  $('coSer').textContent=serie.split(/\r?\n/).slice(-7).join('\n');$('coSer').scrollTop=1e6;
  const l=avisos.slice();if(f)l.push({linea:f.line,texto:f.message,grave:true});const mal=l.some(q=>q.grave),cir=r.diagnostics.concat(r.result.diagnostics||[]).map(d=>d.message).filter((m,i,v)=>v.indexOf(m)===i);
  const h=(mal?'<span class="pill ko">Hay que corregir</span>':!placa?'Pulsa «Ejecutar» o «Avanzar».':a!=='no'?'<span class="pill ko">Con avería</span> '+AUR.PISTA[a]:'<span class="pill ok">'+(anima()?'En marcha':'En pausa')+'</span>')+(l.length||(placa&&cir.length)?'<ul class="avisos">'+l.slice(0,5).map(q=>`<li><b>${q.linea?'Línea '+q.linea+'. ':''}</b>${esc(q.texto)}</li>`).join('')+(placa?cir.slice(0,3).map(m=>`<li>⚡ ${esc(m)}</li>`).join(''):'')+'</ul>':'');
- if($('coTxt').innerHTML!==h)$('coTxt').innerHTML=h}
+ if($('coTxt').innerHTML!==h){$('coTxt').innerHTML=h;$('coC').dispatchEvent(new CustomEvent('editor:mal',{detail:l.filter(a=>a.grave).map(a=>a.linea)}))}}
 function para(){if(raf)cancelAnimationFrame(raf);raf=0;antes=null}
 function prepara(){const c=AUR.carga($('coC').value);avisos=c.avisos;placa=c.placa;serie='';conecta();return c.ok}
 function fotograma(t){if(!placa)return;const m=antes===null?0:Math.max(0,Math.min(100,t-antes));antes=t;r=une.advance(placa,{micros:m*1000});if(r.status==='error'||!$('control').classList.contains('active')){para();dibuja();return}raf=requestAnimationFrame(fotograma);dibuja()}
