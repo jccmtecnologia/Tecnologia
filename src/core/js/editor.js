@@ -29,13 +29,17 @@ function crea(caja,o){const {EditorState,EditorView,StateField,StateEffect,Decor
 
 /* ---------- laboratorios: el cuadro ocupa el sitio de un <textarea> que ya existe ----------
    El <textarea> sigue en la página, oculto y con el mismo texto: la simulación lo lee, lo cambia y escucha su «input» como siempre.
+   Lenguaje: data-lenguaje (arduino, si no lo lleva). data-avisos: id del texto donde se explican los errores.
    Para señalar errores: textarea.dispatchEvent(new CustomEvent('editor:mal',{detail:[números de línea]})). */
 const V=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
 /** Sangría de Arduino: la de la línea anterior y, detrás de una llave abierta, un paso más. */
 const llaves=t=>{const m=t.split('\n').pop();return m.match(/^ */)[0]+(/\{\s*$/.test(m)?'  ':'')};
-function monta(t){const foco=document.activeElement===t,a=t.selectionStart,b=t.selectionEnd,caja=document.createElement('div'),r=document.querySelector(`label[for="${t.id}"]`);caja.className='ec';caja.dataset.l='arduino';t.after(caja);
+/** Sangría de Python: la de la línea anterior, cuatro espacios más detrás de dos puntos y cuatro menos detrás de return. */
+const puntos=t=>{const m=t.split('\n').pop(),s=m.match(/^ */)[0],c=m.replace(/#[^"']*$/,'').trim();return /:$/.test(c)?s+'    ':/^return\b/.test(c)?s.slice(4):s};
+const LENGUA={arduino:['Arduino','  ',llaves],python:['Python','    ',puntos]};
+function monta(t){const L=t.dataset.lenguaje||'arduino',[NL,paso,intro]=LENGUA[L],foco=document.activeElement===t,a=t.selectionStart,b=t.selectionEnd,caja=document.createElement('div'),r=document.querySelector(`label[for="${t.id}"]`);caja.className='ec';caja.dataset.l=L;t.after(caja);
  const nombre=r?[...r.childNodes].filter(x=>x.nodeType===3).map(x=>x.data).join(' ').trim():'Programa';
- const c=t.cuadro=crea(caja,{texto:V.get.call(t),L:'arduino',paso:'  ',rotulo:`${nombre||'Programa'} en Arduino`,error:t.dataset.avisos,intro:llaves,cambia:x=>{V.set.call(t,x);c.error(0);t.dispatchEvent(new Event('input',{bubbles:true}))}});
+ const c=t.cuadro=crea(caja,{texto:V.get.call(t),L,paso,rotulo:`${nombre||'Programa'} en ${NL}`,error:t.dataset.avisos,intro,cambia:x=>{V.set.call(t,x);c.error(0);t.dispatchEvent(new Event('input',{bubbles:true}))}});
  Object.defineProperty(t,'value',{configurable:true,get(){return V.get.call(t)},set(x){V.set.call(t,x);c.value=V.get.call(t);c.error(0)}});
  t.addEventListener('input',()=>{c.value=V.get.call(t)});t.addEventListener('editor:mal',e=>c.error(e.detail));if(r)r.addEventListener('click',e=>{if(!e.target.closest('button'))c.focus()});
  c.error(t.malas);t.style.display='none';c.setSelectionRange(a,b);if(foco)c.focus({preventScroll:true})}

@@ -43,7 +43,7 @@ for k in CON:
 ok(n == 18 and not mal, f'también en el archivo único y en SCORM de los nueve laboratorios ({n}) {mal[:2]}')
 # cuadro para escribir (CodeMirror): laboratorios que lo piden con «editor»
 EDI = {k: m['editor'] for k, m in LAB.items() if m.get('editor')}; mal = []
-ok(EDI == {'pror/programacion': '#paC', 'pror/automatizacion': '#coC', 'tecd/programacion-robotica': '#paC'}, f'tres laboratorios piden el cuadro para escribir {sorted(EDI)}')
+ok(EDI == {'dsdo/programacion': '#edSrc', 'pror/programacion': '#paC', 'pror/automatizacion': '#coC', 'tecd/programacion-robotica': '#paC'}, f'cuatro laboratorios piden el cuadro para escribir {sorted(EDI)}')
 for f in glob.glob(os.path.join(D, 'dist', '**', '*.html'), recursive=True):
     k = os.path.relpath(f, os.path.join(D, 'dist')); h = open(f, encoding='utf-8').read(); q = os.path.dirname(k); un = k.startswith('descargas'); z = any(f'"lab":"{e.split("/")[1]}"' in h.replace(' ', '') and f'"subject":"{e.split("/")[0]}"' in h.replace(' ', '') for e in EDI)
     if q.startswith('poc'): continue
@@ -112,14 +112,18 @@ try:
         q.goto(url); q.wait_for_timeout(200); a = q.evaluate("!!window.CM6"); q.evaluate("t=>document.querySelector(`nav button[data-tab=${t}]`).click()", PES[k][0]); q.evaluate("s=>document.querySelector(s).closest('.card').scrollIntoView()", EDI[k]); q.wait_for_selector('.ec .cm-content'); return a
     axe = os.path.join(D, 'node_modules', 'axe-core', 'axe.min.js'); axe = axe if os.path.exists(axe) else None
     if not axe: print('OMITIDA accesibilidad del cuadro: axe-core no está instalado')
+    PES['dsdo/programacion'] = ('editor', '#edRun', '#edNota', None); ARD = ('\nvoid nada() {\nint x = 3\n', 'void nada() {\n  int x = 3\n  ', 'int x = 3', '}', 'void setup() {\n  int x = 3\n}\nvoid loop() {}', 'Línea 2')
+    PY = ('\ndef doble(n):\nm = n * 2\nreturn m\nprint(doble(4) + totl)\n', 'def doble(n):\n    m = n * 2\n    return m\nprint(doble(4) + totl)\n', 'print(doble', '#', 'x = 1\nprint(y)', 'línea 2')
     for k, s in EDI.items():
+        PYT = k.startswith('dsdo'); esc, fin, cual, mas, corto, avi = PY if PYT else ARD
         t, run, txt, res = PES[k]; v = "s=>document.querySelector(s).value"; c = "s=>document.querySelector(s).cuadro.value"; r = [not cuadro(pg, U + k + '/', k)]; ori = pg.evaluate(v, s); E = pg.locator('.ec .cm-content')
-        r += [ori == pg.evaluate(c, s) and len(ori) > 100, pg.locator('.ec .tk').count() > 10, not pg.locator(s).is_visible(), pg.locator('.ec .cm-lineNumbers .cm-gutterElement').count() > ori.count('\n')]
-        E.press('Control+End'); pg.keyboard.type('\nvoid nada() {\nint x = 3\n'); n = pg.evaluate(v, s); r += [n == pg.evaluate(c, s) and n.endswith('void nada() {\n  int x = 3\n  ')]; pg.click(run); lin = n[:n.index('int x = 3')].count('\n') + 1
-        r += [f'Línea {lin}' in pg.inner_text(txt), str(lin) in pg.locator('.ec .cm-gutterElement.mal').all_inner_texts(), E.get_attribute('aria-invalid') == 'true']
-        E.press('Control+End'); pg.keyboard.type('}'); r += [pg.locator('.ec .mal').count() == 0, E.get_attribute('aria-invalid') == 'false']; pg.click(res); r += [pg.evaluate(v, s) == ori == pg.evaluate(c, s)]
+        r += [ori == pg.evaluate(c, s) and len(ori) > 90, pg.locator('.ec .tk').count() > 10, not pg.locator(s).is_visible(), pg.locator('.ec .cm-lineNumbers .cm-gutterElement').count() > ori.count('\n')]
+        E.press('Control+End'); pg.keyboard.type(esc); n = pg.evaluate(v, s); r += [n == pg.evaluate(c, s) and n.endswith(fin)]; pg.click(run); lin = n[:n.index(cual)].count('\n') + 1
+        r += [f'línea {lin}' in pg.inner_text(txt).lower(), str(lin) in pg.locator('.ec .cm-gutterElement.mal').all_inner_texts(), E.get_attribute('aria-invalid') == 'true']
+        E.press('Control+End'); pg.keyboard.type(mas); r += [pg.locator('.ec .mal').count() == 0, E.get_attribute('aria-invalid') == 'false']; pg.click(res) if res else pg.evaluate("()=>{const e=document.getElementById('edEj');e.dispatchEvent(new Event('change'))}"); r += [pg.evaluate(v, s) == ori == pg.evaluate(c, s)]
         pg.evaluate("s=>document.activeElement.blur()", s); pg.locator(f'label[for={s[1:]}]').click(position={'x': 5, 'y': 5}); r += [pg.evaluate("document.activeElement.className").startswith('cm-content')]; pg.keyboard.press('Tab'); r += [not pg.evaluate("document.activeElement.className").startswith('cm-')]
-        if t == 'control' or run == '#paRun': pg.click('#coRun' if s == '#coC' else '#paRun'); pg.wait_for_timeout(250); r += ['En marcha' in pg.inner_text(txt)]
+        if PYT: pg.keyboard.press('Shift+Tab'); pg.locator('.ec .cm-content').press('Control+End'); pg.keyboard.type('\nprint("listo", 6 * 7)'); pg.click(run); r += ['listo 42' in pg.inner_text('#edOut'), pg.locator('.ec .mal').count() == 0]
+        elif t == 'control' or run == '#paRun': pg.click('#coRun' if s == '#coC' else '#paRun'); pg.wait_for_timeout(250); r += ['En marcha' in pg.inner_text(txt)]
         ok(all(r), f'{k}: se escribe en el cuadro, con colores, sangría, línea del error, etiqueta y tabulador, y la simulación ejecuta lo escrito {r}')
         pe = (99, ''); ax = []
         for st in ('glass', 'classic', 'paper', 'doodle', 'sketch', 'rough'):
@@ -128,7 +132,7 @@ try:
                 if axe and pa == 'actual': pg.add_script_tag(path=axe); ax += [f'{st}:{z}' for z in pg.evaluate("axe.run(document.querySelector('.ec').parentElement).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes[0].target))")]
         pg.evaluate("localStorage.clear()"); ok(pe[0] >= 4.5 and not ax, f'{k}: contraste del cuadro de {pe[0]:.2f} como mínimo en estilos y paletas, y axe-core sin fallos graves {pe[1] if pe[0] < 4.5 else ""} {ax[:3]}')
         q = br.new_context(service_workers='block'); q.route('**/vendor/codemirror.js', lambda x: x.abort()); g = q.new_page(); g.goto(U + k + '/'); g.evaluate("t=>document.querySelector(`nav button[data-tab=${t}]`).click()", t); g.evaluate("s=>document.querySelector(s).closest('.card').scrollIntoView()", s); g.wait_for_timeout(500)
-        g.fill(s, 'void setup() {\n  int x = 3\n}\nvoid loop() {}'); g.click(run); r = [g.locator('.ec').count() == 0, 'Línea 2' in g.inner_text(txt)]; q.close()
+        g.fill(s, corto); g.click(run); r = [g.locator('.ec').count() == 0, avi in g.inner_text(txt)]; q.close()
         f = [x for x in glob.glob(os.path.join(D, 'dist', 'descargas', '*_un_archivo.html')) if os.path.basename(x).upper() == f"{k.split('/')[0]}_{k.split('/')[1]}_un_archivo.html".upper()][0]; q = br.new_context(offline=True, viewport={'width': 360, 'height': 780}); g = q.new_page(); g.on('pageerror', lambda e: errs.append(str(e))); r += [cuadro(g, 'file://' + f, k), g.evaluate("document.documentElement.scrollWidth<=innerWidth"), g.locator('.ec .tk').count() > 10]; q.close()
         ok(all(r), f'{k}: sin CodeMirror queda el cuadro de texto; el archivo único lo lleva dentro, sin conexión y en 360 px {r}')
     pg.goto(U + 'poc/tin1-electronics/'); pg.wait_for_timeout(300); ok(pg.evaluate("document.querySelectorAll('#sketchSource .tk').length>20&&document.getElementById('sketchSource').textContent===ArduinoSketch.source"), 'banco electrónico: el programa para la placa sale en color y sin cambios')
