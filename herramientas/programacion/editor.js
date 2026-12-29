@@ -26,10 +26,11 @@ function crea(host,o){let abierta=null,aqui=null;   // aqui: dónde cae lo que s
  const boton=(t,rot,f,k,c='bp-mini')=>{const x=el('button',c,t);x.type='button';if(rot){x.setAttribute('aria-label',rot);x.title=rot}x.dataset.k=k;x.addEventListener('click',f);return x};
  const elige=(ops,v,rot,k,f)=>{const s=el('select');s.setAttribute('aria-label',rot);s.dataset.k=k;ops.forEach(([a,t])=>{const p=el('option','',t);p.value=a;s.append(p)});s.value=v;s.addEventListener('change',()=>f(s.value));return s};
  const numero=(v,a,z,rot,k,f)=>{const i=el('input');i.type='number';i.inputMode='numeric';i.min=a;i.max=z;i.step=1;i.value=v;i.setAttribute('aria-label',rot);i.dataset.k=k;i.addEventListener('change',()=>{const n=Math.round(Number(i.value));if(i.value.trim()===''||!Number.isFinite(n)){i.value=v;return}f(Math.max(a,Math.min(z,n)))});return i};
- /* variables: las que hay, tres nombres de ejemplo y «otro nombre» */
- const variable=(v,rot,k,f,cuentan=[])=>{const ns=[...new Set([...(o.vars||(o.vars=BPE.variables(o.b,F))),...cuentan,...BPE.VAR,v])];
-  const s=elige([...ns.map(x=>[x,x]),['','otro nombre…']],v,rot,k,x=>{if(x){f(x);return}const i=el('input','bp-nom');i.setAttribute('type','text');i.maxLength=24;i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label',`${rot}: nombre nuevo`);i.dataset.k=k;
-   const vuelve=()=>{s.value=v;i.replaceWith(s)};i.addEventListener('change',()=>{const n=i.value.trim(),m=n?BPE.malNombre(n)||(F.some(q=>q.n===n)?`«${n}» ya es una función.`:''):'';if(!n)vuelve();else if(m)o.di(m);else f(n)});i.addEventListener('keydown',ev=>{if(ev.key==='Escape'){vuelve();s.focus()}});s.replaceWith(i);i.focus()});return s};
+ /* variables: las que hay, tres nombres de ejemplo y «otro nombre». Con «mide», también la medida del sensor, que no es una variable: su valor es {f:'temperatura'} */
+ const MIDE='temperatura',variable=(v0,rot,k,f0,cuentan=[],mide=false)=>{const v=typeof v0==='string'?v0:'='+MIDE,f=x=>f0(x==='='+MIDE?{f:MIDE}:x),ns=[...new Set([...(o.vars||(o.vars=BPE.variables(o.b,F))),...cuentan,...BPE.VAR,...(typeof v0==='string'?[v0]:[])])];
+  const s=elige([...(mide?[['='+MIDE,MIDE+' (sensor)']]:[]),...ns.map(x=>[x,x]),['','otro nombre…']],v,rot,k,x=>{if(x){f(x);return}const i=el('input','bp-nom');i.setAttribute('type','text');i.maxLength=24;i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label',`${rot}: nombre nuevo`);i.dataset.k=k;
+   const no=el('span','bp-malo');no.setAttribute('role','alert');const vuelve=()=>{s.value=v;no.remove();i.replaceWith(s)};i.addEventListener('change',()=>{const n=i.value.trim(),sensor=e==='termostato'&&n.toLowerCase()===MIDE;if(sensor&&mide){f('='+MIDE);return}
+    const m=sensor?'«temperatura» es la medida del sensor, no el nombre de un dato. Para guardarla, usa el bloque «Leer la temperatura».':n?BPE.malNombre(n)||(F.some(q=>q.n===n)?`«${n}» ya es una función.`:''):'';if(!n)vuelve();else if(m){no.textContent=m;i.setAttribute('aria-invalid','true');i.after(no)}else f(n)});i.addEventListener('keydown',ev=>{if(ev.key==='Escape'){vuelve();s.focus()}});s.replaceWith(i);i.focus()});return s};
  const fijo=t=>{const x=el('code','bp-exp',t);x.title='Esta parte se cambia escribiendo código';return x},ex=x=>fijo(BP.expr(x,'bloques',{}));
  function condicion(s,c,q,pone,si,cu){const k=K(c,q)+':c',y=BPE.listas([{k:'while',c:s.c,b:[]}])[0][1];if(y[0]==='x')return [fijo(BP.condicion(s.c,si?'if':'while',{}))];
   const fr=(z,n)=>BP.condicion(n?{no:{f:z}}:{f:z},si?'if':'while',{}),dos=(x,z)=>[[x+0,fr(z,0)],[x+1,fr(z,1)]],ops=e==='semaforo'?dos('p','pulsado'):e==='robot'?[...dos('l','libre'),...dos('ld','derLibre'),...dos('li','izqLibre')]:[['t<','temperatura <'],['t>','temperatura >']];
@@ -43,7 +44,7 @@ function crea(host,o){let abierta=null,aqui=null;   // aqui: dónde cae lo que s
   if(s.k==='fn'){const y=de(q);return [t('función'),y.length>1?elige(y.map(x=>[x,x]),s.n,'Función que se usa',k+':f',v=>pone({...s,n:v},k+':f')):t(s.n)]}
   if(s.k==='rep')return [t('repetir'),N(s.n,1,100,'Número de veces',':r',n=>({...s,n})),t(s.n===1?'vez':'veces'),...(BPE.usaCuenta(s)?[t(`(cuenta ${s.v} desde 0)`)]:[])];
   if(s.k==='while')return [t('repetir mientras'),...condicion(s,c,q,pone,false,cu)];if(s.k==='if')return [t('si'),...condicion(s,c,q,pone,true,cu)];
-  if(s.k==='say')return [t('mostrar'),typeof s.e==='string'?variable(s.e,'Dato',k+':v',v=>pone({...s,e:v},k+':v'),cu):ex(s.e)];
+  if(s.k==='say')return [t('mostrar'),typeof s.e==='string'||s.e.f===MIDE?variable(s.e,'Dato',k+':v',v=>pone({...s,e:v},k+':v'),cu,e==='termostato'):ex(s.e)];
   const mas=BPE.suma(s),v=variable(s.v,'Dato',k+':v',v=>pone({...s,v,e:mas?{...s.e,a:v}:s.e},k+':v'));
   if(mas)return [t('sumar'),numero(s.e.b,1,99,'Cantidad que se suma',k+':n',n=>pone({...s,e:{...s.e,b:n}},k+':n')),t('a'),v];
   return [v,t('='),N(s.e,-BPE.NUM,BPE.NUM,'Valor',':n',n=>({...s,e:n}))]}

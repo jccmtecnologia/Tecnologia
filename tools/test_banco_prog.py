@@ -326,6 +326,17 @@ with sync_playwright() as p:
     pg.click('#bpReset'); [pg.click('#bpNext') for _ in range(3)]; r += [pg.evaluate("[...document.querySelectorAll('.bp-l')].map(a=>[...a.querySelectorAll('.on')].map(x=>x.dataset.id))") == [['f0.0']] * 2]
     Z('Guardar un dato'); s = pg.locator('.bp-b.dat select').last; s.select_option(''); pg.locator('.bp-b.dat .bp-nom').fill('mi_dato'); pg.locator('.bp-b.dat .bp-nom').press('Enter'); r += ['mi_dato = 0' in pg.inner_text('[data-l=python] .bp-cod')]; pg.locator('[aria-label^="Borrar la función"]').click(); t = pg.inner_text('[data-l=python] .bp-cod'); r += ['esquina' not in t and 'range(2)' in t]
     ok(all(r), f'bloques: función propia con nombre, giro a la izquierda y variable con nombre libre {r}')
+    # termostato: «mostrar» ofrece la medida del sensor; un nombre que no vale se explica al lado; y las variables escritas en el código salen en las listas
+    pg.goto('about:blank'); pg.goto(U + '?lenguajes=bloques,python#mio=' + node(CAB + "process.stdout.write(BPE.codifica('termostato',BPE.lee([['r',3,[['h'],['o','dato'],['w',1]]]],'termostato'),{inicio:17}))")); pg.wait_for_selector('.bp-edi'); r = []
+    codPy = lambda: pg.inner_text('[data-l=python] .bp-cod'); lisD = lambda: pg.locator('.bp-b.dat select').last; nomD = pg.locator('.bp-b.dat .bp-nom')
+    r += [lisD().locator('option').first.inner_text() == 'temperatura (sensor)', 'print(dato)' in codPy()]; lisD().select_option(label='temperatura (sensor)'); r += ['print(temperatura())' in codPy() and 'dato' not in codPy(), lisD().input_value() == '=temperatura']
+    sal = json.loads(node(CAB + "const d=BPE.descodifica(process.argv[1]);console.log(JSON.stringify(BP.ejecuta(BPE.programa(d.e,d.b,d.f),d.A).salida.filter(x=>/^\\d/.test(x))))", pg.evaluate("location.hash.slice(5)"))); r.append(sal == ['17', '18', '19'])
+    lisD().select_option('dato'); lisD().select_option(''); nomD.fill('temperatura'); nomD.press('Enter'); r += ['print(temperatura())' in codPy()]
+    lisD().select_option('dato'); lisD().select_option(''); nomD.fill('print'); nomD.press('Enter'); r += ['ya significa' in pg.inner_text('.bp-malo'), nomD.get_attribute('aria-invalid') == 'true', pg.locator('.bp-malo').count() == 1]; nomD.fill('medida'); nomD.press('Enter'); r += ['print(medida)' in codPy(), pg.locator('.bp-malo').count() == 0]
+    pg.locator('.bp-edi .bp-fija button', has_text='Leer la temperatura').click(); s = pg.locator('.bp-b.dat select').last; r.append('sensor' not in s.inner_text()); s.select_option(''); nomD.fill('Temperatura'); nomD.press('Enter'); r += ['Leer la temperatura' in pg.inner_text('.bp-malo')]
+    ok(all(r), f'termostato: «mostrar» enseña la temperatura sin guardarla, y un nombre que no vale se explica a su lado {r}')
+    pg.goto('about:blank'); pg.goto(U + '?programa=termostato-simple&lenguajes=bloques,python'); abre('#bpEscribe'); pon('nueva = 7\nfor vuelta in range(2):\n    print(nueva)\n'); pg.wait_for_timeout(400); a = pg.locator('.bp-b.dat select').last.locator('option').all_inner_texts()
+    ok('nueva' in a and 'vuelta' in a and a[0] == 'temperatura (sensor)', f'una variable escrita en el código aparece en las listas de los bloques, y el contador dentro de su repetición {a}')
     # Scratch: dibujo, paso señalado, texto, y sin dibujo
     pg.goto('about:blank'); pg.goto(U + '?programa=robot-paredes&lenguajes=bloques,scratch'); pg.wait_for_selector('.bp-sc svg'); r = []
     ids = "s=>[...document.querySelectorAll(s)].map(x=>x.dataset.id)"

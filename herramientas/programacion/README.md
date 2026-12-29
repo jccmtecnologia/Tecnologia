@@ -25,6 +25,7 @@ Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al 
 
 «Escribir en Python», «en Arduino» o «en JavaScript» abre el programa como texto. A cada cambio, `BPL.lee(texto, lenguaje, escenario)` lo convierte en instrucciones y los bloques y los demás lenguajes se actualizan. Con un error, se señala la línea y lo demás guarda la última versión correcta. **Nada de lo escrito se ejecuta directamente:** lo que el lector no conoce se rechaza.
 
+- **Listas de los bloques:** salen todas las variables del programa, también las creadas al escribir código. En el termostato, «mostrar» ofrece además la medida del sensor. Un nombre que no vale se explica junto al cuadro.
 - **Se admite:** órdenes y preguntas del escenario, variables enteras con cualquier nombre que no esté reservado (`BPE.malNombre`), `+ - *`, comparaciones, y / o / no, `if` / `else if`, `while`, `for` que cuenta desde 0 y hasta cuatro funciones sin datos. En Arduino, lo escrito en `loop()` se repite sin fin.
 - **No se admite:** textos, listas, decimales, división, `break`, `return` ni funciones que se llamen a sí mismas.
 - **`BPE.falla`** rechaza lo que cada lenguaje haría de forma distinta, como cambiar dentro de una repetición el número de veces.
