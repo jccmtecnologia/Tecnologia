@@ -11,7 +11,8 @@ const EJ=[
 $('edEj').innerHTML=EJ.map((e,i)=>`<option value="${i}">${e.n}</option>`).join('');
 let R=null,k=0,src='';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function ejecuta(){src=$('edSrc').value;R=PROG.run(src);k=R.steps.length?R.steps.length-1:0;pinta();return R}
+function ejecuta(){src=$('edSrc').value;R=PROG.run(src);k=R.steps.length?R.steps.length-1:0;pinta();
+ $('edSrc').dispatchEvent(new CustomEvent('editor:mal',{detail:R.ok?[]:[R.error.line]}));return R}
 function pinta(){
  const lines=src.split('\n'),st=R.steps[k]||{line:0,vars:{},types:{},out:[],note:''},el=R.ok?null:R.error.line;
  $('edCod').innerHTML=lines.map((l,i)=>`<span class="ln${st.line===i+1?' on':''}"${el===i+1&&k===R.steps.length-1?' style="outline:1px solid #ff7a7a"':''}><span class="no">${i+1}</span>${esc(l)||' '}</span>`).join('');

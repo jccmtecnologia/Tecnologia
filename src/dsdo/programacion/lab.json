@@ -34,6 +34,7 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["prog.js", "alg.js"],
+ "editor": "#edSrc",
  "codigo": "pre.code",
  "scripts": ["util.js", "prog.js", "alg.js", "figs.js", "sims_editor.js", "sims_flujo.js", "sims_alg.js", "sims_depura.js", "sims_calculos.js"]
 }
