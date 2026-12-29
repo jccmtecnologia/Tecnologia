@@ -36,6 +36,10 @@ Un autómata repite el programa entero en cada ciclo y no puede quedarse esperan
 
 «Abrir en el banco electrónico» lleva el programa de Arduino a `poc/tin1-electronics/` con el montaje `prog-semaforo` o `prog-termostato`. En esa versión el botón se lee en el pin 2 y la temperatura, en un potenciómetro en A0 (de 10 a 30 °C).
 
+## Tiempo al ejecutar
+
+Cada paso dura lo que marca «Velocidad», salvo las esperas: «esperar 5» dura 5 segundos, con el segundero de uno en uno, y en «Rápida» cinco veces menos. «Paso siguiente» salta la espera entera.
+
 ## Límites
 
 Solo números enteros. El botón, el robot y la temperatura están simulados, también en el programa copiado. No se ha probado en una placa Arduino real.

@@ -95,18 +95,26 @@ bCom.addEventListener('click',()=>{$('bpComp').click();$('bpResul').scrollIntoVi
 const ini=()=>({id:null,s:{luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},v:{}});
 function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
  const n=$('bpCods').querySelector('.bp-num');if(n){const l=id===null||!ED||!ED.w||ED.w.error?0:lineasDe().get(id);[...n.children].forEach((x,i)=>x.classList.toggle('aho',i+1===l))}}
-function dibuja(){const q=k<0?ini():R.pasos[k],n=R.pasos.length,fin=k===n-1,e=BP_ESCENAS[P.e](q.s,n?R.pasos:[q],k,A);
+/* esperas: al ejecutar, un paso que dura segundos se ve segundo a segundo. van: segundos que lleva esa espera, o -1 */
+let van=-1;
+const antes=()=>k>0?R.pasos[k-1].s:ini().s,dura=()=>k<0?0:R.pasos[k].s.seg-antes().seg;
+/** Paso que se ve ahora: el del programa o, a mitad de una espera, uno intermedio. */
+function vista(){const q=R.pasos[k];if(van<0)return q;const a=antes(),n=dura();return {...q,di:`${q.di}: ${van===n?'terminado':`queda${n-van===1?'':'n'} ${n-van} s`}`,s:{...q.s,seg:a.seg+van,temp:a.temp+(q.s.temp-a.temp)*van/n}}}
+function dibuja(){const q=k<0?ini():vista(),n=R.pasos.length,fin=k===n-1&&van<0,pasos=van<0?R.pasos:[...R.pasos.slice(0,k),q,...R.pasos.slice(k)],e=BP_ESCENAS[P.e](q.s,n?pasos:[q],k,A);
  $('bpScene').innerHTML=e.g;const g=$('bpScene').firstElementChild;g.setAttribute('role','img');g.setAttribute('aria-label',e.t);
  $('bpN').textContent=k<0?`${n} pasos`:`Paso ${k+1} de ${n}`;$('bpSay').textContent=k<0?n?'Pulsa «Paso siguiente» para empezar.':'El programa está vacío: añade un bloque.':q.di+(fin?R.corte?R.motivo==='grande'?'. Se ha parado aquí: un número pasa de 32 767, y en un Arduino Uno no cabe.':R.motivo==='espera'?'. Se ha parado aquí: no se puede esperar un número negativo de segundos.':P.e==='robot'?`. Se ha parado aquí: lleva ${n} pasos y no termina. Revisa la condición de la repetición.`:`. Se ha parado aquí: lleva ${n} pasos y no termina. ¿Falta «esperar» dentro de una repetición?`:'. Fin del programa.':'');
  $('bpVars').replaceChildren(...Object.entries(q.v).map(([a,b])=>el('span','pt-chip',`${a} = ${b}`)));$('bpPrev').disabled=k<0;$('bpNext').disabled=$('bpNext2').disabled=fin;$('bpMini').textContent=k<0?'Sin empezar':`${k+1}/${n} · ${q.di}`;$('bpRun').textContent=reloj?'❚❚ Pausa':fin?'▶ Repetir':'▶ Ejecutar';marca()}
-function para(){clearInterval(reloj);reloj=0;$('bpSay').setAttribute('aria-live','polite')}
-function sigue(){if(!R.pasos.length)return;if(k<R.pasos.length-1)k++;if(k===R.pasos.length-1)para();dibuja()}
-function corre(){para();$('bpSay').setAttribute('aria-live','off');reloj=setInterval(sigue,+$('bpVel').value)}
-$('bpVal').open=matchMedia('(min-width:701px)').matches;['bpNext','bpNext2'].forEach(i=>$(i).addEventListener('click',()=>{para();sigue()}));$('bpPrev').addEventListener('click',()=>{para();if(k>=0)k--;dibuja()});$('bpReset').addEventListener('click',()=>{para();k=-1;dibuja()});
-$('bpRun').addEventListener('click',()=>{if(reloj){para();dibuja();return}if(!R.pasos.length)return;if(k===R.pasos.length-1)k=-1;corre();sigue()});$('bpVel').addEventListener('change',()=>{if(reloj)corre()});
+function para(){clearTimeout(reloj);reloj=0;$('bpSay').setAttribute('aria-live','polite')}
+function sigue(){van=-1;if(!R.pasos.length)return;if(k<R.pasos.length-1)k++;dibuja()}
+/** Ejecutar: los pasos duran lo que marca la velocidad; las esperas, sus segundos (en «Rápida», cinco veces menos). */
+function corre(){para();$('bpSay').setAttribute('aria-live','off');const v=+$('bpVel').value;reloj=setTimeout(avanza,van<0?v:v<500?200:1000)}
+function avanza(){if(van>=0&&van<dura()-1){van++;corre();dibuja();return}
+ van=-1;if(k===R.pasos.length-1){para();dibuja();return}k++;if(dura()>0)van=0;if(k===R.pasos.length-1&&van<0)para();else corre();dibuja()}
+$('bpVal').open=matchMedia('(min-width:701px)').matches;['bpNext','bpNext2'].forEach(i=>$(i).addEventListener('click',()=>{para();sigue()}));$('bpPrev').addEventListener('click',()=>{para();van=-1;if(k>=0)k--;dibuja()});$('bpReset').addEventListener('click',()=>{para();van=-1;k=-1;dibuja()});
+$('bpRun').addEventListener('click',()=>{if(reloj){para();dibuja();return}if(!R.pasos.length)return;if(van>=0){corre();dibuja();return}if(k===R.pasos.length-1)k=-1;avanza()});$('bpVel').addEventListener('change',()=>{if(reloj)corre()});
 
 /* ---- elegir ---- */
-function rehaz(){para();R=BP.ejecuta(P,A);A=R.ajustes;k=-1;$('bpCopia').textContent='';escribe();tabla();dibuja()}
+function rehaz(){para();R=BP.ejecuta(P,A);A=R.ajustes;k=van=-1;$('bpCopia').textContent='';escribe();tabla();dibuja()}
 function controles(){$('bpVal').hidden=!P.p.length;$('bpAj').replaceChildren(...P.p.map(([n,t,mi,ma,,u])=>{const w=el('div'),l=el('label','',t+': '),o=el('output','',A[n]+u),r=el('input');r.type='range';r.id='bpA-'+n;r.min=mi;r.max=ma;r.step=1;r.value=A[n];l.htmlFor=r.id;o.htmlFor=r.id;l.append(o);
   r.addEventListener('input',()=>{A={...A,[n]:+r.value};o.textContent=r.value+u;r.setAttribute('aria-valuetext',r.value+u);rehaz();if(ED)direccion()});r.setAttribute('aria-valuetext',A[n]+u);w.append(l,r);return w}))}
 function elige(id){ED=null;ponReto(null);$('bpEdita').hidden=$('bpEscribe').hidden=false;P=PR.find(p=>p.id===id)||PR[0];$('bpProg').value=P.id;A=BP.ajustes(P);const d=$('bpDesc');d.replaceChildren(P.d+' ',el('b','','Se practica: '),P.i.toLowerCase()+'.');controles();rehaz()}
