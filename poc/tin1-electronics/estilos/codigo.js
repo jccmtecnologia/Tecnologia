@@ -1,4 +1,4 @@
-/* Generado con herramientas/estilos.js a partir de src/core. No lo edites. Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar. Huella: a72653adb025 */
+/* Generado con herramientas/estilos.js a partir de src/core. No lo edites. Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar. Huella: d9b54fc438e6 */
 (()=>{const s=document.createElement("style");s.textContent="/* Colores del código (src/core/js/codigo.js). Oscuros por defecto; los estilos claros llevan body.lt. */\nbody{--tk-k:#ff9bce;--tk-s:#a8e6a3;--tk-n:#9bd1ff;--tk-c:#bccadb;--tk-f:#dcbcff}\nbody.lt{--tk-k:#9d0058;--tk-s:#0b5528;--tk-n:#0a4a94;--tk-c:#46525f;--tk-f:#6226ab}\n.tk.k{color:var(--tk-k);font-weight:600}.tk.s{color:var(--tk-s)}.tk.n{color:var(--tk-n)}.tk.c{color:var(--tk-c);font-style:italic}.tk.f{color:var(--tk-f)}\n@media print{body{--tk-k:#9d0058;--tk-s:#0b5528;--tk-n:#0a4a94;--tk-c:#46525f;--tk-f:#6226ab}}";document.head.append(s)})();
 /*! Prism 1.30.0 · https://prismjs.com · copia fija de los archivos oficiales de npm (prismjs@1.30.0/components): core, clike, c, cpp, arduino, javascript, python, sql, iecst.
    Sin cambios. Para actualizarla: LICENCIAS_TERCEROS.md.
@@ -63,6 +63,8 @@ function pinta(el){el.querySelectorAll('.tk').forEach(x=>x.replaceWith(...x.chil
 function vigila(sel){const o=new MutationObserver(ms=>{const S=new Set();for(const m of ms){const e=m.target.nodeType===1?m.target:m.target.parentElement,c=e&&e.closest(sel);if(c){S.add(c);continue}for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(sel))S.add(n);else n.querySelectorAll(sel).forEach(x=>S.add(x))}}
   if(!S.size)return;S.forEach(e=>{if(e.isConnected)pinta(e)});o.takeRecords()});
  document.querySelectorAll(sel).forEach(pinta);o.observe(document.body,{childList:true,characterData:true,subtree:true})}
-window.CODIGO={lengua,pinta,vigila};
+/** Trozos con color de un texto suelto, para el cuadro donde se escribe: [inicio, fin, clase]. */
+const deTexto=(t,l)=>{const g=G[NOM[l]??l];return g?trozos(t,g):[]};
+window.CODIGO={lengua,pinta,vigila,deTexto};
 })();
 CODIGO.vigila("#sketchSource");

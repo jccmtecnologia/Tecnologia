@@ -24,10 +24,10 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | **Motor** · ejecución | `motor/a1/ejecucion.js` | Lo ejecuta con reloj virtual: pines, PWM, `delay`, `millis`, puerto serie y paso a paso |
 | **Motor** · puente | `motor/puente/puente.js` | Une los pines de la placa con el circuito. Es lo único que conoce los dos motores |
 | **Motor** · paquete | `paquete/educapp-motor.js` | Los siete archivos anteriores en uno, para copiarlo a un laboratorio. Lo genera `herramientas/empaquetar.js` |
-| Estilos | `estilos/` | Copia de los estilos y paletas de `src/core`. La genera `herramientas/estilos.js` |
+| Estilos | `estilos/` | Copia de los estilos, las paletas y el cuadro de código (CodeMirror) de `src/core`. La genera `herramientas/estilos.js` |
 | Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
 | Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
-| Placa virtual | `arduino-virtual.js` | Panel de la página: editor, placa, entradas, monitor serie y variables |
+| Placa virtual | `arduino-virtual.js` | Panel de la página: programa, placa, entradas, monitor serie y variables |
 | Montajes | `montajes/montajes.js` | Los veintinueve montajes de TIN1, TIN2, PROR y el banco de programación. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
@@ -111,6 +111,7 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 ## Manejo
 
 - **Estilo y paleta:** el botón ⚙ ofrece los mismos seis estilos y siete paletas que EducApp. La elección es común: vale para los laboratorios y para el banco. El esquema y el editor conservan sus colores.
+- **Editor:** usa el cuadro común de EducApp, `src/core/js/editor.js`, con CodeMirror. El `<textarea>` `#vCode` sigue debajo con el mismo texto. Sin CodeMirror (`../../vendor/codemirror.js`) queda ese cuadro de texto, con sus números y sus líneas señaladas.
 - **Aspecto del banco:** Realista, Neón o Plano técnico. Sigue al estilo (Cristal, Neón; Boceto y Rough, Plano técnico; los demás, Realista) o se elige en «Aspecto»; esa elección no se guarda. Solo cambia el dibujo: ni medidas, ni valores, ni bandas de color.
 - **Empezar:** la lista «Montajes» está encima del banco y carga el elegido. Con el banco vacío, dos botones montan un ejemplo de Arduino o la ley de Ohm. Si el circuito es tuyo, la lista no lo cambia hasta que pulses «Cargar».
 - **Cablear:** pulsa un terminal y después otro, con ratón, dedo o teclado (Intro o Espacio). Escape cancela.
