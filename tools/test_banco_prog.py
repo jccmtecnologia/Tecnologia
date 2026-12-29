@@ -8,6 +8,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 from st_mini import ST, ErrorST
+import scratch_mini
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8912; H = os.path.join(D, 'herramientas', 'programacion')
 fallos = []
 def ok(c, m):
@@ -70,7 +71,7 @@ def azar(e, n, h=0):
                  (['r', rnd.randint(1, 4), azar(e, 3, h + 1)] if k == 'r' else ['m', c(), azar(e, 3, h + 1)] if k == 'm' else ['s', c(), azar(e, 3, h + 1), azar(e, 2, h + 1)] if k == 's' else [k]))
     return o
 json.dump([[e, azar(e, 6)] for e in ('semaforo', 'robot', 'termostato') for _ in range(60)], open(f, 'w'))
-CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=require('./herramientas/programacion/editable.js');const P=require('./herramientas/programacion/programas.js'),RT=require('./herramientas/programacion/retos.js'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);"
+CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=require('./herramientas/programacion/editable.js');global.BPS=require('./herramientas/programacion/scratch.js');const P=require('./herramientas/programacion/programas.js'),RT=require('./herramientas/programacion/retos.js'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);"
 ED = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0];
 console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([e,y])=>{const b=BPE.lee(y,e),q=BPE.programa(e,b),r=BP.ejecuta(q),d=BPE.descodifica(BPE.codifica(e,b,r.ajustes)),t={};for(const L of['python','javascript','arduino'])t[L]=BP.completo(q,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok&&!r.corte){const z=R.create({program:c.program,board:T});z.advance({micros:4e9,maxSteps:1e8});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
@@ -106,7 +107,7 @@ const gen=(e,h,fs)=>Array.from({length:1+rnd(4)},()=>{const k=uno([...BPE.piezas
 const o=[],mal=[];let n=0,leidos=0;for(let q=0;q<1500;q++){const e=['semaforo','robot','termostato'][q%3],ys=[];for(let j=rnd(3);j>0;j--)ys.push(['fun'+j,gen(e,1,ys.map(y=>y[0]))]);const fs=ys.map(y=>y[0]),f=BPE.leeFun(ys,e),b=BPE.lee(gen(e,0,fs),e,fs);if(BPE.falla(b,f)||BPE.total(b,f)>55)continue;
  const P0=BPE.programa(e,b,f),r=BP.ejecuta(P0),todo=p=>JSON.stringify([BP.LENG.map(l=>BP.lineas(p,l[0]).map(x=>x.t)),BP.ejecuta(p).salida]),W=todo(P0),d=BPE.descodifica(BPE.codifica(e,b,{},f));n++;if(!d||todo(BPE.programa(e,d.b,d.f))!==W)mal.push('enlace '+JSON.stringify(b));
  for(const L of['python','arduino','javascript']){const t=BP.lineas(P0,L).map(x=>x.t).join('\n'),y=BPL.lee(t,L,e);if(y.error||todo(BPE.programa(e,y.b,y.f))!==W)mal.push([L,y.error,t]);else leidos++}
- if(r.corte||r.pasos.length>500||r.pasos.length<8||!r.salida.length||o.length>=240||r.salida.some(x=>/^esperar/.test(x)&&+x.slice(8)>60))continue;const t={};for(const L of['python','javascript','arduino','st'])t[L]=BP.completo(P0,L);
+ if(r.corte||r.pasos.length>500||r.pasos.length<8||!r.salida.length||o.length>=240||r.salida.some(x=>/^esperar/.test(x)&&+x.slice(8)>60))continue;const t={};for(const L of['python','javascript','arduino','st','scratch'])t[L]=BP.completo(P0,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok){const z=R.create({program:c.program,board:TP});z.advance({micros:r.salida.filter(x=>/^esperar/.test(x)).reduce((a,x)=>a+ +x.slice(8),0)*1e6+2e6+r.salida.length*2e4,maxSteps:3e6});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
  o.push({e,t,ard,aj:r.ajustes,sal:r.salida,diag:c.diagnostics})}
 console.log(JSON.stringify([n,leidos,mal.slice(0,2),o]))"""
@@ -119,6 +120,18 @@ for x in OG:
         r = subprocess.run([*orden, antes + x['t'][L]], capture_output=True, text=True, timeout=30)
         if r.returncode or [re.sub('^-0$', '0', y) for y in r.stdout.splitlines()] != x['sal']: mal.append((L, x['t'][L][-600:], r.stderr[-300:]))   # -0: rareza de JavaScript, explicada en la página
 ok(len(OG) == 240 and len({x['t']['python'] for x in OG}) > 230 and not mal, f'escribir: {len(OG)} programas con funciones ({sum(len(x["sal"]) for x in OG)} líneas) dan la misma salida en Python, JavaScript y la placa virtual {mal[:1]}')
+# ---------- Scratch: el texto de los bloques se ejecuta en un intérprete escrito aparte (tools/scratch_mini.py)
+SC = json.loads(node(CAB + "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([i,A])=>{const p=P.find(x=>x.id===i),r=BP.ejecuta(p,A);return[p.e,BP.lineas(p,'scratch',A).map(x=>x.t),r.ajustes,r.salida]})))", json.dumps(casos)))
+SC += [[x['e'], x['t']['scratch'].rstrip('\n').split('\n'), x['aj'], x['sal']] for x in OG]; mal = []
+for e, t, aj, sal in SC:
+    try: y = scratch_mini.ejecuta(t, e, aj)
+    except Exception as z: y = repr(z)
+    if y != sal: mal.append((t, y, sal))
+ok(len(SC) >= 300 and not mal, f'Scratch: los bloques de {len(SC)} programas ({sum(len(x[3]) for x in SC)} líneas) hacen lo mismo que el banco {mal[:1]}')
+r = json.loads(node(CAB + r"""const f=(e,b,F=[])=>BP.lineas(BPE.programa(e,BPE.lee(b,e,F.map(x=>x[0])),BPE.leeFun(F,e)),'scratch').map(x=>x.t.trim()).slice(2).join('|');console.log(JSON.stringify([
+ f('robot',[['m',['x',['si']],[['a']]]]),f('robot',[['m',['x',['si']],[['a']]],['g']]),f('robot',[['s',['x',['and',['!',['l']],['<=','x',3]]],[['a']],[['g']]]]),f('semaforo',[['w',3]]),f('semaforo',[['m',['p',1],[['w',1]]]]),f('robot',[['m',['x',['!=','x',3]],[['a']]]]),
+ BP.lineas(BPE.programa('robot',BPE.lee([['n','ida']],'robot',['ida']),BPE.leeFun([['ida',[['a']]]],'robot')),'scratch').map(x=>x.t).join('|')]))"""))
+ok(r == ['por siempre|avanzar una casilla|fin', 'repetir hasta que <(1) = (2)>|avanzar una casilla|fin|girar a la derecha', 'dar a [x v] el valor (0)|si <<(hay sitio delante) = [no]> y <no <(x) > (3)>>> entonces|avanzar una casilla|si no|girar a la derecha|fin', 'esperar (3) segundos', 'repetir hasta que <(botón pulsado) = [sí]>|esperar (1) segundos|fin', 'dar a [x v] el valor (0)|repetir hasta que <(x) = (3)>|avanzar una casilla|fin', 'definir ida|avanzar una casilla||al hacer clic en ⚑|preparar el escenario|ida'], f'Scratch: lo que no tiene (mientras, ≤, ≠, nada debajo de «por siempre») se escribe de otra forma {r}')
 BIEN = [('python', 'robot', '# hola\npasos=0\nwhile casilla_libre() :\n  avanzar( )\n  pasos+=1 # cuento\n\nprint(pasos)', 'avanzar 1 0|avanzar 2 0|avanzar 3 0|avanzar 4 0|avanzar 5 0|5'), ('python', 'semaforo', "for vuelta in range(2):\n    encender('verde')\n    esperar(vuelta + 1)", 'encender verde|esperar 1|encender verde|esperar 2'),
         ('python', 'robot', 'if derecha_libre() and not izquierda_libre():\n    girar_derecha()\nelif casilla_libre():\n    girar_izquierda()\nelse:\n    avanzar()', 'girar 1'), ('python', 'robot', 'total = 0\ndef suma():\n    global total\n    total = total + 2\nfor _ in range(3):\n    suma()\nprint(total)', '6'), ('python', 'robot', 'def f():\n    n = 2\n    print(n)\nf()', '2'),
         ('arduino', 'semaforo', 'int t=3; // tiempo\nvoid setup()\n{\n  prepara();\n  encender( VERDE ); esperar(t);\n  if(!pulsado()) encender(ROJO);\n  else { encender(AMBAR); }\n}\nvoid loop(){}', 'encender verde|esperar 3|encender rojo'), ('arduino', 'robot', 'void setup() { for (int i = 0; i < 3; ++i) { if (casillaLibre() && i != 1) { avanzar(); } else if (i == 1) { girarIzquierda(); } } int n = 0; n++; n += 4; n--; Serial.println(n); }', 'avanzar 1 0|girar 3|4'),
@@ -307,6 +320,17 @@ with sync_playwright() as p:
     pg.click('#bpReset'); [pg.click('#bpNext') for _ in range(3)]; r += [pg.evaluate("[...document.querySelectorAll('.bp-l')].map(a=>[...a.querySelectorAll('.on')].map(x=>x.dataset.id))") == [['f0.0']] * 2]
     Z('Guardar un dato'); s = pg.locator('.bp-b.dat select').last; s.select_option(''); pg.locator('.bp-b.dat .bp-nom').fill('mi_dato'); pg.locator('.bp-b.dat .bp-nom').press('Enter'); r += ['mi_dato = 0' in pg.inner_text('[data-l=python] .bp-cod')]; pg.locator('[aria-label^="Borrar la función"]').click(); t = pg.inner_text('[data-l=python] .bp-cod'); r += ['esquina' not in t and 'range(2)' in t]
     ok(all(r), f'bloques: función propia con nombre, giro a la izquierda y variable con nombre libre {r}')
+    # Scratch: dibujo, paso señalado, texto, y sin dibujo
+    pg.goto('about:blank'); pg.goto(U + '?programa=robot-paredes&lenguajes=bloques,scratch'); pg.wait_for_selector('.bp-sc svg'); r = []
+    ids = "s=>[...document.querySelectorAll(s)].map(x=>x.dataset.id)"
+    for q in PRG:
+        pg.select_option('#bpProg', q['id']); a = [pg.evaluate(ids, s) for s in ('[data-l=bloques] [data-id]', '.bp-sc [data-id]', '[data-l=scratch] li[data-id]')]; r.append(a[0] == a[2] and sorted(a[0]) == sorted(a[1]) and len(a[0]) > 3 and pg.locator('.bp-sc .sb3-obsolete').count() == 0)
+        for _ in range(5):
+            pg.click('#bpNext'); r.append(pg.evaluate("()=>{const f=s=>[...document.querySelectorAll(s)].map(x=>x.dataset.id),a=f('[data-l=bloques] .on'),g=document.querySelector('.bp-sc g.on'),x=document.querySelector('.bp-fle');return a.length===1&&a.join()===f('.bp-sc .on').join()&&a.join()===f('[data-l=scratch] li.on').join()&&!x.hidden&&Math.abs(x.getBoundingClientRect().top-g.getBoundingClientRect().top)<2}"))
+    ok(all(r), f'Scratch: cada instrucción tiene su bloque dibujado y escrito, y el paso se señala en los dos {r.count(False)}')
+    ok(pg.evaluate("()=>{const t=[...document.querySelectorAll('.bp-sc svg text')].map(x=>x.textContent).join(' ');return t.includes('al hacer clic en')&&t.includes('preparar el escenario')&&document.querySelector('.bp-sc svg').getAttribute('aria-label').includes('Termostato con margen')}"), 'Scratch: el dibujo está en español y lleva su descripción')
+    cx2 = br.new_context(service_workers='block'); cx2.route('**/vendor/scratchblocks.js', lambda x: x.abort()); q = cx2.new_page(); q.goto(U + '?lenguajes=scratch'); q.wait_for_timeout(400)
+    ok('no se ha podido descargar' in q.inner_text('.bp-sc') and q.locator('[data-l=scratch] li[data-id]').first.is_visible(), 'Scratch: sin el dibujo, quedan los bloques en texto'); cx2.close()
     pg.goto('about:blank'); pg.goto(U + '?reto=cuadrado&lenguajes=python'); abre('[data-l=python] .bp-escr'); pon('def lado():\n    avanzar()\n    avanzar()\n    girar_derecha()\nfor i in range(4):\n    lado()'); pg.click('#bpComp'); ok(pg.locator('.bp-res .fin').count() == 1, 'reto resuelto escribiendo en Python, con una función')
     # escribir a mano en el cuadro: varias líneas pegadas, deshacer con el teclado, colores y tabulador
     pg.goto('about:blank'); pg.goto(U + '?programa=robot-cuadrado&lenguajes=python'); abre('.bp-escr'); a = lee(); pg.keyboard.press('Control+a'); pg.keyboard.type('x = 2\nwhile x < 5:\nx = x + 1\n'); pg.keyboard.press('Backspace'); pg.keyboard.type('print(x)'); pg.wait_for_timeout(450)
@@ -336,11 +360,14 @@ with sync_playwright() as p:
             for x in pg.locator('.bp-l summary').all(): x.click()
             abre('#bpEscribe'); pon('x = 1\nesperar(y)'); pg.locator('.bp-raiz > .bp-mas').click()
             pg.add_script_tag(path=axe); r += [f'{st}:{v}' for v in pg.evaluate("axe.run(document.getElementById('contenido')).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes[0].target+' '+(v.nodes[0].any[0]||{}).message))")]
+            pg.goto('about:blank'); pg.goto(U + '?programa=termostato-margen&lenguajes=scratch'); pg.wait_for_selector('.bp-sc svg'); pg.click('#bpNext'); pg.click('[data-l=scratch] summary')
+            pg.add_script_tag(path=axe); r += [f'{st}/scratch:{v}' for v in pg.evaluate("axe.run(document.getElementById('codigo')).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes[0].target))")]
         ok(not r, f'accesibilidad: axe-core sin fallos graves en los seis estilos {r[:4]}')
     else: print('OMITIDA accesibilidad: axe-core no está instalado')
     m = br.new_page(viewport={'width': 360, 'height': 740}); m.on('pageerror', lambda e: err.append(str(e))); r = []
     for q in PRG:
         m.goto(U + '?programa=' + q['id']); m.wait_for_timeout(200); r.append(m.evaluate('document.documentElement.scrollWidth') <= 360 and m.locator('.bp-l').count() == 2 and all(x['height'] >= 44 for x in (e.bounding_box() for e in m.locator('.bp-btn .btn').all())))
+    m.goto('about:blank'); m.goto(U + '?programa=termostato-margen&lenguajes=scratch'); m.wait_for_selector('.bp-sc svg'); r.append(m.evaluate('document.documentElement.scrollWidth') <= 360)
     m.goto('about:blank'); m.goto(U + '?reto=vuelta'); m.locator('.bp-raiz > .bp-mas').click(); m.locator('.bp-pal .bp-pz', has_text='Repetir mientras').click(); r.append(m.evaluate('document.documentElement.scrollWidth') <= 360 and all(min(x['height'], x['width']) >= 44 for x in (e.bounding_box() for e in m.locator('.bp-mini, .bp-mas, .bp-ed select').all())))
     m.goto(U + '?programa=robot-paredes'); m.wait_for_timeout(200); m.locator('#bpCods').scroll_into_view_if_needed(); a = m.locator('.bp-l').count(); m.click('#bpNext2'); b = m.locator('.bp-barra').bounding_box(); r.append(m.inner_text('#bpN').startswith('Paso 1 ') and m.inner_text('#bpMini').startswith('1/') and b['y'] >= 0 and b['y'] + b['height'] <= 740 and not m.locator('#bpVal').evaluate('e=>e.open'))
     ok(all(r), f'móvil de 360 px: sin desplazamiento horizontal, dos lenguajes a la vista, botones de 44 px y barra de paso junto al código {r}')

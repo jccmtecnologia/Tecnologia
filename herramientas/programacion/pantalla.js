@@ -3,8 +3,8 @@
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},PR=BP_PROGRAMAS;
 const Q=new URLSearchParams(location.search),pedidos=(Q.get('lenguajes')||'').split(',').filter(x=>BP.LENG.some(y=>y[0]===x));
 let P=PR[0],A={},R=null,k=-1,reloj=0,ED=null,ed=null;const caja=$('bpPropio'),bDes=$('bpDes'),bVac=$('bpVacia'),bCom=$('bpComp2');   // ED: programa que se edita {e, b, f, hist, reto, w}; w: texto que se escribe {L, t, error}
-const TX=['python','arduino','javascript'],NOM=Object.fromEntries(BP.LENG);
-const vis=new Set(pedidos.length?pedidos:matchMedia('(min-width:900px)').matches?BP.LENG.map(x=>x[0]).filter(x=>x!=='st'):['bloques','python']);
+const OPCION=['scratch','st'],TX=['python','arduino','javascript'],NOM=Object.fromEntries(BP.LENG);
+const vis=new Set(pedidos.length?pedidos:matchMedia('(min-width:900px)').matches?BP.LENG.map(x=>x[0]).filter(x=>!OPCION.includes(x)):['bloques','python']);
 const GR={semaforo:'Semáforo',robot:'Robot',termostato:'Termostato'};
 for(const [e,n] of Object.entries(GR)){const g=el('optgroup');g.label=n;PR.filter(p=>p.e===e).forEach(p=>{const o=el('option','',p.t);o.value=p.id;g.append(o)});$('bpProg').append(g)}
 {const g=el('optgroup');g.label='Retos';BP_RETOS.forEach((r,i)=>{const o=el('option','',`Reto ${i+1} · ${r.t}`);o.value='reto:'+r.id;g.append(o)});const m=el('option','','Mi programa');m.value='propio';m.hidden=true;$('bpProg').append(g,m)}
@@ -16,10 +16,15 @@ function bloques(){const T=new Map(BP.lineas(P,'bloques',A).filter(l=>l.id).map(
   if(s.b){const y=el('div','bp-in');pon(s.b,y);x.append(y)}if(s.z){x.append(el('div','bp-h','si no'));const y=el('div','bp-in');pon(s.z,y);x.append(y)}d.append(x)});
  pon(BP.prog(P),caja);return caja}
 function texto(L){const c=el('ol','bp-cod');BP.lineas(P,L,A).forEach(l=>{const i=el('li','',l.t||' ');if(l.id)i.dataset.id=l.id;c.append(i)});return c}
+/** Bloques de Scratch: el dibujo y, debajo, lo mismo en texto. Si el dibujo no se puede descargar, queda el texto abierto. */
+function scratch(){const o=el('div'),d=el('details'),m=el('div','bp-sc');m.tabIndex=0;m.setAttribute('role','region');m.setAttribute('aria-label','Dibujo de los bloques de Scratch');d.append(el('summary','','Leer los bloques en texto'),texto('scratch'));
+ const pinta=()=>{const g=BPS.dibuja(P,A);g.setAttribute('role','img');g.setAttribute('aria-label',`${P.t}, con bloques de Scratch. Debajo está escrito en texto.`);const f=el('span','bp-fle','▶');f.hidden=true;f.setAttribute('aria-hidden','true');m.replaceChildren(f,g)};
+ if(window.scratchblocks)pinta();else{m.append(el('p','bp-nota','Preparando el dibujo…'));BPS.carga().then(ok=>{if(!m.isConnected)return;if(ok){pinta();marca()}else{m.replaceChildren(el('p','bp-nota','El dibujo no se ha podido descargar. Aquí tienes los bloques en texto.'));d.open=true}})}
+ o.append(m,el('p','bp-nota','Los bloques rosas no vienen con Scratch: son bloques propios, de «Mis bloques». Lo que ve el escenario, como el sitio libre o la temperatura, está en variables.'),d);return o}
 function articulo(L,n){const a=el('article','bp-l'),cab=el('div','bp-cab');a.dataset.l=L;cab.append(el('h3','',n));a.append(cab);const W=ED&&ED.w&&ED.w.L===L;
  if(TX.includes(L)){const b=el('button','btn bp-escr',W?'Terminar de escribir':`Escribir en ${n.replace(' (C++)','')}`);b.type='button';b.addEventListener('click',()=>W?termina():empieza(L));cab.append(b)}
  if(L==='bloques'&&ED){a.classList.add('bp-edi');a.classList.toggle('bp-par',Boolean(ED.w));const h=el('div');a.append(h);editor(h);return a}
- if(W){a.classList.add('bp-edi','bp-par');a.append(escritor())}else a.append(L==='bloques'?bloques():texto(L));
+ if(W){a.classList.add('bp-edi','bp-par');a.append(escritor())}else a.append(L==='bloques'?bloques():L==='scratch'?scratch():texto(L));if(L==='scratch')return a;
  if(L==='st'){a.append(el('p','bp-nota',BP.conST(P)?'Un autómata repite el programa entero en cada ciclo, muchas veces por segundo. Por eso no se para a esperar: cada bloque es un paso del CASE y el tiempo lo cuenta un temporizador TON.':'El robot no tiene versión en ST: aquí solo hay programas para entradas y salidas de un autómata. Elige un semáforo o un termostato.'));if(!BP.conST(P))return a}
  if(L!=='bloques'){const d=el('details'),pre=el('pre','',BP.apoyo(P,L,A).join('\n'));pre.tabIndex=0;d.append(el('summary','','Ver las órdenes de apoyo'),pre);const b=el('button','btn bp-copiar','Copiar el programa completo');b.type='button';b.addEventListener('click',()=>copia(L,n));if(L!=='st')a.append(d);a.append(b);if(L==='arduino'&&P.e!=='robot'){const x=el('a','btn','Abrir en el banco electrónico');x.href=banco();x.target='_blank';x.rel='noopener';x.id='bpBanco';a.append(' ',x,el('p','bp-nota',P.e==='semaforo'?'Allí el semáforo son tres LED y el botón lo pulsas tú mientras funciona.':'Allí el calefactor es un LED y la temperatura se cambia con un potenciómetro.'))}}return a}
 /** Dibuja los lenguajes. Mientras se escribe, el cuadro de texto se queda donde está. */
@@ -30,7 +35,7 @@ const copia=(L,n)=>portapapeles(BP.completo(P,L,A),`Programa en ${n} copiado${L=
 const banco=()=>`../../poc/tin1-electronics/?montaje=prog-${P.e}#codigo=`+btoa(String.fromCharCode(...new TextEncoder().encode(BP.completo(P,'arduino',A,true)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function portapapeles(t,bien){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=el('textarea');x.value=t;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
  $('bpCopia').textContent=ok?bien:'No se ha podido copiar en este navegador.'}
-function tabla(){const t=$('bpTabla'),h=el('thead'),r=el('tr'),b=el('tbody');const col=BP.LENG.map(x=>x[0]!=='st'||vis.has('st'));['Para…',...BP.LENG.filter((x,i)=>col[i]).map(x=>x[1])].forEach(x=>{const c=el('th','',x);c.scope='col';r.append(c)});h.append(r);
+function tabla(){const t=$('bpTabla'),h=el('thead'),r=el('tr'),b=el('tbody');const col=BP.LENG.map(x=>!OPCION.includes(x[0])||vis.has(x[0]));['Para…',...BP.LENG.filter((x,i)=>col[i]).map(x=>x[1])].forEach(x=>{const c=el('th','',x);c.scope='col';r.append(c)});h.append(r);
  BP.compara(P,A).forEach(f=>{const r=el('tr'),c=el('th','',f.t);c.scope='row';r.append(c,...f.c.map((x,i)=>{const d=el('td'),y=el('code','',x);y.dataset.l=BP.LENG[i][0];d.append(y);return d}).filter((x,i)=>col[i]));b.append(r)});t.replaceChildren(h,b)}
 
 /* ---- editar ---- */
@@ -98,7 +103,9 @@ bCom.addEventListener('click',()=>{$('bpComp').click();$('bpResul').scrollIntoVi
 
 /* ---- ejecutar ---- */
 const ini=()=>({id:null,s:{luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},v:{}});
-function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
+/** La flecha del dibujo de Scratch, a la altura del bloque que acaba de ejecutarse. */
+function flecha(){const m=document.querySelector('.bp-sc'),f=m&&m.querySelector('.bp-fle');if(!f)return;const g=m.querySelector('g.on');f.hidden=!g;if(g)f.style.top=g.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop+'px'}
+function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});flecha();
  if(!ED||!ED.w)return;const n=$('bpCods').querySelector('.bp-num'),l=id===null||ED.w.error?0:lineasDe().get(id)||0;if(n)[...n.children].forEach((x,i)=>x.classList.toggle('aho',i+1===l));else area()?.ahora(l)}
 /* esperas: al ejecutar, un paso que dura segundos se ve segundo a segundo. van: segundos que lleva esa espera, o -1 */
 let van=-1;

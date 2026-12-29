@@ -20,6 +20,21 @@
       "nombre": "Licencia de CodeMirror (MIT)",
       "url": "https://code.haverbeke.berlin/codemirror/dev/src/branch/main/LICENSE",
       "descripcion": "Permite usar, copiar y modificar CodeMirror si se conserva su aviso de autoría, que va incluido en su archivo."
+    },
+    {
+      "nombre": "scratchblocks 3.7.2",
+      "url": "https://scratchblocks.github.io/",
+      "descripcion": "Software libre que dibuja los bloques de Scratch. © Tim Radvan."
+    },
+    {
+      "nombre": "Licencia de scratchblocks (MIT)",
+      "url": "https://cdn.jsdelivr.net/npm/scratchblocks@3.7.2/LICENSE",
+      "descripcion": "Permite usar, copiar y modificar scratchblocks si se conserva su aviso de autoría, que va incluido en su archivo."
+    },
+    {
+      "nombre": "Scratch",
+      "url": "https://scratch.mit.edu/",
+      "descripcion": "Página oficial de Scratch, un proyecto de la Scratch Foundation. EducAPP no tiene relación con ella."
     }
   ]
 }
