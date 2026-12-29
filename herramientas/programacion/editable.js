@@ -23,7 +23,8 @@ const RESERVADOS=new Set(`False None True and as assert async await break class 
  int void bool char float double long short unsigned signed const static struct switch case default do goto sizeof volatile auto enum extern register typedef union new delete this public private protected template typename using namespace virtual operator friend inline explicit catch throw true false
  setup loop delay millis micros pinMode digitalWrite digitalRead analogRead analogWrite map min max abs round random Serial String HIGH LOW INPUT OUTPUT INPUT_PULLUP LED_BUILTIN PI DEC HEX OCT BIN byte word boolean tone bit sq sqrt sin cos tan pow exp log div constrain y0 y1 j0 j1 yn jn Servo main std
  let var function typeof instanceof null undefined of yield NaN Infinity console setTimeout Promise eval arguments implements interface package export super debugger
- programa prepara VERDE AMBAR ROJO BOTON SENSOR CALEFACTOR verde ambar rojo listo hay_sitio`.split(/\s+/));
+ programa prepara VERDE AMBAR ROJO BOTON SENSOR CALEFACTOR verde ambar rojo listo hay_sitio
+ constructor valueOf toString toLocaleString hasOwnProperty isPrototypeOf propertyIsEnumerable`.split(/\s+/));
 Object.values(BP.ORDENES).forEach(o=>o.slice(1).forEach(x=>RESERVADOS.add(x)));
 /** Por qué no vale un nombre, o «» si vale. */
 function malNombre(n){if(typeof n!=='string'||!n)return 'Falta el nombre.';if(n.length>24)return 'El nombre es demasiado largo: 24 letras como mucho.';

@@ -8,7 +8,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 from st_mini import ST, ErrorST
-import scratch_mini
+import base64, sb3_mini, scratch_mini
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8912; H = os.path.join(D, 'herramientas', 'programacion')
 fallos = []
 def ok(c, m):
@@ -71,7 +71,7 @@ def azar(e, n, h=0):
                  (['r', rnd.randint(1, 4), azar(e, 3, h + 1)] if k == 'r' else ['m', c(), azar(e, 3, h + 1)] if k == 'm' else ['s', c(), azar(e, 3, h + 1), azar(e, 2, h + 1)] if k == 's' else [k]))
     return o
 json.dump([[e, azar(e, 6)] for e in ('semaforo', 'robot', 'termostato') for _ in range(60)], open(f, 'w'))
-CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=require('./herramientas/programacion/editable.js');global.BPS=require('./herramientas/programacion/scratch.js');const P=require('./herramientas/programacion/programas.js'),RT=require('./herramientas/programacion/retos.js'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);"
+CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=require('./herramientas/programacion/editable.js');global.BPS=require('./herramientas/programacion/scratch.js');global.BPSB3=require('./herramientas/programacion/sb3.js');const b64=(p,A)=>Buffer.from(BPSB3.archivo(p,A)).toString('base64');const P=require('./herramientas/programacion/programas.js'),RT=require('./herramientas/programacion/retos.js'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);"
 ED = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0];
 console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([e,y])=>{const b=BPE.lee(y,e),q=BPE.programa(e,b),r=BP.ejecuta(q),d=BPE.descodifica(BPE.codifica(e,b,r.ajustes)),t={};for(const L of['python','javascript','arduino'])t[L]=BP.completo(q,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok&&!r.corte){const z=R.create({program:c.program,board:T});z.advance({micros:4e9,maxSteps:1e8});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
@@ -109,7 +109,7 @@ const o=[],mal=[];let n=0,leidos=0;for(let q=0;q<1500;q++){const e=['semaforo','
  for(const L of['python','arduino','javascript']){const t=BP.lineas(P0,L).map(x=>x.t).join('\n'),y=BPL.lee(t,L,e);if(y.error||todo(BPE.programa(e,y.b,y.f))!==W)mal.push([L,y.error,t]);else leidos++}
  if(r.corte||r.pasos.length>500||r.pasos.length<8||!r.salida.length||o.length>=240||r.salida.some(x=>/^esperar/.test(x)&&+x.slice(8)>60))continue;const t={};for(const L of['python','javascript','arduino','st','scratch'])t[L]=BP.completo(P0,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok){const z=R.create({program:c.program,board:TP});z.advance({micros:r.salida.filter(x=>/^esperar/.test(x)).reduce((a,x)=>a+ +x.slice(8),0)*1e6+2e6+r.salida.length*2e4,maxSteps:3e6});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
- o.push({e,t,ard,aj:r.ajustes,sal:r.salida,diag:c.diagnostics})}
+ o.push({sb3:b64(P0,r.ajustes),e,t,ard,aj:r.ajustes,sal:r.salida,diag:c.diagnostics})}
 console.log(JSON.stringify([n,leidos,mal.slice(0,2),o]))"""
 NG, LEI, malG, OG = json.loads(node(GEN))
 ok(NG > 1200 and LEI == 3 * NG and not malG, f'escribir: {LEI} textos en Python, Arduino y JavaScript se leen y devuelven el mismo programa, y {NG} enlaces con funciones van y vuelven {malG}')
@@ -121,13 +121,19 @@ for x in OG:
         if r.returncode or [re.sub('^-0$', '0', y) for y in r.stdout.splitlines()] != x['sal']: mal.append((L, x['t'][L][-600:], r.stderr[-300:]))   # -0: rareza de JavaScript, explicada en la página
 ok(len(OG) == 240 and len({x['t']['python'] for x in OG}) > 230 and not mal, f'escribir: {len(OG)} programas con funciones ({sum(len(x["sal"]) for x in OG)} líneas) dan la misma salida en Python, JavaScript y la placa virtual {mal[:1]}')
 # ---------- Scratch: el texto de los bloques se ejecuta en un intérprete escrito aparte (tools/scratch_mini.py)
-SC = json.loads(node(CAB + "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([i,A])=>{const p=P.find(x=>x.id===i),r=BP.ejecuta(p,A);return[p.e,BP.lineas(p,'scratch',A).map(x=>x.t),r.ajustes,r.salida]})))", json.dumps(casos)))
-SC += [[x['e'], x['t']['scratch'].rstrip('\n').split('\n'), x['aj'], x['sal']] for x in OG]; mal = []
-for e, t, aj, sal in SC:
+SC = json.loads(node(CAB + "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([i,A])=>{const p=P.find(x=>x.id===i),r=BP.ejecuta(p,A);return[p.e,BP.lineas(p,'scratch',A).map(x=>x.t),r.ajustes,r.salida,b64(p,A)]})))", json.dumps(casos)))
+SC += [[x['e'], x['t']['scratch'].rstrip('\n').split('\n'), x['aj'], x['sal'], x['sb3']] for x in OG]; mal = []
+for e, t, aj, sal, _ in SC:
     try: y = scratch_mini.ejecuta(t, e, aj)
     except Exception as z: y = repr(z)
     if y != sal: mal.append((t, y, sal))
 ok(len(SC) >= 300 and not mal, f'Scratch: los bloques de {len(SC)} programas ({sum(len(x[3]) for x in SC)} líneas) hacen lo mismo que el banco {mal[:1]}')
+mal = []
+for e, t, aj, sal, z in SC:
+    try: y = sb3_mini.ejecuta(sb3_mini.abre(base64.b64decode(z)))
+    except Exception as q: y = repr(q)
+    if y != sal: mal.append((t, y, sal))
+ok(not mal, f'archivo .sb3: los {len(SC)} proyectos están bien formados y, ejecutados con sus bloques propios, hacen lo mismo que el banco {mal[:1]}')
 r = json.loads(node(CAB + r"""const f=(e,b,F=[])=>BP.lineas(BPE.programa(e,BPE.lee(b,e,F.map(x=>x[0])),BPE.leeFun(F,e)),'scratch').map(x=>x.t.trim()).slice(2).join('|');console.log(JSON.stringify([
  f('robot',[['m',['x',['si']],[['a']]]]),f('robot',[['m',['x',['si']],[['a']]],['g']]),f('robot',[['s',['x',['and',['!',['l']],['<=','x',3]]],[['a']],[['g']]]]),f('semaforo',[['w',3]]),f('semaforo',[['m',['p',1],[['w',1]]]]),f('robot',[['m',['x',['!=','x',3]],[['a']]]]),
  BP.lineas(BPE.programa('robot',BPE.lee([['n','ida']],'robot',['ida']),BPE.leeFun([['ida',[['a']]]],'robot')),'scratch').map(x=>x.t).join('|')]))"""))
@@ -138,7 +144,7 @@ BIEN = [('python', 'robot', '# hola\npasos=0\nwhile casilla_libre() :\n  avanzar
         ('arduino', 'robot', '/* a\n b */ int a = 1, b = 2;\nvoid setup() { Serial.println((a + b) * 2 - -1); }', '7'), ('javascript', 'semaforo', 'const n = 2\nasync function programa() {\n  for (let k = 0; k < n; k++) {\n    if (k === 1) encender("rojo")\n    else encender("ambar")\n    await esperar(1)\n  }\n}\nprograma()', 'encender ambar|esperar 1|encender rojo|esperar 1')]
 P_, A_, J_ = (lambda t, *m, e='robot': ('python', e, t, *m)), (lambda t, *m: ('arduino', 'semaforo', 'void setup() {\n' + t + '\n}', *m)), (lambda t, *m: ('javascript', 'semaforo', 'async function programa() {\n' + t + '\n}\nprograma();', *m))
 MAL = [P_('avansar()', 1, 'avanzar'), P_('\navanzar', 2, 'paréntesis'), P_('while casilla_libre()\n    avanzar()', 1, 'dos puntos'), P_('while casilla_libre():\navanzar()', 1, 'sangría'), P_('for i in range(3):\n    avanzar()\n      avanzar()', 3, 'sangría'), P_('girarDerecha()', 1, 'girar_derecha'), P_('encender("verde")', 1, 'semáforo'), P_('esperar(1)', 1, 'robot no usa'), P_('print("hola")', 1, 'números'),
-       P_('paso = 1\nprint(pasos)', 2, 'paso»'), P_('x = 7 / 2', 1, 'división'), P_('x = 1\nif x = 3:\n  avanzar()', 2, '=='), P_('año = 3', 1, 'tilde'), P_('avanzar();', 1, 'punto y coma'), P_('def f():\n    f()\nf()', 2, 'sí misma'), P_('x = 0\ndef f():\n    x = x + 1\nf()', 3, 'global x'), P_('f()\ndef f():\n    avanzar()', 1, 'más arriba'), P_('n = 3\nfor i in range(n):\n    n = n + 1', 2, 'no puede cambiar'), P_('for i in range(2):\n    i = 3', 2, 'cuenta las vueltas'), P_('for i in range(200):\n    avanzar()', 1, '100'),
+       P_('paso = 1\nprint(pasos)', 2, 'paso»'), P_('x = 7 / 2', 1, 'división'), P_('x = 1\nif x = 3:\n  avanzar()', 2, '=='), P_('año = 3', 1, 'tilde'), P_('constructor = 3', 1, 'otra cosa'), P_('def valueOf():\n    avanzar()', 1, 'otra cosa'), P_('avanzar();', 1, 'punto y coma'), P_('def f():\n    f()\nf()', 2, 'sí misma'), P_('x = 0\ndef f():\n    x = x + 1\nf()', 3, 'global x'), P_('f()\ndef f():\n    avanzar()', 1, 'más arriba'), P_('n = 3\nfor i in range(n):\n    n = n + 1', 2, 'no puede cambiar'), P_('for i in range(2):\n    i = 3', 2, 'cuenta las vueltas'), P_('for i in range(200):\n    avanzar()', 1, '100'),
        A_('encender(VERDE)', 2, 'punto y coma'), A_('encender("verde");', 2, 'VERDE'), A_('delay(1000);', 2, 'esperar'), A_('x = 3;', 2, 'int x'), A_('while (!pulsado()) {\nesperar(1);', 1, 'llave'), A_('while (!pulsado());\n{ esperar(1); }', 2, 'Sobra'), A_('float t = 2;', 2, 'int'), A_('let x = 1;', 2, 'int'), A_('esperar(0);', 2, '1 a 60'), ('arduino', 'semaforo', 'encender(VERDE);', 1, 'setup'), J_('esperar(1);', 2, 'await'), J_('const y = 2; y = 3;', 2, 'constante'), J_('fetch("x");', 2, 'fetch'), J_('constructor();', 2, 'constructor'), ('javascript', 'semaforo', 'async function programa() { }', 1, 'poner en marcha')]
 r = json.loads(node(CAB + r"""const L=require('./herramientas/programacion/lector.js'),[b,m]=JSON.parse(process.argv[1]),x=[];for(const [l,e,t,s] of b){const r=L.lee(t,l,e);if(r.error||BP.ejecuta(BPE.programa(e,r.b,r.f)).salida.join('|')!==s)x.push([t,r.error])}
 for(const [l,e,t,n,p] of m){const r=L.lee(t,l,e).error;if(!r||r.n!==n||!r.m.includes(p))x.push([t,r])}
@@ -329,6 +335,14 @@ with sync_playwright() as p:
             pg.click('#bpNext'); r.append(pg.evaluate("()=>{const f=s=>[...document.querySelectorAll(s)].map(x=>x.dataset.id),a=f('[data-l=bloques] .on'),g=document.querySelector('.bp-sc g.on'),x=document.querySelector('.bp-fle');return a.length===1&&a.join()===f('.bp-sc .on').join()&&a.join()===f('[data-l=scratch] li.on').join()&&!x.hidden&&Math.abs(x.getBoundingClientRect().top-g.getBoundingClientRect().top)<2}"))
     ok(all(r), f'Scratch: cada instrucción tiene su bloque dibujado y escrito, y el paso se señala en los dos {r.count(False)}')
     ok(pg.evaluate("()=>{const t=[...document.querySelectorAll('.bp-sc svg text')].map(x=>x.textContent).join(' ');return t.includes('al hacer clic en')&&t.includes('preparar el escenario')&&document.querySelector('.bp-sc svg').getAttribute('aria-label').includes('Termostato con margen')}"), 'Scratch: el dibujo está en español y lleva su descripción')
+    for i in (0, 3, 5):
+        q = PRG[i]; pg.select_option('#bpProg', q['id'])
+        with pg.expect_download() as z: pg.click('#bpSb3')
+        J = sb3_mini.abre(open(z.value.path(), 'rb').read()); r = [z.value.suggested_filename == q['id'] + '.sb3', sb3_mini.ejecuta(J) == [x for x in json.loads(node(CAB + "console.log(JSON.stringify(BP.ejecuta(P.find(p=>p.id===process.argv[1])).salida))", q['id']))], 'descargado' in pg.inner_text('#bpCopia')]
+        ok(all(r), f'Scratch: se descarga {q["id"]}.sb3 y hace lo mismo que el banco {r}')
+    pg.goto('about:blank'); pg.goto(U + '?lenguajes=scratch#mio=' + node(CAB + "process.stdout.write(BPE.codifica('robot',BPE.lee([['n','ida'],['o','casillas']],'robot',['ida']),{},BPE.leeFun([['ida',[['d','casillas',7],['a']]]],'robot')))")); pg.wait_for_selector('.bp-sc svg')
+    with pg.expect_download() as z: pg.click('#bpSb3')
+    y = sb3_mini.ejecuta(sb3_mini.abre(open(z.value.path(), 'rb').read())); ok(z.value.suggested_filename == 'programa-robot.sb3' and y == ['avanzar 1 0', '7'], f'Scratch: se descarga un programa propio, con su función {y}')
     cx2 = br.new_context(service_workers='block'); cx2.route('**/vendor/scratchblocks.js', lambda x: x.abort()); q = cx2.new_page(); q.goto(U + '?lenguajes=scratch'); q.wait_for_timeout(400)
     ok('no se ha podido descargar' in q.inner_text('.bp-sc') and q.locator('[data-l=scratch] li[data-id]').first.is_visible(), 'Scratch: sin el dibujo, quedan los bloques en texto'); cx2.close()
     pg.goto('about:blank'); pg.goto(U + '?reto=cuadrado&lenguajes=python'); abre('[data-l=python] .bp-escr'); pon('def lado():\n    avanzar()\n    avanzar()\n    girar_derecha()\nfor i in range(4):\n    lado()'); pg.click('#bpComp'); ok(pg.locator('.bp-res .fin').count() == 1, 'reto resuelto escribiendo en Python, con una función')

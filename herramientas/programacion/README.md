@@ -6,6 +6,7 @@ Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript
 |---|---|
 | `modelo.js` | Motor puro: un programa es una lista de instrucciones; de ella salen todas las versiones, las órdenes de apoyo y la ejecución |
 | `scratch.js` | El programa como árbol de bloques de Scratch 3, su texto y su dibujo, con scratchblocks (`src/core/vendor/scratchblocks.js`), que se descarga al pedirlo |
+| `sb3.js` | Archivo de Scratch 3 (`.sb3`): proyecto, bloques propios, dibujos y ZIP |
 | `programas.js` | Los seis ejemplos y sus ajustes |
 | `editable.js` | Programas propios, sin página: piezas, límites, enlace, mover y borrar |
 | `lector.js` | Lee el código escrito a mano en Python, Arduino o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
@@ -37,6 +38,12 @@ Un autómata repite el programa entero en cada ciclo y no puede quedarse esperan
 ## Scratch
 
 `BPS.arbol(P, A)` convierte el programa en bloques de Scratch y de ese árbol salen el texto y el dibujo. Las órdenes del escenario son bloques propios («Mis bloques») y lo que ve el escenario está en variables, porque en Scratch un bloque propio no puede responder. «Esperar» es el bloque de Scratch salvo cuando el tiempo cambia algo (el botón o la temperatura): entonces es un bloque propio con el mismo texto. Se comprueba con `tools/scratch_mini.py`, un intérprete propio escrito aparte del generador. Sin conexión la primera vez, se ven los bloques en texto.
+
+### Descargar para Scratch
+
+`BPSB3.archivo(P, A)` da los bytes de un `.sb3` con el mismo árbol de bloques, los bloques propios ya hechos y un semáforo, un robot o un calefactor dibujados para el banco. No hay nada del código ni de los dibujos de Scratch. Si se cambia un dibujo hay que cambiar su huella md5 en `DIBUJO`; lo comprueba la prueba.
+
+En la CI lo revisa y ejecuta `tools/sb3_mini.py`, escrito aparte del generador. El 29-12-2026 se comprobó además con el motor real (`@scratch/scratch-vm` 16.1.0): 2018 proyectos dieron la salida del banco, y tres se abrieron en el editor real (`@scratch/scratch-gui` 16.1.0). Es una comprobación manual: esas piezas tienen licencia AGPL y no están en el repositorio. Hay que repetirla si cambia `sb3.js` o `scratch.js`. **No se ha probado subiéndolo a la web de Scratch ni en una tableta.**
 
 ## Paso al banco electrónico
 
