@@ -17,6 +17,7 @@
   "retos.js",
   "escenas.js",
   "editor.js",
+  "cuadro.js",
   "pantalla.js"
  ],
  "styles": [

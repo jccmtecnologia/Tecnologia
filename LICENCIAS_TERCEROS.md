@@ -5,11 +5,12 @@ El material de esta plataforma tiene la licencia de `LICENSE`. Estos componentes
 | Componente | Versión | Autoría | Licencia | Dónde está | Para qué |
 |---|---|---|---|---|---|
 | [Prism](https://prismjs.com/) | 1.30.0 | © 2012 Lea Verou | MIT | `src/core/vendor/prism.js` | Colorear el código que se muestra |
+| [CodeMirror](https://codemirror.net/) y las piezas que necesita | 6 (cada una, en la cabecera del archivo) | © 2016-2024 Marijn Haverbeke y otros | MIT | `src/core/vendor/codemirror.js` | Escribir código en el banco de programación |
 | [Rough.js](https://roughjs.com/) | 4.6.6 | © 2019 Preet Shihn | MIT | `src/core/vendor/rough.js` | Estilo visual Rough |
 
 El aviso completo de cada licencia va al principio de su archivo, y por tanto también dentro de cada página que lo incluye. No se debe quitar.
 
-Los laboratorios y herramientas que usan Prism lo citan además en «Fuentes de consulta» (`consulta.json`).
+Los laboratorios y herramientas que usan Prism o CodeMirror los citan además en «Fuentes de consulta» (`consulta.json`).
 
 ## Actualizar Prism
 
@@ -18,6 +19,27 @@ Los laboratorios y herramientas que usan Prism lo citan además en «Fuentes de 
 3. Cambiar la versión en la cabecera, en esta tabla y en los `consulta.json`.
 4. Regenerar la copia del banco electrónico: `node poc/tin1-electronics/herramientas/estilos.js`.
 5. Pasar `tools/test_codigo.py`.
+
+## Actualizar CodeMirror
+
+En una carpeta temporal, con las versiones que se quieran fijar (estas son las actuales):
+
+```
+npm install --ignore-scripts @codemirror/state@6.7.6 @codemirror/view@6.44.5 @codemirror/commands@6.11.2 @codemirror/language@6.13.1 @codemirror/streamparser@6.0.0 @lezer/common@1.5.7 @lezer/highlight@1.2.5 style-mod@4.1.5 w3c-keyname@2.2.8 crelt@1.0.7 @marijn/find-cluster-break@1.0.4 esbuild@0.28.2
+npx esbuild entrada.mjs --bundle --minify --format=iife --global-name=CM6 --target=es2020 --legal-comments=none --outfile=cm.js
+```
+
+`entrada.mjs`:
+
+```js
+export {EditorState,StateField,StateEffect} from '@codemirror/state';
+export {EditorView,Decoration,keymap,lineNumbers,drawSelection,highlightActiveLine,gutterLineClass,GutterMarker} from '@codemirror/view';
+export {history,defaultKeymap,historyKeymap} from '@codemirror/commands';
+export {bracketMatching,indentUnit} from '@codemirror/language';
+export {RangeSet} from '@codemirror/state';
+```
+
+Delante del resultado va la cabecera con la licencia y una línea por pieza, con su versión y su autoría. Después, pasar `tools/test_codigo.py` y `tools/test_banco_prog.py`.
 
 ## Aviso de la licencia MIT
 

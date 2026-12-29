@@ -26,5 +26,7 @@ function pinta(el){el.querySelectorAll('.tk').forEach(x=>x.replaceWith(...x.chil
 function vigila(sel){const o=new MutationObserver(ms=>{const S=new Set();for(const m of ms){const e=m.target.nodeType===1?m.target:m.target.parentElement,c=e&&e.closest(sel);if(c){S.add(c);continue}for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(sel))S.add(n);else n.querySelectorAll(sel).forEach(x=>S.add(x))}}
   if(!S.size)return;S.forEach(e=>{if(e.isConnected)pinta(e)});o.takeRecords()});
  document.querySelectorAll(sel).forEach(pinta);o.observe(document.body,{childList:true,characterData:true,subtree:true})}
-window.CODIGO={lengua,pinta,vigila};
+/** Trozos con color de un texto suelto, para el cuadro donde se escribe: [inicio, fin, clase]. */
+const deTexto=(t,l)=>{const g=G[NOM[l]??l];return g?trozos(t,g):[]};
+window.CODIGO={lengua,pinta,vigila,deTexto};
 })();

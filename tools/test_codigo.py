@@ -15,8 +15,11 @@ def ok(c, m):
 PR = rd('src', 'core', 'vendor', 'prism.js'); cab, _, cod = PR.partition('window.Prism={manual:true')
 MIT = ('Copyright (c) 2012 Lea Verou', 'Permission is hereby granted, free of charge', 'The above copyright notice and this permission notice shall be included', 'THE SOFTWARE IS PROVIDED "AS IS"')
 ok(all(x in cab for x in MIT) and hashlib.sha256(cod.encode()).hexdigest() == '9ae5ad172c8a1b0188baad810b7076d23a649c141d61e86a62b46049cc334aed', 'Prism: la copia fija no se ha tocado y lleva su licencia MIT completa')
+CMT = rd('src', 'core', 'vendor', 'codemirror.js'); cab, _, cod = CMT.partition('*/\n')
+ok(all(x in cab for x in MIT[1:]) and cab.count('Marijn Haverbeke') == 11 and hashlib.sha256(cod.encode()).hexdigest() == '65e0c34851b1489effbf2f65c2fad678db9b5c0e6da0bf58e4b01034b8f3ac48' and rd('dist', 'vendor', 'codemirror.js') == CMT, 'CodeMirror: la copia fija no se ha tocado, lleva la licencia MIT y la autoría de sus once piezas, y se publica igual')
+H = rd('dist', 'herramientas', 'programacion', 'index.html'); ok('href="https://codemirror.net/"' in H and 'codemirror/dev/src/branch/main/LICENSE' in H and 'vendor/codemirror.js' in rd('dist', 'sw.js'), 'CodeMirror: en las fuentes de consulta del banco, y guardado para usarlo sin conexión')
 R = rd('src', 'core', 'vendor', 'rough.js'); ok('Copyright (c) 2019 Preet Shihn' in R and all(x in R for x in MIT[1:]), 'Rough.js: lleva su licencia MIT completa')
-L3 = rd('LICENCIAS_TERCEROS.md'); ok(all(x in L3 for x in ('Prism', '1.30.0', 'Lea Verou', 'Rough.js', 'Preet Shihn', *MIT[1:3])), 'LICENCIAS_TERCEROS.md cita los dos componentes')
+L3 = rd('LICENCIAS_TERCEROS.md'); ok(all(x in L3 for x in ('Prism', '1.30.0', 'Lea Verou', 'CodeMirror', 'Marijn Haverbeke', 'Rough.js', 'Preet Shihn', *MIT[1:3])), 'LICENCIAS_TERCEROS.md cita los tres componentes')
 LAB = {os.path.relpath(os.path.dirname(f), os.path.join(D, 'src')): json.loads(open(f, encoding='utf-8').read()) for f in glob.glob(os.path.join(D, 'src', '*', '*', 'lab.json'))}
 CON = {k: m['codigo'] for k, m in LAB.items() if m.get('codigo')}; CON['herramientas/programacion'] = json.loads(rd('herramientas', 'programacion', 'herramienta.json'))['codigo']
 ok(len(CON) == 10, f'nueve laboratorios y el banco de programación piden colores {sorted(CON)}')
