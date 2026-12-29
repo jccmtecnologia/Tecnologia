@@ -1,0 +1,40 @@
+# Código de terceros
+
+El material de esta plataforma tiene la licencia de `LICENSE`. Estos componentes conservan la suya. Son copias fijas: se publican con la plataforma y no se descargan de otros servidores.
+
+| Componente | Versión | Autoría | Licencia | Dónde está | Para qué |
+|---|---|---|---|---|---|
+| [Prism](https://prismjs.com/) | 1.30.0 | © 2012 Lea Verou | MIT | `src/core/vendor/prism.js` | Colorear el código que se muestra |
+| [Rough.js](https://roughjs.com/) | 4.6.6 | © 2019 Preet Shihn | MIT | `src/core/vendor/rough.js` | Estilo visual Rough |
+
+El aviso completo de cada licencia va al principio de su archivo, y por tanto también dentro de cada página que lo incluye. No se debe quitar.
+
+Los laboratorios y herramientas que usan Prism lo citan además en «Fuentes de consulta» (`consulta.json`).
+
+## Actualizar Prism
+
+1. `npm pack prismjs@<versión>` en una carpeta temporal.
+2. Unir, en este orden, `components/prism-{core,clike,c,cpp,arduino,javascript,python,sql,iecst}.min.js`, sin cambiarlos, detrás de la cabecera con la licencia y de la línea `window.Prism=…`.
+3. Cambiar la versión en la cabecera, en esta tabla y en los `consulta.json`.
+4. Regenerar la copia del banco electrónico: `node poc/tin1-electronics/herramientas/estilos.js`.
+5. Pasar `tools/test_codigo.py`.
+
+## Aviso de la licencia MIT
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.

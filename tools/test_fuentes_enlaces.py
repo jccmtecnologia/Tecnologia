@@ -118,7 +118,8 @@ for p in sorted(glob.glob(os.path.join(OUT, '*_un_archivo.html')) + glob.glob(os
     singles[os.path.relpath(p, D)] = rd(p)
 for z in sorted(glob.glob(os.path.join(DIST, 'descargas', '*_SCORM.zip'))):
     with zipfile.ZipFile(z) as zf: singles[os.path.relpath(z, D) + '!index.html'] = zf.read('index.html').decode('utf-8')
-n_lab = sum(1 for k in consulta_esp if k.count('/') == 2)
+consulta_esp['herramientas/programacion/index.html'] = json.loads(rd(os.path.join(D, 'herramientas', 'programacion', 'herramienta.json')))['title']   # cita Prism (profesor, 29-12-2026)
+n_lab = sum(1 for k in consulta_esp if k.count('/') == 2 and not k.startswith('herramientas/'))
 ok(len(singles) == 3 * (n_lab + sum(1 for s in SUBJ.values() if s.get('pau'))), f'páginas: {len(singles)} archivos únicos y paquetes SCORM revisados')
 REF_OF = dialogo(rd(os.path.join(DIST, 'index.html')), 'fx-oficiales')
 REF_OF = REF_OF[0] if len(REF_OF) == 1 else None
@@ -143,7 +144,7 @@ CONTACTO = json.load(open(os.path.join(D, 'src', 'platform.json'), encoding='utf
 mal_con = [k for k, h in {**paginas, **{p: rd(os.path.join(DIST, p)) for p in F2}}.items() if h.count(_pie) != 1 or _pie not in ''.join(re.findall(r'<footer>.*?</footer>', h, re.S))]
 ok(not mal_con, f'contacto para sugerencias ({CONTACTO}) en el pie de todas las páginas, una sola vez {mal_con[:3]}')
 ok(REF_OF is not None and not mal_of, f'criterio 6: la ventana de fuentes oficiales es idéntica en todas las páginas (un único conjunto) {mal_of[:3]}')
-ok(not mal_ctx, f'criterio 2: «Fuentes de consulta» en la cabecera del portal de la asignatura y de cada laboratorio, con su nombre, y en ninguna otra página {mal_ctx[:3]}')
+ok(not mal_ctx, f'criterio 2: «Fuentes de consulta» en la cabecera del portal de la asignatura y de cada laboratorio, y en el banco de programación, con su nombre, y en ninguna otra página {mal_ctx[:3]}')
 ok(bool(F2) and all(dialogo(h, 'fx-oficiales') == [REF_OF] and h.count('data-fx="fx-oficiales"') == 1 and 'fx-consulta' not in h
                     for h in (rd(os.path.join(DIST, p)) for p in F2)),
    'profesorado F2 (PR-B): la misma ventana de fuentes oficiales, un solo botón y sin fuentes de consulta (detalle en test_profesorado)')
@@ -166,12 +167,18 @@ if REF_OF:
        'criterio 5 (regresión): una fuente sin URL se muestra como pendiente y las fuentes enlazadas conservan su enlace')
     ok('No acredita su vigencia ni su aplicabilidad' in REF_OF and not re.search(r'\bvigente\b|\baplicable\b', REF_OF, re.I), 'oficiales: aviso de que no acredita vigencia ni aplicabilidad, sin afirmarlas')
 # Páginas con fuentes aprobadas por el profesor: la de cada consulta.json del repositorio (DASP, 17-12-2026; PROR; TECD; DESD). Las demás siguen pendientes.
+# Los laboratorios que muestran código («codigo» en lab.json) y el banco de programación citan Prism y su licencia (profesor, 29-12-2026).
 CON = {'dist/' + os.path.relpath(os.path.dirname(p), os.path.join(D, 'src')).replace(os.sep, '/') + '/index.html': json.load(open(p, encoding='utf-8'))['referencias']
        for p in glob.glob(os.path.join(D, 'src', '**', 'consulta.json'), recursive=True)}
-vac = [k for k, h in paginas.items() if k not in CON and (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
-ok(set(CON) == {'dist/dasp/index.html', 'dist/pror/index.html', 'dist/tecd/index.html', 'dist/desd/index.html'} and not vac,
-   f'criterio 8: solo los portales de DASP, PROR, TECD y DESD tienen consulta.json; las demás ventanas de consulta muestran el aviso de pendientes y no tienen tabla {sorted(CON)} {vac[:2]}')
-mal = [k for k, refs in CON.items() if not (d := dialogo(paginas.get(k, ''), 'fx-consulta')) or 'pendientes de incorporación' in d[0]
+CON['dist/herramientas/programacion/index.html'] = json.loads(rd(os.path.join(D, 'herramientas', 'programacion', 'consulta.json')))['referencias']
+CODIGO = {'dist/' + os.path.relpath(os.path.dirname(p), os.path.join(D, 'src')).replace(os.sep, '/') + '/index.html' for p in glob.glob(os.path.join(D, 'src', '*', '*', 'lab.json')) if json.loads(rd(p)).get('codigo')}
+def pagina_de(k):   # página de la PWA a la que corresponde un archivo único o un paquete SCORM
+    m = re.search(r'(?:^|/)([A-Z0-9]+)_([a-z-]+)_(?:un_archivo\.html|SCORM\.zip)', k)
+    return f'dist/{m.group(1).lower()}/{m.group(2)}/index.html' if m else k
+vac = [k for k, h in paginas.items() if pagina_de(k) not in CON and (d := dialogo(h, 'fx-consulta')) and ('<table' in d[0] or 'pendientes de incorporación' not in d[0])]
+ok(set(CON) == {'dist/dasp/index.html', 'dist/pror/index.html', 'dist/tecd/index.html', 'dist/desd/index.html', 'dist/herramientas/programacion/index.html'} | CODIGO and len(CODIGO) == 9 and not vac,
+   f'criterio 8: solo tienen consulta.json los portales de DASP, PROR, TECD y DESD, los nueve laboratorios con código y el banco de programación; las demás ventanas de consulta muestran el aviso de pendientes y no tienen tabla {sorted(CON)} {vac[:2]}')
+mal = [k for k, refs in [(k, CON[pagina_de(k)]) for k in paginas if pagina_de(k) in CON] if not (d := dialogo(paginas.get(k, ''), 'fx-consulta')) or 'pendientes de incorporación' in d[0]
        or [H.unescape(u) for u in re.findall(r'<a href="(https[^"]+)"', d[0])] != [r['url'] for r in refs] or not refs]
 ok(not mal, f'criterio 8: cada consulta.json aparece completo y en su orden en la ventana de su página {mal}')
 ok(all(not re.search(r'\sstyle="', REF_OF or 'x') for _ in [0]), 'seguridad: la ventana no usa estilos en línea')

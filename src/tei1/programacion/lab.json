@@ -60,6 +60,7 @@
  "libs": [
   "prog.js"
  ],
+ "codigo": "pre.code",
  "scripts": [
   "util.js",
   "prog.js",

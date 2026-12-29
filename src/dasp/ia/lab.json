@@ -36,5 +36,6 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["ial.js"],
+ "codigo": "pre.code",
  "scripts": ["util.js", "ial.js", "figs.js", "sims_aprender.js", "sims_inspeccion.js", "sims_optimizar.js", "sims_rentable.js", "sims_lenguaje.js", "sims_calculos.js"]
 }

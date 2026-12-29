@@ -68,7 +68,7 @@ src/
           pau_auto.js (respuestas en pantalla y autocorrección del simulacro)
           search.js (buscador del portal)    scorm.js (solo en los paquetes SCORM)
     fonts/  letras manuscritas de los estilos claros (woff2, OFL.txt)
-    vendor/ rough.js (Rough.js 4.6.6, MIT)
+    vendor/ rough.js (Rough.js 4.6.6, MIT) · prism.js (Prism 1.30.0, MIT; colores del código, solo en las páginas con «codigo»). Licencias: LICENCIAS_TERCEROS.md
     icons/ · sw.template.js · LEEME.txt
   tei2/
     asignatura.json             bloques A–G y lista de laboratorios (disponibles y próximos)

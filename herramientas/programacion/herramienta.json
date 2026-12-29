@@ -8,6 +8,7 @@
   "Experimental"
  ],
  "action": "Abrir el banco",
+ "codigo": ".bp-cod, .bp-l pre:not(.bp-num), #bpTabla code",
  "scripts": [
   "modelo.js",
   "programas.js",

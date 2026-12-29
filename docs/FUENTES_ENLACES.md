@@ -23,6 +23,8 @@ Un archivo opcional por contenido, junto a sus datos:
 
 - Asignatura: `src/<asignatura>/consulta.json` (por ejemplo, `src/tei2/consulta.json`).
 - Laboratorio: `src/<asignatura>/<laboratorio>/consulta.json` (por ejemplo, `src/tei2/alterna/consulta.json`).
+- Herramienta común: `herramientas/<id>/consulta.json`. Sin ese archivo, la herramienta no lleva el botón.
+- Los laboratorios y herramientas que usan código de terceros (`LICENCIAS_TERCEROS.md`) lo citan aquí, con un enlace al proyecto y otro a su licencia.
 
 ```json
 {

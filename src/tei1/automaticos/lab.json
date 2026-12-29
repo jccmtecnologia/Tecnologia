@@ -35,5 +35,6 @@
  "legacy": {},
  "status": "disponible",
  "libs": ["auto.js"],
+ "codigo": "pre.code",
  "scripts": ["util.js", "auto.js", "figs.js", "sims_control.js", "sims_auto.js", "sims_scada.js", "sims_emerg.js", "sims_robot.js", "sims_calculos.js"]
 }
