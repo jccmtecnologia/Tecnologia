@@ -1,10 +1,11 @@
 # Banco de programación virtual · fases 1 a 4
 
-Muestra el mismo programa en bloques, Python, Arduino (C++), JavaScript y texto estructurado (ST) y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques o escribiendo código y resolver ocho retos. Se publica en `/herramientas/programacion/`.
+Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript y texto estructurado (ST) y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques o escribiendo código y resolver ocho retos. Se publica en `/herramientas/programacion/`.
 
 | Archivo | Contenido |
 |---|---|
 | `modelo.js` | Motor puro: un programa es una lista de instrucciones; de ella salen todas las versiones, las órdenes de apoyo y la ejecución |
+| `scratch.js` | El programa como árbol de bloques de Scratch 3, su texto y su dibujo, con scratchblocks (`src/core/vendor/scratchblocks.js`), que se descarga al pedirlo |
 | `programas.js` | Los seis ejemplos y sus ajustes |
 | `editable.js` | Programas propios, sin página: piezas, límites, enlace, mover y borrar |
 | `lector.js` | Lee el código escrito a mano en Python, Arduino o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
@@ -15,7 +16,7 @@ Muestra el mismo programa en bloques, Python, Arduino (C++), JavaScript y texto 
 
 ## Enlaces
 
-`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,python,arduino,javascript,st`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
+`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,scratch,python,arduino,javascript,st`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
 
 Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al abrirlo se reconstruye pieza a pieza: lo desconocido se descarta y hay un máximo de 60 bloques, cuatro niveles, cuatro funciones y 2000 pasos. Los enlaces anteriores a la fase 4 siguen valiendo.
 
@@ -32,6 +33,10 @@ Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al 
 ## Texto estructurado (ST)
 
 Un autómata repite el programa entero en cada ciclo y no puede quedarse esperando. Por eso cada instrucción pasa a ser un paso de un `CASE` y los tiempos los cuenta un `TON`. Solo hay versión para el semáforo y el termostato. Se comprueba con `tools/st_mini.py`, un intérprete propio escrito aparte del generador. El 28-12-2026 se compilaron además con MATIEC (`beremiz/matiec`, `dd35fae`) los 166 programas de la fase 3 y otros 230 con funciones, nombres libres y cuentas, y se ejecutó por ciclos el C resultante: misma salida en todos. Es una comprobación manual: MATIEC no está en el repositorio ni en la CI, y hay que repetirla si cambia el generador de ST. **No se ha probado en un autómata.**
+
+## Scratch
+
+`BPS.arbol(P, A)` convierte el programa en bloques de Scratch y de ese árbol salen el texto y el dibujo. Las órdenes del escenario son bloques propios («Mis bloques») y lo que ve el escenario está en variables, porque en Scratch un bloque propio no puede responder. «Esperar» es el bloque de Scratch salvo cuando el tiempo cambia algo (el botón o la temperatura): entonces es un bloque propio con el mismo texto. Se comprueba con `tools/scratch_mini.py`, un intérprete propio escrito aparte del generador. Sin conexión la primera vez, se ven los bloques en texto.
 
 ## Paso al banco electrónico
 

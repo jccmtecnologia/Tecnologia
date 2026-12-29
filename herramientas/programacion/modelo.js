@@ -9,6 +9,8 @@
    P.f = [{n, b}]: funciones sin datos, cada una solo usa las anteriores. P.g: cuántas instrucciones del principio crean las variables comunes. */
 const BP=(()=>{
 const LENG=[['bloques','Bloques'],['python','Python'],['arduino','Arduino (C++)'],['javascript','JavaScript'],['st','Texto estructurado (ST)']];
+/** Un lenguaje que se define en otro archivo: {lineas(P, A), frase(instrucción, P, A)}. Va detrás de los bloques. */
+const OTROS={},anade=(L,n,o)=>{OTROS[L]=o;LENG.splice(1,0,[L,n])};
 const MAX=5000,INT=32767,COL=6,FIL=5,RUMBO=['este','sur','oeste','norte'];
 const COLOR={verde:'VERDE',ambar:'AMBAR',rojo:'ROJO'};
 /* nombre de cada orden en [bloques, python, arduino y javascript] */
@@ -87,7 +89,7 @@ function lineasST(P,A){const N=new Map(),o=[],D=new Map(),bucles=new Set(),vuelv
  return [`PROGRAM ${P.e}`,...(ent.length?['VAR_INPUT',...ent,'END_VAR']:[]),'VAR_OUTPUT',...(P.e==='termostato'?['  calefactor : BOOL;']:['  verde, ambar, rojo : BOOL;']),...(usaPieza(P,'say')?['  visor : INT;']:[]),'END_VAR',
   'VAR','  paso : INT := 0;',...(usaPieza(P,'esperar')?['  reloj : TON;']:[]),...(int.length?[`  ${int.join(', ')} : INT;`]:[]),'END_VAR','','CASE paso OF'].map(l).concat(o,[`  ${n}: paso := ${n}; (* fin *)`,'END_CASE;','END_PROGRAM'].map(l))}
 /** Las líneas que se ven: el programa con el marco que pide cada lenguaje. */
-function lineas(P,L,AA){const A=ajustes(P,AA);if(L==='st')return conST(P)?lineasST(P,A):[];const l=t=>({t}),F=funs(P),todo=prog(P),g=F.length?P.g||0:0,com=todo.slice(0,g),V=new Set(com.map(s=>s.v)),ini=cuerpo(com,L,A,0,new Set(),0),c=n=>cuerpo(todo.slice(g),L,A,n,new Set(V),0),py=L==='python';
+function lineas(P,L,AA){const A=ajustes(P,AA);if(OTROS[L])return OTROS[L].lineas(P,A);if(L==='st')return conST(P)?lineasST(P,A):[];const l=t=>({t}),F=funs(P),todo=prog(P),g=F.length?P.g||0:0,com=todo.slice(0,g),V=new Set(com.map(s=>s.v)),ini=cuerpo(com,L,A,0,new Set(),0),c=n=>cuerpo(todo.slice(g),L,A,n,new Set(V),0),py=L==='python';
  const de=F.flatMap(q=>{const as=asigna(q.b).filter((v,i,x)=>x.indexOf(v)===i),d=cuerpo(q.b,L,A,1,new Set([...V,...as]),0);
   return py?[l(`def ${q.n}():`),...(as.length?[l('    global '+as.join(', '))]:[]),...(d.length?d:[l('    pass')]),l('')]:L==='bloques'?[l('función '+q.n),...(d.length?d:[l('  (vacío)')])]:[l((L==='arduino'?'void ':'async function ')+q.n+'() {'),...d,l('}'),l('')]}),antes=L==='bloques'?[...de,...ini]:[...ini,...(ini.length?[l('')]:[]),...de];
  if(L==='arduino')return [...antes,l('void setup() {'),l('  prepara();'),...c(1),l('}'),l(''),l('void loop() {'),l('  // vacío: el programa se hace una sola vez'),l('}')];
@@ -138,7 +140,7 @@ function apoyoPlaca(P){const espera=['','void esperar(int s) {','  Serial.print(
 const COMPARA={'<':'es menor que','>':'es mayor que','<=':'es menor o igual que','>=':'es mayor o igual que','==':'es igual a','!=':'es distinto de'};
 /** Programa entero, para copiarlo y ejecutarlo fuera. */
 function completo(P,L,A,placa){const t=lineas(P,L,A).map(x=>x.t);
- if(L==='st')return [`(* ${P.t} *)`,'(* Enlaza las variables de entrada y de salida con las de tu autómata *)',...t].join('\n')+'\n';if(L==='bloques')return t.join('\n')+'\n';const c=L==='python'?'# ':'// ';
+ if(L==='st')return [`(* ${P.t} *)`,'(* Enlaza las variables de entrada y de salida con las de tu autómata *)',...t].join('\n')+'\n';if(L==='bloques'||OTROS[L])return t.join('\n')+'\n';const c=L==='python'?'# ':'// ';
  return [c+P.t,c+'Órdenes de apoyo',...apoyo(P,L,A,placa),'',c+'Programa',...t].join('\n')+'\n'}
 
 /* ---------- ejecución: devuelve todos los pasos ---------- */
@@ -172,6 +174,6 @@ function ejecuta(P,AA){const A=ajustes(P,AA),s={luz:null,seg:0,x:0,y:0,r:0,choca
 const CLASES=[['rep','Repetir un número de veces'],['while','Repetir mientras se cumpla algo'],['if','Decidir'],['set','Guardar un dato'],['suma','Cambiar un dato'],['say','Mostrar un dato'],['esperar','Esperar'],['cmd','Dar una orden'],['fn','Usar una función propia']];
 function compara(P,AA){const A=ajustes(P,AA),T=[],ve=b=>b.forEach(s=>{T.push(s);if(s.b)ve(s.b);if(s.z)ve(s.z)});ve(prog(P));funs(P).forEach(q=>ve(q.b));
  const clase=s=>s.k==='set'&&s.e&&s.e.o==='+'?'suma':s.k==='cmd'&&s.f==='esperar'?'esperar':s.k;
- return CLASES.map(([k,t])=>{const s=T.find(x=>clase(x)===k);return s&&{t,c:LENG.map(([L])=>L!=='st'?cabeza(s,L,A,k==='set','i'):conST(P)?pasoST(s,A,'i','…','…').filter(x=>!/^paso := …;$/.test(x)).map(x=>x.trim()).join(' '):'—')}}).filter(Boolean)}
-return {conST,LENG,ORDENES,COLOR,COL,FIL,RUMBO,LUZ,ajustes,prog,funs,asigna,trozo,condicion,expr,lineas,apoyo,completo,ejecuta,compara}})();
+ return CLASES.map(([k,t])=>{const s=T.find(x=>clase(x)===k);return s&&{t,c:LENG.map(([L])=>OTROS[L]?OTROS[L].frase(s,P,A):L!=='st'?cabeza(s,L,A,k==='set','i'):conST(P)?pasoST(s,A,'i','…','…').filter(x=>!/^paso := …;$/.test(x)).map(x=>x.trim()).join(' '):'—')}}).filter(Boolean)}
+return {conST,LENG,anade,ORDENES,COLOR,COL,FIL,RUMBO,LUZ,ajustes,prog,funs,asigna,trozo,condicion,expr,lineas,apoyo,completo,ejecuta,compara}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BP;
