@@ -1,9 +1,9 @@
 /* ===== Colores en el código que se muestra (con Prism) =====
    CODIGO.vigila('pre.code') colorea esos bloques y los vuelve a colorear cuando una simulación cambia su contenido.
    Solo envuelve trozos del texto en <span class="tk …">: no cambia el texto, los números de línea ni la línea marcada.
-   Lenguaje: el data-l más cercano (python, arduino, javascript, st, sql, pseudo; «no» para no colorear) o, si no lo hay, el que parece por su contenido. */
+   Lenguaje: el data-l más cercano (python, arduino, pico, javascript, st, sql, pseudo; «no» para no colorear) o, si no lo hay, el que parece por su contenido. */
 (()=>{
-const G=Prism.languages,NOM={st:'iecst',bloques:'',no:''};
+const G=Prism.languages,NOM={st:'iecst',pico:'python',bloques:'',no:''};
 G.insertBefore('python','boolean',{llamada:{pattern:/\b[A-Za-z_]\w*(?=\()/,alias:'function'}});
 /* pseudocódigo en español */
 G.pseudo={comment:/#.*/,string:/"[^"\n]*"|«[^»\n]*»/,keyword:/(^|[^\wáéíóúñ])(?:si no|si|repetir(?: hasta| mientras)?|veces|fin mientras|mientras|hacer|hasta|algoritmo|leer|escribir|para cada|para|fin|decir|mostrar|preguntar|encender|apagar|esperar)(?![\wáéíóúñ])/i,number:/\b\d+(?:[.,]\d+)?\b/};

@@ -8,9 +8,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 from st_mini import ST, ErrorST
-import base64, sb3_mini, scratch_mini
+import base64, pico_mini, sb3_mini, scratch_mini
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8912; H = os.path.join(D, 'herramientas', 'programacion')
-fallos = []
+fallos = []; TOOLS = os.path.join(D, 'tools')
 def ok(c, m):
     print(('✔ ' if c else '✘ ') + m, flush=True)
     if not c: fallos.append(m)
@@ -18,6 +18,10 @@ def node(js, *a):
     r = subprocess.run(['node', '-e', js, *a], capture_output=True, text=True, cwd=D)
     if r.returncode: sys.exit('FALLO: node\n' + r.stderr[-2000:])
     return r.stdout
+
+def pico(t, **x):                                   # programa para la Raspberry Pi Pico, con un sustituto de la placa
+    r = subprocess.run([sys.executable, '-c', pico_mini.prepara(t, **x)], capture_output=True, text=True, timeout=30, env={**os.environ, 'PYTHONPATH': TOOLS})
+    return r.stdout.splitlines() if not r.returncode else ['FALLO', *r.stdout.splitlines()[-3:], r.stderr[-300:]]
 
 # ---------- casos: valores iniciales, extremos y sorteo con semilla fija
 PRG = json.loads(node("console.log(JSON.stringify(require('./herramientas/programacion/programas.js').map(p=>({id:p.id,e:p.e,p:p.p}))))"))
@@ -28,7 +32,7 @@ for p in PRG:
     casos += [(p['id'], dict(zip(n, v))) for v in dict.fromkeys(sel)]
 tmp = tempfile.TemporaryDirectory(); f = os.path.join(tmp.name, 'casos.json'); json.dump(casos, open(f, 'w'))
 SAL = json.loads(node("""const B=require('./herramientas/programacion/modelo.js'),P=require('./herramientas/programacion/programas.js'),A='./poc/tin1-electronics/motor/a1/',X=require(A+'programa.js'),R=require(A+'ejecucion.js'),T=require(A+'placas.js').listBoardProfiles()[0];
-console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([id,a])=>{const p=P.find(x=>x.id===id),t={};for(const L of['python','javascript','arduino'])t[L]=B.completo(p,L,a);
+console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([id,a])=>{const p=P.find(x=>x.id===id),t={};for(const L of['python','javascript','arduino','pico'])t[L]=B.completo(p,L,a);
  const c=X.check(t.arduino);let ard=null;if(c.ok){const r=R.create({program:c.program,board:T});r.advance({micros:4e8,maxSteps:1e8});ard=r.status==='error'?JSON.stringify(r.fault):r.takeOutput()}
  return{sal:B.ejecuta(p,a).salida,t,ard,diag:c.diagnostics}})))""", f))
 
@@ -50,16 +54,17 @@ def modelo(pid, a):                                 # escrito aparte, sin mirar 
         elif t > a['consigna'] + m: on = False; o.append('calefactor apagado')
         t += 1 if on else -1; o.append('esperar 1')
     return o
-mal = {k: [] for k in ('modelo', 'python', 'javascript', 'arduino')}
+mal = {k: [] for k in ('modelo', 'python', 'javascript', 'arduino', 'pico')}
 for (pid, a), s in zip(casos, SAL):
     if modelo(pid, a) != s['sal']: mal['modelo'].append((pid, a))
     if s['ard'] is None or s['ard'].split() != ' '.join(s['sal']).split() or s['ard'].count('\n') != len(s['sal']): mal['arduino'].append((pid, a, s['diag'] or s['ard'][-200:]))
+    if (y := pico(s['t']['pico'])) != s['sal']: mal['pico'].append((pid, a, y))
     for L, orden, antes in (('python', [sys.executable, '-c'], 'import time\ntime.sleep = lambda s: None\n'), ('javascript', ['node', '-e'], 'globalThis.setTimeout = f => setImmediate(f);\n')):
         r = subprocess.run([*orden, antes + s['t'][L]], capture_output=True, text=True, timeout=30)
         if r.returncode or r.stdout.splitlines() != s['sal']: mal[L].append((pid, a, r.stderr[-300:]))
 N, LN = len(casos), sum(len(s['sal']) for s in SAL)
 ok(N >= 60 and not mal['modelo'], f'motor: {N} casos de los {len(PRG)} programas ({LN} líneas) coinciden con un modelo independiente {mal["modelo"][:2]}')
-for L, n in (('python', 'Python'), ('javascript', 'JavaScript (node)'), ('arduino', 'Arduino, en la placa virtual')): ok(not mal[L], f'{n}: el programa copiable da la misma salida en los {N} casos {mal[L][:2]}')
+for L, n in (('python', 'Python'), ('javascript', 'JavaScript (node)'), ('arduino', 'Arduino, en la placa virtual'), ('pico', 'Raspberry Pi Pico, con un sustituto de la placa')): ok(not mal[L], f'{n}: el programa copiable da la misma salida en los {N} casos {mal[L][:2]}')
 
 # ---------- editor: programas al azar con todas las piezas, y los ejemplos convertidos en editables
 def azar(e, n, h=0):
@@ -73,16 +78,17 @@ def azar(e, n, h=0):
 json.dump([[e, azar(e, 6)] for e in ('semaforo', 'robot', 'termostato') for _ in range(60)], open(f, 'w'))
 CAB = "global.BP=require('./herramientas/programacion/modelo.js');global.BPE=require('./herramientas/programacion/editable.js');global.BPS=require('./herramientas/programacion/scratch.js');global.BPSB3=require('./herramientas/programacion/sb3.js');const b64=(p,A)=>Buffer.from(BPSB3.archivo(p,A)).toString('base64');const P=require('./herramientas/programacion/programas.js'),RT=require('./herramientas/programacion/retos.js'),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);"
 ED = json.loads(node(CAB + """const A1='./poc/tin1-electronics/motor/a1/',X=require(A1+'programa.js'),R=require(A1+'ejecucion.js'),T=require(A1+'placas.js').listBoardProfiles()[0];
-console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([e,y])=>{const b=BPE.lee(y,e),q=BPE.programa(e,b),r=BP.ejecuta(q),d=BPE.descodifica(BPE.codifica(e,b,r.ajustes)),t={};for(const L of['python','javascript','arduino'])t[L]=BP.completo(q,L);
+console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.argv[1])).map(([e,y])=>{const b=BPE.lee(y,e),q=BPE.programa(e,b),r=BP.ejecuta(q),d=BPE.descodifica(BPE.codifica(e,b,r.ajustes)),t={};for(const L of['python','javascript','arduino','pico'])t[L]=BP.completo(q,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok&&!r.corte){const z=R.create({program:c.program,board:T});z.advance({micros:4e9,maxSteps:1e8});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
  return{e,y,ida:eq(BPE.listas(b),y)||BPE.cuenta(b)>=BPE.BLOQUES,vuelta:Boolean(d)&&eq(d.b,b)&&d.e===e,corte:r.corte,n:r.pasos.length,sal:r.salida,t,ard,ok:c.ok,diag:c.diagnostics}})))""", f))
 acaban = [x for x in ED if not x['corte']]; mal = []
 for x in acaban:
     if x['ard'] is None or x['ard'].replace('\r', '').splitlines() != x['sal']: mal.append(('arduino', x['t']['arduino'][-600:], x['diag'], (x['ard'] or '')[-200:]))
+    if (y := pico(x['t']['pico'])) != x['sal']: mal.append(('pico', x['t']['pico'][-600:], y))
     for L, orden, antes in (('python', [sys.executable, '-c'], 'import time\ntime.sleep = lambda s: None\n'), ('javascript', ['node', '-e'], 'globalThis.setTimeout = f => setImmediate(f);\n')):
         r = subprocess.run([*orden, antes + x['t'][L]], capture_output=True, text=True, timeout=30)
         if r.returncode or r.stdout.splitlines() != x['sal']: mal.append((L, x['t'][L][-600:], r.stderr[-300:]))
-ok(len(acaban) >= 100 and not mal, f'editor: {len(acaban)} programas al azar que terminan dan la misma salida en Python, JavaScript y la placa virtual {mal[:1]}')
+ok(len(acaban) >= 100 and not mal, f'editor: {len(acaban)} programas al azar que terminan dan la misma salida en Python, JavaScript, la placa virtual y la Pico {mal[:1]}')
 ok(all(x['ok'] and x['ida'] and x['vuelta'] for x in ED) and all(x['n'] == 2000 for x in ED if x['corte']), f'editor: los {len(ED)} programas se comprueban, van y vuelven por el enlace, y los {len(ED) - len(acaban)} que no terminan se paran a los 2000 pasos')
 SOL = {'ciclo': [['r', 3, [['e', 0], ['w', 4], ['e', 1], ['w', 1], ['e', 2], ['w', 3]]]], 'peaton': [['e', 0], ['m', ['p', 1], [['w', 1]]], ['e', 1], ['w', 2], ['e', 2], ['w', 5]], 'esquina': [['r', 5, [['a']]], ['g'], ['r', 4, [['a']]]], 'cuadrado': [['r', 4, [['a'], ['a'], ['g']]]],
        'vuelta': [['r', 4, [['m', ['l', 0], [['a']]], ['g']]]], 'contar': [['m', ['l', 0], [['a'], ['u', 0, 1]]], ['o', 0]], 'templada': [['r', 20, [['s', ['t', '<', 21], [['h']], [['f']]], ['w', 1]]]], 'ahorro': [['r', 20, [['s', ['t', '<', 18], [['h']], []], ['s', ['t', '>', 22], [['f']], []], ['w', 1]]]]}
@@ -106,20 +112,21 @@ const co=(e,h=0)=>{const r=rnd(8);return r<3&&h<3?[uno(['and','or']),co(e,h+1),c
 const gen=(e,h,fs)=>Array.from({length:1+rnd(4)},()=>{const k=uno([...BPE.piezas(e).map(x=>x[0]),'n','u','d'].filter(k=>(h<3||!'rms'.includes(k))&&(k!=='m'||!rnd(4))));return ({e:()=>['e',rnd(3)],w:()=>['w',rnd(2)?1+rnd(9):uno(NO)],r:()=>['r',rnd(3)?1+rnd(4):uno(NO),gen(e,h+1,fs),uno(['i','j','vuelta','x'])],m:()=>['m',['x',co(e)],gen(e,h+1,fs)],s:()=>['s',['x',co(e)],gen(e,h+1,fs),rnd(2)?gen(e,h+1,fs):[]],n:()=>['n',uno(fs)||'no'],d:()=>['d',uno(NO),ex(e)],u:()=>['u',uno(NO),1+rnd(9)],l:()=>['l',uno(NO)],o:()=>['o',ex(e)]}[k]||(()=>[k]))()});
 const o=[],mal=[];let n=0,leidos=0;for(let q=0;q<1500;q++){const e=['semaforo','robot','termostato'][q%3],ys=[];for(let j=rnd(3);j>0;j--)ys.push(['fun'+j,gen(e,1,ys.map(y=>y[0]))]);const fs=ys.map(y=>y[0]),f=BPE.leeFun(ys,e),b=BPE.lee(gen(e,0,fs),e,fs);if(BPE.falla(b,f)||BPE.total(b,f)>55)continue;
  const P0=BPE.programa(e,b,f),r=BP.ejecuta(P0),todo=p=>JSON.stringify([BP.LENG.map(l=>BP.lineas(p,l[0]).map(x=>x.t)),BP.ejecuta(p).salida]),W=todo(P0),d=BPE.descodifica(BPE.codifica(e,b,{},f));n++;if(!d||todo(BPE.programa(e,d.b,d.f))!==W)mal.push('enlace '+JSON.stringify(b));
- for(const L of['python','arduino','javascript']){const t=BP.lineas(P0,L).map(x=>x.t).join('\n'),y=BPL.lee(t,L,e);if(y.error||todo(BPE.programa(e,y.b,y.f))!==W)mal.push([L,y.error,t]);else leidos++}
- if(r.corte||r.pasos.length>500||r.pasos.length<8||!r.salida.length||o.length>=240||r.salida.some(x=>/^esperar/.test(x)&&+x.slice(8)>60))continue;const t={};for(const L of['python','javascript','arduino','st','scratch'])t[L]=BP.completo(P0,L);
+ for(const L of['python','arduino','pico','javascript']){const t=BP.lineas(P0,L).map(x=>x.t).join('\n'),y=BPL.lee(t,L,e);if(y.error||todo(BPE.programa(e,y.b,y.f))!==W)mal.push([L,y.error,t]);else leidos++}
+ if(r.corte||r.pasos.length>500||r.pasos.length<8||!r.salida.length||o.length>=240||r.salida.some(x=>/^esperar/.test(x)&&+x.slice(8)>60))continue;const t={};for(const L of['python','javascript','arduino','pico','st','scratch'])t[L]=BP.completo(P0,L);
  const c=X.check(t.arduino);let ard=null;if(c.ok){const z=R.create({program:c.program,board:TP});z.advance({micros:r.salida.filter(x=>/^esperar/.test(x)).reduce((a,x)=>a+ +x.slice(8),0)*1e6+2e6+r.salida.length*2e4,maxSteps:3e6});ard=z.status==='error'?JSON.stringify(z.fault):z.takeOutput()}
  o.push({sb3:b64(P0,r.ajustes),e,t,ard,aj:r.ajustes,sal:r.salida,diag:c.diagnostics})}
 console.log(JSON.stringify([n,leidos,mal.slice(0,2),o]))"""
 NG, LEI, malG, OG = json.loads(node(GEN))
-ok(NG > 1200 and LEI == 3 * NG and not malG, f'escribir: {LEI} textos en Python, Arduino y JavaScript se leen y devuelven el mismo programa, y {NG} enlaces con funciones van y vuelven {malG}')
+ok(NG > 1200 and LEI == 4 * NG and not malG, f'escribir: {LEI} textos en Python, Arduino, MicroPython y JavaScript se leen y devuelven el mismo programa, y {NG} enlaces con funciones van y vuelven {malG}')
 mal = []
 for x in OG:
     if x['ard'] is None or x['ard'].replace('\r', '').splitlines() != x['sal']: mal.append(('arduino', x['t']['arduino'][-600:], x['diag'], (x['ard'] or '')[-200:]))
+    if (y := pico(x['t']['pico'])) != x['sal']: mal.append(('pico', x['t']['pico'][-600:], y))
     for L, orden, antes in (('python', [sys.executable, '-c'], 'import time\ntime.sleep = lambda s: None\n'), ('javascript', ['node', '-e'], 'globalThis.setTimeout = f => setImmediate(f);\n')):
         r = subprocess.run([*orden, antes + x['t'][L]], capture_output=True, text=True, timeout=30)
         if r.returncode or [re.sub('^-0$', '0', y) for y in r.stdout.splitlines()] != x['sal']: mal.append((L, x['t'][L][-600:], r.stderr[-300:]))   # -0: rareza de JavaScript, explicada en la página
-ok(len(OG) == 240 and len({x['t']['python'] for x in OG}) > 230 and not mal, f'escribir: {len(OG)} programas con funciones ({sum(len(x["sal"]) for x in OG)} líneas) dan la misma salida en Python, JavaScript y la placa virtual {mal[:1]}')
+ok(len(OG) == 240 and len({x['t']['python'] for x in OG}) > 230 and not mal, f'escribir: {len(OG)} programas con funciones ({sum(len(x["sal"]) for x in OG)} líneas) dan la misma salida en Python, JavaScript, la placa virtual y la Pico {mal[:1]}')
 # ---------- Scratch: el texto de los bloques se ejecuta en un intérprete escrito aparte (tools/scratch_mini.py)
 SC = json.loads(node(CAB + "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([i,A])=>{const p=P.find(x=>x.id===i),r=BP.ejecuta(p,A);return[p.e,BP.lineas(p,'scratch',A).map(x=>x.t),r.ajustes,r.salida,b64(p,A)]})))", json.dumps(casos)))
 SC += [[x['e'], x['t']['scratch'].rstrip('\n').split('\n'), x['aj'], x['sal'], x['sb3']] for x in OG]; mal = []
@@ -141,17 +148,19 @@ ok(r == ['por siempre|avanzar una casilla|fin', 'repetir hasta que <(1) = (2)>|a
 BIEN = [('python', 'robot', '# hola\npasos=0\nwhile casilla_libre() :\n  avanzar( )\n  pasos+=1 # cuento\n\nprint(pasos)', 'avanzar 1 0|avanzar 2 0|avanzar 3 0|avanzar 4 0|avanzar 5 0|5'), ('python', 'semaforo', "for vuelta in range(2):\n    encender('verde')\n    esperar(vuelta + 1)", 'encender verde|esperar 1|encender verde|esperar 2'),
         ('python', 'robot', 'if derecha_libre() and not izquierda_libre():\n    girar_derecha()\nelif casilla_libre():\n    girar_izquierda()\nelse:\n    avanzar()', 'girar 1'), ('python', 'robot', 'total = 0\ndef suma():\n    global total\n    total = total + 2\nfor _ in range(3):\n    suma()\nprint(total)', '6'), ('python', 'robot', 'def f():\n    n = 2\n    print(n)\nf()', '2'),
         ('arduino', 'semaforo', 'int t=3; // tiempo\nvoid setup()\n{\n  prepara();\n  encender( VERDE ); esperar(t);\n  if(!pulsado()) encender(ROJO);\n  else { encender(AMBAR); }\n}\nvoid loop(){}', 'encender verde|esperar 3|encender rojo'), ('arduino', 'robot', 'void setup() { for (int i = 0; i < 3; ++i) { if (casillaLibre() && i != 1) { avanzar(); } else if (i == 1) { girarIzquierda(); } } int n = 0; n++; n += 4; n--; Serial.println(n); }', 'avanzar 1 0|girar 3|4'),
+        ('pico', 'semaforo', 't = 2\nencender( ROJO )\nif not pulsado():\n    esperar(t)\n    encender(VERDE)', 'encender rojo|esperar 2|encender verde'),
         ('arduino', 'robot', '/* a\n b */ int a = 1, b = 2;\nvoid setup() { Serial.println((a + b) * 2 - -1); }', '7'), ('javascript', 'semaforo', 'const n = 2\nasync function programa() {\n  for (let k = 0; k < n; k++) {\n    if (k === 1) encender("rojo")\n    else encender("ambar")\n    await esperar(1)\n  }\n}\nprograma()', 'encender ambar|esperar 1|encender rojo|esperar 1')]
 P_, A_, J_ = (lambda t, *m, e='robot': ('python', e, t, *m)), (lambda t, *m: ('arduino', 'semaforo', 'void setup() {\n' + t + '\n}', *m)), (lambda t, *m: ('javascript', 'semaforo', 'async function programa() {\n' + t + '\n}\nprograma();', *m))
 MAL = [P_('avansar()', 1, 'avanzar'), P_('\navanzar', 2, 'paréntesis'), P_('while casilla_libre()\n    avanzar()', 1, 'dos puntos'), P_('while casilla_libre():\navanzar()', 1, 'sangría'), P_('for i in range(3):\n    avanzar()\n      avanzar()', 3, 'sangría'), P_('girarDerecha()', 1, 'girar_derecha'), P_('encender("verde")', 1, 'semáforo'), P_('esperar(1)', 1, 'robot no usa'), P_('print("hola")', 1, 'números'),
        P_('paso = 1\nprint(pasos)', 2, 'paso»'), P_('x = 7 / 2', 1, 'división'), P_('x = 1\nif x = 3:\n  avanzar()', 2, '=='), P_('año = 3', 1, 'tilde'), P_('constructor = 3', 1, 'otra cosa'), P_('def valueOf():\n    avanzar()', 1, 'otra cosa'), P_('avanzar();', 1, 'punto y coma'), P_('def f():\n    f()\nf()', 2, 'sí misma'), P_('x = 0\ndef f():\n    x = x + 1\nf()', 3, 'global x'), P_('f()\ndef f():\n    avanzar()', 1, 'más arriba'), P_('n = 3\nfor i in range(n):\n    n = n + 1', 2, 'no puede cambiar'), P_('for i in range(2):\n    i = 3', 2, 'cuenta las vueltas'), P_('for i in range(200):\n    avanzar()', 1, '100'),
+       *[('pico', 'semaforo', *x) for x in (('encender("rojo")', 1, 'sin comillas y en mayúsculas: ROJO'), ('encender(rojo)', 1, 'ROJO'), ('ROJO.on()', 1, 'encender(ROJO)'), ('from machine import Pin', 1, 'importar'), ('led = Pin(13, Pin.OUT)', 1, 'preparados'), ('Pin = 3', 1, 'otra cosa'), ('encender()', 1, 'encender(VERDE)'), ('encender(VERDE);', 1, 'punto y coma'))],
        A_('encender(VERDE)', 2, 'punto y coma'), A_('encender("verde");', 2, 'VERDE'), A_('delay(1000);', 2, 'esperar'), A_('x = 3;', 2, 'int x'), A_('while (!pulsado()) {\nesperar(1);', 1, 'llave'), A_('while (!pulsado());\n{ esperar(1); }', 2, 'Sobra'), A_('float t = 2;', 2, 'int'), A_('let x = 1;', 2, 'int'), A_('esperar(0);', 2, '1 a 60'), ('arduino', 'semaforo', 'encender(VERDE);', 1, 'setup'), J_('esperar(1);', 2, 'await'), J_('const y = 2; y = 3;', 2, 'constante'), J_('fetch("x");', 2, 'fetch'), J_('constructor();', 2, 'constructor'), ('javascript', 'semaforo', 'async function programa() { }', 1, 'poner en marcha')]
 r = json.loads(node(CAB + r"""const L=require('./herramientas/programacion/lector.js'),[b,m]=JSON.parse(process.argv[1]),x=[];for(const [l,e,t,s] of b){const r=L.lee(t,l,e);if(r.error||BP.ejecuta(BPE.programa(e,r.b,r.f)).salida.join('|')!==s)x.push([t,r.error])}
 for(const [l,e,t,n,p] of m){const r=L.lee(t,l,e).error;if(!r||r.n!==n||!r.m.includes(p))x.push([t,r])}
 let s=7;const rnd=n=>{s=s+0x6D2B79F5>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)},P0=['while ','casilla_libre()','avanzar()','\n','    ',':','(',')','{','}',';','x',' = ','3','+','for ','int ','def f():','void setup() {','"',"'",'#','//','/*','é','if ','else','.','global ','await ','async function programa() {','programa();','!','==','_','0','\t'];
-for(let i=0;i<4000;i++){const t=Array.from({length:rnd(14)},()=>P0[rnd(P0.length)]).join('');for(const l of['python','arduino','javascript']){try{const r=L.lee(t,l,'robot');if(r.error?!(r.error.m&&r.error.n>=1&&r.error.n<=t.split('\n').length):!BP.ejecuta(BPE.programa('robot',r.b,r.f)))x.push([t,r])}catch(e){x.push([t,String(e)])}}}
+for(let i=0;i<4000;i++){const t=Array.from({length:rnd(14)},()=>P0[rnd(P0.length)]).join('');for(const l of['python','arduino','pico','javascript']){try{const r=L.lee(t,l,'robot');if(r.error?!(r.error.m&&r.error.n>=1&&r.error.n<=t.split('\n').length):!BP.ejecuta(BPE.programa('robot',r.b,r.f)))x.push([t,r])}catch(e){x.push([t,String(e)])}}}
 console.log(JSON.stringify(x.slice(0,3)))""", json.dumps([BIEN, MAL])))
-ok(not r, f'escribir: {len(BIEN)} programas con otras formas de escribir se entienden, {len(MAL)} errores se explican en su línea y 12000 textos sin sentido no lo rompen {r}')
+ok(not r, f'escribir: {len(BIEN)} programas con otras formas de escribir se entienden, {len(MAL)} errores se explican en su línea y 16000 textos sin sentido no lo rompen {r}')
 
 # ---------- ST: se ejecuta por ciclos en un intérprete escrito aparte (tools/st_mini.py), con las entradas simuladas aquí
 def corre_st(texto, a, dt=.05, tope=400000):
@@ -191,6 +200,13 @@ for(const pulsa of[0,3,8]){const r=corre(BP.completo(P[1],'arduino',{},true),(z,
 for(const g of[12,19,25]){const r=corre(BP.completo(P[4],'arduino',{tiempo:4},true),z=>z.setInput('A0',(g-10+.5)/20*5),6),w=g<20?'calefactor encendido':'calefactor apagado';o.push(eq(r,[w,'esperar 1',w,'esperar 1',w,'esperar 1',w,'esperar 1']))}
 for(const p of[P[0],P[5]])o.push(X.check(BP.completo(p,'arduino',{},true)).ok);console.log(JSON.stringify(o))"""))
 ok(len(PLA) == 8 and all(PLA), f'banco electrónico: el programa que se envía lee el pulsador y el potenciómetro de la placa virtual {PLA}')
+
+# ---------- Raspberry Pi Pico: la versión para montarla lee el botón y el potenciómetro; las luces son las que explica la página
+PI = json.loads(node(CAB + "const c=(i,A)=>BP.completo(P[i],'pico',A,true);console.log(JSON.stringify([[0,3,8].map(p=>BP.ejecuta(P[1],{pulsa:p}).salida),c(1),c(4,{tiempo:4}),c(5,{tiempo:6}),c(0),BP.ejecuta(P[0]).salida,BP.PINES]))"))
+r = [pico(PI[1], boton=b) == PI[0][i] for i, b in enumerate((0, 3, 8))]
+for v, w in ((0, 'encendido'), (32700, 'encendido'), (32768, 'apagado'), (65535, 'apagado')): r.append(pico(PI[2], sensor=v) == [f'calefactor {w}', 'esperar 1'] * 4)
+r += [pico(PI[3], sensor=0) == ['calefactor encendido', 'esperar 1'] * 6, pico(PI[4]) == PI[5], PI[6] == {**pico_mini.LUCES, 'boton': 2, 'sensor': 26}]
+ok(all(r), f'Raspberry Pi Pico: la versión para montarla responde al botón y al sensor, en los pines que explica la página {r}')
 
 # ---------- C++ de verdad: un solo archivo con dos ajustes de cada programa
 STUB = '#include <cstdio>\nconst int LOW = 0, HIGH = 1, OUTPUT = 1;\nvoid pinMode(int, int) {}\nvoid digitalWrite(int, int) {}\nvoid delay(unsigned long) {}\nstruct { void begin(long) {} void print(const char* t) { printf("%s", t); } void print(int n) { printf("%d", n); } void println(const char* t) { puts(t); } void println(int n) { printf("%d\\n", n); } } Serial;\n'
@@ -232,9 +248,11 @@ with sync_playwright() as p:
     ok('Pausa' in a and s == pg.inner_text('#bpN') and 'Ejecutar' in pg.inner_text('#bpRun'), 'ejecutar y pausar')
     pg.click('#bpRun'); pg.wait_for_function("document.getElementById('bpNext').disabled", timeout=40000); ok('Repetir' in pg.inner_text('#bpRun') and pg.locator('#bpScene svg').get_attribute('aria-label').startswith('Robot en la columna 1, fila 1, mirando al este'), 'ejecución entera: el robot vuelve al punto de partida')
     r = []
-    for L in ('python', 'arduino', 'javascript'):
+    pg.select_option('#bpPlaca', 'dos')
+    for L in ('python', 'arduino', 'pico', 'javascript'):
         pg.click(f'.bp-l[data-l={L}] .bp-copiar'); pg.wait_for_function("document.getElementById('bpCopia').textContent.includes('copiado')"); r.append(pg.evaluate('navigator.clipboard.readText()') == pg.evaluate(f"BP.completo(BP_PROGRAMAS[2],'{L}',{{lado:4}})")); pg.evaluate("document.getElementById('bpCopia').textContent=''")
     ok(all(r), 'copiar: el portapapeles recibe el mismo programa que se ha probado en cada lenguaje')
+    pg.select_option('#bpPlaca', 'arduino')
     for L in ('Bloques', 'Python', 'Arduino (C++)', 'JavaScript'): pg.locator('#bpLeng button', has_text=L).click()
     ok(pg.locator('.bp-l').count() == 1 and pg.locator('.bp-l').get_attribute('data-l') == 'javascript', 'elegir lenguajes: siempre queda uno visible')
     ok(pg.locator('#bpTabla tbody tr').count() >= 2 and all(x.count('') and x.strip() for x in pg.locator('#bpTabla td').all_inner_texts()), 'tabla de equivalencias completa')
@@ -258,6 +276,19 @@ with sync_playwright() as p:
             n.wait_for_function("document.getElementById('vSerial').textContent.includes('esperar 1')"); r.append(a not in n.inner_text('#vSerial')); n.locator('#partsList .part', has_text='POT1').locator('button').click(); n.wait_for_timeout(200); n.locator('#properties input[type=range]').first.press('Home')
         n.wait_for_function(f"document.getElementById('vSerial').textContent.includes({json.dumps(a)})", timeout=20000); r.append(True); n.close()
     ok(all(r), f'banco electrónico: se abre con el circuito y el programa, y el botón y el calefactor responden {r}')
+    # placa: Arduino Uno, Raspberry Pi Pico o las dos
+    LV = "[...document.querySelectorAll('.bp-l')].map(x=>x.dataset.l).join()"; TH = lambda: pg.locator('#bpTabla thead th').all_inner_texts(); r = []
+    pg.goto(U + '?bloques=botones&programa=semaforo-peaton'); r += [pg.input_value('#bpPlaca') == 'arduino', pg.evaluate(LV) == 'bloques,python,arduino,javascript', not any('Pico' in x for x in TH() + pg.locator('#bpLeng button').all_inner_texts()), 'placa' not in pg.url]
+    pg.select_option('#bpPlaca', 'pico'); r += [pg.evaluate(LV) == 'bloques,python,pico,javascript', any('Pico' in x for x in TH()), not any('Arduino' in x for x in TH()), 'encender(VERDE)' in pg.inner_text('[data-l=pico] .bp-cod'), pg.locator('[data-l=pico] .bp-cod .tk').count() > 5, 'placa=pico' in pg.url]
+    pg.click('#bpNext'); r += [pg.locator('[data-l=pico] .on').inner_text().strip() == 'encender(VERDE)']; pg.click('#bpMonta'); pg.wait_for_function("document.getElementById('bpCopia').textContent.includes('de verdad')"); r += [pg.evaluate('navigator.clipboard.readText()') == PI[1]]
+    pg.click('[data-l=pico] summary:has-text("Cómo se conecta")'); t = pg.inner_text('[data-l=pico]'); r += [all(x in t for x in ('GP13', 'GP14', 'GP15', 'GP2 y GND', '3,3 V')), 'Pin(13, Pin.OUT)' in pg.locator('[data-l=pico] pre').text_content()]
+    pg.reload(); r += [pg.input_value('#bpPlaca') == 'pico', pg.evaluate(LV) == 'bloques,python,pico,javascript']; pg.select_option('#bpProg', 'robot-cuadrado'); r += [pg.locator('#bpMonta').count() == 0, 'placa=pico' in pg.url]
+    pg.select_option('#bpPlaca', 'dos'); r += [pg.evaluate(LV) == 'bloques,python,arduino,pico,javascript', len(TH()) == 6]
+    for q, v, w in (('lenguajes=arduino&placa=pico', 'pico', 'pico'), ('lenguajes=bloques,pico', 'bloques,pico', 'pico'), ('lenguajes=arduino,pico', 'arduino,pico', 'dos'), ('lenguajes=python&placa=pico', 'python', 'pico'), ('lenguajes=arduino&placa=constructor', 'arduino', 'arduino')):
+        pg.goto(U + '?bloques=botones&' + q); r.append([pg.evaluate(LV), pg.input_value('#bpPlaca')] == [v, w])
+    pg.goto(U + '?bloques=botones&programa=semaforo-ciclo&lenguajes=pico'); pg.click('.bp-escr'); pg.wait_for_selector('.bp-ta .cm-content'); pg.evaluate("document.querySelector('.bp-ta').cuadro.escribe('encender(ROJO)\\nesperar(3)')"); pg.wait_for_timeout(450)
+    r += [pg.locator('.bp-ta .tk').count() > 2, pg.locator('.bp-raiz .bp-b').count() == 2]; pg.select_option('#bpPlaca', 'arduino'); t = pg.inner_text('[data-l=arduino] .bp-cod'); r += [pg.locator('.bp-ta').count() == 0, 'encender(ROJO);' in t and 'esperar(3);' in t, 'placa=arduino' in pg.url]; u = pg.url; pg.reload(); r += [pg.evaluate(LV) == 'bloques,arduino' and pg.url == u]
+    ok(all(r), f'placa: se elige Arduino Uno, Raspberry Pi Pico o las dos, con su código, su montaje y su enlace {r}')
     # las esperas duran sus segundos
     NOTA = """(async()=>{const o=[],t0=performance.now(),s=document.getElementById('bpScene'),v=()=>{const x=s.firstElementChild.getAttribute('aria-label');if(!o.length||o[o.length-1][1]!==x)o.push([Math.round(performance.now()-t0),x])};v();new MutationObserver(v).observe(s,{childList:true});document.getElementById('bpRun').click();await new Promise(r=>{const i=setInterval(()=>{if(document.getElementById('bpNext').disabled&&/Repetir/.test(document.getElementById('bpRun').textContent)){clearInterval(i);r()}},20)});return [o,Math.round(performance.now()-t0)]})()"""
     def mio(e, y, a): pg.goto('about:blank'); pg.goto(U + '?bloques=botones#mio=' + node(CAB + f"console.log(BPE.codifica('{e}',BPE.lee({json.dumps(y)},'{e}'),{json.dumps(a)}))").strip())
@@ -296,9 +327,9 @@ with sync_playwright() as p:
     def pon(t): pg.evaluate("t=>document.querySelector('.bp-ta').cuadro.escribe(t)", t); pg.wait_for_timeout(450)
     r = []
     for q in PRG:
-        for L in ('python', 'arduino', 'javascript'):
+        for L in ('python', 'arduino', 'pico', 'javascript'):
             pg.goto('about:blank'); pg.goto(U + f"?bloques=botones&programa={q['id']}&lenguajes={L}"); a = pg.evaluate(f"BP.ejecuta(BP_PROGRAMAS.find(p=>p.id==='{q['id']}')).salida.join()"); abre('.bp-escr'); r.append('se entiende' in ER() and pg.locator('.bp-l').count() == 2 and pg.evaluate(f"(()=>{{const r=BPL.lee({VAL},'{L}','{q['e']}');return BP.ejecuta(BPE.programa('{q['e']}',r.b,r.f)).salida.join()}})()") == a)
-    ok(all(r) and len(r) == 18, 'escribir: los seis ejemplos se abren como texto en los tres lenguajes y siguen haciendo lo mismo')
+    ok(all(r) and len(r) == 24, 'escribir: los seis ejemplos se abren como texto en Python, Arduino, MicroPython y JavaScript y siguen haciendo lo mismo')
     pg.goto('about:blank'); pg.goto(U + '?bloques=botones&programa=robot-paredes&lenguajes=bloques,python,arduino'); abre('#bpEscribe'); pon('vueltas = 2\nfor lado in range(vueltas):\n    avanzar()\n    girar_izquierda()  # nota\nprint(vueltas)')
     r = ['vueltas' in pg.locator('.bp-edi .bp-raiz select').first.input_value(), 'girarIzquierda();' in pg.inner_text('[data-l=arduino]'), 'nota' in lee()]
     for _ in range(3): pg.click('#bpNext')
@@ -311,14 +342,14 @@ with sync_playwright() as p:
     ok(all(r), f'escribir: el texto cambia los bloques y al revés, el error se señala sin perder lo anterior, y deshacer, enlace, sangría y paso a paso funcionan {r}')
     r = []
     for e, q in (('semaforo', 'semaforo-ciclo'), ('robot', 'robot-cuadrado'), ('termostato', 'termostato-simple')):
-        for L in ('python', 'arduino', 'javascript'):
+        for L in ('python', 'arduino', 'pico', 'javascript'):
             pg.goto('about:blank'); pg.goto(U + f'?bloques=botones&programa={q}&lenguajes={L}'); abre('.bp-escr'); n = pg.locator(f'[data-l={L}] .bp-fija button').count()
             for vacio in (0, 1):
                 for i in range(n):
                     if vacio: pg.click('#bpVacia') if pg.is_enabled('#bpVacia') else None
                     a = pg.evaluate('BPE.total(BPL.lee(document.querySelector(".bp-ta").cuadro.value,"%s","%s").b||[])' % (L, e)); pg.locator(f'[data-l={L}] .bp-fija button').nth(i).click(); b = pg.evaluate('BPE.total(BPL.lee(document.querySelector(".bp-ta").cuadro.value,"%s","%s").b||[])' % (L, e)); r.append('se entiende' in ER() and b > a or [q, L, vacio, i, lee(), ER()])
                     if not vacio: pg.click('#bpDes')
-    ok(len(r) > 150 and all(x is True for x in r), f'bloques predefinidos: {len(r)} toques escriben código correcto en los tres lenguajes {[x for x in r if x is not True][:1]}')
+    ok(len(r) > 150 and all(x is True for x in r), f'bloques predefinidos: {len(r)} toques escriben código correcto en los cuatro lenguajes {[x for x in r if x is not True][:1]}')
     pg.goto('about:blank'); pg.goto(U + '?bloques=botones&programa=robot-cuadrado&lenguajes=python'); pg.click('#bpEdita'); pg.click('#bpVacia'); Z = lambda t: pg.locator('.bp-edi .bp-fija button', has_text=t).first.click(); r = []
     Z('Repetir veces'); Z('Función nueva'); r.append('dentro' not in pg.inner_text('.bp-aqui')); pg.locator('.bp-fun .bp-mas').click(); pg.locator('.bp-fun .bp-pal button', has_text='Girar a la izquierda').click(); Z('Avanzar'); pg.locator('[aria-label="Nombre de la función"]').fill('esquina'); pg.locator('[aria-label="Nombre de la función"]').press('Enter')
     t = pg.inner_text('[data-l=python] .bp-cod'); r += [re.sub(r'\s+', ' ', t).strip() == 'def esquina(): girar_izquierda() avanzar() for i in range(2): esquina()', pg.evaluate("document.activeElement.value") == 'esquina']

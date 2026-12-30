@@ -42,6 +42,16 @@
       "descripcion": "Permite usar, copiar y modificar Blockly si se conservan su licencia y sus avisos, que van incluidos en su archivo."
     },
     {
+      "nombre": "MicroPython para Raspberry Pi Pico",
+      "url": "https://docs.micropython.org/en/latest/rp2/quickref.html",
+      "descripcion": "Guía rápida oficial, en inglés: pines, entradas analógicas y esperas."
+    },
+    {
+      "nombre": "Raspberry Pi Pico",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "descripcion": "Documentación oficial de la placa, en inglés: modelos, pines y alimentación. EducAPP no tiene relación con Raspberry Pi."
+    },
+    {
       "nombre": "Scratch",
       "url": "https://scratch.mit.edu/",
       "descripcion": "Página oficial de Scratch, un proyecto de la Scratch Foundation. EducAPP no tiene relación con ella."

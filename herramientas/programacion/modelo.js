@@ -8,18 +8,20 @@
    Expresiones: 5 · 'variable' · {p:'ajuste'} · {o:'+', a, b} (+ − * < > <= >= == != and or) · {f:'libre'} (consulta) · {no: expresión} · {val:true}
    P.f = [{n, b}]: funciones sin datos, cada una solo usa las anteriores. P.g: cuántas instrucciones del principio crean las variables comunes. */
 const BP=(()=>{
-const LENG=[['bloques','Bloques'],['python','Python'],['arduino','Arduino (C++)'],['javascript','JavaScript'],['st','Texto estructurado (ST)']];
+const LENG=[['bloques','Bloques'],['python','Python'],['arduino','Arduino (C++)'],['pico','Raspberry Pi Pico (MicroPython)'],['javascript','JavaScript'],['st','Texto estructurado (ST)']];
+/** MicroPython se escribe como Python: solo cambian las luces, que son pines con nombre, y las órdenes de apoyo. */
+const esPy=L=>L==='python'||L==='pico',PIN=L=>L==='arduino'||L==='pico';
 /** Un lenguaje que se define en otro archivo: {lineas(P, A), frase(instrucción, P, A)}. Va detrás de los bloques. */
 const OTROS={},anade=(L,n,o)=>{OTROS[L]=o;LENG.splice(1,0,[L,n])};
 const MAX=5000,INT=32767,COL=6,FIL=5,RUMBO=['este','sur','oeste','norte'];
 const COLOR={verde:'VERDE',ambar:'AMBAR',rojo:'ROJO'};
-/* nombre de cada orden en [bloques, python, arduino y javascript] */
+/* nombre de cada orden en [bloques, python y pico, arduino y javascript] */
 const ORDENES={
  encender:['encender luz','encender','encender'],esperar:['esperar','esperar','esperar'],
  avanzar:['avanzar una casilla','avanzar','avanzar'],girar:['girar a la derecha','girar_derecha','girarDerecha'],izquierda:['girar a la izquierda','girar_izquierda','girarIzquierda'],
  calentar:['encender el calefactor','encender_calefactor','encenderCalefactor'],enfriar:['apagar el calefactor','apagar_calefactor','apagarCalefactor'],
  pulsado:['el botón esté pulsado','pulsado','pulsado'],libre:['haya sitio delante','casilla_libre','casillaLibre'],derLibre:['haya sitio a la derecha','derecha_libre','derechaLibre'],izqLibre:['haya sitio a la izquierda','izquierda_libre','izquierdaLibre'],temperatura:['temperatura','temperatura','temperatura']};
-const nombre=(f,L)=>ORDENES[f][L==='python'?1:L==='bloques'?0:2];
+const nombre=(f,L)=>ORDENES[f][esPy(L)?1:L==='bloques'?0:2];
 
 /* ---------- identificadores: cada instrucción lleva el camino hasta ella ---------- */
 function prepara(b,ruta=''){return b.map((s,i)=>{const id=ruta+i,o={...s,id};if(s.b)o.b=prepara(s.b,id+'.');if(s.z)o.z=prepara(s.z,id+'z');return o})}
@@ -33,18 +35,18 @@ const SIGNO={bloques:{'-':'−','*':'×','<=':'≤','>=':'≥','==':'=','!=':'�
 /** Escribe una expresión; q: prioridad de lo que la rodea, para poner solo los paréntesis que hacen falta. */
 function expr(e,L,A,q=0){const par=(t,p)=>p<q?`(${t})`:t;
  if(typeof e==='number')return e<0&&q?`(${e})`:String(e);
- if(typeof e==='string')return COLOR[e]?(L==='bloques'?{verde:'verde',ambar:'ámbar',rojo:'roja'}[e]:L==='arduino'?COLOR[e]:`"${e}"`):L==='st'?(A.$||datoST)(e):e;
+ if(typeof e==='string')return COLOR[e]?(L==='bloques'?{verde:'verde',ambar:'ámbar',rojo:'roja'}[e]:PIN(L)?COLOR[e]:`"${e}"`):L==='st'?(A.$||datoST)(e):e;
  if('p' in e)return String(A[e.p]);
- if('val' in e)return L==='python'?'True':L==='st'?'TRUE':L==='bloques'?'siempre':'true';
+ if('val' in e)return esPy(L)?'True':L==='st'?'TRUE':L==='bloques'?'siempre':'true';
  if('f' in e)return L==='st'?e.f:L==='bloques'?nombre(e.f,L):nombre(e.f,L)+'()';
- if('no' in e){const p=L==='python'?3:7;return par((L==='python'?'not ':L==='st'?'NOT ':L==='bloques'?'no ':'!')+expr(e.no,L,A,L==='st'?8:p),p)}
+ if('no' in e){const p=esPy(L)?3:7;return par((esPy(L)?'not ':L==='st'?'NOT ':L==='bloques'?'no ':'!')+expr(e.no,L,A,L==='st'?8:p),p)}
  const p=PREC[e.o];return par(`${expr(e.a,L,A,p===4?5:p)} ${(SIGNO[L]||{})[e.o]||e.o} ${expr(e.b,L,A,p+1)}`,p)}
 /* condición en los bloques: «repetir mientras…» pide otro tiempo verbal que «si…» */
 const FRASE={pulsado:['el botón esté pulsado','el botón no esté pulsado','el botón está pulsado','el botón no está pulsado'],libre:['haya sitio delante','no haya sitio delante','hay sitio delante','no hay sitio delante'],
  derLibre:['haya sitio a la derecha','no haya sitio a la derecha','hay sitio a la derecha','no hay sitio a la derecha'],izqLibre:['haya sitio a la izquierda','no haya sitio a la izquierda','hay sitio a la izquierda','no hay sitio a la izquierda']};
 function condicion(c,k,A,q=0){if(c.val)return 'siempre';if(c.o==='and'||c.o==='or'){const p=PREC[c.o],t=`${condicion(c.a,k,A,p)} ${c.o==='and'?'y':'o'} ${condicion(c.b,k,A,p+1)}`;return p<q?`(${t})`:t}
  if(c.o)return expr(c,'bloques',A);const n=c.no||c;return n.f?FRASE[n.f][(k==='if'?2:0)+(c.no?1:0)]:`no (${condicion(n,k,A)})`}
-function cabeza(s,L,A,nueva,i){const E=x=>expr(x,L,A),py=L==='python',bl=L==='bloques',fin=py||bl?'':';',int=L==='arduino'?'int':'let';
+function cabeza(s,L,A,nueva,i){const E=x=>expr(x,L,A),py=esPy(L),bl=L==='bloques',fin=py||bl?'':';',int=L==='arduino'?'int':'let';
  if(s.k==='cmd'){const a=(s.a||[]).map(E).join(', ');if(bl)return nombre(s.f,L)+(a?' '+a:'')+(s.f==='esperar'?' s':'');
   return (L==='javascript'&&s.f==='esperar'?'await ':'')+`${nombre(s.f,L)}(${a})${fin}`}
  if(s.k==='fn')return bl?`función ${s.n}`:(L==='javascript'?'await ':'')+`${s.n}()${fin}`;
@@ -53,12 +55,12 @@ function cabeza(s,L,A,nueva,i){const E=x=>expr(x,L,A),py=L==='python',bl=L==='bl
  if(s.k==='rep'){i=s.v||i;return bl?`repetir ${E(s.n)} ${E(s.n)==='1'?'vez':'veces'}${s.u?` (cuenta ${i} desde 0)`:''}`:py?`for ${i} in range(${E(s.n)}):`:`for (${int} ${i} = 0; ${i} < ${expr(s.n,L,A,5)}; ${i}++) {`}
  const c=bl?condicion(s.c,s.k,A):E(s.c);if(s.k==='while')return bl?'repetir mientras '+c:py?`while ${c}:`:`while (${c}) {`;
  return bl?'si '+c:py?`if ${c}:`:`if (${c}) {`}
-function cuerpo(b,L,A,n,vistas,hondo){const t='  '.repeat(L==='python'?2*n:n),o=[],llave=L==='arduino'||L==='javascript';
+function cuerpo(b,L,A,n,vistas,hondo){const t='  '.repeat(esPy(L)?2*n:n),o=[],llave=L==='arduino'||L==='javascript';
  for(const s of b){const nueva=s.k==='set'&&!vistas.has(s.v);if(nueva)vistas.add(s.v);
   o.push({t:t+cabeza(s,L,A,nueva,'ijkn'[hondo]||'m'),id:s.id});if(!s.b)continue;
-  if(!s.b.length&&(L==='python'||L==='bloques'))o.push({t:t+(L==='python'?'    pass':'  (vacío)')});
+  if(!s.b.length&&(esPy(L)||L==='bloques'))o.push({t:t+(esPy(L)?'    pass':'  (vacío)')});
   o.push(...cuerpo(s.b,L,A,n+1,vistas,hondo+(s.k==='rep')));
-  if(s.z&&s.z.length){o.push({t:t+(L==='python'?'else:':L==='bloques'?'si no':'} else {')});o.push(...cuerpo(s.z,L,A,n+1,vistas,hondo))}
+  if(s.z&&s.z.length){o.push({t:t+(esPy(L)?'else:':L==='bloques'?'si no':'} else {')});o.push(...cuerpo(s.z,L,A,n+1,vistas,hondo))}
   if(llave)o.push({t:t+'}'})}
  return o}
 /* ---------- texto estructurado (ST, IEC 61131-3) para autómatas ----------
@@ -89,7 +91,7 @@ function lineasST(P,A){const N=new Map(),o=[],D=new Map(),bucles=new Set(),vuelv
  return [`PROGRAM ${P.e}`,...(ent.length?['VAR_INPUT',...ent,'END_VAR']:[]),'VAR_OUTPUT',...(P.e==='termostato'?['  calefactor : BOOL;']:['  verde, ambar, rojo : BOOL;']),...(usaPieza(P,'say')?['  visor : INT;']:[]),'END_VAR',
   'VAR','  paso : INT := 0;',...(usaPieza(P,'esperar')?['  reloj : TON;']:[]),...(int.length?[`  ${int.join(', ')} : INT;`]:[]),'END_VAR','','CASE paso OF'].map(l).concat(o,[`  ${n}: paso := ${n}; (* fin *)`,'END_CASE;','END_PROGRAM'].map(l))}
 /** Las líneas que se ven: el programa con el marco que pide cada lenguaje. */
-function lineas(P,L,AA){const A=ajustes(P,AA);if(OTROS[L])return OTROS[L].lineas(P,A);if(L==='st')return conST(P)?lineasST(P,A):[];const l=t=>({t}),F=funs(P),todo=prog(P),g=F.length?P.g||0:0,com=todo.slice(0,g),V=new Set(com.map(s=>s.v)),ini=cuerpo(com,L,A,0,new Set(),0),c=n=>cuerpo(todo.slice(g),L,A,n,new Set(V),0),py=L==='python';
+function lineas(P,L,AA){const A=ajustes(P,AA);if(OTROS[L])return OTROS[L].lineas(P,A);if(L==='st')return conST(P)?lineasST(P,A):[];const l=t=>({t}),F=funs(P),todo=prog(P),g=F.length?P.g||0:0,com=todo.slice(0,g),V=new Set(com.map(s=>s.v)),ini=cuerpo(com,L,A,0,new Set(),0),c=n=>cuerpo(todo.slice(g),L,A,n,new Set(V),0),py=esPy(L);
  const de=F.flatMap(q=>{const as=asigna(q.b).filter((v,i,x)=>x.indexOf(v)===i),d=cuerpo(q.b,L,A,1,new Set([...V,...as]),0);
   return py?[l(`def ${q.n}():`),...(as.length?[l('    global '+as.join(', '))]:[]),...(d.length?d:[l('    pass')]),l('')]:L==='bloques'?[l('función '+q.n),...(d.length?d:[l('  (vacío)')])]:[l((L==='arduino'?'void ':'async function ')+q.n+'() {'),...d,l('}'),l('')]}),antes=L==='bloques'?[...de,...ini]:[...ini,...(ini.length?[l('')]:[]),...de];
  if(L==='arduino')return [...antes,l('void setup() {'),l('  prepara();'),...c(1),l('}'),l(''),l('void loop() {'),l('  // vacío: el programa se hace una sola vez'),l('}')];
@@ -102,17 +104,18 @@ const trozo=(b,L,n,vistas)=>cuerpo(b,L,{},n,new Set(vistas),0).map(x=>x.t);
 
 /* ---------- órdenes de apoyo: con ellas el programa funciona fuera del banco y escribe lo que hace ---------- */
 /** Girar a la izquierda y mirar a los lados: solo si el programa los usa. */
-function gira(L,P){const o=[],py=L==='python',js=L==='javascript',f=(n,t,c)=>o.push('',...(py?[`def ${n}():`,'    global robot_rumbo',...c.map(x=>'    '+x)]:[`${js?'function':t} ${n}() {`,...c.map(x=>'  '+x+';'),'}'])),v=k=>`robot_rumbo = (robot_rumbo + ${k}) % 4`;
+function gira(L,P){const o=[],py=esPy(L),js=L==='javascript',f=(n,t,c)=>o.push('',...(py?[`def ${n}():`,'    global robot_rumbo',...c.map(x=>'    '+x)]:[`${js?'function':t} ${n}() {`,...c.map(x=>'  '+x+';'),'}'])),v=k=>`robot_rumbo = (robot_rumbo + ${k}) % 4`;
  if(usaPieza(P,'izquierda'))f(nombre('izquierda',L),'void',[v(3),...(py?['print("girar", robot_rumbo)']:js?['console.log("girar", robot_rumbo)']:['Serial.print("girar ")','Serial.println(robot_rumbo)'])]);
  for(const [q,k] of [['derLibre',1],['izqLibre',3]])if(usaPieza(P,q))f(nombre(q,L),'bool',[v(k),`${py?'':js?'const ':'bool '}hay_sitio = ${nombre('libre',L)}()`,v(4-k),'return hay_sitio']);
  return o}
-/** placa: para el banco electrónico, con el pulsador en el pin 2 y un potenciómetro en A0 como sensor de temperatura. */
-function apoyo(P,L,AA,placa){if(L==='arduino'&&placa)return apoyoPlaca(P);const A=ajustes(P,AA),e=P.e,F=COL-1,G=FIL-1,boton=usaPieza(P,'pulsado');
- if(L==='python')return ['from time import sleep','',
+/** placa: para un montaje con un pulsador en el pin 2 y un potenciómetro como sensor de temperatura (en A0 o en GP26). Arduino lo usa en el banco electrónico. */
+function apoyo(P,L,AA,placa){if(PIN(L)&&placa)return L==='pico'?apoyoPico(P,{},true):apoyoPlaca(P);const A=ajustes(P,AA),e=P.e,F=COL-1,G=FIL-1,boton=usaPieza(P,'pulsado');
+ if(L==='pico'&&e!=='robot')return apoyoPico(P,A,false);
+ if(esPy(L))return ['from time import sleep','',
   ...(e==='semaforo'?['banco_segundo = 0','','def encender(color):','    print("encender", color)']:
    e==='robot'?['robot_x = 0','robot_y = 0','robot_rumbo = 0  # 0 este, 1 sur, 2 oeste, 3 norte','','def casilla_libre():','    if robot_rumbo == 0:',`        return robot_x < ${F}`,'    if robot_rumbo == 1:',`        return robot_y < ${G}`,'    if robot_rumbo == 2:','        return robot_x > 0','    return robot_y > 0','',
     'def avanzar():','    global robot_x, robot_y','    if not casilla_libre():','        print("choca")','        return','    if robot_rumbo == 0:','        robot_x = robot_x + 1','    elif robot_rumbo == 1:','        robot_y = robot_y + 1','    elif robot_rumbo == 2:','        robot_x = robot_x - 1','    else:','        robot_y = robot_y - 1','    print("avanzar", robot_x, robot_y)','',
-    'def girar_derecha():','    global robot_rumbo','    robot_rumbo = (robot_rumbo + 1) % 4','    print("girar", robot_rumbo)',...gira('python',P)]:
+    'def girar_derecha():','    global robot_rumbo','    robot_rumbo = (robot_rumbo + 1) % 4','    print("girar", robot_rumbo)',...gira(L,P)]:
    [`banco_grados = ${A.inicio}`,'banco_encendido = False','','def temperatura():','    return banco_grados','','def encender_calefactor():','    global banco_encendido','    banco_encendido = True','    print("calefactor encendido")','','def apagar_calefactor():','    global banco_encendido','    banco_encendido = False','    print("calefactor apagado")']),
   ...(e==='robot'?[]:['','def esperar(s):',e==='semaforo'?'    global banco_segundo':'    global banco_grados','    print("esperar", s)','    sleep(s)',...(e==='semaforo'?['    banco_segundo = banco_segundo + s']:['    if banco_encendido:','        banco_grados = banco_grados + s','    else:','        banco_grados = banco_grados - s'])]),
   ...(boton?['','def pulsado():',`    return banco_segundo >= ${A.pulsa}`]:[])].slice(e==='robot'?2:0);
@@ -137,10 +140,20 @@ function apoyoPlaca(P){const espera=['','void esperar(int s) {','  Serial.print(
  if(P.e==='termostato')return ['const int CALEFACTOR = 13;','const int SENSOR = A0;','','void prepara() {','  Serial.begin(9600);','  pinMode(CALEFACTOR, OUTPUT);','}','','// El potenciómetro hace de sensor: de 10 a 30 grados','int temperatura() {','  return map(analogRead(SENSOR), 0, 1023, 10, 30);','}','',
   'void encenderCalefactor() {','  digitalWrite(CALEFACTOR, HIGH);','  Serial.println("calefactor encendido");','}','','void apagarCalefactor() {','  digitalWrite(CALEFACTOR, LOW);','  Serial.println("calefactor apagado");','}',...espera];
  return []}
+/* Raspberry Pi Pico: pines GP. El termostato usa el LED de la placa, que se llama "LED" en todos los modelos. */
+const PINES={verde:13,ambar:14,rojo:15,boton:2,sensor:26};
+/** Órdenes de apoyo de la Pico. real: con el pulsador y el potenciómetro de verdad; si no, simulados como en el banco. */
+function apoyoPico(P,A,real){const luces=P.e==='semaforo',t=n=>'    '+n;if(P.e==='robot')return [];
+ return [`from machine import ${real&&!luces?'ADC, ':''}Pin`,'from time import sleep','',
+  ...(luces?[...Object.keys(COLOR).map(c=>`${COLOR[c]} = Pin(${PINES[c]}, Pin.OUT)`),real?`BOTON = Pin(${PINES.boton}, Pin.IN, Pin.PULL_UP)`:'banco_segundo = 0','','def encender(luz):',...Object.values(COLOR).map(c=>t(c+'.off()')),t('luz.on()'),...Object.keys(COLOR).flatMap(c=>[t(`if luz == ${COLOR[c]}:`),t(t(`print("encender ${c}")`))])]:
+   ['CALEFACTOR = Pin("LED", Pin.OUT)',...(real?[`SENSOR = ADC(Pin(${PINES.sensor}))`,'','# El potenciómetro hace de sensor: de 10 a 30 grados','def temperatura():',t('return 10 + SENSOR.read_u16() * 20 // 65535')]:[`banco_grados = ${A.inicio}`,'banco_encendido = False','','def temperatura():',t('return banco_grados')]),
+    ...[['encender','on','True','encendido'],['apagar','off','False','apagado']].flatMap(([n,f,v,d])=>['',`def ${n}_calefactor():`,...(real?[]:[t('global banco_encendido'),t('banco_encendido = '+v)]),t(`CALEFACTOR.${f}()`),t(`print("calefactor ${d}")`)])]),
+  '','def esperar(s):',...(real?[]:[t('global '+(luces?'banco_segundo':'banco_grados'))]),t('print("esperar", s)'),t('sleep(s)'),...(real?[]:luces?[t('banco_segundo = banco_segundo + s')]:[t('if banco_encendido:'),t(t('banco_grados = banco_grados + s')),t('else:'),t(t('banco_grados = banco_grados - s'))]),
+  ...(luces&&(real||usaPieza(P,'pulsado'))?['','def pulsado():',t(real?'return BOTON.value() == 0':`return banco_segundo >= ${A.pulsa}`)]:[])]}
 const COMPARA={'<':'es menor que','>':'es mayor que','<=':'es menor o igual que','>=':'es mayor o igual que','==':'es igual a','!=':'es distinto de'};
 /** Programa entero, para copiarlo y ejecutarlo fuera. */
 function completo(P,L,A,placa){const t=lineas(P,L,A).map(x=>x.t);
- if(L==='st')return [`(* ${P.t} *)`,'(* Enlaza las variables de entrada y de salida con las de tu autómata *)',...t].join('\n')+'\n';if(L==='bloques'||OTROS[L])return t.join('\n')+'\n';const c=L==='python'?'# ':'// ';
+ if(L==='st')return [`(* ${P.t} *)`,'(* Enlaza las variables de entrada y de salida con las de tu autómata *)',...t].join('\n')+'\n';if(L==='bloques'||OTROS[L])return t.join('\n')+'\n';const c=esPy(L)?'# ':'// ';
  return [c+P.t,c+'Órdenes de apoyo',...apoyo(P,L,A,placa),'',c+'Programa',...t].join('\n')+'\n'}
 
 /* ---------- ejecución: devuelve todos los pasos ---------- */
@@ -175,5 +188,5 @@ const CLASES=[['rep','Repetir un número de veces'],['while','Repetir mientras s
 function compara(P,AA){const A=ajustes(P,AA),T=[],ve=b=>b.forEach(s=>{T.push(s);if(s.b)ve(s.b);if(s.z)ve(s.z)});ve(prog(P));funs(P).forEach(q=>ve(q.b));
  const clase=s=>s.k==='set'&&s.e&&s.e.o==='+'?'suma':s.k==='cmd'&&s.f==='esperar'?'esperar':s.k;
  return CLASES.map(([k,t])=>{const s=T.find(x=>clase(x)===k);return s&&{t,c:LENG.map(([L])=>OTROS[L]?OTROS[L].frase(s,P,A):L!=='st'?cabeza(s,L,A,k==='set','i'):conST(P)?pasoST(s,A,'i','…','…').filter(x=>!/^paso := …;$/.test(x)).map(x=>x.trim()).join(' '):'—')}}).filter(Boolean)}
-return {conST,LENG,anade,ORDENES,COLOR,COL,FIL,RUMBO,LUZ,ajustes,prog,funs,asigna,trozo,condicion,expr,lineas,apoyo,completo,ejecuta,compara}})();
+return {conST,esPy,PINES,LENG,anade,ORDENES,COLOR,COL,FIL,RUMBO,LUZ,ajustes,prog,funs,asigna,trozo,condicion,expr,lineas,apoyo,completo,ejecuta,compara}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BP;

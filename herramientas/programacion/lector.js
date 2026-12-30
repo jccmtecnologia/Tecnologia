@@ -2,7 +2,7 @@
    lee(texto, lenguaje, escenario) → {b, f} (las instrucciones del banco; cada una con ln, su línea) o {error:{n: línea, m: mensaje}}.
    No ejecuta nada de lo escrito: solo reconoce las órdenes del banco. Lo que no conoce se rechaza con su línea y una explicación; nunca se ignora. */
 const BPL=(()=>{
-const LARGO=6000,NOM={python:'Python',arduino:'Arduino',javascript:'JavaScript'},IX={python:1,arduino:2,javascript:2};
+const LARGO=6000,NOM={python:'Python',pico:'MicroPython',arduino:'Arduino',javascript:'JavaScript'},IX={python:1,pico:1,arduino:2,javascript:2};
 class Mal extends Error{constructor(n,m){super(m);this.n=n}}
 const mal=(n,m)=>{throw new Mal(n,m)};
 const DE={encender:'semaforo',pulsado:'semaforo',avanzar:'robot',girar:'robot',izquierda:'robot',libre:'robot',derLibre:'robot',izqLibre:'robot',calentar:'termostato',enfriar:'termostato',temperatura:'termostato'};
@@ -10,11 +10,11 @@ const PREG=['pulsado','libre','derLibre','izqLibre','temperatura'],DONDE={semafo
 /* lo que existe en el lenguaje, pero no en este banco */
 const SI='Este banco solo trabaja con las órdenes que ves en los bloques.',FUERA={break:'Aquí no se puede salir de una repetición con «break»: pon la condición en «while».',continue:'Aquí no hay «continue»: usa «if».',return:'Las funciones de este banco no devuelven datos.',
  import:'No hace falta importar nada.',from:'No hace falta importar nada.',switch:'Aquí no hay «switch»: usa «if».',do:'Aquí no hay «do»: usa «while».',class:SI,try:SI,lambda:SI,with:SI,input:SI,sleep:'Para esperar, escribe esperar(segundos).',delay:'Para esperar, escribe esperar(segundos): aquí se cuenta en segundos, no en milisegundos.',setTimeout:'Para esperar, escribe await esperar(segundos).',
- digitalWrite:'Usa las órdenes del banco, por ejemplo encender(VERDE).',pinMode:'Los pines ya están preparados.',digitalRead:'Usa las preguntas del banco, por ejemplo pulsado().',analogRead:'Usa temperatura().'};
+ digitalWrite:'Usa las órdenes del banco, por ejemplo encender(VERDE).',pinMode:'Los pines ya están preparados.',Pin:'Los pines ya están preparados.',machine:'Los pines ya están preparados.',digitalRead:'Usa las preguntas del banco, por ejemplo pulsado().',analogRead:'Usa temperatura().'};
 const TIPOS=['float','double','String','bool','boolean','char','byte','long','unsigned'];
 
 /* ---------- palabras y signos ---------- */
-function palabras(t,L){const o=[],py=L==='python';let n=1,k=0;const pon=(q,v,s)=>o.push({q,v,n,...s});
+function palabras(t,L){const o=[],py=BP.esPy(L);let n=1,k=0;const pon=(q,v,s)=>o.push({q,v,n,...s});
  while(k<t.length){const c=t[k],r=t.slice(k);let m;
   if(c==='\n'){if(py)pon('nl','\n');n++;k++;continue}if(c===' '||c==='\r'){k++;continue}
   if(c==='\t'){if(py&&(k===0||/\n[ \t]*$/.test(t.slice(0,k))))mal(n,'Usa espacios para la sangría, no el tabulador.');k++;continue}
@@ -31,7 +31,7 @@ function palabras(t,L){const o=[],py=L==='python';let n=1,k=0;const pon=(q,v,s)=
 function lejos(a,b){let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const g=[i];for(let j=1;j<=b.length;j++)g[j]=Math.min(f[j]+1,g[j-1]+1,f[j-1]+(a[i-1]!==b[j-1]));f=g}return f[b.length]}
 
 function lee(texto,L,e){try{if(texto.length>LARGO)mal(1,`El programa es demasiado largo: hasta ${LARGO} letras.`);
- const py=L==='python',js=L==='javascript',ard=L==='arduino',ix=IX[L],T=palabras(texto,L);let i=0;
+ const py=BP.esPy(L),js=L==='javascript',ard=L==='arduino',pin=ard||L==='pico',ix=IX[L],T=palabras(texto,L);let i=0;
  const ORD=new Map(),CON=new Map();for(const [k,x] of Object.entries(BP.ORDENES))if(k==='esperar'?e!=='robot':DE[k]===e)(PREG.includes(k)?CON:ORD).set(x[ix],k);
  const fun=[],F=new Map();let donde=null,bucles=[],pilas=[],hondo=0,cta=0;   // donde: función que se lee (null, el programa)
  const fin=T.length?T[T.length-1].n:1,ve=(d=0)=>T[i+d]||{q:'fin',v:'',n:fin},es=(v,d=0)=>ve(d).v===v&&ve(d).q!=='txt'&&ve(d).q!=='num',saca=()=>T[i++]||ve();
@@ -68,11 +68,11 @@ function lee(texto,L,e){try{if(texto.length>LARGO)mal(1,`El programa es demasiad
  const iz=(sub,ops,f)=>()=>{let a=sub();while(ops.some(o=>es(o))){const t=saca();a=f(a,t,sub())}return a};
  const otros=py?{'&&':'and','||':'or','!':'not'}:{and:'&&',or:'||',not:'!'};
  const atomo=()=>{const t=saca();if(t.q==='num')return [t.v,'n'];
-  if(t.q==='txt'){const c={'ámbar':'ambar'}[t.v]||t.v;if(ard&&BP.COLOR[c])mal(t.n,`En Arduino, el color se escribe sin comillas y en mayúsculas: ${BP.COLOR[c]}.`);if(BP.COLOR[t.v])return [t.v,'c'];mal(t.n,BP.COLOR[c]?'El color se escribe sin tilde: "ambar".':`El texto "${t.v}" no se puede usar aquí: este banco trabaja con números${e==='semaforo'?' y con los colores verde, ambar y rojo':''}.`)}
+  if(t.q==='txt'){const c={'ámbar':'ambar'}[t.v]||t.v;if(pin&&BP.COLOR[c])mal(t.n,`En ${NOM[L]}, el color se escribe sin comillas y en mayúsculas: ${BP.COLOR[c]}.`);if(BP.COLOR[t.v])return [t.v,'c'];mal(t.n,BP.COLOR[c]?'El color se escribe sin tilde: "ambar".':`El texto "${t.v}" no se puede usar aquí: este banco trabaja con números${e==='semaforo'?' y con los colores verde, ambar y rojo':''}.`)}
   if(t.v==='('){const x=todo();pide(')','Falta cerrar un paréntesis.');return x}
   if(t.q==='id'){if(t.v===(py?'True':'true'))return [{val:true},'b'];if(['True','true'].includes(t.v))mal(t.n,`En ${NOM[L]} se escribe ${py?'True':'true'}.`);if(['False','false'].includes(t.v))mal(t.n,'Con esa condición, lo de dentro no se haría nunca.');
-   if(ard&&Object.values(BP.COLOR).includes(t.v))return [Object.keys(BP.COLOR).find(k=>BP.COLOR[k]===t.v),'c'];if(!ard&&BP.COLOR[t.v.toLowerCase()]&&!es('('))mal(t.n,`En ${NOM[L]}, el color va entre comillas: "${t.v.toLowerCase()}".`);
-   if(ard&&BP.COLOR[t.v]&&!es('('))mal(t.n,`En Arduino, el color se escribe en mayúsculas: ${BP.COLOR[t.v]}.`);
+   if(pin&&Object.values(BP.COLOR).includes(t.v))return [Object.keys(BP.COLOR).find(k=>BP.COLOR[k]===t.v),'c'];if(!pin&&BP.COLOR[t.v.toLowerCase()]&&!es('('))mal(t.n,`En ${NOM[L]}, el color va entre comillas: "${t.v.toLowerCase()}".`);
+   if(pin&&BP.COLOR[t.v]&&!es('('))mal(t.n,`En ${NOM[L]}, el color se escribe en mayúsculas: ${BP.COLOR[t.v]}.`);
    if(es('(')){if(CON.has(t.v)){saca();pide(')',`«${t.v}» no lleva nada entre los paréntesis.`);const k=CON.get(t.v);return [{f:k},k==='temperatura'?'n':'b']}if(ORD.has(t.v)||F.has(t.v))mal(t.n,`«${t.v}» es una orden: no da ningún valor.`);mal(t.n,`No conozco «${t.v}».${raro(t)}`)}
    if(Object.hasOwn(otros,t.v))mal(t.n,`En ${NOM[L]} se escribe ${otros[t.v]}, no ${t.v}.`);return [usa(t),'n']}
   if(t.v==='!'&&py)mal(t.n,'En Python se escribe not, no !.');if('nl fin'.includes(t.q)||[')',':','{',';'].includes(t.v))mal(t.q==='nl'||t.q==='fin'?atras():t.n,'Aquí falta un valor.');mal(t.n,`No esperaba ${di(t)} aquí.`)};
@@ -98,7 +98,7 @@ function lee(texto,L,e){try{if(texto.length>LARGO)mal(1,`El programa es demasiad
   if(CON.has(v))mal(t.n,`«${v}» es una pregunta: úsala dentro de una condición${v==='temperatura'?' o guarda su valor en una variable':''}.`);
   if(!ORD.has(v)){const p=raro(t);mal(t.n,`No conozco la orden «${v}».${p}`)}
   const f=ORD.get(v);saca();const a=[];if(!es(')')){const x=todo();a.push(x)}if(es(','))mal(ve().n,`«${v}» solo lleva un valor.`);pide(')','Falta cerrar el paréntesis.');
-  if(f==='encender'){if(!a.length||a[0][1]!=='c')mal(t.n,`Di qué luz se enciende: ${v}(${ard?'VERDE':'"verde"'}).`);return {k:'cmd',f,a:[a[0][0]]}}
+  if(f==='encender'){if(!a.length||a[0][1]!=='c')mal(t.n,`Di qué luz se enciende: ${v}(${pin?'VERDE':'"verde"'}).`);return {k:'cmd',f,a:[a[0][0]]}}
   if(f==='esperar'){if(!a.length)mal(t.n,'Di cuántos segundos: esperar(1).');if(js&&!esp)mal(t.n,'Falta await: await esperar(…);');return {k:'cmd',f,a:[rango(num(a[0],t.n),t.n,1,60,'Se puede esperar de 1 a 60 segundos cada vez.')]}}
   if(a.length)mal(t.n,`«${v}» no lleva nada entre los paréntesis.`);return {k:'cmd',f,a:[]}};
  const muestra=t=>{pide('(');if(es(')'))mal(t.n,'Di qué número se muestra.');if(ve().q==='txt'||ve().q==='id'&&/^f$/i.test(ve().v)&&ve(1).q==='txt')mal(t.n,'Aquí solo se muestran números, no textos.');const x=num(todo(),t.n);if(es(','))mal(t.n,'Muestra un solo número cada vez.');pide(')','Falta cerrar el paréntesis.');return {k:'say',e:x}};
@@ -120,6 +120,7 @@ function lee(texto,L,e){try{if(texto.length>LARGO)mal(1,`El programa es demasiad
    if(t.v==='def'){if(h||donde!==null)mal(n,'Las funciones se escriben fuera de todo, sin sangría.');funcion(n,()=>cuerpo(n,h));return}
    if(t.v==='global'){if(donde===null)mal(n,'«global» solo se usa dentro de una función.');do{const v=saca(),w=BPE.malNombre(v.v);if(v.q!=='id'||w)mal(n,w||'Falta el nombre de la variable.');S.glob.get(donde).set(v.v,n)}while(es(',')&&saca());finl();return}
    if(['int','let','var','const','void'].includes(t.v)&&ve().q==='id')mal(n,`Python no usa «${t.v}».`);
+   if(pin&&Object.values(BP.COLOR).includes(t.v))mal(n,`Para encender esa luz, escribe encender(${t.v}).`);
    let s;if(t.v==='print')s=muestra(t);else if(es('('))s=ordena(t);else if(ve().q==='sg'&&/=$|^\+\+$|^--$/.test(ve().v))s=cambio(t);else if(ORD.has(t.v)||F.has(t.v)||CON.has(t.v))mal(n,`Faltan los paréntesis: ${t.v}().`);else mal(n,`No entiendo «${t.v}».${raro(t)||(ve().q==='nl'||ve().q==='fin'?'':` Después hay ${di(ve())}.`)}`);
    o.push(nueva(n,s));finl()};
   const funcion=(n,f)=>{const q=saca(),w=BPE.malNombre(q.v);if(q.q!=='id')mal(n,'Falta el nombre de la función.');if(w)mal(n,w);if(F.has(q.v)||S.main.has(q.v))mal(n,`«${q.v}» ya está usado. Elige otro nombre.`);pide('(');pide(')','Las funciones de este banco no reciben datos: deja los paréntesis vacíos.');if(fun.length>=BPE.FUNCIONES)mal(n,`Como mucho, ${BPE.FUNCIONES} funciones.`);
