@@ -1,5 +1,13 @@
 # Cambios de EducAppMotor
 
+## 1.1.0 · 30 de diciembre de 2026
+
+Compatible con la 1.0.0: con Arduino Uno, las lecturas y los avisos son los mismos.
+
+- **Placas:** perfil de Raspberry Pi Pico (`raspberrypi.pico`), a 3,3 V, con `limits`: tensión que admite un pin, corriente total, corriente de la salida de 3,3 V y resistencia de pull-up. Arduino Uno sigue siendo el primero de la lista.
+- **Puente:** con una placa que tiene `limits`, los avisos usan sus valores y aparece `PIN_OVERVOLTAGE`, si a un pin le llega más tensión de la que admite.
+- **A1** no ejecuta programas para la Pico: `A1Runtime.create` lo rechaza.
+
 ## 1.0.0 · 18 de diciembre de 2026
 
 Primera versión estable. Reúne lo hecho de MOT-1 a MOT-7.

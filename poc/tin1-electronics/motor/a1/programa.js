@@ -8,7 +8,7 @@
  * Los tipos tienen el tamaño real de la placa: int, 16 bits; long y float, 32. El programa resultante es una lista de
  * instrucciones sencillas para una pila, que ejecuta `ejecucion.js`.
  */
-const VERSION="1.0.0",MAX_SOURCE=40000,SRAM=2048;
+const VERSION="1.1.0",MAX_SOURCE=40000,SRAM=2048;
 
 // ---------- Tipos ----------
 const T={

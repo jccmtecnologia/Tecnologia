@@ -17,12 +17,14 @@ function valueText(c,short=false){
  const own=fmtPlain(c.value)+" "+b.unit,r=short?null:model.sensorResistance(c);
  return r===null?own:own+" · "+eng(r,"Ω");
 }
-/** Lo que hace un pin ahora mismo, según el programa. */
-function pinState(c){return boardStates?.find(p=>p.name===model.boardPin(c.id))||null}
+/** Placa del banco (model.BOARDS) o null. La Pico aún no ejecuta programas: sus pines se manejan a mano. */
+const theBoard=()=>model.boardOf(components),isPico=()=>theBoard()===model.BOARDS.pico,pinStates=()=>isPico()?model.handStates(components):boardStates;
+/** Lo que hace un pin ahora mismo, según el programa o, en la Pico, según lo elegido. */
+function pinState(c){return pinStates()?.find(p=>p.name===model.boardPin(c.id))||null}
 function pinText(c){
  const p=pinState(c);if(!p||!p.used)return"sin usar";
  if(p.mode!=="OUTPUT")return p.mode==="INPUT_PULLUP"?"pull-up":"entrada";
- return p.pulse!==null?"servo":p.tone!==null?p.tone+" Hz":p.duty!==null?"PWM "+fmtPlain(Math.round(p.duty*100))+" %":p.level?"HIGH":"LOW";
+ return p.pulse!==null?"servo":p.tone!==null?p.tone+" Hz":p.duty!==null?"PWM "+fmtPlain(Math.round(p.duty*100))+" %":isPico()?"salida a "+p.level:p.level?"HIGH":"LOW";
 }
 function meterText(c){
  const r=model.componentReading(lastResult,c,wires),q=r&&(c.type==="voltmeter"?r.voltage:r.current);
@@ -98,7 +100,7 @@ function drawBoard(b){
 }
 /** Placa Arduino Uno, con el LED del pin 13. Los pines cableables son terminales; el resto de la fila solo es dibujo. */
 function drawUno(u){
- const g=$("uno");g.replaceChildren();if(!u)return;
+ const g=$("uno");g.replaceChildren();if(!u)return;if(u.kind==="pico"){drawPico(g,u);return}
  const {x,y,width:w,height:h,sockets}=u,up=sockets.filter(s=>s.top),down=sockets.filter(s=>!s.top);
  const strip=row=>el("rect",{x:row[0].x-13,y:row[0].y-12,width:row[row.length-1].x-row[0].x+26,height:24,rx:3,class:"uno-strip"});
  g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb"}),el("rect",{x:x-8,y:y+42,width:62,height:48,rx:3,class:"uno-metal"}),el("rect",{x:x-4,y:y+h-62,width:50,height:34,rx:3,class:"uno-chip"}),
@@ -110,12 +112,22 @@ function drawUno(u){
  const p=boardStates?.find(q=>q.name==="D13"),lit=p&&p.mode==="OUTPUT"?(p.duty??p.level):0;
  g.append(el("circle",{cx:x+84,cy:y+80,r:6,fill:"#ffc94d","fill-opacity":lit?(.3+.7*lit).toFixed(2):.15,stroke:"#0f3a43","data-uno-led":lit?"on":"off"}),el("text",{x:x+95,y:y+84,fill:"#cfe3e7","font-size":12},"L"));
 }
+/** Raspberry Pi Pico, con el USB a la izquierda. */
+function drawPico(g,{x,y,width:w,height:h,sockets}){
+ const row=top=>sockets.filter(s=>s.top===top),strip=r=>el("rect",{x:r[0].x-13,y:r[0].y-12,width:r[r.length-1].x-r[0].x+26,height:24,rx:3,class:"uno-strip"}),mid=y+h/2,short={"3V3_EN":"EN",ADC_VREF:"REF"},pins=model.BOARDS.pico.pins;
+ g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb pico-pcb"}),el("rect",{x:x-8,y:mid-24,width:50,height:48,rx:3,class:"uno-metal"}),el("rect",{x:x+118,y:mid-13,width:34,height:26,rx:4,class:"uno-metal"}),el("circle",{cx:x+135,cy:mid,r:7,fill:"#f4f7f9",stroke:"#7c878f"}),
+  el("rect",{x:x+290,y:mid-27,width:54,height:54,rx:4,class:"uno-chip"}),el("text",{x:x+317,y:mid+4,"text-anchor":"middle",fill:"#c9d3d9","font-size":11},"RP2040"),el("text",{x:x+390,y:mid-2,fill:"#fff","font-size":17,"font-weight":700},"Raspberry Pi Pico"),el("text",{x:x+390,y:mid+17,fill:"#dff3e4","font-size":12},"placa virtual, a 3,3 V"),strip(row(true)),strip(row(false)));
+ for(const s of sockets){const on=pins.includes(s.name)||s.name==="3V3"||s.name==="GND";
+  g.append(el("circle",{cx:s.x,cy:s.y,r:5,class:"uno-hole"}),el("text",{x:s.x,y:s.y+(s.top?28:-20),"text-anchor":"middle",class:"uno-label pico-label"+(on?"":" off")},short[s.name]||s.name))}
+}
 /** Pin en uso: su número en la placa, para elegirlo, y una luz con su estado (roja, salida; azul, entrada). */
 function pinMark(c,{x,y},top){
  const p=pinState(c),out=p&&p.used&&p.mode==="OUTPUT",level=out?(p.duty??p.level):0,g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id}),down=top?1:-1;
  g.append(el("rect",{x:x-13,y:top?y+14:y-46,width:26,height:32,rx:4,class:"uno-tag"}),el("circle",{cx:x,cy:y+down*39,r:4.5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.2,"data-pin-state":pinText(c)}));
- return activable(g,()=>{selected=c.id;selectedWire=null;draw()});
+ return activable(g,()=>{if(c.state&&selected===c.id){setHand(c,c.state==="high"?"low":"high");return}selected=c.id;selectedWire=null;draw()});
 }
+/** Cambia a mano lo que hace un pin de la Pico. */
+function setHand(c,state){remember();c.state=state;selected=c.id;selectedWire=null;draw({note:title(c)+": "+pinText(c)+"."})}
 /** Giro de un símbolo. Los que tienen terminal de control se reflejan para dejarlo siempre a la izquierda. */
 function turned(x,y,angle,c){return`rotate(${angle} ${x} ${y})`+(c.terminals.length>2&&angle===90?` translate(0 ${2*y}) scale(1 -1)`:"")}
 /** Intro o Espacio equivalen a pulsar con el ratón. */
@@ -134,10 +146,10 @@ function benchState(){return{components,wires,mode,frequency,sourceVoltage,name:
  *  el aviso sea una indicación en curso (`prompt`). `keepPanel` no reconstruye el panel de la pieza. `live`: no cambia el circuito,
  *  solo el estado de los pines de la placa. */
 function draw({note,prompt=false,keepPanel=false,live=false}={}){
- const board=hasBoard();
- if(!live){boardLink=null;if(board&&(mode!=="dc"||sourceVoltage!==model.BOARD_VOLTAGE)){sourceVoltage=model.BOARD_VOLTAGE;setMode("dc")}}
- boardResult=board?linked().solve(boardStates):null;boardShown=boardKey(boardStates);
- for(const c of components)if(c.type==="servo"){const s=boardResult?.servos[c.id];if(s&&s.powered&&s.angle!==null)servoAngles.set(c.id,s.angle);else if(!boardStates||!s)servoAngles.delete(c.id)}
+ const board=theBoard(),pico=isPico();
+ if(!live){boardLink=null;if(board&&(mode!=="dc"||sourceVoltage!==board.voltage)){sourceVoltage=board.voltage;setMode("dc")}}
+ boardResult=board?linked().solve(pinStates()):null;boardShown=boardKey(boardStates);
+ for(const c of components)if(c.type==="servo"){const s=boardResult?.servos[c.id];if(s&&s.powered&&s.angle!==null)servoAngles.set(c.id,s.angle);else if(!pinStates()||!s)servoAngles.delete(c.id)}
  const focused=document.activeElement?.closest?.("[data-focus]")?.dataset.focus;
  const result=board?boardResult.result:model.solve(benchState());lastResult=result; // primero el cálculo: los LED y los instrumentos se dibujan con él
  bench=layoutEngine.layoutBench(components,wires,orientation);
@@ -149,8 +161,8 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
   wg.append(g);
  });
  const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
- tg.append(terminalNode("SRC:0",bench.points["SRC:0"],board?"5 V de la placa":"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],board?"GND de la placa":"Fuente principal, negativo"));
- if(bench.uno)for(const s of bench.uno.sockets)if(model.PINS.includes(s.name)&&!components.some(c=>c.id==="PIN"+s.name))tg.append(terminalNode(FREE+s.name,s,"Pin "+s.name+" de la placa, libre"));
+ tg.append(terminalNode("SRC:0",bench.points["SRC:0"],board?board.volts+" de la placa":"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],board?"GND de la placa":"Fuente principal, negativo"));
+ if(bench.uno)for(const s of bench.uno.sockets)if(board.pins.includes(s.name)&&!components.some(c=>c.id==="PIN"+s.name))tg.append(terminalNode(FREE+s.name,s,"Pin "+s.name+" de la placa, libre"));
  components.forEach(c=>{
   if(c.type==="pin"){const at=bench.points[c.id+":0"];pg.append(pinMark(c,at,at.y<bench.uno.y+bench.uno.height/2));tg.append(terminalNode(c.terminals[0].id,at,title(c)+", terminal"));return}
   const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
@@ -168,20 +180,20 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
  });
  const ac=mode==="ac",volts=fmt(sourceVoltage,2)+" V"+(ac?" RMS":"");
  renderScope(result);renderSchematic();
- $("modeAC").disabled=$("sourceVoltage").disabled=board;$("boardBar").hidden=!board;
- $("sourcePosts").setAttribute("display",board?"none":"inline");$("sourceNote").setAttribute("display",board?"inline":"none");$("sourceLabel").textContent=board?"PLACA ARDUINO":ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
+ $("modeAC").disabled=$("sourceVoltage").disabled=Boolean(board);$("boardBar").hidden=!board||pico;$("picoBar").hidden=!pico;
+ $("sourcePosts").setAttribute("display",board?"none":"inline");$("sourceNote").setAttribute("display",board?"inline":"none");$("sourceLabel").textContent=board?(pico?"PLACA PICO":"PLACA ARDUINO"):ac?"FUENTE · CA "+Number(frequency.toPrecision(4)).toLocaleString("es-ES")+" Hz":"FUENTE · CC";
  $("sourceDisplay").textContent=Number.isFinite(sourceVoltage)?volts:"—";
  $("volts").textContent=result.ok?volts:"—";
  $("amps").textContent=result.ok?eng(result.source.current.value,"A")+(ac?" RMS":""):"—";
  $("thirdLabel").textContent=ac?"Factor de potencia":"Potencia total";
  $("thirdValue").textContent=!result.ok?"—":ac?(result.source.power.factor===null?"—":fmt(result.source.power.factor,3)):eng(result.source.power.active,"W");
  const s=result.source,z=s?.impedance,extra=result.diagnostics.map(d=>d.message).join(" ");
- const solved=board?(!result.ok||extra?"":boardRunning?"El programa de Arduino está en marcha.":"Inicia el programa de Arduino para dar señal a los pines."):!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente "+(s.current.value<0?"recibe ":"entrega ")+eng(Math.abs(s.current.value),"A")+(s.current.value<=0||components.some(c=>["led","diode","transistor","supply"].includes(c.type))?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
+ const solved=board?(!result.ok||extra?"":pico?"Pulsa un pin de la placa y elige qué hace.":boardRunning?"El programa de Arduino está en marcha.":"Inicia el programa de Arduino para dar señal a los pines."):!result.ok||result.status==="open"?"":!ac?"Circuito resuelto: la fuente "+(s.current.value<0?"recibe ":"entrega ")+eng(Math.abs(s.current.value),"A")+(s.current.value<=0||components.some(c=>["led","diode","transistor","supply"].includes(c.type))?".":" y ve una resistencia de "+eng(z.magnitude,"Ω")+".")
   :z.phaseDeg===null?"":"Circuito resuelto, en valores eficaces: Z = "+fmt(z.magnitude,2)+" Ω, φ = "+fmt(z.phaseDeg,1)+"°, P = "+fmt(s.power.active,3)+" W, Q = "+fmt(s.power.reactive,3)+" var.";
  const summary=[solved,extra].filter(Boolean).join(" ");
  const explain=!prompt&&wires.length>0&&extra!=="";
  if(!live)boardNote=prompt?undefined:note;else{if(boardRunning)boardNote=undefined;note=boardNote} // el último aviso sigue a la vista hasta que el programa arranca
- const said=note===undefined?summary:note+(explain||(board&&!prompt&&!boardRunning)?" "+summary:"");if($("message").textContent!==said)$("message").textContent=said;
+ const said=note===undefined?summary:note+(explain||(board&&!pico&&!prompt&&!boardRunning)?" "+summary:"");if($("message").textContent!==said)$("message").textContent=said;
  renderPalette();if(!keepPanel)renderPanel();renderReadings();
  $("emptyCard").hidden=components.length>0||wires.length>0||Boolean(guidedSession)||pending!==null;
  $("undo").disabled=!history.past.length;$("redo").disabled=!history.future.length;
@@ -190,20 +202,20 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
 }
 
 /* ---------- Unión con la placa virtual (arduino-virtual.js) */
-const virtualBoard=A1Boards.listBoardProfiles()[0];
-function linked(){return boardLink||(boardLink=model.link(benchState(),virtualBoard))}
-const boardKey=states=>states?components.filter(c=>c.type==="pin").map(c=>{const p=states.find(x=>x.name===model.boardPin(c.id));return p.mode+p.used+p.level+p.duty+p.tone+p.pulse}).join()+boardRunning:"";
+const boardProfile=()=>A1Boards.getBoardProfile(theBoard().profile).profile;
+function linked(){return boardLink||(boardLink=model.link(benchState(),boardProfile()))}
+const boardKey=states=>states&&!isPico()?components.filter(c=>c.type==="pin").map(c=>{const p=states.find(x=>x.name===model.boardPin(c.id));return p.mode+p.used+p.level+p.duty+p.tone+p.pulse}).join()+boardRunning:"";
 let released=0; // se suelta tras el clic, que llega después de pointerup; otra pulsación anula la espera de la anterior
 svg.addEventListener("pointerdown",()=>{clearTimeout(released);pressing=true});for(const n of ["pointerup","pointercancel"])document.addEventListener(n,()=>{clearTimeout(released);released=setTimeout(()=>{pressing=false})});
 window.ElectronicsBench={
- /** Pines que hay en el banco: "D9", "A0"… */
- pins:()=>model.boardPins(components),
+ /** Pines de Arduino que hay en el banco: "D9", "A0"… Con la Pico, ninguno: el programa de Arduino no la mueve. */
+ pins:()=>isPico()?[]:model.boardPins(components),
  /** Tensiones que el circuito pone en cada pin, según lo que hace el programa. */
  solve:states=>linked().solve(states),
  /** Avanza el programa con el circuito del banco. */
  advance:(runtime,options)=>linked().advance(runtime,options),
  /** Enseña en el banco el estado de los pines. Mientras se pulsa una pieza no se redibuja, para no perder la pulsación. */
- show(states,running){boardStates=states;boardRunning=running;if(hasBoard()&&!pressing&&boardKey(states)!==boardShown)draw({live:true,keepPanel:true})},
+ show(states,running){boardStates=states;boardRunning=running;if(hasBoard()&&!isPico()&&!pressing&&boardKey(states)!==boardShown)draw({live:true,keepPanel:true})},
  has:id=>model.listPresets().some(p=>p.id===id),load:id=>loadMontage(id),onChange:null,
  /** Montaje precargado que hay en el banco, o null. */
  loaded:()=>origin,empty:()=>!components.length,
@@ -309,7 +321,7 @@ $("benchLook").addEventListener("change",applyLook);document.addEventListener("p
 
 /* ---------- Cables */
 function terminalName(id){
- if(id.startsWith(FREE))return"pin "+id.slice(FREE.length);if(id==="SRC:0")return hasBoard()?"5 V":"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
+ if(id.startsWith(FREE))return"pin "+id.slice(FREE.length);if(id==="SRC:0")return hasBoard()?theBoard().volts:"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
  const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?c.type==="pin"?ref(c):ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
 }
 function wireName(w){return terminalName(w.a)+" — "+terminalName(w.b)}
@@ -359,7 +371,7 @@ function buildMontageBar(){
  const host=$("montageBar"),row=node("div","montage-row"),label=node("label",null,"Montajes"),presetSelect=node("select","guided-select");presetSelect.id="montageSelect";label.htmlFor=presetSelect.id;
  const placeholder=node("option",null,"Elige asignatura y montaje…");placeholder.value="";presetSelect.append(placeholder);
  for(const subject of new Set(model.listPresets().map(p=>p.subject))){
-  const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica",PROG:"Banco de programación virtual"}[subject]||subject;
+  const group=document.createElement("optgroup");group.label={TIN1:"Tecnología e Ingeniería I",TIN2:"Tecnología e Ingeniería II",PROR:"Proyectos de Robótica",PROG:"Banco de programación virtual",PICO:"Raspberry Pi Pico"}[subject]||subject;
   model.listPresets().filter(p=>p.subject===subject).forEach(p=>{const option=node("option",null,p.lab+" · "+p.label);option.value=p.id;group.append(option)});
   presetSelect.append(group);
  }
@@ -446,14 +458,21 @@ function colorEditor(c){
 /** Cambia el pin de la placa al que corresponde la pieza. Sus cables la siguen. */
 function pinEditor(c){
  const row=node("div","property"),label=node("label",null,"Pin de la placa"),select=node("select","guided-select");select.id="pinSelect";label.htmlFor=select.id;
- for(const n of model.PINS){const id="PIN"+n;if(id!==c.id&&components.some(x=>x.id===id))continue;const o=node("option",null,n);o.value=id;select.append(o)}
+ for(const n of theBoard().pins){const id="PIN"+n;if(id!==c.id&&components.some(x=>x.id===id))continue;const o=node("option",null,n);o.value=id;select.append(o)}
  select.value=c.id;select.addEventListener("change",()=>{
   remember();const old=c.id+":0",id=select.value;c.id=id;c.terminals[0].id=id+":0";wires.forEach(w=>{if(w.a===old)w.a=id+":0";if(w.b===old)w.b=id+":0"});selected=id;draw({note:"Ahora es el "+ref(c)+"."});
  });
  row.append(label,select);return row;
 }
+/** Lo que hace a mano un pin de la Pico: un botón para encenderlo o apagarlo y la lista completa. */
+function handEditor(c){
+ const box=node("div"),row=node("div","property"),label=node("label",null,"Qué hace el pin"),select=node("select","guided-select"),on=c.state==="high",b=button(on?"Apagar (salida a 0)":"Encender (salida a 1)",()=>setHand(c,on?"low":"high"));
+ select.id="pinHand";label.htmlFor=select.id;b.id="pinToggle";b.dataset.focus="h:"+c.id;select.dataset.focus="s:"+c.id;
+ for(const [k,t] of [["high","Salida a 1 (3,3 V)"],["low","Salida a 0 (GND)"],["input","Entrada"],["pullup","Entrada con PULL_UP"]]){const o=node("option",null,t);o.value=k;select.append(o)}
+ select.value=c.state;select.addEventListener("change",()=>setHand(c,select.value));row.append(label,select);box.append(b,row);return box;
+}
 /** Pin para una pieza nueva: antes, los que usa el programa. */
-function freePin(){const used=(window.ArduinoVirtual?.usedPins()||[]).map(n=>n.replace(/^D/,""));return[...used,"13","12","11","10","9","8","7","6","5","4","3","2",...model.PINS].find(n=>model.PINS.includes(n)&&!components.some(c=>c.id==="PIN"+n))}
+function freePin(board){if(board===model.BOARDS.pico)return[...board.first,...board.pins].find(n=>!components.some(c=>c.id==="PIN"+n));const used=(window.ArduinoVirtual?.usedPins()||[]).map(n=>n.replace(/^D/,""));return[...used,"13","12","11","10","9","8","7","6","5","4","3","2",...model.PINS].find(n=>model.PINS.includes(n)&&!components.some(c=>c.id==="PIN"+n))}
 /** Valor de una pieza: número libre y deslizador por los valores habituales (en resistencias, la serie comercial E12). */
 function valueEditor(c,key="value"){
  const b=key==="second"?model.BENCH[c.type].second:model.BENCH[c.type],unit=b.unit,name=b.name||"Valor",row=node("div","property"),label=node("label",null,name+(unit?" ("+unit+")":"")),number=node("input"),range=node("input");
@@ -478,7 +497,7 @@ function renderPanel(){
   const b=model.BENCH[c.type];
   if(b.contact){const t=button(b.actions[c.enabled?0:1],()=>toggle(c));t.dataset.focus="k:"+c.id;p.append(t)}
   else if(b.color)p.append(colorEditor(c));
-  else if(c.type==="pin")p.append(pinEditor(c));
+  else if(c.type==="pin"){if(c.state)p.append(handEditor(c));p.append(pinEditor(c))}
   else if(b.property){p.append(valueEditor(c));if(b.second)p.append(valueEditor(c,"second"))}
   if(c.type==="resistor"){const box=node("div");box.id="resistorBands";p.append(box);renderBands(c)}
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);
@@ -510,7 +529,7 @@ function renderReadings(){
  const c=components.find(x=>x.id===selected),r=c&&model.componentReading(lastResult,c,wires),box=$("selectedReading");
  if(box)box.textContent=extra(c)+(text(c)??"Sin lectura.");
  $("meterDisplay").textContent=r?(r.voltage===null?"—":fmt(r.voltage,2)+" V"+tail):lastResult.ok&&!c?fmt(sourceVoltage,2)+" V"+tail:"—";
- $("meterLabel").textContent=c?"En "+ref(c):hasBoard()?"Entre 5 V y GND":"En bornes de la fuente";
+ $("meterLabel").textContent=c?"En "+ref(c):hasBoard()?"Entre "+theBoard().volts+" y GND":"En bornes de la fuente";
 }
 
 /* ---------- Controles */
@@ -518,8 +537,10 @@ $("layoutOrientation").addEventListener("change",()=>{orientation=$("layoutOrien
 for(const [id,value] of [["modeDC","dc"],["modeAC","ac"]])$(id).addEventListener("click",()=>{if(mode===value)return;remember();setMode(value);draw()});
 $("frequency").addEventListener("change",()=>{remember();frequency=Number($("frequency").value);draw()});
 $("sourceVoltage").addEventListener("change",()=>{remember();sourceVoltage=Number($("sourceVoltage").value);draw()});
-document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const pin=b.dataset.add==="pin"?freePin():null;if(pin===undefined){draw({note:"Ya están todos los pines en el banco.",prompt:true});return}
- setWhole(false);remember();const c=model.makeComponent(b.dataset.add,pin?"PIN"+pin:String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:pin?"Placa Arduino: en el banco, con el pin "+pin+". Para cablear, pulsa cualquiera de sus pines y después otro terminal.":title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const adds={pin:model.BOARDS.arduino,pico:model.BOARDS.pico}[b.dataset.add],there=theBoard();
+ if(adds&&there&&adds!==there){draw({note:"En el banco ya hay una placa "+there.name+". Quita antes sus pines, o vacía el banco, para poner la "+adds.name+".",prompt:true});return}
+ const pin=adds?freePin(adds):null;if(pin===undefined){draw({note:"Ya están todos los pines en el banco.",prompt:true});return}
+ setWhole(false);remember();const c=model.makeComponent(adds?"pin":b.dataset.add,pin?"PIN"+pin:String(next++));components.push(c);selected=c.id;selectedWire=null;draw({note:pin?(adds===model.BOARDS.pico?"Raspberry Pi Pico: en el banco, con el pin "+pin+", que empieza como entrada. ":"Placa Arduino: en el banco, con el pin "+pin+". ")+"Para cablear, pulsa cualquiera de sus pines y después otro terminal.":title(c)+": en el banco. Únela con cables pulsando sus terminales."})}));
 $("montageSave").addEventListener("click",saveMontage);$("montageOpen").addEventListener("click",()=>$("montageFile").click());
 $("montageFile").addEventListener("change",async()=>{const f=$("montageFile").files[0];$("montageFile").value="";if(f)await openMontage(f)});
 $("montageName").addEventListener("change",()=>setName($("montageName").value));

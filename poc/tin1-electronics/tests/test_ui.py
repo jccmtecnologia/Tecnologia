@@ -62,7 +62,7 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 29 and not malos, f'veintinueve montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 33 and not malos, f'treinta y tres montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')
@@ -241,7 +241,7 @@ try:
         # 9. Móvil de 360 px: sin desbordar, terminales pulsables y ley de Ohm montada con el dedo
         m = br.new_page(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
         m.goto(URL); m.wait_for_timeout(200)
-        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 17, 'móvil: la página mide 360 px de ancho')
+        ok(m.evaluate('document.documentElement.scrollWidth') == 360 and m.locator('[data-add]').count() == 18, 'móvil: la página mide 360 px de ancho')
         m.tap('[data-add=resistor]')
         for t in ('SRC:0', '1:0', '1:1', 'SRC:1'):
             h = m.locator(f'[data-terminal="{t}"] .hit'); h.scroll_into_view_if_needed(); b = h.bounding_box()

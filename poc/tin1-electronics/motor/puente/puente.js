@@ -6,7 +6,8 @@
  *   const {result, volts, servos, diagnostics} = union.solve(pines);   // pines: A1Runtime…pinStates(), o null con la placa parada
  *   const ahora = union.advance(programa, {micros});                   // ejecuta el programa y calcula el circuito a la vez
  *
- * La fuente principal del circuito es la salida de 5 V de la placa.
+ * La fuente principal del circuito es la salida de la placa: 5 V, o 3,3 V si es su tensión de trabajo.
+ * Los límites salen de `board.limits`; si no los tiene, son los de Arduino Uno.
  * - PWM: el circuito se calcula en cada tramo del ciclo (los pines con PWM empiezan a la vez) y las lecturas son la media.
  *   Un condensador, la inercia de un motor o el instante exacto de una lectura analógica no intervienen.
  * - Si hay un cortocircuito no hay lecturas, y las entradas quedan a 0 V.
@@ -14,7 +15,7 @@
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
@@ -26,6 +27,8 @@ function blend(list,weights){
  return Object.fromEntries(Object.keys(a).map(k=>[k,blend(list.map(x=>x[k]),weights)]));
 }
 function create({circuit,board}){
+ const limits=board.limits||null,rail=String(board.logicVoltage?board.logicVoltage.value:5).replace(".",",")+" V",most=limits?limits.pinsTotal:TOTAL_PINS,supplied=limits?limits.supply:USB;
+ if(limits)circuit={...circuit,components:circuit.components.map(c=>c.type==="pin"?{...c,metadata:{...c.metadata,pullup:limits.pullup}}:c)};
  const own=circuit.components.filter(c=>c.type==="pin").map(c=>({c,name:c.metadata.pin,limits:(board.pins.find(p=>p.name===c.metadata.pin)||{}).current||{recommended:20,absoluteMaximum:40}}));
  const netOf=contract.buildNetlist(circuit).netOf||{},cache=new Map();
  const servos=circuit.components.filter(c=>c.type==="servo").map(c=>({c,driver:own.find(p=>netOf[p.c.terminals[0].id]===netOf[c.terminals[2].id])||null}));
@@ -60,10 +63,15 @@ function create({circuit,board}){
    if(i>absoluteMaximum*(1+1e-6))warn("PIN_BURNT","Por "+p.c.reference+" pasan "+mA(i/1000)+" y su máximo es "+absoluteMaximum+" mA: se estropearía. Aumenta la resistencia o usa un transistor.",[p.c.id]);
    else if(i>recommended*(1+1e-6))warn("PIN_OVERCURRENT","Por "+p.c.reference+" pasan "+mA(i/1000)+", más de los "+recommended+" mA recomendados.",[p.c.id]);
   }
-  const total=Math.max(...phases.map(r=>own.reduce((s,p)=>{const q=r.components[p.c.id].current;return s+(q?Math.abs(q.value):0);},0)));
-  if(own.length>1&&total>TOTAL_PINS)warn("BOARD_OVERCURRENT","Entre todos los pines pasan "+mA(total)+". La placa admite "+mA(TOTAL_PINS)+" en total.",own.map(p=>p.c.id));
+  // Un ATmega328P limita la suma de todas; con `limits`, lo que se entrega y lo que se recibe van por separado
+  const sum=(r,f)=>own.reduce((s,p)=>{const q=r.components[p.c.id].current;return s+(q?f(q.value):0);},0),total=Math.max(...phases.map(r=>limits?Math.max(sum(r,v=>Math.max(0,v)),sum(r,v=>Math.max(0,-v))):sum(r,Math.abs)));
+  if(own.length>1&&total>most*(1+1e-6))warn("BOARD_OVERCURRENT","Entre todos los pines pasan "+mA(total)+". La placa admite "+mA(most)+" en total.",own.map(p=>p.c.id));
   const supply=Math.max(...phases.map(r=>r.source.current.value));
-  if(supply>USB)warn("BOARD_SUPPLY","El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
+  if(limits)for(const p of own){
+   const seenVolts=phases.map(r=>r.components[p.c.id].voltage).filter(Boolean).map(v=>v.value),v=seenVolts.find(x=>x>limits.pinVoltage.max+1e-6||x<limits.pinVoltage.min-1e-6);
+   if(v!==undefined)warn("PIN_OVERVOLTAGE","A "+p.c.reference.replace(/^pin /,"")+" le llegan "+String(Number(v.toPrecision(3))).replace(".",",")+" V, y los pines de esta placa admiten de 0 a "+rail+": se estropearía."+(v>0?" Baja la tensión con un divisor de resistencias.":" Revisa la polaridad."),[p.c.id]);
+  }
+  if(supply>supplied)warn("BOARD_SUPPLY",limits?"El circuito pide "+mA(supply)+" a los "+rail+" de la placa, y se recomienda no pasar de "+mA(supplied)+". Usa otra fuente para los motores y une los GND.":"El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
   const turning={};
   for(const s of servos){
    const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,pulse=i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];

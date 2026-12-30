@@ -4,6 +4,7 @@
  * Regla común: un trazo solo toca los terminales de su propio nodo eléctrico. Dos trazos de nodos distintos
  * pueden cruzarse en perpendicular, pero nunca se superponen ni pasan por encima de un componente.
  * El pin de una placa tiene un solo terminal (:0) y su id es "PIN9" o "PINA0". En el banco es un zócalo de la placa Arduino, que se
+ * (o de la Raspberry Pi Pico, si es "PINGP13") que se
  * dibuja junto a la protoboard en cuanto hay un pin; los bornes de la fuente pasan a ser sus 5 V y GND. En el esquema, una etiqueta.
  * Una pieza puede tener un tercer terminal, de control (:2): el cursor de un potenciómetro o la base de un transistor.
  */
@@ -38,6 +39,16 @@ function unoSockets(y){
   return[...DIGITAL.map((name,i)=>({name,x:right-(13-i)*p-(i<6?12:0),y:y+UNO.edge,top:true})),
     ...POWER.map((name,i)=>({name,x:right-5*p-20-(7-i)*p,y:bottom,top:false})),...ANALOG.map((name,i)=>({name,x:right-(5-i)*p,y:bottom,top:false}))];
 }
+
+/** Raspberry Pi Pico con el USB a la izquierda y los componentes a la vista: patillas 40 a 21 arriba y 1 a 20 abajo. */
+const PICO={x:18,width:655,height:196,pitch:31,edge:17};
+const PICO_TOP=["VBUS","VSYS","GND","3V3_EN","3V3","ADC_VREF","GP28","AGND","GP27","GP26","RUN","GP22","GND","GP21","GP20","GP19","GP18","GND","GP17","GP16"];
+const PICO_BOTTOM=["GP0","GP1","GND","GP2","GP3","GP4","GP5","GND","GP6","GP7","GP8","GP9","GND","GP10","GP11","GP12","GP13","GND","GP14","GP15"];
+function picoSockets(y){
+  const at=i=>PICO.x+42+i*PICO.pitch;
+  return[...PICO_TOP.map((name,i)=>({name,x:at(i),y:y+PICO.edge,top:true})),...PICO_BOTTOM.map((name,i)=>({name,x:at(i),y:y+PICO.height-PICO.edge,top:false}))];
+}
+const isPicoPort=id=>/^PINGP/.test(id);
 
 function layoutBench(components,wires,orientation="auto"){
   const vertical=orientation==="vertical";
@@ -74,8 +85,9 @@ function layoutBench(components,wires,orientation="auto"){
   const lane=new Map(nets.map((n,i)=>[n,i]));
   // Con placa Arduino, la protoboard se desplaza a su derecha. Los cables de la fila de abajo la rodean: un nivel y un canal por nodo.
   const topStep=9,level=n=>152+lane.get(n)*topStep,levels=152+nets.length*topStep;
-  const uno=ports.size?{...UNO,y:levels+14,sockets:unoSockets(levels+14)}:null,socket=name=>uno.sockets.find(q=>q.name===name);
-  const socketOf=t=>t==="SRC:0"?socket("5V"):t==="SRC:1"?socket("GND"):socket(idOf(t).slice(3));
+  const pico=[...ports].some(isPicoPort); // `uno` es la placa que haya; `kind` dice cuál
+  const uno=ports.size?{...(pico?PICO:UNO),kind:pico?"pico":"arduino",y:levels+14,sockets:(pico?picoSockets:unoSockets)(levels+14)}:null,socket=name=>uno.sockets.find(q=>q.name===name);
+  const socketOf=t=>t==="SRC:0"?socket(pico?"3V3":"5V"):t==="SRC:1"?socket("GND"):socket(idOf(t).slice(3));
   const below=[];if(uno)for(const t of [...SRC,...components.filter(c=>ports.has(c.id)).map(c=>c.id+":0")].map(t=>({n:find(t),q:socketOf(t)})).filter(t=>!t.q.top).sort((a,b)=>b.q.x-a.q.x))if(nets.includes(t.n)&&!below.includes(t.n))below.push(t.n);
   const left=uno?uno.x+uno.width+22+below.length*topStep:105,channel=n=>uno.x+uno.width+12+below.indexOf(n)*topStep,under=n=>uno.y+uno.height+12+below.indexOf(n)*topStep;
   const top0=vertical?left+13:152,step=Math.min(9,(BENCH.pitchU-2*BENCH.half-24)/nets.length);

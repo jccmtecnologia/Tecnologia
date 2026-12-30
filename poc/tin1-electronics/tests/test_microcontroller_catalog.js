@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const C=require("../motor/a1/placas.js");
 const profiles=C.listBoardProfiles();
-assert.equal(profiles.length,1,"A1.1 incorpora solo el perfil confirmado Arduino Uno Rev3");
+assert.deepEqual(profiles.map(p=>p.id),["arduino.uno.rev3","raspberrypi.pico"],"el primero sigue siendo Arduino Uno");
 const uno=profiles[0];
 assert.equal(uno.id,"arduino.uno.rev3");
 assert.equal(uno.cpu,"ATmega328P");
@@ -43,4 +43,11 @@ assert.ok(C.validateBoardProfile(badVoltage).diagnostics.some(d=>d.code==="INVAL
 const badSchema=JSON.parse(JSON.stringify(uno));
 badSchema.schemaVersion="99.0.0";
 assert.ok(C.validateBoardProfile(badSchema).diagnostics.some(d=>d.code==="UNSUPPORTED_SCHEMA_VERSION"));
-console.log("PASS: A1.1 catálogo, perfil Uno Rev3, capacidades, consultas, aislamiento y validaciones.");
+// Raspberry Pi Pico, según las hojas de datos de la placa y del RP2040
+const pico=C.getBoardProfile("raspberrypi.pico").profile;assert.deepEqual(C.validateBoardProfile(pico),{valid:true,diagnostics:[]});
+assert.deepEqual([pico.cpu,pico.logicVoltage.value,pico.memory.flashBytes,pico.memory.sramBytes,pico.memory.eepromBytes],["RP2040",3.3,2*1024*1024,264*1024,0]);
+assert.deepEqual(pico.pins.map(p=>p.name),[...Array(23).keys(),26,27,28].map(n=>"GP"+n));assert.deepEqual(pico.pins.filter(p=>p.capabilities.includes("analog-input")).map(p=>p.id),["GP26","GP27","GP28"]);
+assert.ok(pico.pins.every(p=>p.capabilities.includes("pwm-output")&&p.voltage.max===3.3));
+for(const l of [{},{...pico.limits,supply:0},{...pico.limits,pinVoltage:{min:4,max:1}},null])assert.ok(C.validateBoardProfile({...pico,limits:l}).diagnostics.some(d=>d.code==="INVALID_LIMITS"));
+assert.throws(()=>require("../motor/a1/ejecucion.js").create({program:require("../motor/a1/programa.js").check("void setup(){} void loop(){}").program,board:pico}),/solo tiene perfil/);
+console.log("PASS: A1.1 catálogo, perfiles Uno Rev3 y Raspberry Pi Pico, capacidades, consultas, aislamiento y validaciones.");
