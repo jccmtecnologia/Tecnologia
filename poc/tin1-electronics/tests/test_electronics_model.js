@@ -105,7 +105,7 @@ console.log("PASS: cálculo E1 en continua y alterna, diagnósticos y "+2*N+" re
 const expected={"tin1-ohm":0.06,"tin1-series":0.01875,"tin1-parallel":0.08727272727272727,"tin1-mixed-a":0.02586206896551724,"tin1-mixed-b":0.015047021943573664,"tin2-wave":0.06,"tin2-rlc-resonance":0.06,"tin2-rlc-inductive":0.05431889932850168,"tin2-rlc-capacitive":0.05410108536786789,"tin2-rlc-parallel":0.06};
 assert.deepEqual(M.listPresets().map(p=>p.id).slice(0,19),[...Object.keys(expected),"pror-led","pror-led-inverso","pror-led-paralelo","pror-pulsador","pror-ldr","pror-ntc","pror-potenciometro","pror-transistor","pror-sin-masa"]);
 assert.deepEqual(M.listPresets().map(p=>p.id).slice(19,29),["arduino-parpadeo","arduino-semaforo","arduino-pulsador","arduino-potenciometro","arduino-millis","arduino-ordenes","arduino-luz-nocturna","arduino-servo","prog-semaforo","prog-termostato"]);
-assert.deepEqual(M.listPresets().map(p=>p.id).slice(29),["pico-led","pico-semaforo","pico-5v","pico-divisor"]);
+assert.deepEqual(M.listPresets().map(p=>p.id).slice(29),["pico-led","pico-semaforo","pico-pulsador","pico-termostato","pico-5v","pico-divisor"]);
 const perfil=s=>require("../motor/a1/placas.js").getBoardProfile(M.boardOf(s.components).profile).profile;
 const solveBench=s=>!M.boardOf(s.components)?M.solve(s):M.link(s,perfil(s)).solve(M.boardOf(s.components).id==="pico"?M.handStates(s.components):null).result; // con Arduino, la placa está parada; en la Pico, lo elegido a mano
 for(const p of M.listPresets()){
@@ -126,7 +126,7 @@ for(let v=1;v<=1000;v++)for(const t of ["capacitor","inductor","resistor"]){cons
  assert.equal(M.boardOf([]),null);assert.equal(M.boardOf([uno]).volts,"5 V");assert.equal(M.boardOf([R,gp]).voltage,3.3);assert.equal("state" in uno,false);assert.equal(gp.state,"input");
  assert.equal(M.toCircuit({components:[gp],wires:[],sourceVoltage:9}).components[0].properties.voltage,3.3);
  for(const s of Object.keys(M.PIN_STATES)){gp.state=s;const f=M.open(M.save({components:[gp,R],wires:cab,name:"p"}).text);assert.equal(f.state.components[0].state,s);assert.equal(f.state.sourceVoltage,3.3);}
- assert.deepEqual(M.handStates([gp,R]).map(p=>[p.name,p.mode,p.level]),[["GP13","OUTPUT",0]]);
+ gp.state="low";assert.deepEqual(M.handStates([gp,R]).map(p=>[p.name,p.mode,p.level]),[["GP13","OUTPUT",0]]);
  for(const mal of [[gp,uno],[uno,gp],[M.makeComponent("pin","PINGP23")],[M.makeComponent("pin","PINGP29")]])assert.match(M.open(M.save({components:mal,wires:[],name:"p"}).text).message,/pin que esta placa no tiene/);
 }
 

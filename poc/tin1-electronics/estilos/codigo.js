@@ -1,4 +1,4 @@
-/* Generado con herramientas/estilos.js a partir de src/core. No lo edites. Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar. Huella: d9b54fc438e6 */
+/* Generado con herramientas/estilos.js a partir de src/core. No lo edites. Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar. Huella: 0681bc2a117b */
 (()=>{const s=document.createElement("style");s.textContent="/* Colores del código (src/core/js/codigo.js). Oscuros por defecto; los estilos claros llevan body.lt. */\nbody{--tk-k:#ff9bce;--tk-s:#a8e6a3;--tk-n:#9bd1ff;--tk-c:#bccadb;--tk-f:#dcbcff}\nbody.lt{--tk-k:#9d0058;--tk-s:#0b5528;--tk-n:#0a4a94;--tk-c:#46525f;--tk-f:#6226ab}\n.tk.k{color:var(--tk-k);font-weight:600}.tk.s{color:var(--tk-s)}.tk.n{color:var(--tk-n)}.tk.c{color:var(--tk-c);font-style:italic}.tk.f{color:var(--tk-f)}\n@media print{body{--tk-k:#9d0058;--tk-s:#0b5528;--tk-n:#0a4a94;--tk-c:#46525f;--tk-f:#6226ab}}";document.head.append(s)})();
 /*! Prism 1.30.0 · https://prismjs.com · copia fija de los archivos oficiales de npm (prismjs@1.30.0/components): core, clike, c, cpp, arduino, javascript, python, sql, iecst.
    Sin cambios. Para actualizarla: LICENCIAS_TERCEROS.md.
@@ -38,9 +38,9 @@ Prism.languages.iecst={comment:[{pattern:/(^|[^\\])(?:\/\*[\s\S]*?(?:\*\/|$)|\(\
 /* ===== Colores en el código que se muestra (con Prism) =====
    CODIGO.vigila('pre.code') colorea esos bloques y los vuelve a colorear cuando una simulación cambia su contenido.
    Solo envuelve trozos del texto en <span class="tk …">: no cambia el texto, los números de línea ni la línea marcada.
-   Lenguaje: el data-l más cercano (python, arduino, javascript, st, sql, pseudo; «no» para no colorear) o, si no lo hay, el que parece por su contenido. */
+   Lenguaje: el data-l más cercano (python, arduino, pico, javascript, st, sql, pseudo; «no» para no colorear) o, si no lo hay, el que parece por su contenido. */
 (()=>{
-const G=Prism.languages,NOM={st:'iecst',bloques:'',no:''};
+const G=Prism.languages,NOM={st:'iecst',pico:'python',bloques:'',no:''};
 G.insertBefore('python','boolean',{llamada:{pattern:/\b[A-Za-z_]\w*(?=\()/,alias:'function'}});
 /* pseudocódigo en español */
 G.pseudo={comment:/#.*/,string:/"[^"\n]*"|«[^»\n]*»/,keyword:/(^|[^\wáéíóúñ])(?:si no|si|repetir(?: hasta| mientras)?|veces|fin mientras|mientras|hacer|hasta|algoritmo|leer|escribir|para cada|para|fin|decir|mostrar|preguntar|encender|apagar|esperar)(?![\wáéíóúñ])/i,number:/\b\d+(?:[.,]\d+)?\b/};

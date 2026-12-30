@@ -77,6 +77,7 @@ function kept(old,now,where,missing){
  if(Array.isArray(old)){if(where.endsWith(".salida")){if(JSON.stringify(old)!==JSON.stringify(now))missing.push(where+": cambia la salida");return;}
   for(const x of old)if(typeof x==="object"){kept(x,now[0],where+"[]",missing);}else if(!Array.isArray(now)||!now.includes(x))missing.push(where+": falta "+x);return;}
  if(old&&typeof old==="object"){for(const k of Object.keys(old))if(!now||typeof now!=="object"||!(k in now))missing.push(where+"."+k+": falta");else kept(old[k],now[k],where+"."+k,missing);return;}
+ if(typeof old==="string"&&old.startsWith("enum: ")&&typeof now==="string"&&now.startsWith(old+", "))return; // una propiedad con lista de valores puede ganar alguno al final
  if(typeof old==="number"&&typeof now==="number"?Math.abs(old-now)>1e-7*Math.max(1,Math.abs(old)):old!==now)missing.push(where+": era "+old+" y es "+now);
 }
 const merge=(old,now)=>Array.isArray(old)?(typeof old[0]==="object"?old:[...new Set([...old,...now])]):old&&typeof old==="object"?{...Object.fromEntries(Object.keys(now).map(k=>[k,k in old?merge(old[k],now[k]):now[k]]))}:old;

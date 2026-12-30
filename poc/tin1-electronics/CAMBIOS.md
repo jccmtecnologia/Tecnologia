@@ -1,5 +1,13 @@
 # Cambios de EducAppMotor
 
+## 1.2.0 · 30 de diciembre de 2026
+
+Compatible con la 1.0.0 y la 1.1.0.
+
+- **MicroPython** (`motor/mp/micropython.js`): `MicroPython.check` y `MicroPython.create` comprueban y ejecutan programas para la Raspberry Pi Pico. Se maneja como `A1Runtime`, así que el puente vale para los dos. Tiene un estado más, `"done"`: el programa ha llegado al final.
+- **E1:** el pin admite un estado más, `pulldown`, al final de la lista. `BoardLink` lo usa con el modo `INPUT_PULLDOWN`.
+- El paquete pasa de 143 a unos 200 KB.
+
 ## 1.1.0 · 30 de diciembre de 2026
 
 Compatible con la 1.0.0: con Arduino Uno, las lecturas y los avisos son los mismos.

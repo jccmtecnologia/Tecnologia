@@ -31,7 +31,7 @@ const CATALOG={
  // Servo: los dos primeros terminales lo alimentan y el tercero recibe la señal. El ángulo no es eléctrico: lo da quien genera la señal
  servo:{label:"Servo",terminals:[...two("+","−","positive","negative"),{name:"Señal",role:"control"}],modelId:"servo.basic",modes:["dc"],properties:{}},
  // Pin de una placa alimentada por la fuente principal. Un solo terminal: el otro extremo es la propia placa (su positivo o su GND)
- pin:{label:"Pin",terminals:[{name:"Pin",role:"signal"}],modelId:"board.pin",modes:["dc"],properties:{state:{type:"enum",values:["input","pullup","high","low"],label:"el estado del pin"}}},
+ pin:{label:"Pin",terminals:[{name:"Pin",role:"signal"}],modelId:"board.pin",modes:["dc"],properties:{state:{type:"enum",values:["input","pullup","high","low","pulldown"],label:"el estado del pin"}}},
  motor:{label:"Motor",terminals:two("+","−"),modelId:"motor.resistive",modes:["dc"],properties:{ratedVoltage:{...positive("la tensión nominal"),unit:"V"},ratedCurrent:{...positive("la corriente nominal"),unit:"A"}}}
 };
 const freeze=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==="object")freeze(v)});return Object.freeze(o)};

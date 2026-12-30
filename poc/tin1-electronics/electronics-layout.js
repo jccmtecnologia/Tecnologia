@@ -355,7 +355,7 @@ function layoutSchematic(components,wires){
   return{symbols,lines,dots,opens,source,width:right+110,height:bottom+60};
 }
 
-const api={connectivity,layoutBench,layoutSchematic};
+const api={PICO_TOP,PICO_BOTTOM,connectivity,layoutBench,layoutSchematic};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 root.ElectronicsLayout=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

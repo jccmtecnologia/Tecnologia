@@ -3,7 +3,7 @@
  * Puente entre los dos motores: une los pines de una placa (A1) con un circuito (E1). Es lo único que conoce a los dos.
  *
  *   const union = BoardLink.create({circuit, board});   // circuit: contrato E1, con componentes `pin` y metadata.pin = "D9", "A0"…
- *   const {result, volts, servos, diagnostics} = union.solve(pines);   // pines: A1Runtime…pinStates(), o null con la placa parada
+ *   const {result, volts, servos, diagnostics} = union.solve(pines);   // pines: A1Runtime…pinStates() o MicroPython…pinStates(), o null con la placa parada
  *   const ahora = union.advance(programa, {micros});                   // ejecuta el programa y calcula el circuito a la vez
  *
  * La fuente principal del circuito es la salida de la placa: 5 V, o 3,3 V si es su tensión de trabajo.
@@ -15,7 +15,7 @@
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="1.1.0";
+const VERSION="1.2.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
@@ -47,7 +47,7 @@ function create({circuit,board}){
   const duty=now.map(p=>p.mode!=="OUTPUT"?null:p.tone!==null&&p.tone!==undefined?.5:p.duty);
   const cuts=[...new Set([0,...duty.filter(d=>d!==null&&d>0&&d<1),1])].sort((a,b)=>a-b),phases=[],weights=[];
   for(let k=1;k<cuts.length;k++){
-   phases.push(fixed(now.map((p,i)=>p.mode==="INPUT_PULLUP"?"pullup":p.mode!=="OUTPUT"?"input":(duty[i]===null?p.level:cuts[k-1]<duty[i])?"high":"low")));weights.push(cuts[k]-cuts[k-1]);
+   phases.push(fixed(now.map((p,i)=>p.mode==="INPUT_PULLUP"?"pullup":p.mode==="INPUT_PULLDOWN"?"pulldown":p.mode!=="OUTPUT"?"input":(duty[i]===null?p.level:cuts[k-1]<duty[i])?"high":"low")));weights.push(cuts[k]-cuts[k-1]);
   }
   const failed=phases.find(r=>!r.ok);
   if(failed)return{result:failed,volts:Object.fromEntries(own.map(p=>[p.name,0])),servos:Object.fromEntries(servos.map(s=>[s.c.id,{angle:null,powered:false}])),diagnostics:failed.diagnostics};
