@@ -25,13 +25,14 @@ function scratch(){const o=el('div'),d=el('details'),m=el('div','bp-sc');m.tabIn
  w.href='https://scratch.mit.edu/projects/editor/';w.target='_blank';w.rel='noopener noreferrer';const n=el('p','bp-nota','Para seguir el programa en Scratch, descárgalo y allí elige Archivo → Cargar desde tu ordenador. Hace falta un ordenador o una tableta. ');n.append(w);o.append(b,n,d);return o}
 function articulo(L,n){const a=el('article','bp-l'),cab=el('div','bp-cab');a.dataset.l=L;cab.append(el('h3','',n));a.append(cab);const W=ED&&ED.w&&ED.w.L===L;
  if(TX.includes(L)){const b=el('button','btn bp-escr',W?'Terminar de escribir':`Escribir en ${n.replace(' (C++)','')}`);b.type='button';b.addEventListener('click',()=>W?termina():empieza(L));cab.append(b)}
- if(L==='bloques'&&ED){a.classList.add('bp-edi');a.classList.toggle('bp-par',Boolean(ED.w));const h=el('div');a.append(h);editor(h);return a}
+ if(L==='bloques'&&ED){a.classList.add('bp-edi');a.classList.toggle('bp-par',Boolean(ED.w));const h=el('div');cab.append(modos());a.append(h);if(modo==='arrastrar')arrastra(h);else editor(h);return a}
  if(W){a.classList.add('bp-edi','bp-par');a.append(escritor())}else a.append(L==='bloques'?bloques():L==='scratch'?scratch():texto(L));if(L==='scratch')return a;
  if(L==='st'){a.append(el('p','bp-nota',BP.conST(P)?'Un autómata repite el programa entero en cada ciclo, muchas veces por segundo. Por eso no se para a esperar: cada bloque es un paso del CASE y el tiempo lo cuenta un temporizador TON.':'El robot no tiene versión en ST: aquí solo hay programas para entradas y salidas de un autómata. Elige un semáforo o un termostato.'));if(!BP.conST(P))return a}
  if(L!=='bloques'){const d=el('details'),pre=el('pre','',BP.apoyo(P,L,A).join('\n'));pre.tabIndex=0;d.append(el('summary','','Ver las órdenes de apoyo'),pre);const b=el('button','btn bp-copiar','Copiar el programa completo');b.type='button';b.addEventListener('click',()=>copia(L,n));if(L!=='st')a.append(d);a.append(b);if(L==='arduino'&&P.e!=='robot'){const x=el('a','btn','Abrir en el banco electrónico');x.href=banco();x.target='_blank';x.rel='noopener';x.id='bpBanco';a.append(' ',x,el('p','bp-nota',P.e==='semaforo'?'Allí el semáforo son tres LED y el botón lo pulsas tú mientras funciona.':'Allí el calefactor es un LED y la temperatura se cambia con un potenciómetro.'))}}return a}
 /** Dibuja los lenguajes. Mientras se escribe, el cuadro de texto se queda donde está. */
 function escribe(){caja.hidden=!ED;const v=BP.LENG.filter(([L])=>vis.has(L)),c=$('bpCods'),W=ED&&ED.w&&c.querySelector(`.bp-l[data-l=${ED.w.L}] .bp-ta`)?ED.w.L:null;
- if(W&&[...c.children].map(x=>x.dataset.l).join()===v.map(x=>x[0]).join()){v.forEach(([L,n],i)=>{if(L!==W)c.children[i].replaceWith(articulo(L,n))});c.querySelectorAll(`.bp-l[data-l=${W}] pre:not(.bp-num)`).forEach(p=>{p.textContent=BP.apoyo(P,W,A).join('\n')});const x=$('bpBanco'),p=c.querySelector('.bp-tx');if(x)x.href=banco();if(p.dataset.f!==ED.f.map(q=>q.n).join())p.replaceWith(piezasTexto());numeros()}else c.replaceChildren(...v.map(([L,n])=>articulo(L,n)));marca()}
+ const G=hayArr();
+ if((W||G)&&[...c.children].map(x=>x.dataset.l).join()===v.map(x=>x[0]).join()){v.forEach(([L,n],i)=>{if(L!==W&&!(G&&L==='bloques'))c.children[i].replaceWith(articulo(L,n))});if(W){c.querySelectorAll(`.bp-l[data-l=${W}] pre:not(.bp-num)`).forEach(p=>{p.textContent=BP.apoyo(P,W,A).join('\n')});const x=$('bpBanco'),p=c.querySelector('.bp-tx');if(x)x.href=banco();if(p.dataset.f!==ED.f.map(q=>q.n).join())p.replaceWith(piezasTexto());numeros()}}else c.replaceChildren(...v.map(([L,n])=>articulo(L,n)));if(hayArr())arr.pon(ED.b,ED.f);marca()}
 const copia=(L,n)=>portapapeles(BP.completo(P,L,A),`Programa en ${n} copiado${L==='st'?'':', con sus órdenes de apoyo'}.`);
 /** Dirección del banco electrónico con el circuito y el programa, que va detrás de # y no llega al servidor. */
 const banco=()=>`../../poc/tin1-electronics/?montaje=prog-${P.e}#codigo=`+btoa(String.fromCharCode(...new TextEncoder().encode(BP.completo(P,'arduino',A,true)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -85,6 +86,13 @@ function mete(k,dato){const t=area(),L=ED.w.L,py=L==='python',u=uni(L),H='bp_hue
  t.value=v;t.focus();t.setSelectionRange(d,z);cambiado()}
 const apunta=t=>{ED.hist.push({b:ED.b,f:ED.f,w:ED.w&&{L:ED.w.L,t:t??ED.w.t}});if(ED.hist.length>50)ED.hist.shift()};
 const avisa=t=>{$('bpCopia').textContent='';setTimeout(()=>{$('bpCopia').textContent=t},30)};
+/* arrastrar: la zona de Blockly se crea una vez y se conserva mientras se edita el mismo escenario */
+let arr=null,modo=Q.get('bloques')==='botones'?'botones':'arrastrar';
+/** Botones para cambiar entre arrastrar y los botones. */
+function modos(){const g=el('div','bp-modo');g.setAttribute('role','group');g.setAttribute('aria-label','Cómo se ponen los bloques');[['arrastrar','Arrastrar'],['botones','Con botones']].forEach(([m,t])=>{const b=el('button','btn',t);b.type='button';b.dataset.m=m;b.setAttribute('aria-pressed',modo===m);b.addEventListener('click',()=>{if(modo===m)return;modo=m;escribe();$('bpCods').querySelector(`.bp-modo [data-m=${m}]`)?.focus()});g.append(b)});return g}
+function arrastra(h){if(window.Blockly){if(!arr||arr.e!==ED.e)arr=BP_ARRASTRA.crea({e:ED.e,di:avisa,deshaz:()=>bDes.click(),cambia:(b,f)=>{apunta();ED.b=b;ED.f=f;ED.aqui=null;copiaTexto();propio()}});h.append(arr.host);return}
+ h.append(el('p','bp-nota','Preparando los bloques…'));BP_ARRASTRA.carga().then(si=>{if(!si&&modo==='arrastrar'){modo='botones';avisa('Los bloques para arrastrar no se han podido descargar. Puedes seguir con los botones.')}if(h.isConnected)escribe()})}
+const hayArr=()=>Boolean(ED&&arr&&arr.e===ED.e&&modo==='arrastrar'&&arr.host.isConnected);
 function editor(h){ed=BP_EDITOR.crea(h,{e:ED.e,b:ED.b,f:ED.f,ini:P.b.slice(0,P.fijas).map(x=>x.v),aqui:ED.aqui,di:avisa,cambia:(b,f,foco,aqui)=>{const m=BPE.falla(b,f);if(m){avisa(m.m);escribe();ed.foco(foco);return}apunta();ED.b=b;ED.f=f;ED.aqui=aqui||null;copiaTexto();propio();ed.foco(foco)}})}
 /** Los bloques han cambiado: el texto que se estaba escribiendo se vuelve a sacar de ellos. */
 function copiaTexto(t){if(!ED.w)return;P=BPE.programa(ED.e,ED.b,ED.f);const w=ED.w;w.t=t??generado(w.L);w.bien=w.t;w.error=null;relee();const a=area();if(a)a.value=w.t}
@@ -107,7 +115,7 @@ bCom.addEventListener('click',()=>{$('bpComp').click();$('bpResul').scrollIntoVi
 const ini=()=>({id:null,s:{luz:null,seg:0,x:0,y:0,r:0,choca:false,cal:false,temp:A.inicio??0},v:{}});
 /** La flecha del dibujo de Scratch, a la altura del bloque que acaba de ejecutarse. */
 function flecha(){const m=document.querySelector('.bp-sc'),f=m&&m.querySelector('.bp-fle');if(!f)return;const g=m.querySelector('g.on');f.hidden=!g;if(g)f.style.top=g.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop+'px'}
-function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});flecha();
+function marca(){const id=k<0?null:R.pasos[k].id;document.querySelectorAll('#bpCods [data-id]').forEach(e=>{const y=e.dataset.id===id;e.classList.toggle('on',y);if(y)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});flecha();if(hayArr())arr.marca(id);
  if(!ED||!ED.w)return;const n=$('bpCods').querySelector('.bp-num'),l=id===null||ED.w.error?0:lineasDe().get(id)||0;if(n)[...n.children].forEach((x,i)=>x.classList.toggle('aho',i+1===l));else area()?.ahora(l)}
 /* esperas: al ejecutar, un paso que dura segundos se ve segundo a segundo. van: segundos que lleva esa espera, o -1 */
 let van=-1;

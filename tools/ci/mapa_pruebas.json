@@ -89,7 +89,8 @@
     "test_build_seguro",
     "test_electronics_model",
     "test_banco_prog",
-    "test_codigo"
+    "test_codigo",
+    "test_banco_arrastrar"
   ],
   "suite_tests": [
     {
@@ -698,6 +699,13 @@
       "id": "test_codigo",
       "path": "tools/test_codigo.py",
       "scope": "Colores del código (Prism): licencia, fuentes, texto intacto, lenguaje y contraste en los laboratorios y herramientas que lo usan",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_banco_arrastrar",
+      "path": "tools/test_banco_arrastrar.py",
+      "scope": "Banco de programación virtual: bloques que se arrastran (Blockly), con ratón, dedo y teclado",
       "required": true,
       "dependencies": []
     }
@@ -1708,6 +1716,7 @@
       ],
       "tests": [
         "test_banco_prog",
+        "test_banco_arrastrar",
         "test_codigo",
         "test_func",
         "test_backup",
@@ -1856,7 +1865,8 @@
     ],
     "TECDD": [
       "test_tecd_pry",
-      "test_codigo"
+      "test_codigo",
+      "test_banco_arrastrar"
     ],
     "DESD": [
       "test_desd_aul",

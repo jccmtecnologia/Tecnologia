@@ -32,6 +32,16 @@
       "descripcion": "Permite usar, copiar y modificar scratchblocks si se conserva su aviso de autoría, que va incluido en su archivo."
     },
     {
+      "nombre": "Blockly 13.5.1",
+      "url": "https://www.blockly.com/",
+      "descripcion": "Software libre de los bloques que se arrastran. © Google LLC y otros."
+    },
+    {
+      "nombre": "Licencia de Blockly (Apache 2.0)",
+      "url": "https://cdn.jsdelivr.net/npm/blockly@13.5.1/LICENSE",
+      "descripcion": "Permite usar, copiar y modificar Blockly si se conservan su licencia y sus avisos, que van incluidos en su archivo."
+    },
+    {
       "nombre": "Scratch",
       "url": "https://scratch.mit.edu/",
       "descripcion": "Página oficial de Scratch, un proyecto de la Scratch Foundation. EducAPP no tiene relación con ella."

@@ -20,6 +20,7 @@
   "retos.js",
   "escenas.js",
   "editor.js",
+  "arrastrar.js",
   "pantalla.js"
  ],
  "styles": [
