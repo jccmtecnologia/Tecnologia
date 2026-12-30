@@ -118,7 +118,7 @@ function drawPico(g,{x,y,width:w,height:h,sockets}){
  g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb pico-pcb"}),el("rect",{x:x-8,y:mid-24,width:50,height:48,rx:3,class:"uno-metal"}),el("rect",{x:x+118,y:mid-13,width:34,height:26,rx:4,class:"uno-metal"}),el("circle",{cx:x+135,cy:mid,r:7,fill:"#f4f7f9",stroke:"#7c878f"}),el("circle",{cx:x+66,cy:mid-16,r:6,fill:"#7dff8a","fill-opacity":boardLed?1:.15,stroke:"#0c4a29","data-uno-led":boardLed?"on":"off"}),el("text",{x:x+77,y:mid-12,fill:"#dff3e4","font-size":11},"LED"),
   el("rect",{x:x+290,y:mid-27,width:54,height:54,rx:4,class:"uno-chip"}),el("text",{x:x+317,y:mid+4,"text-anchor":"middle",fill:"#c9d3d9","font-size":11},"RP2040"),el("text",{x:x+390,y:mid-2,fill:"#fff","font-size":17,"font-weight":700},"Raspberry Pi Pico"),el("text",{x:x+390,y:mid+17,fill:"#dff3e4","font-size":12},"placa virtual, a 3,3 V"),strip(row(true)),strip(row(false)));
  for(const s of sockets){const on=pins.includes(s.name)||s.name==="3V3"||s.name==="GND";
-  g.append(el("circle",{cx:s.x,cy:s.y,r:5,class:"uno-hole"}),el("text",{x:s.x,y:s.y+(s.top?28:-20),"text-anchor":"middle",class:"uno-label pico-label"+(on?"":" off")},short[s.name]||s.name))}
+  g.append(el("circle",{cx:s.x,cy:s.y,r:5,class:"uno-hole"}),el("text",{x:s.x,y:s.y+(s.top?28:-20),"text-anchor":"middle",class:"uno-label pico-label"+(on?"":" off"),...((short[s.name]||s.name).length>3?{textLength:27,lengthAdjust:"spacingAndGlyphs"}:{})},short[s.name]||s.name))}
 }
 /** Pin en uso: su número en la placa, para elegirlo, y una luz con su estado (roja, salida; azul, entrada). */
 function pinMark(c,{x,y},top){

@@ -149,7 +149,7 @@ function drawPico(g){
  g.append(svg("rect",{x:6,y:6,width:668,height:208,rx:14,class:"v-pcb v-pico"}),svg("rect",{x:-4,y:84,width:52,height:52,rx:4,class:"v-metal"}),svg("rect",{x:270,y:80,width:60,height:60,rx:4,class:"v-chip"}),svg("text",{x:300,y:115,class:"v-chiptext","text-anchor":"middle"},"RP2040"),svg("text",{x:380,y:108,class:"v-name"},"Raspberry Pi Pico"),svg("text",{x:380,y:128,class:"v-small"},"placa virtual, a 3,3 V"));
  const row=(names,up)=>names.forEach((name,i)=>{
   const x=34+i*32,y=up?28:192,own=kit.board.pins.some(p=>p.name===name),box=svg("rect",{x:x-10,y:y-10,width:20,height:20,rx:4,class:"v-pin"}),fill=svg("rect",{x:x-7.5,y:y-7.5,width:15,height:15,rx:3,class:"v-fill"}),tip=svg("title",{}),n=svg("g",own?{"data-pin":name}:{opacity:.45});
-  n.append(box,...(own?[fill]:[]),svg("text",{x,y:up?y+25:y-16,class:"v-label v-gp","text-anchor":"middle"},{"3V3_EN":"EN",ADC_VREF:"REF"}[name]||name),tip);g.append(n);if(own)pinNodes.set(name,{n,fill,tip});
+  n.append(box,...(own?[fill]:[]),svg("text",{x,y:up?y+25:y-16,class:"v-label v-gp","text-anchor":"middle",...(name.length===4?{textLength:28,lengthAdjust:"spacingAndGlyphs"}:{})},{"3V3_EN":"EN",ADC_VREF:"REF"}[name]||name),tip);g.append(n);if(own)pinNodes.set(name,{n,fill,tip});
  });
  row(ElectronicsLayout.PICO_TOP,true);row(ElectronicsLayout.PICO_BOTTOM,false);
  g.append(svg("circle",{id:"vLed",cx:84,cy:88,r:8,class:"v-led"}),svg("text",{x:98,y:93,class:"v-small"},"LED"));
