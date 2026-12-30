@@ -1,6 +1,6 @@
 # Banco de programación virtual · fases 1 a 4
 
-Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript y texto estructurado (ST) y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques o escribiendo código y resolver ocho retos. Se publica en `/herramientas/programacion/`.
+Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), MicroPython para Raspberry Pi Pico, JavaScript y texto estructurado (ST) y lo ejecuta paso a paso en un semáforo, un robot o un termostato. También permite crear programas con bloques o escribiendo código y resolver ocho retos. Se publica en `/herramientas/programacion/`.
 
 | Archivo | Contenido |
 |---|---|
@@ -10,7 +10,7 @@ Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript
 | `arrastrar.js` | Editor con bloques que se arrastran, con Blockly (`src/core/vendor/blockly.js`), que se descarga al editar |
 | `programas.js` | Los seis ejemplos y sus ajustes |
 | `editable.js` | Programas propios, sin página: piezas, límites, enlace, mover y borrar |
-| `lector.js` | Lee el código escrito a mano en Python, Arduino o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
+| `lector.js` | Lee el código escrito a mano en Python, Arduino, MicroPython o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
 | `src/core/js/editor.js` | Cuadro donde se escribe el código, con CodeMirror (`src/core/vendor/codemirror.js`), común a los laboratorios que lo usan. Se descarga al pulsar «Escribir»; si no se puede, queda un cuadro de texto normal que hace lo mismo |
 | `retos.js` | Los ocho retos y sus condiciones, que se comprueban ejecutando el programa |
 | `editor.js`, `escenas.js`, `pantalla.js`, `panel.html`, `programacion.css` | Editor, dibujos y página |
@@ -18,7 +18,7 @@ Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript
 
 ## Enlaces
 
-`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,scratch,python,arduino,javascript,st`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
+`?programa=<id>`, `?reto=<id>` y `&lenguajes=bloques,scratch,python,arduino,pico,javascript,st` y `&placa=arduino|pico|dos`. Los `id` son públicos y no cambian; `tools/test_banco_prog.py` comprueba los que usan los laboratorios.
 
 Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al abrirlo se reconstruye pieza a pieza: lo desconocido se descarta y hay un máximo de 60 bloques, cuatro niveles, cuatro funciones y 2000 pasos. Los enlaces anteriores a la fase 4 siguen valiendo.
 
@@ -56,6 +56,16 @@ Es la forma normal de editar con bloques. El editor con botones (`editor.js`) si
 
 En la CI lo revisa y ejecuta `tools/sb3_mini.py`, escrito aparte del generador. El 29-12-2026 se comprobó además con el motor real (`@scratch/scratch-vm` 16.1.0): 2018 proyectos dieron la salida del banco, y tres se abrieron en el editor real (`@scratch/scratch-gui` 16.1.0). Es una comprobación manual: esas piezas tienen licencia AGPL y no están en el repositorio. Hay que repetirla si cambia `sb3.js` o `scratch.js`. **No se ha probado subiéndolo a la web de Scratch ni en una tableta.**
 
+## Placa: Arduino Uno o Raspberry Pi Pico
+
+El selector «Placa» elige qué versión se compara: Arduino, Pico o las dos. En la dirección, `placa` manda sobre `lenguajes`: con `lenguajes=bloques,arduino&placa=pico` sale la Pico. Sin `placa`, decide la lista de lenguajes y, si no nombra ninguna, Arduino.
+
+- El lenguaje `pico` es el Python del banco con dos cambios: las luces son pines con nombre (`VERDE`, `AMBAR`, `ROJO`) y las órdenes de apoyo usan `machine.Pin`. Lo lee el mismo lector.
+- Pines (`BP.PINES`): LED en GP13, GP14 y GP15; botón en GP2, con la resistencia interna; potenciómetro en GP26. El calefactor es `Pin("LED")`, el LED de la placa en todos los modelos.
+- «Copiar para montarlo» da `BP.completo(P, 'pico', A, true)`, que lee el botón y el potenciómetro de verdad.
+- En la CI se ejecuta con `tools/pico_mini.py`, un sustituto del módulo `machine` escrito aparte del generador. El 30-12-2026 se ejecutaron además 493 programas con MicroPython 1.22.1 para Linux y ese mismo sustituto: misma salida en todos. Es una comprobación manual; hay que repetirla si cambia el generador. **No se ha probado en una Pico real.**
+- El banco electrónico todavía no tiene la Pico.
+
 ## Paso al banco electrónico
 
 «Abrir en el banco electrónico» lleva el programa de Arduino a `poc/tin1-electronics/` con el montaje `prog-semaforo` o `prog-termostato`. En esa versión el botón se lee en el pin 2 y la temperatura, en un potenciómetro en A0 (de 10 a 30 °C).
@@ -66,6 +76,6 @@ Cada paso dura lo que marca «Velocidad», salvo las esperas: «esperar 5» dura
 
 ## Límites
 
-Solo números enteros. El botón, el robot y la temperatura están simulados, también en el programa copiado. No se ha probado en una placa Arduino real.
+Solo números enteros. El botón, el robot y la temperatura están simulados, también en el programa copiado. No se ha probado en una placa Arduino ni en una Raspberry Pi Pico reales.
 
 **Prueba:** `python3 build.py && python3 tools/test_banco_prog.py`. Ejecuta los programas copiables y 420 programas al azar en los lenguajes reales, y comprueba el lector con más de 4000 textos generados, código con otras formas de escribir, errores típicos y textos sin sentido. Un ejemplo nuevo necesita su caso en la función `modelo` de la prueba, y un reto nuevo, una solución y un intento fallido.

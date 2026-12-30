@@ -14,7 +14,8 @@
 </section>
 <section class="panel active" id="codigo">
 <h2>El mismo programa en cada lenguaje</h2>
-<p>La línea marcada con ▶ es la que acaba de ejecutarse. Elige qué lenguajes quieres comparar.</p>
+<p>La línea marcada con ▶ es la que acaba de ejecutarse. Elige la placa y los lenguajes que quieres comparar.</p>
+<div class="bp-top bp-placa"><label for="bpPlaca">Placa</label><select id="bpPlaca"><option value="arduino">Arduino Uno</option><option value="pico">Raspberry Pi Pico</option><option value="dos">Las dos, para compararlas</option></select></div>
 <div class="bp-leng" id="bpLeng" role="group" aria-label="Lenguajes que se muestran"></div>
 <div class="bp-herr" id="bpPropio" hidden><button type="button" class="btn primary" id="bpComp2">Comprobar el reto</button><button type="button" class="btn" id="bpDes">Deshacer</button><button type="button" class="btn" id="bpVacia">Vaciar</button><button type="button" class="btn" id="bpEnlace">Copiar enlace a mi programa</button></div>
 <div class="bp-barra"><span id="bpMini" aria-hidden="true"></span><button type="button" class="btn primary" id="bpNext2">Paso siguiente</button></div>
@@ -30,6 +31,7 @@
 <li><b>Guardar un dato:</b> Arduino pide el tipo (<code>int</code>) y JavaScript, <code>let</code>. Python no pide nada.</li>
 <li><b>Scratch:</b> no tiene «repetir mientras»: se usa «repetir hasta que» con la condición contraria. Tampoco tiene ≤, ≥ ni ≠, y para contar las vueltas hace falta una variable.</li>
 <li><b>Arduino:</b> <code>setup()</code> se hace una vez y <code>loop()</code> se repite sin fin. Aquí el programa va en <code>setup()</code> para que acabe, como en los demás lenguajes. En un Arduino Uno, un <code>int</code> llega como mucho a 32 767.</li>
+<li><b>Raspberry Pi Pico:</b> se programa en MicroPython, un Python para microcontroladores. No tiene <code>setup()</code> ni <code>loop()</code>: el programa empieza por la primera línea. Sus pines trabajan a 3,3 V; los de un Arduino Uno, a 5 V. No es lo mismo que una Raspberry Pi 4 o 5, que son ordenadores con Linux.</li>
 <li><b>ST (texto estructurado):</b> es uno de los lenguajes de los autómatas programables. Asigna con <code>:=</code>, avanza por pasos con <code>CASE</code> y mide el tiempo con temporizadores.</li>
 <li><b>JavaScript:</b> hay que escribir <code>await</code> para que el programa espere antes de seguir. Además, multiplicar 0 por un número negativo se muestra como <code>-0</code>.</li>
 <li><b>Usar una función propia:</b> en Python, para cambiar dentro de ella una variable del programa hay que escribir antes <code>global</code>. En Arduino y JavaScript, la variable se crea arriba del todo.</li>
@@ -37,7 +39,8 @@
 <h3>Qué es real y qué está simplificado</h3>
 <ul class="bp-dif">
 <li>Órdenes como <code>encender</code> o <code>avanzar</code> no vienen con el lenguaje: están en las «órdenes de apoyo». El programa que se copia las lleva y escribe en pantalla lo que hace.</li>
-<li>El botón, el robot y la temperatura están simulados también en el programa copiado. En una placa Arduino solo se encienden de verdad las salidas: 11, 12 y 13 en los semáforos y 13 en los termostatos.</li>
+<li>El botón, el robot y la temperatura están simulados también en el programa copiado. En una placa Arduino solo se encienden de verdad las salidas: 11, 12 y 13 en los semáforos y 13 en los termostatos. En una Raspberry Pi Pico, GP13, GP14 y GP15, y el LED de la placa.</li>
+<li><b>«Copiar para montarlo»</b>, en la Raspberry Pi Pico, da otra versión que lee un botón o un potenciómetro de verdad. No se ha probado en una placa real.</li>
 <li><b>Scratch:</b> los bloques se dibujan con los colores de alto contraste. Esta página no es de Scratch ni tiene relación con la Scratch Foundation.</li>
 <li><b>Escribir código:</b> el banco reconoce una parte de cada lenguaje: sus órdenes, números enteros, sumas, restas y multiplicaciones, <code>if</code>, <code>while</code>, <code>for</code> y funciones sin datos. No hay textos, listas, decimales ni divisiones.</li>
 <li><b>Tu programa:</b> no se guarda en ningún sitio. Va dentro de la dirección de la página: copia el enlace para conservarlo o compartirlo. Los comentarios que escribas no van en el enlace.</li>
