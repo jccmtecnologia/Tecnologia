@@ -415,7 +415,9 @@
   "VOID_VALUE",
   "VOLTMETER_FLOATING",
   "WIRE_LOOP",
-  "WIRE_NOT_FOUND"
+  "WIRE_NOT_FOUND",
+  "INVALID_LIMITS",
+  "PIN_OVERVOLTAGE"
  ],
  "formas": {
   "calculo": {

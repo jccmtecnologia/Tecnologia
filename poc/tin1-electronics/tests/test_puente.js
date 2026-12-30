@@ -106,4 +106,19 @@ assert.deepEqual(Programs.list().map(p=>p.id).sort(),M.listPresets().map(p=>p.id
  const c=P.check("void setup(){pinMode(9,OUTPUT);}\nvoid loop(){digitalWrite(9,HIGH);digitalWrite(9,LOW);}"),r=R.create({program:c.program,board}),st=M.buildPreset("arduino-potenciometro"),link=M.link(st,board);let n=0;const t=process.hrtime.bigint();
  while(r.cycles<16e6*.1){link.solve(r.pinStates());r.advance({micros:1e5,stopOnPinChange:true});n++;}assert.ok(n>5000);const ms=Number(process.hrtime.bigint()-t)/1e6;assert.ok(ms<3000,n+" cambios en "+ms+" ms");
 }
+// Raspberry Pi Pico: 3,3 V, pull-up de 65 kΩ y límites propios
+{
+ const pico=require("../motor/a1/placas.js").getBoardProfile("raspberrypi.pico").profile,une=(c,w)=>M.link({components:c,wires:w},pico),gp=n=>part("pin","PINGP"+n),aviso=(o,c)=>o.diagnostics.find(d=>d.code===c)?.message;
+ let o=une([gp(13),part("resistor","R1",220),part("led","D1","rojo")],[w("PINGP13:0","R1:0"),w("R1:1","D1:0"),w("D1:1","SRC:1")]).solve([out("GP13",1)]);near(o.result.components.D1.current.value,(3.3-1.8)/220,1e-6,"LED a 3,3 V");assert.deepEqual(codes(o),[]);
+ o=une([gp(2),part("resistor","R1",10000)],[w("PINGP2:0","R1:0"),w("R1:1","SRC:1")]).solve([inp("GP2","INPUT_PULLUP")]);near(o.volts.GP2,3.3*10/75,1e-9,"pull-up de la Pico");
+ const pila=v=>une([part("supply","F1",v),part("resistor","R1",1000),gp(2)],[w("F1:0","R1:0"),w("R1:1","PINGP2:0"),w("F1:1","SRC:1")]).solve([inp("GP2")]);
+ assert.match(aviso(pila(5),"PIN_OVERVOLTAGE"),/A GP2 le llegan 5 V.*0 a 3,3 V/);assert.deepEqual([3.3,3.6].map(v=>aviso(pila(v),"PIN_OVERVOLTAGE")),[undefined,undefined]);assert.ok(aviso(pila(3.7),"PIN_OVERVOLTAGE"));
+ const alreves=une([part("supply","F1",3),gp(2)],[w("F1:1","PINGP2:0"),w("F1:0","SRC:1")]).solve([inp("GP2")]);assert.match(aviso(alreves,"PIN_OVERVOLTAGE"),/polaridad/);
+ const carga=(n,r,nivel)=>une([...Array.from({length:n},(_,i)=>gp(i)),...Array.from({length:n},(_,i)=>part("resistor","R"+i,r))],Array.from({length:n},(_,i)=>[w("PINGP"+i+":0","R"+i+":0"),w("R"+i+":1",nivel(i)?"SRC:1":"SRC:0")]).flat()).solve(Array.from({length:n},(_,i)=>out("GP"+i,nivel(i)?1:0)));
+ assert.deepEqual(codes(carga(1,330,()=>1)),[]);assert.match(aviso(carga(1,220,()=>1),"PIN_OVERCURRENT"),/12 mA/);assert.match(aviso(carga(1,50,()=>1),"PIN_BURNT"),/50 mA/);
+ assert.deepEqual(codes(carga(5,330,()=>1)),[]);assert.match(aviso(carga(6,330,()=>1),"BOARD_OVERCURRENT"),/60 mA.*50 mA en total/);assert.deepEqual(codes(carga(10,330,i=>i%2)),[],"lo que entrega y lo que recibe se cuentan aparte");
+ o=une([gp(0),part("resistor","R1",10)],[w("SRC:0","R1:0"),w("R1:1","SRC:1")]).solve(null);assert.match(aviso(o,"BOARD_SUPPLY"),/3,3 V de la placa.*300 mA/);
+ // Arduino Uno no cambia: 35 kΩ y sin aviso de tensión
+ assert.deepEqual(codes(join([part("supply","F1",9),part("resistor","R1",1000),part("pin","PIN2")],[w("F1:0","R1:0"),w("R1:1","PIN2:0"),w("F1:1","SRC:1")]).solve([inp("D2")])),[]);
+}
 console.log("PASS: puente A1-E1: "+(solved+shorts)+" circuitos al azar iguales a su versión con cables, PWM, entradas, límites de la placa, servo y ocho prácticas completas.");

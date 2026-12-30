@@ -24,7 +24,7 @@
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./catalogo.js"):root.E1Catalog,contract=node?require("./circuito.js"):root.E1Circuit;
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 const add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
 const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
 const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
@@ -34,12 +34,12 @@ const ZERO={re:0,im:0};
 /** Curvas típicas, no de un modelo concreto: LDR de 10 kΩ a 10 lx con pendiente 0,7; NTC de 10 kΩ a 25 °C con B = 3950 K. */
 const ldrResistance=lux=>10000*Math.pow(lux/10,-.7);
 const ntcResistance=celsius=>10000*Math.exp(3950*(1/(celsius+273.15)-1/298.15));
-const PULLUP=35000; // resistencia interna de INPUT_PULLUP: el fabricante da entre 20 y 50 kΩ
+const PULLUP=35000; // resistencia interna de INPUT_PULLUP en un ATmega328P: el fabricante da entre 20 y 50 kΩ. Otra placa la pone en metadata.pullup
 const SERVO_SUPPLY=500,SERVO_SIGNAL=1e5; // servo en reposo, orientativo: 10 mA a 5 V y una entrada que casi no consume
 /** Resistencia de los componentes resistivos, o null. */
 function resistanceOf(c){
  const p=c.properties;
- return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?PULLUP:null;
+ return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?(c.metadata&&c.metadata.pullup>0?c.metadata.pullup:PULLUP):null;
 }
 function admittance(c,omega){
  const r=resistanceOf(c),p=c.properties;

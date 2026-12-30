@@ -7,6 +7,8 @@
  *   component: {id, type, label, terminals:[{id,name}], value, second?, enabled}    wire: {a, b}
  *   Un pin de la placa se identifica por su nombre: id "PIN9" o "PINA0". Con algún pin, el circuito es de continua y la fuente
  *   principal son los 5 V de la placa. Lo que hace cada pin en cada momento no se guarda: lo decide el programa.
+ *   Los de una Raspberry Pi Pico son "PINGP0" a "PINGP28", a 3,3 V. Aún no ejecuta programas: lo que hace cada pin se elige a mano y
+ *   va en `state` ("input", "pullup", "high" o "low"), que sí se guarda. En el banco solo cabe una placa.
  *   `second` es la segunda propiedad ajustable de algunas piezas (la corriente nominal de un motor, por ejemplo).
  */
 const node=typeof module!=="undefined"&&module.exports;
@@ -45,13 +47,24 @@ const BENCH={
 /** Colores de LED: tensión directa (la misma que en el laboratorio de electrónica para robots) y color de la luz. */
 const LED_COLORS={rojo:[1.8,"#ff4d4d"],amarillo:[2,"#ffd23c"],verde:[2.1,"#3fdc78"],azul:[3,"#4f9dff"],blanco:[3,"#f6faff"]};
 const TYPES=Object.fromEntries(Object.entries(BENCH).map(([type,b])=>{const t=catalog.typeOf(type);return[type,{label:t.label,terminals:t.terminals.map(x=>x.name),value:b.value,unit:b.unit}];}));
+const isPicoPin=id=>/^PINGP\d/.test(id);
 function makeComponent(type,id){
  if(!Object.prototype.hasOwnProperty.call(TYPES,type))throw new RangeError("Componente no admitido");
- const t=TYPES[type];return{id,type,label:t.label,terminals:t.terminals.map((name,i)=>({id:id+":"+i,name})),value:t.value,enabled:type!=="button",...(BENCH[type].color?{color:BENCH[type].color}:{}),...(BENCH[type].second?{second:BENCH[type].second.value}:{})};
+ const t=TYPES[type];return{id,type,label:t.label,terminals:t.terminals.map((name,i)=>({id:id+":"+i,name})),value:t.value,enabled:type!=="button",...(type==="pin"&&isPicoPin(id)?{state:"input"}:{}),...(BENCH[type].color?{color:BENCH[type].color}:{}),...(BENCH[type].second?{second:BENCH[type].second.value}:{})};
 }
 function setColor(c,color){c.color=color;c.value=LED_COLORS[color][0];return c;}
 /** Pines que se pueden llevar al banco. El 0 y el 1 son del puerto serie. */
 const PINS=["2","3","4","5","6","7","8","9","10","11","12","13","A0","A1","A2","A3","A4","A5"],BOARD_VOLTAGE=5;
+/** Placas del banco. `profile` es su perfil en el motor A1, y `first`, los pines que se proponen antes. */
+const BOARDS={
+ arduino:{id:"arduino",name:"Arduino Uno",profile:"arduino.uno.rev3",voltage:BOARD_VOLTAGE,volts:"5 V",pins:PINS},
+ pico:{id:"pico",name:"Raspberry Pi Pico",profile:"raspberrypi.pico",voltage:3.3,volts:"3,3 V",pins:[...Array(23).keys(),26,27,28].map(n=>"GP"+n),first:["GP13","GP14","GP15","GP2"]}
+};
+const PIN_STATES={input:["INPUT",0],pullup:["INPUT_PULLUP",0],high:["OUTPUT",1],low:["OUTPUT",0]};
+/** Placa que hay en el banco, o null. */
+const boardOf=components=>{const p=components.find(c=>c.type==="pin");return p?isPicoPin(p.id)?BOARDS.pico:BOARDS.arduino:null;};
+/** Estado de los pines elegidos a mano, como el de A1Runtime…pinStates(). */
+const handStates=components=>components.filter(c=>c.type==="pin").map(c=>({name:boardPin(c.id),mode:PIN_STATES[c.state][0],used:true,level:PIN_STATES[c.state][1],duty:null,tone:null,pulse:null}));
 /** "PIN9" → "9". */
 const pinOf=id=>id.slice(3);
 /** Nombre del pin en el motor A1: "D9", "A0". */
@@ -65,9 +78,9 @@ function supportedModes(type){return TYPES[type]?[...catalog.typeOf(type).modes]
 /** Circuito del motor a partir del estado del banco. No valida: lo hace el contrato al calcular o guardar. */
 function toCircuit({components,wires,mode="dc",frequency=50,sourceVoltage=6,name="Montaje"}){
  if(mode==="dc"&&!(frequency>0))frequency=50; // en continua no interviene: un valor sin completar no bloquea el cálculo
- if(components.some(c=>c.type==="pin")){mode="dc";sourceVoltage=BOARD_VOLTAGE;}
+ const board=boardOf(components);if(board){mode="dc";sourceVoltage=board.voltage;}
  const source=catalog.build("source","SRC","Fuente",{voltage:sourceVoltage,waveform:mode,frequency});
- const parts=components.map(c=>{const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(c.type==="pin"?{state:"input"}:{}),...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
+ const parts=components.map(c=>{const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(c.type==="pin"?{state:c.state||"input"}:{}),...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
   if(c.color)item.metadata={color:c.color};if(c.type==="pin")item.metadata={pin:boardPin(c.id)};return item;});
  return{id:"banco",schemaVersion:contract.SCHEMA_VERSION,name,components:[source,...parts],nets:[],wires:wires.map((w,i)=>({id:"w"+(i+1),from:String(w?.a),to:String(w?.b)})),boards:[],views:[],metadata:{app:"educapp-banco-electronico"}};
 }
@@ -80,13 +93,13 @@ function fromCircuit(circuit){
  if(sources.length!==1)return fail("El banco necesita un circuito con una sola fuente principal.");
  if(parts.length>LIMITS.components||circuit.wires.length>LIMITS.wires)return fail("El montaje es demasiado grande para el banco (máximo, "+LIMITS.components+" piezas y "+LIMITS.wires+" cables).");
  const odd=parts.find(c=>!/^[A-Za-z0-9_-]{1,20}$/.test(c.id)||c.id==="SRC");if(odd)return fail("El banco no admite el identificador de pieza «"+odd.id.slice(0,20)+"».");
- if(parts.some(c=>c.type==="pin"&&!(c.id.startsWith("PIN")&&PINS.includes(pinOf(c.id)))))return fail("El montaje usa un pin que esta placa no tiene.");
+ const board=boardOf(parts);if(board&&parts.some(c=>c.type==="pin"&&!(c.id.startsWith("PIN")&&board.pins.includes(pinOf(c.id)))))return fail("El montaje usa un pin que esta placa no tiene.");
  const terminal=new Map();sources[0].terminals.forEach((t,i)=>terminal.set(t.id,"SRC:"+i));parts.forEach(c=>c.terminals.forEach((t,i)=>terminal.set(t.id,c.id+":"+i)));
  const p=sources[0].properties;
  return{ok:true,message:null,state:{
   name:circuit.name.slice(0,LIMITS.name),mode:p.waveform,frequency:p.frequency,sourceVoltage:p.voltage,
   components:parts.map(c=>{const b=BENCH[c.type],item=makeComponent(c.type,c.id);
-   if(b.contact)item.enabled=c.properties.closed;else if(b.property)item.value=Number((c.properties[b.property]*b.divisor).toPrecision(12));
+   if(item.state)item.state=c.properties.state;if(b.contact)item.enabled=c.properties.closed;else if(b.property)item.value=Number((c.properties[b.property]*b.divisor).toPrecision(12));
    if(b.second)item.second=Number((c.properties[b.second.property]*b.second.divisor).toPrecision(12));
    // El color solo vale si corresponde a la tensión; un LED con otra tensión queda «a medida»
    if(b.color){const k=c.metadata.color;item.color=typeof k==="string"&&Object.prototype.hasOwnProperty.call(LED_COLORS,k)&&LED_COLORS[k][0]===item.value?k:null;}
@@ -161,10 +174,10 @@ function componentReading(result,component,wires){
 function listPresets(){return montages.map(({id,subject,lab,label,mode,frequency,sourceVoltage})=>({id,subject,lab,label,mode,frequency,sourceVoltage}));}
 function buildPreset(id){
  const p=montages.find(x=>x.id===id);if(!p)throw new RangeError("Montaje precargado desconocido: "+id);
- return{...listPresets().find(x=>x.id===id),components:p.parts.map(([type,cid,value])=>{ // LED: color; contacto: cerrado o no; dos ajustes: [valor, segundo]; lo demás: valor
-  const c=makeComponent(type,cid);if(type==="led")setColor(c,value);else if(Array.isArray(value))[c.value,c.second]=value;else if(typeof value==="boolean")c.enabled=value;else if(value!==undefined)c.value=value;return c;}),wires:p.wires.map(([a,b])=>({a,b}))};
+ return{...listPresets().find(x=>x.id===id),components:p.parts.map(([type,cid,value])=>{ // pin de la Pico: su estado; LED: color; contacto: cerrado o no; dos ajustes: [valor, segundo]; lo demás: valor
+  const c=makeComponent(type,cid);if(type==="pin"){if(value)c.state=value;}else if(type==="led")setColor(c,value);else if(Array.isArray(value))[c.value,c.second]=value;else if(typeof value==="boolean")c.enabled=value;else if(value!==undefined)c.value=value;return c;}),wires:p.wires.map(([a,b])=>({a,b}))};
 }
-const api={TYPES,BENCH,PINS,BOARD_VOLTAGE,pinOf,boardPin,boardPins,link,LED_COLORS,LIMITS,makeComponent,setColor,valueError,resistorBands,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
+const api={TYPES,BENCH,PINS,BOARD_VOLTAGE,BOARDS,PIN_STATES,boardOf,handStates,pinOf,boardPin,boardPins,link,LED_COLORS,LIMITS,makeComponent,setColor,valueError,resistorBands,sensorResistance,ledState,motorState,reference,supportedModes,toCircuit,fromCircuit,save,open,solve,componentReading,listPresets,buildPreset};
 if(node)module.exports=api;
 root.ElectronicsModel=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

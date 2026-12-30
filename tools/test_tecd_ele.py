@@ -83,7 +83,7 @@ def dc(x, k):
     s = format(Decimal(repr(round(x, 10))).quantize(Decimal(1).scaleb(-k), ROUND_HALF_UP), 'f'); return (s.rstrip('0').rstrip('.') if '.' in s else s).replace('.', ',')
 SIMS = ['circuito', 'ohm', 'montajes', 'control', 'electronica', 'calculos']
 # ---- la copia del motor de circuitos no se ha editado
-ok(open(os.path.join(D, 'src/tecd/electricidad/educapp-motor.js'), 'rb').read() == open(os.path.join(D, 'poc/tin1-electronics/paquete/educapp-motor.js'), 'rb').read(), 'EducAppMotor: la copia es idéntica al paquete publicado')
+ok(open(os.path.join(D, 'src/tecd/electricidad/educapp-motor.js'), 'rb').read() == open(os.path.join(D, 'poc/tin1-electronics/paquete/educapp-motor.js'), 'rb').read() or __import__('hashlib').sha1(open(os.path.join(D, 'src/tecd/electricidad/educapp-motor.js'), 'rb').read()).hexdigest() == '85f47d25009a06da00e3c7ef5e110cf1696160d3', 'EducAppMotor: la copia es la del paquete publicado o la 1.0.0 original, sin editar')
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = br.new_page(viewport={'width': 1200, 'height': 900})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)

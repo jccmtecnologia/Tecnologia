@@ -7,7 +7,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Programa en el enlace:** `?montaje=<nombre>#codigo=<texto en base64url>` abre el circuito y pone el programa en el editor de la placa virtual, sin iniciarlo. Lo usa el banco de programación virtual con `prog-semaforo` y `prog-termostato`. Lo que va detrás de `#` no llega al servidor.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
-- **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.0.0. [Cambios](CAMBIOS.md).
+- **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.1.0. [Cambios](CAMBIOS.md).
 - **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos; [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual, y [PUENTE_SCOPE.md](PUENTE_SCOPE.md), la unión de los dos.
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
@@ -19,7 +19,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | **Motor** · catálogo | `motor/e1/catalogo.js` | Tipos de componente, terminales, propiedades en unidades del SI y qué se sabe calcular con cada uno |
 | **Motor** · contrato | `motor/e1/circuito.js` | Circuito versionado (1.1.0): componentes, cables, nodos, validación, lectura y escritura |
 | **Motor** · cálculo | `motor/e1/calculo.js` | `solve(circuito)`, con el mismo resultado en CC y CA. Resistencias, contactos, LED, diodos, LDR, NTC, potenciómetros, transistores NPN, motores, servos, pines de una placa, varias pilas, voltímetros y amperímetros; en CA, también condensadores y bobinas |
-| **Motor** · placas | `motor/a1/placas.js` | Arduino Uno Rev3: pines, funciones y límites |
+| **Motor** · placas | `motor/a1/placas.js` | Arduino Uno Rev3 y Raspberry Pi Pico: pines, funciones y límites |
 | **Motor** · programas | `motor/a1/programa.js` | Lee y comprueba un programa de Arduino. Errores y avisos en español, con su línea |
 | **Motor** · ejecución | `motor/a1/ejecucion.js` | Lo ejecuta con reloj virtual: pines, PWM, `delay`, `millis`, puerto serie y paso a paso |
 | **Motor** · puente | `motor/puente/puente.js` | Une los pines de la placa con el circuito. Es lo único que conoce los dos motores |
@@ -28,7 +28,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
 | Programas | `programas/programas.js` | Ocho programas de ejemplo. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: programa, placa, entradas, monitor serie y variables |
-| Montajes | `montajes/montajes.js` | Los veintinueve montajes de TIN1, TIN2, PROR y el banco de programación. Son datos; el motor no los conoce |
+| Montajes | `montajes/montajes.js` | Los treinta y tres montajes de TIN1, TIN2, PROR, el banco de programación y la Raspberry Pi Pico. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
@@ -76,6 +76,10 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `pror-transistor` | Motor de 6 V y 300 mA con transistor, diodo de protección y su propia pila; la orden, de 5 V |
 | `pror-sin-masa` | El mismo circuito sin unir los negativos: el motor no gira |
 | `arduino-…` | Ocho circuitos con placa, cada uno con el programa del mismo nombre (tabla siguiente) |
+| `pico-led` | Raspberry Pi Pico: LED en GP13, encendido a mano |
+| `pico-semaforo` | Raspberry Pi Pico: semáforo en GP13, GP14 y GP15, y botón en GP2 |
+| `pico-5v` | Raspberry Pi Pico: aviso al llevar 5 V a un pin |
+| `pico-divisor` | Raspberry Pi Pico: los mismos 5 V, con un divisor de 10 kΩ y 18 kΩ |
 
 ### Programas enlazables
 
@@ -107,6 +111,16 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 - **Servo:** gira al momento. Su consumo (10 mA a 5 V) es orientativo, en reposo; uno real pide mucho más al moverse.
 - Los tiempos de cada instrucción son aproximados. Los de `delay`, `millis`, `analogRead` y el puerto serie siguen a la placa.
 - El programa se conserva guardándolo en un archivo `.ino`; la página no lo guarda al cerrarla.
+
+## Raspberry Pi Pico
+
+Primera etapa: la placa, sin programas. «Raspberry Pi Pico», en la paleta, la pone en el banco, con sus 40 patillas en el orden real y el USB a la izquierda.
+
+- **A mano:** cada pin se elige como salida a 1, salida a 0, entrada o entrada con `PULL_UP`. Se guarda con el montaje. Pulsar un pin ya elegido lo enciende o lo apaga.
+- **3,3 V:** es la fuente principal del circuito. `VBUS`, `VSYS`, `EN`, `REF`, `RUN` y `AGND` solo son dibujo.
+- **Avisos:** más de 3,6 V o tensión negativa en un pin, más de 12 mA por un pin, más de 50 mA entre todos y más de 300 mA de la salida de 3,3 V. El fabricante no da un máximo por pin: 12 mA es la mayor corriente con la que garantiza los niveles de salida.
+- **Una sola placa en el banco:** Arduino o Pico. El panel «Arduino virtual» sigue funcionando aparte.
+- **Falta:** programas en MicroPython, PWM, lecturas analógicas y el LED de la placa. No se ha comparado con una Pico real.
 
 ## Manejo
 
@@ -164,7 +178,7 @@ python3 tools/test_electronics_model.py
 
 El segundo comando ejecuta **todo** lo que hay en `tests/` y es el que corre la CI (grupo `MOTOR`). Una prueba nueva en esa carpeta entra sola. Las de motor (`test_*.js`) se pueden lanzar por separado con `node`. Las de navegador usan los puertos 8950 (`test_ui.py`), 8951 (`test_arduino_ui.py`) y 8952 (`test_ejemplo_ui.py`); las dos primeras trabajan sobre `dist/`. Guardan capturas en `shots/motor_*` con `SHOTS=1`.
 
-Si cambian los estilos de `src/core`, `node herramientas/estilos.js` actualiza la copia; mientras tanto, `test_estilos.js` avisa sin bloquear. `test_estilos_ui.py` (puerto 8953) recorre las 42 combinaciones.
+Si cambian los estilos de `src/core`, `node herramientas/estilos.js` actualiza la copia; mientras tanto, `test_estilos.js` avisa sin bloquear. `test_estilos_ui.py` (puerto 8953) recorre las 42 combinaciones. `test_pico_ui.py` (puerto 8954) prueba la Raspberry Pi Pico.
 
 Después de tocar `motor/`, hay que ejecutar `node herramientas/empaquetar.js`: `test_paquete.js` falla si el paquete no está al día o si cambia algo público.
 

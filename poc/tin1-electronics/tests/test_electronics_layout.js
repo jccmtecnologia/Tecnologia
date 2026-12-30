@@ -74,7 +74,7 @@ function check(components,wires,label){
       assert.ok(u.x+u.width<b.board.x&&u.y+u.height<b.height&&u.y>136,tag+": la placa Arduino pisa otra cosa");
       noBodyCrossed(bs,[{id:"la placa Arduino",x1:u.x,x2:u.x+u.width,y1:u.y+u.edge+1,y2:u.y+u.height-u.edge-1}],tag);
       const named=t=>u.sockets.find(q=>near(q.x,b.points[t].x)&&near(q.y,b.points[t].y))?.name;
-      assert.deepEqual([named("SRC:0"),named("SRC:1")],["5V","GND"],tag);for(const c of components.filter(isPin))assert.equal("PIN"+named(c.id+":0"),c.id,tag);
+      assert.deepEqual([named("SRC:0"),named("SRC:1")],[u.kind==="pico"?"3V3":"5V","GND"],tag);for(const c of components.filter(isPin))assert.equal("PIN"+named(c.id+":0"),c.id,tag);
       for(const q of u.sockets)for(const g of bs)if(g.x1<q.x+9&&g.x2>q.x-9&&g.y1<q.y+9&&g.y2>q.y-9)assert.ok(terminals.some(t=>b.points[t].x===q.x&&b.points[t].y===q.y&&find(t)===g.net),tag+": un cable toca el zócalo "+q.name);
     }
     for(const g of bs)assert.ok(g.x1>0&&g.x2<b.width&&g.y1>0&&g.y2<b.height,tag+": cable fuera del dibujo");
@@ -156,7 +156,16 @@ for(let k=0;k<N;k++){
   for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
   check(ps,ws,"azar con pines "+k+" "+JSON.stringify(ps.map(p=>p.terminals?p.terminals.length:2))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
 }
+// Raspberry Pi Pico: las mismas reglas con sus 40 patillas
+for(let k=0;k<N;k++){
+  const free=[...M.BOARDS.pico.pins],ps=[port("PIN"+free.splice(rnd(free.length),1)[0]),...Array.from({length:2+rnd(8)},(_,i)=>{const r=rnd(6);return r<2?port("PIN"+free.splice(rnd(free.length),1)[0]):r<3?three("X"+i):{id:"X"+i};})],ts=["SRC:0","SRC:1",...ps.flatMap(p=>p.terminals?p.terminals.map(t=>t.id):[p.id+":0",p.id+":1"])],ws=[];
+  for(let i=rnd(2*ps.length+3);i>0;i--){const a=ts[rnd(ts.length)],b=ts[rnd(ts.length)];if(a!==b)ws.push(w(a,b));}
+  check(ps,ws,"azar con la Pico "+k+" "+JSON.stringify(ps.map(p=>p.id))+JSON.stringify(ws.map(q=>q.a+"-"+q.b)));
+}
+{const s=layoutBench([port("PINGP2")],[]).uno.sockets,fila=top=>s.filter(q=>q.top===top).sort((a,b)=>a.x-b.x).map(q=>q.name).join(" ");
+ // Patillas 1 a 20 y 40 a 21 de la hoja de datos; GND en la 3, 8, 13, 18, 23, 28 y 38, y AGND en la 33
+ assert.equal(fila(false),"GP0 GP1 GND GP2 GP3 GP4 GP5 GND GP6 GP7 GP8 GP9 GND GP10 GP11 GP12 GP13 GND GP14 GP15");assert.equal(fila(true),"VBUS VSYS GND 3V3_EN 3V3 ADC_VREF GP28 AGND GP27 GP26 RUN GP22 GND GP21 GP20 GP19 GP18 GND GP17 GP16");}
 // Los zócalos, en el orden de una placa Uno real
 const row=top=>layoutBench([port("PIN9")],[]).uno.sockets.filter(q=>q.top===top&&q.name).sort((a,b)=>a.x-b.x).map(q=>q.name).join(" ");
 assert.equal(row(true),"13 12 11 10 9 8 7 6 5 4 3 2 1 0");assert.equal(row(false),"3V3 5V GND VIN A0 A1 A2 A3 A4 A5");
-console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 25 casos límite y "+3*N+" circuitos al azar.");
+console.log("PASS: esquema y banco dibujan el mismo circuito que los cables en "+M.listPresets().length+" montajes, 25 casos límite y "+4*N+" circuitos al azar.");

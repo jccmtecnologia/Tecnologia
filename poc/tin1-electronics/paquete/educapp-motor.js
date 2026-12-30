@@ -1,4 +1,4 @@
-/*! EducAppMotor 1.0.0 · motor de circuitos y Arduino virtual
+/*! EducAppMotor 1.1.0 · motor de circuitos y Arduino virtual
  * Copyright (c) 2026 Labs de Tecnología CLM (jccmtecnologia) · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
  * Archivo generado con poc/tin1-electronics/herramientas/empaquetar.js. No lo edites: cambia motor/ y vuelve a generarlo. Guía: GUIA.md */
 (function(host,node){
@@ -290,7 +290,7 @@ root.E1Circuit=api;
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./catalogo.js"):root.E1Catalog,contract=node?require("./circuito.js"):root.E1Circuit;
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 const add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
 const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
 const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
@@ -300,12 +300,12 @@ const ZERO={re:0,im:0};
 /** Curvas típicas, no de un modelo concreto: LDR de 10 kΩ a 10 lx con pendiente 0,7; NTC de 10 kΩ a 25 °C con B = 3950 K. */
 const ldrResistance=lux=>10000*Math.pow(lux/10,-.7);
 const ntcResistance=celsius=>10000*Math.exp(3950*(1/(celsius+273.15)-1/298.15));
-const PULLUP=35000; // resistencia interna de INPUT_PULLUP: el fabricante da entre 20 y 50 kΩ
+const PULLUP=35000; // resistencia interna de INPUT_PULLUP en un ATmega328P: el fabricante da entre 20 y 50 kΩ. Otra placa la pone en metadata.pullup
 const SERVO_SUPPLY=500,SERVO_SIGNAL=1e5; // servo en reposo, orientativo: 10 mA a 5 V y una entrada que casi no consume
 /** Resistencia de los componentes resistivos, o null. */
 function resistanceOf(c){
  const p=c.properties;
- return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?PULLUP:null;
+ return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?(c.metadata&&c.metadata.pullup>0?c.metadata.pullup:PULLUP):null;
 }
 function admittance(c,omega){
  const r=resistanceOf(c),p=c.properties;
@@ -624,6 +624,30 @@ const UNO={
  pins:PINS,
  sources:[{url:SOURCE,publisher:"Arduino",title:"Arduino UNO Rev3 — technical specifications and pin functions",accessed:"2026-12-17"}]
 };
+
+/**
+ * Raspberry Pi Pico (RP2040). Solo su perfil: el motor A1 ejecuta programas de Arduino Uno, no los de esta placa.
+ * `limits`: tensión que admite un pin (V), corriente total que entregan o que reciben los pines (A), la recomendada para la salida de
+ * 3,3 V (A) y resistencia interna de pull-up (Ω, el centro del margen de 50 a 80 kΩ). El fabricante no da un máximo por pin: 12 mA es
+ * la mayor corriente con la que garantiza los niveles de salida, y 50 mA, el total del chip.
+ */
+const PICO_SOURCES=[
+ {url:"https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",publisher:"Raspberry Pi",title:"Raspberry Pi Pico Datasheet — pinout and power",accessed:"2026-12-30"},
+ {url:"https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",publisher:"Raspberry Pi",title:"RP2040 Datasheet — pin specifications",accessed:"2026-12-30"}
+];
+const PICO={
+ id:"raspberrypi.pico",schemaVersion:SCHEMA_VERSION,manufacturer:"Raspberry Pi",model:"Pico",architecture:"RP2040",cpu:"RP2040",clockHz:133000000,
+ logicVoltage:{value:3.3,unit:"V",status:"documented"},
+ inputVoltage:{recommended:{min:1.8,max:5.5},absolute:{min:1.8,max:5.5},unit:"V",status:"documented"},
+ memory:{flashBytes:2097152,sramBytes:270336,eepromBytes:0,status:"documented"},
+ limits:{pinVoltage:{min:-.3,max:3.6},pinsTotal:.05,supply:.3,pullup:65000},
+ pins:[...Array(23).keys(),26,27,28].map(n=>({id:"GP"+n,name:"GP"+n,number:n,kind:"signal",
+  capabilities:["digital-input","digital-output",...(n>=26?["analog-input"]:[]),"pwm-output","external-interrupt",...(n===0?["uart-tx"]:n===1?["uart-rx"]:[])],
+  voltage:{min:0,max:3.3,unit:"V",status:"documented-board-logic-level"},current:{recommended:12,absoluteMaximum:50,unit:"mA",status:"output-level-test-and-chip-total"},
+  ...(n>=26?{adc:{resolutionBits:12,defaultReferenceVoltage:3.3,unit:"V"}}:{})})),
+ sources:PICO_SOURCES
+};
+const BOARDS=[UNO,PICO];
 function isObject(v){return v!==null&&typeof v==="object"&&!Array.isArray(v);}
 function clone(v){return JSON.parse(JSON.stringify(v));}
 function diag(code,message,path){return{code,message,path,severity:"error"};}
@@ -632,7 +656,7 @@ function validateBoardProfile(profile){
  if(!isObject(profile))return{valid:false,diagnostics:[diag("INVALID_PROFILE","El perfil debe ser un objeto.","$")]};
  const required=["id","schemaVersion","manufacturer","model","architecture","cpu","clockHz","logicVoltage","inputVoltage","memory","pins","sources"];
  for(const k of required)if(!Object.prototype.hasOwnProperty.call(profile,k))errors.push(diag("REQUIRED_FIELD","Falta el campo obligatorio "+k,"$."+k));
- const allowed=["id","schemaVersion","manufacturer","model","architecture","cpu","clockHz","logicVoltage","inputVoltage","memory","pins","sources"];
+ const allowed=[...required,"limits"];
  for(const k of Object.keys(profile))if(!allowed.includes(k))errors.push(diag("UNKNOWN_FIELD","Campo no reconocido: "+k,"$."+k));
  for(const k of ["id","manufacturer","model","architecture","cpu"])if(typeof profile[k]!=="string"||!profile[k].trim())errors.push(diag("INVALID_STRING",k+" debe ser una cadena no vacía.","$."+k));
  if(profile.schemaVersion!==SCHEMA_VERSION)errors.push(diag("UNSUPPORTED_SCHEMA_VERSION","Versión no soportada.","$.schemaVersion"));
@@ -643,7 +667,8 @@ function validateBoardProfile(profile){
   const r=profile.inputVoltage.recommended,a=profile.inputVoltage.absolute;
   if(![r.min,r.max,a.min,a.max].every(Number.isFinite)||r.min>r.max||a.min>a.max||a.min>r.min||a.max<r.max)errors.push(diag("INVALID_INPUT_RANGE","Los rangos de entrada no son coherentes.","$.inputVoltage"));
  }
- if(!isObject(profile.memory)||!["flashBytes","sramBytes","eepromBytes"].every(k=>Number.isSafeInteger(profile.memory[k])&&profile.memory[k]>0))errors.push(diag("INVALID_MEMORY","Memoria debe declarar flash, SRAM y EEPROM en bytes.","$.memory"));
+ if(!isObject(profile.memory)||!["flashBytes","sramBytes","eepromBytes"].every(k=>Number.isSafeInteger(profile.memory[k])&&profile.memory[k]>=(k==="eepromBytes"?0:1)))errors.push(diag("INVALID_MEMORY","Memoria debe declarar flash, SRAM y EEPROM en bytes.","$.memory"));
+ if(profile.limits!==undefined){const l=profile.limits,v=isObject(l)&&l.pinVoltage;if(!isObject(v)||!Number.isFinite(v.min)||!Number.isFinite(v.max)||v.min>=v.max||!["pinsTotal","supply","pullup"].every(k=>Number.isFinite(l[k])&&l[k]>0))errors.push(diag("INVALID_LIMITS","Los límites de la placa no son válidos.","$.limits"));}
  if(!Array.isArray(profile.pins))errors.push(diag("INVALID_PINS","pins debe ser una lista.","$.pins"));
  else{
   const ids=new Set(),numbers=new Set();
@@ -666,8 +691,8 @@ function validateBoardProfile(profile){
  if(!Array.isArray(profile.sources)||profile.sources.length===0||profile.sources.some(s=>!isObject(s)||typeof s.url!=="string"||!/^https:\/\//.test(s.url)))errors.push(diag("INVALID_SOURCES","Se requiere al menos una fuente HTTPS identificable.","$.sources"));
  return{valid:errors.length===0,diagnostics:errors};
 }
-function listBoardProfiles(){return[clone(UNO)];}
-function getBoardProfile(id){if(id!==UNO.id)return{ok:false,profile:null,diagnostics:[diag("BOARD_NOT_FOUND","No existe el perfil solicitado.","$.id")]};return{ok:true,profile:clone(UNO),diagnostics:[]};}
+function listBoardProfiles(){return BOARDS.map(clone);}
+function getBoardProfile(id){const found=BOARDS.find(b=>b.id===id);if(!found)return{ok:false,profile:null,diagnostics:[diag("BOARD_NOT_FOUND","No existe el perfil solicitado.","$.id")]};return{ok:true,profile:clone(found),diagnostics:[]};}
 function getPinCapabilities(boardId,pinId){
  const found=getBoardProfile(boardId);if(!found.ok)return found;
  const p=found.profile.pins.find(x=>x.id===pinId);
@@ -689,7 +714,7 @@ root.A1Boards=api;
  * Los tipos tienen el tamaño real de la placa: int, 16 bits; long y float, 32. El programa resultante es una lista de
  * instrucciones sencillas para una pila, que ejecuta `ejecucion.js`.
  */
-const VERSION="1.0.0",MAX_SOURCE=40000,SRAM=2048;
+const VERSION="1.1.0",MAX_SOURCE=40000,SRAM=2048;
 
 // ---------- Tipos ----------
 const T={
@@ -1491,7 +1516,7 @@ root.A1Program=api;
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
 const {WRAP,Fault,bytes}=programs.internal;
-const VERSION="1.0.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const VERSION="1.1.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
 const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 
@@ -1745,6 +1770,7 @@ const outside=(a,k)=>new Fault("OUT_OF_RANGE","Posición "+k+" fuera de la tabla
 function create({program,board}={}){
  if(!program||!Array.isArray(program.code))throw new TypeError("Falta un programa comprobado con A1Program.check.");
  if(!board||!Array.isArray(board.pins))throw new TypeError("Falta el perfil de la placa.");
+ if(board.architecture!==undefined&&board.architecture!=="AVR")throw new TypeError("A1 ejecuta programas de Arduino Uno: esta placa solo tiene perfil.");
  return new Runtime(program,board);
 }
 const api={VERSION,create};
@@ -1760,7 +1786,8 @@ root.A1Runtime=api;
  *   const {result, volts, servos, diagnostics} = union.solve(pines);   // pines: A1Runtime…pinStates(), o null con la placa parada
  *   const ahora = union.advance(programa, {micros});                   // ejecuta el programa y calcula el circuito a la vez
  *
- * La fuente principal del circuito es la salida de 5 V de la placa.
+ * La fuente principal del circuito es la salida de la placa: 5 V, o 3,3 V si es su tensión de trabajo.
+ * Los límites salen de `board.limits`; si no los tiene, son los de Arduino Uno.
  * - PWM: el circuito se calcula en cada tramo del ciclo (los pines con PWM empiezan a la vez) y las lecturas son la media.
  *   Un condensador, la inercia de un motor o el instante exacto de una lectura analógica no intervienen.
  * - Si hay un cortocircuito no hay lecturas, y las entradas quedan a 0 V.
@@ -1768,7 +1795,7 @@ root.A1Runtime=api;
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
@@ -1780,6 +1807,8 @@ function blend(list,weights){
  return Object.fromEntries(Object.keys(a).map(k=>[k,blend(list.map(x=>x[k]),weights)]));
 }
 function create({circuit,board}){
+ const limits=board.limits||null,rail=String(board.logicVoltage?board.logicVoltage.value:5).replace(".",",")+" V",most=limits?limits.pinsTotal:TOTAL_PINS,supplied=limits?limits.supply:USB;
+ if(limits)circuit={...circuit,components:circuit.components.map(c=>c.type==="pin"?{...c,metadata:{...c.metadata,pullup:limits.pullup}}:c)};
  const own=circuit.components.filter(c=>c.type==="pin").map(c=>({c,name:c.metadata.pin,limits:(board.pins.find(p=>p.name===c.metadata.pin)||{}).current||{recommended:20,absoluteMaximum:40}}));
  const netOf=contract.buildNetlist(circuit).netOf||{},cache=new Map();
  const servos=circuit.components.filter(c=>c.type==="servo").map(c=>({c,driver:own.find(p=>netOf[p.c.terminals[0].id]===netOf[c.terminals[2].id])||null}));
@@ -1814,10 +1843,15 @@ function create({circuit,board}){
    if(i>absoluteMaximum*(1+1e-6))warn("PIN_BURNT","Por "+p.c.reference+" pasan "+mA(i/1000)+" y su máximo es "+absoluteMaximum+" mA: se estropearía. Aumenta la resistencia o usa un transistor.",[p.c.id]);
    else if(i>recommended*(1+1e-6))warn("PIN_OVERCURRENT","Por "+p.c.reference+" pasan "+mA(i/1000)+", más de los "+recommended+" mA recomendados.",[p.c.id]);
   }
-  const total=Math.max(...phases.map(r=>own.reduce((s,p)=>{const q=r.components[p.c.id].current;return s+(q?Math.abs(q.value):0);},0)));
-  if(own.length>1&&total>TOTAL_PINS)warn("BOARD_OVERCURRENT","Entre todos los pines pasan "+mA(total)+". La placa admite "+mA(TOTAL_PINS)+" en total.",own.map(p=>p.c.id));
+  // Un ATmega328P limita la suma de todas; con `limits`, lo que se entrega y lo que se recibe van por separado
+  const sum=(r,f)=>own.reduce((s,p)=>{const q=r.components[p.c.id].current;return s+(q?f(q.value):0);},0),total=Math.max(...phases.map(r=>limits?Math.max(sum(r,v=>Math.max(0,v)),sum(r,v=>Math.max(0,-v))):sum(r,Math.abs)));
+  if(own.length>1&&total>most*(1+1e-6))warn("BOARD_OVERCURRENT","Entre todos los pines pasan "+mA(total)+". La placa admite "+mA(most)+" en total.",own.map(p=>p.c.id));
   const supply=Math.max(...phases.map(r=>r.source.current.value));
-  if(supply>USB)warn("BOARD_SUPPLY","El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
+  if(limits)for(const p of own){
+   const seenVolts=phases.map(r=>r.components[p.c.id].voltage).filter(Boolean).map(v=>v.value),v=seenVolts.find(x=>x>limits.pinVoltage.max+1e-6||x<limits.pinVoltage.min-1e-6);
+   if(v!==undefined)warn("PIN_OVERVOLTAGE","A "+p.c.reference.replace(/^pin /,"")+" le llegan "+String(Number(v.toPrecision(3))).replace(".",",")+" V, y los pines de esta placa admiten de 0 a "+rail+": se estropearía."+(v>0?" Baja la tensión con un divisor de resistencias.":" Revisa la polaridad."),[p.c.id]);
+  }
+  if(supply>supplied)warn("BOARD_SUPPLY",limits?"El circuito pide "+mA(supply)+" a los "+rail+" de la placa, y se recomienda no pasar de "+mA(supplied)+". Usa otra fuente para los motores y une los GND.":"El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
   const turning={};
   for(const s of servos){
    const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,pulse=i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];
@@ -1848,6 +1882,6 @@ if(node)module.exports=api;
 root.BoardLink=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
 })(space);
-const api=Object.freeze({VERSION:"1.0.0",...space});
+const api=Object.freeze({VERSION:"1.1.0",...space});
 if(node)node.exports=api;else host.EducAppMotor=api;
 })(typeof globalThis!=="undefined"?globalThis:this,typeof module!=="undefined"&&module.exports?module:null);

@@ -40,8 +40,9 @@ const { result, servos, diagnostics, status, behind } = union.advance(placa, { m
 | `BOARD_OVERCURRENT` | Más de 200 mA entre todos los pines |
 | `BOARD_SUPPLY` | Más de 500 mA de los 5 V, el límite por USB |
 | `SERVO_POWER` | Un servo con señal y mal alimentado |
+| `PIN_OVERVOLTAGE` | A un pin le llega más tensión de la que admite. Solo en placas con `limits`, como la Raspberry Pi Pico |
 
-Los límites por pin salen del perfil de la placa. Los de 200 mA y 500 mA son los habituales del ATmega328P y del fusible del USB; son orientativos.
+Los límites por pin salen del perfil de la placa, y los totales también, si trae `limits`. Los de 200 mA y 500 mA son los habituales del ATmega328P y del fusible del USB; son orientativos.
 
 **No se simula:** condensadores en continua, la inercia de un motor, el pico de tensión al cortarlo, el tiempo que tarda un servo en girar ni su consumo al moverse.
 
