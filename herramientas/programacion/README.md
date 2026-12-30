@@ -7,6 +7,7 @@ Muestra el mismo programa en bloques, Scratch, Python, Arduino (C++), JavaScript
 | `modelo.js` | Motor puro: un programa es una lista de instrucciones; de ella salen todas las versiones, las órdenes de apoyo y la ejecución |
 | `scratch.js` | El programa como árbol de bloques de Scratch 3, su texto y su dibujo, con scratchblocks (`src/core/vendor/scratchblocks.js`), que se descarga al pedirlo |
 | `sb3.js` | Archivo de Scratch 3 (`.sb3`): proyecto, bloques propios, dibujos y ZIP |
+| `arrastrar.js` | Editor con bloques que se arrastran, con Blockly (`src/core/vendor/blockly.js`), que se descarga al editar |
 | `programas.js` | Los seis ejemplos y sus ajustes |
 | `editable.js` | Programas propios, sin página: piezas, límites, enlace, mover y borrar |
 | `lector.js` | Lee el código escrito a mano en Python, Arduino o JavaScript y devuelve las mismas instrucciones que usan los bloques, o el error con su línea |
@@ -35,6 +36,15 @@ Un programa propio va detrás de `#mio=`. No se guarda ni llega al servidor. Al 
 ## Texto estructurado (ST)
 
 Un autómata repite el programa entero en cada ciclo y no puede quedarse esperando. Por eso cada instrucción pasa a ser un paso de un `CASE` y los tiempos los cuenta un `TON`. Solo hay versión para el semáforo y el termostato. Se comprueba con `tools/st_mini.py`, un intérprete propio escrito aparte del generador. El 28-12-2026 se compilaron además con MATIEC (`beremiz/matiec`, `dd35fae`) los 166 programas de la fase 3 y otros 230 con funciones, nombres libres y cuentas, y se ejecutó por ciclos el C resultante: misma salida en todos. Es una comprobación manual: MATIEC no está en el repositorio ni en la CI, y hay que repetirla si cambia el generador de ST. **No se ha probado en un autómata.**
+
+## Arrastrar bloques
+
+Es la forma normal de editar con bloques. El editor con botones (`editor.js`) sigue al pulsar «Con botones», con `?bloques=botones` y cuando Blockly no se puede descargar.
+
+- `BP_ARRASTRA.estado(b, f)` pasa el programa a bloques de Blockly y `BP_ARRASTRA.lee(w)` lo recupera. No se usan los generadores de código de Blockly: los lenguajes siguen saliendo del modelo.
+- Cuenta lo que está encajado debajo de «al empezar» y en las funciones. Lo suelto se ve en gris, se conserva y no se ejecuta.
+- Si falta algo o el programa no vale (`BPE.falla`, niveles, límites), se explica debajo y lo demás guarda la última versión correcta.
+- Deshacer es el de la página, también con Ctrl+Z. Blockly funciona con teclado; los textos que no trae en español están en `TEXTOS`.
 
 ## Scratch
 
