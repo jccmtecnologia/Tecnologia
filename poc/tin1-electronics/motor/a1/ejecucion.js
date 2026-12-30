@@ -16,7 +16,7 @@
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
 const {WRAP,Fault,bytes}=programs.internal;
-const VERSION="1.1.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const VERSION="1.2.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
 const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 
@@ -270,7 +270,7 @@ const outside=(a,k)=>new Fault("OUT_OF_RANGE","Posición "+k+" fuera de la tabla
 function create({program,board}={}){
  if(!program||!Array.isArray(program.code))throw new TypeError("Falta un programa comprobado con A1Program.check.");
  if(!board||!Array.isArray(board.pins))throw new TypeError("Falta el perfil de la placa.");
- if(board.architecture!==undefined&&board.architecture!=="AVR")throw new TypeError("A1 ejecuta programas de Arduino Uno: esta placa solo tiene perfil.");
+ if(board.architecture!==undefined&&board.architecture!=="AVR")throw new TypeError("A1 ejecuta programas de Arduino Uno: la Raspberry Pi Pico se programa con MicroPython.");
  return new Runtime(program,board);
 }
 const api={VERSION,create};

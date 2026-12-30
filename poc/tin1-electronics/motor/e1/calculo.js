@@ -19,12 +19,13 @@
  * Diodo, LED y transistor (solo en continua): tramos rectos. Se busca en qué tramo está cada uno cambiando el primero que
  * incumple su condición (regla de Murty), que siempre termina con resistencias y diodos. Con transistores podría no terminar:
  * entonces se prueban todas las combinaciones.
+ * Pin de una placa con resistencia interna: pullup, al positivo; pulldown, al negativo.
  * Pin de una placa: en HIGH queda unido al positivo de la fuente principal y en LOW a su negativo; como entrada no conduce.
  * Una pila independiente que no comparte ningún punto con la fuente forma su propia isla, con sus propias tensiones.
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./catalogo.js"):root.E1Catalog,contract=node?require("./circuito.js"):root.E1Circuit;
-const VERSION="1.1.0";
+const VERSION="1.2.0";
 const add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
 const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
 const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
@@ -39,7 +40,7 @@ const SERVO_SUPPLY=500,SERVO_SIGNAL=1e5; // servo en reposo, orientativo: 10 mA 
 /** Resistencia de los componentes resistivos, o null. */
 function resistanceOf(c){
  const p=c.properties;
- return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&p.state==="pullup"?(c.metadata&&c.metadata.pullup>0?c.metadata.pullup:PULLUP):null;
+ return c.type==="resistor"?p.resistance:c.type==="ldr"?ldrResistance(p.illuminance):c.type==="ntc"?ntcResistance(p.temperature):c.type==="motor"?p.ratedVoltage/p.ratedCurrent:c.type==="pin"&&(p.state==="pullup"||p.state==="pulldown")?(c.metadata&&c.metadata.pullup>0?c.metadata.pullup:PULLUP):null;
 }
 function admittance(c,omega){
  const r=resistanceOf(c),p=c.properties;

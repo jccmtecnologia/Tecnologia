@@ -34,7 +34,7 @@ const UNO={
 };
 
 /**
- * Raspberry Pi Pico (RP2040). Solo su perfil: el motor A1 ejecuta programas de Arduino Uno, no los de esta placa.
+ * Raspberry Pi Pico (RP2040). Sus programas los ejecuta motor/mp/micropython.js, no A1.
  * `limits`: tensión que admite un pin (V), corriente total que entregan o que reciben los pines (A), la recomendada para la salida de
  * 3,3 V (A) y resistencia interna de pull-up (Ω, el centro del margen de 50 a 80 kΩ). El fabricante no da un máximo por pin: 12 mA es
  * la mayor corriente con la que garantiza los niveles de salida, y 50 mA, el total del chip.

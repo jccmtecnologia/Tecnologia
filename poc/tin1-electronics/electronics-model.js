@@ -7,8 +7,8 @@
  *   component: {id, type, label, terminals:[{id,name}], value, second?, enabled}    wire: {a, b}
  *   Un pin de la placa se identifica por su nombre: id "PIN9" o "PINA0". Con algún pin, el circuito es de continua y la fuente
  *   principal son los 5 V de la placa. Lo que hace cada pin en cada momento no se guarda: lo decide el programa.
- *   Los de una Raspberry Pi Pico son "PINGP0" a "PINGP28", a 3,3 V. Aún no ejecuta programas: lo que hace cada pin se elige a mano y
- *   va en `state` ("input", "pullup", "high" o "low"), que sí se guarda. En el banco solo cabe una placa.
+ *   Los de una Raspberry Pi Pico son "PINGP0" a "PINGP28", a 3,3 V. Sin programa en marcha, lo que hace cada pin se elige a mano y
+ *   va en `state` ("input", "pullup", "pulldown", "high" o "low"), que sí se guarda. En el banco solo cabe una placa.
  *   `second` es la segunda propiedad ajustable de algunas piezas (la corriente nominal de un motor, por ejemplo).
  */
 const node=typeof module!=="undefined"&&module.exports;
@@ -60,7 +60,7 @@ const BOARDS={
  arduino:{id:"arduino",name:"Arduino Uno",profile:"arduino.uno.rev3",voltage:BOARD_VOLTAGE,volts:"5 V",pins:PINS},
  pico:{id:"pico",name:"Raspberry Pi Pico",profile:"raspberrypi.pico",voltage:3.3,volts:"3,3 V",pins:[...Array(23).keys(),26,27,28].map(n=>"GP"+n),first:["GP13","GP14","GP15","GP2"]}
 };
-const PIN_STATES={input:["INPUT",0],pullup:["INPUT_PULLUP",0],high:["OUTPUT",1],low:["OUTPUT",0]};
+const PIN_STATES={input:["INPUT",0],pullup:["INPUT_PULLUP",0],high:["OUTPUT",1],low:["OUTPUT",0],pulldown:["INPUT_PULLDOWN",0]};
 /** Placa que hay en el banco, o null. */
 const boardOf=components=>{const p=components.find(c=>c.type==="pin");return p?isPicoPin(p.id)?BOARDS.pico:BOARDS.arduino:null;};
 /** Estado de los pines elegidos a mano, como el de A1Runtime…pinStates(). */

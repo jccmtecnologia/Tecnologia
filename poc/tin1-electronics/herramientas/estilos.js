@@ -18,7 +18,7 @@ function build(){
   "codigo.js":pack("Colores del programa para la placa, con Prism. Lleva dentro el aviso de su licencia, que no se debe quitar.",
    `(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(read("css","codigo.css"))};document.head.append(s)})();\n${read("vendor","prism.js")}\n${read("js","codigo.js")}\nCODIGO.vigila("#sketchSource");\n`),
   "editor.js":pack("Cuadro donde se escribe el programa. CodeMirror se descarga de ../../vendor al verlo; si no se puede, queda el cuadro de texto.",
-   `(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(read("css","editor.css"))};document.head.prepend(s)})();\n${read("js","editor.js")}\nEDITOR.mejora("#vCode");\n`),
+   `(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(read("css","editor.css"))};document.head.prepend(s)})();\n${read("js","editor.js")}\nEDITOR.mejora("#vCode,#vCodePico");\n`),
   "ajustes.js":pack("Panel de configuración y trazo del estilo Rough: va al final.",read("js","settings.js")+"\n"+read("js","sketchy.js")+"\n")};
 }
 /** Archivos de la copia cambiados a mano: su contenido no responde a su huella. */

@@ -64,7 +64,7 @@ El selector «Placa» elige qué versión se compara: Arduino, Pico o las dos. E
 - Pines (`BP.PINES`): LED en GP13, GP14 y GP15; botón en GP2, con la resistencia interna; potenciómetro en GP26. El calefactor es `Pin("LED")`, el LED de la placa en todos los modelos.
 - «Copiar para montarlo» da `BP.completo(P, 'pico', A, true)`, que lee el botón y el potenciómetro de verdad.
 - En la CI se ejecuta con `tools/pico_mini.py`, un sustituto del módulo `machine` escrito aparte del generador. El 30-12-2026 se ejecutaron además 493 programas con MicroPython 1.22.1 para Linux y ese mismo sustituto: misma salida en todos. Es una comprobación manual; hay que repetirla si cambia el generador. **No se ha probado en una Pico real.**
-- El banco electrónico todavía no tiene la Pico.
+- «Abrir en el banco electrónico» lleva esa misma versión a la Pico virtual, con el montaje `pico-semaforo` o `pico-termostato`. En la CI, los programas del banco se ejecutan también en ella.
 
 ## Paso al banco electrónico
 

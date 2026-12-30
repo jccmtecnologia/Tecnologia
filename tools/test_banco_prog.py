@@ -208,6 +208,16 @@ for v, w in ((0, 'encendido'), (32700, 'encendido'), (32768, 'apagado'), (65535,
 r += [pico(PI[3], sensor=0) == ['calefactor encendido', 'esperar 1'] * 6, pico(PI[4]) == PI[5], PI[6] == {**pico_mini.LUCES, 'boton': 2, 'sensor': 26}]
 ok(all(r), f'Raspberry Pi Pico: la versión para montarla responde al botón y al sensor, en los pines que explica la página {r}')
 
+# La misma placa virtual del banco electrónico: programas simulados y, con el circuito, el botón y el potenciómetro
+json.dump([[s['t']['pico'], s['sal']] for s in SAL] + [[x['t']['pico'], x['sal']] for x in acaban] + [[x['t']['pico'], x['sal']] for x in OG], open(f, 'w'))
+r = json.loads(node(CAB + """const M=require('./poc/tin1-electronics/motor/mp/micropython.js'),E=require('./poc/tin1-electronics/electronics-model.js'),T=require('./poc/tin1-electronics/motor/a1/placas.js').getBoardProfile('raspberrypi.pico').profile,mal=[];
+const lee=r=>r.takeOutput().trim().split('\\n').filter(Boolean),L=JSON.parse(require('fs').readFileSync(process.argv[1]));for(const [t,s] of L){const c=M.check(t);if(!c.ok){mal.push([t.slice(-300),c.diagnostics]);continue}const r=M.create({program:c.program,board:T});r.advance({micros:4e9,maxSteps:2e7});if(r.status!=='done'||!eq(lee(r),s.map(String).filter(Boolean)))mal.push([t.slice(-300),r.fault,r.status])}
+const une=(i,A,mueve,s)=>{const m=E.buildPreset(i===1?'pico-semaforo':'pico-termostato'),r=M.create({program:M.check(BP.completo(P[i],'pico',A,true)).program,board:T});let u=E.link(m,T);for(let k=0;k<s*10&&r.status!=='done';k++){if(mueve(m,k/10))u=E.link(m,T);u.advance(r,{micros:1e5})}return[r.status,lee(r)]};
+for(const p of[0,3,8])mal.push(...(eq(une(1,{},(m,t)=>{const b=m.components.find(c=>c.type==='button');if(b.enabled||t<p)return false;return b.enabled=true},40),['done',BP.ejecuta(P[1],{pulsa:p}).salida])?[]:[['semáforo',p]]));
+for(const [v,w] of[[10,'encendido'],[90,'apagado']])mal.push(...(eq(une(4,{tiempo:4},(m,t)=>t===0&&(m.components.find(c=>c.type==='potentiometer').value=v,true),9),['done',Array(4).fill(['calefactor '+w,'esperar 1']).flat()])?[]:[['termostato',v]]));
+console.log(JSON.stringify([L.length,mal.slice(0,2)]))""", f))
+ok(r[0] > 400 and not r[1], f'Pico virtual: {r[0]} programas dan la salida del banco, y el semáforo y el termostato responden al circuito {r[1]}')
+
 # ---------- C++ de verdad: un solo archivo con dos ajustes de cada programa
 STUB = '#include <cstdio>\nconst int LOW = 0, HIGH = 1, OUTPUT = 1;\nvoid pinMode(int, int) {}\nvoid digitalWrite(int, int) {}\nvoid delay(unsigned long) {}\nstruct { void begin(long) {} void print(const char* t) { printf("%s", t); } void print(int n) { printf("%d", n); } void println(const char* t) { puts(t); } void println(int n) { printf("%d\\n", n); } } Serial;\n'
 vistos = {}; cpp = []
@@ -288,6 +298,11 @@ with sync_playwright() as p:
         pg.goto(U + '?bloques=botones&' + q); r.append([pg.evaluate(LV), pg.input_value('#bpPlaca')] == [v, w])
     pg.goto(U + '?bloques=botones&programa=semaforo-ciclo&lenguajes=pico'); pg.click('.bp-escr'); pg.wait_for_selector('.bp-ta .cm-content'); pg.evaluate("document.querySelector('.bp-ta').cuadro.escribe('encender(ROJO)\\nesperar(3)')"); pg.wait_for_timeout(450)
     r += [pg.locator('.bp-ta .tk').count() > 2, pg.locator('.bp-raiz .bp-b').count() == 2]; pg.select_option('#bpPlaca', 'arduino'); t = pg.inner_text('[data-l=arduino] .bp-cod'); r += [pg.locator('.bp-ta').count() == 0, 'encender(ROJO);' in t and 'esperar(3);' in t, 'placa=arduino' in pg.url]; u = pg.url; pg.reload(); r += [pg.evaluate(LV) == 'bloques,arduino' and pg.url == u]
+    for q, w in (('semaforo-peaton', 'pico-semaforo'), ('termostato-simple', 'pico-termostato')):
+        pg.goto(U + f'?bloques=botones&programa={q}&lenguajes=pico'); t = pg.evaluate(f"BP.completo(BP_PROGRAMAS.find(p=>p.id==='{q}'),'pico',{{}},true)")
+        with cx.expect_page() as np: pg.click('#bpBancoPico')
+        n = np.value; n.on('pageerror', lambda e: err.append(str(e))); n.wait_for_load_state(); n.wait_for_function("document.getElementById('vStatus')?.textContent.includes('Programa recibido')"); r += [n.input_value('#vCodePico').strip() == t.strip(), n.input_value('#montageSelect') == w, n.locator('#vProblems button').count() == 0, n.input_value('#vKit') == 'pico']
+        n.click('#bRun'); n.wait_for_function("document.getElementById('vSerial').textContent.includes('esperar 1')"); n.close()
     ok(all(r), f'placa: se elige Arduino Uno, Raspberry Pi Pico o las dos, con su código, su montaje y su enlace {r}')
     # las esperas duran sus segundos
     NOTA = """(async()=>{const o=[],t0=performance.now(),s=document.getElementById('bpScene'),v=()=>{const x=s.firstElementChild.getAttribute('aria-label');if(!o.length||o[o.length-1][1]!==x)o.push([Math.round(performance.now()-t0),x])};v();new MutationObserver(v).observe(s,{childList:true});document.getElementById('bpRun').click();await new Promise(r=>{const i=setInterval(()=>{if(document.getElementById('bpNext').disabled&&/Repetir/.test(document.getElementById('bpRun').textContent)){clearInterval(i);r()}},20)});return [o,Math.round(performance.now()-t0)]})()"""

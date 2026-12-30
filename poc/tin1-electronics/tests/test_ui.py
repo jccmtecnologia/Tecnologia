@@ -23,7 +23,7 @@ def ok(c, m):
 # 1. Lo publicado: todos los scripts de la página, iguales a la fuente y sin copias dentro del HTML
 html = open(os.path.join(POC, 'index.html'), encoding='utf-8').read()
 scripts = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', html)
-ok(len(scripts) == 21 and not re.search(r'<script>', html), f'página: veintiún scripts con archivo propio y ninguno incrustado {scripts}')
+ok(len(scripts) == 23 and not re.search(r'<script>', html), f'página: veintitrés scripts con archivo propio y ninguno incrustado {scripts}')
 iguales = [f for f in ['index.html', *scripts] if os.path.isfile(os.path.join(DIST, f)) and filecmp.cmp(os.path.join(POC, f), os.path.join(DIST, f), False)]
 ok(len(iguales) == 1 + len(scripts), 'publicación: dist/ contiene la página y sus scripts, idénticos a poc/')
 if fails:
@@ -62,7 +62,7 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 33 and not malos, f'treinta y tres montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 35 and not malos, f'treinta y cinco montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')

@@ -42,6 +42,11 @@
    "VERSION",
    "create"
   ],
+  "MicroPython": [
+   "VERSION",
+   "check",
+   "create"
+  ],
   "BoardLink": [
    "VERSION",
    "create"
@@ -417,7 +422,18 @@
   "WIRE_LOOP",
   "WIRE_NOT_FOUND",
   "INVALID_LIMITS",
-  "PIN_OVERVOLTAGE"
+  "PIN_OVERVOLTAGE",
+  "ATTRIBUTE",
+  "INT_RANGE",
+  "LOCAL_ERROR",
+  "MATH",
+  "NAME_ERROR",
+  "NOT_CALLABLE",
+  "NOT_CALLED",
+  "RECURSION",
+  "TYPE_ERROR",
+  "USELESS_COMPARISON",
+  "VALUE_ERROR"
  ],
  "formas": {
   "calculo": {

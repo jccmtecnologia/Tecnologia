@@ -49,5 +49,5 @@ assert.deepEqual([pico.cpu,pico.logicVoltage.value,pico.memory.flashBytes,pico.m
 assert.deepEqual(pico.pins.map(p=>p.name),[...Array(23).keys(),26,27,28].map(n=>"GP"+n));assert.deepEqual(pico.pins.filter(p=>p.capabilities.includes("analog-input")).map(p=>p.id),["GP26","GP27","GP28"]);
 assert.ok(pico.pins.every(p=>p.capabilities.includes("pwm-output")&&p.voltage.max===3.3));
 for(const l of [{},{...pico.limits,supply:0},{...pico.limits,pinVoltage:{min:4,max:1}},null])assert.ok(C.validateBoardProfile({...pico,limits:l}).diagnostics.some(d=>d.code==="INVALID_LIMITS"));
-assert.throws(()=>require("../motor/a1/ejecucion.js").create({program:require("../motor/a1/programa.js").check("void setup(){} void loop(){}").program,board:pico}),/solo tiene perfil/);
+assert.throws(()=>require("../motor/a1/ejecucion.js").create({program:require("../motor/a1/programa.js").check("void setup(){} void loop(){}").program,board:pico}),/MicroPython/);
 console.log("PASS: A1.1 catálogo, perfiles Uno Rev3 y Raspberry Pi Pico, capacidades, consultas, aislamiento y validaciones.");

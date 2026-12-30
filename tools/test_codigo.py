@@ -55,7 +55,7 @@ for k in CON:
     if not d or 'href="https://prismjs.com/"' not in d.group(0) or 'prismjs@1.30.0/LICENSE' not in d.group(0) or 'data-fx="fx-consulta"' not in h: mal.append(k)
 ok(not mal, f'fuentes de consulta: Prism y su licencia, con enlace, en las diez páginas {mal}')
 P0 = rd('dist', 'poc', 'tin1-electronics', 'index.html'); ok('https://prismjs.com/' in P0 and all(x in rd('dist', 'poc', 'tin1-electronics', 'estilos', 'codigo.js') for x in MIT), 'banco electrónico: Prism con su licencia y sus enlaces')
-ok('https://codemirror.net/' in P0 and 'codemirror/dev/src/branch/main/LICENSE' in P0 and 'EDITOR.mejora("#vCode")' in rd('dist', 'poc', 'tin1-electronics', 'estilos', 'editor.js'), 'banco electrónico: CodeMirror y su licencia, con enlace')
+ok('https://codemirror.net/' in P0 and 'codemirror/dev/src/branch/main/LICENSE' in P0 and 'EDITOR.mejora("#vCode,#vCodePico")' in rd('dist', 'poc', 'tin1-electronics', 'estilos', 'editor.js'), 'banco electrónico: CodeMirror y su licencia, con enlace')
 
 # ---------- páginas
 PORT = 8913; U = f'http://localhost:{PORT}/'

@@ -111,6 +111,7 @@ assert.deepEqual(Programs.list().map(p=>p.id).sort(),M.listPresets().map(p=>p.id
  const pico=require("../motor/a1/placas.js").getBoardProfile("raspberrypi.pico").profile,une=(c,w)=>M.link({components:c,wires:w},pico),gp=n=>part("pin","PINGP"+n),aviso=(o,c)=>o.diagnostics.find(d=>d.code===c)?.message;
  let o=une([gp(13),part("resistor","R1",220),part("led","D1","rojo")],[w("PINGP13:0","R1:0"),w("R1:1","D1:0"),w("D1:1","SRC:1")]).solve([out("GP13",1)]);near(o.result.components.D1.current.value,(3.3-1.8)/220,1e-6,"LED a 3,3 V");assert.deepEqual(codes(o),[]);
  o=une([gp(2),part("resistor","R1",10000)],[w("PINGP2:0","R1:0"),w("R1:1","SRC:1")]).solve([inp("GP2","INPUT_PULLUP")]);near(o.volts.GP2,3.3*10/75,1e-9,"pull-up de la Pico");
+ o=une([gp(2),part("resistor","R1",10000)],[w("PINGP2:0","R1:0"),w("R1:1","SRC:0")]).solve([inp("GP2","INPUT_PULLDOWN")]);near(o.volts.GP2,3.3*65/75,1e-9,"pull-down de la Pico");
  const pila=v=>une([part("supply","F1",v),part("resistor","R1",1000),gp(2)],[w("F1:0","R1:0"),w("R1:1","PINGP2:0"),w("F1:1","SRC:1")]).solve([inp("GP2")]);
  assert.match(aviso(pila(5),"PIN_OVERVOLTAGE"),/A GP2 le llegan 5 V.*0 a 3,3 V/);assert.deepEqual([3.3,3.6].map(v=>aviso(pila(v),"PIN_OVERVOLTAGE")),[undefined,undefined]);assert.ok(aviso(pila(3.7),"PIN_OVERVOLTAGE"));
  const alreves=une([part("supply","F1",3),gp(2)],[w("F1:1","PINGP2:0"),w("F1:0","SRC:1")]).solve([inp("GP2")]);assert.match(aviso(alreves,"PIN_OVERVOLTAGE"),/polaridad/);
