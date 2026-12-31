@@ -1,0 +1,11 @@
+.gu-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}.gu-dos h3{margin:0 0 6px}.gu-dos p{margin:0 0 10px}
+.gu-busca{margin:18px 0 12px}.gu-busca label{display:block;font-weight:650;margin-bottom:6px}.gu-busca input{width:100%;max-width:520px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font:inherit}#guHay{margin:6px 0 0;min-height:1.5em;color:var(--muted)}
+.gu-nav{display:flex;flex-wrap:wrap;gap:8px}.gu-nav .btn,.gu-dos .btn{text-decoration:none;display:inline-block}
+.gu-s,.gu-t{scroll-margin-top:12px}.gu-t{border-top:1px solid var(--line)}.gu-t:last-child{border-bottom:1px solid var(--line)}
+.gu-t>summary{cursor:pointer;padding:13px 4px;font-weight:650;color:var(--ink)}.gu-t[open]>summary{color:var(--cyan)}.gu-t>:not(summary){margin-left:4px}.gu-t li{margin:7px 0}
+.gu-tabla{overflow-x:auto;margin:6px 0 14px}.gu-tabla table{border-collapse:collapse;width:100%;min-width:300px}.gu-tabla th,.gu-tabla td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}.gu-tabla tbody th{font-weight:600}
+.gu-s a:not(.btn),.gu-t a{color:var(--cyan)}.gu-cod{border-collapse:collapse;width:100%;margin:6px 0 14px}.gu-cod th,.gu-cod td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:640px){.gu-cod thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gu-cod tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.gu-cod tbody th,.gu-cod td{display:block;border:0;padding:3px 0}.gu-cod td::before{content:attr(data-en) ": ";color:var(--muted);font-size:13px}}
+.gu-t code{overflow-wrap:anywhere}.gu-t q{quotes:"«" "»"}.gu-enl{list-style:none;padding:0}.gu-enl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.gu-enl button{min-height:32px;padding:4px 10px;font-size:14px}
+@media print{.gu-busca,.gu-nav,.gu-enl button{display:none!important}.gu-t{break-inside:avoid}}

@@ -90,7 +90,8 @@
     "test_electronics_model",
     "test_banco_prog",
     "test_codigo",
-    "test_banco_arrastrar"
+    "test_banco_arrastrar",
+    "test_guia"
   ],
   "suite_tests": [
     {
@@ -706,6 +707,13 @@
       "id": "test_banco_arrastrar",
       "path": "tools/test_banco_arrastrar.py",
       "scope": "Banco de programación virtual: bloques que se arrastran (Blockly), con ratón, dedo y teclado",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "test_guia",
+      "path": "tools/test_guia.py",
+      "scope": "Guía de los bancos: textos y enlaces iguales que en los bancos, órdenes de la consulta, buscador y página",
       "required": true,
       "dependencies": []
     }
@@ -1710,13 +1718,14 @@
     },
     {
       "id": "A76",
-      "description": "Herramientas comunes de la portada (banco de programación virtual)",
+      "description": "Herramientas comunes de la portada (banco de programación virtual y guía de los bancos)",
       "patterns": [
         "herramientas/"
       ],
       "tests": [
         "test_banco_prog",
         "test_banco_arrastrar",
+        "test_guia",
         "test_codigo",
         "test_func",
         "test_backup",
@@ -1866,7 +1875,8 @@
     "TECDD": [
       "test_tecd_pry",
       "test_codigo",
-      "test_banco_arrastrar"
+      "test_banco_arrastrar",
+      "test_guia"
     ],
     "DESD": [
       "test_desd_aul",

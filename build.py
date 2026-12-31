@@ -1243,8 +1243,8 @@ def construir(sids, opts):
                        'Monta circuitos cable a cable, mide tensión y corriente y prueba programas en una placa Arduino virtual. '
                        'Incluye montajes preparados de electricidad, corriente alterna y robótica.', 'poc/tin1-electronics/', 'Abrir el banco'))
     hdir = os.path.join(ROOT, 'herramientas')
-    for hid in sorted(os.listdir(hdir)) if os.path.isdir(hdir) else []:
-        if not os.path.isfile(os.path.join(hdir, hid, 'herramienta.json')): continue
+    ids = [x for x in sorted(os.listdir(hdir)) if os.path.isfile(os.path.join(hdir, x, 'herramienta.json'))] if os.path.isdir(hdir) else []
+    for hid in sorted(ids, key=lambda x: json.loads(rd(hdir, x, 'herramienta.json')).get('orden', 0)):   # «orden»: la guía, al final
         h = json.loads(rd(hdir, hid, 'herramienta.json')); up = '../../'
         cod_css, cod_js = colores_codigo(h.get('codigo'))
         extra = '<script>' + (core('editor.js') if h.get('editor') else '') + '\n'.join(rd(hdir, hid, f) for f in h['scripts']) + '</script>\n' + (f'<script>\n{cod_js}\n</script>\n' if cod_js else '')
@@ -1257,7 +1257,7 @@ def construir(sids, opts):
     ir_a_herramientas = herramientas = ''
     if fichas:
         ir_a_herramientas = '<p><a class="portal-link" href="#herramientas">🧰 Ir a Herramientas</a></p>'
-        herramientas = ('<section class="panel active" id="herramientas"><h2>Herramientas</h2><p>Bancos de trabajo virtuales, comunes a varias asignaturas.</p><div class="pt-grid">'
+        herramientas = ('<section class="panel active" id="herramientas"><h2>Herramientas</h2><p>Bancos de trabajo virtuales, comunes a varias asignaturas, y su guía de uso.</p><div class="pt-grid">'
                         + ''.join(f'<article class="pt-card pt-tool"><h3><span class="pt-ic">{ic}</span>{esc(t)}</h3><div class="pt-chips">'
                                   + ''.join(f'<span class="pt-chip">{esc(c)}</span>' for c in ch)
                                   + f'</div><p>{esc(d)}</p><div class="pt-act"><a class="btn primary" href="{u}">{esc(a)}</a></div></article>' for ic, t, ch, d, u, a in fichas)
