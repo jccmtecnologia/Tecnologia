@@ -35,13 +35,29 @@ try:
         c = br.new_context(service_workers='block', **k); g = c.new_page(); g.set_default_timeout(8000); g.on('pageerror', lambda e: errs.append(e.stack or str(e))); g.on('request', lambda r: None if r.url.startswith((f'http://localhost:{PORT}/', 'data:', 'blob:')) else fuera.append(r.url)); g.on('response', lambda r: errs.append(f'{r.status} {r.url}') if r.status >= 400 else None); return g
     pg = pagina(viewport={'width': 1300, 'height': 1000})
     PY = lambda g=None: ' '.join((g or pg).inner_text('[data-l=python] .bp-cod').split()); EST = lambda g=None: (g or pg).inner_text('.bp-arr-e')
+    def espera(f, ms=5000):  # la página actualiza el programa un momento después de soltar: con la máquina cargada, más de 200 ms
+        t = time.monotonic() + ms / 1000
+        while not f():
+            if time.monotonic() > t: return False
+            pg.wait_for_timeout(50)
+        return True
+    es = lambda x, g=None: espera(lambda: PY(g) == x)
+    dice = lambda x, si=True: espera(lambda: (x in EST()) == si)
     def abre(q, g=None):
         g = g or pg; g.goto('about:blank'); g.goto(U + q)
         if g.locator('#bpEdita').is_visible(): g.click('#bpEdita')
         g.wait_for_selector('.bp-arr .bp_inicio'); g.wait_for_timeout(150); g.evaluate("document.querySelector('.bp-arr-z').scrollIntoView({block:'center'})"); g.wait_for_timeout(100)
-    caja = lambda t, n=0, g=None: (g or pg).locator(f'.bp-arr .blocklyBlockCanvas .{t}:visible').nth(n).bounding_box()
+    def fija(l):  # dónde está, cuando ya no se mueve: la página se recoloca al cargar y al cambiar los avisos
+        a, igual = l.bounding_box(), 0
+        for _ in range(60):
+            l.page.wait_for_timeout(50); b = l.bounding_box(); igual = igual + 1 if a == b else 0; a = b
+            if igual == 3: break
+        return a
+    caja = lambda t, n=0, g=None: fija((g or pg).locator(f'.bp-arr .blocklyBlockCanvas .{t}:visible').nth(n))
+    def abreCat(cat, g=None):  # al pulsar el grupo, la página puede desplazarse para llegar a él: devuelve cuánto
+        g = g or pg; a = fija(g.locator('.bp-arr-z')); g.locator('.blocklyToolboxCategory', has_text=cat).click(); g.wait_for_timeout(250); b = fija(g.locator('.bp-arr-z')); return b['x'] - a['x'], b['y'] - a['y']
     def saca(cat, tipo, x, y, g=None):
-        g = g or pg; g.locator('.blocklyToolboxCategory', has_text=cat).click(); g.wait_for_timeout(250); q = g.locator(f'.blocklyFlyout:visible .{tipo}').first.bounding_box(); arrastra(q['x'] + 9, q['y'] + 12, x, y, g)
+        g = g or pg; dx, dy = abreCat(cat, g); q = fija(g.locator(f'.blocklyFlyout:visible .{tipo}').first); arrastra(q['x'] + 9, q['y'] + 12, x + dx, y + dy, g)
     def arrastra(x0, y0, x, y, g=None):
         g = g or pg; g.mouse.move(x0, y0); g.mouse.down(); g.mouse.move(x0 + 20, y0 + 20, steps=4); g.mouse.move(x, y, steps=10); g.wait_for_timeout(60); g.mouse.up(); g.wait_for_timeout(200)
     def debajo(t, n=0): q = caja(t, n); return q['x'] + 9, q['y'] + q['height'] + 8
@@ -51,38 +67,38 @@ try:
     ok(n > 400 and not mal and vis == 0, f'ida y vuelta: {n} programas ({ins} bloques) pasan a Blockly y se leen iguales, con sus nombres a la vista {mal}')
 
     # ---------- ratón
-    abre('?reto=vuelta&lenguajes=bloques,python'); r = ['Encaja un bloque' in EST(), pg.locator('.bp-modo [aria-pressed=true]').inner_text().endswith('Arrastrar')]
-    q = caja('bp_inicio'); saca('Repetir', 'bp_repetir', q['x'] + 10, q['y'] + q['height'] + 6); r.append(PY() == 'for i in range(2): pass')
-    z = pg.locator('.bp-arr-z').bounding_box(); saca('Órdenes', 'bp_avanzar', z['x'] + 700, z['y'] + 250); r += [PY() == 'for i in range(2): pass', '1 bloque suelto' in EST()]
-    q, d = caja('bp_avanzar'), caja('bp_repetir'); arrastra(q['x'] + 9, q['y'] + 12, d['x'] + 26, d['y'] + 54); r += [PY() == 'for i in range(2): avanzar()', 'suelto' not in EST()]
-    pg.click('#bpDes'); pg.wait_for_timeout(150); r += [PY() == 'for i in range(2): pass', pg.locator('.bp-arr .blocklyBlockCanvas .bp_avanzar:visible').count() == 0]
-    q, t = caja('bp_repetir'), pg.locator('.bp-arr .blocklyTrash').bounding_box(); arrastra(q['x'] + 9, q['y'] + 12, t['x'] + 20, t['y'] + 25); r += [PY() == '', pg.locator('.bp-arr .bp_inicio').count() == 1]
-    pg.locator('.bp_inicio').first.click(position={'x': 12, 'y': 40}); pg.keyboard.press('Control+z'); pg.wait_for_timeout(200); r.append(PY() == 'for i in range(2): pass')
+    abre('?reto=vuelta&lenguajes=bloques,python'); r = [dice('Encaja un bloque'), pg.locator('.bp-modo [aria-pressed=true]').inner_text().endswith('Arrastrar')]
+    q = caja('bp_inicio'); saca('Repetir', 'bp_repetir', q['x'] + 10, q['y'] + q['height'] + 6); r.append(es('for i in range(2): pass'))
+    z = fija(pg.locator('.bp-arr-z')); saca('Órdenes', 'bp_avanzar', z['x'] + 700, z['y'] + 250); r += [es('for i in range(2): pass'), dice('1 bloque suelto')]
+    q, d = caja('bp_avanzar'), caja('bp_repetir'); arrastra(q['x'] + 9, q['y'] + 12, d['x'] + 26, d['y'] + 54); r += [es('for i in range(2): avanzar()'), dice('suelto', False)]
+    pg.click('#bpDes'); pg.wait_for_timeout(150); r += [es('for i in range(2): pass'), pg.locator('.bp-arr .blocklyBlockCanvas .bp_avanzar:visible').count() == 0]
+    q, t = caja('bp_repetir'), fija(pg.locator('.bp-arr .blocklyTrash')); arrastra(q['x'] + 9, q['y'] + 12, t['x'] + 20, t['y'] + 25); r += [es(''), pg.locator('.bp-arr .bp_inicio').count() == 1]
+    pg.locator('.bp_inicio').first.click(position={'x': 12, 'y': 40}); pg.keyboard.press('Control+z'); pg.wait_for_timeout(200); r.append(es('for i in range(2): pass'))
     ok(all(r), f'ratón: encajar, dejar suelto, meter dentro, deshacer (también con Ctrl+Z) y tirar a la papelera {r}')
     # número escrito, y reto resuelto con bloques
-    ws("de('bp_repetir').getInputTargetBlock('N').setFieldValue(4,'N')"); r = [PY() == 'for i in range(4): pass']; pg.locator('.bp_repetir .bp_num:visible').first.click(); pg.keyboard.press('Control+a'); pg.keyboard.type('3'); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); r.append(PY() == 'for i in range(3): pass')
-    ws("de('bp_repetir').getInputTargetBlock('N').setFieldValue(500,'N')"); r += ['de 1 a 100 veces' in EST() and 'última versión correcta' in EST(), PY() == 'for i in range(3): pass', 'mal' in pg.get_attribute('.bp-arr-e', 'class')]
+    ws("de('bp_repetir').getInputTargetBlock('N').setFieldValue(4,'N')"); r = [es('for i in range(4): pass')]; pg.locator('.bp_repetir .bp_num:visible').first.click(); pg.keyboard.press('Control+a'); pg.keyboard.type('3'); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); r.append(es('for i in range(3): pass'))
+    ws("de('bp_repetir').getInputTargetBlock('N').setFieldValue(500,'N')"); r += [dice('de 1 a 100 veces') and dice('última versión correcta'), es('for i in range(3): pass'), 'mal' in pg.get_attribute('.bp-arr-e', 'class')]
     ok(all(r), f'números: se escriben en su hueco, y fuera de límites se explica sin perder el programa {r}')
 
     # ---------- datos
-    abre('?programa=termostato-simple&lenguajes=bloques,python'); pg.click('#bpVacia'); pg.wait_for_timeout(200); q = caja('bp_inicio'); saca('Datos', 'bp_mostrar', q['x'] + 10, q['y'] + q['height'] + 6); r = [PY() == 'dato = 0 print(dato)', 'Empieza en 0: dato' in EST()]
+    abre('?programa=termostato-simple&lenguajes=bloques,python'); pg.click('#bpVacia'); pg.wait_for_timeout(200); q = caja('bp_inicio'); saca('Datos', 'bp_mostrar', q['x'] + 10, q['y'] + q['height'] + 6); r = [es('dato = 0 print(dato)'), dice('Empieza en 0: dato')]
     def otro(t):
         pg.locator('.bp_mostrar .bp_var .blocklyDropdownField:visible').first.click(); pg.locator('.blocklyMenuItem', has_text='otro nombre').click(); pg.wait_for_selector('.bp-dia[open]'); pg.fill('#bpNuevo', t); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
     otro('año'); r += ['tilde' in pg.inner_text('.bp-dia'), pg.get_attribute('#bpNuevo', 'aria-invalid') == 'true']; pg.fill('#bpNuevo', 'temperatura'); pg.keyboard.press('Enter'); r.append('su propio bloque' in pg.inner_text('.bp-dia')); pg.fill('#bpNuevo', 'medida'); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
-    r += [pg.locator('.bp-dia').count() == 0, PY() == 'medida = 0 print(medida)']; d = caja('bp_mostrar'); pg.locator('.blocklyToolboxCategory', has_text='Datos').click(); pg.wait_for_timeout(250); r.append('medida' in pg.locator('.blocklyFlyout:visible').text_content()); q = pg.locator('.blocklyFlyout:visible .bp_temperatura').first.bounding_box(); arrastra(q['x'] + 9, q['y'] + 14, d['x'] + 76, d['y'] + 20); r += [PY() == 'print(temperatura())', '1 bloque suelto' in EST()]
+    r += [pg.locator('.bp-dia').count() == 0, es('medida = 0 print(medida)')]; d = caja('bp_mostrar'); dx, dy = abreCat('Datos'); r.append('medida' in pg.locator('.blocklyFlyout:visible').text_content()); q = fija(pg.locator('.blocklyFlyout:visible .bp_temperatura').first); arrastra(q['x'] + 9, q['y'] + 14, d['x'] + dx + 76, d['y'] + dy + 20); r += [es('print(temperatura())'), dice('1 bloque suelto')]
     ok(all(r), f'datos: nombre nuevo con sus avisos, y la temperatura en «mostrar» {r} {PY()}')
 
     # ---------- funciones y programas que no valen
-    abre('?programa=robot-cuadrado&lenguajes=bloques,python'); pg.click('#bpVacia'); pg.wait_for_timeout(200); saca('Funciones', 'bp_funcion', z['x'] + 560, z['y'] + 120); r = [PY().startswith('def mi_funcion(): pass')]
-    q = caja('bp_inicio'); saca('Funciones', 'bp_llama', q['x'] + 10, q['y'] + q['height'] + 6); r.append(PY() == 'def mi_funcion(): pass mi_funcion()'); nomF = lambda t: (pg.locator('.bp_funcion:visible .blocklyInputField').first.click(), pg.keyboard.press('Control+a'), pg.keyboard.type(t), pg.keyboard.press('Enter'), pg.wait_for_timeout(250)); nomF('esquina'); r.append(PY() == 'def esquina(): pass esquina()')
-    pg.locator('.bp_funcion:visible .blocklyInputField').first.click(); pg.keyboard.press('Control+a'); pg.keyboard.type('print'); pg.wait_for_timeout(100); r.append('ya significa' in EST()); pg.keyboard.press('Escape'); pg.wait_for_timeout(250); r.append(PY() == 'def esquina(): pass esquina()')
-    ws("const c=w.newBlock('bp_llama');c.setFieldValue('esquina','F');c.initSvg();c.render();de('bp_funcion').getInput('B').connection.connect(c.previousConnection)"); r += ['se usa a sí misma' in EST(), PY() == 'def esquina(): pass esquina()']; ws("de('bp_funcion').getInputTargetBlock('B').dispose()"); r.append('se usa' not in EST())
-    ws("Blockly.serialization.blocks.append(Blockly.serialization.blocks.save(de('bp_funcion')),w)"); r.append(sorted(ws("return w.getBlocksByType('bp_funcion').map(b=>b.getFieldValue('F'))")) == ['esquina', 'esquina2']); ws("w.getBlocksByType('bp_funcion').forEach(b=>b.dispose())"); r.append('ya no existe' in EST())
+    abre('?programa=robot-cuadrado&lenguajes=bloques,python'); pg.click('#bpVacia'); pg.wait_for_timeout(200); z = fija(pg.locator('.bp-arr-z')); saca('Funciones', 'bp_funcion', z['x'] + 560, z['y'] + 120); r = [espera(lambda: PY().startswith('def mi_funcion(): pass'))]
+    q = caja('bp_inicio'); saca('Funciones', 'bp_llama', q['x'] + 10, q['y'] + q['height'] + 6); r.append(es('def mi_funcion(): pass mi_funcion()')); nomF = lambda t: (pg.locator('.bp_funcion:visible .blocklyInputField').first.click(), pg.keyboard.press('Control+a'), pg.keyboard.type(t), pg.keyboard.press('Enter'), pg.wait_for_timeout(250)); nomF('esquina'); r.append(es('def esquina(): pass esquina()'))
+    pg.locator('.bp_funcion:visible .blocklyInputField').first.click(); pg.keyboard.press('Control+a'); pg.keyboard.type('print'); pg.wait_for_timeout(100); r.append(dice('ya significa')); pg.keyboard.press('Escape'); pg.wait_for_timeout(250); r.append(es('def esquina(): pass esquina()'))
+    ws("const c=w.newBlock('bp_llama');c.setFieldValue('esquina','F');c.initSvg();c.render();de('bp_funcion').getInput('B').connection.connect(c.previousConnection)"); r += [dice('se usa a sí misma'), es('def esquina(): pass esquina()')]; ws("de('bp_funcion').getInputTargetBlock('B').dispose()"); r.append(dice('se usa', False))
+    ws("Blockly.serialization.blocks.append(Blockly.serialization.blocks.save(de('bp_funcion')),w)"); r.append(sorted(ws("return w.getBlocksByType('bp_funcion').map(b=>b.getFieldValue('F'))")) == ['esquina', 'esquina2']); ws("w.getBlocksByType('bp_funcion').forEach(b=>b.dispose())"); r.append(dice('ya no existe'))
     ok(all(r), f'funciones: crear, usar, cambiar de nombre, copiar y borrar, con sus avisos {r}')
     abre('?programa=robot-cuadrado&lenguajes=bloques,python'); pg.click('#bpEscribe') if pg.is_visible('#bpEscribe') else pg.click('[data-l=python] .bp-escr'); pg.wait_for_selector('.cm-content'); esc = lambda t: (pg.evaluate("t=>document.querySelector('.bp-ta').cuadro.escribe(t)", t), pg.wait_for_timeout(500))
-    esc('lado = 1\nprint(lado)\n'); esc('def lado():\n    avanzar()\n\nlado()\n'); r = [ws("return w.getBlocksByType('bp_funcion').map(b=>b.getFieldValue('F'))") == ['lado'], 'encajan' in EST()]; ok(all(r), f'una variable que pasa a ser función se carga con su nombre {r}')
-    r = []; abre('?programa=robot-paredes&lenguajes=bloques,python'); a = PY(); ws("de('bp_mientras').getInputTargetBlock('C').dispose()"); r += ['Falta la condición' in EST(), PY() == a]; ws("const c=w.newBlock('bp_siempre');c.initSvg();c.render();de('bp_mientras').getInput('C').connection.connect(c.outputConnection)"); r += ['while True:' in PY(), 'encajan' in EST()]
-    ws("let i=de('bp_repetir').getInput('B').connection;while(i.targetBlock())i.targetBlock().unplug(),i=i;for(let j=0;j<5;j++){const c=w.newBlock('bp_repetir'),n=w.newBlock('bp_num');n.setFieldValue(2,'N');[c,n].forEach(x=>{x.initSvg();x.render()});c.getInput('N').connection.connect(n.outputConnection);i.connect(c.previousConnection);i=c.getInput('B').connection}"); r.append('unos dentro de otros' in EST())
+    esc('lado = 1\nprint(lado)\n'); esc('def lado():\n    avanzar()\n\nlado()\n'); r = [ws("return w.getBlocksByType('bp_funcion').map(b=>b.getFieldValue('F'))") == ['lado'], dice('encajan')]; ok(all(r), f'una variable que pasa a ser función se carga con su nombre {r}')
+    r = []; abre('?programa=robot-paredes&lenguajes=bloques,python'); a = PY(); ws("de('bp_mientras').getInputTargetBlock('C').dispose()"); r += [dice('Falta la condición'), PY() == a]; ws("const c=w.newBlock('bp_siempre');c.initSvg();c.render();de('bp_mientras').getInput('C').connection.connect(c.outputConnection)"); r += [espera(lambda: 'while True:' in PY()), dice('encajan')]
+    ws("let i=de('bp_repetir').getInput('B').connection;while(i.targetBlock())i.targetBlock().unplug(),i=i;for(let j=0;j<5;j++){const c=w.newBlock('bp_repetir'),n=w.newBlock('bp_num');n.setFieldValue(2,'N');[c,n].forEach(x=>{x.initSvg();x.render()});c.getInput('N').connection.connect(n.outputConnection);i.connect(c.previousConnection);i=c.getInput('B').connection}"); r.append(dice('unos dentro de otros'))
     ok(all(r), f'avisos: condición que falta y demasiados niveles, sin perder el programa {r}')
 
     # ---------- paso señalado, escribir a la vez, y cambio de modo
@@ -94,21 +110,21 @@ try:
             K = {'set': ('bp_dar', 'bp_sumar'), 'say': ('bp_mostrar',), 'rep': ('bp_repetir', 'bp_contar'), 'while': ('bp_mientras',), 'if': ('bp_si', 'bp_sino')}; r.append(s == [] if t[0] else len(s) == 1 and s[0] in K.get(t[1], ('bp_' + t[1],)))
     ok(all(r) and len(r) == 21, f'paso a paso: se señala el mismo bloque que en el código {r.count(False)}')
     abre('?programa=robot-cuadrado&lenguajes=bloques,python'); saca('Órdenes', 'bp_avanzar', z['x'] + 700, z['y'] + 380); pg.click('[data-l=python] .bp-escr'); pg.wait_for_selector('.cm-content'); pg.evaluate("document.querySelector('.bp-ta').cuadro.escribe('nueva = 7\\nfor vuelta in range(2):\\n    print(nueva + vuelta)\\n')"); pg.wait_for_timeout(500)
-    r = [ws("return w.getBlocksByType('bp_contar').length") == 1, 'suelto' in EST()]; ws("de('bp_dar').getInputTargetBlock('N').setFieldValue(9,'N')"); r += ['nueva = 9' in pg.evaluate("document.querySelector('.bp-ta').cuadro.value"), 'range(2)' in pg.evaluate("document.querySelector('.bp-ta').cuadro.value")]; pg.click('[data-l=python] .bp-escr')
-    pg.click('.bp-modo [data-m=botones]'); r += [pg.locator('.bp-edi .bp-raiz').count() == 1, pg.locator('.bp-arr').count() == 0]; pg.locator('.bp-edi .bp-fija button', has_text='Avanzar').first.click(); pg.click('.bp-modo [data-m=arrastrar]'); pg.wait_for_timeout(250); r += [ws("return de('bp_inicio').getDescendants().some(b=>b.type==='bp_avanzar')"), 'suelto' in EST()]
+    r = [ws("return w.getBlocksByType('bp_contar').length") == 1, dice('suelto')]; ws("de('bp_dar').getInputTargetBlock('N').setFieldValue(9,'N')"); r += ['nueva = 9' in pg.evaluate("document.querySelector('.bp-ta').cuadro.value"), 'range(2)' in pg.evaluate("document.querySelector('.bp-ta').cuadro.value")]; pg.click('[data-l=python] .bp-escr')
+    pg.click('.bp-modo [data-m=botones]'); r += [pg.locator('.bp-edi .bp-raiz').count() == 1, pg.locator('.bp-arr').count() == 0]; pg.locator('.bp-edi .bp-fija button', has_text='Avanzar').first.click(); pg.click('.bp-modo [data-m=arrastrar]'); pg.wait_for_timeout(250); r += [ws("return de('bp_inicio').getDescendants().some(b=>b.type==='bp_avanzar')"), dice('suelto')]
     ok(all(r), f'escribir y arrastrar a la vez, y pasar de un modo a otro sin perder nada {r}')
 
     # ---------- teclado
     abre('?reto=vuelta&lenguajes=bloques,python'); pg.locator('.bp_inicio').first.click(position={'x': 12, 'y': 40}); pg.keyboard.press('t'); pg.wait_for_timeout(200); r = [pg.evaluate("document.activeElement.className.includes('blocklyToolboxCategory')||!!document.activeElement.closest('.blocklyToolbox')")]
-    pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(200); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); pg.keyboard.press('Enter'); pg.wait_for_timeout(300); r.append(PY() == 'avanzar()'); pg.keyboard.press('Delete'); pg.wait_for_timeout(250); r.append(PY() == '')
+    pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(200); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); pg.keyboard.press('Enter'); pg.wait_for_timeout(300); r.append(es('avanzar()')); pg.keyboard.press('Delete'); pg.wait_for_timeout(250); r.append(es(''))
     ok(all(r), f'teclado: abrir las piezas, poner un bloque y borrarlo {r} {PY()}')
 
     # ---------- dedo, 360 px
     m = pagina(viewport={'width': 360, 'height': 780}, has_touch=True, is_mobile=True); abre('?reto=vuelta&lenguajes=bloques,python', m); cd = m.context.new_cdp_session(m)
     def dedo(x0, y0, x, y):
         T = lambda t, *q: cd.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [{'x': a, 'y': b} for a, b in q]}); T('touchStart', (x0, y0)); [T('touchMove', (x0 + (x - x0) * i / 12, y0 + (y - y0) * i / 12)) or m.wait_for_timeout(15) for i in range(1, 13)]; m.wait_for_timeout(60); T('touchEnd'); m.wait_for_timeout(250)
-    m.locator('.blocklyToolboxCategory', has_text='Órdenes').tap(); m.wait_for_timeout(300); q, d = m.locator('.blocklyFlyout:visible .bp_avanzar').first.bounding_box(), caja('bp_inicio', 0, m); dedo(q['x'] + 9, q['y'] + 12, d['x'] + 10, d['y'] + d['height'] + 6)
-    r = [PY(m) == 'avanzar()', m.evaluate("document.documentElement.scrollWidth<=innerWidth"), m.locator('.blocklyToolboxCategory').first.bounding_box()['height'] >= 44]; ok(all(r), f'dedo: se arrastra en un móvil de 360 px sin que la página se desborde {r} {PY(m)}')
+    m.locator('.blocklyToolboxCategory', has_text='Órdenes').tap(); m.wait_for_timeout(300); q, d = fija(m.locator('.blocklyFlyout:visible .bp_avanzar').first), caja('bp_inicio', 0, m); dedo(q['x'] + 9, q['y'] + 12, d['x'] + 10, d['y'] + d['height'] + 6)
+    r = [es('avanzar()', m), m.evaluate("document.documentElement.scrollWidth<=innerWidth"), fija(m.locator('.blocklyToolboxCategory').first)['height'] >= 44]; ok(all(r), f'dedo: se arrastra en un móvil de 360 px sin que la página se desborde {r} {PY(m)}')
 
     # ---------- estilos, sin Blockly, red
     r = []; axe = os.path.join(D, 'node_modules', 'axe-core', 'axe.min.js'); axe = axe if os.path.exists(axe) else print('OMITIDA accesibilidad: axe-core no está instalado')
