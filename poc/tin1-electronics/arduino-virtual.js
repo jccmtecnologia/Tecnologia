@@ -155,7 +155,7 @@ function drawPico(g){
  g.append(svg("circle",{id:"vLed",cx:84,cy:88,r:8,class:"v-led"}),svg("text",{x:98,y:93,class:"v-small"},"LED"));
 }
 const pinText=p=>{
- if(p.mode==="OUTPUT")return p.pulse!==null?"salida, servo a "+num((p.pulse-544)*180/1856,0)+"°":p.tone!==null?"salida, tono de "+p.tone+" Hz":p.duty!==null?"salida, PWM al "+num(p.duty*100,0)+" %":kit===KITS.pico?"salida a "+p.level+", "+(p.level?"3,3 V":"0 V"):"salida, "+(p.level?"HIGH, 5 V":"LOW, 0 V");
+ if(p.mode==="OUTPUT")return p.pulse!==null?"salida, servo a "+num((p.pulse-544)*180/1856,0)+"°":p.tone!==null?"salida, tono de "+p.tone+" Hz":p.duty!==null?"salida, PWM al "+num(p.duty*100,p.freq&&p.duty<.2?1:0)+" %"+(p.freq?" y "+num(p.freq,0)+" Hz":""):kit===KITS.pico?"salida a "+p.level+", "+(p.level?"3,3 V":"0 V"):"salida, "+(p.level?"HIGH, 5 V":"LOW, 0 V");
  return(p.mode==="INPUT_PULLUP"?"entrada con "+(kit===KITS.pico?"PULL_UP":"INPUT_PULLUP"):p.mode==="INPUT_PULLDOWN"?"entrada con PULL_DOWN":p.analog?"entrada analógica":"entrada")+", "+(p.volts===null?"al aire":num(p.volts)+" V");
 };
 function shownPins(s){const by=new Map((runtime.hintPins||[]).map(p=>[p.name,p]));for(const p of s.pins)if(p.used)by.set(p.name,p);return s.pins.filter(p=>by.has(p.name)).map(p=>by.get(p.name));}

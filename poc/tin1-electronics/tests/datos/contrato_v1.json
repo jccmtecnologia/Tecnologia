@@ -433,7 +433,13 @@
   "RECURSION",
   "TYPE_ERROR",
   "USELESS_COMPARISON",
-  "VALUE_ERROR"
+  "VALUE_ERROR",
+  "PWM_BUSY",
+  "PWM_FREQ",
+  "PWM_NO_FREQ",
+  "PWM_SHARED",
+  "PWM_TWIN",
+  "SERVO_SIGNAL"
  ],
  "formas": {
   "calculo": {

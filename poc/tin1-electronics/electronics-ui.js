@@ -1,6 +1,6 @@
 (()=>{"use strict";const $=id=>document.getElementById(id),svg=$("lab"),ns="http://www.w3.org/2000/svg";let components=[],wires=[],next=1,selected=null,selectedWire=null,pending=null,mode="dc",frequency=50,sourceVoltage=6,montageName="Mi montaje",lastResult=null,guidedSession=null,guidedBackup=null,arduino=null,orientation="auto",bench=null,boardStates=null,boardRunning=false,boardLed=0,boardLink=null,boardResult=null,boardShown="",boardNote,pressing=false;const FREE="FREE:";const servoAngles=new Map();const model=ElectronicsModel,scope=ElectronicsOscilloscope,layoutEngine=ElectronicsLayout;
 function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
-const ref=model.reference,hasBoard=()=>components.some(c=>c.type==="pin"),title=c=>c.type==="pin"?"Pin "+model.pinOf(c.id):ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
+const ref=model.reference,hasBoard=()=>components.some(c=>c.type==="pin"),title=c=>c.id==="PINVBUS"?"VBUS":c.type==="pin"?"Pin "+model.pinOf(c.id):ref(c).startsWith(c.label)?ref(c):c.label+" "+ref(c);
 const isMeter=c=>c.type==="voltmeter"||c.type==="ammeter";
 /** Lo que se lee junto a cada pieza: su valor o, en un instrumento, su medida. `short` es para el esquema. */
 function valueText(c,short=false){
@@ -22,9 +22,9 @@ const theBoard=()=>model.boardOf(components),isPico=()=>theBoard()===model.BOARD
 /** Lo que hace un pin ahora mismo, según el programa o, en la Pico, según lo elegido. */
 function pinState(c){return pinStates()?.find(p=>p.name===model.boardPin(c.id))||null}
 function pinText(c){
- const p=pinState(c);if(!p||!p.used)return"sin usar";
+ if(c.id==="PINVBUS")return"5 V del USB";const p=pinState(c);if(!p||!p.used)return"sin usar";
  if(p.mode!=="OUTPUT")return p.mode==="INPUT_PULLUP"?"pull-up":p.mode==="INPUT_PULLDOWN"?"pull-down":"entrada";
- return p.pulse!==null?"servo":p.tone!==null?p.tone+" Hz":p.duty!==null?"PWM "+fmtPlain(Math.round(p.duty*100))+" %":isPico()?"salida a "+p.level:p.level?"HIGH":"LOW";
+ return p.pulse!==null?"servo":p.tone!==null?p.tone+" Hz":p.duty!==null?"PWM "+fmtPlain(p.freq&&p.duty<.2?Math.round(p.duty*1000)/10:Math.round(p.duty*100))+" %"+(p.freq?" · "+fmtPlain(p.freq)+" Hz":""):isPico()?"salida a "+p.level:p.level?"HIGH":"LOW";
 }
 function meterText(c){
  const r=model.componentReading(lastResult,c,wires),q=r&&(c.type==="voltmeter"?r.voltage:r.current);
@@ -115,15 +115,15 @@ function drawUno(u){
 /** Raspberry Pi Pico, con el USB a la izquierda. */
 function drawPico(g,{x,y,width:w,height:h,sockets}){
  const row=top=>sockets.filter(s=>s.top===top),strip=r=>el("rect",{x:r[0].x-13,y:r[0].y-12,width:r[r.length-1].x-r[0].x+26,height:24,rx:3,class:"uno-strip"}),mid=y+h/2,short={"3V3_EN":"EN",ADC_VREF:"REF"},pins=model.BOARDS.pico.pins;
- g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb pico-pcb"}),el("rect",{x:x-8,y:mid-24,width:50,height:48,rx:3,class:"uno-metal"}),el("rect",{x:x+118,y:mid-13,width:34,height:26,rx:4,class:"uno-metal"}),el("circle",{cx:x+135,cy:mid,r:7,fill:"#f4f7f9",stroke:"#7c878f"}),el("circle",{cx:x+66,cy:mid-16,r:6,fill:"#7dff8a","fill-opacity":boardLed?1:.15,stroke:"#0c4a29","data-uno-led":boardLed?"on":"off"}),el("text",{x:x+77,y:mid-12,fill:"#dff3e4","font-size":11},"LED"),
+ g.append(el("rect",{x,y,width:w,height:h,rx:12,class:"uno-pcb pico-pcb"}),el("rect",{x:x-8,y:mid-24,width:50,height:48,rx:3,class:"uno-metal"}),el("rect",{x:x+118,y:mid-13,width:34,height:26,rx:4,class:"uno-metal"}),el("circle",{cx:x+135,cy:mid,r:7,fill:"#f4f7f9",stroke:"#7c878f"}),el("circle",{cx:x+66,cy:mid-16,r:6,fill:"#7dff8a","fill-opacity":(.15+.85*boardLed).toFixed(2),stroke:"#0c4a29","data-uno-led":boardLed?"on":"off"}),el("text",{x:x+77,y:mid-12,fill:"#dff3e4","font-size":11},"LED"),
   el("rect",{x:x+290,y:mid-27,width:54,height:54,rx:4,class:"uno-chip"}),el("text",{x:x+317,y:mid+4,"text-anchor":"middle",fill:"#c9d3d9","font-size":11},"RP2040"),el("text",{x:x+390,y:mid-2,fill:"#fff","font-size":17,"font-weight":700},"Raspberry Pi Pico"),el("text",{x:x+390,y:mid+17,fill:"#dff3e4","font-size":12},"placa virtual, a 3,3 V"),strip(row(true)),strip(row(false)));
- for(const s of sockets){const on=pins.includes(s.name)||s.name==="3V3"||s.name==="GND";
+ for(const s of sockets){const on=pins.includes(s.name)||s.name==="VBUS"||s.name==="3V3"||s.name==="GND";
   g.append(el("circle",{cx:s.x,cy:s.y,r:5,class:"uno-hole"}),el("text",{x:s.x,y:s.y+(s.top?28:-20),"text-anchor":"middle",class:"uno-label pico-label"+(on?"":" off"),...((short[s.name]||s.name).length>3?{textLength:27,lengthAdjust:"spacingAndGlyphs"}:{})},short[s.name]||s.name))}
 }
 /** Pin en uso: su número en la placa, para elegirlo, y una luz con su estado (roja, salida; azul, entrada). */
 function pinMark(c,{x,y},top){
  const p=pinState(c),out=p&&p.used&&p.mode==="OUTPUT",level=out?(p.duty??p.level):0,g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id}),down=top?1:-1;
- g.append(el("rect",{x:x-13,y:top?y+14:y-46,width:26,height:32,rx:4,class:"uno-tag"}),el("circle",{cx:x,cy:y+down*39,r:4.5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.2,"data-pin-state":pinText(c)}));
+ g.append(el("rect",{x:x-13,y:top?y+14:y-46,width:26,height:32,rx:4,class:"uno-tag"}),el("circle",{cx:x,cy:y+down*39,r:4.5,fill:out?"#ff5a48":"#49b4ff","fill-opacity":c.id==="PINVBUS"?0:p&&p.used?(out?(.15+.85*level).toFixed(2):1):.15,stroke:"#0a0e11","stroke-width":1.2,"data-pin-state":pinText(c)}));
  return activable(g,()=>{if(c.state&&selected===c.id&&!boardStates){setHand(c,c.state==="high"?"low":"high");return}selected=c.id;selectedWire=null;draw()});
 }
 /** Cambia a mano lo que hace un pin de la Pico. */
@@ -147,7 +147,7 @@ function benchState(){return{components,wires,mode,frequency,sourceVoltage,name:
  *  solo el estado de los pines de la placa. */
 function draw({note,prompt=false,keepPanel=false,live=false}={}){
  const board=theBoard(),pico=isPico();
- if(board&&boardStates&&!boardStates.some(p=>p.name===model.boardPins(components)[0])){boardStates=null;boardRunning=false;boardLed=0} // eran de la otra placa
+ if(board&&boardStates&&model.boardPins(components).some(n=>!boardStates.some(p=>p.name===n))){boardStates=null;boardRunning=false;boardLed=0} // eran de la otra placa
  if(!live){boardLink=null;if(board&&(mode!=="dc"||sourceVoltage!==board.voltage)){sourceVoltage=board.voltage;setMode("dc")}}
  boardResult=board?linked().solve(pinStates()):null;boardShown=boardKey(boardStates);
  for(const c of components)if(c.type==="servo"){const s=boardResult?.servos[c.id];if(s&&s.powered&&s.angle!==null)servoAngles.set(c.id,s.angle);else if(!pinStates()||!s)servoAngles.delete(c.id)}
@@ -163,7 +163,7 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
  });
  const chosen=wg.querySelector(".selected");if(chosen)wg.append(chosen);
  tg.append(terminalNode("SRC:0",bench.points["SRC:0"],board?board.volts+" de la placa":"Fuente principal, positivo"),terminalNode("SRC:1",bench.points["SRC:1"],board?"GND de la placa":"Fuente principal, negativo"));
- if(bench.uno)for(const s of bench.uno.sockets)if(board.pins.includes(s.name)&&!components.some(c=>c.id==="PIN"+s.name))tg.append(terminalNode(FREE+s.name,s,"Pin "+s.name+" de la placa, libre"));
+ if(bench.uno)for(const s of bench.uno.sockets)if([...board.pins,...(board.rails||[])].includes(s.name)&&!components.some(c=>c.id==="PIN"+s.name))tg.append(terminalNode(FREE+s.name,s,(s.name==="VBUS"?"VBUS, los 5 V del USB":"Pin "+s.name)+" de la placa, libre"));
  components.forEach(c=>{
   if(c.type==="pin"){const at=bench.points[c.id+":0"];pg.append(pinMark(c,at,at.y<bench.uno.y+bench.uno.height/2));tg.append(terminalNode(c.terminals[0].id,at,title(c)+", terminal"));return}
   const {x,y}=bench.centres[c.id],g=el("g",{class:"component"+(selected===c.id?" selected":""),tabindex:"0",role:"button","aria-pressed":String(selected===c.id),"aria-label":title(c)+", "+valueText(c),"data-focus":"c:"+c.id});
@@ -205,7 +205,7 @@ function draw({note,prompt=false,keepPanel=false,live=false}={}){
 /* ---------- Unión con la placa virtual (arduino-virtual.js) */
 const boardProfile=()=>A1Boards.getBoardProfile(theBoard().profile).profile;
 function linked(){return boardLink||(boardLink=model.link(benchState(),boardProfile()))}
-const boardKey=states=>states?boardLed+components.filter(c=>c.type==="pin").map(c=>{const p=states.find(x=>x.name===model.boardPin(c.id));return p.mode+p.used+p.level+p.duty+p.tone+p.pulse}).join()+boardRunning:"";
+const boardKey=states=>states?boardLed+model.boardPins(components).map(n=>{const p=states.find(x=>x.name===n);return p.mode+p.used+p.level+p.duty+p.freq+p.tone+p.pulse}).join()+boardRunning:"";
 let released=0; // se suelta tras el clic, que llega después de pointerup; otra pulsación anula la espera de la anterior
 svg.addEventListener("pointerdown",()=>{clearTimeout(released);pressing=true});for(const n of ["pointerup","pointercancel"])document.addEventListener(n,()=>{clearTimeout(released);released=setTimeout(()=>{pressing=false})});
 window.ElectronicsBench={
@@ -327,7 +327,7 @@ $("benchLook").addEventListener("change",applyLook);document.addEventListener("p
 
 /* ---------- Cables */
 function terminalName(id){
- if(id.startsWith(FREE))return"pin "+id.slice(FREE.length);if(id==="SRC:0")return hasBoard()?theBoard().volts:"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
+ if(id.startsWith(FREE))return id===FREE+"VBUS"?"VBUS":"pin "+id.slice(FREE.length);if(id==="SRC:0")return hasBoard()?theBoard().volts:"fuente +";if(id==="SRC:1")return hasBoard()?"GND":"fuente −";
  const c=components.find(x=>x.id===id.slice(0,id.lastIndexOf(":")));return c?c.type==="pin"?ref(c):ref(c)+" "+c.terminals.find(t=>t.id===id).name:id;
 }
 function wireName(w){return terminalName(w.a)+" — "+terminalName(w.b)}
@@ -504,7 +504,7 @@ function renderPanel(){
   const b=model.BENCH[c.type];
   if(b.contact){const t=button(b.actions[c.enabled?0:1],()=>toggle(c));t.dataset.focus="k:"+c.id;p.append(t)}
   else if(b.color)p.append(colorEditor(c));
-  else if(c.type==="pin"){if(c.state)p.append(handEditor(c));p.append(pinEditor(c))}
+  else if(c.type==="pin"){if(c.state)p.append(handEditor(c));if(c.id!=="PINVBUS")p.append(pinEditor(c))}
   else if(b.property){p.append(valueEditor(c));if(b.second)p.append(valueEditor(c,"second"))}
   if(c.type==="resistor"){const box=node("div");box.id="resistorBands";p.append(box);renderBands(c)}
   const reading=node("p","reading");reading.id="selectedReading";p.append(reading);

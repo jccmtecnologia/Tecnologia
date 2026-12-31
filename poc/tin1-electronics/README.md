@@ -7,7 +7,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 - **Programa en el enlace:** `?montaje=<nombre>#codigo=<texto en base64url>` abre el circuito y pone el programa en el editor de la placa virtual, sin iniciarlo. Lo usa el banco de programación virtual con `prog-semaforo` y `prog-termostato` y, para la Pico, `pico-semaforo` y `pico-termostato`: el montaje decide el lenguaje. Lo que va detrás de `#` no llega al servidor.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
-- **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.2.0. [Cambios](CAMBIOS.md).
+- **Usarlo en un laboratorio:** [GUIA.md](GUIA.md). Es un solo archivo, `paquete/educapp-motor.js`, versión 1.3.0. [Cambios](CAMBIOS.md).
 - **Contratos del motor:** [E1_2_SCOPE.md](E1_2_SCOPE.md), circuitos; [A1_2_SCOPE.md](A1_2_SCOPE.md), Arduino virtual, y [PUENTE_SCOPE.md](PUENTE_SCOPE.md), la unión de los dos.
 - **Especificaciones:** [E1, motor electrónico](../../docs/engineering/E1_ELECTRONICS_ENGINE.md), [A1, microcontroladores](../../docs/engineering/A1_MICROCONTROLLER_ENGINE.md) e [investigación y estado](../../docs/engineering/E1_A1_RESEARCH_AND_STATUS.md).
 - **Fases:** MOT-1 a MOT-7, con decisiones y estado en el plan del proyecto (`claude/plan-electronica.md`).
@@ -27,9 +27,9 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | **Motor** · paquete | `paquete/educapp-motor.js` | Los ocho archivos anteriores en uno, para copiarlo a un laboratorio. Lo genera `herramientas/empaquetar.js` |
 | Estilos | `estilos/` | Copia de los estilos, las paletas y el cuadro de código (CodeMirror) de `src/core`. La genera `herramientas/estilos.js` |
 | Ejemplo | `ejemplo/` | Un ventilador automático que solo usa el paquete. No se publica |
-| Programas | `programas/programas.js`, `programas/pico.js` | Ocho programas de ejemplo para Arduino y cuatro para la Pico. Son datos; el motor no los conoce |
+| Programas | `programas/programas.js`, `programas/pico.js` | Ocho programas de ejemplo para Arduino y seis para la Pico. Son datos; el motor no los conoce |
 | Placa virtual | `arduino-virtual.js` | Panel de la página: programa, placa, entradas, monitor serie y variables |
-| Montajes | `montajes/montajes.js` | Los treinta y cinco montajes de TIN1, TIN2, PROR, el banco de programación y la Raspberry Pi Pico. Son datos; el motor no los conoce |
+| Montajes | `montajes/montajes.js` | Los treinta y siete montajes de TIN1, TIN2, PROR, el banco de programación y la Raspberry Pi Pico. Son datos; el motor no los conoce |
 | Adaptador del banco | `electronics-model.js` | Traduce entre la página y el contrato. Guarda y abre archivos de montaje. No calcula |
 | Dibujo | `electronics-layout.js` | Banco y esquema a partir de la misma conectividad, con coordenadas propias |
 | Osciloscopio | `oscilloscope.js` | Tensión de la fuente y corriente total, con escalas 1-2-5 visibles. No representa transitorios |
@@ -81,6 +81,8 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `pico-semaforo` | Raspberry Pi Pico: semáforo en GP13, GP14 y GP15, y botón en GP2, con su programa |
 | `pico-pulsador` | Raspberry Pi Pico: pulsador a 3,3 V con `PULL_DOWN`, con su programa |
 | `pico-termostato` | Raspberry Pi Pico: potenciómetro en GP26 y LED de la placa, con su programa |
+| `pico-brillo` | Raspberry Pi Pico: brillo de un LED con un potenciómetro y PWM, con su programa |
+| `pico-servo` | Raspberry Pi Pico: servo alimentado de VBUS y movido por un potenciómetro, con su programa |
 | `pico-5v` | Raspberry Pi Pico: aviso al llevar 5 V a un pin |
 | `pico-divisor` | Raspberry Pi Pico: los mismos 5 V, con un divisor de 10 kΩ y 18 kΩ |
 
@@ -96,7 +98,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 | `arduino-ordenes` | Órdenes como `A120;` por el puerto serie. En su montaje, mueven un motor con transistor |
 | `arduino-luz-nocturna` | Un LED que se enciende al oscurecer, con LDR y dos umbrales |
 | `arduino-servo` | Servo movido por un potenciómetro, con `Servo.h` |
-| `pico-led`, `pico-semaforo`, `pico-pulsador`, `pico-termostato` | En MicroPython, para la Raspberry Pi Pico |
+| `pico-led`, `pico-semaforo`, `pico-pulsador`, `pico-termostato`, `pico-brillo`, `pico-servo` | En MicroPython, para la Raspberry Pi Pico |
 
 `?montaje=<nombre>` abre el circuito y su programa, listos para iniciar; `?programa=<nombre>`, solo el programa.
 
@@ -120,13 +122,15 @@ Se programa sin placa, en el subconjunto de C++ que se usa en el aula. Los núme
 
 «Raspberry Pi Pico», en la paleta, la pone en el banco, con sus 40 patillas en el orden real y el USB a la izquierda. El panel de programas cambia de placa con «Placa», o solo, al poner una u otra en el banco. Cada una conserva su programa.
 
-- **En MicroPython:** `Pin` (también `PULL_UP`, `PULL_DOWN` y `"LED"`), `ADC` con `read_u16`, las esperas y los `ticks` de `time`, `print`, y la parte de Python que se usa en el aula: números, textos (también con `f` delante), listas, tuplas, `if`, `while`, `for`, `break` y funciones propias. Lo demás se rechaza con su línea.
+- **En MicroPython:** `Pin` (también `PULL_UP`, `PULL_DOWN` y `"LED"`), `ADC` con `read_u16`, `PWM`, las esperas y los `ticks` de `time`, `print`, y la parte de Python que se usa en el aula: números, textos (también con `f` delante), listas, tuplas, `if`, `while`, `for`, `break` y funciones propias. Lo demás se rechaza con su línea.
 - **Comparado con el real:** 4.572 programas al azar dieron la salida de MicroPython 1.24.1 para Linux, compilado con decimales de 32 bits como el de la Pico. En 43 cambia la última cifra de algún decimal, que también varía entre versiones de MicroPython. Es una comprobación manual del 30-12-2026; hay que repetirla si cambia el intérprete. En la CI se comprueban 140 salidas guardadas en `tests/datos/programas_micropython.json`.
 - **A mano:** antes de iniciar un programa, cada pin se elige como salida a 1, salida a 0, entrada, o entrada con `PULL_UP` o `PULL_DOWN`. Se guarda con el montaje. Pulsar un pin ya elegido lo enciende o lo apaga. «Reiniciar» devuelve los mandos.
-- **3,3 V:** es la fuente principal del circuito. `VBUS`, `VSYS`, `EN`, `REF`, `RUN` y `AGND` solo son dibujo.
+- **3,3 V:** es la fuente principal del circuito. `VBUS` da los 5 V del USB, para un servo o para ver el aviso si llegan a un pin. `VSYS`, `EN`, `REF`, `RUN` y `AGND` solo son dibujo.
+- **PWM:** dos pines vecinos (par e impar) comparten frecuencia, y GP0 y GP16, GP1 y GP17… son la misma salida, como en la placa; el banco lo avisa. Los valores que devuelve se contrastaron con las fórmulas del puerto de MicroPython 1.24.1 en 20.000 casos (31-12-2026, a mano).
+- **Servo:** el mismo modelo que con Arduino. Necesita 50 pulsos por segundo, de 0,5 a 2,5 ms, y 5 V.
 - **Avisos:** más de 3,6 V o tensión negativa en un pin, más de 12 mA por un pin, más de 50 mA entre todos y más de 300 mA de la salida de 3,3 V. El fabricante no da un máximo por pin: 12 mA es la mayor corriente con la que garantiza los niveles de salida.
 - **Una sola placa en el banco:** Arduino o Pico. Un programa solo mueve los pines de su placa.
-- **Falta:** PWM, servo, `Timer`, I2C, SPI, `input()`, diccionarios, clases y `try`. Los tiempos de cada instrucción son aproximados. No se ha comparado con una Pico real.
+- **Falta:** `Timer`, I2C, SPI, `input()`, diccionarios, clases y `try`. Los tiempos de cada instrucción son aproximados. No se ha comparado con una Pico real.
 
 ## Manejo
 

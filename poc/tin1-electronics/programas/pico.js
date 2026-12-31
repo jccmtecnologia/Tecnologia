@@ -75,6 +75,34 @@ while True:
         calefactor.off()
     print(round(grados, 1), "grados")
     sleep(1)
+`},
+{id:"pico-brillo",label:"Brillo de un LED con PWM",hint:"El LED se enciende y se apaga 1000 veces por segundo: cuanto más tiempo está encendido en cada vuelta, más brilla. duty_u16 va de 0 a 65535, igual que read_u16.",source:`# El potenciómetro regula el brillo del LED
+from machine import ADC, PWM, Pin
+from time import sleep_ms
+
+mando = ADC(Pin(26))
+led = PWM(Pin(13), freq=1000, duty_u16=0)
+
+while True:
+    led.duty_u16(mando.read_u16())
+    sleep_ms(20)
+`},
+{id:"pico-servo",label:"Servo con un potenciómetro",hint:"Un servo entiende 50 pulsos por segundo: su duración dice el ángulo. Se alimenta de VBUS, los 5 V del USB, y su señal sale de GP15.",source:`# El servo sigue al potenciómetro
+from machine import ADC, PWM, Pin
+from time import sleep_ms
+
+mando = ADC(Pin(26))
+servo = PWM(Pin(15), freq=50)
+
+def mover(grados):
+    # de 0,5 ms (0 grados) a 2,4 ms (180 grados)
+    pulso = 500_000 + 1_900_000 * grados // 180
+    servo.duty_ns(pulso)
+
+while True:
+    grados = mando.read_u16() * 180 // 65535
+    mover(grados)
+    sleep_ms(20)
 `}
 ];
 const api={list:()=>PROGRAMS.map(p=>({...p})),get:id=>{const p=PROGRAMS.find(x=>x.id===id);return p?{...p}:null;}};
