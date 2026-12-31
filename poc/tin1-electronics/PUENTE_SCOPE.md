@@ -32,7 +32,7 @@ const { result, servos, diagnostics, status, behind } = union.advance(placa, { m
 
 - **PWM:** el ciclo se divide en los tramos en que ningún pin cambia, se calcula el circuito en cada uno y se hace la media. Se supone que todos los pines con PWM empiezan el ciclo a la vez. `analogRead` lee esa media.
 - **Estados repetidos:** se guardan, así que un programa que cambia un pin sin parar no recalcula el circuito.
-- **Servo:** 0° con pulsos de 544 µs y 180° con 2400 µs, como la biblioteca. Necesita de 4 a 6,5 V y su señal unida a un pin.
+- **Servo:** 0° con pulsos de 544 µs y 180° con 2400 µs, como la biblioteca. Necesita de 4 a 6,5 V y su señal unida a un pin. La señal puede ser también un PWM (la Pico no tiene biblioteca de servos): de 40 a 330 Hz, con pulsos de 0,4 a 2,6 ms.
 
 | Código | Cuándo |
 |---|---|
@@ -40,6 +40,7 @@ const { result, servos, diagnostics, status, behind } = union.advance(placa, { m
 | `BOARD_OVERCURRENT` | Más de 200 mA entre todos los pines |
 | `BOARD_SUPPLY` | Más de 500 mA de los 5 V, el límite por USB |
 | `SERVO_POWER` | Un servo con señal y mal alimentado |
+| `SERVO_SIGNAL` | Un servo recibe un PWM con una frecuencia o unos pulsos que no entiende |
 | `PIN_OVERVOLTAGE` | A un pin le llega más tensión de la que admite. Solo en placas con `limits`, como la Raspberry Pi Pico |
 
 Los límites por pin salen del perfil de la placa, y los totales también, si trae `limits`. Los de 200 mA y 500 mA son los habituales del ATmega328P y del fusible del USB; son orientativos.

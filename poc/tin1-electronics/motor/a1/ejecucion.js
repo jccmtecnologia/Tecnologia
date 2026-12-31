@@ -16,7 +16,7 @@
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
 const {WRAP,Fault,bytes}=programs.internal;
-const VERSION="1.2.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const VERSION="1.3.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
 const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 

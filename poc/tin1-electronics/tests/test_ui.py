@@ -62,7 +62,7 @@ try:
             if txt('#amps') == '—' or pg.locator('#schematicParts > g').count() != n + 1 or BAD.search(pg.inner_text('body') + svg('#lab') + svg('#schematic')): malos.append(i)
             if ('RMS' in txt('#volts')) != i.startswith('tin2') or ('RMS' in svg('#meterDisplay')) != i.startswith('tin2'): malos.append(i + ' (RMS)')
             if os.environ.get('SHOTS'): pg.screenshot(path=os.path.join(ROOT, 'shots', f'motor_{i}.png'), full_page=True)
-        ok(len(ids) == 35 and not malos, f'treinta y cinco montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
+        ok(len(ids) == 37 and not malos, f'treinta y siete montajes: lectura, símbolos completos y RMS solo en alterna {malos}')
         load('tin1-ohm')
         ok(txt('#amps') == '60 mA' and txt('#volts') == '6,00 V' and svg('#meterDisplay') == '6,00 V', f'ley de Ohm: {txt("#amps")} y {txt("#volts")}; el voltímetro dibujado marca lo mismo')
         ok(pg.eval_on_selector_all('#wires .wire', 'w=>w.map(x=>x.getAttribute("class"))') == ['wire plus', 'wire minus'], 'cables: color según el nodo de la fuente')

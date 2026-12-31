@@ -1,5 +1,12 @@
 # Cambios de EducAppMotor
 
+## 1.3.0 · 31 de diciembre de 2026
+
+Compatible con las anteriores.
+
+- **MicroPython:** `machine.PWM`, con `freq`, `duty_u16`, `duty_ns`, `init` y `deinit`, la frecuencia compartida por parejas de pines y los redondeos de la placa. `pinStates` da también `freq`.
+- **Puente:** un servo entiende la señal de un PWM (de 40 a 330 Hz, con pulsos de 0,4 a 2,6 ms) y, si no le sirve, lo dice con `SERVO_SIGNAL`. Una segunda fuente con `metadata.rail = "usb"` avisa a partir de 500 mA.
+
 ## 1.2.0 · 30 de diciembre de 2026
 
 Compatible con la 1.0.0 y la 1.1.0.

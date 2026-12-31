@@ -47,10 +47,10 @@ const BENCH={
 /** Colores de LED: tensión directa (la misma que en el laboratorio de electrónica para robots) y color de la luz. */
 const LED_COLORS={rojo:[1.8,"#ff4d4d"],amarillo:[2,"#ffd23c"],verde:[2.1,"#3fdc78"],azul:[3,"#4f9dff"],blanco:[3,"#f6faff"]};
 const TYPES=Object.fromEntries(Object.entries(BENCH).map(([type,b])=>{const t=catalog.typeOf(type);return[type,{label:t.label,terminals:t.terminals.map(x=>x.name),value:b.value,unit:b.unit}];}));
-const isPicoPin=id=>/^PINGP\d/.test(id);
+const isPicoPin=id=>/^PIN(GP\d|VBUS$)/.test(id),isRail=c=>c.id==="PINVBUS"; // VBUS: los 5 V del USB. En el banco es una patilla más; en el circuito, una segunda fuente con su negativo a GND
 function makeComponent(type,id){
  if(!Object.prototype.hasOwnProperty.call(TYPES,type))throw new RangeError("Componente no admitido");
- const t=TYPES[type];return{id,type,label:t.label,terminals:t.terminals.map((name,i)=>({id:id+":"+i,name})),value:t.value,enabled:type!=="button",...(type==="pin"&&isPicoPin(id)?{state:"input"}:{}),...(BENCH[type].color?{color:BENCH[type].color}:{}),...(BENCH[type].second?{second:BENCH[type].second.value}:{})};
+ const t=TYPES[type];return{id,type,label:t.label,terminals:t.terminals.map((name,i)=>({id:id+":"+i,name})),value:t.value,enabled:type!=="button",...(type==="pin"&&isPicoPin(id)&&!isRail({id})?{state:"input"}:{}),...(BENCH[type].color?{color:BENCH[type].color}:{}),...(BENCH[type].second?{second:BENCH[type].second.value}:{})};
 }
 function setColor(c,color){c.color=color;c.value=LED_COLORS[color][0];return c;}
 /** Pines que se pueden llevar al banco. El 0 y el 1 son del puerto serie. */
@@ -58,20 +58,20 @@ const PINS=["2","3","4","5","6","7","8","9","10","11","12","13","A0","A1","A2","
 /** Placas del banco. `profile` es su perfil en el motor A1, y `first`, los pines que se proponen antes. */
 const BOARDS={
  arduino:{id:"arduino",name:"Arduino Uno",profile:"arduino.uno.rev3",voltage:BOARD_VOLTAGE,volts:"5 V",pins:PINS},
- pico:{id:"pico",name:"Raspberry Pi Pico",profile:"raspberrypi.pico",voltage:3.3,volts:"3,3 V",pins:[...Array(23).keys(),26,27,28].map(n=>"GP"+n),first:["GP13","GP14","GP15","GP2"]}
+ pico:{id:"pico",name:"Raspberry Pi Pico",profile:"raspberrypi.pico",voltage:3.3,volts:"3,3 V",pins:[...Array(23).keys(),26,27,28].map(n=>"GP"+n),first:["GP13","GP14","GP15","GP2"],rails:["VBUS"]}
 };
 const PIN_STATES={input:["INPUT",0],pullup:["INPUT_PULLUP",0],high:["OUTPUT",1],low:["OUTPUT",0],pulldown:["INPUT_PULLDOWN",0]};
 /** Placa que hay en el banco, o null. */
 const boardOf=components=>{const p=components.find(c=>c.type==="pin");return p?isPicoPin(p.id)?BOARDS.pico:BOARDS.arduino:null;};
 /** Estado de los pines elegidos a mano, como el de A1Runtime…pinStates(). */
-const handStates=components=>components.filter(c=>c.type==="pin").map(c=>({name:boardPin(c.id),mode:PIN_STATES[c.state][0],used:true,level:PIN_STATES[c.state][1],duty:null,tone:null,pulse:null}));
+const handStates=components=>components.filter(c=>c.type==="pin"&&!isRail(c)).map(c=>({name:boardPin(c.id),mode:PIN_STATES[c.state][0],used:true,level:PIN_STATES[c.state][1],duty:null,tone:null,pulse:null}));
 /** "PIN9" → "9". */
 const pinOf=id=>id.slice(3);
 /** Nombre del pin en el motor A1: "D9", "A0". */
 const boardPin=id=>/^\d/.test(pinOf(id))?"D"+pinOf(id):pinOf(id);
-const boardPins=components=>components.filter(c=>c.type==="pin").map(c=>boardPin(c.id));
+const boardPins=components=>components.filter(c=>c.type==="pin"&&!isRail(c)).map(c=>boardPin(c.id));
 /** Referencia visible: los componentes añadidos a mano tienen identificador numérico (R1, C2, D3…). */
-function reference(c){return c.type==="pin"?"pin "+pinOf(c.id):/^\d+$/.test(c.id)?BENCH[c.type].prefix+c.id:c.id;}
+function reference(c){return isRail(c)?"VBUS":c.type==="pin"?"pin "+pinOf(c.id):/^\d+$/.test(c.id)?BENCH[c.type].prefix+c.id:c.id;}
 /** Tipos que el motor sabe calcular en cada modo. La interfaz lo avisa en la paleta. */
 function supportedModes(type){return TYPES[type]?[...catalog.typeOf(type).modes]:[];}
 
@@ -80,21 +80,22 @@ function toCircuit({components,wires,mode="dc",frequency=50,sourceVoltage=6,name
  if(mode==="dc"&&!(frequency>0))frequency=50; // en continua no interviene: un valor sin completar no bloquea el cálculo
  const board=boardOf(components);if(board){mode="dc";sourceVoltage=board.voltage;}
  const source=catalog.build("source","SRC","Fuente",{voltage:sourceVoltage,waveform:mode,frequency});
- const parts=components.map(c=>{const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(c.type==="pin"?{state:c.state||"input"}:{}),...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
+ const parts=components.map(c=>{if(isRail(c)){const rail=catalog.build("supply",c.id,"VBUS",{voltage:5});rail.metadata={rail:"usb"};return rail;}const b=BENCH[c.type];const item=catalog.build(c.type,c.id,reference(c),{...(c.type==="pin"?{state:c.state||"input"}:{}),...(b.property?{[b.property]:b.contact?c.enabled:c.value/b.divisor}:{}),...(b.second?{[b.second.property]:c.second/b.second.divisor}:{})});
   if(c.color)item.metadata={color:c.color};if(c.type==="pin")item.metadata={pin:boardPin(c.id)};return item;});
- return{id:"banco",schemaVersion:contract.SCHEMA_VERSION,name,components:[source,...parts],nets:[],wires:wires.map((w,i)=>({id:"w"+(i+1),from:String(w?.a),to:String(w?.b)})),boards:[],views:[],metadata:{app:"educapp-banco-electronico"}};
+ return{id:"banco",schemaVersion:contract.SCHEMA_VERSION,name,components:[source,...parts],nets:[],wires:[...wires.map((w,i)=>({id:"w"+(i+1),from:String(w?.a),to:String(w?.b)})),...(components.some(isRail)?[{id:"usb",from:"PINVBUS:1",to:"SRC:1"}]:[])],boards:[],views:[],metadata:{app:"educapp-banco-electronico"}};
 }
 const LIMITS={components:60,wires:200,bytes:200000,name:80};
 /** Estado del banco a partir de un circuito válido. Devuelve {ok, state, message}. */
 function fromCircuit(circuit){
  const fail=message=>({ok:false,state:null,message});
  const checked=contract.validateCircuit(circuit);if(!checked.valid)return fail(checked.diagnostics[0].message);
+ const rail=circuit.components.find(c=>c.type==="supply"&&isRail(c));if(rail)circuit={...circuit,components:circuit.components.map(c=>c===rail?{...c,type:"pin",properties:{}}:c),wires:circuit.wires.filter(w=>w.id!=="usb")};
  const sources=circuit.components.filter(c=>c.type==="source"),parts=circuit.components.filter(c=>c.type!=="source");
  if(sources.length!==1)return fail("El banco necesita un circuito con una sola fuente principal.");
  if(parts.length>LIMITS.components||circuit.wires.length>LIMITS.wires)return fail("El montaje es demasiado grande para el banco (máximo, "+LIMITS.components+" piezas y "+LIMITS.wires+" cables).");
  const odd=parts.find(c=>!/^[A-Za-z0-9_-]{1,20}$/.test(c.id)||c.id==="SRC");if(odd)return fail("El banco no admite el identificador de pieza «"+odd.id.slice(0,20)+"».");
- const board=boardOf(parts);if(board&&parts.some(c=>c.type==="pin"&&!(c.id.startsWith("PIN")&&board.pins.includes(pinOf(c.id)))))return fail("El montaje usa un pin que esta placa no tiene.");
- const terminal=new Map();sources[0].terminals.forEach((t,i)=>terminal.set(t.id,"SRC:"+i));parts.forEach(c=>c.terminals.forEach((t,i)=>terminal.set(t.id,c.id+":"+i)));
+ const board=boardOf(parts);if(board&&parts.some(c=>c.type==="pin"&&!(c.id.startsWith("PIN")&&(board.pins.includes(pinOf(c.id))||(board.rails||[]).includes(pinOf(c.id))))))return fail("El montaje usa un pin que esta placa no tiene.");
+ const terminal=new Map();sources[0].terminals.forEach((t,i)=>terminal.set(t.id,"SRC:"+i));parts.forEach(c=>c.terminals.forEach((t,i)=>terminal.set(t.id,isRail(c)&&i===1?"SRC:1":c.id+":"+i)));
  const p=sources[0].properties;
  return{ok:true,message:null,state:{
   name:circuit.name.slice(0,LIMITS.name),mode:p.waveform,frequency:p.frequency,sourceVoltage:p.voltage,
@@ -167,7 +168,7 @@ function motorState(result,c){
 function componentReading(result,component,wires){
  const r=result&&result.ok?result.components[component.id]:null;
  if(!r||!wires.some(w=>component.terminals.some(t=>t.id===w.a||t.id===w.b)))return null;
- const signed=component.type==="pin"||component.type==="voltmeter"||component.type==="ammeter",size=q=>q===null?null:signed?q.value:Math.abs(q.value);
+ const flip=isRail(component)?-1:1,signed=component.type==="pin"||component.type==="voltmeter"||component.type==="ammeter",size=q=>q===null?null:signed?q.value*(q===r.current?flip:1):Math.abs(q.value);
  return{voltage:size(r.voltage),current:size(r.current),power:component.type==="supply"?Math.abs(r.power.active):r.power.active,
   ...(component.type==="supply"?{delivers:r.power.active<=0}:{}),...(r.control?{control:{voltage:size(r.control.voltage),current:size(r.control.current)}}:{}),...(r.region?{region:r.region}:{})};
 }

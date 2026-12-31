@@ -15,9 +15,11 @@
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="1.2.0";
+const VERSION="1.3.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
+/** Lo que un servo entiende como señal de un PWM: pulsos por segundo y duración (µs). */
+const SERVO_HZ=[40,330],SERVO_PULSE=[400,2600];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
 function blend(list,weights){
  const a=list[0];
@@ -72,11 +74,13 @@ function create({circuit,board}){
    if(v!==undefined)warn("PIN_OVERVOLTAGE","A "+p.c.reference.replace(/^pin /,"")+" le llegan "+String(Number(v.toPrecision(3))).replace(".",",")+" V, y los pines de esta placa admiten de 0 a "+rail+": se estropearía."+(v>0?" Baja la tensión con un divisor de resistencias.":" Revisa la polaridad."),[p.c.id]);
   }
   if(supply>supplied)warn("BOARD_SUPPLY",limits?"El circuito pide "+mA(supply)+" a los "+rail+" de la placa, y se recomienda no pasar de "+mA(supplied)+". Usa otra fuente para los motores y une los GND.":"El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
+  for(const c of circuit.components)if(c.type==="supply"&&c.metadata.rail==="usb"){const i=Math.max(...phases.map(r=>{const q=r.components[c.id].current;return q?Math.abs(q.value):0;}));if(i>USB)warn("BOARD_SUPPLY","El circuito pide "+mA(i)+" a VBUS, y por USB solo hay "+mA(USB)+". Usa otra fuente y une los GND.",[c.id]);}
   const turning={};
   for(const s of servos){
-   const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,pulse=i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];
+   const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,wave=i>=0&&now[i].freq>0&&now[i].duty>0?{hz:now[i].freq,us:now[i].duty/now[i].freq*1e6}:null,fits=wave&&wave.hz>=SERVO_HZ[0]&&wave.hz<=SERVO_HZ[1]&&wave.us>=SERVO_PULSE[0]&&wave.us<=SERVO_PULSE[1],pulse=wave?fits?wave.us:null:i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];
    turning[s.c.id]={angle:pulse===null?null:Math.max(0,Math.min(180,(pulse-SERVO_MIN)*180/(SERVO_MAX-SERVO_MIN))),powered};
-   if(pulse!==null&&!powered)warn("SERVO_POWER",s.c.reference+(v>SERVO_VOLTS[1]?" recibe demasiada tensión: lo normal es de 4,8 a 6 V.":" recibe la señal, pero no está bien alimentado: une su + a 5 V y su − a GND."),[s.c.id]);
+   if(wave&&!fits)warn("SERVO_SIGNAL",s.c.reference+(wave.hz<SERVO_HZ[0]||wave.hz>SERVO_HZ[1]?" necesita unos 50 pulsos por segundo y recibe "+wave.hz+": usa freq(50).":" necesita pulsos de 0,5 a 2,5 ms y los recibe de "+String(Number((wave.us/1000).toPrecision(3))).replace(".",",")+" ms: cambia duty_u16()."),[s.c.id]);
+   if(pulse!==null&&!powered)warn("SERVO_POWER",s.c.reference+(v>SERVO_VOLTS[1]?" recibe demasiada tensión: lo normal es de 4,8 a 6 V.":" recibe la señal, pero no está bien alimentado: une su + a "+(limits?"VBUS, que da los 5 V del USB,":"5 V")+" y su − a GND."),[s.c.id]);
   }
   for(const r of phases)for(const d of r.diagnostics)if(d.code!=="OPEN_CIRCUIT"&&(r===phases[0]||d.severity==="warning"))add(d);
   return{result:{...result,status:"solved",diagnostics},volts:Object.fromEntries(own.map(p=>{const v=result.components[p.c.id].voltage;return[p.name,v?v.value:null];})),servos:turning,diagnostics};

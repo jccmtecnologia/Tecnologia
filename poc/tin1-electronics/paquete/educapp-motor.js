@@ -1,4 +1,4 @@
-/*! EducAppMotor 1.2.0 · motor de circuitos, Arduino y Raspberry Pi Pico virtuales
+/*! EducAppMotor 1.3.0 · motor de circuitos, Arduino y Raspberry Pi Pico virtuales
  * Copyright (c) 2026 Labs de Tecnología CLM (jccmtecnologia) · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
  * Archivo generado con poc/tin1-electronics/herramientas/empaquetar.js. No lo edites: cambia motor/ y vuelve a generarlo. Guía: GUIA.md */
 (function(host,node){
@@ -291,7 +291,7 @@ root.E1Circuit=api;
  */
 const node=typeof module!=="undefined"&&module.exports;
 const catalog=node?require("./catalogo.js"):root.E1Catalog,contract=node?require("./circuito.js"):root.E1Circuit;
-const VERSION="1.2.0";
+const VERSION="1.3.0";
 const add=(a,b)=>({re:a.re+b.re,im:a.im+b.im}),sub=(a,b)=>({re:a.re-b.re,im:a.im-b.im});
 const mul=(a,b)=>({re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re});
 const div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return{re:(a.re*b.re+a.im*b.im)/d,im:(a.im*b.re-a.re*b.im)/d};};
@@ -715,7 +715,7 @@ root.A1Boards=api;
  * Los tipos tienen el tamaño real de la placa: int, 16 bits; long y float, 32. El programa resultante es una lista de
  * instrucciones sencillas para una pila, que ejecuta `ejecucion.js`.
  */
-const VERSION="1.2.0",MAX_SOURCE=40000,SRAM=2048;
+const VERSION="1.3.0",MAX_SOURCE=40000,SRAM=2048;
 
 // ---------- Tipos ----------
 const T={
@@ -1517,7 +1517,7 @@ root.A1Program=api;
  */
 const programs=typeof module!=="undefined"&&module.exports?require("./programa.js"):root.A1Program;
 const {WRAP,Fault,bytes}=programs.internal;
-const VERSION="1.2.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
+const VERSION="1.3.0",BUFFER=64,SRAM=2048,WAIT={},NEVER=Infinity;
 const SERVO_MIN=544,SERVO_MAX=2400,SERVO_PERIOD=20000; // microsegundos, los de la biblioteca Servo
 const MODES=["INPUT","OUTPUT","INPUT_PULLUP"];
 
@@ -1792,7 +1792,7 @@ root.A1Runtime=api;
  * Los decimales son de 32 bits y se escriben con 7 cifras, como en la Pico. Los enteros llegan a 2^53; más allá se para y se explica.
  * Los tiempos de cada instrucción son aproximados; los de sleep y ticks siguen al reloj de la placa.
  */
-const VERSION="1.2.0",MAX_SOURCE=40000,DEEP=60,MAX_LIST=20000,MAX_TEXT=20000;
+const VERSION="1.3.0",MAX_SOURCE=40000,DEEP=60,MAX_LIST=20000,MAX_TEXT=20000;
 class Bad extends Error{constructor(line,column,code,message){super(message);Object.assign(this,{line,column,code});}}
 class Fault extends Error{constructor(code,message){super(message);this.code=code;}}
 
@@ -1801,8 +1801,8 @@ class Fault extends Error{constructor(code,message){super(message);this.code=cod
 class F{constructor(v){this.v=Math.fround(v);}}
 const isF=x=>x instanceof F,isInt=x=>typeof x==="number",isNum=x=>isInt(x)||isF(x)||typeof x==="boolean",isSeq=x=>x!==null&&typeof x==="object"&&(x.k==="list"||x.k==="tuple");
 const num=x=>isF(x)?x.v:Number(x);
-const typeOf=x=>x===null?"NoneType":typeof x==="boolean"?"bool":isInt(x)?"int":isF(x)?"float":typeof x==="string"?"str":x.k==="pin"?"Pin":x.k==="adc"?"ADC":x.k==="list"||x.k==="tuple"||x.k==="range"||x.k==="module"?x.k:x.k==="class"?"type":"function";
-const NAMES={NoneType:"None (nada)",bool:"un valor lógico",int:"un número entero",float:"un número decimal",str:"un texto",list:"una lista",tuple:"una tupla",range:"un range",Pin:"un pin",ADC:"una entrada analógica",module:"un módulo",type:"una clase",function:"una función"};
+const typeOf=x=>x===null?"NoneType":typeof x==="boolean"?"bool":isInt(x)?"int":isF(x)?"float":typeof x==="string"?"str":x.k==="pin"?"Pin":x.k==="adc"?"ADC":x.k==="pwm"?"PWM":x.k==="list"||x.k==="tuple"||x.k==="range"||x.k==="module"?x.k:x.k==="class"?"type":"function";
+const NAMES={NoneType:"None (nada)",bool:"un valor lógico",int:"un número entero",float:"un número decimal",str:"un texto",list:"una lista",tuple:"una tupla",range:"un range",Pin:"un pin",ADC:"una entrada analógica",PWM:"una salida PWM",module:"un módulo",type:"una clase",function:"una función"};
 const kind=x=>NAMES[typeOf(x)];
 const whole=n=>{if(!Number.isSafeInteger(n))throw new Fault("INT_RANGE","El número es demasiado grande para esta placa virtual.");return n===0?0:n;};
 function showFloat(v){
@@ -1818,7 +1818,7 @@ function str(x,deep=0){
  if(deep>20)return"...";
  if(x.k==="list")return"["+x.a.map(y=>repr(y,deep+1)).join(", ")+"]";if(x.k==="tuple")return"("+x.a.map(y=>repr(y,deep+1)).join(", ")+(x.a.length===1?",":"")+")";
  if(x.k==="range")return"range("+x.a+", "+x.b+(x.s===1?"":", "+x.s)+")";if(x.k==="pin")return pinText(x);
- return x.k==="fn"?"<function "+x.f.name+">":x.k==="class"?"<class '"+x.name+"'>":x.k==="module"?"<module '"+x.name+"'>":x.k==="adc"?"<ADC channel="+(x.pin.number-26)+">":"<function>";
+ return x.k==="fn"?"<function "+x.f.name+">":x.k==="class"?"<class '"+x.name+"'>":x.k==="module"?"<module '"+x.name+"'>":x.k==="adc"?"<ADC channel="+(x.pin.number-26)+">":x.k==="pwm"?"<PWM slice="+x.u.slice.n+" channel="+x.u.n+" invert=0>":"<function>";
 }
 const pinText=x=>"Pin("+(x.p.name==="LED"?"LED":"GPIO"+x.p.number)+", mode="+(x.p.mode==="OUTPUT"?"OUT":"IN")+(x.p.mode==="INPUT_PULLUP"?", pull=PULL_UP":x.p.mode==="INPUT_PULLDOWN"?", pull=PULL_DOWN":"")+")";
 const truth=x=>x===null?false:typeof x==="boolean"?x:isInt(x)?x!==0:isF(x)?x.v!==0:typeof x==="string"?x!=="":isSeq(x)?x.a.length>0:x.k==="range"?span(x)>0:true;
@@ -1927,11 +1927,11 @@ function lex(source){
 
 /* ---------- lo que conoce la placa ---------- */
 const PIN_CONST={IN:0,OUT:1,PULL_UP:1,PULL_DOWN:2};
-const LATER={PWM:"PWM todavía no se puede usar en esta placa virtual.",Timer:"Timer no se puede usar en esta placa virtual.",I2C:"I2C no se puede usar en esta placa virtual.",SPI:"SPI no se puede usar en esta placa virtual.",UART:"UART no se puede usar en esta placa virtual."};
-const TIME_NAMES=["sleep","sleep_ms","sleep_us","ticks_ms","ticks_us","ticks_diff","ticks_add"],MODULES={machine:["Pin","ADC"],time:TIME_NAMES,utime:TIME_NAMES};
-const ARDUINO={digitalWrite:"usa pin.on() y pin.off()",digitalRead:"usa pin.value()",pinMode:"escribe Pin(número, Pin.OUT)",analogRead:"usa ADC(Pin(26)).read_u16()",delay:"usa sleep(segundos)",Serial:"usa print()",HIGH:"usa pin.on()",LOW:"usa pin.off()"};
-const METHODS={str:["upper","lower","strip","startswith","endswith","find","replace","split","join"],list:["append","pop","insert","clear","index","count","reverse"],Pin:["on","off","high","low","value","toggle"],ADC:["read_u16"]};
-const ATTRS=new Set([...Object.values(METHODS).flat(),...Object.keys(PIN_CONST),"Pin","ADC",...TIME_NAMES]);
+const LATER={Timer:"Timer no se puede usar en esta placa virtual.",I2C:"I2C no se puede usar en esta placa virtual.",SPI:"SPI no se puede usar en esta placa virtual.",UART:"UART no se puede usar en esta placa virtual."};
+const TIME_NAMES=["sleep","sleep_ms","sleep_us","ticks_ms","ticks_us","ticks_diff","ticks_add"],MODULES={machine:["Pin","ADC","PWM"],time:TIME_NAMES,utime:TIME_NAMES};
+const ARDUINO={digitalWrite:"usa pin.on() y pin.off()",digitalRead:"usa pin.value()",pinMode:"escribe Pin(número, Pin.OUT)",analogRead:"usa ADC(Pin(26)).read_u16()",analogWrite:"usa PWM(Pin(13), freq=1000, duty_u16=32768)",Servo:"mueve el servo con PWM a 50 Hz",delay:"usa sleep(segundos)",Serial:"usa print()",HIGH:"usa pin.on()",LOW:"usa pin.off()"};
+const METHODS={str:["upper","lower","strip","startswith","endswith","find","replace","split","join"],list:["append","pop","insert","clear","index","count","reverse"],Pin:["on","off","high","low","value","toggle"],ADC:["read_u16"],PWM:["freq","duty_u16","duty_ns","init","deinit"]};
+const ATTRS=new Set([...Object.values(METHODS).flat(),...Object.keys(PIN_CONST),"Pin","ADC","PWM",...TIME_NAMES]);
 const BUILTINS=["print","range","len","abs","min","max","sum","int","float","str","bool","round","list","tuple","type","sorted"];
 
 /* ---------- árbol ---------- */
@@ -2077,7 +2077,7 @@ function compile({body,warnings}){
  const error=(n,c,message)=>diagnostics.push({line:n.line,column:n.column,code:c,severity:"error",message});
  function known(n){
   if(globals.has(n.v)||BUILTINS.includes(n.v)||said.has(n.v))return;said.add(n.v);
-  const from=n.v==="Pin"||n.v==="ADC"?"from machine import "+n.v:TIME_NAMES.includes(n.v)?"from time import "+n.v:MODULES[n.v]?"import "+n.v:null;
+  const from=MODULES.machine.includes(n.v)?"from machine import "+n.v:TIME_NAMES.includes(n.v)?"from time import "+n.v:MODULES[n.v]?"import "+n.v:null;
   if(from){error(n,"NOT_IMPORTED","Falta importar «"+n.v+"». Escribe al principio: "+from);return;}
   if(LATER[n.v]){error(n,"UNSUPPORTED",LATER[n.v]);return;}if(Object.prototype.hasOwnProperty.call(ARDUINO,n.v)){error(n,"OTHER_LANGUAGE","«"+n.v+"» es de Arduino. En MicroPython, "+ARDUINO[n.v]+".");return;}
   if(n.v==="true"||n.v==="false"){error(n,"UNKNOWN_NAME","En Python se escribe "+(n.v==="true"?"True":"False")+", con mayúscula.");return;}if(n.v==="input"){error(n,"UNSUPPORTED","input() no se puede usar en esta placa virtual.");return;}
@@ -2130,12 +2130,12 @@ function check(source){
 
 /* ---------- funciones ---------- */
 const need=(name,args,min,max=min)=>{if(args.length<min||args.length>max)throw new Fault("ARGUMENTS","«"+name+"» "+(max===0?"no recibe ningún valor":"necesita "+(min===max?min+(min===1?" valor":" valores"):"de "+min+" a "+max+" valores"))+" y ha recibido "+args.length+".");};
-const integer=(name,v)=>{if(!isNum(v)||isF(v))throw new Fault("TYPE_ERROR","«"+name+"» necesita un número entero, no "+kind(v)+".");return num(v);},number=(name,v)=>{if(!isNum(v))throw new Fault("TYPE_ERROR","«"+name+"» necesita un número, no "+kind(v)+".");return num(v);};
+const integer=(name,v)=>{if(!isNum(v)||isF(v))throw new Fault("TYPE_ERROR","«"+name+"» necesita un número entero, no "+kind(v)+"."+(isF(v)?" Usa int(valor).":""));return num(v);},number=(name,v)=>{if(!isNum(v))throw new Fault("TYPE_ERROR","«"+name+"» necesita un número, no "+kind(v)+".");return num(v);};
 const items=(name,v)=>{if(isSeq(v))return v.a;if(typeof v==="string")return[...v];if(v&&v.k==="range"){const n=span(v);if(n>MAX_LIST)throw new Fault("MEMORY","La lista no cabe en la memoria de la placa.");return Array.from({length:n},(_,i)=>v.a+i*v.s);}throw new Fault("TYPE_ERROR","«"+name+"» necesita una lista o un texto, no "+kind(v)+".");};
 const best=(name,sign)=>(r,args)=>{const l=args.length===1?items(name,args[0]):args;if(!l.length)throw new Fault("VALUE_ERROR","«"+name+"» ha recibido una lista vacía.");return l.reduce((m,x)=>order("<",x,m)*sign<0?x:m);};
 /** Redondea al par más próximo, como Python. */
 const even=x=>{const f=Math.floor(x),d=x-f;return d<.5?f:d>.5?f+1:f%2?f+1:f;};
-const KW={print:["sep","end"],Pin:["mode","pull","value"]};
+const KW={print:["sep","end"],Pin:["mode","pull","value"],PWM:["freq","duty_u16","duty_ns"],init:["freq","duty_u16","duty_ns"]};
 const FN={
  print(r,args,kw){const o=(k,d)=>kw&&k in kw?kw[k]===null?d:typeof kw[k]==="string"?kw[k]:(()=>{throw new Fault("TYPE_ERROR","En print, «"+k+"» tiene que ser un texto.");})():d;r.write(args.map(x=>str(x)).join(o("sep"," "))+o("end","\n"));return null;},
  range(r,args){need("range",args,1,3);const v=args.map(x=>integer("range",x));if(v[2]===0)throw new Fault("VALUE_ERROR","En range, el paso no puede ser 0.");return v.length===1?{k:"range",a:0,b:v[0],s:1}:{k:"range",a:v[0],b:v[1],s:v.length>2?v[2]:1};},
@@ -2156,10 +2156,13 @@ const FN={
  ticks_ms(r,args){need("ticks_ms",args,0);return Math.floor(r.now/1e3)%TICKS;},ticks_us(r,args){need("ticks_us",args,0);return Math.floor(r.now)%TICKS;},
  ticks_diff(r,args){need("ticks_diff",args,2);const d=integer("ticks_diff",args[0])-integer("ticks_diff",args[1])+TICKS/2;return(d%TICKS+TICKS)%TICKS-TICKS/2;},ticks_add(r,args){need("ticks_add",args,2);const d=integer("ticks_add",args[0])+integer("ticks_add",args[1]);return(d%TICKS+TICKS)%TICKS;},
  Pin(r,args,kw){need("Pin",args,1,3);return r.makePin(args[0],args.length>1?args[1]:kw&&"mode" in kw?kw.mode:undefined,args.length>2?args[2]:kw&&"pull" in kw?kw.pull:undefined,kw&&"value" in kw?kw.value:undefined);},
- ADC(r,args){need("ADC",args,1);return r.makeAdc(args[0]);}
+ ADC(r,args){need("ADC",args,1);return r.makeAdc(args[0]);},
+ PWM(r,args,kw){need("PWM",args,1,2);return r.makePwm(args[0],settings("PWM",args.slice(1),kw));}
 };
 const TICKS=2**30;
-const native=n=>({k:n==="Pin"||n==="ADC"?"class":"native",name:n,f:FN[n]}),GLOBAL=Object.fromEntries(BUILTINS.map(n=>[n,native(n)])),LIB=Object.fromEntries([...TIME_NAMES,"Pin","ADC"].map(n=>[n,native(n)])),MODULE=Object.fromEntries(Object.keys(MODULES).map(n=>[n,{k:"module",name:n}]));
+/** freq, duty_u16 y duty_ns de PWM(…) e init(…). */
+const settings=(name,args,kw)=>{const o={...(kw||{})};if(args.length){if("freq" in o)throw new Fault("ARGUMENTS","«"+name+"» recibe «freq» dos veces.");o.freq=args[0];}for(const k in o)o[k]=integer(k,o[k]);return o;};
+const native=n=>({k:["Pin","ADC","PWM"].includes(n)?"class":"native",name:n,f:FN[n]}),GLOBAL=Object.fromEntries(BUILTINS.map(n=>[n,native(n)])),LIB=Object.fromEntries([...TIME_NAMES,...MODULES.machine].map(n=>[n,native(n)])),MODULE=Object.fromEntries(Object.keys(MODULES).map(n=>[n,{k:"module",name:n}]));
 const text=(name,v)=>{if(typeof v!=="string")throw new Fault("TYPE_ERROR","«"+name+"» necesita un texto, no "+kind(v)+".");return v;};
 const place=(a,i,add=0)=>{const n=integer("La posición",i),k=n<0?n+a.length:n;if(k<0||k>=a.length+add)throw new Fault("OUT_OF_RANGE",a.length?"No existe la posición "+n+": hay "+a.length+(a.length===1?" elemento, el 0.":" elementos, del 0 al "+(a.length-1)+"."):"No existe la posición "+n+": está vacío.");return k;};
 /** Métodos: (r, objeto, argumentos). */
@@ -2170,12 +2173,18 @@ const METHOD={
   insert(r,l,a){need("insert",a,2);const n=integer("insert",a[0]);l.a.splice(n<0?Math.max(0,n+l.a.length):Math.min(n,l.a.length),0,a[1]);return null;},clear(r,l,a){need("clear",a,0);l.a.length=0;return null;},reverse(r,l,a){need("reverse",a,0);l.a.reverse();return null;},
   index(r,l,a){need("index",a,1);const i=l.a.findIndex(x=>equal(x,a[0]));if(i<0)throw new Fault("VALUE_ERROR",repr(a[0])+" no está en la lista.");return i;},count(r,l,a){need("count",a,1);return l.a.filter(x=>equal(x,a[0])).length;}},
  Pin:{on(r,o,a){need("on",a,0);r.drive(o.p,1);return null;},off(r,o,a){need("off",a,0);r.drive(o.p,0);return null;},toggle(r,o,a){need("toggle",a,0);r.drive(o.p,o.p.level?0:1);return null;},value(r,o,a){need("value",a,0,1);if(!a.length)return r.digital(o.p);r.drive(o.p,truth(a[0])?1:0);return null;}},
- ADC:{read_u16(r,o,a){need("read_u16",a,0);return r.analog(o.pin);}}
+ ADC:{read_u16(r,o,a){need("read_u16",a,0);return r.analog(o.pin);}},
+ PWM:{
+  freq(r,o,a){need("freq",a,0,1);if(!a.length)return o.u.slice.hz;r.pwmFreq(o,integer("freq",a[0]));return null;},
+  duty_u16(r,o,a){need("duty_u16",a,0,1);if(a.length){r.pwmDuty(o,"u16",integer("duty_u16",a[0]));return null;}const s=o.u.slice;return o.u.type&&s.hz?Math.floor((o.u.cc*65535+Math.floor((s.top+1)/2))/(s.top+1)):0;},
+  duty_ns(r,o,a){need("duty_ns",a,0,1);if(a.length){r.pwmDuty(o,"ns",integer("duty_ns",a[0]));return null;}const s=o.u.slice;return o.u.type&&s.hz?Math.floor((o.u.cc*1e9+Math.floor(s.tick/2))/s.tick):0;},
+  init(r,o,a,kw){need("init",a,0,1);r.pwmSet(o,settings("init",a,kw));return null;},deinit(r,o,a){need("deinit",a,0);o.u.slice.on=false;r.changed=true;return null;}
+ }
 };
 METHOD.Pin.high=METHOD.Pin.on;METHOD.Pin.low=METHOD.Pin.off;METHOD.tuple={index:METHOD.list.index,count:METHOD.list.count};
 
 /* ---------- placa ---------- */
-const COST=.8,NATIVE=4,PRINT=90; // microsegundos, aproximados
+const CLOCK=125e6,TOP=65534,COST=.8,NATIVE=4,PRINT=90; // microsegundos, aproximados
 class Runtime{
  constructor(program,board){this.program=program;this.board=board;this.inputs=new Map();this.reset();}
  /** Como desenchufar y volver a enchufar la placa. Lo conectado a los pines sigue conectado. */
@@ -2183,9 +2192,13 @@ class Runtime{
   this.now=0;this.wake=0;this.status="ready";this.fault=null;this.line=0;this.steps=0;this.halted=false;this.changed=false;this.diagnostics=[];this.said=new Set();this.out="";
   this.G=new Map();this.S=[];this.L=null;this.pc=0;this.frames=[];
   this.pins=this.board.pins.map(p=>({name:p.name,number:p.number,adc:p.adc||null,mode:"INPUT",set:false,level:0,read:false,analog:false,last:0}));this.led={name:"LED",number:25,adc:null,mode:"INPUT",set:false,level:0,read:false,analog:false,last:0};
-  this.byNumber=new Map(this.pins.map(p=>[p.number,p]));this.objects=new Map();return this;
+  this.byNumber=new Map(this.pins.map(p=>[p.number,p]));this.objects=new Map();
+  this.slices=Array.from({length:8},(_,n)=>{const s={n,hz:0,top:0,tick:0,on:false};s.units=[0,1].map(k=>({slice:s,n:k,type:null,duty:0,cc:0}));return s;});return this;
  }
- wait(us){this.wake=this.now+us;}
+ wait(us){
+  for(const p of [...this.pins,this.led])if(p.pwm&&p.pwm.type&&!p.pwm.slice.hz)this.warn("PWM_NO_FREQ","A "+p.name+" le falta la frecuencia: escribe por ejemplo .freq(1000). Hasta entonces no sale nada.",p.name);
+  this.wake=this.now+us;
+ }
  write(t){this.now+=PRINT;if(t.includes("\0")||/[^\x00-\x7f]/.test(t))t=encodeURIComponent(t.replace(/[\ud800-\udfff]/g,(c,i,s)=>/[\ud800-\udbff][\udc00-\udfff]/.test(s.slice(i,i+2))||/[\ud800-\udbff][\udc00-\udfff]/.test(s.slice(i-1,i+1))?c:"?")).replace(/%([0-9A-F]{2})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));this.out+=t;if(this.out.length>200000)this.out=this.out.slice(-100000);}
  takeOutput(){const t=this.out;this.out="";return t;}
  /** La placa no lee lo que se escribe en el ordenador: input() no se admite. */
@@ -2200,21 +2213,44 @@ class Runtime{
  makePin(id,mode,pull,value){
   const p=this.find(id,"Pin"),o=this.object(p);if(mode===undefined&&pull===undefined&&value===undefined)return o;
   if(mode!==undefined&&mode!==0&&mode!==1&&mode!==null)throw new Fault("PIN","El modo de un pin es Pin.IN o Pin.OUT.");if(pull!==undefined&&pull!==null&&pull!==1&&pull!==2)throw new Fault("PIN","La resistencia interna es Pin.PULL_UP o Pin.PULL_DOWN.");
-  p.set=true;p.analog=false;const next=mode===1?"OUTPUT":mode===0?pull===1?"INPUT_PULLUP":pull===2?"INPUT_PULLDOWN":"INPUT":p.mode;
+  p.set=true;p.analog=false;if(p.pwm){p.pwm=null;this.changed=true;}const next=mode===1?"OUTPUT":mode===0?pull===1?"INPUT_PULLUP":pull===2?"INPUT_PULLDOWN":"INPUT":p.mode;
   if(value!==undefined&&value!==null)this.change(p,{level:truth(value)?1:0});this.change(p,{mode:next});return o;
  }
  makeAdc(id){
   let p;if(isInt(id)&&id>=0&&id<=2)p=this.byNumber.get(26+id);else if(id===3||id===4)throw new Fault("UNSUPPORTED","La entrada analógica "+id+" es interna de la placa y no se simula.");else p=this.find(id,"ADC");
-  if(!p.adc)throw new Fault("PIN",p.name+" no es una entrada analógica. Usa GP26, GP27 o GP28.");p.set=true;p.analog=true;this.change(p,{mode:"INPUT"});return{k:"adc",pin:p};
+  if(!p.adc)throw new Fault("PIN",p.name+" no es una entrada analógica. Usa GP26, GP27 o GP28.");p.set=true;p.analog=true;p.pwm=null;this.change(p,{mode:"INPUT"});return{k:"adc",pin:p};
  }
+ // --- PWM: ocho generadores, cada uno con dos salidas (pines par e impar) que comparten frecuencia; GP0 y GP16 son la misma salida, etc.
+ makePwm(id,o){
+  const p=this.find(id,"PWM"),u=this.slices[(p.number>>1)&7].units[p.number&1],twin=[...this.pins,this.led].find(q=>q!==p&&q.pwm===u);
+  if(twin)this.warn("PWM_TWIN",p.name+" y "+twin.name+" usan la misma salida PWM: siempre hacen lo mismo. Elige otro pin.",p.name);
+  p.set=true;p.analog=false;u.type=null;const w={k:"pwm",u,p};p.pwm=u;this.change(p,{mode:"OUTPUT"});this.changed=true;this.pwmSet(w,o);return w;
+ }
+ pwmSet(w,o){if("freq" in o)this.pwmFreq(w,o.freq);if("duty_u16" in o)this.pwmDuty(w,"u16",o.duty_u16);if("duty_ns" in o)this.pwmDuty(w,"ns",o.duty_ns);}
+ /** Divisor y tope más próximos a la frecuencia pedida, con un reloj de 125 MHz, divisor en dieciseisavos y tope de 16 bits. */
+ pwmFreq(w,hz){
+  if(hz<=0)throw new Fault("PWM_FREQ","La frecuencia tiene que ser mayor que 0.");const s=w.u.slice,direct=Math.floor((CLOCK+Math.floor(hz/2))/hz);let div=16,top=direct-1;
+  if(direct>=TOP){div=Math.floor((16*CLOCK+TOP*hz-1)/(TOP*hz));top=Math.floor((16*CLOCK+Math.floor(div*hz/2))/(div*hz))-1;}
+  if(div>=4096)throw new Fault("PWM_FREQ","La frecuencia más baja es de 8 Hz, y has pedido "+hz+".");if(top<1)throw new Fault("PWM_FREQ","La frecuencia más alta es de 62.500.000 Hz.");
+  const real=Math.floor((16*CLOCK+Math.floor(div*(top+1)/2))/(div*(top+1)));const other=[...this.pins,this.led].find(q=>q.pwm&&q.pwm!==w.u&&q.pwm.slice===s);
+  if(other&&other.pwm.type&&s.hz&&s.hz!==real)this.warn("PWM_SHARED",w.p.name+" y "+other.name+" comparten la frecuencia: al cambiarla en uno, cambia en los dos.",s.n);
+  Object.assign(s,{hz:real,top,tick:Math.floor((16*CLOCK+Math.floor(div/2))/div)});for(const u of s.units)if(u.type)this.pwmLevel(u);this.changed=true;s.on=s.on||Boolean(w.u.type);
+ }
+ pwmLevel(u){const s=u.slice;u.cc=u.type==="u16"?Math.floor((u.duty*(s.top+1)+32767)/65535):Math.min(s.top+1,Math.floor((u.duty*s.tick+5e8)/1e9));}
+ pwmDuty(w,type,v){
+  if(v<0||type==="u16"&&v>65535){this.warn("PWM_RANGE",type==="u16"?"duty_u16 admite valores de 0 a 65535 y ha recibido "+v+".":"duty_ns no admite valores negativos.",w.p.name);v=Math.max(0,Math.min(65535,v));}
+  const u=w.u;u.type=type;u.duty=v;this.pwmLevel(u);if(u.slice.hz)u.slice.on=true;this.changed=true;
+ }
+ /** Parte del ciclo en que el pin está a 1, o null si no lleva PWM. */
+ duty(p){const u=p.pwm;return u?u.type&&u.slice.on&&u.slice.hz?Math.min(1,u.cc/(u.slice.top+1)):0:null;}
  change(p,next){for(const k in next)if(p[k]!==next[k]){p[k]=next[k];this.changed=true;}}
- drive(p,level){if(p.mode!=="OUTPUT")this.warn("NOT_OUTPUT",p.name+" no es una salida, así que no cambia. Escribe Pin("+(p.name==="LED"?'"LED"':p.number)+", Pin.OUT).",p.name);this.change(p,{level});}
+ drive(p,level){if(p.pwm){this.warn("PWM_BUSY",p.name+" está con PWM: cámbialo con duty_u16(), o vuelve a crearlo con Pin("+(p.name==="LED"?'"LED"':p.number)+", Pin.OUT).",p.name);return;}if(p.mode!=="OUTPUT")this.warn("NOT_OUTPUT",p.name+" no es una salida, así que no cambia. Escribe Pin("+(p.name==="LED"?'"LED"':p.number)+", Pin.OUT).",p.name);this.change(p,{level});}
  volts(p){
-  const top=this.board.logicVoltage.value;if(p.mode==="OUTPUT")return p.level?top:0;const v=this.inputs.get(p.number);if(v!==undefined)return v;
+  const top=this.board.logicVoltage.value;if(p.pwm)return top*this.duty(p);if(p.mode==="OUTPUT")return p.level?top:0;const v=this.inputs.get(p.number);if(v!==undefined)return v;
   return p.mode==="INPUT_PULLUP"?top:p.mode==="INPUT_PULLDOWN"?0:null;
  }
  digital(p){ // hasta 0,8 V es 0; desde 2 V es 1; entre medias conserva el valor anterior
-  p.read=true;if(p===this.led)return p.level;const v=this.volts(p);
+  p.read=true;if(p.pwm)return this.duty(p)>=.5?1:0;if(p===this.led)return p.level;const v=this.volts(p);
   if(v===null){this.warn("FLOATING","El pin "+p.name+" está al aire: en una placa real daría 0 o 1 al azar. Usa Pin.PULL_UP, Pin.PULL_DOWN o una resistencia.",p.name);return 0;}
   if(v>=2)p.last=1;else if(v<=.8)p.last=0;return p.last;
  }
@@ -2245,7 +2281,7 @@ class Runtime{
   }
   let v;this.now+=NATIVE;
   if(f&&(f.k==="native"||f.k==="class")){if(!f.f){const g=FN[f.name];if(!g)throw new Fault("TYPE_ERROR","No se puede llamar a "+kind(f)+".");v=g(this,args,kw);}else{if(kw)for(const k in kw)if(!(KW[f.name]||[]).includes(k))throw new Fault("ARGUMENTS","«"+f.name+"» no recibe «"+k+"».");v=f.f(this,args,kw);}}
-  else if(f&&f.k==="bound"){if(kw)throw new Fault("ARGUMENTS","«"+f.name+"» no recibe datos con nombre.");v=f.f(this,f.o,args);}
+  else if(f&&f.k==="bound"){if(kw&&f.o&&f.o.k==="pwm"&&f.name==="init"){for(const k in kw)if(!KW.init.includes(k))throw new Fault("ARGUMENTS","«init» no recibe «"+k+"».");}else if(kw)throw new Fault("ARGUMENTS","«"+f.name+"» no recibe datos con nombre.");v=f.f(this,f.o,args,kw);}
   else if(f&&f.k==="pin")v=METHOD.Pin.value(this,f,args);
   else throw new Fault("NOT_CALLABLE",kind(f)[0].toUpperCase()+kind(f).slice(1)+" no se puede usar con paréntesis, como una función.");
   this.S.push(v);
@@ -2305,11 +2341,11 @@ class Runtime{
  }
  /** Ejecuta hasta la línea siguiente. Las esperas se saltan: el reloj virtual avanza de golpe. */
  step(){this.run(Infinity,1e6,true,false);return{status:this.status,micros:this.now,line:this.line};}
- pinStates(){return this.pins.map(p=>({name:p.name,number:p.number,mode:p.mode,used:p.set||p.read,analog:p.analog,pwm:true,level:p.mode==="OUTPUT"?p.level:p.mode==="INPUT_PULLUP"?1:0,duty:null,tone:null,pulse:null,volts:this.volts(p)}));}
+ pinStates(){return this.pins.map(p=>({name:p.name,number:p.number,mode:p.mode,used:p.set||p.read,analog:p.analog,pwm:true,level:p.pwm?this.duty(p)>0?1:0:p.mode==="OUTPUT"?p.level:p.mode==="INPUT_PULLUP"?1:0,duty:this.duty(p),freq:p.pwm&&p.pwm.slice.on?p.pwm.slice.hz:null,tone:null,pulse:null,volts:this.volts(p)}));}
  micros(){return this.now;}
  snapshot(){
   const show=(name,v)=>v===undefined||v!==null&&typeof v==="object"&&["fn","module","class","native","bound"].includes(v.k)?null:{name,type:typeOf(v),value:v!==null&&typeof v==="object"?repr(v):v,text:repr(v)},f=this.frames[this.frames.length-1];
-  return{status:this.status,micros:this.now,line:this.line,function:f?f.f.name:null,fault:this.fault,waiting:this.wake>this.now,sending:false,reading:false,baud:0,led:this.led.mode==="OUTPUT"?this.led.level:0,
+  return{status:this.status,micros:this.now,line:this.line,function:f?f.f.name:null,fault:this.fault,waiting:this.wake>this.now,sending:false,reading:false,baud:0,led:this.led.pwm?this.duty(this.led):this.led.mode==="OUTPUT"?this.led.level:0,
    pins:this.pinStates(),globals:[...this.G].map(([n,v])=>show(n,v)).filter(Boolean),locals:f?f.f.names.map((n,k)=>show(n,this.L[k])).filter(Boolean):[],diagnostics:this.diagnostics.slice()};
  }
 }
@@ -2340,9 +2376,11 @@ root.MicroPython=api;
  */
 const node=typeof module!=="undefined"&&module.exports;
 const contract=node?require("../e1/circuito.js"):root.E1Circuit,solver=node?require("../e1/calculo.js"):root.E1Solver;
-const VERSION="1.2.0";
+const VERSION="1.3.0";
 /** Límites de la placa que no son de un pin (A): total por los pines del ATmega328P y corriente que admite el USB. */
 const TOTAL_PINS=.2,USB=.5,SERVO_MIN=544,SERVO_MAX=2400,SERVO_VOLTS=[4,6.5];
+/** Lo que un servo entiende como señal de un PWM: pulsos por segundo y duración (µs). */
+const SERVO_HZ=[40,330],SERVO_PULSE=[400,2600];
 /** Media ponderada de dos resultados con la misma forma. Lo que no es un número se toma del primero. */
 function blend(list,weights){
  const a=list[0];
@@ -2397,11 +2435,13 @@ function create({circuit,board}){
    if(v!==undefined)warn("PIN_OVERVOLTAGE","A "+p.c.reference.replace(/^pin /,"")+" le llegan "+String(Number(v.toPrecision(3))).replace(".",",")+" V, y los pines de esta placa admiten de 0 a "+rail+": se estropearía."+(v>0?" Baja la tensión con un divisor de resistencias.":" Revisa la polaridad."),[p.c.id]);
   }
   if(supply>supplied)warn("BOARD_SUPPLY",limits?"El circuito pide "+mA(supply)+" a los "+rail+" de la placa, y se recomienda no pasar de "+mA(supplied)+". Usa otra fuente para los motores y une los GND.":"El circuito pide "+mA(supply)+" a los 5 V de la placa, y por USB solo hay "+mA(USB)+". Usa otra fuente para los motores y une los GND.",[]);
+  for(const c of circuit.components)if(c.type==="supply"&&c.metadata.rail==="usb"){const i=Math.max(...phases.map(r=>{const q=r.components[c.id].current;return q?Math.abs(q.value):0;}));if(i>USB)warn("BOARD_SUPPLY","El circuito pide "+mA(i)+" a VBUS, y por USB solo hay "+mA(USB)+". Usa otra fuente y une los GND.",[c.id]);}
   const turning={};
   for(const s of servos){
-   const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,pulse=i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];
+   const r=result.components[s.c.id],v=r.voltage?r.voltage.value:0,i=s.driver?own.indexOf(s.driver):-1,wave=i>=0&&now[i].freq>0&&now[i].duty>0?{hz:now[i].freq,us:now[i].duty/now[i].freq*1e6}:null,fits=wave&&wave.hz>=SERVO_HZ[0]&&wave.hz<=SERVO_HZ[1]&&wave.us>=SERVO_PULSE[0]&&wave.us<=SERVO_PULSE[1],pulse=wave?fits?wave.us:null:i>=0&&now[i].pulse!==undefined?now[i].pulse:null,powered=v>=SERVO_VOLTS[0]&&v<=SERVO_VOLTS[1];
    turning[s.c.id]={angle:pulse===null?null:Math.max(0,Math.min(180,(pulse-SERVO_MIN)*180/(SERVO_MAX-SERVO_MIN))),powered};
-   if(pulse!==null&&!powered)warn("SERVO_POWER",s.c.reference+(v>SERVO_VOLTS[1]?" recibe demasiada tensión: lo normal es de 4,8 a 6 V.":" recibe la señal, pero no está bien alimentado: une su + a 5 V y su − a GND."),[s.c.id]);
+   if(wave&&!fits)warn("SERVO_SIGNAL",s.c.reference+(wave.hz<SERVO_HZ[0]||wave.hz>SERVO_HZ[1]?" necesita unos 50 pulsos por segundo y recibe "+wave.hz+": usa freq(50).":" necesita pulsos de 0,5 a 2,5 ms y los recibe de "+String(Number((wave.us/1000).toPrecision(3))).replace(".",",")+" ms: cambia duty_u16()."),[s.c.id]);
+   if(pulse!==null&&!powered)warn("SERVO_POWER",s.c.reference+(v>SERVO_VOLTS[1]?" recibe demasiada tensión: lo normal es de 4,8 a 6 V.":" recibe la señal, pero no está bien alimentado: une su + a "+(limits?"VBUS, que da los 5 V del USB,":"5 V")+" y su − a GND."),[s.c.id]);
   }
   for(const r of phases)for(const d of r.diagnostics)if(d.code!=="OPEN_CIRCUIT"&&(r===phases[0]||d.severity==="warning"))add(d);
   return{result:{...result,status:"solved",diagnostics},volts:Object.fromEntries(own.map(p=>{const v=result.components[p.c.id].voltage;return[p.name,v?v.value:null];})),servos:turning,diagnostics};
@@ -2427,6 +2467,6 @@ if(node)module.exports=api;
 root.BoardLink=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
 })(space);
-const api=Object.freeze({VERSION:"1.2.0",...space});
+const api=Object.freeze({VERSION:"1.3.0",...space});
 if(node)node.exports=api;else host.EducAppMotor=api;
 })(typeof globalThis!=="undefined"?globalThis:this,typeof module!=="undefined"&&module.exports?module:null);
