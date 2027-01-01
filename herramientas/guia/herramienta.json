@@ -1,0 +1,17 @@
+{
+ "icon": "📖",
+ "title": "Guía de los bancos",
+ "card": "Cómo empezar, consulta rápida de órdenes, pines y piezas, qué significa cada aviso y enlaces directos a todos los ejemplos para usar en clase.",
+ "lead": "Ayuda y consulta del banco de programación y del banco electrónico.",
+ "chips": [
+  "Alumnado y profesorado"
+ ],
+ "action": "Abrir la guía",
+ "orden": 9,
+ "scripts": [
+  "guia.js"
+ ],
+ "styles": [
+  "guia.css"
+ ]
+}

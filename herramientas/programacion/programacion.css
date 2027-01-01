@@ -43,3 +43,4 @@
 .bp-cat-ord{--c:#1d5fa8!important}.bp-cat-ctl{--c:#c2620a!important}.bp-cat-dec{--c:#8b45d0!important}.bp-cat-dat{--c:#14856a!important}.bp-cat-fun{--c:#c9276f!important}
 .bp-dia{border:2px solid var(--blue);border-radius:12px;background:var(--bg);color:var(--ink);padding:18px;width:min(92vw,360px)}.bp-dia::backdrop{background:#0008}.bp-dia input{display:block;width:100%;box-sizing:border-box;min-height:44px;margin:6px 0 10px}.bp-dia .btn{min-height:44px}
 @media print{.bp-fija,.bp-modo,.bp-arr-a,.bp-aqui,.bp-herr,.bp-ac,.bp-mas,.bp-barra,.bp-btn,.bp-leng,.bp-vel,.bp-l .btn,.bp-l details{display:none}}
+#bpGuia{display:inline-block;text-decoration:none;font-size:13.3333px;line-height:normal}

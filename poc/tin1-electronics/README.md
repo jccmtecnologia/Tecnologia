@@ -4,6 +4,7 @@ Motor independiente de EducApp, reutilizable entre asignaturas, y su primer cons
 
 - **Demo publicada:** `/poc/tin1-electronics/`. Esa dirección es estable: otros laboratorios pueden enlazarla.
 - **Cómo se llega:** desde «Herramientas» en la portada de la plataforma y desde los laboratorios de electricidad, electrónica y robótica. La página tiene un enlace de vuelta a la portada.
+- **Ayuda para quien lo usa:** la [guía de los bancos](../../herramientas/guia/README.md), enlazada desde la cabecera. Si cambia el texto de un botón o de un aviso, o se añade un montaje, hay que actualizarla: lo comprueba `tools/test_guia.py`.
 - **Programa en el enlace:** `?montaje=<nombre>#codigo=<texto en base64url>` abre el circuito y pone el programa en el editor de la placa virtual, sin iniciarlo. Lo usa el banco de programación virtual con `prog-semaforo` y `prog-termostato` y, para la Pico, `pico-semaforo` y `pico-termostato`: el montaje decide el lenguaje. Lo que va detrás de `#` no llega al servidor.
 - **Enlace a un montaje:** `/poc/tin1-electronics/?montaje=<nombre>`. Los nombres son públicos y no cambian (tabla de abajo).
 - **Enlace a un programa de Arduino:** `/poc/tin1-electronics/?programa=<nombre>`.
